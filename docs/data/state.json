@@ -83,11 +83,16 @@
           "Numbers keep the stone honest"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-11-28T17:30:26+00:00",
+    "live_thought": {
+      "text": "Dry log waits, stone walls watch.",
+      "time": "2026-11-28T17:30:26+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-28T17:01:37+00:00",
+    "since": "2026-11-28T17:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 80.2,
+    "warmth": 87.0,
+    "inspiration": 42.7,
+    "spirit": 77.9
+  },
+  "needs_prev": {
     "rest": 80.4,
     "warmth": 85.1,
     "inspiration": 42.7,
     "spirit": 78.6
   },
-  "needs_prev": {
-    "rest": 86.0,
-    "warmth": 82.8,
-    "inspiration": 54.7,
-    "spirit": 73.8
-  },
-  "needs_at": "2026-11-28T17:01:37+00:00",
+  "needs_at": "2026-11-28T17:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2302,7 +2307,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T17:01:37+00:00",
+    "updated": "2026-11-28T17:30:26+00:00",
     "seen_until": "2026-11-28T16:55:29+00:00"
   },
   "gifts": [],
@@ -2317,12 +2322,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-11-27T11:46:39+00:00",
-        "end": "2026-11-27T15:17:25+00:00",
-        "kind": "wind",
-        "intensity": 0.59
-      },
       {
         "start": "2026-11-27T15:17:25+00:00",
         "end": "2026-11-27T20:39:47+00:00",
@@ -2398,6 +2397,12 @@
       {
         "start": "2026-11-29T16:48:10+00:00",
         "end": "2026-11-29T23:23:52+00:00",
+        "kind": "rain",
+        "intensity": 1.0
+      },
+      {
+        "start": "2026-11-29T23:23:52+00:00",
+        "end": "2026-11-30T05:46:49+00:00",
         "kind": "rain",
         "intensity": 1.0
       }
@@ -2539,5 +2544,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T17:01:37+00:00"
+  "exported": "2026-11-28T17:30:26+00:00"
 }
