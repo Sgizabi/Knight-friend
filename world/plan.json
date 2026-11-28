@@ -1,51 +1,46 @@
 {
-  "start": "2026-11-28T21:01:35+00:00",
-  "mood": "curious",
+  "start": "2026-11-28T23:01:38+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "quiet sketch",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "The stone patterns look like the stair rows"
+        "The storm sounds louder than the fire."
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "tighten bellows bolts",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Bolt fits tighter than expected"
+        "Need to sharpen the hammer before the next bolt."
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
       "emote": "sigh",
-      "note": "inspect damp logs",
+      "note": "",
       "thoughts": [
-        "Need to spread them out for drying"
+        "List the shards I’ve collected today."
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
       "minutes": 20,
-      "emote": "zzz",
-      "note": "short rest",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Storm clouds are gathering"
+        "A short nap might reset the rest meter."
       ]
     }
-  ],
-  "applied_until": "2026-11-28T22:30:23+00:00",
-  "live_thought": {
-    "text": "Stone feels warm, fire crackles, I wonder if the storm will break.",
-    "time": "2026-11-28T22:30:23+00:00"
-  }
+  ]
 }

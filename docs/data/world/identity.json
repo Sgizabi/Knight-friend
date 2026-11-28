@@ -28,13 +28,13 @@
     "fears": [],
     "quirks": [
       {
-        "text": "I hum a short tune while sharpening tools, just to keep the rhythm.",
-        "since": "2026-11-27T23:02:45+00:00"
+        "text": "I start noting the exact sound each tool makes, like a tiny audit of noises.",
+        "since": "2026-11-28T23:02:41+00:00"
       }
     ]
   },
   "born": "2026-11-18T02:54:43+00:00",
-  "wakeups": 87,
-  "last_wake": "2026-11-28T21:01:35+00:00",
+  "wakeups": 88,
+  "last_wake": "2026-11-28T23:02:41+00:00",
   "nights_slept_through": 36
 }

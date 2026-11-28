@@ -29,80 +29,75 @@
       "fears": [],
       "quirks": [
         {
-          "text": "I hum a short tune while sharpening tools, just to keep the rhythm.",
-          "since": "2026-11-27T23:02:45+00:00"
+          "text": "I start noting the exact sound each tool makes, like a tiny audit of noises.",
+          "since": "2026-11-28T23:02:41+00:00"
         }
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 87,
-    "last_wake": "2026-11-28T21:01:35+00:00",
+    "wakeups": 88,
+    "last_wake": "2026-11-28T23:02:41+00:00",
     "nights_slept_through": 36
   },
   "plan": {
-    "start": "2026-11-28T21:01:35+00:00",
-    "mood": "curious",
+    "start": "2026-11-28T23:01:38+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
-        "note": "quiet sketch",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "The stone patterns look like the stair rows"
+          "The storm sounds louder than the fire."
         ]
       },
       {
-        "place": "forge",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
-        "note": "tighten bellows bolts",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Bolt fits tighter than expected"
+          "Need to sharpen the hammer before the next bolt."
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
         "emote": "sigh",
-        "note": "inspect damp logs",
+        "note": "",
         "thoughts": [
-          "Need to spread them out for drying"
+          "List the shards I’ve collected today."
         ]
       },
       {
         "place": "bedroll",
         "action": "sleep",
         "minutes": 20,
-        "emote": "zzz",
-        "note": "short rest",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Storm clouds are gathering"
+          "A short nap might reset the rest meter."
         ]
       }
-    ],
-    "applied_until": "2026-11-28T22:30:23+00:00",
-    "live_thought": {
-      "text": "Stone feels warm, fire crackles, I wonder if the storm will break.",
-      "time": "2026-11-28T22:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-28T23:00:34+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-11-28T23:02:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The storm keeps the courtyard empty, so I’ll count the stones again and note any new cracks."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 73.7,
+    "rest": 70.7,
     "warmth": 86.4,
-    "inspiration": 44.1,
+    "inspiration": 56.1,
     "spirit": 75.1
   },
   "needs_prev": {
@@ -111,7 +106,7 @@
     "inspiration": 44.1,
     "spirit": 75.7
   },
-  "needs_at": "2026-11-28T23:00:34+00:00",
+  "needs_at": "2026-11-28T23:02:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2346,8 +2341,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T22:30:23+00:00",
-    "seen_until": "2026-11-28T20:55:30+00:00"
+    "updated": "2026-11-28T23:02:41+00:00",
+    "seen_until": "2026-11-28T22:55:33+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2557,5 +2552,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T23:00:34+00:00"
+  "exported": "2026-11-28T23:02:41+00:00"
 }
