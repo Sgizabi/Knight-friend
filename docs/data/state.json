@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-28T17:30:26+00:00",
+    "applied_until": "2026-11-28T18:00:26+00:00",
     "live_thought": {
-      "text": "Dry log waits, stone walls watch.",
-      "time": "2026-11-28T17:30:26+00:00"
+      "text": "The iron glows, hammer ready, stone walls watch.",
+      "time": "2026-11-28T18:00:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-28T17:30:26+00:00",
+    "since": "2026-11-28T18:00:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 78.5,
+    "warmth": 86.8,
+    "inspiration": 42.7,
+    "spirit": 77.2
+  },
+  "needs_prev": {
     "rest": 80.2,
     "warmth": 87.0,
     "inspiration": 42.7,
     "spirit": 77.9
   },
-  "needs_prev": {
-    "rest": 80.4,
-    "warmth": 85.1,
-    "inspiration": 42.7,
-    "spirit": 78.6
-  },
-  "needs_at": "2026-11-28T17:30:26+00:00",
+  "needs_at": "2026-11-28T18:00:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2307,7 +2307,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T17:30:26+00:00",
+    "updated": "2026-11-28T18:00:26+00:00",
     "seen_until": "2026-11-28T16:55:29+00:00"
   },
   "gifts": [],
@@ -2475,14 +2475,6 @@
   },
   "animals": [
     {
-      "start": "2026-11-28T17:00:00+00:00",
-      "end": "2026-11-28T18:00:00+00:00",
-      "kinds": [
-        "crows",
-        "fish"
-      ]
-    },
-    {
       "start": "2026-11-28T18:00:00+00:00",
       "end": "2026-11-28T19:00:00+00:00",
       "kinds": [
@@ -2537,6 +2529,11 @@
       "start": "2026-11-29T00:00:00+00:00",
       "end": "2026-11-29T01:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-11-29T01:00:00+00:00",
+      "end": "2026-11-29T02:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2544,5 +2541,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T17:30:26+00:00"
+  "exported": "2026-11-28T18:00:26+00:00"
 }
