@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-28T17:00:31+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-11-28T17:01:37+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "make a functional seat to use while I work",
-  "thought": "I’m tired of hammering the same lantern parts all day. The fire’s fine, but I want a change."
+  "note": "",
+  "thought": ""
 }

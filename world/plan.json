@@ -1,55 +1,46 @@
 {
-  "start": "2026-11-28T15:01:34+00:00",
-  "mood": "curious",
+  "start": "2026-11-28T17:01:37+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "Add kindling and adjust the blaze",
       "thoughts": [
-        "Need to tighten the new guard bolts.",
-        "Stone still feels stubborn."
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Check bellows response.",
-        "Hope the fire stays hot enough."
+        "The flame is lazy today"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "Move the damp log outside to dry",
       "thoughts": [
-        "Find a dry log for later.",
-        "The damp one still smells stale."
+        "Damp wood makes the fire grumpy"
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "forge",
+      "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "Sharpen the hammer and check the bellows",
       "thoughts": [
-        "Warmth feels good.",
-        "Wonder if the roof will hold."
+        "Metal sings when it’s ready"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "Update the inventory list with the stool and shards",
+      "thoughts": [
+        "Numbers keep the stone honest"
       ]
     }
-  ],
-  "applied_until": "2026-11-28T16:30:24+00:00",
-  "live_thought": {
-    "text": "The flame flickers, stone still cold.",
-    "time": "2026-11-28T16:30:24+00:00"
-  }
+  ]
 }

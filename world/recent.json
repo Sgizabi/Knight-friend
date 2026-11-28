@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-21T01:01:31+00:00",
-    "activity": "repair",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I swapped the warped plank on the roof with a fresh cut from the stash. The new piece sits snug, and the mortar hardened faster than I expected. A tiny fissure opened in the stone beside it, so I marked it for later. The fire was steady, no complaints.",
-    "creations": []
-  },
-  {
     "time": "2026-11-21T02:40:38+00:00",
     "activity": "evening",
     "mood": "sleepy",
@@ -529,6 +521,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I counted the stones on the broken stair again. Reached the fourteenth row and saw a new hairline crack near the edge. Marked it with chalk. The fire was steady while I knelt.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-28T17:01:37+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new stool by the workbench. It fits the corner where the stone jut sticks out. The legs wobble a bit until I tighten the screws. I slipped a shard into my pocket by habit. The fire kept its heat, but the wood in the woodshed is still damp. I noted the dampness for later drying.",
     "creations": []
   }
 ]

@@ -35,79 +35,70 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 84,
-    "last_wake": "2026-11-28T15:01:34+00:00",
+    "wakeups": 85,
+    "last_wake": "2026-11-28T17:01:37+00:00",
     "nights_slept_through": 36
   },
   "plan": {
-    "start": "2026-11-28T15:01:34+00:00",
-    "mood": "curious",
+    "start": "2026-11-28T17:01:37+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "sigh",
+        "note": "Add kindling and adjust the blaze",
         "thoughts": [
-          "Need to tighten the new guard bolts.",
-          "Stone still feels stubborn."
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Check bellows response.",
-          "Hope the fire stays hot enough."
+          "The flame is lazy today"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "sigh",
+        "note": "Move the damp log outside to dry",
         "thoughts": [
-          "Find a dry log for later.",
-          "The damp one still smells stale."
+          "Damp wood makes the fire grumpy"
         ]
       },
       {
-        "place": "fire",
-        "action": "sit",
+        "place": "forge",
+        "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "sigh",
+        "note": "Sharpen the hammer and check the bellows",
         "thoughts": [
-          "Warmth feels good.",
-          "Wonder if the roof will hold."
+          "Metal sings when it’s ready"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "Update the inventory list with the stool and shards",
+        "thoughts": [
+          "Numbers keep the stone honest"
         ]
       }
-    ],
-    "applied_until": "2026-11-28T16:30:24+00:00",
-    "live_thought": {
-      "text": "The flame flickers, stone still cold.",
-      "time": "2026-11-28T16:30:24+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-28T17:00:31+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-11-28T17:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make a functional seat to use while I work",
-    "thought": "I’m tired of hammering the same lantern parts all day. The fire’s fine, but I want a change."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 86.4,
-    "warmth": 83.3,
-    "inspiration": 54.7,
-    "spirit": 73.2
+    "rest": 80.4,
+    "warmth": 85.1,
+    "inspiration": 42.7,
+    "spirit": 78.6
   },
   "needs_prev": {
     "rest": 86.0,
@@ -115,7 +106,7 @@
     "inspiration": 54.7,
     "spirit": 73.8
   },
-  "needs_at": "2026-11-28T17:00:31+00:00",
+  "needs_at": "2026-11-28T17:01:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -202,89 +193,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Reinforced Lantern Handle",
-        "about": "A sturdy grip with side brackets and a protective ring",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.15,
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              -0.06,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              0.06,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "torus",
-            "size": [
-              0.07,
-              0.005
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          }
-        ],
-        "made": "2026-11-24T15:00:53+00:00"
-      },
       {
         "name": "Reinforced Lantern Handle",
         "about": "A sturdy grip for the keep's lanterns, built from metal rods and a metal ring",
@@ -2192,6 +2100,109 @@
           }
         ],
         "made": "2026-11-28T13:00:34+00:00"
+      },
+      {
+        "name": "SimpleWoodenStool",
+        "about": "A basic four‑leg stool for the workshop bench",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.4
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.45,
+              0.02
+            ],
+            "pos": [
+              -0.15,
+              0.235,
+              -0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.45,
+              0.02
+            ],
+            "pos": [
+              0.15,
+              0.235,
+              -0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.45,
+              0.02
+            ],
+            "pos": [
+              -0.15,
+              0.235,
+              0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.45,
+              0.02
+            ],
+            "pos": [
+              0.15,
+              0.235,
+              0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-11-28T17:00:34+00:00"
       }
     ],
     "buildings": [
@@ -2291,8 +2302,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T16:30:24+00:00",
-    "seen_until": "2026-11-28T14:55:30+00:00"
+    "updated": "2026-11-28T17:01:37+00:00",
+    "seen_until": "2026-11-28T16:55:29+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2528,5 +2539,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T17:00:31+00:00"
+  "exported": "2026-11-28T17:01:37+00:00"
 }
