@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-28T19:00:27+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-11-28T19:00:31+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make the stool stable for future work and avoid the habit of slipping shards into my pocket while I work",
+    "thought": "I’ve been at the forge all day. The wood is still damp, the fire is steady, and the stool still wobbles. I think I’ll tighten it up before the night gets colder"
   },
   "needs": {
-    "rest": 77.8,
-    "warmth": 85.4,
+    "rest": 78.5,
+    "warmth": 85.9,
     "inspiration": 42.7,
-    "spirit": 76.5
+    "spirit": 75.8
   },
   "needs_prev": {
     "rest": 77.8,
@@ -111,7 +111,7 @@
     "inspiration": 42.7,
     "spirit": 76.5
   },
-  "needs_at": "2026-11-28T19:00:27+00:00",
+  "needs_at": "2026-11-28T19:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2538,5 +2538,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T19:00:27+00:00"
+  "exported": "2026-11-28T19:00:31+00:00"
 }
