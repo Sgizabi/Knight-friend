@@ -89,13 +89,13 @@ export function check(name, o = {}) {
       else { if (F.plant && F.plant.max > .01) F.slides.push({ ...F.plant, end: t }); F.plant = null; off++; } }
     if (off === 2) air.push(t);
     // hands: when the aim has held still a quarter second, how far the wrist is from it
-    for (const A_ of J.arms) { const aim = j.aim?.[A_.sx], H_ = aims[A_.sx];
-      if (!aim) { H_.prev = null; H_.hold = 0; continue; }
-      J.g.localToWorld(tw.set(...aim)); if (H_.prev && H_.prev.distanceTo(tw) < .002) H_.hold += DT; else H_.hold = 0; H_.prev = (H_.prev || v()).copy(tw);
-      if (H_.hold > .25) { const e = A_.hand.getWorldPosition(w).distanceTo(tw); if (!H_.worst || e > H_.worst.e) H_.worst = { e, at: t }; } }
+    for (const A_ of J.arms) { const Ls = J.limbs?.S[A_.sx], H_ = aims[A_.sx];   // (the placed part of the hand against where it was sent)
+      if (!Ls?.spec) { H_.prev = null; H_.hold = 0; continue; }
+      J.g.localToWorld(tw.copy(Ls.goal)); if (H_.prev && H_.prev.distanceTo(tw) < .002) H_.hold += DT; else H_.hold = 0; H_.prev = (H_.prev || v()).copy(tw);
+      if (H_.hold > .25) { const e = A_.hand.localToWorld(w.copy(Ls.off)).distanceTo(tw); if (!H_.worst || e > H_.worst.e) H_.worst = { e, at: t }; } }
     // paths (for pops), joints (for flips), its turning
     for (const k in track) paths[k].push(st.gone > 0 || !J.g.visible ? null : track[k].getWorldPosition(v()));   // (gone in a puff of confetti: its pops are meant)
-    for (const nm of joints) { const c = J.R.J[nm].cur; if (prevJ[nm]) { const d = Math.max(...c.map((x, i) => Math.abs(x - prevJ[nm][i]))); if (d > .6) jumps.push(`${nm} ${f2(d)} rad at ${f2(t)} s`); } prevJ[nm] = [...c]; }
+    for (const nm of joints) { const q = J.R.J[nm].obj.quaternion; if (prevJ[nm]) { const d = prevJ[nm].angleTo(q); if (d > .35) jumps.push(`${nm} ${f2(d)} rad at ${f2(t)} s`); } (prevJ[nm] ??= q.clone()).copy(q); }   // (a real turn of the joint in one frame, not its angles' bookkeeping)
     let dy = st.yaw - prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) > .15) yawSnaps.push(`${f2(dy)} rad at ${f2(t)} s`); prevYaw = st.yaw;
     frame(); t += DT; n++;
   }

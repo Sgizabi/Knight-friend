@@ -6647,13 +6647,16 @@ const BEASTS = {
       const leg = (sx, th, kn, an, to = 0, thz = sx * .05, thy = 0) => { W('th' + sx, th, thy, thz); W('kn' + sx, kn); W('an' + sx, an); W('to' + sx, to); };
       const aim = {};   // (for the review checker: where each hand was last sent, in its own frame; a set arm clears it)
       root.userData.jest.aim = aim;
-      const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); aim[sx] = null; };
+      const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); aim[sx] = null; LIMB.free(sx); };
       const beat = (at, marks) => { let i = -1; for (const m of marks) if (at >= m) i++; return i; };
       const env = (at, dur, a = .35, b = .35) => smooth(0, a, at) * (1 - smooth(dur - b, dur, at));
       const LOCAL = (w, out) => g.worldToLocal(out.copy(w));
-      const reach = (sx, w) => { const p = LOCAL(w, tmp3).toArray(); aim[sx] = p; reachFolk(J, sx, p); };
-      const reachL = (sx, p, pole) => { aim[sx] = [...p]; pole ? reachPole(J, sx, p, pole) : reachFolk(J, sx, p); };
-      const reachFace = (sx, w) => { const p = LOCAL(w, tmp3).toArray(); aim[sx] = p; reachPole(J, sx, p, [.55, -.8, .3]); };   // (elbow down and a little forward)
+      // hands placed by the limb system (jestLimbs): a world point, a point in its own frame, a point by the face; place() takes a full spec
+      const LIMB = J.limbs = jestLimbs(J);
+      const place = (sx, spec) => { aim[sx] = spec.frame ? null : [...spec.at]; LIMB.place(sx, { ...spec, at: [...spec.at] }); };
+      const reach = (sx, w, o) => place(sx, { at: w.toArray(), frame: 'world', ...o });
+      const reachL = (sx, p, pole) => place(sx, { at: p, pole });
+      const reachFace = (sx, w) => place(sx, { at: w.toArray(), frame: 'world', pole: [.55, -.8, .3] });   // (elbow down and a little forward)
       const camLocal = (d, y) => { LOCAL(A.camera.position, tmp4); tmp4.y = 0; tmp4.setLength(d); return [tmp4.x, y, tmp4.z]; };   // a point toward the viewer, d out from its feet, y up
       const HP = V(0, H, 0), HPv = V(), HPw = V(0, H, 0);                                     // where its hips want to be (they spring there too)
       const pop = to => { g.getWorldPosition(tmp); tmp.y += 1; conf.burst(tmp, 46, CONF, 2.4, 1.8); st.gone = .45; st.popTo = to; };
@@ -6714,7 +6717,7 @@ const BEASTS = {
         maskoff: { dur: 7, kind: 'show', pose(a, at) { open = smooth(.8, 1.7, at) * (1 - smooth(5.6, 6.5, at)); mask.updateMatrixWorld(true);
           if (at < 6.4) reachFace(-1, mask.localToWorld(tmp.set(-.085, -.075, .02))); hp[-1] = 'pinch';
           const pr = smooth(1.6, 2.2, at) * (1 - smooth(5.3, 5.9, at));
-          if (pr > .02) { reachPole(J, 1, [.18 + .12 * pr, H + .22 + .14 * pr, .14 + .22 * pr], [.4, -.9, .1]); hp[1] = 'open'; } } },
+          if (pr > .02) { reachL(1, [.18 + .12 * pr, H + .22 + .14 * pr, .14 + .22 * pr], [.4, -.9, .1]); hp[1] = 'open'; } } },
         // the marionette at its side, danced on gold strings by two floating gloves (its own wrists empty meanwhile)
         marionette: { dur: 15, kind: 'show', cap: 1, pose(a, at, t) { marWant = smooth(.2, 1.5, at) * (1 - smooth(a.dur - 1.6, a.dur - .2, at));
           for (const sx of [1, -1]) arm(sx, -1.2 * marWant + Math.sin(t * 3.6 + sx) * .06, .45 * marWant, -.5 * marWant); look = 'puppet'; } },
@@ -6837,7 +6840,9 @@ const BEASTS = {
         tilt: { dur: 2.6, kind: 'act', pose(a, at) { const b = beat(at, [0, .15, 1.0, 1.9]); W('head', -.05, 0, [0, .38, -.32, 0][b]); W('neck', 0, 0, [0, .1, -.08, 0][b]); if (b === 1 || b === 2) reachL(1, [.21, H + .07, .04]); } },
         // peeking through its fingers: hands over the mask, then the fingers part and it peers through, then ta-da
         peek: { dur: 4, kind: 'act', pose(a, at) { const b = beat(at, [0, .2, 1.3, 2.7, 3.5]); mask.updateMatrixWorld(true);
-          if (b === 1 || b === 2) { for (const sx of [1, -1]) reachFace(sx, mask.localToWorld(tmp.set(sx * .035, .015, .06))); hp[1] = hp[-1] = b === 2 ? 'spread' : 'open'; W('chest', .1); W('head', .12, 0, b === 2 ? .12 : 0); }
+          // palms flat over the face (2 cm clear of the mask), fingers up and a little in; then the fingers part and it peers through
+          if (b === 1 || b === 2) { for (const sx of [1, -1]) place(sx, { at: [sx * (b === 2 ? .05 : .038), .085, .155], frame: 'head', by: 'palm', palm: [0, 0, -1], fingers: [-sx * .18, 1, 0], pole: [.55, -.8, .3] });
+            hp[1] = hp[-1] = b === 2 ? 'spread' : 'open'; W('chest', .1); W('head', .12, 0, b === 2 ? .12 : 0); }
           if (b === 3) tada(.8); } },
         // "who, me?": it looks slowly behind itself (whoever you mean, it must be someone else), slowly back, and points at its chest
         whome: { dur: 4.8, kind: 'act', pose(a, at) { const b = beat(at, [0, .1, 1.6, 2.1, 3.0]);
@@ -7081,7 +7086,7 @@ const BEASTS = {
         if (kind === 'hips' || kind === 'lean') { for (const sx of [1, -1]) reachL(sx, [sx * .21, H + .07, .04]); hp[1] = hp[-1] = 'fist'; }
         if (kind === 'lean') { HPw.x = .04; W('hips', 0, .1, .07); leg(-1, -.12, .4, .55, -.5, .16); leg(1, 0, .02, .1, 0, .03); }   // weight on one leg, the other crossed over on its toe
         if (kind === 'behind') { for (const sx of [1, -1]) reachL(sx, [sx * .07, H + .06, -.17], [.5, -.6, -.6]); hp[1] = hp[-1] = 'relaxed'; }
-        if (kind === 'chin') { head.updateMatrixWorld(true); reachPole(J, -1, LOCAL(head.localToWorld(tmp.set(-.02, -.03, .14)), tmp3).toArray(), [.3, -.9, .3]); hp[-1] = 'pinch';
+        if (kind === 'chin') { head.updateMatrixWorld(true); reachL(-1, LOCAL(head.localToWorld(tmp.set(-.02, -.03, .14)), tmp3).toArray(), [.3, -.9, .3]); hp[-1] = 'pinch';
           reachL(1, [-.03, H + .3, .19], [.6, -.8, .2]); hp[1] = 'relaxed'; }
         if (kind === 'drum') { reachL(-1, [-.12, H + .2, .22], [.5, -.8, .2]); lo(1); hp[-1] = 'open'; }
         if (kind === 'twirl') { lo(1); arm(-1, -.55, .35, -1.05 + Math.sin(t * 2.2) * .12); hp[-1] = 'point'; }
@@ -7165,7 +7170,7 @@ const BEASTS = {
           if (d < .04) st.target = null; else { const v = Math.min(st.target[2], .4 + d * 2.5), s = Math.min(d, v * dt); st.x += dx / d * s; st.z += dz / d * s; walking = true; speed = v; st.headYaw = Math.atan2(dx, dz); } }
         wantYaw = walking ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
         // ---- the base pose, then the act on top
-        aim[1] = aim[-1] = null; look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
+        aim[1] = aim[-1] = null; LIMB.begin(); look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
         pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
         if (walking) { st.ph += speed * dt / .58 * Math.PI; walkPose(st.ph, Math.min(1, speed / .9)); } else stand(t, hos);
         if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); } }   // (far round: it steps round to face you)
@@ -7214,13 +7219,14 @@ const BEASTS = {
         mar.tick(t, dt, st.mar, mp.x, mp.z, st.yaw);
         for (const x of arms) x.gl.h.visible = st.mar < .4;
         // hands: each to its shape (a quick move, then held); a wrist that droops (limp hands) or bends back (palms up)
-        if (!frozen) for (const x of arms) { x.gl.pose(hp[x.sx]); x.gl.step(dt); const e_ = Math.min(1, dt * 14); x.hand.rotation.z += (-x.sx * (droop[x.sx] || 0) - x.hand.rotation.z) * e_; x.hand.rotation.y += ((twist[x.sx] || 0) - x.hand.rotation.y) * e_; }
+        if (!frozen) for (const x of arms) { x.gl.pose(hp[x.sx]); x.gl.step(dt); const sp = LIMB.S[x.sx].spec;
+          if (!sp) W('wr' + x.sx, 0, twist[x.sx] || 0, -x.sx * (droop[x.sx] || 0)); else { sp.droop ??= droop[x.sx] || 0; sp.twist ??= twist[x.sx] || 0; } }
         const idling = !a && !walking && hos < .5;
         if (idling && st.idleKind === 'drum') arms[1].gl.fingers.forEach((f, i) => { f.a.rotation.z = .25 + Math.max(0, Math.sin(t * 13 - i * 1.3)) * .9; f.b.rotation.z = f.a.rotation.z * .6; });   // fingers drumming, one after another
         arms[1].gl.h.rotation.y = idling && st.idleKind === 'twirl' ? Math.sin(t * 3.1) * 1.3 : 0;                       // a lazy twirl of the wrist
         // the bells swing with every move; when it turns hostile they stop dead, mid-swing
         if (hush < .5) { const amp = frozen ? .02 : swing; bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
-        if (!frozen) R.step(dt);
+        if (!frozen) { R.step(dt); LIMB.solve(dt); }
         cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
         // its words, over its head on your screen; the flash
@@ -10923,7 +10929,7 @@ function jesterBody(parent, root, o = {}) {
     lath(el, [[.036, 0], [.037, .06], [.033, .14], [.029, .21]], sm, [0, 0, .004], [Math.PI, 0, 0], [1, 1, 1], 8);
     for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2;                                                                     // the dagged cuff: six points, turned back
       P(el, new T.ConeGeometry(.024, .065, 3), k % 2 ? (sx > 0 ? te : sa) : sm, [Math.sin(a) * .04, -.175, .008 + Math.cos(a) * .04], { rot: [Math.cos(a) * 2.6, 0, -Math.sin(a) * 2.6], scale: [1, 1, .35], jitter: 0, cast: false }); }
-    const hand = G(el, [0, -.25, .01]);
+    const hand = R.add('wr' + sx, G(el, [0, -.25, .01]), 20, 1);   // (the wrist: a joint of its own)
     const gl = jestGlove(hand, sx, gloveM);
     return { sh, el, hand, sx, gl };
   });
@@ -10953,6 +10959,178 @@ function jesterBody(parent, root, o = {}) {
       { o: L.an, p: [0, -.045, .0], n: 'heel', foot: L.sx }, { o: L.an, p: [0, -.04, .09], n: 'instep', foot: L.sx }, { o: L.to, p: [0, -.012, .05], n: 'ball', foot: L.sx }, { o: L.to, p: [0, .02, .16], n: 'toe tip' }]
       .map(q => ({ ...q, grp: 'leg' + L.sx })))];
   return { g, pv, body, R, hips, chest, neck, head, legs, arms, mask, maskHinge, grin, grinHinge, glints, face, vortex, motes, crown, bells, brass, motley, slit, H, SC, pouch: o.pouch, gloveM, shoeM, vol, pts };
+}
+// ---- The jester's hands. A hand is put somewhere by the part of it that should be there (the wrist, the palm, the
+// forefinger's tip, the knuckles, the back of the hand, the heel of the palm), turned the way we ask (the palm facing
+// one way, the fingers pointing another), with the elbow where we say. It travels there on an arc round the shoulder
+// (never cutting in close to it, never through the body) and settles without overshoot; then the arm is solved
+// exactly against the body as it is at this frame, so a hand put on something stays on it while the body moves. The
+// forearm takes the turn of the hand (as a real forearm does) and the wrist only bends, within what a wrist can do.
+// place(sx, spec) in a frame puts that hand; a hand not placed in a frame is posed joint by joint (arm()) as before.
+//   at: [x, y, z]  frame: 'g' (its own frame: x its left, y up, z forward; the default) | 'chest' | 'head' | 'world' | an Object3D
+//   by: 'wrist' | 'palm' | 'back' | 'tip' | 'knuckles' | 'heel' | [x, y, z] in the left hand's frame (mirrored for the right)
+//   palm / fingers: [x, y, z] the way the palm faces / the fingers point (in the same frame); without them the hand
+//   follows the forearm, bent by droop (limp, down) and twist
+//   pole: where the elbow goes (the chest's frame: x out to its side, -y down, +z forward); rate (18): how quick; snap
+const HAND_AT = { wrist: [0, 0, 0], palm: [-.028, -.062, 0], back: [.024, -.058, 0], tip: [-.004, -.158, .025], knuckles: [0, -.092, .006], heel: [-.017, -.014, .004] };
+function jestLimbs(J) {
+  const LA = .28, LB = .25, TAU = Math.PI * 2;
+  const gInv = new T.Matrix4(), M = new T.Matrix4(), M2 = new T.Matrix4(), cM = new T.Matrix4(), cMi = new T.Matrix4(), qC = new T.Quaternion(), qG = new T.Quaternion(), e1 = new T.Euler();
+  const q1 = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion(), qU = new T.Quaternion(), qE = new T.Quaternion(), qTw = new T.Quaternion(), qSw = new T.Quaternion();
+  const v1 = V(0, 0, 0), v2 = V(0, 0, 0), v3 = V(0, 0, 0), v4 = V(0, 0, 0), v5 = V(0, 0, 0), v6 = V(0, 0, 0), v7 = V(0, 0, 0), v8 = V(0, 0, 0), X = V(1, 0, 0), Y = V(0, 1, 0), basis = new T.Matrix4();
+  const S = {};
+  for (const a of J.arms) S[a.sx] = { a, spec: null, was: false, P: V(0, 0, 0), Pv: V(0, 0, 0), r: 0, rv: 0, Q: new T.Quaternion(), Qw: new T.Quaternion(), w0: V(0, 0, 0), W: V(0, 0, 0), goal: V(0, 0, 0), off: V(0, 0, 0),
+    pole: V(0, -1, 0), poleV: V(0, 0, 0), bz: V(0, 0, 1) };
+  // a joint set straight to a turn: of the two ways to write it as angles, the one nearer where the joint was (so a joint
+  // posed by angles afterwards eases from it, instead of spinning the long way round)
+  const setJ = (name, q) => { const j = J.R.J[name]; e1.setFromQuaternion(q, 'XYZ');
+    const near = a => a.map((x, i) => x + Math.round((j.cur[i] - x) / TAU) * TAU), A1 = near([e1.x, e1.y, e1.z]), A2 = near([e1.x + Math.PI, Math.PI - e1.y, e1.z + Math.PI]);
+    const dist = a => a.reduce((m, x, i) => m + Math.abs(x - j.cur[i]), 0), v = dist(A1) <= dist(A2) ? A1 : A2;
+    for (let i = 0; i < 3; i++) { j.cur[i] = v[i]; j.want[i] = v[i]; j.vel[i] = 0; } j.obj.rotation.set(v[0], v[1], v[2]); };
+  // a frame's matrix into the jester's own frame (g)
+  const frameM = (f, out) => { if (f === 'world') return out.copy(gInv); const o = f === 'chest' ? J.chest : f === 'head' ? J.head : f && f.isObject3D ? f : null; return o ? out.multiplyMatrices(gInv, o.matrixWorld) : out.identity(); };
+  // the hand's turn, from the way its palm faces and its fingers point (either may be missing: then from `from`)
+  function handQ(sx, palm, fingers, out, from) {
+    const y = v1, x = v2;
+    if (fingers) y.copy(fingers).normalize().negate(); else y.set(0, -1, 0).applyQuaternion(from);
+    if (palm) x.copy(palm).normalize().multiplyScalar(-sx); else x.set(1, 0, 0).applyQuaternion(from);   // (the palm faces -x on the left hand, +x on the right)
+    if (palm && !fingers) { y.addScaledVector(x, -y.dot(x)); if (y.lengthSq() < 1e-6) y.set(0, -1, 0); y.normalize(); }   // (fingers as near as the palm allows to where they were)
+    else { x.addScaledVector(y, -x.dot(y)); if (x.lengthSq() < 1e-6) x.set(0, 0, 1).cross(y); x.normalize(); }
+    const z = v3.crossVectors(x, y);
+    basis.makeBasis(x, y, z); return out.setFromRotationMatrix(basis);
+  }
+  // the arm, solved for a wrist at W (the g frame), the hand turned to Qh (the g frame) if asked; returns the hand's turn as
+  // made. The upper arm is set by where the elbow bends to (so it never spins round with the arm straight up or folded);
+  // the elbow is a hinge; the forearm turns about itself; the wrist bends.
+  function solve(s, W, Qh, spec, out) {
+    const a = s.a, sx = a.sx;
+    cM.multiplyMatrices(gInv, J.chest.matrixWorld); cMi.copy(cM).invert(); qC.setFromRotationMatrix(cM);
+    const t = v1.copy(W).applyMatrix4(cMi), sh = a.sh.position, d = v2.copy(t).sub(sh);
+    const c = Math.min(Math.max(d.length(), .05), LA + LB - .001), dir = d.normalize();
+    const ang = Math.acos(Math.min(1, Math.max(-1, (LA * LA + c * c - LB * LB) / (2 * LA * c))));
+    const pv = v3.copy(s.pole), axis = v5.crossVectors(dir, pv);
+    if (axis.lengthSq() < 1e-6) axis.set(1, 0, 0); axis.normalize();
+    const u = v4.copy(dir).applyAxisAngle(axis, ang);                                   // the upper arm (turned toward the pole)
+    const f = v5.copy(t).sub(v6.copy(sh).addScaledVector(u, LA)).normalize();           // the forearm
+    const bend = Math.acos(Math.min(1, Math.max(-1, u.dot(f))));
+    // the way the elbow bends (the upper arm's forward); nearly straight, the way it was (so it never flips)
+    const bz = v6.copy(f).addScaledVector(u, -u.dot(f)), pz = v7.copy(s.bz).addScaledVector(u, -u.dot(s.bz)); if (pz.lengthSq() > 1e-6) bz.addScaledVector(pz.normalize(), .06);
+    if (bz.lengthSq() < 1e-6) bz.copy(pv).addScaledVector(u, -u.dot(pv)); if (bz.lengthSq() < 1e-6) bz.set(0, 0, 1).addScaledVector(u, -u.z); bz.normalize(); s.bz.copy(bz);
+    const by_ = v7.copy(u).negate(), bx = v8.crossVectors(by_, bz);
+    basis.makeBasis(bx, by_, bz); qU.setFromRotationMatrix(basis);
+    qE.setFromAxisAngle(X, -bend);                                                       // (the hinge: about the elbow's x)
+    q2.copy(qC).multiply(qU).multiply(qE);                                               // the forearm, in the g frame
+    if (Qh) {
+      q3.copy(q2).invert().multiply(Qh);                                                 // the hand against the forearm: rel = twist * swing
+      q1.copy(q3).invert(); qTw.set(0, q1.y, 0, q1.w); if (qTw.lengthSq() < 1e-9) qTw.identity(); qTw.normalize().invert();
+      let tw = 2 * Math.atan2(qTw.y, qTw.w); tw = Math.atan2(Math.sin(tw), Math.cos(tw));
+      qSw.copy(qTw).invert().multiply(q3);                                               // the bend left for the wrist
+      qTw.setFromAxisAngle(Y, Math.max(-1.75, Math.min(1.75, tw)));                      // (the forearm turns only so far)
+      // the wrist bends within its range: back and forth (about its z) more than side to side (about its x)
+      const sg = qSw.w < 0 ? -1 : 1, sa = 2 * Math.acos(Math.min(1, Math.abs(qSw.w))), sn = Math.sqrt(Math.max(0, 1 - qSw.w * qSw.w));
+      let rx = sn > 1e-6 ? qSw.x / sn * sa * sg : 0, rz = sn > 1e-6 ? qSw.z / sn * sa * sg : 0; const k = Math.hypot(rx / .55, rz / 1.35); if (k > 1) { rx /= k; rz /= k; }
+      const ra = Math.hypot(rx, rz); if (ra > 1e-6) qSw.setFromAxisAngle(v3.set(rx / ra, 0, rz / ra), ra); else qSw.identity();
+      qE.multiply(qTw);
+      setJ('sh' + sx, qU); setJ('el' + sx, qE); setJ('wr' + sx, qSw);
+      return out.copy(qC).multiply(qU).multiply(qE).multiply(qSw);
+    }
+    e1.set(0, spec.twist || 0, -sx * (spec.droop || 0)); qSw.setFromEuler(e1);
+    setJ('sh' + sx, qU); setJ('el' + sx, qE); setJ('wr' + sx, qSw);
+    return out.copy(q2).multiply(qSw);
+  }
+  const shoulder = (s, out) => out.copy(s.a.sh.position).applyMatrix4(M2.multiplyMatrices(gInv, J.chest.matrixWorld));
+  // the body's solid parts a hand on its way between places goes round (not through)
+  const AVOID = J.vol.filter(x => x.grp === 'torso' || x.grp === 'head' || x.n === 'thigh' || x.n === 'thigh top');
+  const GROW = .02;   // (it keeps this far clear of the body on its way)
+  const pushOut = (vl, wp) => {   // how far a world point is inside a part grown by GROW (world units); v4 = the way out (world)
+    const q = v3.copy(wp).applyMatrix4(M2.copy(vl.o.matrixWorld).invert());
+    if (vl.kind === 'ell') { if (!vl.o.visible) return 0; const r0 = vl.r[0] + GROW, r1 = vl.r[1] + GROW, r2 = vl.r[2] + GROW, x = q.x - vl.c[0], y = q.y - vl.c[1], z = q.z - vl.c[2], k = Math.hypot(x / r0, y / r1, z / r2); if (k >= 1) return 0;
+      v4.set(x / r0 ** 2, y / r1 ** 2, z / r2 ** 2).transformDirection(vl.o.matrixWorld); return (1 - k) * Math.min(r0, r1, r2) * J.SC; }
+    let x = q.x - vl.pos[0], y = q.y - vl.pos[1], z = q.z - vl.pos[2]; if (vl.flip) { y = -y; z = -z; } const zs = z / (vl.sz || 1);
+    const P = vl._sorted ??= vl.prof.slice().sort((p, r) => p[1] - r[1]); if (y < P[0][1] || y > P[P.length - 1][1]) return 0;
+    let r = 0; for (let i = 1; i < P.length; i++) if (y <= P[i][1]) { r = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (y - P[i - 1][1]) / ((P[i][1] - P[i - 1][1]) || 1); break; }
+    r += GROW; const rr = Math.hypot(x, zs); if (rr >= r) return 0;
+    v4.set(x, 0, vl.flip ? -z : z); if (v4.lengthSq() < 1e-8) v4.set(0, 0, 1); v4.transformDirection(vl.o.matrixWorld); return (r - rr) * J.SC; };
+  // between the back and the front of the body (or across it) a hand goes round its side: if the way from where the hand
+  // is to where it is going passes through the torso, it heads first for a point beside the body (out from the side it
+  // is on), then on (the test is in the chest's own frame, so a bent body is gone round too)
+  const VIA_R = [.31, .25];   // (the torso's half-widths, side to side and front to back, with room for the hand)
+  function via(s, from, to, out) {
+    cM.multiplyMatrices(gInv, J.chest.matrixWorld); cMi.copy(cM).invert();
+    const a = v6.copy(from).applyMatrix4(cMi), b = v7.copy(to).applyMatrix4(cMi);
+    if (Math.max(a.y, b.y) < -.25 || Math.min(a.y, b.y) > .62) return null;
+    const k = VIA_R[0] / VIA_R[1], ax = a.x, az = a.z * k, bx = b.x, bz = b.z * k, dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz;
+    const u = L2 > 1e-9 ? Math.max(0, Math.min(1, -(ax * dx + az * dz) / L2)) : 0, cx = ax + dx * u, cz = az + dz * u;
+    if (a.z * b.z > 0 || Math.min(Math.abs(a.z), Math.abs(b.z)) < .04) return null;           // (only between the front and the back)
+    if (Math.hypot(cx, cz) > VIA_R[0] * .95 || Math.hypot(ax, az) < VIA_R[0] * .6) return null;   // (clear of it; or already deep inside: let it come out as it can)
+    const side = Math.abs(ax) > .03 ? Math.sign(ax) : s.a.sx, y = Math.max(-.2, Math.min(.55, (a.y + b.y) / 2));
+    return out.set(side * (VIA_R[0] + .03), y, (a.z + b.z) * .15).applyMatrix4(cM);
+  }
+  const L = {
+    S, HAND_AT,
+    begin() { S[1].spec = S[-1].spec = null; },
+    place(sx, spec) { S[sx].spec = spec; },
+    free(sx) { S[sx].spec = null; },
+    placed: sx => !!S[sx].spec,
+    // where the hand's chosen part should be this frame (s.goal, the g frame), that part in the hand's frame (s.off), the turn wanted
+    target(s) {
+      const sp = s.spec, sx = s.a.sx; frameM(sp.frame || 'g', M);
+      s.goal.set(sp.at[0], sp.at[1], sp.at[2]).applyMatrix4(M);
+      const by = typeof sp.by === 'string' ? HAND_AT[sp.by] || HAND_AT.wrist : sp.by || HAND_AT.wrist; s.off.set(by[0] * sx, by[1], by[2]);
+      if (!sp.palm && !sp.fingers) return null;
+      qG.setFromRotationMatrix(M);
+      const pm = sp.palm && V(...sp.palm).applyQuaternion(qG), fg = sp.fingers && V(...sp.fingers).applyQuaternion(qG);
+      return handQ(sx, pm, fg, s.Qw, s.Q);
+    },
+    solve(dt) {
+      J.g.updateMatrixWorld(true); gInv.copy(J.g.matrixWorld).invert();
+      for (const sx of [1, -1]) {
+        const s = S[sx];
+        if (!s.spec) { s.was = false; continue; }
+        if (!s.was) {   // taking over from a posed arm: from where the hand is now, at rest
+          s.a.hand.updateMatrixWorld(true); M.multiplyMatrices(gInv, s.a.hand.matrixWorld); s.P.setFromMatrixPosition(M); s.Q.setFromRotationMatrix(M);
+          s.Pv.set(0, 0, 0); s.w0.set(0, 0, 0); s.rv = 0; s.r = s.P.distanceTo(shoulder(s, v1)); s.was = true;
+          // the elbow: where it points now (out from the line shoulder to wrist), and the upper arm's forward as it is
+          cM.multiplyMatrices(gInv, J.chest.matrixWorld); cMi.copy(cM).invert(); s.a.el.updateMatrixWorld(true);
+          const e = v2.setFromMatrixPosition(M.multiplyMatrices(gInv, s.a.el.matrixWorld)).applyMatrix4(cMi).sub(s.a.sh.position), wv = v3.copy(s.P).applyMatrix4(cMi).sub(s.a.sh.position).normalize();
+          s.pole.copy(e).addScaledVector(wv, -e.dot(wv)); if (s.pole.lengthSq() < 1e-6) s.pole.set(0, -1, 0); s.pole.normalize(); s.poleV.set(0, 0, 0);
+          s.bz.set(0, 0, 1).applyQuaternion(q1.setFromRotationMatrix(M.multiplyMatrices(cMi, M2.multiplyMatrices(gInv, s.a.sh.matrixWorld)))); }
+        const Q = L.target(s), w = s.spec.rate || 18, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+        { const pl = s.spec.pole || [.7, -.4, -1], pw = v1.set(sx * pl[0], pl[1], pl[2]).normalize();   // the elbow's way, eased (a new pole never snaps the arm round)
+          if (s.spec.snap) s.pole.copy(pw); else for (let i = 0; i < n; i++) { v2.copy(pw).sub(s.pole).multiplyScalar(w * w).addScaledVector(s.poleV, -2 * w); s.poleV.addScaledVector(v2, h); s.pole.addScaledVector(s.poleV, h); }
+          if (s.pole.lengthSq() < 1e-6) s.pole.copy(pw); }
+        // the turn first (it decides where the wrist must be for the chosen part to be on its mark)
+        if (Q) { if (s.spec.snap) s.Q.copy(Q); else for (let i = 0; i < n; i++) {
+            q1.copy(Q).multiply(q2.copy(s.Q).invert()); if (q1.w < 0) q1.set(-q1.x, -q1.y, -q1.z, -q1.w);
+            const an = 2 * Math.acos(Math.min(1, q1.w)), sn = Math.sqrt(Math.max(0, 1 - q1.w * q1.w));
+            if (sn > 1e-6) v1.set(q1.x / sn * an, q1.y / sn * an, q1.z / sn * an); else v1.set(0, 0, 0);
+            s.w0.addScaledVector(v1, w * w * h).addScaledVector(s.w0, -2 * w * h);
+            const wl = s.w0.length() * h; if (wl > 1e-9) { q1.setFromAxisAngle(v2.copy(s.w0).normalize(), wl); s.Q.premultiply(q1).normalize(); } } }
+        // where the wrist should be; then on its way there: a spring for the point and its own for the distance from the
+        // shoulder (so it swings round the shoulder in an arc instead of cutting in close to it)
+        const Wf = s.W.copy(s.off).applyQuaternion(s.Q).negate().add(s.goal), Wt = s.spec.snap ? Wf : via(s, s.P, Wf, s.V ??= V(0, 0, 0)) || Wf, Sh = shoulder(s, V(0, 0, 0)), rt = Wt.distanceTo(Sh);
+        if (s.spec.snap) { s.P.copy(Wt); s.Pv.set(0, 0, 0); s.r = rt; s.rv = 0; }
+        else for (let i = 0; i < n; i++) { v1.copy(Wt).sub(s.P).multiplyScalar(w * w).addScaledVector(s.Pv, -2 * w); s.Pv.addScaledVector(v1, h); s.P.addScaledVector(s.Pv, h);
+          s.rv += (w * w * (rt - s.r) - 2 * w * s.rv) * h; s.r += s.rv * h; }
+        const P = V(0, 0, 0).copy(s.P).sub(Sh), far = s.P.distanceTo(Wf);
+        if (P.lengthSq() > 1e-8) P.setLength(Math.max(.06, s.r * Math.min(1, far / .04) + P.length() * (1 - Math.min(1, far / .04)))).add(Sh); else P.copy(s.P);   // (the arc fades out as it arrives)
+        const k = Math.min(1, Math.max(0, (far - .01) / .07));
+        if (k > 0) {   // on its way: round the body, not through it (the palm's middle kept clear of every solid part; less so as it arrives)
+          for (let it = 0; it < 2; it++) { const pw = v5.set(HAND_AT.palm[0] * sx, HAND_AT.palm[1], HAND_AT.palm[2]).applyQuaternion(s.Q).add(P).applyMatrix4(J.g.matrixWorld);
+            for (const vl of AVOID) { const dd = pushOut(vl, pw); if (dd > 0 && dd < .05) P.addScaledVector(v4.transformDirection(gInv), dd / J.SC * k); } } }   // (deeper in, it is crossing: via() takes it round)
+        // solve; then once more with the hand's turn as the wrist could make it (a clamped wrist moves the chosen part)
+        let made = solve(s, P, Q ? s.Q : null, s.spec, q3);
+        if (Q && s.off.lengthSq() > 0) { v1.copy(s.off).applyQuaternion(made).sub(v2.copy(s.off).applyQuaternion(s.Q)); if (v1.lengthSq() > 1e-8) { P.sub(v1); made = solve(s, P, s.Q, s.spec, q3); } }
+        // what is left over (the bones' small offsets, the chest's breathing) taken off, and solved once more
+        const want = v8.copy(s.off).applyQuaternion(made).add(P);
+        s.a.sh.updateMatrixWorld(true); const got = v6.copy(s.off).applyMatrix4(M.multiplyMatrices(gInv, s.a.hand.matrixWorld));
+        if (got.distanceToSquared(want) > 1e-6) { P.add(v7.copy(want).sub(got)); made = solve(s, P, Q ? s.Q : null, s.spec, q3); }
+        if (!Q) s.Q.copy(made);
+      }
+      J.g.updateMatrixWorld(true);
+    },
+  };
+  return L;
 }
 // The long cap point, hanging by itself: a chain of points that falls under its own weight and trails
 // behind every move (pinned at the crown, rising a little first). Drawn as tapered pieces between the
