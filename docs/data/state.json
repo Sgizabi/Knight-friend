@@ -74,15 +74,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-28T20:00:27+00:00",
+    "applied_until": "2026-11-28T20:30:25+00:00",
     "live_thought": {
-      "text": "The fire crackles, stone stays cold, I keep writing.",
-      "time": "2026-11-28T20:00:27+00:00"
+      "text": "Stone warm, fire crackles, I stare.",
+      "time": "2026-11-28T20:30:25+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-28T20:00:27+00:00",
+    "since": "2026-11-28T20:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +90,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.4,
+    "warmth": 85.0,
+    "inspiration": 30.7,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 69.5,
     "warmth": 84.6,
     "inspiration": 30.7,
     "spirit": 79.1
   },
-  "needs_prev": {
-    "rest": 70.7,
-    "warmth": 87.4,
-    "inspiration": 30.7,
-    "spirit": 79.9
-  },
-  "needs_at": "2026-11-28T20:00:27+00:00",
+  "needs_at": "2026-11-28T20:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2336,7 +2336,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T20:00:27+00:00",
+    "updated": "2026-11-28T20:30:25+00:00",
     "seen_until": "2026-11-28T18:55:29+00:00"
   },
   "gifts": [],
@@ -2563,5 +2563,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T20:00:27+00:00"
+  "exported": "2026-11-28T20:30:25+00:00"
 }
