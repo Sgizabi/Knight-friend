@@ -91,12 +91,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-11-28T22:30:24+00:00",
+    "awake": true,
+    "since": "2026-11-28T23:00:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -106,12 +106,12 @@
     "spirit": 75.7
   },
   "needs_prev": {
-    "rest": 66.9,
-    "warmth": 87.0,
-    "inspiration": 42.7,
-    "spirit": 76.3
+    "rest": 72.9,
+    "warmth": 86.0,
+    "inspiration": 44.1,
+    "spirit": 75.7
   },
-  "needs_at": "2026-11-28T22:30:24+00:00",
+  "needs_at": "2026-11-28T23:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2362,12 +2362,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-11-27T15:17:25+00:00",
-        "end": "2026-11-27T20:39:47+00:00",
-        "kind": "cloudy",
-        "intensity": 0.87
-      },
-      {
         "start": "2026-11-27T20:39:47+00:00",
         "end": "2026-11-28T01:00:40+00:00",
         "kind": "cloudy",
@@ -2514,15 +2508,6 @@
   },
   "animals": [
     {
-      "start": "2026-11-28T22:00:00+00:00",
-      "end": "2026-11-28T23:00:00+00:00",
-      "kinds": [
-        "hares",
-        "bats",
-        "fish"
-      ]
-    },
-    {
       "start": "2026-11-28T23:00:00+00:00",
       "end": "2026-11-29T00:00:00+00:00",
       "kinds": []
@@ -2558,6 +2543,13 @@
       "kinds": [
         "fox"
       ]
+    },
+    {
+      "start": "2026-11-29T06:00:00+00:00",
+      "end": "2026-11-29T07:00:00+00:00",
+      "kinds": [
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2565,5 +2557,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T22:30:24+00:00"
+  "exported": "2026-11-28T23:00:31+00:00"
 }
