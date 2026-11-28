@@ -73,11 +73,16 @@
           "still counting shards in my pocket"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-11-28T19:30:25+00:00",
+    "live_thought": {
+      "text": "Damp logs smell of rain, stone watches.",
+      "time": "2026-11-28T19:30:25+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-28T19:01:38+00:00",
+    "since": "2026-11-28T19:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +90,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.7,
+    "warmth": 87.4,
+    "inspiration": 30.7,
+    "spirit": 79.9
+  },
+  "needs_prev": {
     "rest": 72.5,
     "warmth": 87.4,
     "inspiration": 30.7,
     "spirit": 80.6
   },
-  "needs_prev": {
-    "rest": 77.8,
-    "warmth": 85.4,
-    "inspiration": 42.7,
-    "spirit": 76.5
-  },
-  "needs_at": "2026-11-28T19:01:38+00:00",
+  "needs_at": "2026-11-28T19:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2331,7 +2336,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T19:01:38+00:00",
+    "updated": "2026-11-28T19:30:25+00:00",
     "seen_until": "2026-11-28T18:55:29+00:00"
   },
   "gifts": [],
@@ -2562,5 +2567,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T19:01:38+00:00"
+  "exported": "2026-11-28T19:30:26+00:00"
 }
