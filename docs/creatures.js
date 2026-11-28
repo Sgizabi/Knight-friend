@@ -6505,38 +6505,57 @@ const BEASTS = {
   // ================================================================ SMALL LIFE (the animals: brain/animals.py says who is about)
   jester: {
     name: 'The jester', hour: 15,
-    blurb: 'A trickster in saffron-and-teal motley with bells on every point, a white mask with closed, smiling eyes and a grin that never changes, and nothing behind the mask but a slow swirl of stars. It knows it is being watched, and it plays to you: click it for a trick. When it turns hostile its bells go silent first: they freeze mid-swing and dull, it stops moving, and it turns its grin aside. Under it is another face, with no mouth, and stars through its eyes.',
+    blurb: 'A trickster in saffron-and-teal motley with bells on every point, a white mask with closed, smiling eyes and a grin that never changes, and nothing behind the mask but a slow swirl of stars. Its face never moves, so it acts with its whole body: quick into a pose, a held beat, then the next. It knows it is being watched and it plays to you (click it for a trick); between shows it rests on the wall, lounges in the grass or leans and watches. When it turns hostile its bells go silent first: they freeze mid-swing and dull, it stops moving, and it turns its grin aside. Under it is another face, with no mouth, and stars through its eyes.',
     variants: [['friendly', 'friendly'], ['cheeky', 'cheeky'], ['hostile', 'hostile (bells silent)']],
     triggers: [['trick', 'a trick (or click it)'], ['spin', 'spark spin'], ['flip', 'mask flip'], ['juggle', 'juggling'], ['bow', 'a deep bow'], ['jingle', 'bell jingle'],
-               ['flower', 'paper flower'], ['maskoff', 'mask off'], ['marionette', 'the marionette'], ['cartwheel', 'cartwheels'], ['comeback', 'back into view'],
-               ['sulk', 'sulk (ignored)'], ['knock', 'knock on the glass'], ['spotlight', 'spotlight on Rooken'], ['aside', 'an aside'], ['cheese', 'say cheese'],
+               ['flower', 'paper flower'], ['maskoff', 'mask off'], ['marionette', 'the marionette'], ['cartwheel', 'cartwheels'], ['backflip', 'backflip'], ['handstand', 'handstand walk'],
+               ['sneak', 'tiptoe sneak'], ['creep', 'sneak up on Rooken'], ['copy', 'copy Rooken'], ['wallsit', 'rest: sit on the wall'], ['lounge', 'rest: lounge'], ['lean', 'rest: lean on the wall'],
+               ['tilt', 'act: head tilts'], ['peek', 'act: peek through fingers'], ['whome', 'act: who, me?'], ['shrug', 'act: shrug'],
+               ['comeback', 'back into view'], ['sulk', 'sulk (ignored)'], ['knock', 'knock on the glass'], ['spotlight', 'spotlight on Rooken'], ['aside', 'an aside'], ['cheese', 'say cheese (the camera)'],
                ['hide', 'hide (fly close to catch it)'], ['fog', 'write in the fog'], ['turn', 'turn hostile / back']],
     view: [[-4.4, 2.2, 12.4], [-8.6, 1.25, 6.4]],
     knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'a jester, juggling outside the wall' },
     build(root) {
-      const ap = root.userData.appearance || {}, mood0 = ap.variant?.kind || 'friendly';
+      const ap = root.userData.appearance || {}, mood0 = ap.variant?.kind || 'friendly', LIVE = !!ap.id;
       const J = jesterBody(root, root), { g, pv, R, arms, legs, hips, head, mask, maskHinge, grin, grinHinge, glints, vortex, motes, bells, brass, H } = J;
       const cap = capRope(root, J.crown, 7, .105, J.motley, brass, J.slit); bells.push(cap.bell);
-      const conf = jestFx(root, 180, .075, false), sparks = jestFx(root, 140, .06, true), mar = marionette(root);
-      const DULL = new T.Color(JEST.dull), BR = new T.Color(JEST.brass), tmp = V(), tmp2 = V(), tmp3 = V(), rc = new T.Raycaster();
-      const HOME = [-8.6, 6.5], CONF = [JEST.saffron, JEST.teal, '#f4efe2', '#c9a24a'];
+      const ribbons = jestRibbons(root, [[1, JEST.teal], [1, '#ddd2b8'], [-1, JEST.saffron], [-1, '#ddd2b8']].map(([sx, color], i) => ({ at: arms.find(a => a.sx === sx).el,
+        off: [sx * (i % 2 ? -.018 : .026), -.172, i % 2 ? -.03 : .03], n: 6, len: i % 2 ? .044 : .038, w: .024, color })));
+      const conf = jestFx(root, 240, .075, false), sparks = jestFx(root, 180, .06, true), mar = marionette(root), gag = jestCamGag(root);
+      const DULL = new T.Color(JEST.dull), BR = new T.Color(JEST.brass), tmp = V(), tmp2 = V(), tmp3 = V(), tmp4 = V(), rc = new T.Raycaster(), Q = new T.Quaternion();
+      const HOME = [-8.6, 6.5], CONF = [JEST.saffron, JEST.teal, '#f4efe2', '#c9a24a', '#b8402e'];
+      const WALL = { top: .885, face: 4.6, seat: 4.4 }, SEATS = [-10.6, -7.1, -11.6, -6.4, -12.4];   // (the south wall, outside; its low stretch at x -9..-8.4 is left alone)
       const balls = ['#e8a838', '#3fb3b0', '#f6f1e6'].map(c => { const m = P(J.body, A.ico(.045, 1), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .35, flatShading: true }), [0, 0, 0], { jitter: 0 }); m.visible = false; return m; });
       const flower = G(arms[0].hand, [0, -.1, .03]); flower.visible = false;
       bone(flower, [0, 0, 0], [0, -.18, .05], .006, .005, A.mat('#3e6a32', 0, .8), 4, 0);
       for (let i = 0; i < 6; i++) P(flower, new T.ConeGeometry(.03, .06, 3), A.mat(i % 2 ? '#e8d6c0' : '#d4574a', 0, .7, { side: T.DoubleSide }), [Math.cos(i) * .022, -.2, .055 + Math.sin(i) * .022], { rot: [Math.PI, 0, i], jitter: 0 });
-      // ---- the screen it plays to: a layer over the page for its words, the ripples of its knocking, a camera flash
-      if (!document.getElementById('jest-css')) { const css = document.createElement('style'); css.id = 'jest-css'; css.textContent = `.jest-lay{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
-.jest-say{position:absolute;max-width:min(250px,70vw);padding:7px 11px;background:#f3ead6;color:#2a1e12;border-radius:13px;font:italic 17px/1.25 Georgia,serif;transform:translate(-50%,-100%);box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:0;transition:opacity .35s}
-.jest-say:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#f3ead6;border-bottom:0}
-.jest-say.eerie{background:#121418;color:#cfc8b8}.jest-say.eerie:after{border-top-color:#121418}
-.jest-ring{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(235,245,255,.85);box-shadow:0 0 8px rgba(200,230,255,.7),inset 0 0 8px rgba(200,230,255,.55);animation:jestRing 1s ease-out forwards}
-@keyframes jestRing{from{transform:scale(.15);opacity:1}to{transform:scale(5.5);opacity:0}}
-.jest-flash{position:absolute;inset:0;background:#fffdf6;opacity:0;transition:opacity .6s ease-out}`; document.head.append(css); }
+      // ---- the screen it plays to: a layer over the page for its asides (inked on a scrap of parchment), the ripples of its
+      // knocking on the glass, the flash of its camera
+      if (!document.getElementById('jest-css')) { const css = document.createElement('style'); css.id = 'jest-css';
+        const fib = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23f)' opacity='.55'/></svg>`)}")`;
+        css.textContent = `.jest-lay{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.jest-say{position:absolute;transform:translate(-50%,-100%) rotate(var(--r,0deg)) scale(var(--s,1));transform-origin:50% 100%;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.jest-paper{padding:10px 14px 11px;background:${fib},radial-gradient(ellipse at 40% 35%,#f6ecd2 0%,#ecdcb4 60%,#d9c08c 100%);clip-path:var(--clip)}
+.jest-say.eerie .jest-paper{background:${fib},radial-gradient(ellipse at 40% 35%,#26221e 0%,#191614 70%,#0e0c0b 100%)}
+.jest-say canvas{display:block}
+.jest-ring{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.12);opacity:1;backdrop-filter:blur(2.6px) brightness(1.45) contrast(1.12) saturate(1.15);-webkit-backdrop-filter:blur(2.6px) brightness(1.45) contrast(1.12) saturate(1.15);
+  -webkit-mask:radial-gradient(circle,transparent 46%,#000 56%,#000 68%,transparent 79%);mask:radial-gradient(circle,transparent 46%,#000 56%,#000 68%,transparent 79%);
+  background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 45%,rgba(0,0,0,.22));animation:jestRing 1.25s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes jestRing{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.jest-smudge{position:absolute;width:30px;height:22px;transform:translate(-50%,-50%) rotate(-20deg);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.12) 0%,rgba(255,255,255,.05) 55%,transparent 72%);
+  backdrop-filter:blur(.8px);-webkit-backdrop-filter:blur(.8px);transition:opacity 5s ease-in}
+.jest-flash{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:30}`; document.head.append(css); }
       const lay = document.createElement('div'); lay.className = 'jest-lay'; document.body.append(lay);
-      const sayEl = document.createElement('div'); sayEl.className = 'jest-say'; lay.append(sayEl);
-      const flash = document.createElement('div'); flash.className = 'jest-flash'; lay.append(flash);
+      const sayEl = document.createElement('div'); sayEl.className = 'jest-say'; const paper = document.createElement('div'); paper.className = 'jest-paper'; const ink = document.createElement('canvas');
+      paper.append(ink); sayEl.append(paper); lay.append(sayEl);
+      const flash = document.createElement('div'); flash.className = 'jest-flash'; document.body.append(flash);   // (over everything, the page's panels too: it is a flash)
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(pointer: coarse)').matches || innerWidth < 640;
       const cv = document.querySelector('canvas');
+      // ---- what this viewer has already been shown at this visit (the gags come once, or a few times, per visit per viewer;
+      // kept in this browser only). The preview counts only while the page is open.
+      const memKey = 'jest:' + (ap.id || 'preview'), mem = (() => { if (!LIVE) return {}; try { return JSON.parse(localStorage.getItem(memKey)) || {}; } catch { return {}; } })();
+      const CAPS = { cheese: 1, knock: 1, spotlight: 1, fog: 1, hide: 1, sulk: 1, creep: 2, copy: 2, aside: 4, marionette: 2 };
+      const mayDo = n => (mem[n] || 0) < (CAPS[n] ?? 99) * (LIVE || n === 'cheese' ? 1 : 3), spend = n => { mem[n] = (mem[n] || 0) + 1; if (LIVE) try { localStorage.setItem(memKey, JSON.stringify(mem)); } catch { } };
       // the mouse (computers only): where it points; a click (not a drag) on the jester asks for a trick
       const ptr = { x: 0, y: 0, at: -1e9 }; let down = null;
       const toPtr = e => { const r = cv.getBoundingClientRect(); ptr.x = (e.clientX - r.left) / r.width * 2 - 1; ptr.y = -(e.clientY - r.top) / r.height * 2 + 1; };
@@ -6544,15 +6563,27 @@ const BEASTS = {
       const onDown = e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; };
       const onUp = e => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7 && performance.now() - down.t < 450) { toPtr(e); if (hit() < .3) st.clicked = true; } down = null; };
       addEventListener('pointermove', onMove); cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointerup', onUp);
-      // how near the pointer's ray passes to its body (a line from its feet to the top of its head)
-      const hit = () => { rc.setFromCamera(ptr, A.camera); const o = rc.ray.origin, d = rc.ray.direction; let best = 9;
+      const hit = () => { rc.setFromCamera(ptr, A.camera); const o = rc.ray.origin, d = rc.ray.direction; let best = 9;   // how near the pointer's ray passes to its body
         g.getWorldPosition(tmp); for (let i = 0; i <= 8; i++) { tmp2.set(tmp.x, tmp.y + (.15 + i * .24) * J.SC * (st.crouch ? .55 : 1), tmp.z).sub(o); const along = tmp2.dot(d); if (along > 0) best = Math.min(best, tmp2.addScaledVector(d, -along).length()); } return best; };
-      const fogPlane = new T.Mesh(new T.PlaneGeometry(1.1, .55), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }));
-      const fogCv = document.createElement('canvas'); fogCv.width = 512; fogCv.height = 256; const fogTex = new T.CanvasTexture(fogCv); fogPlane.material.map = fogTex; fogPlane.visible = false; root.add(fogPlane);
+      // ---- writing in the mist: a patch of fog on a pane in the air before it, wiped clear where its finger goes (a soft,
+      // uneven fingertip), beads of water gathering and running down from the letters, and the mist slowly closing over them
+      const fogPlane = new T.Mesh(new T.PlaneGeometry(1.1, .55), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, fog: false }));
+      const fogCv = document.createElement('canvas'); fogCv.width = 512; fogCv.height = 256; const fctx = fogCv.getContext('2d'), fogTex = new T.CanvasTexture(fogCv); fogPlane.material.map = fogTex; fogPlane.visible = false; root.add(fogPlane);
+      const mistBase = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+        x.save(); x.translate(256, 128); x.scale(1, .5); const gr = x.createRadialGradient(0, 0, 20, 0, 0, 252);   // (a soft oval of mist, fading out well before the pane's edges)
+        gr.addColorStop(0, 'rgba(236,242,246,.82)'); gr.addColorStop(.6, 'rgba(230,238,243,.62)'); gr.addColorStop(1, 'rgba(230,238,243,0)'); x.fillStyle = gr; x.fillRect(-256, -256, 512, 512); x.restore();
+        x.globalCompositeOperation = 'source-atop';
+        for (let i = 0; i < 2600; i++) { const r = Math.random() * 1.6 + .3; x.fillStyle = `rgba(255,255,255,${Math.random() * .3})`; x.beginPath(); x.arc(Math.random() * 512, Math.random() * 256, r, 0, 6.3); x.fill(); }   // fine droplets, on the mist only
+        x.globalCompositeOperation = 'source-over';
+        return c; })();
+      // ---- the spotlight: a beam of light down on Rooken, a bright pool round his feet, and dust turning in the beam
       const beam = new T.Mesh(new T.ConeGeometry(1.05, 6.5, 28, 1, true), new T.MeshBasicMaterial({ color: '#fff0c4', transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, fog: false,
         alphaMap: canvasTex(4, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#000'); gr.addColorStop(.25, '#444'); gr.addColorStop(1, '#fff'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }) }));
       const pool = new T.Mesh(new T.CircleGeometry(1.15, 32), new T.MeshBasicMaterial({ map: puff(), color: '#fff3cf', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending }));
-      pool.rotation.x = -Math.PI / 2; beam.visible = pool.visible = false; root.add(beam, pool);
+      const poolW = new T.Mesh(new T.CircleGeometry(1.05, 32), new T.MeshBasicMaterial({ map: puff(), color: '#fff8e6', transparent: true, opacity: 0, depthWrite: false }));   // (a plain, unlit pool too: it shows by day)
+      const dust = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(90 * 3), 3)), new T.PointsMaterial({ size: .035, map: puff(), color: '#fff4d6', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+      const motesAt = Array.from({ length: 90 }, () => [Math.random(), Math.random() * 6.283, Math.random(), .3 + Math.random() * .7]); dust.frustumCulled = false;
+      pool.rotation.x = poolW.rotation.x = -Math.PI / 2; beam.visible = pool.visible = poolW.visible = dust.visible = false; root.add(beam, pool, poolW, dust);
       // what it says, to you (on your screen only): playful when friendly, cheeky when cheeky, quiet and wrong when hostile.
       // It only knows what your own screen knows (a small screen, your clock, how long you have watched); nothing is sent anywhere.
       const lines = () => { const hr = new Date().getHours(), late = hr < 5, morn = hr >= 5 && hr < 11, eve = hr >= 18, long = st.watched > 150, hos = st.mood > .5, ch = st.cheeky;
@@ -6566,61 +6597,390 @@ const BEASTS = {
         if (heardNow(10)) L.push(ch ? 'Who knocked? Bold.' : 'A visitor! How exciting.');
         if (!phone && performance.now() - ptr.at < 4000) L.push(ch ? 'That little arrow of yours is very nosy.' : 'I see your little arrow.');
         return L; };
-      const say = (text, secs = 4.5) => { st.say = { text, until: performance.now() + secs * 1000 }; sayEl.textContent = text; sayEl.classList.toggle('eerie', st.mood > .5); };
+      // its words, inked by hand on a scrap of parchment: each letter set down a little crooked, the ink a little uneven, written
+      // out quickly letter by letter as you watch
+      const say = (text, secs = 4.5) => {
+        const eerie = st.mood > .5, dpr = Math.min(2, devicePixelRatio || 1), fs = phone ? 18 : 21, maxW = phone ? 200 : 236, c = ink.getContext('2d');
+        c.font = `italic 600 ${fs}px 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif`;
+        const words = text.split(' '), rows = []; let row = '';
+        for (const w of words) { const tryRow = row ? row + ' ' + w : w; if (c.measureText(tryRow).width > maxW && row) { rows.push(row); row = w; } else row = tryRow; } rows.push(row);
+        const W_ = Math.ceil(Math.max(...rows.map(r => c.measureText(r).width))) + 6, H_ = rows.length * fs * 1.22 + 4;
+        ink.width = W_ * dpr; ink.height = H_ * dpr; ink.style.width = W_ + 'px'; ink.style.height = H_ + 'px';
+        const glyphs = []; rows.forEach((r, ri) => { let x = 3; c.font = `italic 600 ${fs}px 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif`;
+          for (const ch of r) { glyphs.push({ ch, x, y: fs * (ri + 1) * 1.22 - fs * .22, s: nz(glyphs.length * 7.7 + text.length) }); x += c.measureText(ch).width; } });
+        const pts = []; for (let i = 0; i < 18; i++) { const a = i / 18, side = Math.floor(a * 4), u = a * 4 - side, j = () => (Math.random() * 2.2).toFixed(1) + 'px';
+          pts.push(side === 0 ? `calc(${u * 100}%) ${j()}` : side === 1 ? `calc(100% - ${j()}) ${u * 100}%` : side === 2 ? `${(1 - u) * 100}% calc(100% - ${j()})` : `${j()} ${(1 - u) * 100}%`); }
+        paper.style.setProperty('--clip', `polygon(${pts.join(',')})`); sayEl.style.setProperty('--r', ((Math.random() - .5) * 5).toFixed(1) + 'deg');
+        st.say = { text, until: performance.now() + secs * 1000, t0: performance.now(), glyphs, fs, dpr, shown: -1, eerie }; sayEl.classList.toggle('eerie', eerie); };
+      const inkTick = () => { const s = st.say; if (!s) return; const n = Math.min(s.glyphs.length, Math.floor((performance.now() - s.t0) / 26)); if (n === s.shown) return; s.shown = n;
+        const c = ink.getContext('2d'); c.setTransform(s.dpr, 0, 0, s.dpr, 0, 0); c.clearRect(0, 0, ink.width, ink.height); c.font = `italic 600 ${s.fs}px 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif`;
+        for (let i = 0; i < n; i++) { const G_ = s.glyphs[i], k = G_.s;
+          c.save(); c.translate(G_.x, G_.y + (k - .5) * 1.6); c.rotate((k - .5) * .09);
+          c.fillStyle = s.eerie ? `rgba(214,206,190,${.25 + k * .1})` : `rgba(43,26,12,${.22 + k * .1})`; c.fillText(G_.ch, .5, .4);         // the ink bleeding a little
+          c.fillStyle = s.eerie ? `rgba(222,214,198,${.8 + k * .2})` : `rgba(38,22,10,${.8 + k * .2})`; c.fillText(G_.ch, 0, 0); c.restore(); } };
       const sayAny = () => { const L = lines(); let s; do s = L[Math.floor(Math.random() * L.length)]; while (L.length > 1 && s === st.lastLine); st.lastLine = s; say(s); };
-      const ring = (wp, big) => { const p = tmp3.copy(wp).project(A.camera); if (p.z > 1) return; const r = document.createElement('div'); r.className = 'jest-ring';
-        r.style.left = (p.x * .5 + .5) * innerWidth + 'px'; r.style.top = (-p.y * .5 + .5) * innerHeight + 'px'; if (!big) r.style.width = r.style.height = '26px'; lay.append(r); setTimeout(() => r.remove(), 1100);
-        if (big && !calm) { let k = 0; const sh = () => { cv.style.transform = k < 5 ? `translate(${(Math.random() - .5) * 6}px,${(Math.random() - .5) * 4}px)` : ''; if (k++ < 5) requestAnimationFrame(sh); }; sh(); } };
-      const camFlash = () => { flash.style.transition = 'none'; flash.style.opacity = calm ? .35 : .85; requestAnimationFrame(() => requestAnimationFrame(() => { flash.style.transition = ''; flash.style.opacity = 0; })); };
-      this.exit = () => { removeEventListener('pointermove', onMove); cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); lay.remove(); cv.style.transform = ''; mar.remove(); };
+      // a knock on the glass: a ring that bends what is behind it as it spreads, and a faint smudge where the knuckle touched
+      const ring = (wp, big) => { const p = tmp3.copy(wp).project(A.camera); if (p.z > 1) return; const x = (p.x * .5 + .5) * innerWidth, y = (-p.y * .5 + .5) * innerHeight, sz = big ? 260 : 120;
+        const r = document.createElement('div'); r.className = 'jest-ring'; Object.assign(r.style, { left: x + 'px', top: y + 'px', width: sz + 'px', height: sz + 'px' }); lay.append(r); setTimeout(() => r.remove(), 1300);
+        if (big) { const s = document.createElement('div'); s.className = 'jest-smudge'; Object.assign(s.style, { left: x + (Math.random() - .5) * 8 + 'px', top: y + (Math.random() - .5) * 8 + 'px' }); lay.append(s);
+          requestAnimationFrame(() => requestAnimationFrame(() => s.style.opacity = 0)); setTimeout(() => s.remove(), 5200); }
+        if (big && !calm) { let k = 0; const sh = () => { cv.style.transform = k < 5 ? `translate(${(Math.random() - .5) * 5}px,${(Math.random() - .5) * 3}px)` : ''; if (k++ < 5) requestAnimationFrame(sh); }; sh(); } };
+      // the camera's flash: from the pan outward over the whole screen, then fading
+      const flashFrom = wp => { const p = tmp3.copy(wp).project(A.camera); st.flash = { t0: performance.now(), x: (p.x * .5 + .5) * 100, y: (-p.y * .5 + .5) * 100 }; };
+      const flashTick = () => { const f = st.flash; if (!f) return; const u = (performance.now() - f.t0) / 1000; if (u > 1.2) { flash.style.opacity = 0; st.flash = null; return; }
+        const r = 6 + Math.min(1, u / .14) * 160, o = (u < .14 ? 1 : Math.max(0, 1 - (u - .14) / 1.0) ** 1.6) * (calm ? .4 : .92);
+        flash.style.background = `radial-gradient(circle at ${f.x}% ${f.y}%, #fffef6 0%, rgba(255,252,238,.96) ${r * .35}%, rgba(255,248,226,${u < .14 ? .7 : .85}) ${r * .7}%, rgba(255,246,220,0) ${r}%)`; flash.style.opacity = o; };
+      this.exit = () => { removeEventListener('pointermove', onMove); cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); lay.remove(); flash.remove(); cv.style.transform = ''; mar.remove(); };
       // ---- where it may stand: outside the walls, on open ground (not in the keep, not in the courtyard)
       const ok = (x, z) => !KEEP_OUT.some(([x0, x1, z0, z1]) => x > x0 - .4 && x < x1 + .4 && z > z0 - .4 && z < z1 + .4) && !inSolid(x, .5, z, .5) && Math.abs(x) < 60 && Math.abs(z) < 55;
-      const clearPath = (x0, z0, x1, z1) => { for (let i = 1; i <= 12; i++) if (!ok(x0 + (x1 - x0) * i / 12, z0 + (z1 - z0) * i / 12)) return false; return true; };
+      const clearPath = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0); for (let i = 1; i <= 12; i++) if (L * i / 12 > .9 && !ok(x0 + (x1 - x0) * i / 12, z0 + (z1 - z0) * i / 12)) return false; return true; };   // (the first steps are free: it can always walk out of where it is)
       const camFwd = () => { A.camera.getWorldDirection(tmp2); tmp2.y = 0; return tmp2.normalize(); };
       const st = { x: HOME[0], z: HOME[1], yaw: 0, ph: 0, act: null, mood: mood0 === 'hostile' ? 1 : 0, want: mood0 === 'hostile' ? 1 : 0, cheeky: mood0 === 'cheeky',
-                   target: null, next: 2, auto: 12, home: [...HOME], clicks: [], bored: -99, watched: 0, still: 0, camP: V(), camQ: new T.Quaternion(), cheeseAt: -99, duckAt: -99,
-                   away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1 };
+                   target: null, next: 2, auto: LIVE ? 40 + Math.random() * 60 : 9, rest: LIVE ? 25 : 30, home: [...HOME], clicks: [], bored: -99, watched: 0, still: 0, camP: V(), camQ: new T.Quaternion(), duckAt: -99,
+                   away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1, last: '', flash: null };
       root.userData.hint = 'outside the south wall';
       root.userData.trigger = name => { st.trig = name; };   // (the preview's Trigger menu)
-      // ---- the acts. start(name) begins one; each poses the body over its usual walking and standing.
+      root.userData.jest = { st, ACTS: null, quiet(v = true) { st.noAuto = v; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
+      // ---- posing. Its joints move quickly and settle cleanly into each pose (no springy overshoot: that is the stranger's), and
+      // its acts are built pose to pose: a quick move into a clear pose, a held beat, the next. beat() says which pose is now.
+      const W = (n, x = 0, y = 0, z = 0) => R.want(n, x, y, z);
+      const leg = (sx, th, kn, an, to = 0, thz = sx * .05, thy = 0) => { W('th' + sx, th, thy, thz); W('kn' + sx, kn); W('an' + sx, an); W('to' + sx, to); };
+      const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); };
+      const beat = (at, marks) => { let i = -1; for (const m of marks) if (at >= m) i++; return i; };
       const env = (at, dur, a = .35, b = .35) => smooth(0, a, at) * (1 - smooth(dur - b, dur, at));
       const LOCAL = (w, out) => g.worldToLocal(out.copy(w));
       const reach = (sx, w) => reachFolk(J, sx, LOCAL(w, tmp3).toArray());
+      const reachL = (sx, p, pole) => pole ? reachPole(J, sx, p, pole) : reachFolk(J, sx, p);
       const reachFace = (sx, w) => reachPole(J, sx, LOCAL(w, tmp3).toArray(), [.55, -.8, .3]);   // (elbow down and a little forward)
+      const camLocal = (d, y) => { LOCAL(A.camera.position, tmp4); tmp4.y = 0; tmp4.setLength(d); return [tmp4.x, y, tmp4.z]; };   // a point toward the viewer, d out from its feet, y up
+      const HP = V(0, H, 0), HPv = V(), HPw = V(0, H, 0);                                     // where its hips want to be (they spring there too)
       const pop = to => { g.getWorldPosition(tmp); tmp.y += 1; conf.burst(tmp, 46, CONF, 2.4, 1.8); st.gone = .45; st.popTo = to; };
-      const TRICKS = { friendly: ['spin', 'juggle', 'bow', 'jingle', 'flower', 'flip', 'maskoff'], cheeky: ['flip', 'flower', 'spin', 'jingle', 'flip', 'flower', 'bow'] };
-      const start = (name, t) => {
-        if (name === 'turn') { st.want = st.want > .5 ? 0 : 1; return; }
-        if (name === 'unmask') st.grin = 0; if (name === 'remask') st.grin = 1;
-        if (name === 'trick') name = st.mood > .5 ? 'stare' : TRICKS[st.cheeky ? 'cheeky' : 'friendly'][Math.floor(Math.random() * 7)];
-        const a = { name, t0: t, dur: { spin: 1.7, flip: 2.9, juggle: 7, bow: 3.2, jingle: 1.9, flower: 3.8, maskoff: 7, marionette: 15, cartwheel: 2.7, sulk: 10, knock: 9,
-          spotlight: 7, aside: 4.6, cheese: 4.6, hide: 90, fog: 9, duck: 1.7, bored: 2.2, stare: 4, comeback: 6, unmask: 3.6, remask: 2.8 }[name] || 3 };
-        st.target = null; st.act = a; st.crouch = false;
-        if (name === 'cartwheel') { const s = Math.sign(st.home[0] - st.x) || 1; a.dir = [Math.cos(st.yaw) * s, -Math.sin(st.yaw) * s]; a.from = [st.x, st.z];
-          if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) { a.dir = a.dir.map(v => -v); if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) a.dur = 0; } }
-        if (name === 'comeback' || name === 'knock') {   // to a spot on screen: walk there if it can, else pop there in a burst of confetti
-          const f = camFwd(), c = A.camera.position, rgt = V(-f.z, 0, f.x), near = name === 'knock' ? 1.7 : 7;
-          let spot = null;
-          for (const [d, s] of name === 'knock' ? [[1.7, 0], [2.2, 0], [9, 0], [12, .5], [7, -.5]] : [[7, .55], [7, -.55], [9, .4], [5, .5], [11, 0], [14, .3]]) {
-            const x = c.x + f.x * d + rgt.x * s * d * .6, z = c.z + f.z * d + rgt.z * s * d * .6;
-            if (ok(x, z) && (name !== 'knock' || d > 3 || c.y - gy(x, z) < 2.8)) { spot = [x, z, d]; break; } }
-          if (!spot) { a.dur = 0; return; }
-          a.spot = spot; a.near = spot[2] < 3;
-          if (Math.hypot(spot[0] - st.x, spot[1] - st.z) < 9 && clearPath(st.x, st.z, spot[0], spot[1])) st.target = [spot[0], spot[1], 2.6];
-          else pop(spot);
-          if (name === 'comeback') { st.comebacks = st.comebacks.filter(x => t - x < 180); st.comebacks.push(t); }
-        }
-        if (name === 'hide') { const spot = [-11.3, 5.0]; st.yaw = Math.PI; pop(spot); a.peek = Math.random() * 9;
-          if (!ROOT_LIVE) A.view([-12.6, 4.4, -11.5], [-11.3, .9, 5]); }
-        if (name === 'fog') { const c = fogCv.getContext('2d'); c.clearRect(0, 0, 512, 256); fogTex.needsUpdate = true; a.word = st.mood > .5 ? 'BOO' : 'HI!'; a.strokes = strokesFor(a.word); a.pen = null; }
-        if (name === 'aside') sayAny();
-        if (name === 'sulk') say(st.cheeky ? 'Fine. Ignore the genius.' : 'Fine. I\'ll just sit here, then.', 4);
-        if (name === 'spotlight') say('Behold: the knight!', 3.5);
-        if (name === 'knock') say(st.mood > .5 ? 'Knock, knock.' : st.cheeky ? 'Oi! You in there!' : 'Hello? Anyone in there?', 3.4);
-        if (name === 'bored') say(st.cheeky ? 'Enough! The artist rests.' : 'All right, all right! Later!', 3);
-        if (name === 'stare') say(lines()[Math.floor(Math.random() * 5)], 3.6);
+      const glow2 = (w, n, col, spd = 1.2, life = .7) => { for (let i = 0; i < n; i++) sparks.emit(w.x, w.y, w.z, (Math.random() - .5) * spd, (Math.random() - .2) * spd, (Math.random() - .5) * spd, life, col); };
+      const gloveW = (sx, out) => arms.find(a => a.sx === sx).gl.h.getWorldPosition(out);
+      const knight = () => A.K?.root && A.K.root.visible !== false ? A.K : null;
+      // Rooken, if he is out in the courtyard near the south wall (where it can reach him from outside)
+      const knightNear = () => { const K = knight(); if (!K) return null; const p = K.root.position; return p.x > -16.5 && p.x < -5.8 && p.z > -3.5 && p.z < 3.9 ? p : null; };
+      // is Rooken looking its way just now? (his head's facing against the way to it)
+      const knightSees = () => { const K = knight(); if (!K?.J?.head) return false; K.J.head.getWorldPosition(tmp); K.J.head.getWorldDirection(tmp2); head.getWorldPosition(tmp3); tmp3.sub(tmp).normalize(); return tmp2.dot(tmp3) > .72; };
+      const tada = (k = 1) => { arm(1, -.3 * k, 2.4 * k, -.15); arm(-1, -.3 * k, 2.4 * k, -.15); hp[1] = hp[-1] = 'spread'; W('chest', -.13 * k); leg(1, -.42 * k, .05, .95 * k, 0, .12); leg(-1, .03, .08, .3, -.25, -.04); W('head', -.1, 0, .15 * k); };
+      const seatFor = x => SEATS.slice().sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0];
+      // a walk of a few legs (route: [[x, z], ...]); true once it has arrived
+      const route = a => { if (st.target) return false; if (a.route?.length) { const [x, z] = a.route.shift(); st.target = [x, z, a.pace || 1.2]; return false; } return true; };
+      // ---- the acts. Each: how long (dur), when it may come by itself (kind: show, rest, gag, act, react), how it begins and its poses
+      let look, hp, swing, wantYaw, marWant, maskTilt, flip, open, gOpen, gShow, frozen, droop, twist, shrugK, hipsSnap;
+      const ACTS = {
+        // a spin: it winds up (arms wrapped across), spins twice with its arms flung out throwing sparks, and stops dead in a ta-da
+        spin: { dur: 2.7, kind: 'show', pose(a, at) { const b = beat(at, [0, .32, 1.25, 2.15]);
+          if (b === 0) { for (const sx of [1, -1]) reachL(sx, [-sx * .1, H + .34, .2]); W('chest', .18, .3, 0); HPw.y = H - .07; hp[1] = hp[-1] = 'fist'; }
+          if (b === 1) { pv.rotation.y = smooth(.32, 1.25, at) * Math.PI * 4; arm(1, 0, 1.45, -.1); arm(-1, 0, 1.45, -.1); hp[1] = hp[-1] = 'spread'; leg(1, -.05, .05, .75, -.7); leg(-1, -.05, .05, .75, -.7); HPw.y = H + .04; swing = .7;
+            if (at > .4) for (const sx of [1, -1]) glow2(gloveW(sx, tmp), 2, '#ffd27a', 1.2, .8); }
+          if (b === 2) tada();
+          if (st.cheeky && at > 1.25 && !a.sprayed) { a.sprayed = 1; gloveW(-1, tmp); tmp2.subVectors(A.camera.position, tmp).normalize(); for (let i = 0; i < 30; i++) sparks.emit(tmp.x, tmp.y, tmp.z, tmp2.x * 4 + (Math.random() - .5), tmp2.y * 4 + Math.random(), tmp2.z * 4 + (Math.random() - .5), .9, '#ffe2a0'); } } },
+        // the mask flip: a hand to the mask, flip it upside down, a held beat with head tilts this way and that, flip it back
+        flip: { dur: 3, kind: 'show', pose(a, at) { flip = smooth(.45, .62, at) * (1 - smooth(st.cheeky ? 2.35 : 2.0, st.cheeky ? 2.52 : 2.17, at)); mask.updateMatrixWorld(true);
+          if (at < 2.6) reachFace(-1, mask.localToWorld(tmp.set(-.085, -.05, .03))); hp[-1] = 'pinch';
+          const b = beat(at, [0, .8, 1.35, 1.9]); W('head', R.J.head.want[0], 0, [0, .32, -.3, 0][b]); if (b === 1 || b === 2) reachL(1, [.21, H + .07, .04]); } },
+        // juggling: three balls out of the pouch, round and round, caught at the end
+        juggle: { dur: 7.4, kind: 'show', pose(a, at) { const P_ = .95, hy = H + .32, k = env(at, a.dur, .6, .6);
+          if (at < .5) { reachL(1, [.18, H - .02, .14]); hp[1] = 'pinch'; balls.forEach(b => b.visible = false); return; }
+          if (at > 6.6) { for (const sx of [1, -1]) reachL(sx, [sx * .07, H + .3, .3]); hp[1] = hp[-1] = 'fist'; balls.forEach(b => b.visible = false); look = 'cam'; return; }
+          for (const x of arms) { const ph = (at / P_ + (x.sx > 0 ? 0 : .5)) * Math.PI * 2; reachL(x.sx, [x.sx * (.2 + Math.cos(ph) * .05), hy + Math.sin(ph) * .05, .34]); }
+          balls.forEach((b, i) => { const u = ((at / (P_ * 1.5) + i / 3) % 1), half = u < .5, w = (half ? u : u - .5) * 2, from = half ? .12 : -.12, to = -from;
+            b.visible = k > .2; b.position.set(from + (to - from) * w, hy + .04 + Math.sin(w * Math.PI) * .62, .36); });
+          hp[1] = hp[-1] = 'cup'; look = 'balls'; } },
+        // a deep bow, with a flourish: one foot back, a hand raised high, swept down across its middle as it bows, the other arm
+        // out behind; held; up again (cheeky: it peeks up at you from the bottom of the bow)
+        bow: { dur: 3.4, kind: 'show', pose(a, at) { const b = beat(at, [0, .28, .7, 1.1, 2.45, 2.9]);
+          if (b >= 1 && b <= 4) { leg(-1, b >= 3 && b < 4 ? .45 : .32, .35, .5, -.2, -.06); leg(1, b >= 3 && b < 4 ? -.2 : -.08, .3, .3, 0, .06); }
+          if (b === 1) { arm(-1, -2.5, .55, -.25); hp[-1] = 'spread'; reachL(1, [.21, H + .07, .04]); W('chest', -.12); W('head', -.15, 0, -.12); }
+          if (b === 2) { arm(-1, -1.2, -.15, -1.1); hp[-1] = 'open'; arm(1, .3, .5, -.2); W('chest', .5); look = 'down'; }
+          if (b === 3) { reachL(-1, [.02, H + .22, .2], [.6, -.6, .4]); hp[-1] = 'relaxed'; arm(1, .75, 1.0, -.1); hp[1] = 'open'; W('chest', 1.05); W('hips', .22); HPw.z = -.05; look = st.cheeky && at > 1.7 && at < 2.25 ? 'peek' : 'down'; }
+          if (b === 4) { arm(-1, -.4, .3, -.4); W('chest', .1); } } },
+        // the bells: hands on hips, a shimmy that sets every bell ringing
+        jingle: { dur: 2, kind: 'act', pose(a, at) { const k = env(at, a.dur, .15, .3); pv.rotation.z = Math.sin(at * 34) * .05 * k; pv.rotation.x = Math.sin(at * 29) * .03 * k; for (const sx of [1, -1]) reachL(sx, [sx * .21, H + .07, .04]); hp[1] = hp[-1] = 'fist'; swing = 1.1;
+          if (Math.random() < .5) bells[Math.floor(Math.random() * bells.length)].getWorldPosition(tmp), glow2(tmp, 1, '#fff0b0', .6, .5); } },
+        // a paper flower from behind its back, offered to you with a step forward; then petals (or, cheeky, a squirt)
+        flower: { dur: 4, kind: 'show', pose(a, at) { const b = beat(at, [0, .3, .8, 2.2, 3.3]);
+          const f = smooth(.8, .95, at) * (1 - smooth(3.3, 3.6, at)); flower.visible = f > .01; flower.scale.setScalar(Math.max(.01, f));
+          if (b === 1) { reachL(1, [.07, H + .06, -.17], [.5, -.6, -.6]); reachL(-1, [-.21, H + .07, .04]); W('chest', -.06); hp[1] = 'grip'; }
+          if (b >= 2) { const p = camLocal(.55, H + .44); p[0] += .2; reachL(1, p); hp[1] = 'grip'; reachL(-1, [-.21, H + .07, .04]); leg(1, -.42, .22, .3, 0); W('chest', .12); W('head', .05, 0, .22); }
+          if (b === 3 && st.cheeky) W('chest', .05 + Math.sin(at * 22) * .04);
+          if (at > 2.2 && !a.done) { a.done = 1; flower.getWorldPosition(tmp); tmp.y -= .2;
+            if (st.cheeky) { tmp2.subVectors(A.camera.position, tmp).normalize(); for (let i = 0; i < 30; i++) sparks.emit(tmp.x, tmp.y, tmp.z, tmp2.x * 5 + (Math.random() - .5) * .8, tmp2.y * 5 + Math.random() * .8, tmp2.z * 5 + (Math.random() - .5) * .8, .8, '#bfe9ff'); }
+            else conf.burst(tmp, 22, ['#d4574a', '#e8d6c0', '#f4efe2'], 1, 1.6, 1); } } },
+        // the mask off: drawn off the face and held out beside it; the other hand presents the stars behind
+        maskoff: { dur: 7, kind: 'show', pose(a, at) { open = smooth(.8, 1.7, at) * (1 - smooth(5.6, 6.5, at)); mask.updateMatrixWorld(true);
+          if (at < 6.4) reachFace(-1, mask.localToWorld(tmp.set(-.085, -.075, .02))); hp[-1] = 'pinch';
+          const pr = smooth(1.6, 2.2, at) * (1 - smooth(5.3, 5.9, at));
+          if (pr > .02) { reachPole(J, 1, [.18 + .12 * pr, H + .22 + .14 * pr, .14 + .22 * pr], [.4, -.9, .1]); hp[1] = 'open'; } } },
+        // the marionette at its side, danced on gold strings by two floating gloves (its own wrists empty meanwhile)
+        marionette: { dur: 15, kind: 'show', cap: 1, pose(a, at, t) { marWant = smooth(.2, 1.5, at) * (1 - smooth(a.dur - 1.6, a.dur - .2, at));
+          for (const sx of [1, -1]) arm(sx, -1.2 * marWant + Math.sin(t * 3.6 + sx) * .06, .45 * marWant, -.5 * marWant); look = 'puppet'; } },
+        // cartwheels: two of them, across, and a ta-da at the end
+        cartwheel: { dur: 3.6, kind: 'show', begin(a) { const s = Math.sign(st.home[0] - st.x) || 1; a.dir = [Math.cos(st.yaw) * s, -Math.sin(st.yaw) * s]; a.from = [st.x, st.z];
+            if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) { a.dir = a.dir.map(v => -v); if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) return false; } },
+          pose(a, at) { if (at < .25) { W('chest', .15); arm(1, -2.6, .3, -.1); arm(-1, -2.6, .3, -.1); HPw.y = H - .05; hp[1] = hp[-1] = 'open'; return; }
+            if (at > 2.65) { tada(); return; }
+            const u = smooth(.25, 2.6, at), dx = a.dir[0], dz = a.dir[1]; st.x = a.from[0] + dx * 3.6 * u; st.z = a.from[1] + dz * 3.6 * u; const side = Math.sign(dx * Math.cos(st.yaw) - dz * Math.sin(st.yaw)) || 1;
+            pv.rotation.z = -side * u * Math.PI * 4; arm(1, 0, 2.75, 0); arm(-1, 0, 2.75, 0); leg(1, 0, .05, .6, 0, .55); leg(-1, 0, .05, .6, 0, -.55); hp[1] = hp[-1] = 'spread'; swing = .9; HPw.y = H; hipsSnap = true; wantYaw = st.yaw; } },
+        // a backflip: it crouches, swings its arms up, springs, tucks in the air, lands soft and throws its arms up
+        backflip: { dur: 3.3, kind: 'show', pose(a, at) { const b = beat(at, [0, .45, .58, 1.28, 1.55, 2.6]);
+          if (b === 0) { HPw.y = H - .26; HPw.z = -.04; leg(1, -.75, 1.25, -.3, .1); leg(-1, -.75, 1.25, -.3, .1); arm(1, .85, .25, -.2); arm(-1, .85, .25, -.2); W('chest', .42); hp[1] = hp[-1] = 'open'; look = 'down'; }
+          if (b === 1) { arm(1, -2.8, .3, -.1); arm(-1, -2.8, .3, -.1); leg(1, .05, .05, .8, -.2); leg(-1, .05, .05, .8, -.2); W('chest', -.15); HPw.y = H + .08; }
+          if (b === 2) { const u = (at - .58) / .7; pv.position.y = H + Math.sin(u * Math.PI) * .95; pv.rotation.x = -smooth(0, 1, u) * Math.PI * 2; hipsSnap = true;
+            leg(1, -1.95, 2.35, .6); leg(-1, -1.95, 2.35, .6); for (const sx of [1, -1]) reachL(sx, [sx * .09, H - .3, .3]); hp[1] = hp[-1] = 'grip'; W('chest', .55); look = 'none'; swing = 1; }
+          if (b === 3) { HPw.y = H - .3; leg(1, -.8, 1.3, -.3, .15); leg(-1, -.8, 1.3, -.3, .15); arm(1, -.6, .9, -.4); arm(-1, -.6, .9, -.4); W('chest', .4); hp[1] = hp[-1] = 'open'; }
+          if (b === 4) tada(); } },
+        // a handstand walk: side-on to you, it folds down, kicks up onto its hands, walks four steps on them, legs split and
+        // wobbling for balance, then goes on over onto its feet and throws its arms up
+        handstand: { dur: 7.4, kind: 'show', begin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);
+            for (const s of [1, -1]) { const y = cy + s * Math.PI / 2, dx = Math.sin(y), dz = Math.cos(y); if (clearPath(st.x, st.z, st.x + dx * 1.9, st.z + dz * 1.9)) { a.yaw = y; a.d = [dx, dz]; a.from = [st.x, st.z]; return; } } return false; },
+          pose(a, at, t) { const b = beat(at, [0, .45, .95, 1.35, 5.35, 5.95, 6.9]), INV = 1.07;
+            if (b === 0) { W('chest', -.05); arm(1, -.3, .4, -.5); arm(-1, -.3, .4, -.5); }
+            if (b === 1) { W('chest', 1.25); W('hips', .35); HPw.y = H - .3; HPw.z = -.06; for (const sx of [1, -1]) reachL(sx, [sx * .15, .03, .36]); leg(1, -.75, 1.2, -.25); leg(-1, -.75, 1.2, -.25); hp[1] = hp[-1] = 'open'; look = 'down'; }
+            if (b === 2) { const u = smooth(.95, 1.35, at); pv.rotation.x = u * Math.PI; pv.position.y = H + (INV - H) * u; hipsSnap = true; W('chest', 1.35 * (1 - u)); W('hips', .3 * (1 - u));
+              for (const sx of [1, -1]) arm(sx, -Math.PI * u - 1.4 * (1 - u), .18, 0); leg(1, -.6 * (1 - u) - .3 * u, .5 * (1 - u) + .3 * u, .8 * u); leg(-1, .3 * u, .2, .8 * u); hp[1] = hp[-1] = 'open'; look = 'none'; }
+            if (b === 3) { const s = (at - 1.35), step = Math.floor(s), u = s - step, lift = u < .35 ? Math.sin(u / .35 * Math.PI) : 0, side = step % 2 ? 1 : -1;
+              pv.rotation.x = Math.PI; pv.position.y = INV + lift * .03; pv.rotation.z = Math.sin(at * 2.3) * .05; hipsSnap = true;
+              const go = (Math.min(4, step + smooth(0, .35, u)) / 4) * 1.6; st.x = a.from[0] + a.d[0] * go; st.z = a.from[1] + a.d[1] * go;
+              for (const sx of [1, -1]) arm(sx, -Math.PI + (sx === side ? lift * .35 : 0), .18, sx === side ? -lift * .3 : 0); hp[1] = hp[-1] = 'open';
+              leg(1, -.3 + Math.sin(at * 2.3) * .12, .35, .85); leg(-1, .38 - Math.sin(at * 2.3 + 1) * .1, .25, .85); look = 'none'; swing = .5; }
+            if (b === 4) { const u = smooth(5.35, 5.95, at); pv.rotation.x = Math.PI + u * Math.PI; pv.position.y = INV + (H - INV) * u - Math.sin(u * Math.PI) * .1; hipsSnap = true;
+              for (const sx of [1, -1]) arm(sx, -Math.PI * (1 - u) - 2.6 * u, .3, 0); leg(1, -1.0 * u, .5 * u, .5); leg(-1, -.8 * u, .4 * u, .5); look = 'none'; }
+            if (b === 5) { tada(); a.yaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); } } },
+        // a tiptoe sneak across: each step a knee lifted high and held, a toe set down, the weight moved over; hunched, hands
+        // up limp at its chest, head snapping round this way and that
+        sneak: { dur: 9, kind: 'show', begin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);
+            for (const s of [1, -1]) { const y = cy + s * Math.PI / 2, dx = Math.sin(y), dz = Math.cos(y); if (clearPath(st.x, st.z, st.x + dx * 3, st.z + dz * 3)) { a.yaw = y; a.d = [dx, dz]; return; } } return false; },
+          pose(a, at, t, dt) { if (at > 8.4) return; sneakPose(a, at, .38, dt); wantYaw = a.yaw; } },
+        // up behind Rooken (as near as it may come: the wall between them), on tiptoe; whenever he looks its way it freezes
+        // mid-step and holds until he looks away. At the wall it peeks over at him, then shushes you, and creeps off.
+        creep: { dur: 60, kind: 'show', cap: 1, begin(a) { const p = knightNear(); if (!p) return false; let x = Math.max(-16, Math.min(-6, p.x)); if (x > -9.3 && x < -8.2) x = x < -8.75 ? -9.4 : -8.1;
+            if (!clearPath(st.x, st.z, x, 6.15) && Math.hypot(x - st.x, 6.15 - st.z) > .5) return false; a.goal = [x, 4.92]; a.from = [st.x, st.z]; a.d = null; a.yaw = Math.atan2(x - st.x, 6.15 - st.z); },
+          pose(a, at, t, dt) {
+            a.clock ??= 0; const sees = knightSees();
+            if (a.phase !== 'back' && sees && !a.frozenAt && a.clock > .6) { a.frozenAt = t; }
+            if (a.frozenAt) { if (sees) a.clearAt = null; else a.clearAt ??= t; if (a.clearAt && t - a.clearAt > .5) { a.frozenAt = null; a.phew = t; } else { frozen = true; return; } }
+            a.clock += dt;
+            if (!a.phase) { const tx = a.goal[0] - st.x, tz = a.goal[1] - st.z, d = Math.hypot(tx, tz); a.yaw = Math.atan2(tx, tz); a.d = [tx / (d || 1), tz / (d || 1)];
+              if (d < .12) { a.phase = 'peek'; a.p0 = a.clock; } else sneakPose(a, a.clock, Math.min(.36, d), dt); wantYaw = a.yaw;
+              if (a.phew && t - a.phew < .7) look = 'cam'; return; }
+            if (a.phase === 'peek') { const u = a.clock - a.p0; wantYaw = Math.PI; const wl = LOCAL(tmp.set(st.x, WALL.top + .02, WALL.face), tmp);
+              HPw.y = H - .16; leg(1, -.25, .35, .1); leg(-1, -.15, .3, .1); W('chest', .32); for (const sx of [1, -1]) reachL(sx, [sx * .2, wl.y / 1 + .0, wl.z - .02]); hp[1] = hp[-1] = 'grip'; look = 'knight';
+              if (u > 3.4) { look = 'cam'; reachFace(-1, mask.localToWorld(tmp.set(0, -.07, .07))); hp[-1] = 'point'; W('head', .05, 0, .18); }
+              a.yaw = Math.PI; if (u > 5.6) { a.phase = 'back'; a.back = a.clock; a.d = [Math.sin(a.yaw + Math.PI), Math.cos(a.yaw + Math.PI)]; }
+              return; }
+            const u = a.clock - a.back; if (u < 4.2) { a.yaw = Math.atan2(a.from[0] - st.x, a.from[1] - st.z); a.d = [Math.sin(a.yaw), Math.cos(a.yaw)]; sneakPose(a, u, .38, dt); wantYaw = a.yaw; }
+            else { st.target = [a.from[0], a.from[1], 1.4]; a.dur = at + .2; } } },
+        // it copies Rooken: stands as he stands, moves as he moves (a beat late, a little bigger); when he glances its way it
+        // is suddenly innocent (hands behind its back, gazing up), and when he looks away it goes on. At the end: a shrug to you.
+        copy: { dur: 16, kind: 'show', cap: 1, begin(a) { const p = knightNear(); if (!p) return false; let x = Math.max(-16, Math.min(-6, p.x + 1.3)); const z = 6.15;
+            if (!ok(x, z)) return false; a.route = [[x, z]]; a.pace = 1.4; },
+          pose(a, at, t) { if (!a.arr) { if (!route(a)) return; a.arr = at; a.dur = at + 12; }
+            const u = at - a.arr, K = knight(); if (!K) return;
+            if (u > 9.4) { wantYaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); shrugK = smooth(9.6, 9.9, u) * (1 - smooth(11.2, 11.6, u)); return; }
+            if (knightSees()) { for (const sx of [1, -1]) reachL(sx, [sx * .07, H + .06, -.17], [.5, -.6, -.6]); W('neck', -.25, .2, 0); W('head', -.2, .2, .2); look = 'none'; hp[1] = hp[-1] = 'relaxed'; return; }
+            wantYaw = K.root.rotation.y; const kj = K.J, e = 1.15, rq = n => kj[n].rotation;
+            W('hips', rq('hips').x * e, rq('hips').y * e, rq('hips').z * e); W('chest', rq('torso').x * e, rq('torso').y * e, rq('torso').z * e);
+            W('neck', rq('head').x * .4 * e, rq('head').y * .45 * e, 0); W('head', rq('head').x * .6 * e, rq('head').y * .55 * e, rq('head').z * e);
+            for (const [S, sx] of [['L', 1], ['R', -1]]) { for (const [k, j] of [['sh', 'sh'], ['el', 'el'], ['th', 'th'], ['kn', 'kn'], ['an', 'an']]) { const r = rq(k + S); W(j + sx, r.x * e, r.y * e, r.z * e); } }
+            HPw.y = H + (kj.hips.position.y - .95) * 1.2; look = 'none'; hp[1] = hp[-1] = 'relaxed'; } },
+        // a rest on the wall top: it walks to the wall, turns its back to it, hops up and sits, legs swinging; looks about, waves
+        // now and then; hops down again at the end
+        wallsit: { dur: 60, kind: 'rest', begin(a) { const x = seatFor(st.x); if (!clearPath(st.x, st.z, x, 6.15) && Math.hypot(x - st.x, 6.15 - st.z) > .5) return false;
+            a.x = x; a.route = [[x, 6.15], [x, 5.3]]; a.len = LIVE ? 45 + Math.random() * 45 : 22; },
+          pose(a, at, t) { if (!a.arr) { if (!route(a)) return; a.arr = at; a.dur = at + a.len + 3.2; }
+            const u = at - a.arr, end = a.len + 1.2, seatY = (WALL.top + .075 - landY(a.x, WALL.seat)) / J.SC; wantYaw = 0;
+            if (u < .5) { W('chest', .05); return; }
+            if (u < .8) { HPw.y = H - .16; leg(1, -.5, .9, -.2); leg(-1, -.5, .9, -.2); arm(1, .6, .2, -.2); arm(-1, .6, .2, -.2); W('chest', .3); return; }
+            if (u < 1.2) { const k = smooth(.8, 1.2, u); st.z = 5.3 + (WALL.seat - 5.3) * k; HPw.y = H + (seatY - H) * k + Math.sin(k * Math.PI) * .3; hipsSnap = true; leg(1, -1.3, 1.5, .4); leg(-1, -1.3, 1.5, .4); arm(1, -.6, .3, -.3); arm(-1, -.6, .3, -.3); return; }
+            if (u > end) { const k = smooth(end, end + .45, u); st.z = WALL.seat + (5.35 - WALL.seat) * k; HPw.y = seatY + (H - .2 - seatY) * k + Math.sin(k * Math.PI) * .12; hipsSnap = u < end + .45;
+              if (u > end + .45) { HPw.y = H - .2; leg(1, -.6, 1, -.25); leg(-1, -.6, 1, -.25); W('chest', .3); } else { leg(1, -.4, .3, .5); leg(-1, -.4, .3, .5); } arm(1, -.4, .5, -.2); arm(-1, -.4, .5, -.2); return; }
+            st.z = WALL.seat; HPw.set(0, seatY, -.03); hipsSnap = true;
+            const sw = Math.sin(t * 1.7), kick = Math.floor(u / 7) % 3 === 2;
+            leg(1, -1.45, 1.35 + sw * .35 + (kick ? .2 : 0), .35, 0, .1); leg(-1, -1.45, 1.35 - sw * .35, .35, 0, -.1);
+            const mode = Math.floor(u / 5.5 + nz(Math.floor(u / 5.5) * 3.3) * .5) % 5;
+            W('chest', mode === 3 ? -.18 : .06, 0, 0);
+            if (mode === 3) { for (const sx of [1, -1]) reachL(sx, [sx * .24, seatY - .02, -.16]); hp[1] = hp[-1] = 'open'; look = 'sky'; }
+            else if (mode === 1 && (u % 5.5) < 2.6) { for (const sx of [1, -1]) reachL(sx, [sx * .25, seatY - .03, -.03]); arm(-1, -2.4, .5, -.4 + Math.sin(t * 9) * .3); hp[-1] = 'open'; }
+            else { for (const sx of [1, -1]) reachL(sx, [sx * .25, seatY - .03, -.03]); hp[1] = hp[-1] = 'open'; look = mode === 2 ? 'knight' : 'cam'; } } },
+        // a rest on the ground: it sits, leans back on one hand, one knee up with an arm draped over it, the other leg out; watches
+        // you, tips its head, taps a foot; gets up again at the end
+        lounge: { dur: 40, kind: 'rest', begin(a) { a.len = LIVE ? 40 + Math.random() * 40 : 20; a.dur = a.len + 2.4; },
+          pose(a, at, t) { const b = beat(at, [0, .45, 1.0, a.len + .9, a.len + 1.5]), Y = .17;
+            if (b === 0) { HPw.y = H - .4; leg(1, -1.3, 1.9, -.4); leg(-1, -1.2, 1.7, -.3); W('chest', .45); reachL(-1, [-.22, .25, -.05]); hp[-1] = 'open'; return; }
+            if (b === 1) { HPw.set(0, Y + .1, -.05); W('hips', -.2); leg(1, -1.6, 2.1, -.3); leg(-1, -1.3, .7, .2); W('chest', .1); reachL(-1, [-.24, .04, -.22], [.3, -.3, -.8]); hp[-1] = 'open'; return; }
+            if (b === 2) { HPw.set(0, Y, -.06); hipsSnap = false; W('hips', -.38, .12, 0);
+              leg(1, -1.95, 2.25, -.15, 0, .16); leg(-1, -1.2, .06, .25 + (Math.floor(t * 2.2) % 2 && (at % 9) > 5 ? .35 : 0), 0, -.04);
+              W('chest', .02, -.1, 0); reachL(-1, [-.27, .03, -.3], [.3, -.2, -.9]); hp[-1] = 'open';
+              J.legs[0].kn.updateMatrixWorld(true); const kp = LOCAL(J.legs[0].kn.localToWorld(tmp.set(0, .05, .05)), tmp); reachL(1, [kp.x - .02, kp.y + .03, kp.z + .14]); hp[1] = 'relaxed'; droop[1] = .9;
+              const m = Math.floor(at / 6) % 4; W('head', -.05, 0, m === 1 ? .3 : m === 3 ? -.2 : .08); look = m === 2 ? 'sky' : 'cam'; return; }
+            if (b === 3) { HPw.set(0, H - .38, .02); W('hips', 0); leg(1, -1.4, 2.0, -.3); leg(-1, -1.3, 1.9, -.3); W('chest', .6); reachL(-1, [-.2, .1, .2]); look = 'down'; return; } } },
+        // a rest leaning on the wall: it backs up to the wall and perches against its top, ankles crossed, arms folded; watches
+        // you with its head on one side, glances back at Rooken, stretches
+        lean: { dur: 40, kind: 'rest', begin(a) { const x = seatFor(st.x); if (!clearPath(st.x, st.z, x, 6.15) && Math.hypot(x - st.x, 6.15 - st.z) > .5) return false;
+            a.x = x; a.route = [[x, 6.15]]; a.len = LIVE ? 35 + Math.random() * 35 : 18; },
+          pose(a, at, t) { if (!a.arr) { if (!route(a)) return; a.arr = at; a.dur = at + a.len + 2; }
+            const u = at - a.arr, Z = WALL.face + .17; wantYaw = 0;
+            if (u < 1.3) { const k = smooth(.2, 1.2, u); st.z = 6.15 + (Z - 6.15) * k; if (u > .2 && u < 1.2) { st.ph += .016 * 9; walkPose(-st.ph, .35); } return; }
+            if (u > a.len + 1.3) { const k = smooth(a.len + 1.3, a.len + 2, u); st.z = Z + (6.0 - Z) * k; return; }
+            st.z = Z; HPw.set(0, H - .13, -.02);
+            leg(1, -.36, .1, .12, 0, -.13); leg(-1, -.28, .08, .1, 0, .02);
+            const m = Math.floor(u / 6.5) % 5;
+            if (m === 2 && (u % 6.5) < 2.4) { arm(1, -2.9, .35, -.5); arm(-1, -2.9, .35, -.5); W('chest', -.2); hp[1] = hp[-1] = 'spread'; look = 'sky'; return; }       // a stretch
+            reachL(1, [-.12, H + .25, .175], [.4, -.7, .5]); reachL(-1, [.13, H + .3, .16], [.4, -.7, .5]); hp[1] = hp[-1] = 'relaxed'; W('chest', -.06);
+            look = m === 4 ? 'knight' : 'cam'; W('head', R.J.head.want[0], R.J.head.want[1], m === 1 ? .32 : .14); } },
+        // ACTING (its face never changes, so its head and hands do the talking)
+        // head tilts: one way, held; the other, held
+        tilt: { dur: 2.6, kind: 'act', pose(a, at) { const b = beat(at, [0, .15, 1.0, 1.9]); W('head', -.05, 0, [0, .38, -.32, 0][b]); W('neck', 0, 0, [0, .1, -.08, 0][b]); if (b === 1 || b === 2) reachL(1, [.21, H + .07, .04]); } },
+        // peeking through its fingers: hands over the mask, then the fingers part and it peers through, then ta-da
+        peek: { dur: 4, kind: 'act', pose(a, at) { const b = beat(at, [0, .2, 1.3, 2.7, 3.5]); mask.updateMatrixWorld(true);
+          if (b === 1 || b === 2) { for (const sx of [1, -1]) reachFace(sx, mask.localToWorld(tmp.set(sx * .035, .015, .06))); hp[1] = hp[-1] = b === 2 ? 'spread' : 'open'; W('chest', .1); W('head', .12, 0, b === 2 ? .12 : 0); }
+          if (b === 3) tada(.8); } },
+        // "who, me?": it looks slowly behind itself (whoever you mean, it must be someone else), slowly back, and points at its chest
+        whome: { dur: 4.8, kind: 'act', pose(a, at) { const b = beat(at, [0, .1, 1.6, 2.1, 3.0]);
+          if (b === 1) { W('neck', 0, 1.1 * smooth(.1, 1.4, at), 0); W('head', -.05, .7 * smooth(.1, 1.4, at), 0); W('chest', 0, .35 * smooth(.1, 1.4, at), 0); look = 'none'; }
+          if (b === 2) { W('neck', 0, 1.1 * (1 - smooth(1.6, 2.1, at)), 0); W('head', -.05, .7 * (1 - smooth(1.6, 2.1, at)), 0); look = 'none'; }
+          if (b === 3) { reachL(1, [.06, H + .27, .3], [.5, -.8, .3]); hp[1] = 'point'; droop[1] = -.5; W('head', .12, 0, .3); W('chest', -.05); } } },
+        // a shrug: shoulders up, forearms out, palms up, head on one side
+        shrug: { dur: 2.4, kind: 'act', pose(a, at) { shrugK = smooth(.08, .3, at) * (1 - smooth(1.7, 2.0, at)); } },
+        // back into view (it popped or walked to where you are looking) and waves
+        comeback: { dur: 6, kind: 'gag', begin(a, t) { const ok_ = spotOnScreen(a, 'comeback'); if (ok_) { st.comebacks = st.comebacks.filter(x => t - x < 180); st.comebacks.push(t); } return ok_; },
+          pose(a, at) { if (st.target || st.gone > 0) return; a.arr ??= at; const w = env(at - a.arr, 2.6); arm(-1, -2.5 * w, .35 * w, -.35 * w + Math.sin(at * 9) * .25 * w); hp[-1] = 'open'; } },
+        // a sulk (when you keep looking away): it turns its back, sits with its knees pulled up tight, and peeks over its shoulder
+        // now and then: if you are watching it snaps its head away; if not, it peeks longer each time; then it gives up and comes back
+        sulk: { dur: 30, kind: 'gag', begin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); a.yaw = cy + Math.PI + (Math.random() < .5 ? -1 : 1) * (Math.random() < .5 ? 0 : 1.35); a.side = Math.random() < .5 ? 1 : -1;
+            a.peeks = 0; a.next = 2.4 + Math.random() * 1.5; a.giveUp = 18 + Math.random() * 6; say(st.cheeky ? 'Fine. Ignore the genius.' : 'Fine. I\'ll just sit here, then.', 3.6); },
+          pose(a, at, t) { wantYaw = a.yaw; const b = beat(at, [0, .35, .9]);
+            if (b === 0) { W('chest', -.1); arm(1, .2, .5, -.6); arm(-1, .2, .5, -.6); hp[1] = hp[-1] = 'fist'; return; }                       // a huff
+            if (b === 1) { HPw.y = H - .45; leg(1, -1.4, 2.0, -.4); leg(-1, -1.4, 2.0, -.4); W('chest', .35); return; }
+            const gone = a.done != null ? at - a.done : -1;
+            if (gone > 1.2) { a.dur = at; return; }
+            if (gone >= 0) { a.yaw = null; HPw.y = H - .3; leg(1, -.9, 1.4, -.3); leg(-1, -.9, 1.4, -.3); W('chest', .3); wantYaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); return; }
+            HPw.set(0, .2, -.05); leg(1, -2.25, 2.55, -.25, 0, .1); leg(-1, -2.25, 2.55, -.25, 0, -.1); for (const sx of [1, -1]) reachL(sx, [sx * .075, .5, .33]); hp[1] = hp[-1] = 'grip';
+            W('chest', .3 + (a.caught ? .12 : 0)); look = 'none'; W('neck', .2, 0, 0); W('head', .25, 0, 0); swing = .02;
+            const watched = onView(head, .7);
+            if (!a.peekAt && at > a.next) { a.peekAt = at; a.peekLen = .9 + a.peeks * .7; a.caught = false; }
+            if (a.peekAt) { const p = at - a.peekAt; LOCAL(A.camera.position, tmp); const want = clampA(Math.atan2(tmp.x, tmp.z), 1.9);
+              if (p > .3 && watched && !a.caught) { a.caught = true; a.end = at + .12; }
+              if (!a.caught && p > a.peekLen + .3) a.end ??= at;
+              if (a.end && at > a.end) { a.peekAt = null; a.end = null; a.peeks++; a.next = at + 2.6 + Math.random() * 2.5; if (a.peeks >= 4 || at > a.giveUp) { a.done = at; say(st.cheeky ? 'Oh, all right. Where were we?' : 'Oh, all right. I forgive you.', 3); } }
+              else { const k = a.end ? 0 : smooth(0, .22, p); W('chest', .2, want * .22 * k, 0); W('neck', .05, want * .5 * k, 0); W('head', .05, want * .35 * k, 0); } }
+            else if (at > a.giveUp) { a.done = at; say(st.cheeky ? 'Oh, all right. Where were we?' : 'Oh, all right. I forgive you.', 3); } } },
+        // a knock on the glass: it comes right up to your screen and raps on it three times
+        knock: { dur: 9, kind: 'gag', cap: 1, begin(a) { return spotOnScreen(a, 'knock'); },
+          pose(a, at) { if (st.target || st.gone > 0) return; if (a.arr == null) { a.arr = at; a.dur = at + 3; } const q = at - a.arr, KN = [.7, 1.05, 1.4], kk = KN.findIndex(x => q > x && q < x + .12);
+            const r = Math.max(0, ...KN.map(x => 1 - Math.abs(q - x) / .12)) * env(q, a.dur - a.arr), cam = A.camera.position;
+            tmp.copy(cam); g.getWorldPosition(tmp2); tmp.sub(tmp2); tmp.y = 0; tmp.setLength(Math.min(.55 + r * .08, tmp.length())); tmp.add(tmp2); tmp.y = Math.min(cam.y, tmp2.y + 1.95);
+            reach(-1, tmp); hp[-1] = 'fist'; W('head', .05, 0, .15);
+            if (kk >= 0 && a.k !== kk) { a.k = kk; gloveW(-1, tmp); ring(tmp, a.near); } } },
+        // a spotlight on Rooken: "Behold!", an arm flung toward him, then a bow to him
+        spotlight: { dur: 7.5, kind: 'gag', cap: 1, begin() { if (!knight()) return false; say('Behold: the knight!', 3.5); },
+          pose(a, at, t) { const K0 = knight().root.getWorldPosition(tmp2), s = smooth(.6, 1.2, at) * (1 - smooth(a.dur - .8, a.dur, at)), day = A.hour > 7 && A.hour < 18.5;
+            beam.visible = pool.visible = poolW.visible = dust.visible = s > .01; beam.material.opacity = (day ? .3 : .2) * s; pool.material.opacity = (day ? .9 : .6) * s; poolW.material.opacity = (day ? .32 : 0) * s; dust.material.opacity = (day ? .7 : .9) * s;
+            beam.position.set(K0.x, K0.y + 3.25, K0.z); pool.position.set(K0.x, K0.y + .03, K0.z); poolW.position.set(K0.x, K0.y + .025, K0.z);
+            const dp = dust.geometry.attributes.position.array; motesAt.forEach((m, i) => { const y = (m[0] + t * .03 * m[3]) % 1 * 5.5, r = m[2] * (.15 + y / 6.5 * .9), an = m[1] + t * .12 * m[3];
+              dp.set([K0.x + Math.cos(an) * r, K0.y + y + .2, K0.z + Math.sin(an) * r], i * 3); }); dust.geometry.attributes.position.needsUpdate = true;
+            if (at < 4.2) { g.getWorldPosition(tmp); tmp.y += 1.5 * J.SC; tmp3.subVectors(K0, tmp).setY(0).setLength(.9); tmp.add(tmp3); tmp.y += .3; reach(-1, tmp); hp[-1] = 'spread'; look = 'knight';
+              wantYaw = Math.atan2(K0.x - st.x, K0.z - st.z) + .6; reachL(1, [.21, H + .07, .04]); }
+            else { const b = smooth(4.3, 4.7, at) * (1 - smooth(6.3, 6.7, at)); W('chest', .95 * b); arm(-1, -.9 * b, .4 * b, -1.3 * b); arm(1, .6 * b, .9 * b, -.1); hp[1] = 'open'; look = 'down'; } } },
+        // an aside, to you: a hand by its mask as if to whisper, its words inked on a scrap of parchment over its head
+        aside: { dur: 4.8, kind: 'show', cap: 1, begin() { sayAny(); },
+          pose(a, at) { const k = env(at, a.dur, .25, .4); if (at < 3.4) { head.updateMatrixWorld(true); reachFace(1, head.localToWorld(tmp.set(.13, .06, .13))); hp[1] = 'open'; }
+            W('head', R.J.head.want[0], R.J.head.want[1], .2 * k); W('chest', .1 * k, 0, 0); HPw.z = .03 * k; } },
+        // SAY CHEESE: the camera gag (see cheesePose)
+        cheese: { dur: 24, kind: 'gag', cap: 1, begin(a) { const cam = A.camera.position, y = Math.atan2(cam.x - st.x, cam.z - st.z), w = [st.x + Math.sin(y) * 1.1, st.z + Math.cos(y) * 1.1]; if (LIVE && !ok(w[0], w[1])) return false; a.yaw = y; a.tp = [0, 0, .95]; },
+          pose(a, at, t) { cheesePose(a, at, t); } },
+        // hiding behind something solid (a standing stone, a tree): crouched out of sight, now and then leaning just far
+        // enough out that half its mask shows past the edge. Come close and it is caught: a frozen beat, a twitch, a shooing.
+        hide: { dur: 90, kind: 'gag', cap: 1, begin(a) { const c = coverFor(); if (!c) return false; a.c = c; st.yaw = Math.atan2(A.camera.position.x - c.at[0], A.camera.position.z - c.at[1]); pop(c.at); a.peek = 4 + Math.random() * 3;
+            if (!LIVE) A.view([c.cx + c.vx * 14, 2.4, c.cz + c.vz * 14], [c.cx, .8, c.cz]); },
+          pose(a, at, t) { if (st.gone > 0) return; const c = a.c;
+            wantYaw = Math.atan2(c.cx - st.x, c.cz - st.z);
+            if (!a.caught) { HPw.set(0, .3, -.1); leg(1, -1.85, 2.5, -.6, .65, .03); leg(-1, -1.85, 2.5, -.6, .65, -.03); W('chest', .92);
+              for (const sx of [1, -1]) reachL(sx, [sx * .05, .36, .3]); hp[1] = hp[-1] = 'grip'; look = 'none'; st.crouch = true;
+              // peeking: half the mask out past the cover's edge, on the side away from where it was last seen
+              const cyc = (at + a.peek) % 9, out = smooth(4.2, 4.9, cyc) * (1 - smooth(7.4, 8.1, cyc)), side = Math.floor((at + a.peek) / 9) % 2 ? 1 : -1;
+              const cl = LOCAL(tmp.set(c.cx, 0, c.cz), tmp), off = side * c.r * .62 / J.SC;   // (the cover's edge as it looks from your side, in its own frame)
+              HPw.x = (cl.x + off) * .42 * out; W('chest', .55, 0, -side * .15 * out); W('neck', -.35 * out, -side * .12 * out, -side * .2 * out); W('head', -.25 * out, 0, -side * .15 * out);
+              const dist = A.camera.position.distanceTo(head.getWorldPosition(tmp2)); if (dist < 12 && onView(head, .9) && (out > .3 || dist < 6)) { a.caught = t; a.dur = at + 5.6; } }
+            else { const q = t - a.caught; HPw.set(0, .36 + (H - .36) * smooth(4.6, 5.3, q), -.08 * (1 - smooth(4.6, 5.3, q))); if (q < 4.6) { leg(1, -1.75, 2.45, -.55, .6, .2); leg(-1, -1.75, 2.45, -.55, .6, -.2); W('chest', .45); }
+              if (q < .5) look = 'none';
+              else if (q < 2.2) { look = 'cam'; const j = snapsH(t, R.step && 1 / 60); W('neck', R.J.neck.want[0] + j[0], R.J.neck.want[1] + j[1], j[2]); arm(1, j[3], .3 + j[4], -.4); arm(-1, j[4], .3 + j[3], -.4); }
+              else if (q < 4.6) { look = 'cam'; for (const sx of [1, -1]) arm(sx, -1.3 + Math.sin(q * 13 + sx) * .35, .3, -.7 + Math.sin(q * 13 + sx) * .3); hp[1] = hp[-1] = 'open'; }
+              else look = 'none';
+              if (q > 5.3 && !a.left) { a.left = 1; pop([...HOME]); st.home = [...HOME]; } } } },
+        // writing in the fog (only when the weather is foggy, at the real keep)
+        fog: { dur: 11, kind: 'gag', cap: 1, begin(a) { if (LIVE && A.weather?.kind !== 'fog') return false; fctx.clearRect(0, 0, 512, 256); fogTex.needsUpdate = true; a.word = st.mood > .5 ? 'BOO' : 'HI!'; a.strokes = strokesFor(a.word); a.pen = null; a.drips = []; },
+          pose(a, at) { fogPose(a, at); } },
+        duck: { dur: 1.7, kind: 'react', pose(a, at) { const k = env(at, a.dur, .18, .5); HPw.y = H - .25 * k; leg(1, -.7 * k, 1.1 * k, -.3 * k); leg(-1, -.7 * k, 1.1 * k, -.3 * k); W('chest', .45 * k); head.updateMatrixWorld(true);
+          for (const sx of [1, -1]) reach(sx, head.localToWorld(tmp.set(sx * .05, .12, .18))); hp[1] = hp[-1] = 'open'; look = 'down'; st.crouch = true; } },
+        bored: { dur: 2.4, kind: 'react', begin() { say(st.cheeky ? 'Enough! The artist rests.' : 'All right, all right! Later!', 3); },
+          pose(a, at) { arm(-1, -1.6, .3, -.8 + Math.sin(at * 9) * .4); hp[-1] = 'open'; look = 'away'; } },
+        stare: { dur: 4, kind: 'react', begin() { say(lines()[Math.floor(Math.random() * 5)], 3.6); }, pose() { look = 'cam'; } },
+        unmask: { dur: 3.6, kind: 'react', begin() { st.grin = 0; }, pose(a, at) { gOpen = smooth(1.1, 2.2, at); gShow = 1 - smooth(2.5, 3.2, at); grin.updateMatrixWorld(true);
+          if (at > .5 && at < 3.2) reachFace(-1, grin.localToWorld(tmp.set(-.085, -.075, .02))); else if (at >= 3.2) reachL(-1, [-.24, H + .2, .12]); hp[-1] = at > 2.5 ? 'fist' : 'pinch'; } },
+        remask: { dur: 2.8, kind: 'react', begin() { st.grin = 1; }, pose(a, at) { gShow = smooth(.3, .9, at); gOpen = 1 - smooth(1.2, 2.2, at); grin.updateMatrixWorld(true);
+          if (at < 2.4) reachFace(-1, grin.localToWorld(tmp.set(-.085, -.075, .02))); hp[-1] = at < .9 ? 'fist' : 'pinch'; } },
       };
-      const ROOT_LIVE = !!ap.id;
+      // a spot on your screen to come back to, or to knock from: it walks there if it can, else pops there in confetti
+      function spotOnScreen(a, why) {
+        const f = camFwd(), c = A.camera.position, rgt = V(-f.z, 0, f.x); let spot = null;
+        for (const [d, s] of why === 'knock' ? [[1.7, 0], [2.2, 0], [9, 0], [12, .5], [7, -.5]] : [[7, .55], [7, -.55], [9, .4], [5, .5], [11, 0], [14, .3]]) {
+          const x = c.x + f.x * d + rgt.x * s * d * .6, z = c.z + f.z * d + rgt.z * s * d * .6;
+          if (ok(x, z) && (why !== 'knock' || d > 3 || c.y - gy(x, z) < 2.8)) { spot = [x, z, d]; break; } }
+        if (!spot) return false;
+        a.spot = spot; a.near = spot[2] < 3;
+        if (Math.hypot(spot[0] - st.x, spot[1] - st.z) < 9 && clearPath(st.x, st.z, spot[0], spot[1])) st.target = [spot[0], spot[1], 2.6]; else pop(spot);
+        if (why === 'knock') say(st.mood > .5 ? 'Knock, knock.' : st.cheeky ? 'Oi! You in there!' : 'Hello? Anyone in there?', 3.4);
+        return true;
+      }
+      // cover to hide behind: the barrow's standing stones and the trees at the forest edge; the spot behind it, from your side
+      function coverFor() {
+        const cam = A.camera.position, list = [[-21.45, -3.1, .5], [-21.5, .2, .46], ...forestTrees().map(([x, z, s]) => [x, z, .2 * s])].filter(([x, z, r]) => r >= .3 && Math.hypot(x - HOME[0], z - HOME[1]) < 40);   // (only what is wide enough to hide behind)
+        const opts = list.map(([cx, cz, r]) => { let vx = cx - cam.x, vz = cz - cam.z; const l = Math.hypot(vx, vz) || 1; vx /= l; vz /= l; const x = cx + vx * (r * .75 + .34), z = cz + vz * (r * .75 + .34);
+          return { cx, cz, r, vx: -vx, vz: -vz, at: [x, z], d: Math.hypot(cx - HOME[0], cz - HOME[1]) }; })
+          .filter(o => { const [x, z] = o.at, k = KEEP_OUT[0]; return !(x > k[0] - .4 && x < k[1] + .4 && z > k[2] - .4 && z < k[3] + .4) && !inSolid(x, .5, z, .3); }).sort((p, q) => p.d - q.d);   // (it pops there, so the barrow's stones will do too)
+        return opts[Math.floor(Math.random() * Math.min(3, opts.length))] || null;
+      }
+      // the tiptoe gait: each step a knee lifted high and held, the toe set down ahead, the weight moved over onto it
+      function sneakPose(a, at, len, dt) {
+        const P_ = 1.25, n = Math.floor(at / P_), u = (at % P_) / P_, sx = n % 2 ? 1 : -1, o = -sx;
+        const lift = u < .28 ? smooth(0, .28, u) : u < .55 ? 1 : u < .78 ? 1 - smooth(.55, .78, u) : 0, place = smooth(.55, .78, u);
+        leg(sx, -1.25 * lift - .5 * place * (1 - lift), 1.75 * lift + .25 * place * (1 - lift), .85 * lift + .65 * (1 - lift), -.2 * (1 - lift), sx * .07);
+        leg(o, -.05 + .35 * (1 - place), .15, .78, -.8, o * .06);
+        HPw.y = H + .025 - lift * .01; W('chest', .38); W('hips', .08, 0, sx * .03);
+        for (const s of [1, -1]) reachL(s, [s * .13, H + .43, .22], [.6, -.8, .2]); hp[1] = hp[-1] = 'relaxed'; droop[1] = droop[-1] = 1.1;
+        if (a.d && u > .55 && u < .8) { const step = len * (dt / (P_ * .23)); st.x += a.d[0] * step; st.z += a.d[1] * step; }
+        look = 'none'; const side = (n % 3) - 1; W('neck', -.2, side * .55, 0); W('head', -.1, side * .45, -side * .1); swing = .03;
+      }
+      // writing in the mist: a patch of fog fades in on a pane before it; its finger wipes the letters clear; drops gather where
+      // each stroke ends and run down; at the end the mist closes over the words again
+      function fogPose(a, at) {
+        const s = a.strokes, spd = .8, op = smooth(0, .9, at) * (1 - smooth(a.dur - 1.2, a.dur, at)), cam = A.camera.position;
+        if (!a.planeSet) { a.planeSet = 1; g.updateMatrixWorld(true); fogPlane.position.copy(g.localToWorld(tmp.set(-.12, 1.42, .62))); fogPlane.lookAt(cam); fogPlane.visible = true;
+          fogPlane.material.color.set(st.mood > .5 ? '#cfdde8' : '#ffffff'); fctx.globalCompositeOperation = 'source-over'; fctx.clearRect(0, 0, 512, 256); fctx.drawImage(mistBase, 0, 0); fogTex.needsUpdate = true; }
+        fogPlane.material.opacity = op; wantYaw = Math.atan2(cam.x - st.x, cam.z - st.z);
+        let d = Math.max(0, at - 1.1) * spd, pen = null, drawing = false;
+        for (const S_ of s) { let L = 0; for (let i = 1; i < S_.length; i++) L += Math.hypot(S_[i][0] - S_[i - 1][0], S_[i][1] - S_[i - 1][1]);
+          if (d < .25) { const from = pen || [.5, .5], to = S_[0], u = d / .25; pen = [from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]; break; }
+          d -= .25; if (d < L) { for (let i = 1; i < S_.length; i++) { const l = Math.hypot(S_[i][0] - S_[i - 1][0], S_[i][1] - S_[i - 1][1]); if (d <= l) { const u = d / (l || 1); pen = [S_[i - 1][0] + (S_[i][0] - S_[i - 1][0]) * u, S_[i - 1][1] + (S_[i][1] - S_[i - 1][1]) * u]; break; } d -= l; } drawing = true; break; }
+          d -= L; pen = S_[S_.length - 1]; if (a.lastEnd !== S_) { a.lastEnd = S_; a.drips.push({ x: pen[0] * 512, y: (1 - pen[1]) * 256, v: 14 + Math.random() * 10, life: 1.8 + Math.random() }); } }
+        const writing = pen && at < a.dur - 2.6;
+        if (writing && drawing && a.pen) { const x0 = a.pen[0] * 512, y0 = (1 - a.pen[1]) * 256, x1 = pen[0] * 512, y1 = (1 - pen[1]) * 256, n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2.5));
+          fctx.globalCompositeOperation = 'destination-out';
+          for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n + (Math.random() - .5) * 2, y = y0 + (y1 - y0) * i / n + (Math.random() - .5) * 2, r = 8 + Math.random() * 3;
+            const gr = fctx.createRadialGradient(x, y, r * .3, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,.95)'); gr.addColorStop(.7, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); fctx.fillStyle = gr; fctx.beginPath(); fctx.arc(x, y, r, 0, 6.3); fctx.fill(); }
+          if (Math.random() < .12) a.drips.push({ x: x1 + (Math.random() - .5) * 6, y: y1 + 6, v: 6 + Math.random() * 8, life: 1 + Math.random() });
+          fctx.globalCompositeOperation = 'source-over'; fctx.strokeStyle = 'rgba(255,255,255,.18)'; fctx.lineWidth = 1.2; fctx.beginPath(); fctx.moveTo(x0, y0 - 9); fctx.lineTo(x1, y1 - 9); fctx.stroke(); }   // (the wiped edge beads up a little brighter)
+        const dt_ = 1 / 60; for (const D of a.drips) { if (D.life <= 0) continue; D.life -= dt_; const y0 = D.y; D.y += D.v * dt_; D.v *= .985;
+          fctx.globalCompositeOperation = 'destination-out'; fctx.strokeStyle = 'rgba(0,0,0,.8)'; fctx.lineWidth = 2.4; fctx.beginPath(); fctx.moveTo(D.x, y0); fctx.lineTo(D.x, D.y); fctx.stroke();
+          fctx.globalCompositeOperation = 'source-over'; fctx.fillStyle = 'rgba(255,255,255,.55)'; fctx.beginPath(); fctx.arc(D.x, D.y + 1.5, 2.2, 0, 6.3); fctx.fill(); }
+        if (at > a.dur - 3) { fctx.globalCompositeOperation = 'source-over'; fctx.globalAlpha = .035; fctx.drawImage(mistBase, 0, 0); fctx.globalAlpha = 1; }   // the mist closing over it
+        fogTex.needsUpdate = true;
+        if (writing) { a.pen = drawing ? pen : null; fogPlane.updateMatrixWorld(true); reach(-1, fogPlane.localToWorld(tmp.set((pen[0] - .5) * 1.1, (pen[1] - .5) * .55, -.02))); hp[-1] = 'point'; }
+        else a.pen = null;
+      }
       // the letters it draws in the mist: strokes of [u, v] points (v up), the pen lifts between them
       function strokesFor(w) {
         const arc = (cx, cy, rx, ry, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
@@ -6628,207 +6988,220 @@ const BEASTS = {
         return [[[.08, .82], [.08, .18]], [[.08, .82], ...arc(.14, .66, .13, .16, Math.PI / 2, -Math.PI / 2), [.08, .5]], [[.08, .5], ...arc(.15, .34, .15, .16, Math.PI / 2, -Math.PI / 2), [.08, .18]],
                 arc(.5, .5, .12, .3, Math.PI / 2, Math.PI / 2 + Math.PI * 2, 24), arc(.81, .5, .12, .3, Math.PI / 2, Math.PI / 2 + Math.PI * 2, 24)];
       }
-      // ---- poses
-      // idle gestures: it drifts from one to the next every few seconds (the joints ease between them), so it never stands parked.
-      // Cheeky ones are cockier (hands on hips, a lean); friendly ones lighter (loose arms, a hand on the chin, drumming fingers).
-      const IDLES = { friendly: ['loose', 'hip', 'behind', 'chin', 'drum', 'twirl', 'loose'], cheeky: ['hips', 'lean', 'behind', 'hips', 'twirl', 'chin'] };
+      // SAY CHEESE. Out of its tiny belt pouch, hand over hand, comes a folding tripod far too long for it; then an old bellows
+      // camera. It plants them facing you, ducks under the black cloth (legs and cap point sticking out), pops out with a flash
+      // pan held high, counts you down on its fingers, 3, 2, 1: the pan flares (the flash spreads over your screen from it) in
+      // a puff of smoke. It pulls the picture out, looks at it, turns it round to show you: it is your own view, as your screen
+      // showed it at the flash. It throws the picture up in a burst of confetti and packs everything back into the pouch.
+      const camQ = new T.Quaternion(), camE = new T.Euler(), pouchW = V(), handW = V(), topW = V(), botW = V();
+      function cheesePose(a, at, t) {
+        const PL = a.tp, pouch = J.pouch; pouch.updateMatrixWorld(true); pouch.localToWorld(pouchW.set(0, .01, .01));
+        const b = beat(at, [0, .5, .9, 1.9, 2.9, 3.6, 4.0, 4.8, 5.4, 5.8, 6.4, 9.4, 9.8, 10.4, 11.2, 12.0, 12.8, 14.0, 14.6, 15.8, 18.4, 19.0, 19.9, 20.3, 21.6, 22.2, 23.4]);
+        g.updateMatrixWorld(true); const wp = p => g.localToWorld(V(...p));
+        const triTop = wp([PL[0], 1.27, PL[2]]), triBase = wp([PL[0], 0, PL[2]]), camAt = wp([PL[0], 1.36, PL[2]]);
+        camE.set(0, st.yaw, 0); camQ.setFromEuler(camE);   // (the lens toward you)
+        gag.grp.visible = true; let triLen = 0, spread = 0, camSize = 0, ext = 0, under = 0, panOn = false, cardOn = false;
+        const pouchL = LOCAL(pouchW, tmp4).toArray(), hand1 = () => gloveW(1, handW);
+        look = 'cam';
+        // pulling the tripod out, hand over hand (its far end still in the pouch until the last)
+        if (b === 0) { reachL(-1, camLocal(.9, H + .45)); hp[-1] = 'point'; W('head', 0, 0, .2); }
+        if (b === 1) { reachL(1, pouchL); hp[1] = 'pinch'; look = 'down'; }
+        if (b === 2 || b === 3) { const u = b === 2 ? smooth(.9, 1.8, at) : 1, lead = b === 3 ? -1 : 1;
+          reachL(1, [.16 + u * .1, H + .05 + u * .85, .12]); hp[1] = 'grip';
+          if (b === 3) { const v = smooth(1.9, 2.8, at); reachL(-1, [.05 - v * .1, H + .05 + v * .95, .14]); hp[-1] = 'grip'; }
+          hand1(); triLen = Math.min(1.5, handW.distanceTo(pouchW) / J.SC * (b === 3 ? 1 + smooth(1.9, 2.8, at) * .5 : 1)); gag.tripod(handW, pouchW, triLen * J.SC, 0); look = 'up'; W('chest', -.15); }
+        // planting it before you; the legs swing open with a thunk
+        if (b === 4) { const u = smooth(2.9, 3.4, at); spread = smooth(3.25, 3.55, at); triLen = 1.5;
+          const top = tmp.copy(hand1()).lerp(triTop, u), bot = tmp2.copy(top).sub(V(0, 1.5 * J.SC, 0)).lerp(triBase, u); gag.tripod(top, bot, 1.5 * J.SC * (1 - spread * .07), spread);
+          reach(1, top.clone().add(V(0, .02, 0))); hp[1] = 'grip'; reachL(-1, [-.1, H + .5, PL[2] * .6]); hp[-1] = 'grip'; W('chest', .25);
+          if (spread > .9 && !a.thunk) { a.thunk = 1; conf.burst(triBase, 6, ['#7a6a52', '#8d7c61'], .5, .7, .4); } }
+        if (b >= 5) { spread = 1; triLen = 1.5; if (b <= 23) gag.tripod(triTop, triBase, 1.5 * J.SC * .93, 1); }
+        // the camera, out of the pouch (far bigger than the pouch), onto the tripod; the bellows drawn out
+        if (b === 5) { reachL(1, pouchL); hp[1] = 'pinch'; look = 'down'; }
+        if (b === 6) { const u = smooth(4.0, 4.7, at); reachL(1, [.22, H + .05 + u * .45, .16 + u * .1]); hp[1] = 'grip'; camSize = .12 + u * .88; hand1(); gag.camera(handW.clone().add(V(0, .06, 0)), camQ, camSize, 0); look = 'hands'; }
+        if (b === 7) { const u = smooth(4.8, 5.3, at); camSize = 1; hand1(); const p = handW.clone().add(V(0, .06, 0)).lerp(camAt, u); gag.camera(p, camQ, 1, 0); reach(1, p.clone().add(V(0, -.04, 0))); reach(-1, p.clone().add(V(0, -.02, -.05))); hp[1] = hp[-1] = 'grip'; W('chest', .2); }
+        if (b >= 8 && b <= 21) { camSize = 1; ext = b === 8 ? smooth(5.4, 5.8, at) : 1; gag.camera(camAt, camQ, 1, ext);
+          if (b === 8) { const fr = tmp.set(0, 0, .02 + ext * .13).applyQuaternion(camQ).add(camAt); reach(-1, fr); hp[-1] = 'pinch'; reach(1, camAt.clone().add(V(0, .1, 0))); hp[1] = 'grip'; } }
+        // under the cloth: bent over behind the camera, legs and cap point sticking out; a leg kicks up, a hand finds the lens
+        if (b === 9) { under = smooth(5.8, 6.3, at); W('chest', 1.0 * under); W('hips', .15 * under); reach(1, camAt.clone().add(V(0, .12, 0))); hp[1] = 'grip'; look = 'down'; }
+        if (b === 10) { under = 1; W('chest', 1.05); W('hips', .18); HPw.z = .04; look = 'none'; W('neck', .2, 0, 0);
+          const fr = tmp.set(0, 0, .2).applyQuaternion(camQ).add(camAt); reach(-1, fr); hp[-1] = 'pinch';
+          reach(1, camAt.clone().add(V(0, .1, 0))); hp[1] = 'grip';
+          if (at > 7.3 && at < 8.4) { leg(-1, .55, 1.1, .6, Math.sin(t * 14) * .5, -.05); } }
+        if (b === 11) { under = 1 - smooth(9.4, 9.6, at); W('chest', -.12); arm(1, -1.2, .9, -.3); arm(-1, -1.2, .9, -.3); hp[1] = hp[-1] = 'spread'; }
+        // the flash pan held high; the countdown on its other hand: three, two, one
+        if (b >= 12 && b <= 16) { panOn = true; const k = b === 12 ? smooth(9.8, 10.2, at) : 1; arm(1, -2.75 * k, .35, -.15); hp[1] = 'grip';
+          reachL(-1, [-.26, H + .62, .36], [.6, -.8, .1]); hp[-1] = b === 13 ? 'three' : b === 14 ? 'two' : b === 15 ? 'one' : 'spread'; twist[-1] = -1.3; W('chest', -.05);
+          if (b >= 13 && b <= 15) { const n = at - [10.4, 11.2, 12.0][b - 13]; W('head', n < .15 ? .18 : .02, 0, .1); } }
+        if (b >= 16 && !a.flashed) { a.flashed = 1; gag.capture(); gag.pan.getWorldPosition(tmp); tmp.y += .03; flashFrom(tmp); gag.flare.position.copy(tmp); gag.puff(tmp); a.flare = at; }
+        if (b === 16) { panOn = true; arm(1, -2.75, .35, -.15); hp[1] = 'grip'; W('chest', -.22); HPw.z = -.05; W('head', -.15, 0, -.1); arm(-1, -.4, .5, -.4); hp[-1] = 'spread';
+          if (at > 13.1) { arm(-1, -1.4, .3, -1.4 + Math.sin(t * 16) * .35); W('chest', .1 + Math.sin(t * 20) * .04); } }       // waving the smoke away, coughing
+        if (a.flare != null) { const u = at - a.flare; gag.flare.visible = u < .5; gag.flare.scale.setScalar(.2 + u * 3); gag.flare.material.opacity = Math.max(0, 1 - u * 2); }
+        // the picture: out of the back of the camera, looked at, then turned round to show you
+        const cardHold = () => { gloveW(1, tmp); arms[0].gl.h.updateMatrixWorld(true); };
+        if (b === 17) { const u = smooth(14.0, 14.5, at); reach(1, camAt.clone().add(V(0, .14 + u * .06, 0))); hp[1] = 'pinch'; W('chest', .25); cardOn = u > .2;
+          if (cardOn) { gag.card.position.copy(camAt).add(V(0, .12 + u * .1, 0)); gag.card.quaternion.copy(camQ); } }
+        if (b === 18) { reachL(1, [.06, H + .62, .3]); hp[1] = 'pinch'; cardOn = true; cardHold(); gag.card.position.copy(tmp).add(V(0, .05, 0)); head.getWorldPosition(tmp2); gag.card.lookAt(tmp2); look = 'card'; W('head', R.J.head.want[0], R.J.head.want[1], .25); }
+        if (b === 19) { reachL(1, [.4, H + .5, .42]); hp[1] = 'pinch'; cardOn = true; cardHold(); gag.card.position.copy(tmp).add(V(0, .06, 0)); gag.card.lookAt(A.camera.position); W('head', -.05, 0, .2); reachL(-1, [-.21, H + .07, .04]); }
+        if (b === 20) { const u = smooth(18.4, 18.7, at); arm(1, -2.9 * u, .4, -.1); hp[1] = 'open'; cardOn = u < .95; cardHold(); gag.card.position.copy(tmp).add(V(0, .06 + u * .6, 0)); gag.card.rotation.set(u * 9, u * 6, 0);
+          if (u > .9 && !a.tossed) { a.tossed = 1; conf.burst(gag.card.position, 40, CONF, 1.6, 1.8, 1.2); } look = 'up'; }
+        // packing it all away again: the camera into the pouch, the tripod's legs folded, the tripod pushed down into the pouch
+        if (b === 21) { const u = smooth(19.0, 19.8, at); camSize = 1 - u * .88; reach(1, camAt.clone().lerp(pouchW, u).add(V(0, .05, 0))); hp[1] = 'grip'; gag.camera(camAt.clone().lerp(pouchW, u).add(V(0, .06 * (1 - u), 0)), camQ, camSize, 1 - u); look = 'hands'; }
+        if (b === 22) { const u = smooth(19.9, 20.25, at); gag.tripod(triTop, triBase, 1.5 * J.SC * .93, 1 - u); reach(-1, triTop.clone().add(V(0, -.1, 0))); hp[-1] = 'grip'; }
+        if (b === 23) { const u = smooth(20.3, 21.5, at), len = 1.5 * (1 - u); const top = tmp.copy(pouchW).add(V(0, len * J.SC, 0)); gag.tripod(top, pouchW, len * J.SC, 0);
+          reach(1, top.clone().add(V(0, .02, 0))); hp[1] = 'fist'; look = 'down'; W('chest', .1); }
+        if (b === 24) { reachL(1, pouchL); hp[1] = 'open'; }
+        if (b === 25) { for (const sx of [1, -1]) reachL(sx, [sx * .05, H + .3, .26 + (Math.floor(t * 8) % 2 ? .04 : 0) * sx]); hp[1] = hp[-1] = 'open'; }
+        if (b === 26) { W('chest', .5 * (1 - smooth(23.2, 23.8, at))); arm(-1, -.6, .4, -1.2); hp[-1] = 'open'; look = 'down'; }
+        if (b < 4) gag.tripod(handW, pouchW, b <= 1 ? 0 : triLen * J.SC, 0);
+        if (b < 6 || b >= 22) gag.camera(camAt, camQ, b === 21 ? camSize : 0, 0);
+        if (b > 23) gag.tripod(triTop, triBase, 0, 0);
+        // the cloth: over the head and shoulders while under it, hanging down the camera's back otherwise
+        if (camSize > .9 && b >= 8 && b <= 20) { gag.cloth.visible = true; const back = tmp.set(0, 0, -.125).applyQuaternion(camQ).add(camAt), side = tmp2.set(.15, 0, 0).applyQuaternion(camQ);
+          const a0 = back.clone().add(V(0, .09, 0)).sub(side), a1 = back.clone().add(V(0, .09, 0)).add(side);
+          J.chest.updateMatrixWorld(true); const s0 = J.chest.localToWorld(V(.42, .12, -.02)), s1 = J.chest.localToWorld(V(-.42, .12, -.02)), fw = tmp3.set(0, .02, .2).applyQuaternion(camQ), h0 = a0.clone().add(fw).sub(side.clone().multiplyScalar(.25)), h1 = a1.clone().add(fw).add(side.clone().multiplyScalar(.25));   // (not in use: folded over the camera's top)
+          gag.drape(a0, a1, h0.lerp(s1, under), h1.lerp(s0, under), -.05 + under * .07, under * .2); } else gag.cloth.visible = false;
+        gag.pan.visible = panOn; if (panOn) { gloveW(1, tmp); gag.pan.position.copy(tmp).add(V(0, .16, 0)); gag.pan.rotation.set(0, st.yaw, 0); }
+        gag.card.visible = cardOn;
+        st.crouch = under > .5;
+      }
+      // the caught twitch: quick, unnatural snaps of head and shoulders
+      function snapsH(t, dt) { const s = st.sn ??= [snaps(.35, .09), snaps(.5, .07), snaps(.45, .11), snaps(.5, .08), snaps(.5, .1)]; return s.map(f => f(t, 1 / 60)); }
+      // ---- the base poses: standing (never parked: an idle gesture every few seconds, a quick move into it and a held
+      // beat; cheeky ones cockier, friendly ones lighter) and its light, skipping walk on its toes
+      const IDLES = { friendly: ['loose', 'hip', 'behind', 'chin', 'drum', 'twirl', 'loose', 'tilt'], cheeky: ['hips', 'lean', 'behind', 'hips', 'twirl', 'chin', 'tilt'] };
       const idle = t => {
         const L = IDLES[st.cheeky ? 'cheeky' : 'friendly'], i = Math.floor(t / 5.5), kind = L[Math.floor(nz(i * 3.1 + 7) * L.length)];
-        st.idleKind = kind; st.idleCurl = .3;
-        const lo = sx => { R.want('sh' + sx, .1 + Math.sin(t * 1.1 + sx) * .06, 0, sx * .2); R.want('el' + sx, -.55 - Math.sin(t * 1.3 + sx) * .12); };
-        if (kind === 'loose') { lo(1); lo(-1); st.idleCurl = .25; }
-        if (kind === 'hip') { reachFolk(J, 1, [.21, H + .07, .04]); lo(-1); }
-        if (kind === 'hips' || kind === 'lean') { for (const sx of [1, -1]) reachFolk(J, sx, [sx * .21, H + .07, .04]); st.idleCurl = .6; }
-        if (kind === 'lean') { hips.position.x += .04; R.want('hips', 0, .1, .07); R.want('th-1', -.12, 0, .16); R.want('kn-1', .4); R.want('an-1', .55); R.want('th1', 0, 0, .03); R.want('kn1', .02); }   // weight on one leg, the other crossed over on its toe
-        if (kind === 'behind') { for (const sx of [1, -1]) reachPole(J, sx, [sx * .07, H + .06, -.17], [.5, -.6, -.6]); st.idleCurl = .5; }
-        if (kind === 'chin') { head.updateMatrixWorld(true); reachPole(J, -1, LOCAL(head.localToWorld(tmp.set(-.02, -.03, .14)), tmp3).toArray(), [.3, -.9, .3]);
-          reachPole(J, 1, [-.03, H + .3, .19], [.6, -.8, .2]); st.idleCurl = .55; }
-        if (kind === 'drum') { reachPole(J, -1, [-.12, H + .2, .22], [.5, -.8, .2]); lo(1); st.idleCurl = -1; }
-        if (kind === 'twirl') { lo(1); R.want('sh-1', -.55, 0, -.35); R.want('el-1', -1.05 + Math.sin(t * 2.2) * .15); st.idleCurl = .1; }
+        st.idleKind = kind;
+        const lo = sx => { arm(sx, .1 + Math.sin(t * 1.1 + sx) * .05, .2, -.5 - Math.sin(t * 1.3 + sx) * .1); hp[sx] = 'relaxed'; };
+        if (kind === 'loose') { lo(1); lo(-1); }
+        if (kind === 'hip') { reachL(1, [.21, H + .07, .04]); hp[1] = 'fist'; lo(-1); }
+        if (kind === 'hips' || kind === 'lean') { for (const sx of [1, -1]) reachL(sx, [sx * .21, H + .07, .04]); hp[1] = hp[-1] = 'fist'; }
+        if (kind === 'lean') { HPw.x = .04; W('hips', 0, .1, .07); leg(-1, -.12, .4, .55, -.5, .16); leg(1, 0, .02, .1, 0, .03); }   // weight on one leg, the other crossed over on its toe
+        if (kind === 'behind') { for (const sx of [1, -1]) reachL(sx, [sx * .07, H + .06, -.17], [.5, -.6, -.6]); hp[1] = hp[-1] = 'relaxed'; }
+        if (kind === 'chin') { head.updateMatrixWorld(true); reachPole(J, -1, LOCAL(head.localToWorld(tmp.set(-.02, -.03, .14)), tmp3).toArray(), [.3, -.9, .3]); hp[-1] = 'pinch';
+          reachL(1, [-.03, H + .3, .19], [.6, -.8, .2]); hp[1] = 'relaxed'; }
+        if (kind === 'drum') { reachL(-1, [-.12, H + .2, .22], [.5, -.8, .2]); lo(1); hp[-1] = 'open'; }
+        if (kind === 'twirl') { lo(1); arm(-1, -.55, .35, -1.05 + Math.sin(t * 2.2) * .12); hp[-1] = 'point'; }
+        if (kind === 'tilt') { reachL(1, [.21, H + .07, .04]); hp[1] = 'fist'; lo(-1); W('head', -.05, 0, (i % 2 ? .34 : -.3)); }
       };
       const stand = (t, hos) => {
         const lively = (1 - hos) * (st.cheeky ? .45 : 1), b = Math.abs(Math.sin(t * 3.3)) * lively;
-        hips.position.set(Math.sin(t * 1.65) * .014 * lively, H + b * .028 - .012, 0);
-        R.want('hips', 0, Math.sin(t * .8) * .05 * lively, Math.sin(t * 1.65) * .03 * lively);
-        for (const L of legs) { R.want('th' + L.sx, -.05 * lively * Math.sin(t * 1.65 + L.sx), 0, L.sx * (.05 + .03 * (1 - hos))); R.want('kn' + L.sx, .07 + .06 * b); R.want('an' + L.sx, .3 * lively + .04); }
-        R.want('chest', .02 - .04 * lively, 0, -Math.sin(t * 1.65) * .025 * lively);
-        if (hos > .5) for (const a of arms) { R.want('sh' + a.sx, .02, 0, a.sx * .05); R.want('el' + a.sx, -.05); }
+        HPw.set(Math.sin(t * 1.65) * .014 * lively, H + b * .028 - .012, 0);
+        W('hips', 0, Math.sin(t * .8) * .05 * lively, Math.sin(t * 1.65) * .03 * lively);
+        for (const L of legs) { const an = .3 * lively * b + .04; leg(L.sx, -.05 * lively * Math.sin(t * 1.65 + L.sx), .07 + .06 * b, an, -an * .9, L.sx * (.05 + .03 * (1 - hos))); }
+        W('chest', .02 - .04 * lively, 0, -Math.sin(t * 1.65) * .025 * lively);
+        if (hos > .5) { for (const sx of [1, -1]) arm(sx, .02, .05, -.05); hp[1] = hp[-1] = 'relaxed'; }
         else idle(t);
         J.chest.scale.set(1, 1 + (hos > .5 ? 0 : Math.sin(t * 1.4) * .01), 1);                         // (when hostile, it does not breathe)
       };
-      const walk = (ph, amp) => {   // a light, skipping walk on its toes: it rises mid-stride, arms swing wide
-        const s0 = Math.sin(ph); hips.position.set(s0 * .015 * amp, H + Math.abs(Math.sin(ph)) * .05 * amp - .01, 0);
-        for (const L of legs) { const p = ph + (L.sx > 0 ? 0 : Math.PI), s = Math.sin(p), lift = Math.max(0, Math.sin(p + 1.35));
-          R.want('th' + L.sx, -s * .5 * amp, 0, L.sx * .03); R.want('kn' + L.sx, (.1 + .95 * lift) * amp); R.want('an' + L.sx, (.35 + s * .15) * amp); }
-        for (const a of arms) { const s = Math.sin(ph + (a.sx > 0 ? 0 : Math.PI)); R.want('sh' + a.sx, s * .55 * amp, 0, a.sx * (.28 + Math.max(0, s) * .25)); R.want('el' + a.sx, -.5 - Math.max(0, -s) * .5); }
-        R.want('hips', 0, -s0 * .1 * amp, s0 * .04 * amp); R.want('chest', -.02, s0 * .14 * amp, -s0 * .03 * amp);
+      const walkPose = (ph, amp) => {   // a light, skipping walk on its toes: it rises mid-stride, arms swing wide; the toes bend as each foot pushes off
+        const s0 = Math.sin(ph); HPw.set(s0 * .015 * amp, H + Math.abs(Math.sin(ph)) * .05 * amp - .01, 0);
+        for (const L of legs) { const p = ph + (L.sx > 0 ? 0 : Math.PI), s = Math.sin(p), lift = Math.max(0, Math.sin(p + 1.35)), push = Math.max(0, -s);
+          leg(L.sx, -s * .5 * amp, (.1 + .95 * lift) * amp, (.35 + s * .15 + push * .25) * amp, -push * .7 * amp, L.sx * .03); }
+        for (const a of arms) { const s = Math.sin(ph + (a.sx > 0 ? 0 : Math.PI)); arm(a.sx, s * .55 * amp, .28 + Math.max(0, s) * .25, -.5 - Math.max(0, -s) * .5); hp[a.sx] = 'relaxed'; }
+        W('hips', 0, -s0 * .1 * amp, s0 * .04 * amp); W('chest', -.02, s0 * .14 * amp, -s0 * .03 * amp);
       };
       const lookW = (p, k = 1) => { g.updateMatrixWorld(true); const l = LOCAL(p, tmp3), hy = H + .64; let y = clampA(Math.atan2(l.x, l.z), 1.25) * k; const pit = clampA(-Math.atan2(l.y - hy, Math.hypot(l.x, l.z)), .6) * k;
-        R.want('neck', pit * .4, y * .45, R.J.neck.want[2]); R.want('head', pit * .6, y * .55, R.J.head.want[2]); };
-      const crouchPose = (k, deep = 1) => { hips.position.y = H - .5 * k * deep; hips.position.z = -.08 * k;
-        for (const L of legs) { R.want('th' + L.sx, -1.6 * k * deep, 0, L.sx * .16 * k); R.want('kn' + L.sx, 2.3 * k * deep); R.want('an' + L.sx, -.6 * k * deep); }
-        R.want('chest', .55 * k, 0, 0); };
-      const glow2 = (w, n, col, spd = 1.2, life = .7) => { for (let i = 0; i < n; i++) sparks.emit(w.x, w.y, w.z, (Math.random() - .5) * spd, (Math.random() - .2) * spd, (Math.random() - .5) * spd, life, col); };
-      const gloveW = (sx, out) => arms.find(a => a.sx === sx).gl.h.getWorldPosition(out);
+        W('neck', pit * .4, y * .45, R.J.neck.want[2]); W('head', pit * .6, y * .55, R.J.head.want[2]); };
+      // ---- what it chooses by itself, on this screen. In the preview it shows off often; at the real keep a show piece comes
+      // only every few minutes, with long rests between (on the wall, in the grass), and each gag comes once or a few times a visit.
+      const SHOWS = ['juggle', 'cartwheel', 'bow', 'maskoff', 'spin', 'marionette', 'flip', 'backflip', 'handstand', 'sneak', 'flower', 'creep', 'copy', 'aside'], RESTS = ['wallsit', 'lounge', 'lean'], GAGS = ['knock', 'spotlight', 'hide', 'fog'];
+      const TRICKS = { friendly: ['spin', 'juggle', 'bow', 'jingle', 'flower', 'flip', 'maskoff', 'backflip', 'peek', 'tilt', 'shrug'], cheeky: ['flip', 'flower', 'spin', 'jingle', 'whome', 'peek', 'bow', 'backflip', 'shrug'] };
+      const LOCK = ['spin', 'flip', 'juggle', 'bow', 'jingle', 'flower', 'maskoff', 'marionette', 'backflip', 'tilt', 'peek', 'whome', 'shrug', 'aside', 'duck', 'bored', 'lounge'];
+      const start = (name, t) => {
+        if (name === 'turn') { st.want = st.want > .5 ? 0 : 1; return true; }
+        if (name === 'trick') name = st.mood > .5 ? 'stare' : (L => L[Math.floor(Math.random() * L.length)])(TRICKS[st.cheeky ? 'cheeky' : 'friendly']);
+        const def = ACTS[name]; if (!def) return false;
+        const prev = st.act; st.target = null;
+        const a = { name, t0: t, dur: def.dur };
+        if (def.begin && def.begin.call(def, a, t) === false) { st.act = prev; return false; }
+        if (LOCK.includes(name) && a.yaw == null) a.yaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);   // (it faces you as it begins, and keeps that facing through the act)
+        st.act = a; st.crouch = false; st.last = name; if (def.cap) spend(name); return true;
+      };
       // ---- each frame
       return (t, dt = 1 / 60) => {
         dt = Math.min(dt, .1);
         const cam = A.camera.position;
         if (st.clicked) { st.clicked = false; st.clicks = st.clicks.filter(x => t - x < 8); st.clicks.push(t);
-          if (t < st.bored) {} else if (st.clicks.length > 4) { start('bored', t); st.bored = t + 9; st.clicks = []; } else if (!st.act || ['aside', 'stare'].includes(st.act.name)) start('trick', t); }
+          const busy = st.act && !['aside', 'stare', 'wallsit', 'lounge', 'lean'].includes(st.act.name);
+          if (t < st.bored) {} else if (st.clicks.length > 4) { start('bored', t); st.bored = t + 9; st.clicks = []; } else if (!busy) start('trick', t); }
         if (st.trig) { start(st.trig, t); st.trig = null; }
         // turning hostile: the bells go silent first, then it turns its grin aside and palms it away; under it, the
         // face with no mouth, and stars through its eyes. Turning back, the grin comes out of its hand and goes on again.
-        if (st.want > .5 && st.grin === 1) start('unmask', t); else if (st.want < .5 && st.grin === 0) start('remask', t);
+        if (st.want > .5 && st.grin === 1 && st.act?.name !== 'unmask') start('unmask', t); else if (st.want < .5 && st.grin === 0 && st.act?.name !== 'remask') start('remask', t);
         st.mood += (st.want - st.mood) * Math.min(1, dt * 1.1);
         const hos = st.mood, hush = smooth(.12, .4, hos);
         brass.color.copy(BR).lerp(DULL, hush); brass.metalness = .78 - hush * .45; brass.roughness = .3 + hush * .5;
-        // the camera: is it still (for "say cheese"); is it on the jester
+        // the camera: is it still; is it on the jester
         const camMoved = cam.distanceTo(st.camP) > .01 || 1 - Math.abs(A.camera.quaternion.dot(st.camQ)) > 1e-6; st.camP.copy(cam); st.camQ.copy(A.camera.quaternion);
         st.still = camMoved ? 0 : st.still + dt;
         head.getWorldPosition(tmp); const seen = onView(head, .95) && !st.gone, dist = cam.distanceTo(tmp);
         st.watched = seen ? st.watched + dt : st.watched; st.away = seen ? 0 : st.away + dt;
-        // ---- what it does by itself (on this screen): wanders about its spot, shows off now and then, comes back when you look away
+        // ---- what it does by itself
         let a = st.act, at = a ? t - a.t0 : 0;
-        if (a && at > a.dur) { if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; } st.act = a = null; }
-        if (!a && hos < .5) {
-          if (t > st.auto && !st.target) { start(['juggle', 'cartwheel', 'bow', 'maskoff', 'spin', 'marionette', 'aside', 'flip'][Math.floor(Math.random() * 8)], t); st.auto = t + 20 + Math.random() * 14; a = st.act; at = 0; }
-          else if (st.away > 25 && !st.still && st.comebacks.filter(x => t - x < 180).length < 3) { start('comeback', t); a = st.act; at = 0; }
-          else if (st.away > 25 && st.comebacks.filter(x => t - x < 180).length >= 3 && st.still < 1) { start('sulk', t); st.comebacks = []; a = st.act; at = 0; }
-          else if (seen && st.still > 6 && dist < 22 && t - st.cheeseAt > 50) { start('cheese', t); st.cheeseAt = t; a = st.act; at = 0; }
-          else if (!phone && performance.now() - ptr.at < 1500 && t - st.duckAt > 7 && hit() < .28) { start('duck', t); st.duckAt = t; a = st.act; at = 0; }
+        if (a && at > a.dur) { if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; }
+          if (a.name === 'cheese') gag.hideAll(); if (ACTS[a.name]?.kind === 'rest') { st.rest = t + (LIVE ? 60 + Math.random() * 60 : 25); if (st.z < 6.1 && !st.target) st.target = [st.x, 6.35, 1.1]; } st.act = a = null; }   // (after a rest by the wall: away from it again)
+        if (!a && hos < .5 && !st.noAuto) {
+          const go = n => start(n, t) && (a = st.act, at = 0, true);
+          if (st.away > 25 && !st.still && st.comebacks.filter(x => t - x < 180).length < 3) go('comeback');
+          else if (st.away > 25 && st.comebacks.filter(x => t - x < 180).length >= 3 && st.still < 1 && mayDo('sulk')) { if (go('sulk')) { spend('sulk'); st.comebacks = []; } }
+          else if (seen && st.still > 6 && dist < 22 && dist > 3 && mayDo('cheese') && (!LIVE || st.watched > 20)) go('cheese');
+          else if (!phone && performance.now() - ptr.at < 1500 && t - st.duckAt > 7 && hit() < .28) { if (go('duck')) st.duckAt = t; }
+          else if (t > st.auto && !st.target) { const pool = [...SHOWS, ...(Math.random() < .25 ? GAGS : [])].filter(n => n !== st.last && mayDo(n)); for (let k = 0; k < 4 && !go(pool[Math.floor(Math.random() * pool.length)]); k++);
+            st.auto = t + (LIVE ? 150 + Math.random() * 150 : 18 + Math.random() * 10); }
+          else if (t > st.rest && !st.target) { go(RESTS[Math.floor(Math.random() * 3)]); st.rest = t + (LIVE ? 60 : 25); }
           else if (t > st.next && !st.target) { for (let k = 0; k < 6; k++) { const an = Math.random() * 6.283, r = .6 + Math.random() * 1.6, x = st.home[0] + Math.cos(an) * r, z = st.home[1] + Math.sin(an) * r;
               if (ok(x, z) && clearPath(st.x, st.z, x, z)) { st.target = [x, z, 1.1]; break; } } st.next = t + 3 + Math.random() * 6; }
         }
-        // the hush before it turns: everything stops
-        if (hos > .5 && st.target && !a) st.target = null;
+        if (hos > .5 && st.target && !a) st.target = null;                                 // the hush before it turns: everything stops
         // ---- moving
-        if (st.gone > 0) { st.gone -= dt; if (st.gone <= 0 && st.popTo) { [st.x, st.z] = st.popTo; st.popTo = null; g.getWorldPosition(tmp); conf.burst(V(st.x, gy(st.x, st.z) + 1, st.z), 46, CONF, 2.4, 1.8); } }
-        g.visible = st.gone <= 0; cap.hide(g.visible);
+        if (st.gone > 0) { st.gone -= dt; if (st.gone <= 0 && st.popTo) { [st.x, st.z] = st.popTo; st.popTo = null; conf.burst(V(st.x, gy(st.x, st.z) + 1, st.z), 46, CONF, 2.4, 1.8); } }
+        g.visible = st.gone <= 0; cap.hide(g.visible); ribbons.hide(g.visible);
         let walking = false, speed = 0;
         if (st.target && st.gone <= 0) { const dx = st.target[0] - st.x, dz = st.target[1] - st.z, d = Math.hypot(dx, dz);
           if (d < .04) st.target = null; else { const v = Math.min(st.target[2], .4 + d * 2.5), s = Math.min(d, v * dt); st.x += dx / d * s; st.z += dz / d * s; walking = true; speed = v; st.headYaw = Math.atan2(dx, dz); } }
-        let wantYaw = walking ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
-        // ---- the base pose
-        pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); hips.position.set(0, H, 0); st.crouch = false;
-        if (walking) { st.ph += speed * dt / .58 * Math.PI; walk(st.ph, Math.min(1, speed / .9)); } else stand(t, hos);
-        if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0));
-          if (Math.abs(e0) > .45) { st.ph += dt * 11; walk(st.ph, .4); } }                     // (far round: it steps round to face you)
-        let gOpen = 0, gShow = st.grin, curl = hos > .5 ? .15 : walking ? .3 : Math.max(.05, st.idleCurl ?? .3), look = 'cam', open = 0, swing = .07 + speed * .1, marWant = 0, maskTilt = st.cheeky ? .2 : 0, flip = 0;
-        // ---- the acts on top
-        if (a) {
-          const k = env(at, a.dur), n = a.name;
-          if (n === 'spin') { pv.rotation.y = smooth(.25, 1.35, at) * Math.PI * 2; for (const x of arms) { R.want('sh' + x.sx, 0, 0, x.sx * 1.5 * k); R.want('el' + x.sx, -.1); }
-            curl = 0; swing = .6; if (at > .25 && at < 1.4) for (const sx of [1, -1]) glow2(gloveW(sx, tmp), 2, '#ffd27a', 1.2, .8);
-            if (st.cheeky && at > 1.35 && !a.sprayed) { a.sprayed = 1; gloveW(-1, tmp); tmp2.subVectors(cam, tmp).normalize(); for (let i = 0; i < 26; i++) sparks.emit(tmp.x, tmp.y, tmp.z, tmp2.x * 4 + (Math.random() - .5), tmp2.y * 4 + Math.random(), tmp2.z * 4 + (Math.random() - .5), .9, '#ffe2a0'); } }
-          if (n === 'flip') { flip = smooth(.5, 1.1, at) * (1 - smooth(st.cheeky ? 2.2 : 1.9, 2.6, at)); mask.updateMatrixWorld(true); reachFace(-1, mask.localToWorld(tmp.set(-.085, -.05, .03)));
-            curl = .5; R.want('head', R.J.head.want[0], 0, Math.sin(at * 3) * .1); }
-          if (n === 'juggle') { const P_ = .95, hy = H + .32;
-            for (const x of arms) { const ph = (at / P_ + (x.sx > 0 ? 0 : .5)) * Math.PI * 2; reachFolk(J, x.sx, [x.sx * (.2 + Math.cos(ph) * .05), hy + Math.sin(ph) * .05, .34]); }
-            balls.forEach((b, i) => { const u = ((at / (P_ * 1.5) + i / 3) % 1), half = u < .5, w = (half ? u : u - .5) * 2, from = half ? .12 : -.12, to = -from;
-              b.visible = k > .2; b.position.set(from + (to - from) * w, hy + .04 + Math.sin(w * Math.PI) * .62, .36); });
-            curl = .55; look = 'balls'; }
-          if (n === 'bow') { const b = smooth(.3, 1.1, at) * (1 - smooth(2.3, 3.1, at));
-            R.want('chest', 1.0 * b, 0, 0); R.want('hips', .25 * b, 0, 0); R.want('sh-1', -1.0 * b, 0, -.5 * b); R.want('el-1', -1.4 * b); R.want('sh1', .7 * b, 0, 1.0 * b); R.want('el1', -.1);
-            R.want('th-1', .45 * b, 0, -.05); R.want('kn-1', .35 * b); R.want('th1', -.2 * b, 0, .05); R.want('kn1', .3 * b); look = 'down'; curl = .1; }
-          if (n === 'jingle') { pv.rotation.z = Math.sin(at * 34) * .05 * k; pv.rotation.x = Math.sin(at * 29) * .03 * k; for (const x of arms) reachFolk(J, x.sx, [x.sx * .2, H + .06, .03]); swing = 1.1;
-            if (Math.random() < .5) bells[Math.floor(Math.random() * bells.length)].getWorldPosition(tmp), glow2(tmp, 1, '#fff0b0', .6, .5); }
-          if (n === 'flower') { const f = smooth(.4, .9, at) * (1 - smooth(3.3, 3.7, at)); flower.visible = f > .01; flower.scale.setScalar(Math.max(.01, f));
-            R.want('sh1', -1.2 * k, 0, .15); R.want('el1', -.35 * k); curl = .7;
-            if (at > 2.2 && !a.done) { a.done = 1; flower.getWorldPosition(tmp); tmp.y -= .2;
-              if (st.cheeky) { tmp2.subVectors(cam, tmp).normalize(); for (let i = 0; i < 30; i++) sparks.emit(tmp.x, tmp.y, tmp.z, tmp2.x * 5 + (Math.random() - .5) * .8, tmp2.y * 5 + Math.random() * .8, tmp2.z * 5 + (Math.random() - .5) * .8, .8, '#bfe9ff'); }
-              else conf.burst(tmp, 18, ['#d4574a', '#e8d6c0', '#f4efe2'], 1, 1.4, 1); } }
-          if (n === 'maskoff') { open = smooth(.8, 1.7, at) * (1 - smooth(5.6, 6.5, at)); mask.updateMatrixWorld(true);
-            if (at < 6.4) reachFace(-1, mask.localToWorld(tmp.set(-.085, -.075, .02))); curl = .55;   // (its right hand holds the mask by its right edge)
-            const pr = smooth(1.6, 2.5, at) * (1 - smooth(5.3, 6.2, at));                   // the other hand presents the stars: elbow bent, palm up toward its face
-            if (pr > .02) reachPole(J, 1, [.18 + .12 * pr, H + .22 + .14 * pr, .14 + .22 * pr], [.4, -.9, .1]); look = 'cam'; }
-          if (n === 'marionette') { marWant = smooth(.2, 1.5, at) * (1 - smooth(a.dur - 1.6, a.dur - .2, at));
-            for (const x of arms) { R.want('sh' + x.sx, -1.2 * marWant + Math.sin(t * 4.2 + x.sx) * .08, 0, x.sx * .45 * marWant); R.want('el' + x.sx, -.5 * marWant); } look = 'puppet'; }
-          if (n === 'cartwheel' && a.dur > 0) { const u = smooth(.15, a.dur - .1, at), dx = a.dir[0], dz = a.dir[1];
-            st.x = a.from[0] + dx * 3.6 * u; st.z = a.from[1] + dz * 3.6 * u; const side = Math.sign(dx * Math.cos(st.yaw) - dz * Math.sin(st.yaw)) || 1;
-            pv.rotation.z = -side * u * Math.PI * 4; for (const x of arms) { R.want('sh' + x.sx, 0, 0, x.sx * 2.75 * k); R.want('el' + x.sx, 0); } for (const L of legs) { R.want('th' + L.sx, 0, 0, L.sx * .55 * k); R.want('kn' + L.sx, .05); }
-            swing = .9; curl = 0; hips.position.y = H; wantYaw = st.yaw; }
-          if (n === 'sulk') { const s = smooth(.2, 1.4, at) * (1 - smooth(a.dur - 1.2, a.dur, at));
-            hips.position.y = H - .83 * s; hips.position.z = -.1 * s;   // sat down, hugging its knees
-            for (const L of legs) { R.want('th' + L.sx, -1.9 * s, 0, L.sx * .12 * s); R.want('kn' + L.sx, 2.5 * s); R.want('an' + L.sx, -.35 * s); }
-            R.want('chest', .35 * s, 0, 0); for (const x of arms) reachFolk(J, x.sx, [x.sx * .09, hips.position.y + .26, .42]);
-            look = 'away'; swing = .01; curl = .6; }
-          if (n === 'knock' && !st.target && st.gone <= 0) { if (a.arr == null) { a.arr = at; a.dur = at + 3; } const q = at - a.arr, KN = [.7, 1.05, 1.4], kk = KN.findIndex(x => q > x && q < x + .12);
-            const r = Math.max(0, ...KN.map(x => 1 - Math.abs(q - x) / .16)) * env(q, a.dur - a.arr);
-            tmp.copy(cam); g.getWorldPosition(tmp2); tmp.sub(tmp2); tmp.y = 0; tmp.setLength(Math.min(.55 + r * .08, tmp.length())); tmp.add(tmp2); tmp.y = Math.min(cam.y, tmp2.y + 1.95);
-            reach(-1, tmp); curl = .95;
-            if (kk >= 0 && a.k !== kk) { a.k = kk; gloveW(-1, tmp); ring(tmp, a.near); } }
-          if (n === 'spotlight') { const K0 = A.K?.root?.getWorldPosition(tmp2) || tmp2.set(-11, 0, 0), s = smooth(.6, 1.4, at) * (1 - smooth(a.dur - .8, a.dur, at));
-            beam.visible = pool.visible = s > .01; beam.material.opacity = .22 * s; pool.material.opacity = .55 * s;
-            beam.position.set(K0.x, K0.y + 3.25, K0.z); pool.position.set(K0.x, K0.y + .03, K0.z);
-            if (at < 4.2) { g.getWorldPosition(tmp); tmp.y += 1.5 * J.SC; tmp3.subVectors(K0, tmp).setY(0).setLength(.9); tmp.add(tmp3); tmp.y += .3; reach(-1, tmp); curl = 0; look = 'knight';
-              wantYaw = Math.atan2(K0.x - st.x, K0.z - st.z) + .6; }
-            else { const b = smooth(4.3, 4.9, at) * (1 - smooth(6.1, 6.8, at)); R.want('chest', .9 * b, 0, 0); R.want('sh-1', -.9 * b, 0, -.4 * b); R.want('el-1', -1.3 * b); R.want('sh1', .6 * b, 0, .9 * b); look = 'down'; } }
-          if (n === 'aside') { if (at < 3) { head.updateMatrixWorld(true); reachFace(1, head.localToWorld(tmp.set(.13, .06, .13))); curl = .1; } R.want('head', R.J.head.want[0], R.J.head.want[1], .18 * k); }
-          if (n === 'cheese') { const i = Math.min(2, Math.floor(at / 1.15)), pk = env(at % 1.15, 1.15, .15, .2) * (at < 3.45 ? 1 : 0);
-            if (i === 0) for (const x of arms) { R.want('sh' + x.sx, 0, 0, x.sx * 2.5 * pk); R.want('el' + x.sx, -.2); }
-            if (i === 1) { reachFolk(J, 1, [.2, H + .06, .03]); R.want('sh-1', -2.5 * pk, 0, -.5 * pk); R.want('el-1', -1.8 * pk); R.want('head', 0, 0, .25 * pk); }
-            if (i === 2) { R.want('th1', -1.2 * pk, 0, .1); R.want('kn1', 1.6 * pk); R.want('sh1', -.4, 0, 1.4 * pk); R.want('sh-1', -.4, 0, -1.4 * pk); R.want('el1', -.1); R.want('el-1', -.1); }
-            curl = 0; if (at > 3.5 && !a.flashed) { a.flashed = 1; camFlash(); } }
-          if (n === 'duck') { crouchPose(k, .45); head.updateMatrixWorld(true); for (const x of arms) reach(x.sx, head.localToWorld(tmp.set(x.sx * .04, .1, .2))); curl = .05; look = 'down'; st.crouch = true; }
-          if (n === 'bored') { R.want('sh-1', -1.6 * k, 0, -.3); R.want('el-1', -.8 + Math.sin(at * 9) * .4 * k); look = 'away'; curl = .1; }
-          if (n === 'stare') { look = 'cam'; }
-          if (n === 'unmask') { gOpen = smooth(1.1, 2.2, at); gShow = 1 - smooth(2.5, 3.2, at); grin.updateMatrixWorld(true);
-            if (at > .5 && at < 3.2) reachFace(-1, grin.localToWorld(tmp.set(-.085, -.075, .02))); else if (at >= 3.2) reachFolk(J, -1, [-.24, H + .2, .12]); curl = at > 2.5 ? .9 : .5; look = 'cam'; }
-          if (n === 'remask') { gShow = smooth(.3, .9, at); gOpen = 1 - smooth(1.2, 2.2, at); grin.updateMatrixWorld(true);
-            if (at < 2.4) reachFace(-1, grin.localToWorld(tmp.set(-.085, -.075, .02))); curl = at < .9 ? .9 : .5; look = 'cam'; }
-          if (n === 'comeback' && !st.target && st.gone <= 0) { a.arr ??= at; const w = env(at - a.arr, 2.6); R.want('sh-1', -2.5 * w, 0, -.35 * w); R.want('el-1', -.35 * w + Math.sin(at * 9) * .25 * w); curl = 0; }
-          if (n === 'hide' && st.gone <= 0) { wantYaw = Math.PI;
-            if (!a.caught) { crouchPose(1, 1.02); R.want('chest', .9, 0, 0); for (const x of arms) reachFolk(J, x.sx, [x.sx * .26, .66, .42]);
-              R.want('neck', -.75, Math.sin((t + a.peek) * .5) * .5, 0); R.want('head', -.35, Math.sin((t + a.peek) * .5) * .4, 0); look = 'none'; st.crouch = true; curl = .4;
-              if (dist < 12 && onView(head, .9)) { a.caught = t; a.dur = at + 5.6; } }
-            else { const c = t - a.caught; crouchPose(1 - smooth(4.6, 5.4, c), 1.02);
-              if (c < .4) look = 'none';                                                           // a frozen moment
-              else if (c < 2.2) { look = 'cam'; const j = snapsH(t, dt); R.want('neck', R.J.neck.want[0] + j[0], R.J.neck.want[1] + j[1], j[2]); R.want('sh1', j[3], 0, .3 + j[4]); R.want('sh-1', j[4], 0, -.3 + j[3]); }
-              else if (c < 4.6) { look = 'cam'; for (const x of arms) { R.want('sh' + x.sx, -1.3 + Math.sin(c * 13 + x.sx) * .35, 0, x.sx * .3); R.want('el' + x.sx, -.7 + Math.sin(c * 13 + x.sx) * .3); } curl = 0; }
-              else look = 'none';
-              if (c > 5.3 && !a.left) { a.left = 1; pop([...HOME]); st.home = [...HOME]; }
-              swing = c < 2.2 ? 0 : .5; } }
-          if (n === 'fog') { const s = a.strokes, spd = .85, op = smooth(0, .6, at) * (1 - smooth(a.dur - 1.6, a.dur, at));
-            if (!a.planeSet) { a.planeSet = 1; g.updateMatrixWorld(true); fogPlane.position.copy(g.localToWorld(tmp.set(-.12, 1.42, .62))); fogPlane.lookAt(cam); fogPlane.visible = true;
-              fogPlane.material.color.set(st.mood > .5 ? '#cfe3ef' : '#ffffff'); a.len = s.reduce((n, st_) => n + st_.slice(1).reduce((m, p, i) => m + Math.hypot(p[0] - st_[i][0], p[1] - st_[i][1]), 0) + .25, 0); }
-            fogPlane.material.opacity = op; wantYaw = Math.atan2(cam.x - st.x, cam.z - st.z);
-            let d = Math.max(0, at - .8) * spd, pen = null, drawing = false;
-            for (const S_ of s) { let L = 0; for (let i = 1; i < S_.length; i++) L += Math.hypot(S_[i][0] - S_[i - 1][0], S_[i][1] - S_[i - 1][1]);
-              if (d < .25) { const from = pen || [.5, .5], to = S_[0], u = d / .25; pen = [from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u]; break; }
-              d -= .25; if (d < L) { for (let i = 1; i < S_.length; i++) { const l = Math.hypot(S_[i][0] - S_[i - 1][0], S_[i][1] - S_[i - 1][1]); if (d <= l) { const u = d / (l || 1); pen = [S_[i - 1][0] + (S_[i][0] - S_[i - 1][0]) * u, S_[i - 1][1] + (S_[i][1] - S_[i - 1][1]) * u]; break; } d -= l; } drawing = true; break; }
-              d -= L; pen = S_[S_.length - 1]; }
-            if (pen && at < a.dur - 1.6) { const c = fogCv.getContext('2d'); if (drawing && a.pen) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 15; c.lineCap = 'round'; c.shadowColor = '#fff'; c.shadowBlur = 14;
-                c.beginPath(); c.moveTo(a.pen[0] * 512, (1 - a.pen[1]) * 256); c.lineTo(pen[0] * 512, (1 - pen[1]) * 256); c.stroke(); fogTex.needsUpdate = true; }
-              a.pen = drawing ? pen : null; fogPlane.updateMatrixWorld(true); reach(-1, fogPlane.localToWorld(tmp.set((pen[0] - .5) * 1.1, (pen[1] - .5) * .55, -.02))); curl = .75;
-              arms[1].gl.fingers[0].rotation.z = 0; }
-            else fogPlane.visible = op > .01;
-            if (at >= a.dur - .05) fogPlane.visible = false; }
-          if (a.yaw != null) wantYaw = a.yaw;
-        }
-        if (!a || a.name !== 'spotlight') beam.visible = pool.visible = false;
+        wantYaw = walking ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
+        // ---- the base pose, then the act on top
+        look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
+        pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
+        if (walking) { st.ph += speed * dt / .58 * Math.PI; walkPose(st.ph, Math.min(1, speed / .9)); } else stand(t, hos);
+        if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); } }   // (far round: it steps round to face you)
+        if (a) { ACTS[a.name].pose(a, at, t, dt); if (a.yaw != null && !frozen) wantYaw = a.yaw; }
+        if (shrugK > 0) { for (const sx of [1, -1]) { arm(sx, -.35 * shrugK, .42 * shrugK + .1, -1.45 * shrugK); hp[sx] = 'open'; twist[sx] = -sx * 1.4 * shrugK; } W('head', -.05, 0, .32 * shrugK); W('chest', -.06 * shrugK); }
+        if (!a || a.name !== 'spotlight') beam.visible = pool.visible = poolW.visible = dust.visible = false;
         if (!a || a.name !== 'juggle') balls.forEach(b => b.visible = false);
         if (!a || a.name !== 'flower') flower.visible = false;
         if (!a || a.name !== 'fog') fogPlane.visible = false;
-        // where it looks: at you (it plays to you), at the mouse if one is moving, at Rooken, down, away
-        if (look === 'cam') { if (!phone && performance.now() - ptr.at < 2500 && hos < .5) { rc.setFromCamera(ptr, A.camera); lookW(tmp.copy(rc.ray.origin).addScaledVector(rc.ray.direction, 1.2), 1); }   // (your pointer, as if on the glass in front of you: it faces you and its gaze follows it)
-          else { lookW(cam, hos > .5 ? 1 : .9); if (hos < .5) R.want('head', R.J.head.want[0], R.J.head.want[1], Math.sin(t * .7) * .12 + (st.cheeky ? .1 : 0)); } }
-        else if (look === 'knight') { const K0 = A.K?.root?.getWorldPosition(tmp2); if (K0) lookW(K0, .8); }
-        else if (look === 'down') { R.want('neck', .5, 0, 0); R.want('head', .3, 0, 0); }
-        else if (look === 'away') { R.want('neck', -.05, .9, 0); R.want('head', -.18, .5, .12); }
-        else if (look === 'balls') { R.want('neck', -.2, 0, 0); R.want('head', -.25, 0, 0); }
-        else if (look === 'puppet') { g.updateMatrixWorld(true); lookW(mar.grp.getWorldPosition(tmp2), .8); }
-        // turning, slow when hostile; the body sits on the ground where it stands
-        let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); st.yaw += e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : 4.6));
-        g.position.set(st.x, gy(st.x, st.z), st.z); g.rotation.y = st.yaw;
-        // the mask: askew when cheeky, swung aside to show the stars, flipped upside down for a laugh
-        // taking a mask off: drawn straight forward off the face first, then carried out beside the head and held there,
-        // turned a little outward (as a mask on a stick is held aside). The hand on that side holds its near edge throughout.
-        const aside = (k, o) => { const p1 = smooth(0, .4, k), p2 = smooth(.3, 1, k); o.set(-.34 * p2, -.24 * p2, .1 * p1 + .16 * p2); return p2; };   // (held out at shoulder height, a little forward)
+        if (!a || a.name !== 'cheese') gag.grp.visible = false;
+        // where it looks: at you (it plays to you), at the mouse if one is moving, at Rooken, down, away, up
+        if (!frozen) {
+          if (look === 'cam') { if (!phone && performance.now() - ptr.at < 2500 && hos < .5) { rc.setFromCamera(ptr, A.camera); lookW(tmp.copy(rc.ray.origin).addScaledVector(rc.ray.direction, 1.2), 1); }   // (your pointer, as if on the glass in front of you)
+            else { lookW(cam, hos > .5 ? 1 : .9); if (hos < .5) W('head', R.J.head.want[0], R.J.head.want[1], R.J.head.want[2] || Math.sin(t * .7) * .12 + (st.cheeky ? .1 : 0)); } }
+          else if (look === 'knight') { const K = knight(); if (K) lookW(K.root.getWorldPosition(tmp2).add(V(0, 1.4, 0)), .85); }
+          else if (look === 'down') { W('neck', .5, 0, 0); W('head', .3, 0, 0); }
+          else if (look === 'peek') { W('neck', .2, 0, 0); W('head', -.55, 0, .15); }
+          else if (look === 'away') { W('neck', -.05, .9, 0); W('head', -.18, .5, .12); }
+          else if (look === 'up') { W('neck', -.3, 0, 0); W('head', -.35, 0, .05); }
+          else if (look === 'sky') { W('neck', -.35, .2, 0); W('head', -.4, .15, .1); }
+          else if (look === 'balls') { W('neck', -.2, 0, 0); W('head', -.25, 0, 0); }
+          else if (look === 'hands') { gloveW(1, tmp2); lookW(tmp2, .9); }
+          else if (look === 'card') { lookW(gag.card.getWorldPosition(tmp2), 1); }
+          else if (look === 'puppet') { g.updateMatrixWorld(true); lookW(mar.grp.getWorldPosition(tmp2).add(V(0, .45, 0)), .8); }
+        }
+        // turning (slow when hostile; a jerk round when frozen is not allowed: it holds); the body sits on the ground where it stands
+        if (!frozen) { let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); st.yaw += e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : 5.5)); }
+        g.position.set(st.x, landY(st.x, st.z), st.z); g.rotation.y = st.yaw;
+        // the hips spring to where they want to be (or are put there exactly, mid-flip)
+        if (!frozen) { if (hipsSnap) { HP.copy(HPw); HPv.set(0, 0, 0); } else { const w = 24, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+            for (let i = 0; i < n; i++) { HPv.x += (w * w * (HPw.x - HP.x) - 2 * w * HPv.x) * h; HPv.y += (w * w * (HPw.y - HP.y) - 2 * w * HPv.y) * h; HPv.z += (w * w * (HPw.z - HP.z) - 2 * w * HPv.z) * h; HP.addScaledVector(HPv, h); } } }
+        hips.position.copy(HP);
+        // the mask: askew when cheeky, drawn off and held aside to show the stars, flipped upside down for a laugh
+        const aside = (k, o) => { const p1 = smooth(0, .4, k), p2 = smooth(.3, 1, k); o.set(-.34 * p2, -.24 * p2, .1 * p1 + .16 * p2); return p2; };
         let ak = aside(open, tmp2); maskHinge.position.set(tmp2.x, .1 + tmp2.y, .03 + tmp2.z); maskHinge.rotation.set(0, -.22 * ak, .1 * ak);
         mask.rotation.z = flip * Math.PI + maskTilt * (1 - flip);
         ak = aside(gOpen, tmp2); grinHinge.position.copy(tmp2); grinHinge.rotation.set(0, -.22 * ak, .1 * ak); grin.scale.setScalar(Math.max(.001, gShow)); grin.visible = gShow > .01;
-        const bare = gShow < .99 || gOpen > .05;                                          // (the face under the grin is showing: stars glint through its eyes)
+        const bare = gShow < .99 || gOpen > .05;
         vortex.visible = open > .02 || bare; vortex.material.uniforms.uOpen.value = Math.max(smooth(0, .6, open), bare ? 1.3 : 0);
         glints.forEach((sp, i) => { sp.visible = bare && open < .3; const tw = .55 + .45 * Math.sin(t * (2.3 + i * .9) + i * 2) * Math.sin(t * .7 + i); sp.material.opacity = tw; sp.scale.setScalar(.022 + tw * .014); }); vortex.material.uniforms.uT.value = t;
         if (vortex.visible) { vortex.updateMatrixWorld(true); vortex.material.uniforms.uCam.value.copy(vortex.worldToLocal(tmp.copy(cam))); }
@@ -6838,23 +7211,22 @@ const BEASTS = {
         g.updateMatrixWorld(true); const mp = g.localToWorld(tmp.set(-.95, 0, .35));
         mar.tick(t, dt, st.mar, mp.x, mp.z, st.yaw);
         for (const x of arms) x.gl.h.visible = st.mar < .4;
-        for (const x of arms) x.gl.curl(curl, hos > .5 ? 0 : 1);
-        if (st.act?.name === 'maskoff') arms[0].gl.curl(.05, 1);                         // (the presenting hand open)
+        // hands: each to its shape (a quick move, then held); a wrist that droops (limp hands) or bends back (palms up)
+        if (!frozen) for (const x of arms) { x.gl.pose(hp[x.sx]); x.gl.step(dt); const e_ = Math.min(1, dt * 14); x.hand.rotation.z += (-x.sx * (droop[x.sx] || 0) - x.hand.rotation.z) * e_; x.hand.rotation.y += ((twist[x.sx] || 0) - x.hand.rotation.y) * e_; }
         const idling = !a && !walking && hos < .5;
-        if (idling && st.idleKind === 'drum') arms[1].gl.fingers.forEach((f, i) => f.rotation.z = .25 + Math.max(0, Math.sin(t * 13 - i * 1.3)) * .9);   // fingers drumming, one after another
+        if (idling && st.idleKind === 'drum') arms[1].gl.fingers.forEach((f, i) => { f.a.rotation.z = .25 + Math.max(0, Math.sin(t * 13 - i * 1.3)) * .9; f.b.rotation.z = f.a.rotation.z * .6; });   // fingers drumming, one after another
         arms[1].gl.h.rotation.y = idling && st.idleKind === 'twirl' ? Math.sin(t * 3.1) * 1.3 : 0;                       // a lazy twirl of the wrist
         // the bells swing with every move; when it turns hostile they stop dead, mid-swing
-        if (hush < .5) { const amp = swing * (a?.name === 'sulk' ? .1 : 1); bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
-        R.step(dt);
-        cap.step(dt, hush, (A.wind?.s || 0) * 2);
-        conf.tick(dt); sparks.tick(dt);
-        // its words, over its head on your screen
+        if (hush < .5) { const amp = frozen ? .02 : swing; bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
+        if (!frozen) R.step(dt);
+        cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
+        conf.tick(dt); sparks.tick(dt); gag.tick(dt);
+        // its words, over its head on your screen; the flash
         const sv = st.say && performance.now() < st.say.until && g.visible; let shown = false;
-        if (sv) { head.getWorldPosition(tmp).y += .42 * J.SC; const p = tmp.project(A.camera); if (p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1) { sayEl.style.left = (p.x * .5 + .5) * innerWidth + 'px'; sayEl.style.top = (-p.y * .5 + .5) * innerHeight + 'px'; shown = true; } }
-        sayEl.style.opacity = shown ? 1 : 0;
+        if (sv) { head.getWorldPosition(tmp).y += .46 * J.SC; const p = tmp.project(A.camera); if (p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1) { sayEl.style.left = (p.x * .5 + .5) * innerWidth + 'px'; sayEl.style.top = (-p.y * .5 + .5) * innerHeight + 'px'; shown = true; inkTick(); } }
+        sayEl.style.opacity = shown ? 1 : 0; sayEl.style.setProperty('--s', shown ? 1 : .92);
+        flashTick();
       };
-      // the caught twitch: quick, unnatural snaps of head and shoulders
-      function snapsH(t, dt) { const s = st.sn ??= [snaps(.35, .09), snaps(.5, .07), snaps(.45, .11), snaps(.5, .08), snaps(.5, .1)]; return s.map(f => f(t, dt)); }
     },
   },
   animals: {
@@ -9791,112 +10163,255 @@ function jestBell(parent, r, m, slit) {
   P(pv, A.ico(r, 1), m, [0, -r * 1.1, 0], { jitter: 0 });
   P(pv, A.box(r * 1.5, r * .2, r * .3), slit, [0, -r * 1.55, 0], { jitter: 0, cast: false });
   P(pv, new T.TorusGeometry(r * .32, r * .1, 4, 8), m, [0, -r * .05, 0], { jitter: 0, cast: false });
+  merge(pv);   // (one draw per material)
   return pv;
 }
-// a white glove: palm, four fingers that curl, a thumb, a flared cuff. curl(0) open .. 1 a fist
+// A white glove: a padded palm, four fingers of two joints each, a thumb of two, a smooth flared cuff with a rolled
+// edge. Its hand shapes (the jester acts with its hands, since its face never changes): pose(name) for a named one
+// (open, relaxed, fist, point, one, two, three, spread, grip, cup), or pose({ f: [index, middle, ring, little] 0 straight
+// .. 1 curled, th: thumb, sp: spread }); curl(k, sp) curls all four at once. The fingers ease to the new shape (step).
+const GLOVE_POSES = { open: { f: [0, 0, 0, 0], th: .05, sp: .35 }, relaxed: { f: [.22, .3, .36, .44], th: .2, sp: .1 }, fist: { f: [1, 1, 1, 1], th: .85, sp: 0 },
+  point: { f: [0, 1, 1, 1], th: .75, sp: 0 }, one: { f: [0, 1, 1, 1], th: .85, sp: 0 }, two: { f: [0, 0, 1, 1], th: .85, sp: .55 }, three: { f: [0, 0, 0, 1], th: .9, sp: .5 },
+  spread: { f: [0, 0, 0, 0], th: 0, sp: 1 }, grip: { f: [.72, .78, .84, .9], th: .55, sp: 0 }, cup: { f: [.35, .35, .4, .45], th: .35, sp: .15 }, pinch: { f: [.48, .66, .74, .8], th: .62, sp: 0 } };   // (never the middle finger alone: no rude shapes)
 function jestGlove(parent, sx, m) {
   const h = G(parent);
-  P(h, A.ico(.042, 1), m, [0, -.045, 0], { scale: [.62, 1.05, .95], jitter: .002 });
-  const fingers = [-1.5, -.5, .5, 1.5].map(k => { const f = G(h, [-sx * .012, -.085, k * .016]); bone(f, [0, 0, 0], [0, -.06 + Math.abs(k) * .008, 0], .0105, .009, m, 5, 0); P(f, A.ico(.0095, 0), m, [0, -.06 + Math.abs(k) * .008, 0], { jitter: 0 }); return f; });
-  const thumb = G(h, [-sx * .008, -.04, .036], [.5, 0, -sx * .2]); bone(thumb, [0, 0, 0], [0, -.045, .01], .012, .01, m, 5, 0);
-  P(h, new T.CylinderGeometry(.058, .036, .075, 9, 1, true), m, [0, .018, 0], { jitter: .002 });     // the cuff, flared
+  P(h, new T.SphereGeometry(.043, 12, 9), m, [-sx * .003, -.05, 0], { scale: [.56, 1.05, 1.02], jitter: 0 });          // the palm
+  P(h, new T.SphereGeometry(.03, 10, 7), m, [-sx * .01, -.03, .028], { scale: [.7, 1, .8], jitter: 0 });              // the ball of the thumb
+  P(h, new T.CylinderGeometry(.063, .036, .085, 16, 1, true), m, [0, .022, 0], { jitter: 0 });                          // the cuff, flared
+  P(h, new T.TorusGeometry(.0625, .0055, 6, 20), m, [0, .064, 0], { rot: [Math.PI / 2, 0, 0], jitter: 0, cast: false });   // its rolled edge
   merge(h);
-  return { h, fingers, thumb, curl(k, sp = 0) { fingers.forEach((f, i) => f.rotation.z = -sx * (k * 1.5 + sp * (i - 1.5) * .12)); thumb.rotation.z = -sx * (.2 + k * .7); } };
+  const seg = (par, len, r0, r1, pos, rot) => { const s = G(par, pos, rot);
+    P(s, new T.SphereGeometry(r0 * 1.04, 9, 7), m, [0, 0, 0], { jitter: 0, cast: false });
+    P(s, new T.CylinderGeometry(r1, r0, len, 9), m, [0, -len / 2, 0], { jitter: 0, cast: false }); merge(s); return s; };
+  const LEN = [[.034, .03], [.038, .033], [.035, .03], [.027, .024]];
+  const fingers = [-1.5, -.5, .5, 1.5].map((k, i) => { const z = -k * .0165, a = seg(h, LEN[i][0], .0108 - i * .0004, .0098 - i * .0004, [-sx * .004, -.089 + Math.abs(k) * .004, z]);
+    const b = seg(a, LEN[i][1], .0096 - i * .0004, .0084 - i * .0004, [0, -LEN[i][0], 0]); P(b, new T.SphereGeometry(.0085 - i * .0004, 8, 6), m, [0, -LEN[i][1], 0], { jitter: 0, cast: false }); return { a, b }; });
+  // (finger 0 is the index, at the front: +z, the side the thumb is on)
+  const thumb = seg(h, .03, .0118, .0105, [-sx * .014, -.04, .034], [.5, 0, -sx * .35]), thumb2 = seg(thumb, .027, .0102, .009, [0, -.03, 0]);
+  P(thumb2, new T.SphereGeometry(.009, 8, 6), m, [0, -.027, 0], { jitter: 0, cast: false });
+  const cur = { f: [.2, .3, .35, .4], th: .2, sp: .1 }, want = { f: [.2, .3, .35, .4], th: .2, sp: .1 };
+  const apply = () => {
+    fingers.forEach((F, i) => { const c = cur.f[i]; F.a.rotation.set(cur.sp * (i - 1.5) * -.14, 0, -sx * c * 1.5); F.b.rotation.z = -sx * c * 1.75; });
+    thumb.rotation.set(.5 - cur.th * .25, cur.th * sx * .3, -sx * (.35 + cur.th * .55)); thumb2.rotation.z = -sx * cur.th * .95;
+  };
+  const gl = {
+    h, fingers, thumb, cur,
+    pose(p) { const q = typeof p === 'string' ? GLOVE_POSES[p] || GLOVE_POSES.relaxed : p; want.f = [...q.f]; want.th = q.th; want.sp = q.sp ?? 0; return gl; },
+    curl(k, sp = 0) { want.f = [0, 1, 2, 3].map(i => Math.max(0, Math.min(1, k + (k > .05 && k < .95 ? (i - 1.5) * .05 : 0)))); want.th = .15 + k * .65; want.sp = sp * .4; return gl; },
+    step(dt, rate = 16) { const e = 1 - Math.exp(-dt * rate); for (let i = 0; i < 4; i++) cur.f[i] += (want.f[i] - cur.f[i]) * e; cur.th += (want.th - cur.th) * e; cur.sp += (want.sp - cur.sp) * e; apply(); },
+    snap() { cur.f = [...want.f]; cur.th = want.th; cur.sp = want.sp; apply(); },
+  };
+  gl.snap();
+  return gl;
 }
-// a little burst of things in the air: confetti (coloured, falling) or sparks (glowing, fading). One draw each.
-function jestFx(parent, n, size, glowing) {
-  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), M = Array.from({ length: n }, () => ({ life: 0 }));
-  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
-  const pts = new T.Points(geo, new T.PointsMaterial({ size, map: puff(), vertexColors: true, transparent: true, depthWrite: false, fog: false,
-                                                       blending: glowing ? T.AdditiveBlending : T.NormalBlending, alphaTest: glowing ? 0 : .3 }));
-  pts.frustumCulled = false; parent.add(pts); let next = 0; const C = new T.Color();
+// ribbons that hang from a cuff, a hem or a staff and fall the way gravity and every move send them: a few points
+// each (pinned at the top), drawn as flat strips turned to the viewer, all in one mesh. o: [{ at: object, off: [x, y, z]
+// in its frame, n, len (each piece), w (width), color }]
+function jestRibbons(root, list) {
+  const N = list.reduce((s, r) => s + r.n + 1, 0), pos = new Float32Array(N * 2 * 3), col = new Float32Array(N * 2 * 3), idx = [];
+  let o = 0; const C = new T.Color();
+  const R_ = list.map(r => { const pts = Array.from({ length: r.n + 1 }, () => ({ p: V(), q: V() })), base = o; C.set(r.color);
+    for (let i = 0; i <= r.n; i++) { col.set([C.r, C.g, C.b, C.r * .82, C.g * .82, C.b * .82], (base + i) * 6); if (i < r.n) { const a = (base + i) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+    o += r.n + 1; return { ...r, pts, base, init: false }; });
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.setIndex(idx);
+  const mesh = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: .7, side: T.DoubleSide, flatShading: true }));
+  mesh.frustumCulled = false; mesh.castShadow = true; root.add(mesh);
+  const a = V(), d = V(), side = V(), toCam = V(), tmp = V();
   return {
-    emit(x, y, z, vx, vy, vz, life, color) { const p = M[next++ % n]; Object.assign(p, { x, y, z, vx, vy, vz, life, max: life }); C.set(color); p.r = C.r; p.g = C.g; p.b = C.b; },
-    burst(at, k, colors, speed = 2.2, life = 1.6, up = 1.6) { for (let i = 0; i < k; i++) { const a = Math.random() * 6.283, s = speed * (.3 + Math.random() * .7);
-      this.emit(at.x, at.y, at.z, Math.cos(a) * s, up * (.4 + Math.random()), Math.sin(a) * s, life * (.6 + Math.random() * .4), colors[i % colors.length]); } },
+    mesh,
+    step(dt, wind = 0) {
+      const h = Math.min(dt, .05) / 2;
+      for (const r of R_) {
+        r.at.updateWorldMatrix(true, false); r.at.localToWorld(a.set(...r.off)); const L = r.len * r.at.getWorldScale(tmp).y;
+        if (!r.init || a.distanceTo(r.pts[0].p) > .6) { r.pts.forEach((P_, i) => { P_.p.set(a.x, a.y - i * L, a.z); P_.q.copy(P_.p); }); r.init = true; }
+        r.pts[0].p.copy(a); r.pts[0].q.copy(a);
+        for (let s = 0; s < 2; s++) {
+          for (let i = 1; i < r.pts.length; i++) { const P_ = r.pts[i], dr = .9 - i * .008, vx = (P_.p.x - P_.q.x) * dr, vy = (P_.p.y - P_.q.y) * dr, vz = (P_.p.z - P_.q.z) * dr;   // (ribbon is light: the air slows it a lot)
+            P_.q.copy(P_.p); P_.p.x += vx + wind * h * h * 14 * (1 + Math.sin(i * 1.7 + P_.p.y * 9) * .4); P_.p.y += vy - 9.8 * h * h; P_.p.z += vz + Math.sin(P_.p.x * 7 + i) * wind * h * h * 4; }
+          for (let k = 0; k < 3; k++) for (let i = 0; i < r.pts.length - 1; i++) { const p0 = r.pts[i].p, p1 = r.pts[i + 1].p; d.subVectors(p1, p0); const l = d.length() || 1e-4, e = (l - L) / l;
+            if (i === 0) p1.addScaledVector(d, -e); else { p0.addScaledVector(d, e * .5); p1.addScaledVector(d, -e * .5); } }
+          for (let i = 1; i < r.pts.length; i++) { const p = r.pts[i].p, fl = gy(p.x, p.z) + .01; if (p.y < fl) p.y = fl; }
+        }
+        for (let i = 0; i < r.pts.length; i++) { const p = r.pts[i].p, nx = r.pts[Math.min(i + 1, r.pts.length - 1)].p, pr = r.pts[Math.max(i - 1, 0)].p;
+          d.subVectors(nx, pr).normalize(); toCam.subVectors(A.camera.position, p).normalize(); side.crossVectors(d, toCam).normalize().multiplyScalar(r.w * (i === r.pts.length - 1 ? .35 : 1) * .5);
+          pos.set([p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z], (r.base + i) * 6); }
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    },
+    hide(v) { mesh.visible = v; if (!v) R_.forEach(r => r.init = false); },
+  };
+}
+// a little burst of things in the air. Confetti: paper flecks, each a small square that tumbles and flutters side to side as it
+// falls (instanced: one draw). Sparks: glowing streaks drawn from where each is to where it was a moment ago, hot white at the
+// head and fading to gold and red as it cools, with a bright point at the head (one draw for the streaks, one for the heads).
+function jestFx(parent, n, size, glowing) {
+  const M = Array.from({ length: n }, () => ({ life: 0 })), C = new T.Color(); let next = 0;
+  if (!glowing) {
+    const geo = new T.PlaneGeometry(size * .42, size * .3), mat = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .65, metalness: .05, flatShading: true });
+    const im = new T.InstancedMesh(geo, mat, n); im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.frustumCulled = false; parent.add(im);
+    const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), s = V(), p = V(), Z = new T.Matrix4().makeScale(0, 0, 0);
+    for (let i = 0; i < n; i++) { im.setMatrixAt(i, Z); im.setColorAt(i, C.set('#fff')); }
+    return {
+      emit(x, y, z, vx, vy, vz, life, color) { const P_ = M[next++ % n]; Object.assign(P_, { x, y, z, vx, vy, vz, life, max: life, rx: Math.random() * 6, ry: Math.random() * 6, rz: Math.random() * 6,
+        wx: (Math.random() - .5) * 14, wy: (Math.random() - .5) * 9, wz: (Math.random() - .5) * 12, fl: Math.random() * 6, fs: 2.5 + Math.random() * 3, sz: .75 + Math.random() * .5 });
+        im.setColorAt((next - 1) % n, C.set(color).offsetHSL(0, 0, (Math.random() - .5) * .08)); im.instanceColor.needsUpdate = true; },
+      burst(at, k, colors, speed = 2.2, life = 1.6, up = 1.6) { for (let i = 0; i < k; i++) { const a = Math.random() * 6.283, sp = speed * (.3 + Math.random() * .7);
+        this.emit(at.x, at.y, at.z, Math.cos(a) * sp, up * (.4 + Math.random()), Math.sin(a) * sp, life * (.8 + Math.random() * .6), colors[i % colors.length]); } },
+      tick(dt) {
+        const drag = Math.exp(-dt * 2.8);
+        M.forEach((P_, i) => {
+          if (P_.life <= 0) { if (P_.max) { im.setMatrixAt(i, Z); P_.max = 0; } return; }
+          P_.life -= dt; P_.vy -= 3.4 * dt; P_.vx *= drag; P_.vz *= drag; P_.vy = Math.max(P_.vy, -.75);   // (paper falls slowly)
+          const fall = P_.vy < -.3, fl = fall ? Math.sin(P_.fl += dt * P_.fs) : 0;                          // falling, it sways side to side
+          P_.x += (P_.vx + fl * .35) * dt; P_.z += (P_.vz + Math.cos(P_.fl * .7) * (fall ? .2 : 0)) * dt; P_.y = Math.max(gy(P_.x, P_.z) + .008, P_.y + P_.vy * dt);
+          const ground = P_.y <= gy(P_.x, P_.z) + .009; if (!ground) { P_.rx += P_.wx * dt; P_.ry += P_.wy * dt; P_.rz += P_.wz * dt; } else { P_.rx = -Math.PI / 2; P_.rz = 0; }
+          const k = Math.min(1, P_.life * 1.5) * P_.sz;
+          m4.compose(p.set(P_.x, P_.y, P_.z), q.setFromEuler(e.set(P_.rx, P_.ry, P_.rz)), s.set(k, k, k)); im.setMatrixAt(i, m4);
+        });
+        im.instanceMatrix.needsUpdate = true;
+      },
+    };
+  }
+  const lp = new Float32Array(n * 6), lc = new Float32Array(n * 6), hp = new Float32Array(n * 3), hc = new Float32Array(n * 3), hs = new Float32Array(n);
+  const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(lp, 3)); lg.setAttribute('color', new T.BufferAttribute(lc, 3));
+  const lines = new T.LineSegments(lg, new T.LineBasicMaterial({ vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
+  const hg = new T.BufferGeometry(); hg.setAttribute('position', new T.BufferAttribute(hp, 3)); hg.setAttribute('color', new T.BufferAttribute(hc, 3)); hg.setAttribute('size', new T.BufferAttribute(hs, 1));
+  const heads = new T.Points(hg, new T.ShaderMaterial({ uniforms: { uMap: { value: puff() }, uScale: { value: 1 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: `attribute float size; attribute vec3 color; varying vec3 vC; uniform float uScale; void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = size * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform sampler2D uMap; varying vec3 vC; void main(){ vec4 t = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(vC * t.a * 1.6, t.a); }` }));
+  lines.frustumCulled = heads.frustumCulled = false; parent.add(lines, heads);
+  const HOT = new T.Color('#fffbe8'), MID = new T.Color(), COOL = new T.Color('#a8321a'), cc = new T.Color();
+  return {
+    emit(x, y, z, vx, vy, vz, life, color) { const P_ = M[next++ % n]; Object.assign(P_, { x, y, z, px: x, py: y, pz: z, vx, vy, vz, life, max: life, c: color, sz: .6 + Math.random() * .8 }); },
+    burst(at, k, colors, speed = 2.2, life = 1.6, up = 1.6) { for (let i = 0; i < k; i++) { const a = Math.random() * 6.283, sp = speed * (.3 + Math.random() * .7);
+      this.emit(at.x, at.y, at.z, Math.cos(a) * sp, up * (.4 + Math.random()), Math.sin(a) * sp, life * (.6 + Math.random() * .4), colors[i % colors.length]); } },
     tick(dt) {
-      const gr = glowing ? 1.2 : 3.2, drag = Math.exp(-dt * (glowing ? 1.5 : 2.6));
-      M.forEach((p, i) => {
-        if (p.life > 0) { p.life -= dt; p.vy -= gr * dt; p.vx *= drag; p.vz *= drag; p.vy *= glowing ? drag : 1; if (!glowing) p.vy = Math.max(p.vy, -.9);
-          p.x += p.vx * dt; p.y = Math.max(gy(p.x, p.z) + .01, p.y + p.vy * dt); p.z += p.vz * dt;
-          const a = glowing ? Math.max(0, p.life / p.max) : Math.min(1, p.life * 2); pos.set([p.x, p.y, p.z], i * 3); col.set([p.r * a, p.g * a, p.b * a], i * 3); }
-        else pos[i * 3 + 1] = -999;
+      const drag = Math.exp(-dt * 1.6); heads.material.uniforms.uScale.value = innerHeight * size * .6;
+      M.forEach((P_, i) => {
+        if (P_.life > 0) { P_.life -= dt; P_.vy -= 1.6 * dt; P_.vx *= drag; P_.vy *= drag; P_.vz *= drag;
+          P_.x += P_.vx * dt; P_.y = Math.max(gy(P_.x, P_.z) + .01, P_.y + P_.vy * dt); P_.z += P_.vz * dt;
+          const k = Math.max(0, P_.life / P_.max), tl = .045 + Math.hypot(P_.vx, P_.vy, P_.vz) * .028;          // (the faster, the longer its streak)
+          MID.set(P_.c); cc.copy(COOL).lerp(MID, Math.min(1, k * 1.6)).lerp(HOT, Math.max(0, k - .6) * 2);        // cooling: white, its own colour, then red
+          const sp = Math.hypot(P_.vx, P_.vy, P_.vz) || 1;
+          lp.set([P_.x, P_.y, P_.z, P_.x - P_.vx / sp * tl, P_.y - P_.vy / sp * tl, P_.z - P_.vz / sp * tl], i * 6);
+          lc.set([cc.r * k, cc.g * k, cc.b * k, cc.r * k * .1, cc.g * k * .1, cc.b * k * .1], i * 6);
+          hp.set([P_.x, P_.y, P_.z], i * 3); hc.set([cc.r * k, cc.g * k, cc.b * k], i * 3); hs[i] = P_.sz * (.4 + k * .6) * (.85 + Math.random() * .3); }   // (heads twinkle)
+        else { lp[i * 6 + 1] = lp[i * 6 + 4] = hp[i * 3 + 1] = -999; hs[i] = 0; }
       });
-      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+      lg.attributes.position.needsUpdate = lg.attributes.color.needsUpdate = hg.attributes.position.needsUpdate = hg.attributes.color.needsUpdate = hg.attributes.size.needsUpdate = true;
     },
   };
 }
-// THE BODY. Built like the road folk's (the same joints, so the same arm-reaching works on it), but long-legged,
-// in motley, and every part of it made for show. All of it hangs from a pivot at the hips, so it can cartwheel.
+// THE BODY. Built like the road folk's (the same joints, so the same arm-reaching works on it), but long-legged, in motley,
+// and every part of it made for show: a pinched waist under a padded chest and broad shoulders, legs with a shaped thigh,
+// a knee and a calf, slippers that bend at the ball of the foot (so the curled toes flex), two-jointed fingers, a double
+// ruff, short dagged coat-tails, ribbons at the cuffs, a hood with folds and a rolled edge round a mask with a brass edge
+// you can see. All of it hangs from a pivot at the hips, so it can cartwheel and flip.
 function jesterBody(parent, root, o = {}) {
   const X = jestTex(), H = 1.0, SC = 1.17;
   const motley = new T.MeshStandardMaterial({ map: X.motley, roughness: .78, flatShading: true, bumpMap: bumpTex('weave'), bumpScale: .35 });
   const motleyS = new T.MeshStandardMaterial({ map: X.motley, roughness: .78, flatShading: true, side: T.DoubleSide });
   const sa = tex(JEST.saffron), te = tex(JEST.teal), slit = A.mat('#120d08', .3, .6);
   const saS = tex(JEST.saffron), teS = tex(JEST.teal); saS.side = teS.side = T.DoubleSide;
-  const gloveM = A.mat(JEST.glove, 0, .62), shoeM = tex(JEST.shoe, 'brushed', .004), voidM = A.mat(JEST.void, 0, 1, { side: T.DoubleSide });
+  const teD = A.mat('#173f41', 0, .85, { side: T.DoubleSide });                                    // (the teal in shadow: folds, the hood's edge)
+  const gloveM = A.mat(JEST.glove, 0, .6), shoeM = tex(JEST.shoe, 'brushed', .004), voidM = A.mat(JEST.void, 0, 1, { side: T.DoubleSide });
   const brass = new T.MeshStandardMaterial({ color: JEST.brass, metalness: .78, roughness: .3, flatShading: true, bumpMap: bumpTex('hammered'), bumpScale: .5 });   // (its own: its mood dulls it)
   const g = G(parent), R = rig(); g.scale.setScalar(SC);
-  const pv = G(g, [0, H, 0]), body = G(pv, [0, -H, 0]);                       // (turn pv to spin or cartwheel it about its middle)
-  const hips = R.add('hips', G(body, [0, H, 0]), 13, .9);
+  const pv = G(g, [0, H, 0]), body = G(pv, [0, -H, 0]);                       // (turn pv to spin, flip or cartwheel it about its middle)
+  const hips = R.add('hips', G(body, [0, H, 0]), 16, 1);
   const bells = [];
-  // legs, parti-coloured (teal on the left, saffron on the right): long and thin, shoes with curled toes and a bell on each
+  // short puffed breeches over the tops of the legs, so a leg can swing up without showing a seam
+  lath(hips, [[.13, .05], [.155, .0], [.168, -.06], [.158, -.11], [.13, -.15]], motley, [0, 0, 0], [0, 0, 0], [1, 1, .8], 14);
+  // legs, parti-coloured (teal on the left, saffron on the right): long and lean but shaped, a full thigh, a knee, a calf that
+  // swells at the back and narrows to a fine ankle; slippers that bend at the ball of the foot, curled toes with a bell on each
   const legs = [1, -1].map(sx => {
-    const th = R.add('th' + sx, G(hips, [sx * .08, -.03, 0]), 16, .85), hm = sx > 0 ? te : sa;
-    bone(th, [0, 0, 0], [0, -.47, .012], .074, .052, hm, 7, .003);
-    const kn = R.add('kn' + sx, G(th, [0, -.48, .012]), 18, .85);
-    bone(kn, [0, 0, 0], [0, -.44, -.012], .052, .036, hm, 7, .003);
-    const an = R.add('an' + sx, G(kn, [0, -.45, -.012]), 18, .85);
-    P(an, A.ico(.05, 1), shoeM, [0, -.025, .06], { scale: [.8, .5, 2.1], jitter: .002 });
-    const toe = G(an, [0, -.02, .155], [-.2, 0, 0]);
-    P(toe, new T.TorusGeometry(.03, .011, 4, 8, Math.PI * 1.2), shoeM, [0, .03, 0], { rot: [0, Math.PI / 2, -Math.PI / 2], jitter: 0 });
-    bells.push(jestBell(G(toe, [0, .062, -.006]), .016, brass, slit));
-    return { th, kn, an, sx };
+    const th = R.add('th' + sx, G(hips, [sx * .082, -.02, 0]), 20, 1), hm = sx > 0 ? te : sa;
+    P(th, A.ico(.07, 1), hm, [0, 0, 0], { jitter: .002, cast: false });
+    lath(th, [[.072, 0], [.079, .07], [.075, .19], [.064, .32], [.051, .44], [.047, .49]], hm, [0, 0, .006], [Math.PI, 0, 0], [1, 1, .94], 9);
+    const kn = R.add('kn' + sx, G(th, [0, -.48, .012]), 22, 1);
+    P(kn, A.ico(.049, 1), hm, [0, 0, 0], { jitter: .002, cast: false }); P(kn, A.ico(.028, 1), hm, [0, .004, .036], { scale: [1, 1.15, .7], jitter: 0, cast: false });   // the knee, its cap
+    lath(kn, [[.047, 0], [.052, .06], [.051, .15], [.042, .28], [.032, .4], [.029, .45]], hm, [0, 0, -.004], [Math.PI, 0, 0], [1, 1, 1], 9);
+    P(kn, A.ico(.04, 1), hm, [0, -.12, -.017], { scale: [.95, 2.3, .9], jitter: .001 });                                      // the calf
+    const an = R.add('an' + sx, G(kn, [0, -.45, -.012]), 22, 1);
+    P(an, new T.SphereGeometry(.05, 10, 7), shoeM, [0, -.016, .03], { scale: [.78, .58, 1.55], jitter: .001 });                // heel and instep
+    P(an, new T.CylinderGeometry(.036, .03, .05, 9, 1, true), shoeM, [0, -.002, .0], { jitter: 0, cast: false });             // its top, round the ankle
+    const to = R.add('to' + sx, G(an, [0, -.032, .095]), 22, 1);
+    lath(to, [[.037, 0], [.035, .04], [.028, .09], [.017, .135], [.008, .16], [.003, .168]], shoeM, [0, .002, 0], [Math.PI / 2 - .12, 0, 0], [1.04, 1, .58], 9);   // (rising a little toward the point)
+    const tip = G(to, [0, .026, .162], [-.35, 0, 0]);
+    P(tip, new T.TorusGeometry(.034, .0085, 5, 12, Math.PI * 1.25), shoeM, [0, .034, 0], { rot: [0, Math.PI / 2, -Math.PI / 2], jitter: 0 });
+    bells.push(jestBell(G(tip, [0, .07, -.01]), .016, brass, slit));
+    return { th, kn, an, to, sx };
   });
-  // the doublet, short and padded, and a ring of dagged points below the belt, alternating colours
-  const chest = R.add('chest', G(hips, [0, .03, 0]), 10, .85);
-  lath(chest, [[.15, -.02], [.17, .06], [.19, .17], [.215, .3], [.225, .4], [.2, .47], [.14, .52], [.08, .55], [.05, .56]], motley, [0, 0, 0], [0, 0, 0], [.95, 1, .78], 14);
-  P(hips, new T.TorusGeometry(.14, .016, 5, 16), A.mat('#2a1a10', .1, .6), [0, .03, 0], { rot: [Math.PI / 2, 0, 0], scale: [.96, .78, 1], jitter: 0 });
-  { const prof = [[.15, -.02], [.17, .06], [.19, .17], [.215, .3], [.225, .4], [.2, .47], [.14, .52]], rAt = y => { for (let i = 1; i < prof.length; i++) if (y <= prof[i][1]) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return .14; };
+  // the doublet: a pinched waist rising to a padded chest and broad shoulders
+  const chest = R.add('chest', G(hips, [0, .03, 0]), 14, 1);
+  const prof = [[.142, -.02], [.128, .07], [.148, .15], [.19, .25], [.226, .35], [.236, .42], [.216, .48], [.16, .53], [.09, .56], [.05, .57]];
+  lath(chest, prof, motley, [0, 0, 0], [0, 0, 0], [1, 1, .74], 16);
+  P(hips, new T.TorusGeometry(.142, .017, 5, 18), A.mat('#2a1a10', .1, .6), [0, .035, 0], { rot: [Math.PI / 2, 0, 0], scale: [1, .76, 1], jitter: 0 });   // the belt
+  P(hips, A.box(.045, .038, .012), brass, [0, .035, .112], { jitter: 0, cast: false });                                                                      // its buckle
+  { const rAt = y => { for (let i = 1; i < prof.length; i++) if (y <= prof[i][1]) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return .05; };
     const seamM = A.mat(JEST.seam, 0, .8);
-    for (let y = .03; y < .5; y += .045) { const z = rAt(y) * .78; P(chest, A.box(.014, .05, .012), seamM, [0, y, z - .002], { rot: [-(rAt(y + .02) - rAt(y - .02)) * .78 / .04 * .9, 0, 0], jitter: 0, cast: false }); }   // the seam, padded either side
-    for (const y of [.1, .19, .28, .37]) P(chest, A.ico(.013, 1), brass, [0, y, rAt(y) * .78 + .006], { jitter: 0, cast: false }); }                                // brass buttons
-  { const leather = A.mat('#4a2c18', .1, .7), pouch = G(hips, [.15, -.01, .08], [0, .9, 0]);
-    P(pouch, A.box(.075, .085, .038), leather, [0, -.04, 0], { jitter: .003 }); P(pouch, A.box(.08, .035, .042), leather, [0, -.005, .002], { rot: [-.15, 0, 0], jitter: .002 });
-    P(pouch, A.ico(.009, 0), brass, [0, -.02, .024], { jitter: 0, cast: false }); merge(pouch); }
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2, pt = G(hips, [Math.sin(a) * .17, .03, Math.cos(a) * .135], [0, a, 0]);
-    const s = clothStrip(G(pt, [0, 0, 0], [.32, 0, 0]), .062, .014, .2, i % 2 ? saS : teS, { rows: 3, rag: .45 });
-    clothSway(root, s, { amp: .025, speed: 1.6, wave: 2.4, phase: i * 1.3 });
+    for (let y = .09; y < .5; y += .04) { const z = rAt(y) * .74; P(chest, A.box(.012, .046, .01), seamM, [0, y, z - .001], { rot: [-(rAt(y + .02) - rAt(y - .02)) * .74 / .04 * .9, 0, 0], jitter: 0, cast: false }); }   // the seam down its front
+    for (const y of [.13, .21, .29, .37, .44]) P(chest, A.ico(.012, 1), brass, [0, y, rAt(y) * .74 + .006], { jitter: 0, cast: false }); }                      // brass buttons
+  { const leather = A.mat('#4a2c18', .1, .7), pouch = G(hips, [.152, -.005, .07], [0, .9, 0]);                       // the little belt pouch (things come out of it far bigger than it)
+    P(pouch, A.box(.075, .085, .038), leather, [0, -.045, 0], { jitter: .003 }); P(pouch, A.box(.08, .035, .042), leather, [0, -.008, .002], { rot: [-.15, 0, 0], jitter: .002 });
+    P(pouch, A.ico(.009, 0), brass, [0, -.022, .024], { jitter: 0, cast: false }); merge(pouch); o.pouch = pouch; }
+  // dags below the belt: short at the front, longer round the sides, and two short dagged coat-tails behind
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2, back = Math.max(0, -Math.cos(a)), len = .13 + .07 * (1 - Math.abs(Math.cos(a))) + .2 * back ** 2.2;
+    const pt = G(hips, [Math.sin(a) * .148, .022, Math.cos(a) * .114], [0, a, 0]);
+    const s = clothStrip(G(pt, [0, 0, 0], [.36 - back * .12, 0, 0]), back > .8 ? .07 : .058, .016, len, i % 2 ? saS : teS, { rows: back > .5 ? 6 : 3, rag: .42 });
+    clothSway(root, s, { amp: .018 + back * .03, speed: 1.6, wave: 2.4, phase: i * 1.3 });
   }
-  // the ruff: dagged points round the neck, each with a bell at its tip
+  // the ruff, two layers: long dagged points angled up and out with a bell at each tip, and under them a ring of
+  // shorter points of the other colour, falling over the shoulders
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + .26 + Math.PI / 12, pt = G(chest, [Math.sin(a) * .13, .525, Math.cos(a) * .1], [0, a, 0]);
+    const dir = [0, Math.cos(Math.PI / 2 + .62), Math.sin(Math.PI / 2 + .62)];
+    P(pt, new T.ConeGeometry(.06, .18, 4), i % 2 ? te : sa, dir.map(v => v * .085), { rot: [Math.PI / 2 + .62, 0, 0], scale: [1, 1, .28], jitter: .002 });
+  }
+  P(chest, new T.TorusGeometry(.068, .012, 6, 16), brass, [0, .565, .004], { rot: [Math.PI / 2, 0, 0], scale: [1, .86, 1], jitter: 0, cast: false });   // a brass collar band
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + .31, pt = G(chest, [Math.sin(a) * .1, .56, Math.cos(a) * .08], [0, a, 0]);
     const dir = [0, Math.cos(Math.PI / 2 + .22), Math.sin(Math.PI / 2 + .22)];
     P(pt, new T.ConeGeometry(.075, .23, 4), i % 2 ? sa : te, dir.map(v => v * .115), { rot: [Math.PI / 2 + .22, 0, 0], scale: [1, 1, .3], jitter: .002 });
     bells.push(jestBell(G(pt, dir.map(v => v * .225)), .019, brass, slit));
   }
-  // neck and head: a hood over darkness, open at the front; a dark hollow where a face would be; the mask over it
-  const neck = R.add('neck', G(chest, [0, .53, .005]), 11, .8);
+  // neck and head: a hood over darkness, open at the front, with soft folds and a rolled edge round the opening;
+  // a dark hollow where a face would be; the mask over it
+  const neck = R.add('neck', G(chest, [0, .53, .005]), 16, 1);
   bone(neck, [0, 0, 0], [0, .075, .01], .045, .042, voidM, 6, .002);
-  P(neck, new T.CylinderGeometry(.078, .15, .17, 12, 1, true), teS, [0, .02, -.005], { scale: [1, 1, .88], jitter: .003 });   // the hood falls to the shoulders
-  const head = R.add('head', G(neck, [0, .075, .012]), 13, .75);
-  const hood = new T.Mesh(A.facet(new T.SphereGeometry(.128, 14, 10, Math.PI / 2 + .85, Math.PI * 2 - 1.7, 0, 2.3), .004, 5), teS);
-  hood.position.set(0, .1, -.008); hood.scale.set(1.05, 1.15, 1.08); hood.castShadow = true; head.add(hood);
+  P(neck, new T.CylinderGeometry(.08, .155, .17, 14, 1, true), teS, [0, .02, -.005], { scale: [1, 1, .88], jitter: .003 });   // the hood falls to the shoulders
+  for (let i = 0; i < 7; i++) { const a = Math.PI * (.55 + i * .15), r = .118;                                                  // its folds, round the back and sides
+    P(neck, A.ico(.016, 1), teD, [Math.cos(a) * r, .0, Math.sin(a) * r * .88 - .005], { scale: [.7, 5.2, .7], rot: [Math.sin(a) * .5, 0, -Math.cos(a) * .5], jitter: .001, cast: false }); }
+  const head = R.add('head', G(neck, [0, .075, .012]), 18, 1);
+  const HOOD = [Math.PI / 2 + .85, Math.PI * 2 - 1.7, 0, 2.3], hoodPos = [0, .1, -.008], hoodSc = [1.05, 1.15, 1.08];
+  const hood = new T.Mesh(A.facet(new T.SphereGeometry(.128, 16, 11, ...HOOD), .003, 5), teS);
+  hood.position.set(...hoodPos); hood.scale.set(...hoodSc); hood.castShadow = true; head.add(hood);
+  const onSph = (r, ph, th, pos, sc, out = []) => { out.push(V(-r * Math.cos(ph) * Math.sin(th) * sc[0] + pos[0], r * Math.cos(th) * sc[1] + pos[1], r * Math.sin(ph) * Math.sin(th) * sc[2] + pos[2])); return out; };
+  { const pts = []; for (let i = 0; i <= 10; i++) onSph(.128, HOOD[0], HOOD[3] * (1 - i / 10), hoodPos, hoodSc, pts); for (let i = 1; i <= 10; i++) onSph(.128, HOOD[0] + HOOD[1], HOOD[3] * i / 10, hoodPos, hoodSc, pts);
+    const edge = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, .011, 6, false), teD); edge.castShadow = true; head.add(edge); }   // the hood's rolled edge
+  for (const [ph, th0, th1] of [[.32, .55, 2.15], [Math.PI - .32, .55, 2.15], [Math.PI * 1.5, .3, 2.2], [Math.PI * 1.2, .6, 2.2], [Math.PI * 1.8, .6, 2.2]]) {                                   // folds down its sides and back
+    const pts = []; for (let i = 0; i <= 6; i++) onSph(.133, ph, th0 + (th1 - th0) * i / 6, hoodPos, hoodSc, pts);
+    head.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 12, .006, 4, false), teD)); }
   const hollow = new T.Mesh(new T.SphereGeometry(.1, 12, 9, Math.PI / 2 + .7, Math.PI * 2 - 1.4, 0, Math.PI), voidM);
-  hollow.position.set(0, .1, 0); hollow.scale.set(.9, 1.1, .95); head.add(hollow);
-  const vortex = new T.Mesh(new T.CircleGeometry(.09, 40), vortexMat()); vortex.position.set(0, .1, .05); vortex.scale.set(.92, 1.2, 1); vortex.visible = false; head.add(vortex);
+  hollow.position.set(0, .1, 0); hollow.scale.set(.9, 1.1, .95); head.add(hollow); hollow.userData.keep = true;
+  const vortex = new T.Mesh(new T.CircleGeometry(.09, 40), vortexMat()); vortex.position.set(0, .1, .05); vortex.scale.set(.92, 1.2, 1); vortex.visible = false; head.add(vortex); vortex.userData.keep = true;
   const motes = Array.from({ length: 9 }, (_, i) => P(head, A.ico(.0045, 0), new T.MeshBasicMaterial({ color: i % 3 ? '#fff1d0' : '#9ff3ee', toneMapped: false }), [0, .1, .1], { jitter: 0, cast: false }));
-  motes.forEach(m => m.visible = false);
-  // the mask hangs on a hinge at its right edge (so a hand can swing it aside like a little door)
-  const maskHinge = G(head, [0, .1, .03]), mask = G(maskHinge);   // (moved as a whole: drawn off the face and held beside it)
-  const faceGeo = new T.SphereGeometry(.12, 22, 16, Math.PI / 2 - .95, 1.9, .5, 2.05);
+  motes.forEach(m => { m.visible = false; m.userData.keep = true; });
+  // the mask (moved as a whole: drawn off the face and held beside it). Its edge is rolled brass, so from the side you see it is a mask.
+  const maskHinge = G(head, [0, .1, .03]), mask = G(maskHinge);
+  const FACE = [Math.PI / 2 - .95, 1.9, .5, 2.05], faceGeo = new T.SphereGeometry(.12, 22, 16, ...FACE);
   const face = new T.Mesh(faceGeo, new T.MeshStandardMaterial({ map: X.face, roughness: .26, metalness: .02, flatShading: true }));
   const grinHinge = G(mask), grin = G(grinHinge);       // (the grin can be taken off on its own)
   face.scale.set(.88, 1.12, .62); face.position.z = .016; face.castShadow = true; grin.add(face);
-  const rim = new T.Mesh(faceGeo, brass); rim.scale.set(.915, 1.16, .6); rim.position.z = .01; grin.add(rim);
+  const rim = new T.Mesh(faceGeo, brass); rim.scale.set(.9, 1.14, .6); rim.position.z = .01; grin.add(rim);
+  const maskEdge = (sc, z, r) => { const pts = [], ph0 = FACE[0], ph1 = FACE[0] + FACE[1], t0 = FACE[2], t1 = FACE[2] + FACE[3], at = [0, 0, z];
+    for (let i = 0; i < 12; i++) onSph(.12, ph0 + (ph1 - ph0) * i / 12, t0, at, sc, pts); for (let i = 0; i < 12; i++) onSph(.12, ph1, t0 + (t1 - t0) * i / 12, at, sc, pts);
+    for (let i = 0; i < 12; i++) onSph(.12, ph1 - (ph1 - ph0) * i / 12, t1, at, sc, pts); for (let i = 0; i < 12; i++) onSph(.12, ph0, t1 - (t1 - t0) * i / 12, at, sc, pts);
+    const m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true, 'centripetal'), 96, r, 6, true), brass); m.castShadow = true; return m; };
+  grin.add(maskEdge([.88, 1.12, .62], .016, .0055));
   const under = new T.Mesh(faceGeo, new T.MeshStandardMaterial({ map: X.split, alphaTest: .5, roughness: .28, metalness: .02, flatShading: true }));
-  under.scale.set(.87, 1.11, .6); under.position.z = -.002; under.castShadow = true; mask.add(under);
+  under.scale.set(.87, 1.11, .6); under.position.z = -.002; under.castShadow = true; mask.add(under); mask.add(maskEdge([.87, 1.11, .6], -.002, .005));
   // a star glinting deep behind each eye hole (seen only through the holes)
   const onFace = (u, v, deep) => { const ph = Math.PI / 2 - .95 + u * 1.9, th = .5 + v * 2.05, r = .12;
     return [-r * Math.cos(ph) * Math.sin(th) * .87 * deep, r * Math.cos(th) * 1.11 * deep, r * Math.sin(ph) * Math.sin(th) * .6 * deep - .02]; };
@@ -9904,28 +10419,35 @@ function jesterBody(parent, root, o = {}) {
     transparent: true, depthWrite: false, fog: false, toneMapped: false })); sp.position.set(...onFace(u, v, .82)); sp.scale.setScalar(.028); sp.visible = false; mask.add(sp); return sp; });
   // the cap: a soft crown, rising, then one long point that falls behind (it hangs on its own, see capRope)
   const crown = G(head, [0, .19, -.02]);
-  P(crown, new T.ConeGeometry(.1, .17, 10, 1, true), teS, [0, .045, -.03], { rot: [-.55, 0, 0], scale: [1, 1, .85], jitter: .002 });
-  // arms: puffed sleeves (saffron left, teal right), dagged cuffs, white gloves
+  P(crown, new T.ConeGeometry(.1, .17, 12, 1, true), teS, [0, .045, -.03], { rot: [-.55, 0, 0], scale: [1, 1, .85], jitter: .002 });
+  // arms: puffed and slashed sleeves (saffron left, teal right), dagged cuffs, white gloves
   const arms = [1, -1].map(sx => {
     const sm = sx > 0 ? sa : te;
-    const sh = R.add('sh' + sx, G(chest, [sx * .2, .45, 0]), 12, .75);
-    P(sh, A.ico(.09, 1), sm, [sx * .015, -.035, 0], { scale: [1, 1.12, .95], jitter: .003 });
-    for (let k = 0; k < 5; k++) { const an = -1.2 + k * .6; P(sh, A.ico(.03, 0), sx > 0 ? te : sa, [sx * .015 + Math.sin(an) * sx * .088, -.035, Math.cos(an) * .084], { scale: [.32, 2.4, .32], rot: [0, an * sx, 0], jitter: 0, cast: false }); }   // the slashes
-    bone(sh, [0, 0, 0], [0, -.27, -.005], .043, .036, sm, 7, .003);
-    const el = R.add('el' + sx, G(sh, [0, -.28, -.005]), 14, .75);
-    bone(el, [0, 0, 0], [0, -.22, .008], .036, .03, sm, 7, .003);
-    P(el, new T.CylinderGeometry(.06, .034, .07, 6, 1, true), sx > 0 ? te : sa, [0, -.2, .008], { jitter: .002 });
+    const sh = R.add('sh' + sx, G(chest, [sx * .215, .45, 0]), 18, 1);
+    P(sh, A.ico(.092, 1), sm, [sx * .016, -.035, 0], { scale: [1, 1.12, .95], jitter: .003 });
+    for (let k = 0; k < 5; k++) { const an = -1.2 + k * .6; P(sh, A.ico(.03, 0), sx > 0 ? te : sa, [sx * .016 + Math.sin(an) * sx * .09, -.035, Math.cos(an) * .086], { scale: [.32, 2.4, .32], rot: [0, an * sx, 0], jitter: 0, cast: false }); }   // the slashes
+    lath(sh, [[.046, .06], [.044, .12], [.04, .2], [.036, .27]], sm, [0, 0, -.003], [Math.PI, 0, 0], [1, 1, 1], 8);
+    const el = R.add('el' + sx, G(sh, [0, -.28, -.005]), 20, 1);
+    P(el, A.ico(.037, 1), sm, [0, 0, 0], { jitter: .001, cast: false });
+    lath(el, [[.036, 0], [.037, .06], [.033, .14], [.029, .21]], sm, [0, 0, .004], [Math.PI, 0, 0], [1, 1, 1], 8);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2;                                                                     // the dagged cuff: six points, turned back
+      P(el, new T.ConeGeometry(.024, .065, 3), k % 2 ? (sx > 0 ? te : sa) : sm, [Math.sin(a) * .04, -.175, .008 + Math.cos(a) * .04], { rot: [Math.cos(a) * 2.6, 0, -Math.sin(a) * 2.6], scale: [1, 1, .35], jitter: 0, cast: false }); }
     const hand = G(el, [0, -.25, .01]);
     const gl = jestGlove(hand, sx, gloveM);
     return { sh, el, hand, sx, gl };
   });
-  return { g, pv, body, R, hips, chest, neck, head, legs, arms, mask, maskHinge, grin, grinHinge, glints, face, vortex, motes, crown, bells, brass, motley, slit, H, SC };
+  // Performance: the still pieces on each joint drawn together (one draw per material): about half the draws
+  g.updateMatrixWorld(true);
+  const joints = [neck, ...arms.map(a => a.sh)];
+  for (const pt of chest.children.filter(c => !c.isMesh && !joints.includes(c) && c.children.some(m => m.isMesh))) for (const m of pt.children.filter(c => c.isMesh)) chest.attach(m);   // (the ruff's points, off their little stands)
+  for (const o of [chest, neck, head, ...legs.flatMap(L => [L.th, L.kn, L.an, L.to, ...L.to.children.filter(c => !c.isMesh)]), ...arms.flatMap(a => [a.sh, a.el])]) merge(o);
+  return { g, pv, body, R, hips, chest, neck, head, legs, arms, mask, maskHinge, grin, grinHinge, glints, face, vortex, motes, crown, bells, brass, motley, slit, H, SC, pouch: o.pouch, gloveM, shoeM };
 }
 // The long cap point, hanging by itself: a chain of points that falls under its own weight and trails
 // behind every move (pinned at the crown, rising a little first). Drawn as tapered pieces between the
 // points, with the big bell at its end. still: 0..1 (the hostile hush: it stops swinging and hangs straight).
 function capRope(root, crown, n, len, mat, bellM, slit) {
-  const pts = Array.from({ length: n + 2 }, () => ({ p: V(0, -99, 0), q: V(0, -99, 0) })), segs = [], up = V(0, 1, 0), tmp = V(), tmp2 = V();
+  const pts = Array.from({ length: n + 2 }, () => ({ p: V(0, -99, 0), q: V(0, -99, 0) })), segs = [], up = V(0, 1, 0), tmp = V(), tmp2 = V(), tmp3 = V();
   for (let i = 0; i <= n; i++) { const r0 = .045 * (1 - i / (n + 1)) + .012, r1 = .045 * (1 - (i + 1) / (n + 1)) + .01;
     const m = new T.Mesh(A.facet(new T.CylinderGeometry(r1, r0, 1, 7, 1, true), .002, i), mat); m.castShadow = true; root.add(m); segs.push(m); }
   const bellPv = new T.Group(); root.add(bellPv); const bell = jestBell(bellPv, .045, bellM, slit);
@@ -9936,13 +10458,14 @@ function capRope(root, crown, n, len, mat, bellM, slit) {
     step(dt, still = 0, wind = 0) {
       crown.updateMatrixWorld(true);
       const a0 = crown.localToWorld(tmp.copy(A0)), a1 = crown.localToWorld(tmp2.copy(A1)), L = len * crown.getWorldScale(V()).y;
+      if (init && a1.distanceTo(pts[1].p) > .8) init = false;   // (it popped somewhere else: start the rope again there)
       if (!init) { pts.forEach((P_, i) => { P_.p.set(a1.x, a1.y + (i === 0 ? -.12 : 0) - Math.max(0, i - 1) * L * .3, a1.z - Math.max(0, i - 1) * L * .9); P_.q.copy(P_.p); }); init = true; }
       pts[0].p.copy(a0); pts[1].p.copy(a1); pts[0].q.copy(a0); pts[1].q.copy(a1);
-      const h = Math.min(dt, .05) / 2;
+      const h = Math.min(dt, .05) / 2, bk = crown.localToWorld(tmp3.set(0, 0, -1)).sub(crown.getWorldPosition(V())).setY(0);
       for (let s = 0; s < 2; s++) {
-        const damp = 1 - (.015 + still * .2);
+        const damp = 1 - (.03 + still * .2);
         for (let i = 2; i < pts.length; i++) { const P_ = pts[i], vx = (P_.p.x - P_.q.x) * damp, vy = (P_.p.y - P_.q.y) * damp, vz = (P_.p.z - P_.q.z) * damp;
-          P_.q.copy(P_.p); P_.p.x += vx + wind * (1 - still) * h * h * 9; P_.p.y += vy - 9.8 * h * h; P_.p.z += vz; }
+          P_.q.copy(P_.p); P_.p.x += vx + (wind * (1 - still) * 9 + bk.x * 1.4) * h * h; P_.p.y += vy - 9.8 * h * h; P_.p.z += vz + bk.z * 1.4 * h * h; }   // (a little pull behind the head: it falls behind, and can't balance standing straight up)
         for (let k = 0; k < 4; k++) for (let i = 1; i < pts.length - 1; i++) {
           const a = pts[i].p, b = pts[i + 1].p, d = tmp.subVectors(b, a), l = d.length() || 1e-4, e = (l - L) / l;
           if (i === 1) b.addScaledVector(d, -e); else { a.addScaledVector(d, e * .5); b.addScaledVector(d, -e * .5); }
@@ -9956,61 +10479,163 @@ function capRope(root, crown, n, len, mat, bellM, slit) {
     hide(v) { segs.forEach(m => m.visible = v); bellPv.visible = v; },
   };
 }
-// The marionette: a little wooden puppet of the jester itself (its own small white mask), danced on gold
-// strings from a cross-bar held by two white gloves floating in the air above it. It copies the viewer:
-// as your view turns, it turns its head (and then itself) the same way, as if it were pulling your strings.
-function marionette(root, o) {
-  const X = jestTex(), wood = tex('#8a6440', 'bark', .003), gloveM = A.mat(JEST.glove, 0, .62), sa = tex(JEST.saffron), te = tex(JEST.teal);
-  const motley = new T.MeshStandardMaterial({ map: X.motley, roughness: .8, flatShading: true });
-  const grp = G(root), pup = G(grp), S = .95;
-  const torso = G(pup, [0, .32 * S, 0]);
-  lath(torso, [[.06, 0], [.075, .05], [.08, .12], [.065, .17], [.03, .19]].map(([r, y]) => [r * S * 1.6, y * S * 1.6]), motley, [0, 0, 0], [0, 0, 0], [1, 1, .8], 8);
-  const head = G(torso, [0, .33 * S, 0]);
-  P(head, A.ico(.06 * S * 1.6, 1), wood, [0, 0, 0], { jitter: .002 });
-  const fm = new T.Mesh(new T.SphereGeometry(.062 * S * 1.6, 14, 10, Math.PI / 2 - .95, 1.9, .5, 2.05), new T.MeshStandardMaterial({ map: X.face, roughness: .3, flatShading: true }));
-  fm.scale.set(.85, 1.05, .7); fm.position.z = .012; head.add(fm);
-  P(head, new T.ConeGeometry(.06 * S * 1.6, .16 * S * 1.6, 8), te, [0, .07 * S * 1.6, -.03], { rot: [-.9, 0, 0], jitter: .002 });
-  const limbs = [];
-  for (const sx of [1, -1]) {
-    const arm = G(torso, [sx * .09 * S * 1.6, .16 * S * 1.6, 0]); bone(arm, [0, 0, 0], [0, -.2 * S, 0], .016, .013, sx > 0 ? sa : te, 5, 0); P(arm, A.ico(.022, 0), gloveM, [0, -.21 * S, 0], { jitter: 0 });
-    const leg = G(pup, [sx * .05 * S * 1.6, .32 * S, 0]); bone(leg, [0, 0, 0], [0, -.3 * S, 0], .02, .015, sx > 0 ? te : sa, 5, 0); P(leg, A.ico(.022, 0), wood, [0, -.31 * S, .015], { scale: [.8, .6, 1.6], jitter: 0 });
-    limbs.push({ arm, leg, sx });
-  }
+// Thin lines that read at any distance: strings, the tripod's cords. Each is a flat strip turned to the viewer, all of them in
+// one mesh (one draw); set(i, a, b) places string i between two world points, width w.
+function jestStrings(root, n, color, w = .006) {
+  const pos = new Float32Array(n * 4 * 3), idx = [];
+  for (let i = 0; i < n; i++) { const a = i * 4; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(idx);
+  const mesh = new T.Mesh(geo, new T.MeshBasicMaterial({ color, side: T.DoubleSide, toneMapped: false, fog: true })); mesh.frustumCulled = false; root.add(mesh);
+  const d = V(), c = V(), s = V(), m = V();
+  return {
+    mesh,
+    set(i, a, b, ww = w) { d.subVectors(b, a); m.addVectors(a, b).multiplyScalar(.5); c.subVectors(A.camera.position, m); s.crossVectors(d, c).normalize().multiplyScalar(ww / 2);
+      pos.set([a.x - s.x, a.y - s.y, a.z - s.z, a.x + s.x, a.y + s.y, a.z + s.z, b.x - s.x, b.y - s.y, b.z - s.z, b.x + s.x, b.y + s.y, b.z + s.z], i * 12); geo.attributes.position.needsUpdate = true; },
+    hide(i) { pos.fill(0, i * 12, i * 12 + 12); geo.attributes.position.needsUpdate = true; },
+  };
+}
+// The marionette: a little carved wooden puppet of the jester itself, jointed at the shoulders, elbows, hips and knees, its
+// motley painted on, a tiny grinning mask and a cap with a bell; it dances on gold strings from a wooden cross held by two
+// white gloves floating in the air above it. It copies the viewer: when your view turns, the puppet's head snaps round to
+// mirror it at once, and a moment later its body follows, as if it were pulling your strings.
+function marionette(root) {
+  const X = jestTex(), wood = new T.MeshStandardMaterial({ color: '#a77b4f', roughness: .55, flatShading: true, bumpMap: bumpTex('bark'), bumpScale: .12 });
+  const woodD = A.mat('#6e4a2c', 0, .6), gloveM = A.mat(JEST.glove, 0, .6);
+  const paint = new T.MeshStandardMaterial({ map: X.motley, roughness: .45, flatShading: true }), sa = A.mat(JEST.saffron, 0, .45), te = A.mat(JEST.teal, 0, .45), brass = A.mat(JEST.brass, .7, .35);
+  const grp = G(root), body = G(grp), S = .55;                                 // (S: its height, ground to the top of its head)
+  const pel = G(body, [0, .27, 0]);
+  P(pel, A.box(.075, .045, .05), wood, [0, 0, 0], { jitter: .002 });
+  const tor = G(pel, [0, .025, 0]);
+  lath(tor, [[.04, 0], [.036, .03], [.044, .07], [.05, .11], [.042, .135], [.02, .145]], paint, [0, 0, 0], [0, 0, 0], [1, 1, .72], 8);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; P(tor, new T.ConeGeometry(.018, .045, 3), i % 2 ? sa : te, [Math.sin(a) * .03, .148, Math.cos(a) * .024], { rot: [Math.cos(a) * 1.7, 0, -Math.sin(a) * 1.7], scale: [1, 1, .4], jitter: 0, cast: false }); }   // a painted ruff
+  const head = G(tor, [0, .16, 0]);
+  P(head, A.ico(.034, 1), wood, [0, .03, 0], { scale: [.92, 1.05, .95], jitter: .001 });
+  const fm = new T.Mesh(new T.SphereGeometry(.036, 14, 10, Math.PI / 2 - .95, 1.9, .5, 2.05), new T.MeshStandardMaterial({ map: X.face, roughness: .3, flatShading: true }));
+  fm.scale.set(.9, 1.1, .7); fm.position.set(0, .03, .008); head.add(fm);
+  P(head, new T.ConeGeometry(.034, .075, 8), te, [0, .07, -.012], { rot: [-.85, 0, 0], jitter: .001 });
+  bone(head, [0, .085, -.04], [0, .055, -.075], .008, .004, sa, 5, 0); jestBell(G(head, [0, .052, -.078]), .008, brass, woodD);
+  const limb = (par, at, len, r, m, footOrHand) => { const j = G(par, at); P(j, A.ico(r * 1.25, 0), woodD, [0, 0, 0], { jitter: 0, cast: false }); bone(j, [0, 0, 0], [0, -len, 0], r, r * .82, m, 6, 0); return j; };
+  const arms = [1, -1].map(sx => { const sh = limb(tor, [sx * .05, .118, 0], .062, .011, sx > 0 ? sa : te), el = limb(sh, [0, -.064, 0], .056, .009, wood);
+    P(el, A.ico(.014, 1), gloveM, [0, -.062, 0], { scale: [.8, 1.1, .9], jitter: 0 }); return { sh, el, sx }; });
+  const legs = [1, -1].map(sx => { const th = limb(pel, [sx * .024, -.02, 0], .11, .013, sx > 0 ? te : sa), kn = limb(th, [0, -.112, 0], .1, .011, sx > 0 ? te : sa);
+    P(kn, A.box(.022, .016, .05), woodD, [0, -.105, .012], { jitter: 0 }); return { th, kn, sx }; });
+  for (const o of [pel, tor, head]) o.traverse(m => m.isMesh && (m.castShadow = true));
   // the control: a wooden cross, two floating gloves holding it
-  const bar = G(grp, [0, 1.25, 0]);
-  P(bar, A.box(.4, .025, .025), wood, [0, 0, 0], { jitter: .002 }); P(bar, A.box(.025, .025, .3), wood, [0, 0, 0], { jitter: .002 });
-  const gls = [1, -1].map(sx => { const h = G(grp); const gl = jestGlove(h, sx, gloveM); gl.curl(.75); return { h, gl, sx }; });
-  // the strings: gold, faintly glowing, from the bar's ends to the hands, knees and head
-  const lineGeo = new T.BufferGeometry(); lineGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(5 * 6), 3));
-  const strings = new T.LineSegments(lineGeo, new T.LineBasicMaterial({ color: '#ffd77a', transparent: true, opacity: .85, toneMapped: false })); strings.frustumCulled = false; root.add(strings);
-  const v1 = V(), v2 = V(), _q = new T.Quaternion();
-  let yaw0 = null, look = 0, turn = 0;
+  const bar = G(grp, [0, .95, 0]);
+  P(bar, A.box(.3, .02, .02), wood, [0, 0, 0], { jitter: .001 }); P(bar, A.box(.02, .02, .22), wood, [0, 0, 0], { jitter: .001 });
+  const ends = [[.14, 0, 0], [-.14, 0, 0], [0, 0, .1], [0, 0, -.1], [.03, 0, .02], [-.03, 0, .02], [0, 0, -.02]].map(p => G(bar, p));
+  const gls = [1, -1].map(sx => { const h = G(grp); const gl = jestGlove(h, sx, gloveM); gl.pose('grip').snap(); return { h, gl, sx }; });
+  const strings = jestStrings(root, 7, '#ffcf6a', .0045);
+  const hand = a => a.el.children[a.el.children.length - 1], knee = l => l.kn;
+  const v1 = V(), v2 = V();
+  let yaw0 = null, pitch0 = 0, hY = 0, hP = 0, bY = 0, lastD = 0, heldAt = 0, holdY = 0;
   return {
     grp,
     tick(t, dt, k, x, z, faceYaw) {
-      grp.visible = strings.visible = k > .01; if (!grp.visible) { yaw0 = null; return; }
-      grp.position.set(x, gy(x, z) - (1 - k) * .6, z); grp.scale.setScalar(Math.max(.01, k));
-      // it copies the viewer's turning: how far the view has turned since it appeared
-      const cy = Math.atan2(-A.camera.matrixWorld.elements[8], -A.camera.matrixWorld.elements[10]);
-      if (yaw0 === null) { yaw0 = cy; turn = 0; }
+      const on = k > .01; grp.visible = on; strings.mesh.visible = on; if (!on) { yaw0 = null; return; }
+      grp.position.set(x, gy(x, z) - (1 - k) * .5, z); grp.scale.setScalar(Math.max(.01, k) * 1.25);
+      // it copies the viewer: how far your view has turned (and tipped) since it appeared
+      const e = A.camera.matrixWorld.elements, cy = Math.atan2(-e[8], -e[10]), cp = Math.asin(Math.max(-1, Math.min(1, -e[9])));
+      if (yaw0 === null) { yaw0 = cy; pitch0 = cp; hY = hP = bY = holdY = 0; }
       let d = cy - yaw0; d = Math.atan2(Math.sin(d), Math.cos(d));
-      look += (clampA(d * 1.3, .9) - look) * Math.min(1, dt * 6); turn += (d - turn) * Math.min(1, dt * .8);
-      grp.rotation.y = faceYaw + turn;
-      // the dance: the bar rocks and bobs; the puppet hops, legs pulled up in turn, arms flung
-      const ph = t * 4.2, hop = Math.abs(Math.sin(ph)) * .07;
-      bar.position.set(Math.sin(t * 1.3) * .05, 1.25 + hop * .6 + Math.sin(t * .7) * .03, 0); bar.rotation.set(Math.sin(ph) * .12, 0, Math.sin(ph * .5) * .22);
-      pup.position.y = hop; torso.rotation.z = Math.sin(ph * .5) * .15; head.rotation.set(Math.sin(t * 2.1) * .1, look, Math.sin(ph * .5) * -.2);
-      for (const L of limbs) { const s = Math.sin(ph * .5 + (L.sx > 0 ? 0 : Math.PI)); L.leg.rotation.x = -Math.max(0, s) * 1.1; L.arm.rotation.z = L.sx * (.5 + Math.max(0, -s) * 1.6); L.arm.rotation.x = -.2; }
-      for (const G_ of gls) { G_.h.position.set(G_.sx * .24 + bar.position.x, bar.position.y + .07, 0); G_.h.rotation.set(.3, 0, -bar.rotation.z); }
-      // strings: bar ends to the hands, the knees, the head
-      grp.updateMatrixWorld(true); const a = lineGeo.attributes.position.array; let i = 0;
-      const put = (from, to) => { from.getWorldPosition(v1); to.getWorldPosition(v2); a.set([v1.x, v1.y, v1.z, v2.x, v2.y, v2.z], i); i += 6; };
-      const ends = bar.userData.ends ??= [[.2, 0, 0], [-.2, 0, 0], [0, 0, .15], [0, 0, -.15], [0, 0, 0]].map(p => G(bar, p));
-      const handOf = L => L.arm.children[1], kneeOf = L => L.leg.children[0];
-      put(ends[0], handOf(limbs[0])); put(ends[1], handOf(limbs[1])); put(ends[2], kneeOf(limbs[0])); put(ends[3], kneeOf(limbs[1])); put(ends[4], head);
-      lineGeo.attributes.position.needsUpdate = true;
+      // the head snaps to each new turn (a quick move, then a held beat); the body follows after a moment, slowly
+      if (Math.abs(d - holdY) > .12 && t - heldAt > .35) { holdY = d; heldAt = t; }
+      hY += (clampA(holdY - bY, 1.1) - hY) * (1 - Math.exp(-dt * 22)); hP += (clampA((cp - pitch0) * 1.2, .5) - hP) * (1 - Math.exp(-dt * 18));
+      if (t - heldAt > .6) bY += (holdY - bY) * (1 - Math.exp(-dt * 2.2));
+      grp.rotation.y = faceYaw + bY;
+      // the dance, worked by the cross: it rocks side to side (a hand comes up on that side), dips (a knee comes up), bobs
+      const ph = t * 3.6, roll = Math.sin(ph * .5) * .3, pitch = Math.sin(ph) * .16, bob = Math.abs(Math.sin(ph * .5)) * .03;
+      bar.position.set(Math.sin(t * 1.1) * .03, .95 + bob + Math.sin(t * .6) * .02, 0); bar.rotation.set(pitch, 0, roll);
+      body.position.y = bob * .8 + Math.max(0, Math.sin(ph)) * .025;                         // a little hop on each beat
+      pel.rotation.z = -roll * .25; tor.rotation.z = roll * .35;
+      head.rotation.set(-hP + Math.sin(ph) * .05, hY, roll * .25);
+      for (const a of arms) { const up = Math.max(0, a.sx * roll / .3); a.sh.rotation.set(-.3 - up * .9, 0, a.sx * (.25 + up * 1.2)); a.el.rotation.x = -.4 - up * .9; }
+      for (const l of legs) { const up = Math.max(0, Math.sin(ph + (l.sx > 0 ? 0 : Math.PI))); l.th.rotation.set(-up * 1.05, 0, l.sx * .06); l.kn.rotation.x = up * 1.4; }
+      for (const G_ of gls) { G_.h.position.set(G_.sx * .17 + bar.position.x, bar.position.y + .035, -.01); G_.h.rotation.set(.25, 0, -roll * .8); }
+      // the strings, gold: the cross's ends to the hands, the knees, the head's sides, the back
+      grp.updateMatrixWorld(true);
+      const put = (i, a, b, ob = [0, 0, 0]) => { a.getWorldPosition(v1); b.localToWorld(v2.set(...ob)); strings.set(i, v1, v2); };
+      put(0, ends[0], hand(arms[0])); put(1, ends[1], hand(arms[1])); put(2, ends[2], knee(legs[0])); put(3, ends[3], knee(legs[1]));
+      put(4, ends[4], head, [.03, .04, 0]); put(5, ends[5], head, [-.03, .04, 0]); put(6, ends[6], tor, [0, .1, -.03]);
     },
-    remove() { root.remove(strings); lineGeo.dispose(); },
+    remove() { root.remove(strings.mesh); },
+  };
+}
+// THE CAMERA GAG's things, all of which come out of (and go back into) the little belt pouch: a folding wooden tripod far
+// too long for it, an old bellows box camera with a black focusing cloth, a flash pan on a stick, and the picture it takes.
+function jestCamGag(root) {
+  const wood = new T.MeshStandardMaterial({ color: '#8a5d36', roughness: .5, flatShading: true, bumpMap: bumpTex('bark'), bumpScale: .1 }), woodL = A.mat('#b88a56', 0, .5);
+  const brass = A.mat(JEST.brass, .75, .32), leather = A.mat('#2a1d14', .05, .8), black = A.mat('#121012', 0, .95, { side: T.DoubleSide }), glass = A.mat('#1a2430', .6, .08);
+  const grp = G(root); grp.visible = false;
+  // the tripod: a brass head, three legs that each slide out of themselves (an upper tube and a lower one inside it)
+  const tri = G(grp), head = G(tri);
+  P(head, A.cyl(.055, .06, .03, 10), brass, [0, 0, 0], { jitter: 0 }); P(head, A.cyl(.012, .012, .05, 6), brass, [0, .035, 0], { jitter: 0 });
+  const tlegs = [0, 1, 2].map(i => { const piv = G(head, [Math.sin(i * 2.094) * .035, -.01, Math.cos(i * 2.094) * .035], [0, i * 2.094, 0]), lean = G(piv);
+    const up = P(lean, A.cyl(.017, .014, 1, 6), wood, [0, -.5, 0], { jitter: 0 }), lo = P(lean, A.cyl(.011, .008, 1, 6), woodL, [0, -.5, 0], { jitter: 0 });
+    const ring = P(lean, A.cyl(.019, .019, .02, 6), brass, [0, 0, 0], { jitter: 0, cast: false }), foot = P(lean, A.ico(.012, 0), brass, [0, 0, 0], { jitter: 0, cast: false });
+    return { lean, up, lo, ring, foot }; });
+  // the camera: a box of dark wood and leather, a brass-edged front that slides out on black leather bellows, a brass lens
+  const cam = G(grp), box = G(cam);
+  P(box, A.box(.17, .17, .12), leather, [0, 0, -.06], { jitter: .002 }); P(box, A.box(.18, .012, .13), wood, [0, .09, -.06], { jitter: 0 }); P(box, A.box(.18, .012, .13), wood, [0, -.09, -.06], { jitter: 0 });
+  P(box, A.box(.15, .13, .01), A.mat('#3a3a3a', .1, .3), [0, 0, -.123], { jitter: 0, cast: false });                      // the ground glass at the back
+  P(box, A.box(.03, .02, .06), brass, [0, .105, -.05], { jitter: 0, cast: false });                                        // a little brass handle
+  const bel = G(box, [0, 0, 0]), BL = [];
+  for (let i = 0; i <= 8; i++) BL.push([i % 2 ? .072 : .082, i / 8]);
+  const bellows = lath(bel, BL.map(([r, y]) => [r, y]), A.mat('#151214', 0, .7, { side: T.DoubleSide }), [0, 0, 0], [Math.PI / 2, Math.PI / 4, 0], [1, 1, 1], 4);
+  const front = G(box, [0, 0, .02]);
+  P(front, A.box(.16, .16, .016), wood, [0, 0, 0], { jitter: .001 }); P(front, A.box(.165, .165, .006), brass, [0, 0, -.009], { jitter: 0, cast: false });
+  P(front, A.cyl(.04, .045, .06, 14), brass, [0, 0, .035], { rot: [Math.PI / 2, 0, 0], jitter: 0 }); P(front, new T.CircleGeometry(.032, 14), glass, [0, 0, .066], { jitter: 0, cast: false });
+  // the black cloth: hangs from the back of the camera; pulled over a head, its other edge lies across the shoulders
+  const CW = 8, CH = 7, cpos = new Float32Array((CW + 1) * (CH + 1) * 3), cidx = [];
+  for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) { const a = j * (CW + 1) + i; cidx.push(a, a + 1, a + CW + 1, a + 1, a + CW + 2, a + CW + 1); }
+  const cgeo = new T.BufferGeometry(); cgeo.setAttribute('position', new T.BufferAttribute(cpos, 3)); cgeo.setIndex(cidx);
+  const cloth = new T.Mesh(cgeo, black); cloth.castShadow = true; cloth.frustumCulled = false; grp.add(cloth);
+  // the flash pan: a stick, a little brass trough of powder at the top; its flare, and the smoke after
+  const pan = G(grp); P(pan, A.cyl(.008, .009, .3, 6), wood, [0, -.13, 0], { jitter: 0 }); P(pan, A.box(.13, .012, .035), brass, [0, .02, 0], { jitter: 0 }); P(pan, A.box(.11, .006, .024), A.mat('#bdb6a6', 0, .9), [0, .028, 0], { jitter: 0, cast: false });
+  const flare = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#fffbe6', blending: T.AdditiveBlending, transparent: true, depthWrite: false, fog: false, toneMapped: false })); flare.visible = false; grp.add(flare);
+  const smoke = Array.from({ length: 12 }, () => { const s = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#cfcac0', transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; grp.add(s); return { s, age: 9, v: V() }; });
+  // the picture: a card with a cream border; its face is whatever the viewer's own screen showed at the flash
+  const pc = document.createElement('canvas'); pc.width = 256; pc.height = 192; const pctx = pc.getContext('2d'); pctx.fillStyle = '#d9cfb8'; pctx.fillRect(0, 0, 256, 192);
+  const ptex = new T.CanvasTexture(pc); ptex.colorSpace = T.SRGBColorSpace;
+  const card = G(grp); P(card, A.box(.25, .21, .003), A.mat('#efe6d0', 0, .8), [0, 0, 0], { jitter: 0 });
+  const photo = new T.Mesh(new T.PlaneGeometry(.22, .165), new T.MeshBasicMaterial({ map: ptex, toneMapped: false })); photo.position.set(0, .012, .0025); card.add(photo);
+  const back = new T.Mesh(new T.PlaneGeometry(.22, .165), A.mat('#d8ccb0', 0, .9)); back.rotation.y = Math.PI; back.position.set(0, .012, -.0025); card.add(back);
+  const tmp = V(), tmp2 = V(), q = new T.Quaternion(), up = V(0, 1, 0);
+  return {
+    grp, tri, cam, card, pan, flare, cloth,
+    // the tripod from its head at `top` down toward `bottom` (world points); len: how long its legs are; spread 0 closed .. 1 standing
+    tripod(top, bottom, len, spread) {
+      tri.visible = len > .01; if (!tri.visible) return;
+      tri.position.copy(top); tmp.subVectors(top, bottom).normalize(); tri.quaternion.setFromUnitVectors(up, tmp);
+      const L = Math.max(.02, len), lu = Math.min(L, .78), ll = Math.max(.02, L - .7);
+      for (const l of tlegs) { l.lean.rotation.x = spread * .42; l.up.scale.y = lu; l.up.position.y = -lu / 2; l.lo.visible = L > .72; l.lo.scale.y = ll + .08; l.lo.position.y = -.7 - ll / 2 + .04;
+        l.ring.position.y = -lu + .01; l.foot.position.y = -L; }
+    },
+    // the camera at a world point and turn; size 0..1 (it comes out of the pouch small and grows); ext: the bellows drawn out 0..1
+    camera(at, quat, size, ext) {
+      cam.visible = size > .01; if (!cam.visible) return;
+      cam.position.copy(at); cam.quaternion.copy(quat); cam.scale.setScalar(Math.max(.01, size));
+      const z = .02 + ext * .13; front.position.z = z; bel.scale.set(1, 1, 1); bellows.scale.set(1, z + .002, 1);
+    },
+    // the cloth from the camera's back edge to `edge` (two world points: the far edge's ends), sagging between
+    // (sag: how far its middle hangs; hump: how far a head under it lifts its middle up)
+    drape(a0, a1, b0, b1, sag, hump = 0) {
+      for (let j = 0; j <= CH; j++) for (let i = 0; i <= CW; i++) { const u = i / CW, v = j / CH, k = (j * (CW + 1) + i) * 3, su = Math.sin(u * Math.PI);
+        const ax = a0.x + (a1.x - a0.x) * u, ay = a0.y + (a1.y - a0.y) * u, az = a0.z + (a1.z - a0.z) * u, bx = b0.x + (b1.x - b0.x) * u, by = b0.y + (b1.y - b0.y) * u, bz = b0.z + (b1.z - b0.z) * u;
+        cpos[k] = ax + (bx - ax) * v; cpos[k + 1] = ay + (by - ay) * v - Math.sin(v * Math.PI) * sag * (.6 + .4 * su) + hump * su ** 1.5 * Math.sin(Math.min(1, v * 1.4) * Math.PI * .5) * (1 - v * .35) + (1 - su) * Math.sin(v * Math.PI) * hump * -.6; cpos[k + 2] = az + (bz - az) * v; }
+      cgeo.attributes.position.needsUpdate = true; cgeo.computeVertexNormals();
+    },
+    puff(at) { smoke.forEach((s, i) => { s.age = -i * .03; s.s.position.copy(at); s.v.set((Math.random() - .5) * .5, .35 + Math.random() * .35, (Math.random() - .5) * .5); }); },
+    tick(dt) { for (const s of smoke) { s.age += dt; const on = s.age > 0 && s.age < 3.2; s.s.visible = on; if (!on) continue;
+      s.s.position.addScaledVector(s.v, dt); s.v.multiplyScalar(Math.exp(-dt * .9)); s.v.y += dt * .05; s.s.scale.setScalar(.12 + s.age * .32); s.s.material.opacity = Math.min(.55, s.age * 4) * (1 - s.age / 3.2); } },
+    // the picture: the viewer's own screen as it was just drawn (read straight after this frame is drawn, before it is shown);
+    // toned like an old print. It never leaves this page.
+    capture() { const cv = document.querySelector('canvas'); queueMicrotask(() => { try {
+      const r = cv.width / cv.height, w = r > 4 / 3 ? cv.height * 4 / 3 : cv.width, h = w * .75;
+      pctx.filter = 'sepia(.55) contrast(1.08) brightness(1.05)'; pctx.drawImage(cv, (cv.width - w) / 2, (cv.height - h) / 2, w, h, 0, 0, 256, 192); pctx.filter = 'none';
+      const g = pctx.createRadialGradient(128, 96, 60, 128, 96, 160); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,25,10,.45)'); pctx.fillStyle = g; pctx.fillRect(0, 0, 256, 192);
+      ptex.needsUpdate = true; } catch { } }); },
+    hideAll() { grp.visible = false; flare.visible = false; },
   };
 }
 

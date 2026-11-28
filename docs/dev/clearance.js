@@ -28,7 +28,8 @@ const OBSTACLES = [
 const ALLOWED = { dragon2: ['courtyard west wall', 'courtyard north wall'], doorway: ['the lintel'], watcher: ['keep north wall'], well: ['the well'],
   manyjoint: ['keep north wall', 'keep west wall'],   // (its fingertips press on the stone)
   kite1: ['keep north wall', 'keep east wall'], kite3: ['courtyard north wall', 'courtyard south wall', 'keep north wall'],   // (they perch on the wall-tops)
-  traveller: ['courtyard south wall'] };   // (they lean on it to talk over it)
+  traveller: ['courtyard south wall'],   // (they lean on it to talk over it)
+  jester: ['courtyard south wall'] };   // (it sits on it, leans on it, peeks over it)
 const NATURE = { fog: 'hostile', axolotl: 'gentle', bellcrab: 'neutral', glassbeak: 'nuisance', ashwolves: 'hostile',
   dragon2: 'proud', longman2: 'hostile', whale: 'gentle', moths: 'nuisance', barrow: 'proud', thorn: 'neutral',
   lanternheads: 'gentle', brood: 'nuisance', thincrowd: 'hostile', doorway: 'hostile', basilisk: 'hostile', wyrm: 'hostile',

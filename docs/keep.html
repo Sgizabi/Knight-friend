@@ -2818,6 +2818,7 @@ const creatureApi = () => ({
   THREE, scene, camera, M, BM, mat, part, facet, hash, rand, cyl, box, ico, onTick, K, fireLight, updateSky, toast, ground: landHeight, wind: windNow, sky, get qLevel() { return qLevel; },
   view: window.__keep.view, setHour(h) { skyHour = h; updateSky(); }, get hour() { return skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60); },
   setFireDim(v) { fireDim = v; }, force(goal) { window.__force = goal; },
+  get weather() { return wxNow(); },   // (the jester writes in the fog only when there is fog)
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy
