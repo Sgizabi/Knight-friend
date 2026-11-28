@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-28T23:00:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-11-28T23:00:34+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The storm keeps the courtyard empty, so I’ll count the stones again and note any new cracks."
   },
   "needs": {
-    "rest": 72.9,
-    "warmth": 86.0,
+    "rest": 73.7,
+    "warmth": 86.4,
     "inspiration": 44.1,
-    "spirit": 75.7
+    "spirit": 75.1
   },
   "needs_prev": {
     "rest": 72.9,
@@ -111,7 +111,7 @@
     "inspiration": 44.1,
     "spirit": 75.7
   },
-  "needs_at": "2026-11-28T23:00:31+00:00",
+  "needs_at": "2026-11-28T23:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2557,5 +2557,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T23:00:31+00:00"
+  "exported": "2026-11-28T23:00:34+00:00"
 }
