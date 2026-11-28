@@ -1,0 +1,195 @@
+# The jester's book
+
+Who the jester is as a performer, and the standard every part of him is held to. Every act, pose, effect and
+transition is checked against this book. If something in the code disagrees with the book, the code is wrong.
+If the book turns out to be wrong, the keeper changes it here first.
+
+The jester is the keep's showpiece. Other beings can be rougher on purpose. He can't.
+
+---
+
+## 1. Who he is
+
+He's a trained court performer who knows he's being watched, and who has been doing this for a very long time.
+Nothing he does on stage is an accident. When something looks like an accident, like a stumble, a dropped ball or
+a cap caught on a branch, it's a joke he planned, and he tells you so with a beat before or after.
+
+His face never changes. The closed smiling eyes and the wide grin are fixed, so **the body is his only face**.
+Everything an actor would do with eyebrows and mouth, he does with the angle of his head, the line of his spine,
+and above all his hands.
+
+Behind the mask there's nothing but slow stars. He's charming, and he's never quite safe.
+
+## 2. How he moves
+
+**Snap and hold.** He moves into a pose fast and lands it cleanly. He holds it long enough to read (at least .35 s
+for a small pose, .6 s or more for a big one), then goes to the next. He's never floaty and never mushy. Slowness
+is always a choice made for a joke, as in the slow "who, me?" turn. It's never the default.
+
+**The body doesn't bounce, the cloth does.** He lands every pose dead on, with no overshoot or spring past the
+mark. (Springiness belongs to the stranger.) His cap point, bells, dags, coat-tails and cuff ribbons always carry
+on past the stop and settle. That contrast is what makes him look expensive: a precise body inside loose costume.
+
+**Light and high.** His weight sits on the balls of his feet and his centre of gravity rides high. In every pose
+you can tell which leg holds him. When both feet are down, the weight is still biased to one side, never
+dead-centre like a statue.
+
+**Head first, then chest, then hips.** Turns travel down the body. The head leads, the chest follows a few frames
+later, then the hips, then the feet step round. He never turns as one stiff block, except when hostile.
+
+**Arcs, not lines.** Hands, head and feet travel on curves. No hand slides in a straight line from one place to
+another during a show move.
+
+**One line of action.** Each held pose has one clear curve through the body: a C, an S or a straight diagonal.
+Run the silhouette test: shown as a black shape from the front and from three-quarter view, you should still
+know what the pose means.
+
+**Every move has a wind-up and a finish.** Before a big move comes a small opposite move (crouch before a jump,
+arm back before a throw). After it comes a settle: weight sinks, cloth catches up, and a small head accent says
+"done".
+
+## 3. His hands
+
+The gloves are his second face, so they get the most care of anything on him.
+
+- **Fingers are always placed on purpose.** In a show pose there are no limp default hands. Each hand is in a
+  named pose (point, count, spread, shush, cup, pinch, grip, open, relaxed, fist) and the fingers read clearly
+  at a distance.
+- **The wrist is alive.** It breaks: bent back to present, dropped to droop, rolled to flourish. The hand isn't
+  a stiff block glued to the end of the forearm.
+- **Palms face the viewer when he presents.** He's playing to you.
+- **Hands never pass through anything**: his body, his mask, his props, the ground, the window glass.
+- **Anything held is really held.** The fingers close on it, and it moves with the hand, without lag or slip.
+- **Hands to the face come with the elbows down and a little forward.** Never out and back like a bird.
+- **No rude hands**, even by accident in the middle of a move.
+
+**Signature flourish:** the *wrist roll*. Before he presents anything (a flower, the ta-da, a bow), the hand
+rolls once at the wrist, fingers trailing, and opens palm-up. It's his "here you are" and it shows up in many
+acts, so he reads as one person throughout.
+
+## 4. His head
+
+The mask can't change, so its angle does all the talking.
+
+| Angle | Meaning |
+|---|---|
+| Quick tilt to one side | curious, "oh?" |
+| Chin down, looking up at you | sly, cheeky |
+| Chin up | proud, "ta-da", showing off |
+| Small quick cock, held | punctuation at the end of a beat |
+| Slow full turn to you | "who, me?" |
+| Dead still, square on | hostile; something is wrong |
+
+The head is never perfectly still while he's friendly. It's alive with tiny settling moves, so the mask never
+looks like a prop on a pole.
+
+## 5. Three states
+
+**Performing (watched, friendly or cheeky).** He's big, open, aimed at the viewer, and his tempo is crisp. Bells
+ring and gold glints on the accents.
+
+**Off-stage (resting, or nobody to play to).** He's smaller and quieter, a real person with habits: adjusting
+a glove, flicking the cap bell to hear it, looking at the keep, stretching. He rests in places that suit him (the
+wall top, against a tree, lounging with a knee up). When he notices he's watched, he *switches on*, and you see
+the switch.
+
+**Hostile (bells silent).** All flourish is gone. He moves less, and every move is exact and economical. He's
+square to the viewer, with long stillnesses and no breathing. The cloth still moves in the wind, and that makes
+the body's stillness worse. The grin is put aside and the split red mask shows.
+
+**Friendly or cheeky** is a matter of flavour, not tempo. Friendly is generous: open palms, offering, moves that
+are big and round. Cheeky is pointed: fingers that point, hands on hips, chin down, and his tricks land *on* you
+(the squirt, the spray).
+
+## 6. How he walks
+
+- **Strut (default):** light and springy on the balls of the feet, a small rise mid-stride, arms swinging loose,
+  the cap point bobbing behind.
+- **Sneak:** a big, theatrical tiptoe. Knees high, body a little forward, hands up and clear of the chest with the
+  wrists hanging limp, each step placed and held. It's a comic sneak, not a stealthy one.
+- **Hostile walk:** flat-footed, even, quiet. No bounce, bells silent.
+- **Turning on the spot:** short stepping shuffles, feet actually lifting and landing. He never glides round on
+  planted feet.
+
+## 7. Acrobatics
+
+He's a real acrobat, so acrobatic moves follow real contacts. **No pose rotated as a block and slid along.**
+
+- Whatever touches the ground (hands, feet) **stays planted** while it bears weight: no sliding and no sinking.
+- The body **turns about the support** that holds it at that moment, passing from support to support.
+- Take-off has a wind-up, flight has a real arc, landing has an absorb (knees and hips bend, the arms catch the
+  balance) and then a finish pose.
+- Legs and arms keep their lines in the air: straight when straight, tucked when tucked, never halfway and floppy.
+
+## 8. Effects
+
+Every effect has these four things:
+
+1. **A source in the world.** The flash comes from the pan, confetti from a hand, sparks from the gloves. Nothing
+   pops out of the air.
+2. **Timing on a body accent.** The effect fires on the beat of the move that causes it, not a little before or
+   after.
+3. **A life.** It's born, moves (with weight, drag and flutter, as suits it), and fades or settles. It doesn't
+   just vanish.
+4. **Room to land.** One focal effect at a time, never several competing.
+
+Effects must read by day and by night, and they shouldn't swamp the body. The body is the show, and the effect
+underlines it.
+
+## 9. Between acts
+
+He never jumps from the end of one act to the start of the next. Every act starts from his current pose and
+blends there, and ends in a pose that leads naturally into idle or the next act. Props come from somewhere (the
+pouch, behind his back, up a sleeve) and go back there.
+
+## 10. The quality bar: what "done" means for each act
+
+An act is done only when all three of these pass:
+
+**A. The numbers (from the checker, printed as text):**
+- No hand, finger, prop or cloth part passes into the body, mask, ground or glass (tolerance 5 mm).
+- Planted hands and feet slide less than 1 cm while bearing weight.
+- Feet are on the ground (landY) when standing, within 1 cm.
+- Hand-to-target error is under 1.5 cm wherever a hand is meant to touch something.
+- No joint jumps between frames (no pops), and no body overshoot.
+
+**B. The sheet (pictures):**
+- Key beats (start, wind-up, middle, hold, finish) from the front and from three-quarter view.
+- Close-ups of the hands, the feet and the head at those beats.
+- Day and night. Close and far. Phone size. Reduced motion where it applies.
+- A motion strip or onion skin for anything fast, so arcs and spacing can be seen.
+
+**C. The keeper.** The keeper watches it live and signs it off. Until then it isn't done.
+
+If an act still can't reach the bar after a proper attempt, the keeper decides what happens to it (cut, merge or
+rework). It doesn't ship at a 7.
+
+## 11. Current state of each act (honest, before the work)
+
+**Rebuild** (the approach itself falls short):
+- cartwheel (a fixed pose rotated and slid)
+- juggling (not a real cascade)
+- shrug (doesn't read)
+
+**Refit** (the hands are the problem, fixed by the new hand system):
+- sneak, creep, peek through fingers, fog writing, folded arms
+- mask handling in flip, mask off, unmask and remask
+- every idle hand pose (hip, hips, behind, chin, drum, twirl)
+
+**Review against this book** (may be fine, may not; graded during the full review):
+- trick, spin, bow, jingle, flower, marionette, backflip, handstand, copy, wallsit, lounge, lean, tilt, who-me,
+  comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile
+- walk, strut, turning on the spot
+
+## 12. Honest limits
+
+These are the places where a ceiling might be real. Each is listed with what it would take to raise it.
+
+- **He's animated in code, not keyframed by hand or motion-captured.** That ceiling is raised by authoring acts as
+  key poses with proper easing and arcs (part of the hand-system work), not by hand-tuning formulas.
+- **The body is built from rigid parts that meet at the joints.** Puffed sleeves, the ruff, cuffs and breeches hide
+  most seams, which suits a jester. Bending a sleeve smoothly at the elbow would need a skinned body, which is
+  a bigger rebuild. That's an option for later, if the seams ever show.
+- **The faceted world style is kept.** Polish means polished *within* that style, not smooth realism.
+- **Frame cost.** He must stay light enough for phones. His current cost is about +.4 ms a frame, and the budget
+  is roughly +1 ms.

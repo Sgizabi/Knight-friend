@@ -3212,7 +3212,9 @@ window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { re
       weatherTick(t, 1 / 60); for (const f of onTick) f(t, 1 / 60); renderer.render(scene, camera);
     }
     gl.finish(); return +((performance.now() - t0) / frames).toFixed(2);
-  }, get quality() { return qLevel; }, setQuality: applyQuality,
+  }, render() { renderer.render(scene, camera); return renderer.domElement; },   // for testing: draw one frame now (time does not move)
+  setHour(h) { skyHour = h; updateSky(); },   // for testing: day or night
+  get quality() { return qLevel; }, setQuality: applyQuality,
   view(p, at) {   // free camera at p, looking at `at` (for testing)
     if (camMode !== 'free') setCam('free');
     camera.position.set(...p); camera.lookAt(...at);

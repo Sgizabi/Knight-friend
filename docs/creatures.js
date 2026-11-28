@@ -6640,18 +6640,20 @@ const BEASTS = {
                    away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1, last: '', flash: null };
       root.userData.hint = 'outside the south wall';
       root.userData.trigger = name => { st.trig = name; };   // (the preview's Trigger menu)
-      root.userData.jest = { st, ACTS: null, quiet(v = true) { st.noAuto = v; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
+      root.userData.jest = { st, J, ACTS: null, quiet(v = true) { st.noAuto = v; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
       // ---- posing. Its joints move quickly and settle cleanly into each pose (no springy overshoot: that is the stranger's), and
       // its acts are built pose to pose: a quick move into a clear pose, a held beat, the next. beat() says which pose is now.
       const W = (n, x = 0, y = 0, z = 0) => R.want(n, x, y, z);
       const leg = (sx, th, kn, an, to = 0, thz = sx * .05, thy = 0) => { W('th' + sx, th, thy, thz); W('kn' + sx, kn); W('an' + sx, an); W('to' + sx, to); };
-      const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); };
+      const aim = {};   // (for the review checker: where each hand was last sent, in its own frame; a set arm clears it)
+      root.userData.jest.aim = aim;
+      const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); aim[sx] = null; };
       const beat = (at, marks) => { let i = -1; for (const m of marks) if (at >= m) i++; return i; };
       const env = (at, dur, a = .35, b = .35) => smooth(0, a, at) * (1 - smooth(dur - b, dur, at));
       const LOCAL = (w, out) => g.worldToLocal(out.copy(w));
-      const reach = (sx, w) => reachFolk(J, sx, LOCAL(w, tmp3).toArray());
-      const reachL = (sx, p, pole) => pole ? reachPole(J, sx, p, pole) : reachFolk(J, sx, p);
-      const reachFace = (sx, w) => reachPole(J, sx, LOCAL(w, tmp3).toArray(), [.55, -.8, .3]);   // (elbow down and a little forward)
+      const reach = (sx, w) => { const p = LOCAL(w, tmp3).toArray(); aim[sx] = p; reachFolk(J, sx, p); };
+      const reachL = (sx, p, pole) => { aim[sx] = [...p]; pole ? reachPole(J, sx, p, pole) : reachFolk(J, sx, p); };
+      const reachFace = (sx, w) => { const p = LOCAL(w, tmp3).toArray(); aim[sx] = p; reachPole(J, sx, p, [.55, -.8, .3]); };   // (elbow down and a little forward)
       const camLocal = (d, y) => { LOCAL(A.camera.position, tmp4); tmp4.y = 0; tmp4.setLength(d); return [tmp4.x, y, tmp4.z]; };   // a point toward the viewer, d out from its feet, y up
       const HP = V(0, H, 0), HPv = V(), HPw = V(0, H, 0);                                     // where its hips want to be (they spring there too)
       const pop = to => { g.getWorldPosition(tmp); tmp.y += 1; conf.burst(tmp, 46, CONF, 2.4, 1.8); st.gone = .45; st.popTo = to; };
@@ -7163,7 +7165,7 @@ const BEASTS = {
           if (d < .04) st.target = null; else { const v = Math.min(st.target[2], .4 + d * 2.5), s = Math.min(d, v * dt); st.x += dx / d * s; st.z += dz / d * s; walking = true; speed = v; st.headYaw = Math.atan2(dx, dz); } }
         wantYaw = walking ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
         // ---- the base pose, then the act on top
-        look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
+        aim[1] = aim[-1] = null; look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
         pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
         if (walking) { st.ph += speed * dt / .58 * Math.PI; walkPose(st.ph, Math.min(1, speed / .9)); } else stand(t, hos);
         if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); } }   // (far round: it steps round to face you)
@@ -10679,8 +10681,12 @@ function jestGlove(parent, sx, m) {
     fingers.forEach((F, i) => { const c = cur.f[i]; F.a.rotation.set(cur.sp * (i - 1.5) * -.14, 0, -sx * c * 1.5); F.b.rotation.z = -sx * c * 1.75; });
     thumb.rotation.set(.5 - cur.th * .25, cur.th * sx * .3, -sx * (.35 + cur.th * .55)); thumb2.rotation.z = -sx * cur.th * .95;
   };
+  // (for the review checker: points on the glove's surface that must never pass into anything)
+  const pts = [...fingers.flatMap((F, i) => [{ n: 'tip' + i, o: F.b, p: [0, -LEN[i][1] - .006, 0] }, { n: 'mid' + i, o: F.a, p: [0, -LEN[i][0], 0] }]),
+    { n: 'thumb', o: thumb2, p: [0, -.033, 0] }, { n: 'palm', o: h, p: [-sx * .027, -.05, 0] }, { n: 'back', o: h, p: [sx * .022, -.05, 0] }, { n: 'heel', o: h, p: [-sx * .003, -.01, .03] },
+    ...[0, 1, 2, 3, 4, 5].map(k => ({ n: 'cuff', o: h, p: [Math.cos(k * 1.047) * .062, .064, Math.sin(k * 1.047) * .062] }))];
   const gl = {
-    h, fingers, thumb, cur,
+    h, fingers, thumb, cur, pts,
     pose(p) { const q = typeof p === 'string' ? GLOVE_POSES[p] || GLOVE_POSES.relaxed : p; want.f = [...q.f]; want.th = q.th; want.sp = q.sp ?? 0; return gl; },
     curl(k, sp = 0) { want.f = [0, 1, 2, 3].map(i => Math.max(0, Math.min(1, k + (k > .05 && k < .95 ? (i - 1.5) * .05 : 0)))); want.th = .15 + k * .65; want.sp = sp * .4; return gl; },
     step(dt, rate = 16) { const e = 1 - Math.exp(-dt * rate); for (let i = 0; i < 4; i++) cur.f[i] += (want.f[i] - cur.f[i]) * e; cur.th += (want.th - cur.th) * e; cur.sp += (want.sp - cur.sp) * e; apply(); },
@@ -10926,7 +10932,27 @@ function jesterBody(parent, root, o = {}) {
   const joints = [neck, ...arms.map(a => a.sh)];
   for (const pt of chest.children.filter(c => !c.isMesh && !joints.includes(c) && c.children.some(m => m.isMesh))) for (const m of pt.children.filter(c => c.isMesh)) chest.attach(m);   // (the ruff's points, off their little stands)
   for (const o of [chest, neck, head, ...legs.flatMap(L => [L.th, L.kn, L.an, L.to, ...L.to.children.filter(c => !c.isMesh)]), ...arms.flatMap(a => [a.sh, a.el])]) merge(o);
-  return { g, pv, body, R, hips, chest, neck, head, legs, arms, mask, maskHinge, grin, grinHinge, glints, face, vortex, motes, crown, bells, brass, motley, slit, H, SC, pouch: o.pouch, gloveM, shoeM };
+  // For the review checker (docs/dev/jester-review.js; nothing on the page uses these): the body's solid volumes in each
+  // joint's own frame, mirroring the pieces above (lathe: a turned profile [[r, y]], flip = turned upside down; ell: an
+  // ellipsoid), each in a group; and points on the limbs' surfaces, tested against every volume not in their own group.
+  const ell = (n, grp, o, c, r, x = {}) => ({ n, grp, o, kind: 'ell', c, r, ...x }), lat = (n, grp, o, prof, pos, x = {}) => ({ n, grp, o, kind: 'lathe', prof, pos, sz: 1, ...x });
+  const vol = [lat('chest', 'torso', chest, prof, [0, 0, 0], { sz: .74 }), lat('breeches', 'torso', hips, [[.13, .05], [.155, 0], [.168, -.06], [.158, -.11], [.13, -.15]], [0, 0, 0], { sz: .8 }),
+    lat('hood drape', 'torso', neck, [[.155, -.085], [.08, .085]], [0, .02, -.005], { sz: .88 }), ell('ruff', 'torso', chest, [0, .565, 0], [.27, .06, .22], { soft: true }),
+    ell('hood', 'head', head, [0, .1, -.008], [.134, .147, .138]), ell('mask', 'head', mask, [0, 0, .016], [.106, .134, .074], { front: true }), ell('grin', 'head', grin, [0, 0, .016], [.106, .134, .074], { front: true }),
+    ...legs.flatMap(L => { const G_ = 'leg' + L.sx; return [ell('thigh top', G_, L.th, [0, 0, 0], [.07, .07, .07]), lat('thigh', G_, L.th, [[.072, 0], [.079, .07], [.075, .19], [.064, .32], [.051, .44], [.047, .49]], [0, 0, .006], { flip: true, sz: .94 }),
+      ell('knee', G_, L.kn, [0, 0, 0], [.049, .049, .049]), lat('shin', G_, L.kn, [[.047, 0], [.052, .06], [.051, .15], [.042, .28], [.032, .4], [.029, .45]], [0, 0, -.004], { flip: true }),
+      ell('calf', G_, L.kn, [0, -.12, -.017], [.038, .092, .036]), ell('foot', G_, L.an, [0, -.016, .03], [.039, .029, .078]), ell('toe', G_, L.to, [0, .0, .08], [.037, .022, .09])]; }),
+    ...arms.flatMap(a => { const G_ = 'arm' + a.sx; return [ell('shoulder', G_, a.sh, [a.sx * .016, -.035, 0], [.092, .103, .087]), lat('upper arm', G_, a.sh, [[.046, .06], [.044, .12], [.04, .2], [.036, .27]], [0, 0, -.003], { flip: true }),
+      ell('elbow', G_, a.el, [0, 0, 0], [.037, .037, .037]), lat('forearm', G_, a.el, [[.036, 0], [.037, .06], [.033, .14], [.029, .21]], [0, 0, .004], { flip: true }), ell('sleeve cuff', G_, a.el, [0, -.175, .008], [.06, .035, .06]),
+      ell('palm', G_, a.gl.h, [-a.sx * .003, -.05, 0], [.024, .045, .044]), lat('glove cuff', G_, a.gl.h, [[.036, -.0205], [.063, .0645]], [0, 0, 0])]; })];
+  const ring = (o, y, r, n, z = 0) => Array.from({ length: n }, (_, k) => [Math.cos(k / n * 6.283) * r, y, z + Math.sin(k / n * 6.283) * r].map(v => v)).map(p => ({ o, p }));
+  const pts = [...arms.flatMap(a => [...a.gl.pts.map(q => ({ ...q, grp: 'arm' + a.sx, hand: a.sx })),
+      ...[-.05, -.1, -.15].flatMap(y => ring(a.el, y, .034, 8)).map(q => ({ ...q, n: 'forearm', grp: 'arm' + a.sx })), ...ring(a.el, 0, .036, 8).map(q => ({ ...q, n: 'elbow', grp: 'arm' + a.sx })),
+      ...[-.14, -.22].flatMap(y => ring(a.sh, y, .042, 8)).map(q => ({ ...q, n: 'upper arm', grp: 'arm' + a.sx, notTorso: true }))]),
+    ...legs.flatMap(L => [...ring(L.kn, 0, .05, 8).map(q => ({ ...q, n: 'knee' })), ...[-.15, -.3].flatMap(y => ring(L.kn, y, .045, 8)).map(q => ({ ...q, n: 'shin' })),
+      { o: L.an, p: [0, -.045, .0], n: 'heel', foot: L.sx }, { o: L.an, p: [0, -.04, .09], n: 'instep', foot: L.sx }, { o: L.to, p: [0, -.012, .05], n: 'ball', foot: L.sx }, { o: L.to, p: [0, .02, .16], n: 'toe tip' }]
+      .map(q => ({ ...q, grp: 'leg' + L.sx })))];
+  return { g, pv, body, R, hips, chest, neck, head, legs, arms, mask, maskHinge, grin, grinHinge, glints, face, vortex, motes, crown, bells, brass, motley, slit, H, SC, pouch: o.pouch, gloveM, shoeM, vol, pts };
 }
 // The long cap point, hanging by itself: a chain of points that falls under its own weight and trails
 // behind every move (pinned at the crown, rising a little first). Drawn as tapered pieces between the
@@ -11253,6 +11279,7 @@ export function start(key, api) {
       r.traverse(o => { if (!o.isMesh || o.isSprite) return; for (let v = o; v; v = v.parent) if (!v.visible) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); mn.min(b.min); mx.max(b.max); });
       const c = mn.clone().add(mx).multiplyScalar(.5), d = Math.max(1.2, mx.distanceTo(mn) * k);
       return this.snap([c.x + Math.sin(yaw) * d, c.y + d * up, c.z + Math.cos(yaw) * d], [c.x, c.y, c.z]) + ' ' + mx.distanceTo(mn).toFixed(1); },
+    landY: (x, z) => landY(x, z),   // for testing (the review checker): the ground under a point
     probe(x, z, from = 2.2, reach = 1.6) { surfaceY(x, z, from, reach); const rc = new T.Raycaster(new T.Vector3(x, from, z), new T.Vector3(0, -1, 0), 0, reach);   // for testing: what is under a point
       return rc.intersectObjects(SURF, false).map(h => ({ y: +h.point.y.toFixed(3), col: h.object.material.color?.getHexString(), up: +h.face.normal.clone().transformDirection(h.object.matrixWorld).y.toFixed(2), at: h.object.getWorldPosition(new T.Vector3()).toArray().map(v => +v.toFixed(2)) })); },
     keep(name) { localStorage.setItem('snap:' + name, document.getElementById('snapimg').src); return name; },   // keep the last snap (to compare looks across reloads)
