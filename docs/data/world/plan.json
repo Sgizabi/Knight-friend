@@ -1,35 +1,45 @@
 {
-  "start": "2026-11-28T19:01:38+00:00",
-  "mood": "content",
+  "start": "2026-11-28T21:01:35+00:00",
+  "mood": "curious",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "quiet sketch",
+      "thoughts": [
+        "The stone patterns look like the stair rows"
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "music",
-      "note": "tighten bellows and check forge tools",
+      "emote": "spark",
+      "note": "tighten bellows bolts",
       "thoughts": [
-        "stone feels colder than usual"
+        "Bolt fits tighter than expected"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "question",
-      "note": "inspect damp logs for drying",
+      "emote": "sigh",
+      "note": "inspect damp logs",
       "thoughts": [
-        "maybe a sunlit day will help"
+        "Need to spread them out for drying"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "bedroll",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "dots",
-      "note": "update inventory list with new brace",
+      "emote": "zzz",
+      "note": "short rest",
       "thoughts": [
-        "still counting shards in my pocket"
+        "Storm clouds are gathering"
       ]
     }
   ]

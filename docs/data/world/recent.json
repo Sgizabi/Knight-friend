@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-21T13:01:30+00:00",
-    "activity": "raise",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I finished the glasshouse today. The seedlings are pushing up, a little green against the stone. One of the roof stones near the new board has a hairline crack I hadn't seen before. The fire kept to itself while I worked, no complaints. I noted the crack for later and stepped back to admire the rows of pots.",
-    "creations": []
-  },
-  {
     "time": "2026-11-21T15:01:31+00:00",
     "activity": "raise",
     "mood": "content",
@@ -529,6 +521,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I bolted the new stool brace and the wobble stopped. The leg still squeaks a bit against the stone. I slipped another glass shard into my pocket out of habit. The fire stayed steady, and the woodshed wood is still damp, so I’ll dry it later.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-28T21:01:35+00:00",
+    "activity": "quiet-sketch",
+    "label": "Quiet Sketch",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I sat by the fire and drew a few simple stone shapes on scrap paper. The lines felt oddly satisfying compared to tightening bolts. I realized I was humming the same tune while sketching, so I stopped and counted the beats. I put the sketch on the bookshelf next to the broken window. It looks like a tiny map of the stair steps.",
     "creations": []
   }
 ]

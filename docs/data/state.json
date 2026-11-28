@@ -35,64 +35,69 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 86,
-    "last_wake": "2026-11-28T19:01:38+00:00",
+    "wakeups": 87,
+    "last_wake": "2026-11-28T21:01:35+00:00",
     "nights_slept_through": 36
   },
   "plan": {
-    "start": "2026-11-28T19:01:38+00:00",
-    "mood": "content",
+    "start": "2026-11-28T21:01:35+00:00",
+    "mood": "curious",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "quiet sketch",
+        "thoughts": [
+          "The stone patterns look like the stair rows"
+        ]
+      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "music",
-        "note": "tighten bellows and check forge tools",
+        "emote": "spark",
+        "note": "tighten bellows bolts",
         "thoughts": [
-          "stone feels colder than usual"
+          "Bolt fits tighter than expected"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "question",
-        "note": "inspect damp logs for drying",
+        "emote": "sigh",
+        "note": "inspect damp logs",
         "thoughts": [
-          "maybe a sunlit day will help"
+          "Need to spread them out for drying"
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
+        "place": "bedroll",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "dots",
-        "note": "update inventory list with new brace",
+        "emote": "zzz",
+        "note": "short rest",
         "thoughts": [
-          "still counting shards in my pocket"
+          "Storm clouds are gathering"
         ]
       }
-    ],
-    "applied_until": "2026-11-28T20:30:25+00:00",
-    "live_thought": {
-      "text": "Stone warm, fire crackles, I stare.",
-      "time": "2026-11-28T20:30:25+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-28T21:00:31+00:00",
-    "place": "workbench",
-    "action": "draw",
+    "awake": false,
+    "since": "2026-11-28T21:01:35+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Try a new pastime to break the crafting loop.",
-    "thought": "I've been at the forge and stool all day. Need a change of pace."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 71.3,
+    "rest": 68.3,
     "warmth": 85.5,
-    "inspiration": 30.7,
+    "inspiration": 42.7,
     "spirit": 77.7
   },
   "needs_prev": {
@@ -101,7 +106,7 @@
     "inspiration": 30.7,
     "spirit": 78.4
   },
-  "needs_at": "2026-11-28T21:00:31+00:00",
+  "needs_at": "2026-11-28T21:01:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2336,8 +2341,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-28T20:30:25+00:00",
-    "seen_until": "2026-11-28T18:55:29+00:00"
+    "updated": "2026-11-28T21:01:35+00:00",
+    "seen_until": "2026-11-28T20:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2557,5 +2562,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-28T21:00:31+00:00"
+  "exported": "2026-11-28T21:01:35+00:00"
 }
