@@ -1,51 +1,36 @@
 {
-  "start": "2026-11-28T17:01:37+00:00",
+  "start": "2026-11-28T19:01:38+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Add kindling and adjust the blaze",
+      "emote": "music",
+      "note": "tighten bellows and check forge tools",
       "thoughts": [
-        "The flame is lazy today"
+        "stone feels colder than usual"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Move the damp log outside to dry",
+      "emote": "question",
+      "note": "inspect damp logs for drying",
       "thoughts": [
-        "Damp wood makes the fire grumpy"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "Sharpen the hammer and check the bellows",
-      "thoughts": [
-        "Metal sings when it’s ready"
+        "maybe a sunlit day will help"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Update the inventory list with the stool and shards",
+      "emote": "dots",
+      "note": "update inventory list with new brace",
       "thoughts": [
-        "Numbers keep the stone honest"
+        "still counting shards in my pocket"
       ]
     }
-  ],
-  "applied_until": "2026-11-28T18:30:28+00:00",
-  "live_thought": {
-    "text": "The flame flickers, stone stays cold.",
-    "time": "2026-11-28T18:30:28+00:00"
-  }
+  ]
 }

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-28T19:00:31+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-11-28T19:01:38+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "make the stool stable for future work and avoid the habit of slipping shards into my pocket while I work",
-  "thought": "I’ve been at the forge all day. The wood is still damp, the fire is steady, and the stool still wobbles. I think I’ll tighten it up before the night gets colder"
+  "note": "",
+  "thought": ""
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-21T02:40:38+00:00",
-    "activity": "evening",
-    "mood": "sleepy",
-    "emote": "zzz",
-    "text": "I closed the last gap in the roof just before dusk. The board fits tight, no wind sneaks in. The fire stayed warm while I tightened the bolts. After that I turned to the glasshouse. I placed three salvaged panes on the potting bench, sealed the joints, and tested the heat. The structure feels stable, though I still need a fourth pane. My hands are sore and the lantern oil is low. I counted the steps up the broken stair twice, just to be sure. The overcast sky presses against the open tiles, but the keep feels a bit safer now.",
-    "creations": []
-  },
-  {
     "time": "2026-11-21T13:01:30+00:00",
     "activity": "raise",
     "mood": "content",
@@ -529,6 +521,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new stool by the workbench. It fits the corner where the stone jut sticks out. The legs wobble a bit until I tighten the screws. I slipped a shard into my pocket by habit. The fire kept its heat, but the wood in the woodshed is still damp. I noted the dampness for later drying.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-28T19:01:38+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I bolted the new stool brace and the wobble stopped. The leg still squeaks a bit against the stone. I slipped another glass shard into my pocket out of habit. The fire stayed steady, and the woodshed wood is still damp, so I’ll dry it later.",
     "creations": []
   }
 ]
