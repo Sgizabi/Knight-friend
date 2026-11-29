@@ -6753,31 +6753,12 @@ const BEASTS = {
         // giving), the lead foot, up, and a ta-da. Every hand and foot stays on its spot while it is down, and the body turns
         // about whichever holds it (cartPlan works it all out before it starts).
         cartwheel: { dur: 4, kind: 'show', begin(a) { return cartPlan(a); }, pose(a, at) { cartPose(a, at); } },
-        // a backflip: it crouches, swings its arms up, springs, tucks in the air, lands soft and throws its arms up
-        backflip: { dur: 3.3, kind: 'show', pose(a, at) { const b = beat(at, [0, .45, .58, 1.28, 1.55, 2.6]);
-          if (b === 0) { HPw.y = H - .26; HPw.z = -.04; leg(1, -.75, 1.25, -.3, .1); leg(-1, -.75, 1.25, -.3, .1); arm(1, .85, .25, -.2); arm(-1, .85, .25, -.2); W('chest', .42); hp[1] = hp[-1] = 'open'; look = 'down'; }
-          if (b === 1) { arm(1, -2.8, .3, -.1); arm(-1, -2.8, .3, -.1); leg(1, .05, .05, .8, -.2); leg(-1, .05, .05, .8, -.2); W('chest', -.15); HPw.y = H + .08; }
-          if (b === 2) { const u = (at - .58) / .7; pv.position.y = H + Math.sin(u * Math.PI) * .95; pv.rotation.x = -smooth(0, 1, u) * Math.PI * 2; hipsSnap = true;
-            leg(1, -1.95, 2.35, .6); leg(-1, -1.95, 2.35, .6); for (const sx of [1, -1]) reachL(sx, [sx * .09, H - .3, .3]); hp[1] = hp[-1] = 'grip'; W('chest', .55); look = 'none'; swing = 1; }
-          if (b === 3) { HPw.y = H - .3; leg(1, -.8, 1.3, -.3, .15); leg(-1, -.8, 1.3, -.3, .15); arm(1, -.6, .9, -.4); arm(-1, -.6, .9, -.4); W('chest', .4); hp[1] = hp[-1] = 'open'; }
-          if (b === 4) tada(); } },
-        // a handstand walk: side-on to you, it folds down, kicks up onto its hands, walks four steps on them, legs split and
-        // wobbling for balance, then goes on over onto its feet and throws its arms up
-        handstand: { dur: 7.4, kind: 'show', begin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);
-            for (const s of [1, -1]) { const y = cy + s * Math.PI / 2, dx = Math.sin(y), dz = Math.cos(y); if (clearPath(st.x, st.z, st.x + dx * 1.9, st.z + dz * 1.9)) { a.yaw = y; a.d = [dx, dz]; a.from = [st.x, st.z]; return; } } return false; },
-          pose(a, at, t) { const b = beat(at, [0, .45, .95, 1.35, 5.35, 5.95, 6.9]), INV = 1.07;
-            if (b === 0) { W('chest', -.05); arm(1, -.3, .4, -.5); arm(-1, -.3, .4, -.5); }
-            if (b === 1) { W('chest', 1.25); W('hips', .35); HPw.y = H - .3; HPw.z = -.06; for (const sx of [1, -1]) reachL(sx, [sx * .15, .03, .36]); leg(1, -.75, 1.2, -.25); leg(-1, -.75, 1.2, -.25); hp[1] = hp[-1] = 'open'; look = 'down'; }
-            if (b === 2) { const u = smooth(.95, 1.35, at); pv.rotation.x = u * Math.PI; pv.position.y = H + (INV - H) * u; hipsSnap = true; HPw.set(0, H - .3 * (1 - u), -.06 * (1 - u));   // (from the fold, where the hips were) W('chest', 1.35 * (1 - u)); W('hips', .3 * (1 - u));
-              for (const sx of [1, -1]) arm(sx, -Math.PI * u - 1.4 * (1 - u), .18, 0); leg(1, -.6 * (1 - u) - .3 * u, .5 * (1 - u) + .3 * u, .8 * u); leg(-1, .3 * u, .2, .8 * u); hp[1] = hp[-1] = 'open'; look = 'none'; }
-            if (b === 3) { const s = (at - 1.35), step = Math.floor(s), u = s - step, lift = u < .35 ? Math.sin(u / .35 * Math.PI) : 0, side = step % 2 ? 1 : -1;
-              pv.rotation.x = Math.PI; pv.position.y = INV + lift * .03; pv.rotation.z = Math.sin(at * 2.3) * .05; hipsSnap = true;
-              const go = (Math.min(4, step + smooth(0, .35, u)) / 4) * 1.6; st.x = a.from[0] + a.d[0] * go; st.z = a.from[1] + a.d[1] * go;
-              for (const sx of [1, -1]) arm(sx, -Math.PI + (sx === side ? lift * .35 : 0), .18, sx === side ? -lift * .3 : 0); hp[1] = hp[-1] = 'open';
-              leg(1, -.3 + Math.sin(at * 2.3) * .12, .35, .85); leg(-1, .38 - Math.sin(at * 2.3 + 1) * .1, .25, .85); look = 'none'; swing = .5; }
-            if (b === 4) { const u = smooth(5.35, 5.95, at); pv.rotation.x = Math.PI + u * Math.PI; pv.position.y = INV + (H - INV) * u - Math.sin(u * Math.PI) * .1; hipsSnap = true;
-              for (const sx of [1, -1]) arm(sx, -Math.PI * (1 - u) - 2.6 * u, .3, 0); leg(1, -1.0 * u, .5 * u, .5); leg(-1, -.8 * u, .4 * u, .5); look = 'none'; }
-            if (b === 5) { tada(); a.yaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); } } },
+        // a backflip, a real one (flipPlan works it out before it starts): reach up, arms swung down and back into a dip, the
+        // drive, a true arc in the air turning about its hips (fast in the tuck), toes-first landing into a squat, and up: ta-da
+        backflip: { dur: 3.6, kind: 'show', begin(a) { return flipPlan(a); }, pose(a, at) { flipPose(a, at); } },
+        // a handstand walk, a real one (hsPlan works it out once it has turned side-on to you): a lunge and a hinge down onto
+        // its hands, the kick up about them, four steps on its hands, down the way it went up, and a ta-da
+        handstand: { dur: 9.5, kind: 'show', begin(a) { return hsBegin(a); }, pose(a, at, t) { hsPose(a, at, t); } },
         // a tiptoe sneak across: each step a knee lifted high and held, a toe set down, the weight moved over; hunched, hands
         // up limp at its chest, head snapping round this way and that
         sneak: { dur: 9, kind: 'show', begin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);
@@ -7152,6 +7133,204 @@ const BEASTS = {
           if (rise > 0) p += (a.p0[ct.sx] - p) * up2;   // (ending as it stands)
           if (w > 0) FEET.pin(ct.sx, { x, z, yaw, p, w, lift });
         }
+      }
+      // ---- acrobatics, worked out as key poses: trk(keys) is a smooth curve through [t, value] keys (or [t, value, slope] where
+      // the slope must match a throw or a landing), still at its ends; pw() is a drive that starts still and leaves at a given
+      // speed (a curve u^n that never doubles back)
+      function trk(keys) {
+        const n = keys.length, m = keys.map((k, i) => k[2] != null ? k[2] : i === 0 || i === n - 1 ? 0 : (keys[i + 1][1] - keys[i - 1][1]) / (keys[i + 1][0] - keys[i - 1][0]));
+        return t => { if (t <= keys[0][0]) return keys[0][1]; if (t >= keys[n - 1][0]) return keys[n - 1][1];
+          let i = 0; while (t > keys[i + 1][0]) i++; const [t0, v0] = keys[i], [t1, v1] = keys[i + 1], h = t1 - t0, u = (t - t0) / h, u2 = u * u, u3 = u2 * u;
+          return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * v1 + (u3 - u2) * h * m[i + 1]; };
+      }
+      const pw = (v0, v1, slope, h) => { const n = Math.max(1, slope * h / ((v1 - v0) || 1e-9)); return u => v0 + (v1 - v0) * Math.pow(Math.max(0, Math.min(1, u)), n); };
+      // key poses for the joints: each { t, sh: [x, z, elbow, twist], leg: [thigh, knee, ankle, toe], ch, nk, hd } (both sides alike),
+      // made into a track per joint
+      function poseTracks(keys) {
+        const ch = (f) => trk(keys.map(k => [k.t, f(k)]));
+        return { sx: ch(k => k.sh[0]), sz: ch(k => k.sh[1]), el: ch(k => k.sh[2]), sy: ch(k => k.sh[3] || 0), th: ch(k => k.leg[0]), kn: ch(k => k.leg[1]), an: ch(k => k.leg[2]), to: ch(k => k.leg[3]),
+          c: ch(k => k.ch), nk: ch(k => k.nk), hd: ch(k => k.hd) };
+      }
+      // its own frame -> the world: a point x (out to its left), y (up from the ground where it stood), z (ahead)
+      const acroW = (a, x, z) => [a.O[0] + (Math.cos(a.yaw) * x + Math.sin(a.yaw) * z) * J.SC, a.O[1] + (-Math.sin(a.yaw) * x + Math.cos(a.yaw) * z) * J.SC];
+      // the joints as posed, exactly (eased into from how it stood, and back out of at the end)
+      const acroExact = (k) => { for (const n of ['chest', 'neck', 'head', 'sh1', 'sh-1', 'el1', 'el-1', 'th1', 'th-1', 'kn1', 'kn-1', 'an1', 'an-1', 'to1', 'to-1']) { const j = R.J[n]; for (let i = 0; i < 3; i++) { j.cur[i] += (j.want[i] - j.cur[i]) * k; j.vel[i] *= 1 - k; } } };
+
+      // ---- the backflip, a real one. It reaches up, swings its arms down and back as it dips, then drives: arms swung up hard,
+      // hips, knees and ankles straightening, up onto its toes, leaning back. It leaves the ground at full stretch, and from then
+      // its hips fly a true arc (gravity) while it turns about them: slowly while it is open, fast once tucked (knees to its
+      // chest, hands on its shins: drawn in, it spins quicker, as a body does), slowing again as it opens out for the landing.
+      // It lands toes first a little behind where it stood, still turning the last bit, sinks into a squat (arms forward for
+      // balance) that soaks up the fall and the turn together, rises and throws its arms up.
+      const BF = { T: .62, TO: 1.0, TUCK: .58, BACK: .3, PH0: -.32, PH1: .45, Y1: 1.03 };
+      function flipPlan(a) {
+        const SC = J.SC, yaw = st.yaw;
+        if (!clearPath(st.x, st.z, st.x - Math.sin(yaw) * 1.2, st.z - Math.cos(yaw) * 1.2)) return false;
+        a.O = [st.x, st.z]; a.yaw = yaw; a.shift = 0; a.y0 = landY(st.x, st.z);
+        const ft = {};
+        for (const sx of [1, -1]) { const F = FEET.F[sx], b = F.mode === 'plant' ? F.lock : F.fk.ball, l = LOCAL(tmp.set(b.x, b.y, b.z), tmp);
+          ft[sx] = { x: l.x, z: l.z, yaw: F.mode === 'plant' ? F.yaw : F.fk.yaw, p: Math.max(0, Math.min(1.2, F.fk.p)) }; }
+        const fz = (ft[1].z + ft[-1].z) / 2, g_ = 9.81 / SC, T = BF.T, TO = BF.TO;
+        // take-off: its legs at full stretch from the balls of its feet (heels up), the hips back behind them
+        const z0 = fz - .2, ankZ = fz - .07, ankY = .13, dz = z0 + .006 - ankZ, y0 = ankY + Math.sqrt(.912 ** 2 - dz * dz) + .019;
+        const z1 = z0 - BF.BACK, y1 = BF.Y1, vy = (y1 - y0 + g_ * T * T / 2) / T, vz = (z1 - z0) / T;
+        // the turn in the air: its speed goes as one over how drawn-in it is
+        const N = 240, tuckK = u => smooth(.08, .34, u) * (1 - smooth(.6, .84, u)), PH1 = -Math.PI * 2 + BF.PH1;
+        const cum = [0]; for (let i = 1; i <= N; i++) { const u = (i - .5) / N; cum.push(cum[i - 1] + 1 / (1 - BF.TUCK * tuckK(u)) / N); }
+        const w0 = (PH1 - BF.PH0) / (cum[N] * T);
+        const phAir = u => { const f = Math.max(0, Math.min(N, u * N)), i = Math.min(N - 1, Math.floor(f)); return BF.PH0 + w0 * T * (cum[i] + (cum[i + 1] - cum[i]) * (f - i)); };
+        // the landing spots: under its hips, a little ahead (its ball ahead of its ankle), as wide as it stood
+        const land = {}; for (const sx of [1, -1]) land[sx] = { x: ft[sx].x, z: z1 + .1 + (ft[sx].z - fz) * .5 };
+        const lz = (land[1].z + land[-1].z) / 2, zEnd = lz - fz;   // (standing again, its hips over its feet as they were)
+        // the hips: up onto its toes and reaching, down into the dip, the drive (leaving at the arc's speed), the arc, the landing
+        const TL = TO + T;
+        const pP = trk([[0, (ft[1].p + ft[-1].p) / 2], [.38, .22], [.72, 0], [.84, .04], [TO, 1.0, 4]]), yPre = trk([[0, 1.0], [.38, .985], [.76, .74]]), zPre = trk([[0, 0], [.38, .01], [.76, -.06]]), phPre = trk([[0, 0], [.38, -.05], [.76, .14]]);
+        const yDr = pw(.74, y0, vy, TO - .76), zDr = pw(-.06, z0, -vz, TO - .76), phDr = pw(.14, BF.PH0, -w0, TO - .76);
+        const yLd = trk([[0, y1, vy - g_ * T], [.3, .71], [.62, .8], [1.05, 1.0]]), zLd = trk([[0, z1, vz], [.3, lz - .16], [1.05, zEnd]]);
+        const K = 11, dPh = BF.PH1, vPh = w0;   // (the last of the turn soaked up, critically damped: it never tips back past upright)
+        a.bf = { pP, ft, land, TO, TL, T, y0, z0, vy, vz, g_, phAir, yPre, zPre, phPre, yDr, zDr, phDr, yLd, zLd, PH1, K, dPh, vPh, zEnd, tuckK,
+          pose: poseTracks([
+            { t: 0, sh: [0, .1, -.15], leg: [0, .04, .05, 0], ch: 0, nk: 0, hd: 0 },
+            { t: .38, sh: [-2.95, .22, -.08], leg: [0, .02, .25, 0], ch: -.1, nk: -.12, hd: -.05 },
+            { t: .7, sh: [.95, .18, -.22], leg: [-.9, 1.4, -.35, 0], ch: .32, nk: .12, hd: .05 },
+            { t: TO, sh: [-3.0, .22, -.05], leg: [.14, .02, .95, -.1], ch: -.16, nk: -.25, hd: -.15 },
+            { t: TO + T * .32, sh: [-.1, .99, -1.63, -.83], leg: [-2.0, 2.3, .6, -.15], ch: .34, nk: .3, hd: .15 },
+            { t: TO + T * .6, sh: [-.15, .95, -1.55, -.8], leg: [-2.0, 2.3, .6, -.15], ch: .34, nk: .3, hd: .15 },
+            { t: TO + T * .88, sh: [-1.35, .85, -.3], leg: [-.62, .35, .62, -.1], ch: .18, nk: .2, hd: .1 },
+            { t: TL, sh: [-1.42, .55, -.2], leg: [-.45, .18, .45, 0], ch: .24, nk: .22, hd: .08 },
+            { t: TL + .3, sh: [-1.5, .32, -.25], leg: [-1.0, 1.4, -.35, 0], ch: .46, nk: .12, hd: 0 },
+            { t: TL + .62, sh: [-1.2, .5, -.2], leg: [-.6, .85, -.2, 0], ch: .3, nk: 0, hd: 0 },
+            { t: TL + 1.0, sh: [-.3, 2.4, -.15], leg: [-.05, .06, .05, 0], ch: -.13, nk: 0, hd: -.1 }]) };
+        a.dur = TL + 2.0;
+      }
+      function flipPose(a, at) {
+        const b = a.bf, SC = J.SC, TO = b.TO, TL = b.TL, T = b.T;
+        ownFeet = true; hipsSnap = true; wantYaw = a.yaw; swing = .9; look = at < .5 || at > TL + .7 ? 'cam' : 'none';
+        // the hips and the turn
+        let y, z, ph;
+        if (at < .76) { y = b.yPre(at); z = b.zPre(at); ph = b.phPre(at); }
+        else if (at < TO) { const u = (at - .76) / (TO - .76); y = b.yDr(u); z = b.zDr(u); ph = b.phDr(u); }
+        else if (at < TL) { const q = at - TO; y = b.y0 + b.vy * q - b.g_ * q * q / 2; z = b.z0 + b.vz * q; ph = b.phAir(q / T); }
+        else { const q = at - TL; y = b.yLd(q); z = b.zLd(q); ph = b.PH1 + (b.dPh + (b.vPh + b.K * b.dPh) * q) * Math.exp(-b.K * q) - b.dPh; }
+        // (once it has landed, the place it stands moves to where it landed: nothing on screen moves, it is only bookkeeping)
+        if (at >= TL && !a.shifted) { a.shifted = true; a.shift = b.zEnd; const w = acroW(a, 0, b.zEnd); st.x = w[0]; st.z = w[1]; }
+        pv.rotation.x = ph; pv.position.set(0, y + (a.y0 - landY(st.x, st.z)) / SC * (1 - smooth(TL + .7, TL + 1.2, at)), z - a.shift); HPw.set(0, H, 0);   // (heights from the ground where it stood, eased to where it landed)
+        // the joints, from the key poses
+        const P = b.pose, f = s => P[s](at);
+        const tk = at > TO && at < TL ? b.tuckK((at - TO) / T) : 0;
+        for (const sx of [1, -1]) { arm(sx, f('sx'), f('sz'), f('el'), sx * f('sy')); leg(sx, f('th'), f('kn'), f('an'), f('to'), sx * (.05 + .07 * tk)); }   // (knees a little apart in the tuck)
+        W('chest', f('c')); W('neck', f('nk')); W('head', f('hd'));
+        hp[1] = hp[-1] = at < .3 ? 'relaxed' : at < TO + T * .1 ? 'open' : tk > .3 ? 'relaxed' : at > TL + .7 ? 'spread' : 'open';
+        if (at > TL + .62) { const k = smooth(TL + .62, TL + 1.0, at); W('head', -.1 * k, 0, .18 * k); }
+        acroExact(smooth(0, .3, at) * (1 - smooth(a.dur - .45, a.dur - .05, at)));
+        // in the tuck: hands on the fronts of its shins, just below the knees, fingers down them, elbows out
+        const wg = at > TO && at < TL ? smooth(.18, .36, (at - TO) / T) * (1 - smooth(.56, .74, (at - TO) / T)) : 0;
+        if (wg > 0) for (const sx of [1, -1]) place(sx, { frame: legs[sx > 0 ? 0 : 1].kn, at: [sx * .028, -.085, .068], by: 'palm', palm: [-sx * .45, 0, -1], fingers: [sx * .15, -.97, 0], pole: [1, -.3, .1], mix: [wg, wg] });
+        // the feet: held on the ground until it leaves it (rolling up onto the balls), and from just before it lands
+        const off = 1 - smooth(TO - .015, TO + .06, at);
+        for (const sx of [1, -1]) {
+          if (off > 0) { const s = b.ft[sx], w = acroW(a, s.x, s.z); FEET.pin(sx, { x: w[0], z: w[1], yaw: s.yaw, p: b.pP(at), w: off }); continue; }
+          const on = smooth(TL - .06, TL + .02, at); if (on <= 0) continue;
+          const l = b.land[sx], w = acroW(a, l.x, l.z);
+          FEET.pin(sx, { x: w[0], z: w[1], yaw: a.yaw, p: .55 * (1 - smooth(TL, TL + .16, at)) + b.ft[sx].p * smooth(TL + .45, TL + .95, at), w: on });   // (heels down in the squat; up as it stands, back to how it stood)
+        }
+      }
+      // ---- the handstand walk, a real one. Side-on to you it reaches up, lunges onto its lead foot and hinges down, arms, body and
+      // trail leg in one line, until its hands meet the ground ahead (placed flat, fingers forward and a little out). Its lead
+      // leg pushes off and the body turns up about its hands, the trail leg leading over, until it stands on them, legs a little
+      // split and arched over its back. It walks on its hands: one lifts and goes ahead while the shoulders lean over the other,
+      // set down, the other passes it, the last closes up. Then it comes down the way it went up: the lead leg first, onto its
+      // foot, the body turning down about its hands and up over that foot, the hands leaving the ground, the trail foot down,
+      // a step back into its stance, and a ta-da to you. Everything on the ground stays on its spot while it bears weight.
+      const HS = { TU: .8, WD: .17, STEP: .7, PSI: .3, SV: .05, PHV: Math.PI + .14, POLE: [0, 0, 1] };   // (POLE: elbows toward its chest's side, as a hand flat under a straight arm needs: the palms flat)
+      root.userData.jest.hsT = HS;   // (for tuning)
+      const hsOff = (ph, c) => [.03 * Math.cos(ph) + .45 * Math.cos(ph + c), .03 * Math.sin(ph) + .45 * Math.sin(ph + c)];   // (hips to the shoulders' middle: [y, z])
+      function hsBegin(a) { const cy = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);
+        for (const s of [1, -1]) { const y = cy + s * Math.PI / 2, dx = Math.sin(y), dz = Math.cos(y); if (clearPath(st.x, st.z, st.x + dx * 2.2, st.z + dz * 2.2) && clearPath(st.x, st.z, st.x - dx * .5, st.z - dz * .5)) { a.yaw = y; return; } } return false; }
+      function hsPlan(a) {
+        a.O = [st.x, st.z]; a.yaw = st.yaw; a.shift = 0; a.y0 = landY(st.x, st.z);
+        const lead = 1, ft = {};
+        for (const sx of [1, -1]) { const F = FEET.F[sx], b = F.mode === 'plant' ? F.lock : F.fk.ball, l = LOCAL(tmp.set(b.x, b.y, b.z), tmp);
+          ft[sx] = { x: l.x, z: l.z, yaw: (F.mode === 'plant' ? F.yaw : F.fk.yaw) - a.yaw, p: Math.max(0, Math.min(1.2, F.fk.p)) }; }
+        const fz = (ft[1].z + ft[-1].z) / 2, zL = fz + .42;
+        // the kick-up: hips keys (reaching up, the lunge, the hinge down to its hands), then the shoulders swinging up over the hands
+        const HK = [[0, 0, 1.0, 0, 0], [.35, 0, 1.01, -.04, -.06], [.8, .2, .9, .2, 0], [1.3, .3, .8, 2.3, 0]];   // [u, z, y, ph, chest]
+        const SK = HK.map(([u, z, y, ph, c]) => { const o = hsOff(ph, c); return [u, z + o[1], y + o[0], ph, c]; });
+        const Sc = SK[3], wz = Sc[1] + Math.sqrt(Math.max(0, .49 ** 2 - (Sc[2] - .031) ** 2)), ac = Math.atan2(Sc[1] - wz, Sc[2] - .031), av = Math.atan2(-HS.SV, .5), am = (ac + av) / 2;
+        SK.push([1.58, wz + .49 * Math.sin(am), .031 + .49 * Math.cos(am), 2.78, -.03], [1.85, wz - HS.SV, .031 + .5, HS.PHV, -.06]);
+        const tr = i => trk(SK.map(k => [k[0], k[i]]));
+        const Sz = tr(1), Sy = tr(2), PH = tr(3), CH = tr(4);
+        const hipsAt = u => { const ph = PH(u), o = hsOff(ph, CH(u)); return [Sz(u) - o[1], Sy(u) - o[0], ph]; };
+        // when each foot must let go: the trail foot as the hinge lifts it, the lead foot after its push (or when it would stretch)
+        const reachTo = (u, zb, p) => { const h = hipsAt(u), hj = [h[0] - .02 * Math.sin(h[2]), h[1] - .02 * Math.cos(h[2])]; return Math.hypot(hj[0] - (zb - .09 * Math.cos(p)), hj[1] - (.075 + .09 * Math.sin(p))); };
+        let ut = 1.05, ur = 1.4; for (let u = .8; u < 1.3; u += .01) if (reachTo(u, ft[-lead].z, .8) > .9) { ut = Math.min(ut, u); break; }
+        for (let u = 1.3; u < 1.85; u += .01) if (reachTo(u, zL, 1) > .9) { ur = Math.min(ur, u); break; }
+        ut = .84;   // (the trail foot leaves as the hinge begins: the leg rises in line with the body, a lever) ur = Math.max(1.36, Math.min(1.55, ur));
+        // its hands: where they come down, and each step of the walk (one hand ahead, the other past it, the last closing up)
+        const hx = { [lead]: .235, [-lead]: -.235 }, steps = [], spot = { [lead]: wz, [-lead]: wz };
+        const order = [-lead, lead, -lead, lead], to = [1, 2, 3, 3];
+        order.forEach((sx, i) => { const u0 = 2.15 + i * HS.STEP; steps.push({ sx, u0, u1: u0 + .42, from: spot[sx], to: wz + to[i] * HS.WD }); spot[sx] = wz + to[i] * HS.WD; });
+        const dz = 3 * HS.WD, uEnd = 2.15 + 4 * HS.STEP + .05, uDown = uEnd + .1;
+        // the shoulders while it walks: leaning over the hand it stands on, carried forward with the hands
+        const mid = u => { const s = { [lead]: wz, [-lead]: wz }; for (const p of steps) if (u >= p.u0) s[p.sx] = p.from + (p.to - p.from) * smooth(p.u0, p.u1, u); return s; };
+        const wzK = [[1.85, wz - HS.SV]], wxK = [[1.85, 0]];
+        for (const p of steps) { const m = mid(p.u1 + .01); wzK.push([p.u1 + .08, (m[1] + m[-1]) / 2 - HS.SV]); wxK.push([p.u0 - .05, 0], [p.u0 + .18, -p.sx * .045], [p.u1 + .05, -p.sx * .03], [p.u1 + .2, 0]); }
+        wzK.push([uDown, wz + dz - HS.SV]); wxK.push([uDown, 0]);
+        a.hs = { lead, ft, fz, zL, wz, hx, steps, dz, uEnd, uDown, ut, ur, Sz, Sy, PH, CH, hipsAt, mid, wzW: trk(wzK), wxW: trk(wxK),
+          uStand: uDown + (1.85 - .35) * 1.1, legs: {
+            [lead]: poseTracks1([[0, 0, .04, .05, 0, .05], [.35, 0, .02, .2, 0, .05], [.8, -.9, 1.1, -.25, 0, .5], [1.3, -2.0, 1.4, -.3, 0, .75], [ur, -2.05, 1.2, .3, 0, .7], [ur + .22, -.9, .45, .8, -.1, .12], [1.85, -.16, .04, .9, -.1, .05]]),   // (its knee out to the side as it folds down over it, clear of its chest)
+            [-lead]: poseTracks1([[0, 0, .04, .05, 0, .05], [.35, 0, .02, .2, 0, .05], [.8, .3, .25, .4, -.2, .05], [ut, .38, .12, .7, -.15, .05], [ut + .3, .15, .05, .8, -.1, .05], [1.3, .12, .04, .85, -.1, .05], [1.58, .72, .06, .9, -.1, .05], [1.85, .2, .04, .9, -.1, .05]]) } };
+        a.dur = HS.TU + a.hs.uStand + 1.6;
+      }
+      // a leg's key poses [u, thigh, knee, ankle, toe, thigh out to the side] as tracks
+      function poseTracks1(keys) { const c = i => trk(keys.map(k => [k[0], k[i]])); return { th: c(1), kn: c(2), an: c(3), to: c(4), tz: c(5) }; }
+      // the kick-up at u (also played backwards for the coming down, moved along by dz): hips, turn, chest, and what is held where
+      function hsKick(a, u, dz) {
+        const h = a.hs, lead = h.lead, hp_ = h.hipsAt(u);
+        for (const sx of [1, -1]) { const L = h.legs[sx]; leg(sx, L.th(u), L.kn(u), L.an(u), L.to(u), sx * L.tz(u)); }
+        const up = smooth(0, .42, u); for (const sx of [1, -1]) arm(sx, -.4 + -2.55 * up, .2 - .05 * up, -.2 + .15 * up);   // (from where the turn left them)
+        W('chest', h.CH(u)); W('neck', -.15 * up - .25 * smooth(.9, 1.4, u)); W('head', -.1 * up - .15 * smooth(.9, 1.4, u));
+        // the feet: the lead foot steps out into the lunge and pushes off; the trail foot rises onto its ball and lets go
+        const pinF = (sx, z, x, p, w, lift = 0) => { const q = acroW(a, x, z + dz), s = smooth(.35, .8, u); FEET.pin(sx, { x: q[0], z: q[1], yaw: a.yaw + h.ft[sx].yaw * (1 - s) + (sx === lead ? lead * .45 * s : 0), p, w, lift }); };   // (the lead foot turned out with its knee)
+        { const f = h.ft[lead], s = smooth(.38, .78, u), w = 1 - smooth(h.ur - .04, h.ur + .22, u);
+          if (w > 0) pinF(lead, f.z + (h.zL - f.z) * s, f.x, f.p * (1 - smooth(.35, .5, u)) + smooth(h.ur - .22, h.ur, u), w, Math.sin(Math.PI * s) * .07 + .08 * smooth(h.ur, h.ur + .2, u)); }
+        { const f = h.ft[-lead], w = 1 - smooth(h.ut - .05, h.ut + .25, u);
+          if (w > 0) pinF(-lead, f.z, f.x, f.p + (.55 - f.p) * smooth(.4, .8, u) + .4 * smooth(h.ut - .12, h.ut, u), w, .1 * smooth(h.ut - .05, h.ut + .15, u)); }   // (up off its spot as it lets go, never dragged)
+        // the hands: they come down already turned flat, fingers forward and a little out
+        const wp = smooth(1.12, 1.3, u), wq = smooth(.95, 1.22, u);
+        if (wq > 0) for (const sx of [1, -1]) hsHand(a, sx, h.wz + dz, 0, wp, wq);
+        return [hp_[0] + dz, hp_[1], hp_[2]];
+      }
+      function hsHand(a, sx, z, lift, wp, wq) {
+        const h = a.hs, ps = HS.PSI * sx, f = [Math.sin(ps), Math.cos(ps)], x = h.hx[sx] + f[0] * .062, zz = z + f[1] * .062, w = acroW(a, x, zz);
+        const c = Math.cos(a.yaw), s = Math.sin(a.yaw), fw = [c * f[0] + s * f[1], -s * f[0] + c * f[1]];
+        place(sx, { frame: 'world', at: [w[0], landY(w[0], w[1]) + .003 + lift * J.SC, w[1]], by: 'palm', palm: [0, -1, 0], fingers: [fw[0], -lift * 2, fw[1]], pole: HS.POLE, snap: true, mix: [wp, wq] });
+        if (wp > .6) hp[sx] = 'spread';
+      }
+      function hsPose(a, at, t) {
+        const settled = FEET.F[1].mode === 'plant' && FEET.F[-1].mode === 'plant' && Math.abs(Math.atan2(Math.sin(a.yaw - st.yaw), Math.cos(a.yaw - st.yaw))) < .03;
+        if (!a.hs && (at < HS.TU || (!settled && at < HS.TU + .7))) { const k = smooth(0, HS.TU, at); for (const sx of [1, -1]) arm(sx, -.4 * k, .2, -.2); look = 'cam'; return; }   // (turning side-on to you, its feet stepping it round; then both feet down)
+        if (!a.hs) { hsPlan(a); a.k0 = at; a.dur = at + a.hs.uStand + 1.6; }
+        const h = a.hs, u = at - a.k0, SC = J.SC;
+        ownFeet = true; hipsSnap = true; wantYaw = a.yaw; swing = .6; look = 'none'; hp[1] = hp[-1] = 'open';
+        let hz, hy, ph, hx = 0, roll = 0;
+        if (u < 1.85) [hz, hy, ph] = hsKick(a, u, 0);
+        else if (u < h.uDown) {   // on its hands
+          const m = h.mid(u), Sz = h.wzW(u), Sx = h.wxW(u), e = smooth(1.85, 2.15, u) * (1 - smooth(h.uDown - .3, h.uDown, u)), bal = Math.sin(u * 2.1) * e;   // (its balance: settling in, and still again before it comes down)
+          ph = HS.PHV + .025 * bal; const c = -.06, o = hsOff(ph, c); hz = Sz - o[1]; hy = .031 + .5 - o[0]; hx = Sx; roll = -Sx * 1.2;
+          W('chest', c); W('neck', -.4); W('head', -.25 + .04 * bal);
+          leg(h.lead, -.16 + .07 * e * Math.sin(u * 1.3), .04, .9, -.1, h.lead * (.05 + .04 * e * Math.sin(u * 1.1))); leg(-h.lead, .2 - .07 * e * Math.sin(u * 1.3 + .7), .04, .9, -.1, -h.lead * (.05 - .04 * e * Math.sin(u * 1.1)));
+          for (const sx of [1, -1]) arm(sx, -2.95, .15, -.05);
+          for (const sx of [1, -1]) { const p = h.steps.find(p => p.sx === sx && u > p.u0 && u < p.u1), lift = p ? Math.sin(Math.PI * (u - p.u0) / (p.u1 - p.u0)) * .045 : 0; hsHand(a, sx, m[sx], lift, 1, 1); if (p) hp[sx] = 'open'; } }
+        else if (u < h.uStand) {   // coming down: the kick-up backwards, moved along to where its hands are now
+          const k = 1.85 - (u - h.uDown) / 1.1; [hz, hy, ph] = hsKick(a, k, h.dz); }
+        else {   // standing again: a ta-da, and round to you
+          const k = smooth(h.uStand, h.uStand + .35, u); [hz, hy, ph] = [h.dz, 1.01 - .01 * k, h.PH(.35) * (1 - k)];
+          if (!a.shifted) { a.shifted = true; const w = acroW(a, 0, h.dz); st.x = w[0]; st.z = w[1]; a.shift = h.dz; }
+          // (the arms from where coming down left them, flung out into the ta-da)
+          ownFeet = false; hipsSnap = false; W('neck', -.14 * (1 - k)); W('head', -.09 * (1 - k)); tada(k); const u0 = smooth(0, .42, .35), x0 = -.4 - 2.55 * u0, z0 = .2 - .05 * u0, e0 = -.2 + .15 * u0; for (const sx of [1, -1]) arm(sx, x0 + (-.3 - x0) * k, z0 + (2.4 - z0) * k, e0 + (-.15 - e0) * k); look = u > h.uStand + .32 ? 'cam' : 'none'; a.yaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); wantYaw = a.yaw; }
+        pv.rotation.set(ph, 0, roll); pv.position.set(hx, hy + (a.y0 - landY(st.x, st.z)) / SC * (u < h.uStand ? 1 : 1 - smooth(h.uStand, h.uStand + .35, u)), hz - a.shift); HPw.set(0, H, 0);
+        if (u < h.uStand) acroExact(smooth(0, .3, u));   // (standing again, the joints go back to their own easing, from just where they are)
       }
       function sneakPose(a, at, len, dt) {
         // each step: the trailing foot comes up off its toe, knee high (held: the joke), reaches forward and sets its toe down

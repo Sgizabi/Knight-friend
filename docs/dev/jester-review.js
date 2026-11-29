@@ -12,7 +12,7 @@
 //   R.hide()                              -> take the picture away
 //   R.check('walk'), R.strip('walk', 0, 3, 10) -> its walk (5 m along +x), like an act
 //   R.idle('chin'); R.now()               -> a held pose: wait for that idle, then what clips in this one frame
-//   views: front, 3/4, side, back, far, L hand, R hand, head, feet, bust (chest up, close), bust front, bust side, bust back
+//   views: front, 3/4, side (its left), right, wide (its right, further off), back, far, L hand, R hand, head, feet, bust (chest up, close), bust front, bust side, bust back
 //   (the check also flags SALUTE-LIKE ARM: nearly straight, raised forward above level, palm down)
 // Options (last argument): { mood: 'cheeky', hour: 13, max: 40, views: [...], yaw: 0 }
 
@@ -164,6 +164,8 @@ function viewOf(kind, J) {
   if (kind === 'front') return ring(y, 3.4, .2, body());
   if (kind === '3/4') return ring(y + .8, 3.4, .3, body());
   if (kind === 'side') return ring(y + Math.PI / 2, 3.4, .2, body());
+  if (kind === 'right') return ring(y - Math.PI / 2, 3.4, .2, body());   // (its right side: for acts done side-on, when its left is toward a wall)
+  if (kind === 'wide') return ring(y - Math.PI / 2, 5.2, .5, body());
   if (kind === 'back') return ring(y + Math.PI, 3.4, .3, body());
   if (kind === 'far') return ring(y + .3, 11, 1.2, body());
   if (kind === 'L hand' || kind === 'R hand') { const A_ = J.arms[kind[0] === 'L' ? 0 : 1], c = at(A_.gl.h, 0, -.05 * J.SC, 0); return ring(y + (kind[0] === 'L' ? .5 : -.5), .62, .12, c); }
@@ -268,8 +270,8 @@ export function contacts(name, o = {}) {
   while (running(a) && t < (o.max ?? 30)) {
     frame(); t += DT;
     for (const ar of J.arms) { const sp = L.S[ar.sx].spec, sx = ar.sx;
-      if (sp?.mix && sp.mix[0] > .999) { ar.hand.localToWorld(w.set(PALM[0] * sx, PALM[1], PALM[2])); out.hand.push([w.distanceTo(q.set(...sp.at)), t, side(sx), a.th]); }
-      if (sp?.mix && sp.mix[0] > .999) { const n = v(-sx, 0, 0).applyQuaternion(ar.hand.getWorldQuaternion(new THREE.Quaternion())); out.flat.push([Math.acos(Math.max(-1, Math.min(1, -n.y))), t, side(sx) + ' tw ' + f2(L.S[sx].tw ?? 0) + ' wr ' + J.R.J['wr' + sx].cur.map(x => f2(x)).join(','), a.th]); }
+      if (sp?.mix && sp.mix[0] > .999 && sp.frame === 'world') { ar.hand.localToWorld(w.set(PALM[0] * sx, PALM[1], PALM[2])); out.hand.push([w.distanceTo(q.set(...sp.at)), t, side(sx), a.th]); }
+      if (sp?.mix && sp.mix[0] > .999 && sp.frame === 'world') { const n = v(-sx, 0, 0).applyQuaternion(ar.hand.getWorldQuaternion(new THREE.Quaternion())); out.flat.push([Math.acos(Math.max(-1, Math.min(1, -n.y))), t, side(sx) + ' tw ' + f2(L.S[sx].tw ?? 0) + ' wr ' + J.R.J['wr' + sx].cur.map(x => f2(x)).join(','), a.th]); }
       for (const p of ar.gl.pts) { p.o.localToWorld(w.set(...p.p)); const d = landY(w.x, w.z) - w.y; if (d > .005) out.under.push([d, t, side(sx) + ' ' + (p.n || 'glove')]); } }
     for (const sx of [1, -1]) { const f = F[sx]; if (f.mode !== 'plant' || f.w < .999) continue; const Lg = f.L;
       Lg.to.localToWorld(w.set(0, -.012, .05)); out.foot.push([Math.hypot(w.x - f.lock.x, w.z - f.lock.z), t, side(sx), w.y - landY(w.x, w.z)]); }

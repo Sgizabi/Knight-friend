@@ -198,6 +198,25 @@ Tools it added: FEET.pin (a foot held by the act, any way up), a `mix` spec on a
 its pose: for hands coming down onto the ground), the soft glove cuff (it goes mostly with the forearm), and
 R.contacts(act) in the review tool.
 
+**Rebuilt 2026-11-29, waiting for the keeper: the backflip and the handstand walk.** Both worked out before they start,
+as key poses through smooth curves (trk), with everything on the ground held on its spot.
+- *Backflip* (needs ~1.2 m clear behind it, else it isn't chosen): reaches up, swings its arms down and back into a
+  dip, drives (arms up hard, onto its toes, leaning back) and leaves the ground at full stretch at the speed the arc
+  needs; in the air its hips fly a true gravity arc while it turns about them, slowly when open and quicker in the
+  tuck (knees a little apart, hands on the fronts of its shins); opens out, lands toes first a little behind where it
+  stood, still turning the last bit, which the squat soaks up (critically damped: it never tips back past upright),
+  rises, ta-da. Numbers: feet on their spots, hips no harder than 25 m/s², worst contact the soft glove cuff on the
+  knee in the tuck (16 mm).
+- *Handstand walk*: turns side-on to you and waits for both feet to be down; arms up, a lunge onto its lead foot
+  (knee and foot turned out, so its padded chest passes inside the knee), hinges down with arms, body and trail leg
+  in one line (the trail foot lets go as the hinge begins, lifting, never dragged); hands come down flat, fingers
+  forward and a little out, elbows toward its chest's side (that is what keeps the palms flat); the lead leg pushes
+  off and the body turns up about its hands, the trail leg leading over. Four hand-steps (one hand ahead, the other
+  past it, the last closing up), the shoulders leaning over the hand it stands on; then down the way it went up, the
+  lead foot first, and a ta-da to you. Numbers: hands within 7 mm of their marks, flat within .14 rad, nothing under
+  the ground past a 9 mm thumb edge, no pops; worst contact the lead knee brushing the puffed sleeve at the bottom of
+  the hinge (up to 28 mm). Coming down is the kick-up played backwards (same poses, calmer timing).
+
 **Refit** (the hands are the problem, fixed by the new hand system). *Refitted 2026-11-29, waiting for the keeper:*
 - sneak and creep (paws up clear of the chest, wrists limp, shoulders hunched; creep's "shh" finger to the lips)
 - peek through fingers, fog writing (forefinger tip on the pane, thumb up, lifted between strokes)
@@ -217,8 +236,7 @@ palms up, head on one side), spotlight (the presenting gesture above, with the w
 
 **Review against this book** (may be fine, may not; graded during the full review):
 - trick, spin, bow, jingle, flower, marionette, copy,
-- backflip and handstand: next, with the cartwheel's contact tools (handstand hands and the kick-up; backflip take-off
-  and landing), wallsit, lean, tilt, who-me,
+- wallsit, lean, tilt, who-me,
   comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile
 - turning on the spot
 
