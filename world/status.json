@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-29T02:33:26+00:00",
+  "since": "2026-11-29T02:36:28+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "Continue counting the stones on the broken stair, note any new chips or cracks, and record them for the inventory.",
-  "thought": "The storm is loud but the fire is steady. I can keep counting the stair stones while the wind rattles the walls."
+  "note": "continue counting stones, note any new chips or cracks, update inventory",
+  "thought": "The rain drums on the roof, the fire hums, and the stairs still have stones to check."
 }
