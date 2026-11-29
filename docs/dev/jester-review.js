@@ -10,6 +10,9 @@
 //   R.sheet('peek', [.3, 1.0, 2.0])       -> a picture over the page: at each time front, three-quarter, both hands, head
 //   R.strip('cartwheel', 0, 3.6, 10)      -> a picture: frames across the act, and a last frame with motion trails
 //   R.hide()                              -> take the picture away
+//   R.idle('chin'); R.now()               -> a held pose: wait for that idle, then what clips in this one frame
+//   views: front, 3/4, side, back, far, L hand, R hand, head, feet, bust (chest up, close), bust front, bust side, bust back
+//   (the check also flags SALUTE-LIKE ARM: nearly straight, raised forward above level, palm down)
 // Options (last argument): { mood: 'cheeky', hour: 13, max: 40, views: [...], yaw: 0 }
 
 import * as THREE from 'three';
@@ -71,7 +74,7 @@ export function check(name, o = {}) {
   const air = [], aims = { 1: { hold: 0, prev: null, worst: null }, '-1': { hold: 0, prev: null, worst: null } }, track = { 'L wrist': J.arms[0].hand, 'R wrist': J.arms[1].hand, head: J.head, hips: J.hips, 'L foot': J.legs[0].an, 'R foot': J.legs[1].an };
   const paths = Object.fromEntries(Object.keys(track).map(k => [k, []])), joints = Object.keys(J.R.J), prevJ = {}, jumps = [];
   const w = v(), q = v(), tw = v();
-  let t = 0, n = 0, prevYaw = st.yaw, yawSnaps = [];
+  let t = 0, n = 0, prevYaw = st.yaw, yawSnaps = []; const salute = [];
   while (live() && t < max) {
     // clipping: every limb point against every volume outside its own group
     const vols = J.vol.filter(x => shown(x.o));
@@ -93,6 +96,11 @@ export function check(name, o = {}) {
       if (!Ls?.spec) { H_.prev = null; H_.hold = 0; continue; }
       J.g.localToWorld(tw.copy(Ls.goal)); if (H_.prev && H_.prev.distanceTo(tw) < .002) H_.hold += DT; else H_.hold = 0; H_.prev = (H_.prev || v()).copy(tw);
       if (H_.hold > .25) { const e = A_.hand.localToWorld(w.copy(Ls.off)).distanceTo(tw); if (!H_.worst || e > H_.worst.e) H_.worst = { e, at: t }; } }
+    // an arm that could read as that salute (the book: no rude hands): nearly straight, raised forward above level, palm down
+    for (const A_ of J.arms) { const sh = A_.sh.getWorldPosition(v()), el = A_.el.getWorldPosition(v()), wr = A_.hand.getWorldPosition(v()), gq = J.g.getWorldQuaternion(new THREE.Quaternion()).invert();
+      const bend = el.clone().sub(sh).angleTo(wr.clone().sub(el)), dir = wr.clone().sub(sh).normalize().applyQuaternion(gq);
+      const palm = v(-A_.sx, 0, 0).applyQuaternion(A_.gl.h.getWorldQuaternion(new THREE.Quaternion()));
+      if (bend < .4 && dir.y > .1 && dir.z > .6 && palm.y < -.5) salute.push([A_.sx, t]); }
     // paths (for pops), joints (for flips), its turning
     for (const k in track) paths[k].push(st.gone > 0 || !J.g.visible ? null : track[k].getWorldPosition(v()));   // (gone in a puff of confetti: its pops are meant)
     for (const nm of joints) { const q = J.R.J[nm].obj.quaternion; if (prevJ[nm]) { const d = prevJ[nm].angleTo(q); if (d > .35) jumps.push(`${nm} ${f2(d)} rad at ${f2(t)} s`); } (prevJ[nm] ??= q.clone()).copy(q); }   // (a real turn of the joint in one frame, not its angles' bookkeeping)
@@ -121,6 +129,9 @@ export function check(name, o = {}) {
     L.push('BOTH FEET OFF THE GROUND: ' + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ') + (runs.length > 6 ? ', ...' : '')); }
   const Ai = [1, -1].map(sx => aims[sx].worst && aims[sx].worst.e > .015 ? `${side(sx)} wrist ${mm(aims[sx].worst.e)} off its aim at ${f2(aims[sx].worst.at)} s` : null).filter(Boolean);
   L.push(Ai.length ? 'HELD AIMS MISSED (past 15 mm): ' + Ai.join('; ') : 'HELD AIMS: on target');
+  for (const sx of [1, -1]) { const T_ = salute.filter(x => x[0] === sx).map(x => x[1]); if (!T_.length) continue; const runs = []; let r0 = T_[0], r1 = T_[0];
+    for (const x of T_.slice(1)) { if (x - r1 > DT * 1.5) { runs.push([r0, r1]); r0 = x; } r1 = x; } runs.push([r0, r1]);
+    L.push(`SALUTE-LIKE ARM (straight, raised forward, palm down), ${side(sx)}: ` + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ')); }
   L.push(pops.length ? `POPS, ${pops.length}: ` + pops.slice(0, 8).join('; ') : 'POPS: none');
   if (jumps.length) L.push(`JOINT FLIPS, ${jumps.length}: ` + jumps.slice(0, 6).join('; '));
   if (yawSnaps.length) L.push(`TURN SNAPS, ${yawSnaps.length}: ` + yawSnaps.slice(0, 4).join('; '));
@@ -153,6 +164,8 @@ function viewOf(kind, J) {
   if (kind === 'back') return ring(y + Math.PI, 3.4, .3, body());
   if (kind === 'far') return ring(y + .3, 11, 1.2, body());
   if (kind === 'L hand' || kind === 'R hand') { const A_ = J.arms[kind[0] === 'L' ? 0 : 1], c = at(A_.gl.h, 0, -.05 * J.SC, 0); return ring(y + (kind[0] === 'L' ? .5 : -.5), .62, .12, c); }
+  if (kind === 'bust' || kind === 'bust front' || kind === 'bust side' || kind === 'bust back') { J.chest.updateMatrixWorld(true); const c = J.chest.localToWorld(v(0, .4, 0)).toArray();   // (chest up, close: for hands at the body)
+    return ring(y + (kind === 'bust' ? .7 : kind === 'bust side' ? Math.PI / 2 : kind === 'bust back' ? Math.PI : 0), 1.25, .08, c); }
   if (kind === 'head') return ring(y + .35, .85, .05, at(J.head, 0, .1 * J.SC, 0));
   if (kind === 'feet') { const c = J.legs[0].an.getWorldPosition(v()).add(J.legs[1].an.getWorldPosition(v())).multiplyScalar(.5); return ring(y + .6, 1.3, .25, c.toArray()); }
   return ring(y, 3, .3, body());
@@ -217,6 +230,15 @@ export function still(views = ['front', '3/4', 'L hand', 'R hand', 'head'], o = 
 export function idle(kind, o = {}) {
   stage(o); const st = jest().st; for (let k = 0; k < 60 * 120 && st.idleKind !== kind; k++) frame();
   for (let k = 0; k < (o.settle ?? 60); k++) frame(); return st.idleKind === kind ? 'ok' : 'not found';
+}
+// clipping in this one frame (for a held pose): the deepest few, worst first
+export function now(o = {}) {
+  const J = jest().J, SC = J.SC, w = v(), q = v(), out = new Map();
+  const vols = J.vol.filter(x => shown(x.o));
+  for (const p of J.pts) { if (!shown(p.o)) continue; p.o.localToWorld(w.set(...p.p));
+    for (const vl of vols) { if (vl.grp === p.grp || (p.notTorso && vl.grp === 'torso')) continue; const d = depth(vl, w, q) * SC; if (d <= .005) continue;
+      const k = `${p.n} (${side(+p.grp.slice(3))} ${p.grp.startsWith('arm') ? 'arm' : 'leg'}) into ${vl.n}${vl.soft ? ' (soft)' : ''}`; if (!out.has(k) || out.get(k) < d) out.set(k, d); } }
+  const L = [...out.entries()].sort((a, b) => b[1] - a[1]); return L.length ? L.slice(0, o.top ?? 8).map(([k, d]) => `${mm(d)} ${k}`).join('; ') : 'clear';
 }
 // the checker's own picture of the body (to see that its volumes fit the model): pink wire volumes, yellow points
 export function volumes(on = true) {

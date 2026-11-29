@@ -62,6 +62,15 @@ The gloves are his second face, so they get the most care of anything on him.
 - **Anything held is really held.** The fingers close on it, and it moves with the hand, without lag or slip.
 - **Hands to the face come with the elbows down and a little forward.** Never out and back like a bird.
 - **No rude hands**, even by accident in the middle of a move.
+- **Never an arm raised straight out forward with the palm down**, not even in passing: it reads as that salute.
+  When he presents, offers or points out, the elbows stay down and soft and the palms turn up (or the thumb is up,
+  as on a pole or a pane of glass). The checker flags any frame where an arm is nearly straight, raised forward above
+  level and palm down.
+- **Presenting someone** (the spotlight on Rooken): he turns three-quarters, halfway between you and them, and offers
+  them with both hands: the hand on their side at his waist, the other at his chest, elbows down, palms up, fingers
+  toward them. The hands come in with the wrist roll.
+- **Under an act, a free hand rests.** Whatever the idle was, an act that uses one hand leaves the other on his hip or
+  loose, never in a two-handed pose (folded arms, hands behind his back) that the act's hand has just left.
 
 **Signature flourish:** the *wrist roll*. Before he presents anything (a flower, the ta-da, a bow), the hand
 rolls once at the wrist, fingers trailing, and opens palm-up. It's his "here you are" and it shows up in many
@@ -169,12 +178,20 @@ rework). It doesn't ship at a 7.
 **Rebuild** (the approach itself falls short):
 - cartwheel (a fixed pose rotated and slid)
 - juggling (not a real cascade)
-- shrug (doesn't read)
 
-**Refit** (the hands are the problem, fixed by the new hand system):
-- sneak, creep, peek through fingers, fog writing, folded arms
-- mask handling in flip, mask off, unmask and remask
-- every idle hand pose (hip, hips, behind, chin, drum, twirl)
+**Refit** (the hands are the problem, fixed by the new hand system). *Refitted 2026-11-29, waiting for the keeper:*
+- sneak and creep (paws up clear of the chest, wrists limp, shoulders hunched; creep's "shh" finger to the lips)
+- peek through fingers, fog writing (forefinger tip on the pane, thumb up, lifted between strokes)
+- folded arms (the top hand lies on the other upper arm; the drum idle drums those fingers on it)
+- mask handling in flip (a pinch on the rim, let go while it spins, a palm-up "look"), mask off, unmask and remask
+  (the fingers wrap behind the rim)
+- every idle hand pose: fist on hip (palm back, thumb up), hips, hands behind the back (one holds the other wrist),
+  thinking (forefinger to the chin, other fist on the hip), drum, twirl (forefinger tip drawing slow circles)
+- also: the aside (hand at the corner of the grin, palm in), "who, me?" (fingertip to its own chest), the duck
+  (palms on the hood), the spin wind-up (fists crossed in front of the chest)
+
+**Rebuilt 2026-11-29, waiting for the keeper:** shrug (shoulders really drawn up, neck sunk, elbows in, forearms out,
+palms up, head on one side), spotlight (the presenting gesture above, with the wrist roll)
 
 **Review against this book** (may be fine, may not; graded during the full review):
 - trick, spin, bow, jingle, flower, marionette, backflip, handstand, copy, wallsit, lounge, lean, tilt, who-me,
@@ -191,5 +208,13 @@ These are the places where a ceiling might be real. Each is listed with what it 
   most seams, which suits a jester. Bending a sleeve smoothly at the elbow would need a skinned body, which is
   a bigger rebuild. That's an option for later, if the seams ever show.
 - **The faceted world style is kept.** Polish means polished *within* that style, not smooth realism.
+- **His arms are short for his padded chest.** Forearm .25, upper arm .28, a chest that bulges 17 cm forward. A hand
+  can't hold up the other elbow in the thinking pose (an elbow brought in front of him puts the forearm through the
+  chest), and a hand at the chin or lips has to come in from in front of the ruff, angled, not straight up from below.
+  Raised only by changing his proportions.
+- **The ruff and the gauntlet cuffs are big.** A hand near the chin brushes the ruff's points (cloth, counted as soft),
+  and folded or crossed hands bring the flared cuffs within a few cm of each other.
+- **The checker treats the mask as a solid egg.** It's a thin shell, so fingers wrapped behind its rim count as
+  "inside the mask" when they aren't. Read those hits by eye.
 - **Frame cost.** He must stay light enough for phones. His current cost is about +.4 ms a frame, and the budget
   is roughly +1 ms.
