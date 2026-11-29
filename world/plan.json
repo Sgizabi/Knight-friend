@@ -1,51 +1,46 @@
 {
-  "start": "2026-11-29T17:01:35+00:00",
+  "start": "2026-11-29T18:55:20+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "workbench",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm up while the rain taps the roof",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "The fire is stubbornly steady today"
+        "The rain sounds like a drum circle."
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 25,
-      "emote": "sigh",
-      "note": "tighten the Lantern Guard bolts again",
+      "place": "fire",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Metal clicks louder than the rain"
+        "Fire is the only coworker that doesn’t complain."
       ]
     },
     {
-      "place": "bookshelf",
-      "action": "read",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "review the inventory list of broken glass",
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Got too many shards in my pockets"
+        "Need to update the stone log before it gets messy."
       ]
     },
     {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "sigh",
-      "note": "short nap before the next rain burst",
+      "place": "forge",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Hope the roof holds up"
+        "Maybe I can tighten the bellows while the rain pauses."
       ]
     }
-  ],
-  "applied_until": "2026-11-29T18:30:25+00:00",
-  "live_thought": {
-    "text": "Rain drums, stone cold, I stare at the glass list.",
-    "time": "2026-11-29T18:30:25+00:00"
-  }
+  ]
 }

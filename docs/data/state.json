@@ -35,74 +35,69 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 93,
-    "last_wake": "2026-11-29T17:01:35+00:00",
+    "wakeups": 94,
+    "last_wake": "2026-11-29T18:55:20+00:00",
     "nights_slept_through": 40
   },
   "plan": {
-    "start": "2026-11-29T17:01:35+00:00",
+    "start": "2026-11-29T18:55:20+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
+        "place": "workbench",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "warm up while the rain taps the roof",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "The fire is stubbornly steady today"
+          "The rain sounds like a drum circle."
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 25,
-        "emote": "sigh",
-        "note": "tighten the Lantern Guard bolts again",
+        "place": "fire",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Metal clicks louder than the rain"
+          "Fire is the only coworker that doesn’t complain."
         ]
       },
       {
-        "place": "bookshelf",
-        "action": "read",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "review the inventory list of broken glass",
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Got too many shards in my pockets"
+          "Need to update the stone log before it gets messy."
         ]
       },
       {
-        "place": "bedroll",
-        "action": "sit",
-        "minutes": 30,
-        "emote": "sigh",
-        "note": "short nap before the next rain burst",
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Hope the roof holds up"
+          "Maybe I can tighten the bellows while the rain pauses."
         ]
       }
-    ],
-    "applied_until": "2026-11-29T18:30:25+00:00",
-    "live_thought": {
-      "text": "Rain drums, stone cold, I stare at the glass list.",
-      "time": "2026-11-29T18:30:25+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-29T18:54:17+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-11-29T18:55:20+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "record any fresh cracks and update my stone log",
-    "thought": "The rain's drumming makes the stair stones feel louder. I want to note any new chips before the roof lets in a gust."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 82.8,
+    "rest": 79.8,
     "warmth": 75.8,
-    "inspiration": 95.2,
+    "inspiration": 98.2,
     "spirit": 65.9
   },
   "needs_prev": {
@@ -111,7 +106,7 @@
     "inspiration": 95.2,
     "spirit": 66.2
   },
-  "needs_at": "2026-11-29T18:54:17+00:00",
+  "needs_at": "2026-11-29T18:55:20+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2365,8 +2360,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T18:30:25+00:00",
-    "seen_until": "2026-11-29T16:55:30+00:00"
+    "updated": "2026-11-29T18:55:20+00:00",
+    "seen_until": "2026-11-29T18:49:16+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2612,5 +2607,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T18:54:17+00:00"
+  "exported": "2026-11-29T18:55:20+00:00"
 }
