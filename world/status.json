@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-29T18:54:14+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-11-29T18:54:17+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "record any fresh cracks and update my stone log",
+  "thought": "The rain's drumming makes the stair stones feel louder. I want to note any new chips before the roof lets in a gust."
 }
