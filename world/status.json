@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-29T02:30:24+00:00",
+  "since": "2026-11-29T02:33:26+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "continue counting and noting any new chips or cracks",
-  "thought": "The fire's steady heat feels good while the rain hammers the roof. I could keep counting the stair stones or try a quick sketch. I think I'll stick with stone‑c"
+  "note": "Continue counting the stones on the broken stair, note any new chips or cracks, and record them for the inventory.",
+  "thought": "The storm is loud but the fire is steady. I can keep counting the stair stones while the wind rattles the walls."
 }
