@@ -42,5 +42,10 @@
         "storm lull might give a quick nap"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-11-29T01:30:25+00:00",
+  "live_thought": {
+    "text": "Storm rattles, I tap the desk.",
+    "time": "2026-11-29T01:30:25+00:00"
+  }
 }
