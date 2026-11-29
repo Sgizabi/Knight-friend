@@ -81,12 +81,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-11-29T16:30:25+00:00",
+    "awake": true,
+    "since": "2026-11-29T17:00:28+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -96,12 +96,12 @@
     "spirit": 67.7
   },
   "needs_prev": {
-    "rest": 87.7,
-    "warmth": 74.5,
+    "rest": 88.1,
+    "warmth": 75.2,
     "inspiration": 91.9,
-    "spirit": 68.1
+    "spirit": 67.7
   },
-  "needs_at": "2026-11-29T16:30:25+00:00",
+  "needs_at": "2026-11-29T17:00:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2459,6 +2459,12 @@
         "end": "2026-11-30T22:38:00+00:00",
         "kind": "fog",
         "intensity": 0.63
+      },
+      {
+        "start": "2026-11-30T22:38:00+00:00",
+        "end": "2026-12-01T03:55:41+00:00",
+        "kind": "fog",
+        "intensity": 0.56
       }
     ],
     "effects": {
@@ -2529,14 +2535,6 @@
   },
   "animals": [
     {
-      "start": "2026-11-29T16:00:00+00:00",
-      "end": "2026-11-29T17:00:00+00:00",
-      "kinds": [
-        "crows",
-        "fish"
-      ]
-    },
-    {
       "start": "2026-11-29T17:00:00+00:00",
       "end": "2026-11-29T18:00:00+00:00",
       "kinds": [
@@ -2590,6 +2588,13 @@
       "kinds": [
         "fish"
       ]
+    },
+    {
+      "start": "2026-11-30T00:00:00+00:00",
+      "end": "2026-11-30T01:00:00+00:00",
+      "kinds": [
+        "crows"
+      ]
     }
   ],
   "creatures": {
@@ -2597,5 +2602,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T16:30:25+00:00"
+  "exported": "2026-11-29T17:00:28+00:00"
 }
