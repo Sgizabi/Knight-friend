@@ -11189,9 +11189,11 @@ function jestFeet(J) {
       const ang = Math.acos(Math.min(1, Math.max(-1, (LT * LT + c * c - LS * LS) / (2 * LT * c))));
       // the knee's way: toward where the posed knee is, off the line from hip to foot (with the posed thigh's front, and the
       // way the knee pointed a frame ago, to settle it when the posed leg is straight along that line)
-      const pole = v3.set(0, -.48, .012).applyQuaternion(f.fk.th); pole.addScaledVector(dir, -pole.dot(dir));
-      v4.copy(Z).applyQuaternion(f.fk.th); v4.addScaledVector(dir, -v4.dot(dir)); pole.addScaledVector(v4, .15);
-      if (f.pz) pole.addScaledVector(f.pz, .08); if (pole.lengthSq() < 1e-8) pole.set(0, 0, 1); pole.normalize();
+      // (each counts only as far as it is off that line, so whichever is clear wins: the front for a straight leg, the knee
+      // for a leg raised high)
+      const pole = v3.set(0, -1, .025).applyQuaternion(f.fk.th); pole.addScaledVector(dir, -pole.dot(dir));
+      v4.copy(Z).applyQuaternion(f.fk.th); v4.addScaledVector(dir, -v4.dot(dir)); pole.add(v4);
+      if (f.pz) { v4.copy(f.pz).addScaledVector(dir, -f.pz.dot(dir)); pole.addScaledVector(v4, .3); } if (pole.lengthSq() < 1e-8) pole.set(0, 0, 1); pole.normalize();
       const axis = v4.crossVectors(dir, pole);
       if (axis.lengthSq() < 1e-8) axis.set(1, 0, 0); axis.normalize();
       const u = v5.copy(dir).applyAxisAngle(axis, ang);                                          // the thigh (hip to knee)
@@ -11212,16 +11214,23 @@ function jestFeet(J) {
   // a foot in the walk: planted for the half of the stride it bears weight (held where it landed), then carried on an arc
   // to where it will land: half a stride ahead of where the body will be by then, beside the body's line, pointing its way
   const TAU = Math.PI * 2;
+  // put a foot down that is partway between its pose and the ground: on the spot where it is shown, settling from the
+  // height it is shown at (so nothing jumps)
+  function land(f) { const b = v5.copy(f.A).add(off('ball', f.Q, f.toe, f.L, v4)); f.lock.set(b.x, 0, b.z); f.tball.copy(f.lock);
+    f.sh = Math.max(0, b.y - landY(b.x, b.z) - .003); f.mode = 'plant'; f.since = 0; f.g0 = 0; f.w = 1; f.step = null; f.gs = null; }
   function walkFoot(f, dt) {
     const sx = f.L.sx, q = ((gait.ph + (sx > 0 ? 0 : Math.PI) - 1.5 * Math.PI) % TAU + TAU) % TAU;   // (0..2pi; 0 = lifting off)
     const swing = q > .06 && q < Math.PI - .06, k = f.fk;
     if (!swing) {
       if (f.mode === 'gait') { f.lock.copy(f.tball); f.yaw = f.gs.yaw1; f.gs = null; }
-      else if (f.mode !== 'plant') { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = k.yaw; }
+      else if (f.mode !== 'plant') { if (f.w > 0) land(f); else { f.lock.copy(k.ball); f.yaw = k.yaw; } }
       f.mode = 'plant'; f.since = 0; f.g0 = 0; f.w = Math.min(1, f.w + dt * 14); f.step = null; return;
     }
     const u = (q - .06) / (Math.PI - .12);
-    if (f.mode !== 'gait' && u > .7) { if (f.mode !== 'plant') { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = 0; } f.w = Math.min(1, f.w + dt * 14); return; }   // (too late in this swing to start it: it waits for the next)
+    if (f.mode !== 'gait' && u > .7) {   // too late in this swing to start it: a planted foot waits for the next; one in the air comes down as a short step
+      if (f.mode === 'plant') { f.w = Math.min(1, f.w + dt * 14); return; }
+      if (f.w > 0) { land(f); return; }
+      if (k.gap < DOWN) { f.lock.copy(k.ball); f.yaw = k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = 0; } return; }
     if (f.mode !== 'gait') {   // (from exactly where the foot is shown: on its spot, or partway into the air)
       const from = V(0, 0, 0), air = f.mode !== 'plant'; let h0 = 0;
       if (!air) from.copy(f.lock); else if (f.w > 0) { from.copy(f.A).add(off('ball', f.Q, f.toe, f.L, v4)); h0 = Math.max(0, from.y - landY(from.x, from.z) - .003); } else from.copy(k.ball);
@@ -11258,8 +11267,8 @@ function jestFeet(J) {
         if (f.mode === 'air') {
           // put down (from where it shows now): when the pose brings it to the ground, or when it rests just above it (a pose
           // that meant the foot to stand on its toe and left it hanging a little short)
-          if (k.gap < DOWN || (k.gap < REST && k.v < .35)) { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = f.w > .01 ? f.yaw + wrap(k.yaw - f.yaw) * (1 - f.w) : k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = Math.max(0, k.gap); }
-          else { f.w = Math.max(0, f.w - dt * Math.min(7, 2.2 / Math.max(.05, k.A.distanceTo(f.hA)))); continue; }   // (back to its pose, never faster than a quick foot)
+          if (k.gap < DOWN || (k.gap < REST && k.v < .35)) { if (f.w > .01) { land(f); f.g0 = Math.max(0, k.gap); } else { f.lock.copy(k.ball); f.yaw = k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = Math.max(0, k.gap); } }
+          else { f.w = Math.max(0, f.w - dt * (o.exact ? 12 : Math.min(7, 2.2 / Math.max(.05, k.A.distanceTo(f.hA))))); continue; }   // (back to its pose, never faster than a quick foot)
         }
         if (f.mode === 'plant') {
           f.w = Math.min(1, f.w + dt * 14); f.since += dt;
@@ -11267,13 +11276,13 @@ function jestFeet(J) {
           if (pivot) f.yaw = k.yaw;
           const far = Math.hypot(k.ball.x - f.lock.x, k.ball.z - f.lock.z), turned = Math.abs(wrap(k.yaw - f.yaw));
           f.L.th.getWorldPosition(v2); onGround(f, f.lock, f.yaw, Math.max(0, Math.min(PMAX, k.p))); f.over = f.A.distanceTo(v2) / s - REACH;   // (how far past its reach)
-          if (o.exact && f.over > .01) { f.mode = 'air'; continue; }   // (the body is being put somewhere exactly, a hop say: the foot leaves the ground with it)
+          if (o.exact && f.over > 0) { f.mode = 'air'; continue; }   // (it lets go just before the leg is stretched straight, so it is never dragged)   // (the body is being put somewhere exactly, a hop say: the foot leaves the ground with it)
           if (!pivot && f.since > .2 && (far > STEP_D || turned > STEP_YAW || f.over > .06) && k.v < .8 && o2.mode === 'plant' && o2.w > .9 && !o.still) {   // (once the pose has settled where it wants the foot)
             f.mode = 'step'; f.from.copy(f.lock); f.fromYaw = f.yaw; const d = Math.min(far, .5); f.step = { u: 0, dur: .17 + d * .4 + Math.min(turned, 1.6) * .14, lift: .035 + d * .1 }; }   // (a bigger turn takes a little longer)
         }
         if (f.mode === 'step') {
           if (k.gap > UP) { f.mode = 'air'; f.lock.copy(f.tball); f.step = null; continue; }   // (the pose lifted it anyway: let it fly)
-          const st = f.step; st.u = Math.min(1, st.u + dt / st.dur); const k0 = st.k0 || 0, e = (smooth(.15, .88, st.u) - k0) / (1 - k0);   // (up first, then across, then down)
+          const st = f.step; st.u = Math.min(1, st.u + dt / st.dur); const k0 = st.k0 || 0, e = Math.min(1, (smooth(.15, .88, st.u) - k0) / (1 - k0));   // (up first, then across, then down)
           if (st.tx == null) { st.tx = k.ball.x; st.tz = k.ball.z; } else if (st.u < .7) { const dx = k.ball.x - st.tx, dz = k.ball.z - st.tz, dl = Math.hypot(dx, dz), mx = 2.5 * dt; if (dl > mx) { st.tx += dx / dl * mx; st.tz += dz / dl * mx; } else { st.tx = k.ball.x; st.tz = k.ball.z; } }   // (where it lands follows the pose gently, and not at all on the way down)
           f.tball.lerpVectors(f.from, v2.set(st.tx, 0, st.tz), e); f.yaw = f.fromYaw + wrap(k.yaw - f.fromYaw) * e; f.w = Math.min(1, f.w + dt * 14);
           if (st.u >= 1) { f.lock.copy(f.tball); f.mode = 'plant'; f.step = null; f.since = 0; f.g0 = Math.max(0, k.gap); }
@@ -11283,8 +11292,9 @@ function jestFeet(J) {
       let drop = 0;
       for (const sx of [1, -1]) { const f = F[sx]; if (f.mode === 'air' && f.w <= 0) continue;
         const k = f.fk, st = f.step || f.gs, at = f.mode === 'step' || f.mode === 'gait' ? f.tball : f.lock, lift = st ? Math.sin(st.u * Math.PI) * st.lift + (st.h0 || 0) * (1 - smooth(0, 1, st.u)) : 0, p = st ? Math.min(LIFT_PMAX, Math.max(.15, k.p)) * Math.sin(st.u * Math.PI) + Math.max(0, Math.min(PMAX, k.p)) * (1 - Math.sin(st.u * Math.PI)) : Math.max(0, Math.min(PMAX, k.p));
+        if (f.mode === 'plant' && f.sh > 0) { f.sh = f.sh < .002 ? 0 : f.sh * (1 - Math.min(1, dt * 16)); }   // (just put down from a little above: it settles)
         if (f.mode === 'air') { f.A.copy(f.hA); f.Q.copy(f.hQ); f.toe = f.hToe; }   // (lifting off: from the foot as it was last held)
-        else { onGround(f, at, f.yaw, p, lift); f.tball.copy(at); f.hA.copy(f.A); f.hQ.copy(f.Q); f.hToe = f.toe; }
+        else { onGround(f, at, f.yaw, p, lift + (f.mode === 'plant' ? f.sh || 0 : 0)); f.tball.copy(at); f.hA.copy(f.A); f.hQ.copy(f.Q); f.hToe = f.toe; }
         if (f.mode === 'air') { const r = 1 - f.w, rv = smooth(0, .5, r), rh = smooth(.25, 1, r), across = Math.hypot(k.A.x - f.A.x, k.A.z - f.A.z);   // (leaving the ground: up first, then across, on a little arc)
           f.A.set(f.A.x + (k.A.x - f.A.x) * rh, f.A.y + (k.A.y - f.A.y) * rv + Math.sin(Math.PI * r) * Math.min(.07, across * .4), f.A.z + (k.A.z - f.A.z) * rh); }
         else f.A.lerpVectors(k.A, v2.copy(f.A), f.w);
