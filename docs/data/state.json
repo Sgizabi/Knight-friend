@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-29T02:30:21+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-11-29T02:30:24+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue counting and noting any new chips or cracks",
+    "thought": "The fire's steady heat feels good while the rain hammers the roof. I could keep counting the stair stones or try a quick sketch. I think I'll stick with stone‑c"
   },
   "needs": {
-    "rest": 70.6,
-    "warmth": 84.5,
-    "inspiration": 69.5,
-    "spirit": 71.7
+    "rest": 74.9,
+    "warmth": 83.6,
+    "inspiration": 70.6,
+    "spirit": 71.2
   },
   "needs_prev": {
     "rest": 70.6,
@@ -111,7 +111,7 @@
     "inspiration": 69.5,
     "spirit": 71.7
   },
-  "needs_at": "2026-11-29T02:30:21+00:00",
+  "needs_at": "2026-11-29T02:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2578,5 +2578,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T02:30:21+00:00"
+  "exported": "2026-11-29T02:30:24+00:00"
 }
