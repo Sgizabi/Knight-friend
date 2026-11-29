@@ -112,8 +112,14 @@ are big and round. Cheeky is pointed: fingers that point, hands on hips, chin do
 
 ## 6. How he walks
 
-- **Strut (default):** light and springy on the balls of the feet, a small rise mid-stride, arms swinging loose,
-  the cap point bobbing behind.
+- **Strut (default):** a show walk, never a stroll. Long strides at an unhurried cadence, each going contact (toe
+  first) -> down -> passing (free knee drawn up, toe pointed) -> up (on the ball of the standing foot, free foot flicked
+  out ahead). Uneven: every other stride rises higher (the skip in it). Hips sway out over the standing foot, chest and
+  chin lead, shoulders swing against the hips, arms loose with the forearm a beat behind and the wrists flopping, a
+  small nod as each foot lands. Friendly bounces; cheeky swaggers (less bounce, more sway, leaning back, chin up). Now
+  and then a prance: one stride grander, knee right up, one arm flung up and out. It sets off by turning to face the way
+  first, then gets going over its first stride; a foot passing the other leg bows out to its own side (round the front
+  if it set off crossed).
 - **Sneak:** a big, theatrical tiptoe. Knees high, body a little forward, hands up and clear of the chest with the
   wrists hanging limp, each step placed and held. It's a comic sneak, not a stealthy one.
 - **Hostile walk:** flat-footed, even, quiet. No bounce, bells silent.
@@ -190,13 +196,16 @@ rework). It doesn't ship at a 7.
 - also: the aside (hand at the corner of the grin, palm in), "who, me?" (fingertip to its own chest), the duck
   (palms on the hood), the spin wind-up (fists crossed in front of the chest)
 
-**Rebuilt 2026-11-29, waiting for the keeper:** shrug (shoulders really drawn up, neck sunk, elbows in, forearms out,
+**Rebuilt 2026-11-29, waiting for the keeper:** strut (above) and lounge (one continuous move: feet held where they
+stand, sinks into a crouch over them with hands to its knees, left hand back onto the grass, hips down behind its feet,
+then the left foot slides out along the ground heel down; up again the same way backwards, a push off the grass, that
+hand to its knee as it rises); shrug (shoulders really drawn up, neck sunk, elbows in, forearms out,
 palms up, head on one side), spotlight (the presenting gesture above, with the wrist roll)
 
 **Review against this book** (may be fine, may not; graded during the full review):
-- trick, spin, bow, jingle, flower, marionette, backflip, handstand, copy, wallsit, lounge, lean, tilt, who-me,
+- trick, spin, bow, jingle, flower, marionette, backflip, handstand, copy, wallsit, lean, tilt, who-me,
   comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile
-- walk, strut, turning on the spot
+- turning on the spot
 
 ## 12. Honest limits
 

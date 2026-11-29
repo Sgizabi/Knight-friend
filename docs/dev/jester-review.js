@@ -10,6 +10,7 @@
 //   R.sheet('peek', [.3, 1.0, 2.0])       -> a picture over the page: at each time front, three-quarter, both hands, head
 //   R.strip('cartwheel', 0, 3.6, 10)      -> a picture: frames across the act, and a last frame with motion trails
 //   R.hide()                              -> take the picture away
+//   R.check('walk'), R.strip('walk', 0, 3, 10) -> its walk (5 m along +x), like an act
 //   R.idle('chin'); R.now()               -> a held pose: wait for that idle, then what clips in this one frame
 //   views: front, 3/4, side, back, far, L hand, R hand, head, feet, bust (chest up, close), bust front, bust side, bust back
 //   (the check also flags SALUTE-LIKE ARM: nearly straight, raised forward above level, palm down)
@@ -41,8 +42,10 @@ function stage(o = {}) {
 }
 const restoreCam = () => K().view(...STAGE.cam);
 const frame = () => { K().advance(DT, DT); };
-function begin(name) { const st = jest().st; st.trig = name; frame(); return st.act?.name === name ? st.act : null; }
-const running = (a) => jest().st.act === a;
+// ('walk' is not an act: it walks 5 m along +x from the stage, so the walk can be checked like one)
+const WALK = { dur: 7, walk: true };
+function begin(name) { const st = jest().st; if (name === 'walk') { st.target = [st.x + 5, st.z, 1.15]; frame(); return WALK; } st.trig = name; frame(); return st.act?.name === name ? st.act : null; }
+const running = (a) => a === WALK ? !!jest().st.target : jest().st.act === a;
 
 // ---- the body's volumes and points, in the world, this frame
 const _m = new Map();
