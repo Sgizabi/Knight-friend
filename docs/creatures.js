@@ -6672,7 +6672,7 @@ const BEASTS = {
       // a walk of a few legs (route: [[x, z], ...]); true once it has arrived
       const route = a => { if (st.target) return false; if (a.route?.length) { const [x, z] = a.route.shift(); st.target = [x, z, a.pace || 1.2]; return false; } return true; };
       // ---- the acts. Each: how long (dur), when it may come by itself (kind: show, rest, gag, act, react), how it begins and its poses
-      let look, hp, swing, wantYaw, marWant, maskTilt, flip, open, gOpen, gShow, frozen, droop, twist, shrugK, hipsSnap;
+      let look, hp, swing, wantYaw, marWant, maskTilt, flip, open, gOpen, gShow, frozen, droop, twist, shrugK, hipsSnap, ownFeet;
       const ACTS = {
         // a spin: it winds up (arms wrapped across), spins twice with its arms flung out throwing sparks, and stops dead in a ta-da
         spin: { dur: 2.7, kind: 'show', pose(a, at) { const b = beat(at, [0, .32, 1.25, 2.15]);
@@ -6728,7 +6728,7 @@ const BEASTS = {
             if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) { a.dir = a.dir.map(v => -v); if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) return false; } },
           pose(a, at) { if (at < .25) { W('chest', .15); arm(1, -2.6, .3, -.1); arm(-1, -2.6, .3, -.1); HPw.y = H - .05; hp[1] = hp[-1] = 'open'; return; }
             if (at > 2.65) { tada(); return; }
-            const u = smooth(.25, 2.6, at), dx = a.dir[0], dz = a.dir[1]; st.x = a.from[0] + dx * 3.6 * u; st.z = a.from[1] + dz * 3.6 * u; const side = Math.sign(dx * Math.cos(st.yaw) - dz * Math.sin(st.yaw)) || 1;
+            ownFeet = true; const u = smooth(.25, 2.6, at), dx = a.dir[0], dz = a.dir[1]; st.x = a.from[0] + dx * 3.6 * u; st.z = a.from[1] + dz * 3.6 * u; const side = Math.sign(dx * Math.cos(st.yaw) - dz * Math.sin(st.yaw)) || 1;
             pv.rotation.z = -side * u * Math.PI * 4; arm(1, 0, 2.75, 0); arm(-1, 0, 2.75, 0); leg(1, 0, .05, .6, 0, .55); leg(-1, 0, .05, .6, 0, -.55); hp[1] = hp[-1] = 'spread'; swing = .9; HPw.y = H; hipsSnap = true; wantYaw = st.yaw; } },
         // a backflip: it crouches, swings its arms up, springs, tucks in the air, lands soft and throws its arms up
         backflip: { dur: 3.3, kind: 'show', pose(a, at) { const b = beat(at, [0, .45, .58, 1.28, 1.55, 2.6]);
@@ -6800,7 +6800,7 @@ const BEASTS = {
             const u = at - a.arr, end = a.len + 1.2, seatY = (WALL.top + .075 - landY(a.x, WALL.seat)) / J.SC; wantYaw = 0;
             if (u < .5) { W('chest', .05); return; }
             if (u < .8) { HPw.y = H - .16; leg(1, -.5, .9, -.2); leg(-1, -.5, .9, -.2); arm(1, .6, .2, -.2); arm(-1, .6, .2, -.2); W('chest', .3); return; }
-            if (u < 1.2) { const k = smooth(.8, 1.2, u); st.z = 5.3 + (WALL.seat - 5.3) * k; HPw.set(0, H - .16 + (seatY - H + .16) * k + Math.sin(k * Math.PI) * .3, -.03 * k); hipsSnap = true; leg(1, -1.3, 1.5, .4); leg(-1, -1.3, 1.5, .4); arm(1, -.6, .3, -.3); arm(-1, -.6, .3, -.3); return; }
+            if (u < 1.2) { const k = smooth(.8, 1.2, u); a.z0 ??= st.z; st.z = a.z0 + (WALL.seat - a.z0) * k; HPw.set(0, H - .16 + (seatY - H + .16) * k + Math.sin(k * Math.PI) * .3, -.03 * k); hipsSnap = true; leg(1, -1.3, 1.5, .4); leg(-1, -1.3, 1.5, .4); arm(1, -.6, .3, -.3); arm(-1, -.6, .3, -.3); return; }
             if (u > end) { const k = smooth(end, end + .45, u); st.z = WALL.seat + (5.35 - WALL.seat) * k; HPw.set(0, seatY + (H - .2 - seatY) * k + Math.sin(k * Math.PI) * .12, -.03 * (1 - k)); hipsSnap = u < end + .45;
               if (u > end + .45) { HPw.y = H - .2; leg(1, -.6, 1, -.25); leg(-1, -.6, 1, -.25); W('chest', .3); } else { leg(1, -.4, .3, .5); leg(-1, -.4, .3, .5); } arm(1, -.4, .5, -.2); arm(-1, -.4, .5, -.2); return; }
             st.z = WALL.seat; HPw.set(0, seatY, -.03); hipsSnap = true;
@@ -6816,8 +6816,8 @@ const BEASTS = {
         lounge: { dur: 40, kind: 'rest', begin(a) { a.len = LIVE ? 40 + Math.random() * 40 : 20; a.dur = a.len + 2.4; },
           pose(a, at, t) { const b = beat(at, [0, .45, 1.0, a.len + .9, a.len + 1.5]), Y = .17;
             if (b === 0) { HPw.y = H - .4; leg(1, -1.3, 1.9, -.4); leg(-1, -1.2, 1.7, -.3); W('chest', .45); reachL(-1, [-.22, .25, -.05]); hp[-1] = 'open'; return; }
-            if (b === 1) { HPw.set(0, Y + .1, -.05); W('hips', -.2); leg(1, -1.6, 2.1, -.3); leg(-1, -1.3, .7, .2); W('chest', .1); reachL(-1, [-.24, .04, -.22], [.3, -.3, -.8]); hp[-1] = 'open'; return; }
-            if (b === 2) { HPw.set(0, Y, -.06); hipsSnap = false; W('hips', -.38, .12, 0);
+            if (b === 1) { FEET.free(); HPw.set(0, Y + .1, -.05); W('hips', -.2); leg(1, -1.6, 2.1, -.3); leg(-1, -1.3, .7, .2); W('chest', .1); reachL(-1, [-.24, .04, -.22], [.3, -.3, -.8]); hp[-1] = 'open'; return; }
+            if (b === 2) { FEET.free(); HPw.set(0, Y, -.06); hipsSnap = false; W('hips', -.38, .12, 0);
               leg(1, -1.95, 2.25, -.15, 0, .16); leg(-1, -1.2, .06, .25 + (Math.floor(t * 2.2) % 2 && (at % 9) > 5 ? .35 : 0), 0, -.04);
               W('chest', .02, -.1, 0); reachL(-1, [-.27, .03, -.3], [.3, -.2, -.9]); hp[-1] = 'open';
               J.legs[0].kn.updateMatrixWorld(true); const kp = LOCAL(J.legs[0].kn.localToWorld(tmp.set(0, .05, .05)), tmp); reachL(1, [kp.x - .02, kp.y + .03, kp.z + .14]); hp[1] = 'relaxed'; droop[1] = .9;
@@ -6829,7 +6829,7 @@ const BEASTS = {
             a.x = x; a.route = [[x, 6.15]]; a.len = LIVE ? 35 + Math.random() * 35 : 18; },
           pose(a, at, t) { if (!a.arr) { if (!route(a)) return; a.arr = at; a.dur = at + a.len + 2; }
             const u = at - a.arr, Z = WALL.face + .17; wantYaw = 0;
-            if (u < 1.3) { const k = smooth(.2, 1.2, u); st.z = 6.15 + (Z - 6.15) * k; if (u > .2 && u < 1.2) { st.ph += .016 * 9; walkPose(-st.ph, .35); } return; }
+            if (u < 1.3) { const k = smooth(.2, 1.2, u); a.z0 ??= st.z; st.z = a.z0 + (Z - a.z0) * k; if (u > .2 && u < 1.2) { st.ph += .016 * 9; walkPose(-st.ph, .35); } return; }
             if (u > a.len + 1.3) { const k = smooth(a.len + 1.3, a.len + 2, u); st.z = Z + (6.0 - Z) * k; return; }
             st.z = Z; HPw.set(0, H - .13, -.02);
             leg(1, -.36, .1, .12, 0, -.13); leg(-1, -.28, .08, .1, 0, .02);
@@ -6956,7 +6956,7 @@ const BEASTS = {
       function sneakPose(a, at, len, dt) {
         // each step: the trailing foot comes up off its toe, knee high (held: the joke), reaches forward and sets its toe down
         // ahead; then the weight goes forward over it (only now does the body travel), and the other foot is left trailing
-        const P_ = 1.25, n = Math.floor(at / P_), u = (at % P_) / P_, sx = n % 2 ? 1 : -1, o = -sx;
+        const P_ = 1.25, n = Math.floor(at / P_), u = (at % P_) / P_, sx = n % 2 ? 1 : -1, o = -sx; ownFeet = true;
         const lift = u < .28 ? smooth(0, .28, u) : u < .5 ? 1 : 1 - smooth(.5, .72, u), reach = smooth(.5, .72, u), shift = smooth(.72, .95, u), BACK = .33, AHEAD = -.36;
         if (u < .5) leg(sx, BACK + (-1.25 - BACK) * lift, .15 + 1.6 * lift, .78 + .07 * lift, -.8 + .6 * lift, sx * .07);
         else leg(sx, -1.25 + (AHEAD + 1.25) * reach + (-.05 - AHEAD) * shift, 1.75 - 1.6 * reach, .85 - .2 * reach + .13 * shift, -.2 - .6 * shift, sx * .07);
@@ -7175,11 +7175,16 @@ const BEASTS = {
           if (d < .04) st.target = null; else { const v = Math.min(st.target[2], .4 + d * 2.5), s = Math.min(d, v * dt); st.x += dx / d * s; st.z += dz / d * s; walking = true; speed = v; st.headYaw = Math.atan2(dx, dz); st.dir = [dx / d, dz / d]; } }
         wantYaw = walking ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
         // ---- the base pose, then the act on top
-        aim[1] = aim[-1] = null; LIMB.begin(); FEET.begin(); look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false;
+        aim[1] = aim[-1] = null; LIMB.begin(); FEET.begin(); look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false; ownFeet = false;
         pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
         if (walking) { st.ph += speed * dt / .58 * Math.PI; walkPose(st.ph, Math.min(1, speed / .9)); FEET.walk(st.ph, .58, st.dir, .05 + .06 * Math.min(1, speed / .9)); } else stand(t, hos);
         if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); FEET.walk(st.ph, 0, [0, 0], .05); } }   // (far round: it steps round to face you)
-        if (a) { ACTS[a.name].pose(a, at, t, dt); if (a.yaw != null && !frozen) wantYaw = a.yaw; }
+        const bx = st.x, bz = st.z;
+        if (a) { ACTS[a.name].pose(a, at, t, dt); if (a.yaw != null && !frozen) wantYaw = a.yaw;
+          // far round in the middle of an act: its feet step it round (the act keeps the rest of the body)
+          if (!walking && !frozen && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; FEET.walk(st.ph, 0, [0, 0], .05); } }
+          // an act that moves it along the ground (backing up to the wall, say) gets real steps for it, short ones
+          const md = Math.hypot(st.x - bx, st.z - bz); if (!walking && md > 1e-4 && !hipsSnap && !ownFeet && !frozen) { st.ph += md / .4 * Math.PI; FEET.walk(st.ph, .4, [(st.x - bx) / md, (st.z - bz) / md], .05); } }
         if (shrugK > 0) { for (const sx of [1, -1]) { arm(sx, -.35 * shrugK, .42 * shrugK + .1, -1.45 * shrugK); hp[sx] = 'open'; twist[sx] = -sx * 1.4 * shrugK; } W('head', -.05, 0, .32 * shrugK); W('chest', -.06 * shrugK); }
         if (!a || a.name !== 'spotlight') beam.visible = pool.visible = poolW.visible = dust.visible = false;
         if (!a || a.name !== 'juggle') balls.forEach(b => b.visible = false);
@@ -7202,7 +7207,7 @@ const BEASTS = {
           else if (look === 'puppet') { g.updateMatrixWorld(true); lookW(mar.grp.getWorldPosition(tmp2).add(V(0, .45, 0)), .8); }
         }
         // turning (slow when hostile; a jerk round when frozen is not allowed: it holds); the body sits on the ground where it stands
-        if (!frozen) { let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); st.yaw += e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : 5.5)); }
+        if (!frozen) { let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); const turn = e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : 5.5)); st.yaw += Math.max(-dt * (walking ? 6.5 : 4.5), Math.min(dt * (walking ? 6.5 : 4.5), turn)); }   // (standing, never faster than its feet can step it round)
         g.position.set(st.x, landY(st.x, st.z), st.z); g.rotation.y = st.yaw;
         // the hips spring to where they want to be (or are put there exactly, mid-flip)
         if (!frozen) { if (hipsSnap) { HP.copy(HPw); HPv.set(0, 0, 0); } else { const w = 24, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
@@ -7231,7 +7236,7 @@ const BEASTS = {
         arms[1].gl.h.rotation.y = idling && st.idleKind === 'twirl' ? Math.sin(t * 3.1) * 1.3 : 0;                       // a lazy twirl of the wrist
         // the bells swing with every move; when it turns hostile they stop dead, mid-swing
         if (hush < .5) { const amp = frozen ? .02 : swing; bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
-        if (!frozen) { R.step(dt); FEET.solve(dt); LIMB.solve(dt); }
+        if (!frozen) { R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); }
         cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
         // its words, over its head on your screen; the flash
@@ -11149,7 +11154,7 @@ function jestLimbs(J) {
 const FOOT_AT = { heel: [0, -.045, 0], instep: [0, -.04, .09], ball: [0, -.012, .05], tip: [0, .02, .16] };   // (heel and instep in the ankle's frame, the ball and the curled tip in the toe's)
 function jestFeet(J) {
   const LT = Math.hypot(.48, .012), LS = Math.hypot(.45, .012), REACH = LT + LS;
-  const STEP_D = .17, STEP_YAW = .45, DOWN = .022, UP = .05, REST = .07, PMAX = 1.05, LIFT_PMAX = .55;   // (metres in the world; radians)
+  const STEP_D = .17, STEP_YAW = .45, DOWN = .022, UP = .05, REST = .07, PMAX = 1.4, LIFT_PMAX = .55;   // (metres in the world; radians)
   const Mi = new T.Matrix4(), q1 = new T.Quaternion(), q2 = new T.Quaternion(), qH = new T.Quaternion(), qT = new T.Quaternion(), e1 = new T.Euler(0, 0, 0, 'YXZ'), basis = new T.Matrix4();
   const v1 = V(0, 0, 0), v2 = V(0, 0, 0), v3 = V(0, 0, 0), v4 = V(0, 0, 0), v5 = V(0, 0, 0), v6 = V(0, 0, 0), X = V(1, 0, 0), Z = V(0, 0, 1), gPrev = V(0, 0, 0);
   const F = {};
@@ -11180,15 +11185,20 @@ function jestFeet(J) {
     const L = f.L; J.hips.updateMatrixWorld(true); Mi.copy(J.hips.matrixWorld).invert(); J.hips.getWorldQuaternion(qH);
     const want = v1.copy(A).applyMatrix4(Mi), tgt = (f._t ??= V(0, 0, 0)).copy(want);
     for (let it = 0; it < 2; it++) {
-      const d = v2.copy(tgt).sub(L.th.position), c = Math.min(Math.max(d.length(), .2), REACH - .0005), dir = d.normalize();
+      const d = v2.copy(tgt).sub(L.th.position), c = Math.min(Math.max(d.length(), Math.abs(LT - LS) + .02), REACH - .0005), dir = d.normalize();   // (folded right up, sitting, it still reaches)
       const ang = Math.acos(Math.min(1, Math.max(-1, (LT * LT + c * c - LS * LS) / (2 * LT * c))));
-      const pole = v3.copy(Z).applyQuaternion(f.fk.th), axis = v4.crossVectors(dir, pole);
+      // the knee's way: toward where the posed knee is, off the line from hip to foot (with the posed thigh's front, and the
+      // way the knee pointed a frame ago, to settle it when the posed leg is straight along that line)
+      const pole = v3.set(0, -.48, .012).applyQuaternion(f.fk.th); pole.addScaledVector(dir, -pole.dot(dir));
+      v4.copy(Z).applyQuaternion(f.fk.th); v4.addScaledVector(dir, -v4.dot(dir)); pole.addScaledVector(v4, .15);
+      if (f.pz) pole.addScaledVector(f.pz, .08); if (pole.lengthSq() < 1e-8) pole.set(0, 0, 1); pole.normalize();
+      const axis = v4.crossVectors(dir, pole);
       if (axis.lengthSq() < 1e-8) axis.set(1, 0, 0); axis.normalize();
       const u = v5.copy(dir).applyAxisAngle(axis, ang);                                          // the thigh (hip to knee)
       const sh = v6.copy(L.th.position).addScaledVector(u, LT); sh.subVectors(tgt, sh).normalize(); // the shin
       const bend = Math.acos(Math.min(1, Math.max(-1, u.dot(sh))));
-      const bz = v4.copy(sh).addScaledVector(u, -u.dot(sh)).negate();                            // (the knee's forward: away from where the shin folds)
-      if (bz.lengthSq() < 1e-6) bz.copy(pole).addScaledVector(u, -u.dot(pole)); bz.normalize();
+      const bz = v4.copy(pole).addScaledVector(u, -u.dot(pole));                                // (the knee's forward: toward the pole, so a straight leg never flips)
+      if (bz.lengthSq() < 1e-6) bz.copy(sh).addScaledVector(u, -u.dot(sh)).negate(); bz.normalize(); (f.pz ??= V(0, 0, 1)).copy(bz);
       const by = v6.copy(u).negate(), bx = v3.crossVectors(by, bz);
       basis.makeBasis(bx, by, bz); L.th.quaternion.setFromRotationMatrix(basis);
       L.kn.quaternion.setFromAxisAngle(X, bend);
@@ -11211,11 +11221,16 @@ function jestFeet(J) {
       f.mode = 'plant'; f.since = 0; f.g0 = 0; f.w = Math.min(1, f.w + dt * 14); f.step = null; return;
     }
     const u = (q - .06) / (Math.PI - .12);
-    if (f.mode !== 'gait') { f.gs = { u0: Math.min(u, .9), from: V(0, 0, 0).copy(f.mode === 'plant' ? f.lock : f.w > 0 ? f.tball : k.ball), yaw0: f.mode === 'plant' ? f.yaw : k.yaw, yaw1: 0, u: 0, lift: gait.lift }; f.mode = 'gait'; f.step = null; }
+    if (f.mode !== 'gait' && u > .7) { if (f.mode !== 'plant') { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = 0; } f.w = Math.min(1, f.w + dt * 14); return; }   // (too late in this swing to start it: it waits for the next)
+    if (f.mode !== 'gait') {   // (from exactly where the foot is shown: on its spot, or partway into the air)
+      const from = V(0, 0, 0), air = f.mode !== 'plant'; let h0 = 0;
+      if (!air) from.copy(f.lock); else if (f.w > 0) { from.copy(f.A).add(off('ball', f.Q, f.toe, f.L, v4)); h0 = Math.max(0, from.y - landY(from.x, from.z) - .003); } else from.copy(k.ball);
+      f.gs = { u0: u, from, h0, yaw0: f.mode === 'plant' ? f.yaw : k.yaw, yaw1: 0, u: 0, lift: gait.lift }; f.mode = 'gait'; f.step = null; if (air && f.w > 0) f.w = 1; }
     const G_ = f.gs, r = Math.min(1, (u - G_.u0) / (1 - G_.u0)), e = smooth(.12, .9, r);   // (up first, then across, then down)
     const yaw = J.g.rotation.y, gx = J.g.position.x, gz = J.g.position.z, ahead = (1 - u) * gait.half + gait.half * .5;   // (where the hips will be when it lands, then half a stride on)
     const d = gait.dir, tx = gx + d[0] * ahead + Math.cos(yaw) * sx * .095, tz = gz + d[1] * ahead - Math.sin(yaw) * sx * .095;
-    f.tball.set(G_.from.x + (tx - G_.from.x) * e, 0, G_.from.z + (tz - G_.from.z) * e);
+    if (G_.tx == null) { G_.tx = tx; G_.tz = tz; } else { const dx = tx - G_.tx, dz = tz - G_.tz, dl = Math.hypot(dx, dz), mx = 2.5 * dt; if (dl > mx) { G_.tx += dx / dl * mx; G_.tz += dz / dl * mx; } else { G_.tx = tx; G_.tz = tz; } }   // (a turn in its path moves where it lands smoothly)
+    f.tball.set(G_.from.x + (G_.tx - G_.from.x) * e, 0, G_.from.z + (G_.tz - G_.from.z) * e);
     G_.yaw1 = yaw; f.yaw = G_.yaw0 + wrap(yaw - G_.yaw0) * e; G_.u = r; f.w = Math.min(1, f.w + dt * 14);
   }
   const Fx = {
@@ -11243,7 +11258,7 @@ function jestFeet(J) {
         if (f.mode === 'air') {
           // put down (from where it shows now): when the pose brings it to the ground, or when it rests just above it (a pose
           // that meant the foot to stand on its toe and left it hanging a little short)
-          if (k.gap < DOWN || (k.gap < REST && k.v < .35)) { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = f.w > .01 ? f.yaw + wrap(k.yaw - f.yaw) * (1 - f.w) : k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = Math.max(0, k.gap); if (k.gap < k.v * dt * 1.5 && f.w < .01) f.w = .5; }   // (coming down at speed: it lands on the spot almost at once)
+          if (k.gap < DOWN || (k.gap < REST && k.v < .35)) { f.lock.lerpVectors(k.ball, f.tball, f.w); f.yaw = f.w > .01 ? f.yaw + wrap(k.yaw - f.yaw) * (1 - f.w) : k.yaw; f.mode = 'plant'; f.since = 0; f.g0 = Math.max(0, k.gap); }
           else { f.w = Math.max(0, f.w - dt * Math.min(7, 2.2 / Math.max(.05, k.A.distanceTo(f.hA)))); continue; }   // (back to its pose, never faster than a quick foot)
         }
         if (f.mode === 'plant') {
@@ -11252,32 +11267,38 @@ function jestFeet(J) {
           if (pivot) f.yaw = k.yaw;
           const far = Math.hypot(k.ball.x - f.lock.x, k.ball.z - f.lock.z), turned = Math.abs(wrap(k.yaw - f.yaw));
           f.L.th.getWorldPosition(v2); onGround(f, f.lock, f.yaw, Math.max(0, Math.min(PMAX, k.p))); f.over = f.A.distanceTo(v2) / s - REACH;   // (how far past its reach)
+          if (o.exact && f.over > .01) { f.mode = 'air'; continue; }   // (the body is being put somewhere exactly, a hop say: the foot leaves the ground with it)
           if (!pivot && f.since > .2 && (far > STEP_D || turned > STEP_YAW || f.over > .06) && k.v < .8 && o2.mode === 'plant' && o2.w > .9 && !o.still) {   // (once the pose has settled where it wants the foot)
             f.mode = 'step'; f.from.copy(f.lock); f.fromYaw = f.yaw; const d = Math.min(far, .5); f.step = { u: 0, dur: .17 + d * .4 + Math.min(turned, 1.6) * .14, lift: .035 + d * .1 }; }   // (a bigger turn takes a little longer)
         }
         if (f.mode === 'step') {
           if (k.gap > UP) { f.mode = 'air'; f.lock.copy(f.tball); f.step = null; continue; }   // (the pose lifted it anyway: let it fly)
           const st = f.step; st.u = Math.min(1, st.u + dt / st.dur); const k0 = st.k0 || 0, e = (smooth(.15, .88, st.u) - k0) / (1 - k0);   // (up first, then across, then down)
-          f.tball.lerpVectors(f.from, v2.set(k.ball.x, 0, k.ball.z), e); f.yaw = f.fromYaw + wrap(k.yaw - f.fromYaw) * e; f.w = Math.min(1, f.w + dt * 14);
+          if (st.tx == null) { st.tx = k.ball.x; st.tz = k.ball.z; } else if (st.u < .7) { const dx = k.ball.x - st.tx, dz = k.ball.z - st.tz, dl = Math.hypot(dx, dz), mx = 2.5 * dt; if (dl > mx) { st.tx += dx / dl * mx; st.tz += dz / dl * mx; } else { st.tx = k.ball.x; st.tz = k.ball.z; } }   // (where it lands follows the pose gently, and not at all on the way down)
+          f.tball.lerpVectors(f.from, v2.set(st.tx, 0, st.tz), e); f.yaw = f.fromYaw + wrap(k.yaw - f.fromYaw) * e; f.w = Math.min(1, f.w + dt * 14);
           if (st.u >= 1) { f.lock.copy(f.tball); f.mode = 'plant'; f.step = null; f.since = 0; f.g0 = Math.max(0, k.gap); }
         }
       }
       // the hips sink if a planted leg can't reach its foot (never more than a little: past that the foot steps)
       let drop = 0;
       for (const sx of [1, -1]) { const f = F[sx]; if (f.mode === 'air' && f.w <= 0) continue;
-        const k = f.fk, st = f.step || f.gs, at = f.mode === 'step' || f.mode === 'gait' ? f.tball : f.lock, lift = st ? Math.sin(st.u * Math.PI) * st.lift : 0, p = st ? Math.min(LIFT_PMAX, Math.max(.15, k.p)) * Math.sin(st.u * Math.PI) + Math.max(0, Math.min(PMAX, k.p)) * (1 - Math.sin(st.u * Math.PI)) : Math.max(0, Math.min(PMAX, k.p));
+        const k = f.fk, st = f.step || f.gs, at = f.mode === 'step' || f.mode === 'gait' ? f.tball : f.lock, lift = st ? Math.sin(st.u * Math.PI) * st.lift + (st.h0 || 0) * (1 - smooth(0, 1, st.u)) : 0, p = st ? Math.min(LIFT_PMAX, Math.max(.15, k.p)) * Math.sin(st.u * Math.PI) + Math.max(0, Math.min(PMAX, k.p)) * (1 - Math.sin(st.u * Math.PI)) : Math.max(0, Math.min(PMAX, k.p));
         if (f.mode === 'air') { f.A.copy(f.hA); f.Q.copy(f.hQ); f.toe = f.hToe; }   // (lifting off: from the foot as it was last held)
         else { onGround(f, at, f.yaw, p, lift); f.tball.copy(at); f.hA.copy(f.A); f.hQ.copy(f.Q); f.hToe = f.toe; }
-        f.A.lerpVectors(k.A, v2.copy(f.A), f.w); f.Q.slerpQuaternions(k.Q, q2.copy(f.Q), f.w); f.toe = k.toe + (f.toe - k.toe) * f.w;
+        if (f.mode === 'air') { const r = 1 - f.w, rv = smooth(0, .5, r), rh = smooth(.25, 1, r), across = Math.hypot(k.A.x - f.A.x, k.A.z - f.A.z);   // (leaving the ground: up first, then across, on a little arc)
+          f.A.set(f.A.x + (k.A.x - f.A.x) * rh, f.A.y + (k.A.y - f.A.y) * rv + Math.sin(Math.PI * r) * Math.min(.07, across * .4), f.A.z + (k.A.z - f.A.z) * rh); }
+        else f.A.lerpVectors(k.A, v2.copy(f.A), f.w);
+        f.Q.slerpQuaternions(k.Q, q2.copy(f.Q), f.w); f.toe = k.toe + (f.toe - k.toe) * f.w;
+        if (f.mode !== 'air') { const bb = off('ball', f.Q, f.toe, f.L, v4); f.A.x = at.x - bb.x; f.A.z = at.z - bb.z; }   // (on the ground, its ball is on its spot from the first frame; the rest of the foot settles)
         { let lo = 1e9; for (const n of ['heel', 'instep', 'ball', 'tip']) { const w = v5.copy(f.A).add(off(n, f.Q, f.toe, f.L, v4)); lo = Math.min(lo, w.y - landY(w.x, w.z)); }
           if (lo < .002) f.A.y += .002 - lo; }   // (half put down, half posed: never under the ground)
         f.L.th.getWorldPosition(v3); drop = Math.max(drop, (f.A.distanceTo(v3) / s - (REACH - .002)) * f.w); }
-      { const want = Math.min(Math.max(0, drop * 1.02), .2), n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, w = 26;   // (eased, so a foot coming down never jerks the body)
+      { const want = o.exact ? 0 : Math.min(Math.max(0, drop * 1.02), .2), n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, w = 26;   // (eased, so a foot coming down never jerks the body)
         for (let i = 0; i < n; i++) { Dv += (w * w * (want - D) - 2 * w * Dv) * h; D += Dv * h; } }
       if (D > 1e-4) { J.hips.position.y -= D; J.hips.updateMatrixWorld(true); }
       for (const sx of [1, -1]) { const f = F[sx], k = f.fk;
         if (f.mode !== 'air' || f.w > 0) solveLeg(f, f.A, f.Q, f.toe);
-        else if (D > 1e-4) solveLeg(f, k.A, k.Q, k.toe); }   // (a foot in the air stays where its pose has it, even when the hips sink)
+        else if (D > 1e-4 || k.gap < 0) { if (k.gap < 0) k.A.y += .002 - k.gap; solveLeg(f, k.A, k.Q, k.toe); } }   // (a foot in the air stays where its pose has it, even when the hips sink; a free one never goes under the ground)
       J.g.updateMatrixWorld(true);
     },
   };
