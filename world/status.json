@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-29T02:39:30+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-11-29T02:40:33+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue counting the stones on the broken stair and record any new chips or cracks",
-  "thought": "The fire's steady glow keeps the damp wood from getting worse, and the stair still has a few hidden chips. I’ll keep checking each stone."
+  "note": "",
+  "thought": ""
 }
