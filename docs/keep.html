@@ -469,6 +469,7 @@ function roadDist(x, z) {
   return best;
 }
 const LAKE = [27, 23], LAKE_LEVEL = -.35;
+let landTrees = [];   // [x, z, size, turn, shade] of every tree on the land (buildLand)
 function landHeight(x, z) {
   const kx = (x + 6) / 27, kz = z / 19, d = Math.sqrt(kx * kx + kz * kz);
   const rise = smoothstep(1, 2.1, d);                                          // flat ground around the keep, then rising
@@ -533,6 +534,7 @@ function buildLand() {
     if (forest && x > -40 + hash(Math.round(z), 3, 1) * 10) continue;   // a ragged edge
     if (ok(x, z)) spots.push([x, z, .8 + rnd() * .9, rnd() * 6.28, rnd()]);
   }
+  landTrees = spots;
   const trunkGeo = new THREE.CylinderGeometry(.12, .2, 1.4, 5); trunkGeo.translate(0, .7, 0);
   const crownGeo = facet(new THREE.ConeGeometry(.95, 2.8, 6), .08, 5); crownGeo.translate(0, 2.8, 0);
   const crown2 = facet(new THREE.ConeGeometry(.7, 2.0, 6), .06, 6); crown2.translate(0, 3.9, 0);
@@ -3000,7 +3002,99 @@ function circusWanted() {
   return !!slot && h >= slot[0] && h < slot[1];
 }
 
-let teaseG = null, teaseNext = 0, circusK = 0, circusForce = null, teaseLastDay = -1;
+
+// bunting: someone is stringing pennants between two trees at the forest edge, a few more each day,
+// hung from one end as if they get round to it now and then. It flutters harder in the wind.
+function buntTrees() {   // two trees at the edge, 5-8 m apart, side by side as seen from the keep, nothing between
+  const edge = landTrees.filter(([x, z]) => x > -50 && x < -32 && z > -12 && z < 20);
+  let best = null;
+  for (const a of edge) for (const b of edge) {
+    const dx = b[0] - a[0], dz = b[1] - a[1], d = Math.hypot(dx, dz);
+    if (dz <= 0 || d < 4.5 || d > 8.5 || Math.abs(dx) > Math.abs(dz)) continue;
+    if (edge.some(c => c !== a && c !== b && Math.abs((c[0] - a[0]) * dz - (c[1] - a[1]) * dx) / d < 1.1 && ((c[0] - a[0]) * dx + (c[1] - a[1]) * dz) / d > 0 && ((c[0] - a[0]) * dx + (c[1] - a[1]) * dz) / d < d)) continue;
+    const score = Math.hypot((a[0] + b[0]) / 2 + 36, (a[1] + b[1]) / 2 - 3);
+    if (!best || score < best[2]) best = [a, b, score];
+  }
+  return best || [];
+}
+function buildBunting(day) {
+  const [A, B] = buntTrees(); if (!A) return null;
+  const end = (T, O) => { const d = new THREE.Vector2(O[0] - T[0], O[1] - T[1]).normalize().multiplyScalar(.17 * T[2]);
+    return new THREE.Vector3(T[0] + d.x, landHeight(T[0], T[1]) - .1 + 1.3 * T[2], T[1] + d.y); };
+  const pa = end(A, B), pb = end(B, A), len = pa.distanceTo(pb), sag = .3 + .05 * len;
+  const at = u => pa.clone().lerp(pb, u).add(new THREE.Vector3(0, -sag * 4 * u * (1 - u), 0));
+  const G = new THREE.Group(), pts = Array.from({ length: 17 }, (_, i) => at(i / 16));
+  G.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, .007, 3), new THREE.MeshStandardMaterial({ color: '#d9ccb0', roughness: .9 })));
+  for (const [T, P] of [[A, pa], [B, pb]]) part(G, new THREE.TorusGeometry(.165 * T[2] + .012, .012, 3, 9), M.woodD, [T[0], P.y, T[1]], { rot: [Math.PI / 2, 0, 0], cast: false, jitter: 0 });   // (the tie round each trunk)
+  const slots = Math.floor(len / .3) - 1, n = Math.min(slots, 3 + 3 * day);
+  const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-.085, 0, 0, .085, 0, 0, .004, -.21, 0], 3)); tri.computeVertexNormals();
+  const flags = new THREE.InstancedMesh(tri, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .9, flatShading: true, emissive: '#221a12' }), n);
+  const cols = ['#d19634', '#2f8a8c', '#f4efe2', '#b8402e'], r = rand(77);
+  const F = [];
+  for (let i = 0; i < n; i++) {
+    const u = (i + 1) / (slots + 1), p = at(u), q = at(Math.min(1, u + .01)).sub(at(Math.max(0, u - .01)));
+    F.push({ p, yaw: Math.atan2(-q.z, q.x), tilt: Math.atan2(q.y, Math.hypot(q.x, q.z)), ph: r() * 6.3, f: 1.7 + r() * .8 });
+    flags.setColorAt(i, new THREE.Color(cols[i % 4]).offsetHSL(0, 0, (r() - .5) * .06));
+  }
+  flags.instanceColor.needsUpdate = true; flags.frustumCulled = false; G.add(flags);
+  G.userData.tick = t => {
+    const w = wxNow().kind, amp = w === 'gale' || w === 'storm' ? .75 : w === 'wind' ? .5 : .2;
+    F.forEach((f, i) => {
+      _cq.setFromEuler(_buntE.set(amp * (.6 * Math.sin(t * f.f + f.ph) + .4 * Math.sin(t * f.f * 2.3 + f.ph * 2)) - amp * .4, f.yaw, f.tilt, 'YZX'));
+      _cm.compose(f.p, _cq, _cs.setScalar(1)); flags.setMatrixAt(i, _cm);
+    });
+    flags.instanceMatrix.needsUpdate = true;
+  };
+  return G;
+}
+const _buntE = new THREE.Euler();
+
+// a lost juggling ball: now and then one rolls out from behind a tree (or the well), slows, rocks,
+// and stops in the open. Once it has been off screen a moment, it's gone.
+const ballGeo = (() => { const g = new THREE.SphereGeometry(.06, 8, 6).toNonIndexed(), p = g.attributes.position, c = [];
+  const pal = ['#d19634', '#2f8a8c', '#b8402e', '#f4efe2'].map(h => new THREE.Color(h));
+  for (let i = 0; i < p.count; i += 3) {   // four leather panels
+    const x = p.getX(i) + p.getX(i + 1) + p.getX(i + 2), y = p.getY(i) + p.getY(i + 1) + p.getY(i + 2), z = p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2);
+    const col = pal[(x > 0 ? 1 : 0) + (y * z > 0 ? 2 : 0)]; for (let j = 0; j < 3; j++) c.push(col.r, col.g, col.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); return g; })();
+const ballMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, flatShading: true });
+const balls = [];
+let nextBall = 0;
+const inCourt = (x, z) => x > -17.0 && x < -5.8 && Math.abs(z) < 4.1;
+function onScreen(p, m = 1.02) { _tbv.copy(p).project(camera); return _tbv.z < 1 && Math.abs(_tbv.x) < m && Math.abs(_tbv.y) < m; }
+const _tbv = new THREE.Vector3();
+function rollBall(delay = 0, from = null) {
+  const cam = camera.position, covers = from ? [from] : [[-8.8, -2.2, .25], [-8.2, 2.4, .72], ...landTrees.map(([x, z, s]) => [x, z, .2 * s])].filter(([x, z]) => {
+    const d = Math.hypot(x - cam.x, z - cam.z); return d > 4.5 && d < 16 && (inCourt(x, z) === inCourt(cam.x, cam.z) || cam.y > 3.5) &&   // (the courtyard's walls hide it from low outside)
+    onScreen(_p.set(x, landHeight(x, z) + .3, z), .75); });
+  if (!covers.length) return null;
+  const [cx, cz, cr] = covers[Math.floor(Math.random() * covers.length)];
+  const away = new THREE.Vector2(cx - cam.x, cz - cam.z).normalize(), side = Math.random() < .5 ? 1 : -1;
+  const sx = cx + away.x * (cr + .12), sz = cz + away.y * (cr + .12);   // (rolling mostly sideways, it clears its cover)
+  const dir = new THREE.Vector2(-away.y * side * .9 - away.x * .25, away.x * side * .9 - away.y * .25).normalize().rotateAround(new THREE.Vector2(), (Math.random() - .5) * .4);
+  const D = 1.4 + Math.random() * 1.6, ex = sx + dir.x * D, ez = sz + dir.y * D;
+  const built = (x, z) => (state?.keep?.buildings || []).some(b => PLOTS[b.plot] && Math.abs(x - PLOTS[b.plot][0]) < 2 && Math.abs(z - PLOTS[b.plot][1]) < 1.8);
+  if (inCourt(sx, sz) !== inCourt(ex, ez) || (ex > -5.9 && ex < 5.9 && Math.abs(ez) < 4.6) || [0, .25, .5, .75, 1].some(f => built(sx + (ex - sx) * f, sz + (ez - sz) * f))) return null;
+  const g = new THREE.Mesh(ballGeo, ballMat); g.castShadow = true; g.visible = false; scene.add(g);
+  const b = { g, sx, sz, dir, D, t0: clock.elapsedTime + benchT + delay, dur: 2 * D / 1.7, off: 0, spin: 0, cover: [cx, cz, cr] };
+  balls.push(b); return b;
+}
+function ballTick(t, dt) {
+  for (let i = balls.length - 1; i >= 0; i--) {
+    const b = balls[i], u = (t - b.t0) / b.dur;
+    if (u < 0) continue;
+    const s = b.D * (1 - (1 - Math.min(1, u)) ** 2), x = b.sx + b.dir.x * s, z = b.sz + b.dir.y * s;
+    const rock = u > 1 ? .06 * Math.exp(-(t - b.t0 - b.dur) * 2.2) * Math.sin((t - b.t0 - b.dur) * 7) : 0;   // it rocks a little as it stops
+    b.g.position.set(x + b.dir.x * rock * .06, landHeight(x, z) + .06, z + b.dir.y * rock * .06);
+    b.g.quaternion.setFromAxisAngle(_tbv.set(b.dir.y, 0, -b.dir.x), s / .06 + rock);
+    b.g.visible = true;
+    b.off = onScreen(b.g.position) ? 0 : b.off + dt;
+    if ((u > 1 && b.off > 1.2) || t - b.t0 > 360) { b.g.removeFromParent(); balls.splice(i, 1); }
+  }
+}
+
+let teaseG = null, buntG = null, teaseNext = 0, circusK = 0, circusForce = null, teaseLastDay = -1;
 function teaseSpot() {   // somewhere in view, open to the sky, a few metres off
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize();
   for (let i = 0; i < 6; i++) {
@@ -3026,9 +3120,19 @@ function teaseEvent(kind) {
 }
 function teaseTick(t, dt) {
   const on = teaseOn();
-  if (!on) { if (teaseG) { teaseG.removeFromParent(); teaseG = null; } circus.visible = false; return; }
+  if (!on) { if (teaseG) { teaseG.removeFromParent(); teaseG = null; } if (buntG) { buntG.removeFromParent(); buntG = null; } circus.visible = false; return; }
   const day = teaseDay();
-  if (day !== teaseLastDay) { if (teaseG) teaseG.removeFromParent(); teaseG = buildPlaybill(day); scene.add(teaseG); teaseLastDay = day; shadowsDirty = true; }
+  if (day !== teaseLastDay) { if (teaseG) teaseG.removeFromParent(); teaseG = buildPlaybill(day); scene.add(teaseG); teaseLastDay = day; shadowsDirty = true;
+    if (buntG) buntG.removeFromParent(); buntG = buildBunting(day); if (buntG) scene.add(buntG); }
+  buntG?.userData.tick(t);
+  // the juggling ball: rare (about every 20 minutes at first, 15 later); now and then two in the last days
+  if (!nextBall) nextBall = t + (DEMO ? 6 : 60 * (5 + Math.random() * 10));
+  else if (t >= nextBall && !balls.length) {
+    const b = rollBall();
+    if (b && teaseDay() >= 9 && Math.random() < .5) rollBall(.7, b.cover);
+    nextBall = t + (!b ? 40 : DEMO ? 8 + Math.random() * 6 : 60 * (25 - 10 * teaseRamp()) * (.7 + .6 * Math.random()));
+  }
+  ballTick(t, dt);
   const sw = teaseG.userData.swing, kick = t - (teaseG.userData.kick ?? -99);
   sw.rotation.z = .05 * Math.sin(t * 1.3) * (.4 + .6 * Math.sin(t * .27) ** 2) + (kick < 4 ? .5 * Math.exp(-kick * 1.2) * Math.sin(kick * 9) : 0);
   sw.rotation.x = .03 * Math.sin(t * 1.1 + 1);
@@ -3052,7 +3156,7 @@ function teaseInit() {
   scene.add(confetti, circus);
   onTick.push(teaseTick);
   queueMicrotask(() => { if (window.__keep) window.__keep.tease = {
-    burst: () => teaseEvent('confetti'), jingle: () => teaseEvent('jingle'), both: () => teaseEvent('both'),
+    burst: () => teaseEvent('confetti'), ball: (two) => { const b = rollBall(); if (b && two) rollBall(.7, b.cover); return !!b; }, get balls() { return balls.map(b => [b.g.position.x, b.g.position.z, b.off]); }, get bunting() { return buntTrees(); }, get edgeTrees() { return landTrees.filter(([x, z]) => x > -46 && x < -30 && z > -6 && z < 16).map(t => t.slice(0, 3).map(v => +v.toFixed(2))); }, jingle: () => teaseEvent('jingle'), both: () => teaseEvent('both'),
     sky(k) { circusForce = k; if (k != null) circusK = k; }, slot: circusSlot,
     get state() { return { on: teaseOn(), day: teaseDay(), ramp: teaseRamp(), next: teaseNext - clock.elapsedTime, sky: circusK, audio: teaseAudio?.state ?? 'locked' }; } }; });
 }
