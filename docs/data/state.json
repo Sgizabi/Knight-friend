@@ -98,11 +98,16 @@
           "Watch the roof gap for any new leaks"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-11-29T23:30:23+00:00",
+    "live_thought": {
+      "text": "Rain drums, stone warm, I’ll finish the shelf after this page.",
+      "time": "2026-11-29T23:30:23+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T23:02:46+00:00",
+    "since": "2026-11-29T23:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -110,18 +115,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 63.5,
+    "warmth": 81.8,
+    "inspiration": 74.6,
+    "spirit": 75.2
+  },
+  "needs_prev": {
     "rest": 65.2,
     "warmth": 84.1,
     "inspiration": 74.6,
     "spirit": 75.8
   },
-  "needs_prev": {
-    "rest": 70.3,
-    "warmth": 81.6,
-    "inspiration": 86.6,
-    "spirit": 70.2
-  },
-  "needs_at": "2026-11-29T23:02:46+00:00",
+  "needs_at": "2026-11-29T23:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2412,7 +2417,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T23:02:46+00:00",
+    "updated": "2026-11-29T23:30:23+00:00",
     "seen_until": "2026-11-29T22:55:36+00:00"
   },
   "gifts": [],
@@ -2655,5 +2660,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T23:02:46+00:00"
+  "exported": "2026-11-29T23:30:24+00:00"
 }
