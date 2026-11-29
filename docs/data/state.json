@@ -27,87 +27,93 @@
       "traits": [],
       "values": [],
       "fears": [],
-      "quirks": [
-        {
-          "text": "I start noting the exact sound each tool makes, like a tiny audit of noises.",
-          "since": "2026-11-28T23:02:41+00:00"
-        }
-      ]
+      "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 95,
-    "last_wake": "2026-11-29T21:01:39+00:00",
+    "wakeups": 96,
+    "last_wake": "2026-11-29T23:02:46+00:00",
     "nights_slept_through": 40
   },
   "plan": {
-    "start": "2026-11-29T21:01:39+00:00",
+    "start": "2026-11-29T23:01:43+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "desk",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "inspect shelf",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "Shelf still wobbles a tad",
-          "Rain makes the wood swell"
+          "Need a better washer for that bolt"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Log the lantern guard tweak"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Fire is a reliable coworker",
-          "Rain sounds like a drum line"
+          "Rain makes the hearth sound like a drum"
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "bookshelf",
+        "action": "read",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Need to sharpen the chisel",
-          "Glass shards still rattle"
+          "Check the inventory list again"
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Warm enough for a short nap",
-          "Will check roof later"
+          "A short nap might boost rest"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "vigil",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Watch the roof gap for any new leaks"
         ]
       }
-    ],
-    "applied_until": "2026-11-29T22:30:23+00:00",
-    "live_thought": {
-      "text": "Fire crackles, rain drums, I stare at the shelf.",
-      "time": "2026-11-29T22:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-29T23:00:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-11-29T23:02:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The rain drums louder, but the fire stays steady. I feel the ideas humming, especially for the next metal piece."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 71.2,
-    "warmth": 82.2,
-    "inspiration": 86.6,
-    "spirit": 69.7
+    "rest": 65.2,
+    "warmth": 84.1,
+    "inspiration": 74.6,
+    "spirit": 75.8
   },
   "needs_prev": {
     "rest": 70.3,
@@ -115,7 +121,7 @@
     "inspiration": 86.6,
     "spirit": 70.2
   },
-  "needs_at": "2026-11-29T23:00:37+00:00",
+  "needs_at": "2026-11-29T23:02:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -202,108 +208,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Handle Guard",
-        "about": "A small metal guard to reinforce a lantern handle and protect the hand.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "torus",
-            "size": [
-              0.06,
-              0.005
-            ],
-            "pos": [
-              0.0,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.025,
-              0.015,
-              0.07
-            ],
-            "pos": [
-              0.04,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.7854
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.025,
-              0.015,
-              0.07
-            ],
-            "pos": [
-              -0.04,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              -0.7854
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.14,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          }
-        ],
-        "made": "2026-11-25T02:30:30+00:00"
-      },
       {
         "name": "Lantern Handle Guard",
         "about": "A small metal guard to protect the lantern handle edge",
@@ -2270,6 +2174,145 @@
           }
         ],
         "made": "2026-11-29T21:00:35+00:00"
+      },
+      {
+        "name": "Lantern Guard",
+        "about": "A small metal frame that holds a lantern on a wall.",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.5,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.5,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.46,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.54,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.62,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#222222"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.66,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffdd99"
+          }
+        ],
+        "made": "2026-11-29T23:00:40+00:00"
       }
     ],
     "buildings": [
@@ -2369,8 +2412,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T22:30:23+00:00",
-    "seen_until": "2026-11-29T20:55:30+00:00"
+    "updated": "2026-11-29T23:02:46+00:00",
+    "seen_until": "2026-11-29T22:55:36+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2612,5 +2655,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T23:00:37+00:00"
+  "exported": "2026-11-29T23:02:46+00:00"
 }
