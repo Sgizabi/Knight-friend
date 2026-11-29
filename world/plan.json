@@ -32,5 +32,10 @@
         "Updating the shard inventory before it overflows my pocket"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-11-29T15:30:26+00:00",
+  "live_thought": {
+    "text": "Rain drums on stone, I shape the metal.",
+    "time": "2026-11-29T15:30:26+00:00"
+  }
 }
