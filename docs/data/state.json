@@ -82,18 +82,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-29T17:00:28+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-11-29T17:00:31+00:00",
+    "place": "workbench",
+    "action": "draw",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "record the shapes and chips of the stair stones for later reference",
+    "thought": "The rain drums on the roof while the fire keeps its steady glow. I notice the stair stones each have tiny quirks. Might be a good time to sketch them."
   },
   "needs": {
-    "rest": 88.1,
-    "warmth": 75.2,
+    "rest": 88.5,
+    "warmth": 76.0,
     "inspiration": 91.9,
-    "spirit": 67.7
+    "spirit": 67.3
   },
   "needs_prev": {
     "rest": 88.1,
@@ -101,7 +101,7 @@
     "inspiration": 91.9,
     "spirit": 67.7
   },
-  "needs_at": "2026-11-29T17:00:28+00:00",
+  "needs_at": "2026-11-29T17:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2602,5 +2602,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T17:00:28+00:00"
+  "exported": "2026-11-29T17:00:31+00:00"
 }

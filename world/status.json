@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-29T17:00:28+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-11-29T17:00:31+00:00",
+  "place": "workbench",
+  "action": "draw",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "record the shapes and chips of the stair stones for later reference",
+  "thought": "The rain drums on the roof while the fire keeps its steady glow. I notice the stair stones each have tiny quirks. Might be a good time to sketch them."
 }
