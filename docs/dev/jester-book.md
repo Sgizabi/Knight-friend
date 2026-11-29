@@ -182,8 +182,21 @@ rework). It doesn't ship at a 7.
 ## 11. Current state of each act (honest, before the work)
 
 **Rebuild** (the approach itself falls short):
-- cartwheel (a fixed pose rotated and slid)
 - juggling (not a real cascade)
+
+**Rebuilt 2026-11-29, waiting for the keeper: the cartwheel.** Two (one if there isn't room for two, about 10 m),
+worked out before it starts as a wheel rolling along a line: arms up, a lunge onto the lead foot, the body bending
+down sideways to the lead hand, the other hand, the legs wheeling over in a straddle, down onto the trail foot (the
+body bending the other way, the knee giving), the lead foot, up, the trail foot steps in and a ta-da. The body turns
+about whichever hand or foot holds it; each is planted where its limb's end meets the ground and lets go only when
+holding on any longer would stretch the limb past its length (feet roll up onto the ball and lift straight off;
+hands lift, then turn). The hips' path is smoothed over each hand-over and kept within reach of every support, so
+limbs bend a little on impact and never stretch. Numbers (both directions): hands within 10 mm of their marks and
+flat within .05 rad, planted feet within 1 mm (the checker's 11-14 mm "slides" are the landing and lift frames),
+nothing under the ground past 12 mm (a thumb or cuff edge), hips no harder than the backflip (about 210 m/s²).
+Tools it added: FEET.pin (a foot held by the act, any way up), a `mix` spec on a placed hand (blended exactly from
+its pose: for hands coming down onto the ground), the soft glove cuff (it goes mostly with the forearm), and
+R.contacts(act) in the review tool.
 
 **Refit** (the hands are the problem, fixed by the new hand system). *Refitted 2026-11-29, waiting for the keeper:*
 - sneak and creep (paws up clear of the chest, wrists limp, shoulders hunched; creep's "shh" finger to the lips)
@@ -203,7 +216,9 @@ hand to its knee as it rises); shrug (shoulders really drawn up, neck sunk, elbo
 palms up, head on one side), spotlight (the presenting gesture above, with the wrist roll)
 
 **Review against this book** (may be fine, may not; graded during the full review):
-- trick, spin, bow, jingle, flower, marionette, backflip, handstand, copy, wallsit, lean, tilt, who-me,
+- trick, spin, bow, jingle, flower, marionette, copy,
+- backflip and handstand: next, with the cartwheel's contact tools (handstand hands and the kick-up; backflip take-off
+  and landing), wallsit, lean, tilt, who-me,
   comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile
 - turning on the spot
 
@@ -216,6 +231,9 @@ These are the places where a ceiling might be real. Each is listed with what it 
 - **The body is built from rigid parts that meet at the joints.** Puffed sleeves, the ruff, cuffs and breeches hide
   most seams, which suits a jester. Bending a sleeve smoothly at the elbow would need a skinned body, which is
   a bigger rebuild. That's an option for later, if the seams ever show.
+- **A wrist bent right back sits at the edge of its range.** A flat hand under a vertical arm needs about 85 degrees;
+  the wrist allows 1.5 rad (86) back, so the cartwheel's hands are placed fingers along the line with the elbow out to
+  the side, which is how they stay flat. A hand pushed past that tilts up onto its heel.
 - **The faceted world style is kept.** Polish means polished *within* that style, not smooth realism.
 - **His arms are short for his padded chest.** Forearm .25, upper arm .28, a chest that bulges 17 cm forward. A hand
   can't hold up the other elbow in the thinking pose (an elbow brought in front of him puts the forearm through the

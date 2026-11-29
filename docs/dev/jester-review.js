@@ -96,7 +96,7 @@ export function check(name, o = {}) {
     if (off === 2) air.push(t);
     // hands: when the aim has held still a quarter second, how far the wrist is from it
     for (const A_ of J.arms) { const Ls = J.limbs?.S[A_.sx], H_ = aims[A_.sx];   // (the placed part of the hand against where it was sent)
-      if (!Ls?.spec) { H_.prev = null; H_.hold = 0; continue; }
+      if (!Ls?.spec || Ls.spec.mix) { H_.prev = null; H_.hold = 0; continue; }   // (a hand blended onto the ground by its palm: contacts() measures those)
       J.g.localToWorld(tw.copy(Ls.goal)); if (H_.prev && H_.prev.distanceTo(tw) < .002) H_.hold += DT; else H_.hold = 0; H_.prev = (H_.prev || v()).copy(tw);
       if (H_.hold > .25) { const e = A_.hand.localToWorld(w.copy(Ls.off)).distanceTo(tw); if (!H_.worst || e > H_.worst.e) H_.worst = { e, at: t }; } }
     // an arm that could read as that salute (the book: no rude hands): nearly straight, raised forward above level, palm down
@@ -256,4 +256,26 @@ export function volumes(on = true) {
     m.renderOrder = 999; x.o.add(m); x._h = m; }
   for (const p of J.pts) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(.008), dot); m.position.set(...p.p); m.renderOrder = 1000; p.o.add(m); p._h = m; }
   return 'on';
+}
+
+// ---- contacts: for acrobatics (hands and feet held on the ground by the act). Every frame a hand is placed fully on its
+// mark (a `mix` spec at 1) or a foot is pinned or planted, how far its palm / ball is from its spot, and how deep its glove
+// or shoe goes under the ground; worst first. contacts('cartwheel') -> text
+export function contacts(name, o = {}) {
+  stage(o); const j = jest(), J = j.J, st = j.st, landY = PV().landY, a = begin(name); if (!a) return `${name}: did not start`;
+  const L = J.limbs, F = J.feet.F, PALM = [-.028, -.062, 0], w = v(), q = v(), out = { hand: [], foot: [], under: [], flat: [] };
+  let t = 0;
+  while (running(a) && t < (o.max ?? 30)) {
+    frame(); t += DT;
+    for (const ar of J.arms) { const sp = L.S[ar.sx].spec, sx = ar.sx;
+      if (sp?.mix && sp.mix[0] > .999) { ar.hand.localToWorld(w.set(PALM[0] * sx, PALM[1], PALM[2])); out.hand.push([w.distanceTo(q.set(...sp.at)), t, side(sx), a.th]); }
+      if (sp?.mix && sp.mix[0] > .999) { const n = v(-sx, 0, 0).applyQuaternion(ar.hand.getWorldQuaternion(new THREE.Quaternion())); out.flat.push([Math.acos(Math.max(-1, Math.min(1, -n.y))), t, side(sx) + ' tw ' + f2(L.S[sx].tw ?? 0) + ' wr ' + J.R.J['wr' + sx].cur.map(x => f2(x)).join(','), a.th]); }
+      for (const p of ar.gl.pts) { p.o.localToWorld(w.set(...p.p)); const d = landY(w.x, w.z) - w.y; if (d > .005) out.under.push([d, t, side(sx) + ' ' + (p.n || 'glove')]); } }
+    for (const sx of [1, -1]) { const f = F[sx]; if (f.mode !== 'plant' || f.w < .999) continue; const Lg = f.L;
+      Lg.to.localToWorld(w.set(0, -.012, .05)); out.foot.push([Math.hypot(w.x - f.lock.x, w.z - f.lock.z), t, side(sx), w.y - landY(w.x, w.z)]); }
+  }
+  const top = (arr, n = 6) => arr.sort((x, y) => y[0] - x[0]).slice(0, n).map(x => `${mm(x[0])} ${x[2]} at ${f2(x[1])} s${x[3] != null ? ' (' + f2(x[3]) + ')' : ''}`).join('; ');
+  return `${name}: ${f2(t)} s${a.cw ? `, ${a.cw.n} cartwheel(s), contacts ${a.cw.cs.map(c => c.k + '@' + f2(c.th0) + '-' + f2(c.th1)).join(' ')}` : ''}\n` +
+    `HAND OFF ITS MARK (${out.hand.length} frames): ${top(out.hand)}\nFOOT OFF ITS SPOT (${out.foot.length} frames): ${top(out.foot)}\nUNDER THE GROUND: ${top(out.under)}\nPALM TILTED OFF FLAT (rad): ${out.flat.sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => f2(x[0]) + ' ' + x[2] + ' at ' + f2(x[1]) + ' s (' + f2(x[3]) + ')').join('; ')}` +
+    (a.cw ? '\nSHORT OF REACH before letting go (mm): ' + a.cw.cs.map(c => c.k + ' ' + Math.round(c.over * 1000)).join(', ') : '');
 }

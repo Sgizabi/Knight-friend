@@ -6748,13 +6748,11 @@ const BEASTS = {
         // the marionette at its side, danced on gold strings by two floating gloves (its own wrists empty meanwhile)
         marionette: { dur: 15, kind: 'show', cap: 1, pose(a, at, t) { marWant = smooth(.2, 1.5, at) * (1 - smooth(a.dur - 1.6, a.dur - .2, at));
           for (const sx of [1, -1]) arm(sx, -1.2 * marWant + Math.sin(t * 3.6 + sx) * .06, .45 * marWant, -.5 * marWant); look = 'puppet'; } },
-        // cartwheels: two of them, across, and a ta-da at the end
-        cartwheel: { dur: 3.6, kind: 'show', begin(a) { const s = Math.sign(st.home[0] - st.x) || 1; a.dir = [Math.cos(st.yaw) * s, -Math.sin(st.yaw) * s]; a.from = [st.x, st.z];
-            if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) { a.dir = a.dir.map(v => -v); if (!clearPath(st.x, st.z, st.x + a.dir[0] * 3.6, st.z + a.dir[1] * 3.6)) return false; } },
-          pose(a, at) { if (at < .25) { W('chest', .15); arm(1, -2.6, .3, -.1); arm(-1, -2.6, .3, -.1); HPw.y = H - .05; hp[1] = hp[-1] = 'open'; return; }
-            if (at > 2.65) { tada(); return; }
-            ownFeet = true; const u = smooth(.25, 2.6, at), dx = a.dir[0], dz = a.dir[1]; st.x = a.from[0] + dx * 3.6 * u; st.z = a.from[1] + dz * 3.6 * u; const side = Math.sign(dx * Math.cos(st.yaw) - dz * Math.sin(st.yaw)) || 1;
-            pv.rotation.z = -side * u * Math.PI * 4; arm(1, 0, 2.75, 0); arm(-1, 0, 2.75, 0); leg(1, 0, .05, .6, 0, .55); leg(-1, 0, .05, .6, 0, -.55); hp[1] = hp[-1] = 'spread'; swing = .9; HPw.y = H; hipsSnap = true; wantYaw = st.yaw; } },
+        // cartwheels (two if there is room, else one), a real acrobat's: arms up, a lunge onto the lead foot, the body bending
+        // down sideways to the lead hand, the other hand, the legs wheeling over in a straddle, down onto the trail foot (its knee
+        // giving), the lead foot, up, and a ta-da. Every hand and foot stays on its spot while it is down, and the body turns
+        // about whichever holds it (cartPlan works it all out before it starts).
+        cartwheel: { dur: 4, kind: 'show', begin(a) { return cartPlan(a); }, pose(a, at) { cartPose(a, at); } },
         // a backflip: it crouches, swings its arms up, springs, tucks in the air, lands soft and throws its arms up
         backflip: { dur: 3.3, kind: 'show', pose(a, at) { const b = beat(at, [0, .45, .58, 1.28, 1.55, 2.6]);
           if (b === 0) { HPw.y = H - .26; HPw.z = -.04; leg(1, -.75, 1.25, -.3, .1); leg(-1, -.75, 1.25, -.3, .1); arm(1, .85, .25, -.2); arm(-1, .85, .25, -.2); W('chest', .42); hp[1] = hp[-1] = 'open'; look = 'down'; }
@@ -7014,6 +7012,147 @@ const BEASTS = {
         return opts[Math.floor(Math.random() * Math.min(3, opts.length))] || null;
       }
       // the tiptoe gait: each step a knee lifted high and held, the toe set down ahead, the weight moved over onto it
+      // ---- the cartwheel, worked out before it starts as a wheel rolling along a line. In the plane of its body (s along the
+      // way it goes, y up, in its own units from where it stood), the body is turned th (its head toward the way it goes) and
+      // bent sideways at the waist by kap(th); each hand and foot is the end of a spoke from the hips. It turns about whichever
+      // is down: the hips are wherever keeps that spoke's end on its spot, until the next comes down and takes over (hand,
+      // hand, foot, foot). So the hips' path, where each hand and foot goes down and when each lets go all come from the
+      // body's own shape. Bending down to the lead hand keeps the reach short, as a real one is; coming down to the trail
+      // foot it bends the other way; a foot that lands gives at the knee, and the lead leg pushes off again. Held any
+      // further, a hand or foot would stretch its limb past its length: that is when it lets go.
+      const CW = { FZ: 0, POLE: [1, 0, 0], SM: .3, K: .9, Z: 2.9, EL: 0, AL: .527, B: .55, LB: .74, LL: .885, TH0: .3, W: 5.6, PSI: 1.0 };
+      const cwRot = (th, x, y) => [x * Math.cos(th) + y * Math.sin(th), -x * Math.sin(th) + y * Math.cos(th)];
+      const cwKap = th => CW.K * Math.sin(th) * Math.abs(Math.sin(th));
+      const cwRoot = (k, th) => { const sx = k[0] === 'L' ? 1 : -1; if (k[1] === 'F') return cwRot(th, sx * .082, -.02); const q = cwRot(cwKap(th), sx * .215, .45); return cwRot(th, q[0], q[1] + .03); };   // (shoulder or hip)
+      function cwSpoke(k, th, land) {
+        const sx = k[0] === 'L' ? 1 : -1;
+        if (k[1] === 'H') { const r = cwRot(cwKap(th), sx * (.215 + CW.AL * Math.sin(CW.Z)), .45 - CW.AL * Math.cos(CW.Z)); return cwRot(th, r[0], r[1] + .03); }
+        let L = CW.LL; const l0 = land[k];
+        if (l0 != null) L = l0 < 0 ? CW.LB + (CW.LL - CW.LB) * smooth(CW.TH0, 1.1, th)                                              // (out of the lunge: pushing off)
+          : CW.LL - (CW.LL - CW.LB) * smooth(0, .8, th - l0) + (k === 'LF' ? (CW.LL - CW.LB) * smooth(.5, 1.3, th - l0) : 0);   // (giving as the weight comes on; the lead leg pushing off again)
+        return cwRot(th, sx * (.082 + L * Math.sin(CW.B)), -.02 - L * Math.cos(CW.B));
+      }
+      // n cartwheels from a lunge, the trail foot's ankle at tr [s, z]: the hips' path, the contacts, and the turn against time
+      function cwSim(n, tr) {
+        const land = { LF: -1 }, order = ['LH', 'TH', 'TF', 'LF'], Y0 = { LH: .028, TH: .028, TF: .07, LF: .07 }, D = .004, END = n * Math.PI * 2;
+        let th = CW.TH0, sup = 'LF', C = [tr[0] + .62, .07], nx = 0, lfs = 0, done = false, thTF = 0;
+        const cs = [{ k: 'TF', th0: -9, s: tr[0], y: .07, z: tr[1], first: true }, { k: 'LF', th0: -1, s: C[0], y: .07, z: 0, first: true }], P = [];
+        // the roll: each contact comes down where its spoke's end meets the ground, and the body turns about the newest
+        for (let i = 0; i < 9000; i++) {
+          const e = cwSpoke(sup, th, land); P.push([C[0] - e[0], C[1] - e[1]]); if (th >= END) break;
+          if (!done) { const k = order[nx % 4], q = cwSpoke(k, th, {}), h = P[P.length - 1];   // (a hand or foot in the air: its full length)
+           
+            if (h[1] + q[1] <= Y0[k]) { C = [h[0] + q[0], Y0[k]]; if (k[1] === 'F') { for (const c of cs) if (c.k === k) c.gone = true; } land[k] = th; sup = k; nx++; cs.push({ k, th0: th, s: C[0], y: C[1], z: k[1] === 'H' ? .04 : 0 });
+              if (k === 'TF' && lfs === n - 1) thTF = th; if (k === 'LF' && ++lfs === n) done = true; } }
+          th = Math.min(END, th + D);
+        }
+        if (!done) return null;
+        // each contact lets go when held any further would stretch its limb past its length (and never before the next one is
+        // down to take the weight)
+        const lim = c => c.k[1] === 'H' ? .527 : .925, reach = (c, h, i) => { const r = cwRoot(c.k, CW.TH0 + i * D); return [h[0] + r[0] - c.s, h[1] + r[1] - c.y, c.z]; };
+        for (let j = 0; j < cs.length; j++) { const c = cs[j], nxt = cs[j + 1]; c.th1 = Infinity; c.over = 0;
+          for (let i = Math.max(0, Math.round((c.th0 - CW.TH0) / D)); i < P.length; i++) { const t_ = CW.TH0 + i * D, q = reach(c, P[i], i);
+            if (Math.hypot(...q) > lim(c) && (!nxt || t_ >= nxt.th0)) { c.th1 = t_; break; } } }
+        // the hips' path, smoothed over each hand-over (the weight passes from one support to the next, not in a jolt): its
+        // speed smoothed over a short stretch of the turn and the path built again from it, then drawn back within reach of
+        // every hand and foot that is down; again a few times, so the limbs take up the difference by bending a little and
+        // nothing is ever stretched past its length
+        // (drawn in gently: from a little before a hand or foot is down, as it comes down, and let go of as it lifts)
+        const cwt = (c, t_) => smooth(c.th0 - .3, c.th0, t_) * (1 - smooth(c.th1, c.th1 + .3, t_));
+        const act = P.map((_, i) => cs.map(c => [c, cwt(c, CW.TH0 + i * D)]).filter(x => x[1] > 0));
+        const project = S => { for (let i = 0; i < S.length; i++) for (const [c, w] of act[i]) { const q = reach(c, S[i], i), d = Math.hypot(...q), m = lim(c) - (c.k[1] === 'F' ? .015 : .003); if (d > m) { const k = (d - m) / d * w; S[i][0] -= q[0] * k; S[i][1] -= q[1] * k; } } };
+        const SG = CW.SM / D, RG = Math.ceil(SG * 2.5), KER = Array.from({ length: 2 * RG + 1 }, (_, k) => Math.exp(-((k - RG) ** 2) / (2 * SG * SG)));
+        let S = P.map(h => [...h]);
+        for (let it = 0; it < 4; it++) {
+          const Vv = S.slice(1).map((h, i) => [h[0] - S[i][0], h[1] - S[i][1]]), N = Vv.length;
+          const Vs = Vv.map((_, i) => { let x = 0, y = 0, m = 0; for (let k = -RG; k <= RG; k++) { const j = i + k; if (j < 0 || j >= N) continue; const w = KER[k + RG]; x += Vv[j][0] * w; y += Vv[j][1] * w; m += w; } return [x / m, y / m]; });
+          const S2 = [[...S[0]]]; for (let i = 0; i < N; i++) S2.push([S2[i][0] + Vs[i][0], S2[i][1] + Vs[i][1]]);
+          const e = [S[N][0] - S2[N][0], S[N][1] - S2[N][1]]; for (let i = 0; i <= N; i++) { S2[i][0] += e[0] * i / N; S2[i][1] += e[1] * i / N; }   // (it ends where it ended)
+          S = S2; project(S);
+        }
+        for (const c of cs) { c.over = 0; for (let i = 0; i < S.length; i++) if (act[i].some(x => x[0] === c && x[1] > .999)) c.over = Math.max(c.over, Math.hypot(...reach(c, S[i], i)) - lim(c)); }
+        // the turn against time: quick from the lunge, steady over the hands, slowing from the last trail foot's landing until
+        // it stands upright (an even slowing: the speed goes as the root of the turn left)
+        const T = [0]; for (let i = 1; i < S.length; i++) { const t0 = CW.TH0 + (i - .5) * D, w = CW.W * (.25 + .75 * smooth(CW.TH0, CW.TH0 + 1, t0)) * (t0 > thTF ? Math.max(.06, Math.sqrt((END - t0) / (END - thTF))) : 1); T.push(T[i - 1] + D / w); }
+        return { n, D, P: S, T, cs, END };
+      }
+      root.userData.jest.cw = { CW, cwSim };   // (for tuning)
+      function cartPlan(a) {
+        const SC = J.SC, fwd = [Math.sin(st.yaw), Math.cos(st.yaw)], lx = [Math.cos(st.yaw), -Math.sin(st.yaw)], O = [st.x, st.z];
+        const pref = Math.sign((st.home[0] - st.x) * lx[0] + (st.home[1] - st.z) * lx[1]) || 1;
+        for (const n of [2, 1]) for (const side of [pref, -pref]) {
+          const d = [lx[0] * side, lx[1] * side], lead = side, F0 = FEET.F[-lead], ball = F0.mode === 'plant' ? F0.lock : F0.fk.ball, yaw0 = F0.mode === 'plant' ? F0.yaw : F0.fk.yaw;
+          const rel = [ball.x - O[0], ball.z - O[1]], fd = [Math.sin(yaw0), Math.cos(yaw0)];
+          const sB = (rel[0] * d[0] + rel[1] * d[1]) / SC, zB = (rel[0] * fwd[0] + rel[1] * fwd[1]) / SC;
+          const tr = [sB - .125 * (fd[0] * d[0] + fd[1] * d[1]), zB - .125 * (fd[0] * fwd[0] + fd[1] * fwd[1])];
+          const sim = cwSim(n, tr); if (!sim) continue;
+          const far = Math.max(...sim.cs.map(c => c.s)) + .35;
+          if (!clearPath(O[0], O[1], O[0] + d[0] * far * SC, O[1] + d[1] * far * SC)) continue;
+          const toW = (s_, z) => [O[0] + (d[0] * s_ + fwd[0] * z) * SC, O[1] + (d[1] * s_ + fwd[1] * z) * SC];
+          // each contact in the world: a hand by its palm (flat, fingers out along the line and a little forward), a foot
+          // by its ball (turned out along the line, as a foot comes down out of a straddle)
+          for (const c of sim.cs) { const L_ = c.k[0] === 'L', sx = L_ ? lead : -lead;
+            c.sx = sx; c.hand = c.k[1] === 'H';
+            if (c.hand) { const f = [d[0] * (L_ ? 1 : -1) + fwd[0] * CW.FZ, d[1] * (L_ ? 1 : -1) + fwd[1] * CW.FZ], fl = Math.hypot(f[0], f[1]); f[0] /= fl; f[1] /= fl;
+              const w = toW(c.s, c.z); c.at = [w[0] + f[0] * .062 * SC, 0, w[1] + f[1] * .062 * SC]; c.at[1] = landY(c.at[0], c.at[2]) + .003; c.fingers = [f[0], 0, f[1]]; }
+            else if (c.first && !L_) { c.at = [ball.x, 0, ball.z]; c.yaw = yaw0; }
+            else { const ps = CW.PSI * (L_ ? 1 : -1), fdir = [fwd[0] * Math.cos(CW.PSI) + d[0] * Math.sin(ps), fwd[1] * Math.cos(CW.PSI) + d[1] * Math.sin(ps)], w = toW(c.s, c.z);
+              c.at = [w[0] + fdir[0] * .125 * SC, 0, w[1] + fdir[1] * .125 * SC]; c.yaw = Math.atan2(fdir[0], fdir[1]); } }
+          const F1 = FEET.F[lead], pOf = f => Math.max(0, Math.min(1.4, f.fk.p)); a.lead0 = F1.mode === 'plant' ? [F1.lock.x, F1.lock.z, F1.yaw] : [F1.fk.ball.x, F1.fk.ball.z, F1.fk.yaw]; a.p0 = { [lead]: pOf(F1), [-lead]: pOf(F0) };   // (as it stands: up on the balls of its feet a little)
+          const tR0 = .78, tR1 = tR0 + sim.T[sim.T.length - 1];
+          a.cw = { ...sim, O, d, fwd, side, lead, tR0, tR1, y0: HP.y - FEET.sunk }; a.yaw = st.yaw; a.dur = tR1 + 1.35; return;
+        }
+        return false;
+      }
+      function cartPose(a, at) {
+        const c = a.cw, side = c.side, lead = c.lead, SC = J.SC, TAU = Math.PI * 2;
+        // the turn now, and the hips (from the plan; before the roll: from where it stood, shifting over into the lunge)
+        let th, i = 0;
+        if (at < c.tR0) th = at < .35 ? 0 : CW.TH0 * ((at - .35) / (c.tR0 - .35)) ** 2;
+        else { const q = at - c.tR0; let lo = 0, hi = c.T.length - 1; if (q >= c.T[hi]) i = hi; else { while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c.T[m] <= q) lo = m; else hi = m; } i = lo + (q - c.T[lo]) / (c.T[lo + 1] - c.T[lo]); }
+          th = CW.TH0 + i * c.D; }
+        a.th = th;   // (for the review)
+        const i0 = Math.min(c.P.length - 2, Math.floor(i)), fr = i - i0, Pp = [c.P[i0][0] + (c.P[i0 + 1][0] - c.P[i0][0]) * fr, c.P[i0][1] + (c.P[i0 + 1][1] - c.P[i0][1]) * fr];
+        let hs = Pp[0], hy = Pp[1];
+        // (the lunge: from standing, the hips go over toward the lead foot and down, arriving moving just as the roll moves them)
+        if (at < c.tR0) { const u = Math.max(0, (at - .3) / (c.tR0 - .3)), du = c.tR0 - .3, wE = 2 * CW.TH0 / (c.tR0 - .35), h00 = 2 * u ** 3 - 3 * u * u + 1, h01 = 1 - h00, h11 = u ** 3 - u * u;
+          hs = c.P[0][0] * h01 + (c.P[5][0] - c.P[0][0]) / (5 * c.D) * wE * du * h11; hy = c.y0 * h00 + c.P[0][1] * h01 + (c.P[5][1] - c.P[0][1]) / (5 * c.D) * wE * du * h11; }
+        // the finish: the trail foot steps in beside the lead foot as the weight goes over toward it, it comes up, and presents
+        const rise = at >= c.tR1 ? 1 : 0, stepIn = smooth(c.tR1 + .05, c.tR1 + .5, at), up2 = smooth(c.tR1 + .15, c.tR1 + .6, at);
+        if (!a.fin) { const tf = c.cs.filter(x => !x.hand).slice(-2), L = tf.find(x => x.k === 'LF'), T_ = tf.find(x => x.k === 'TF'); a.fin = { L, T: T_, sT: L.s - .42 }; }
+        if (rise > 0) { hs += (a.fin.L.s - .21 - hs) * stepIn; hy += (c.y0 - hy) * up2; }
+        // the body: put exactly where the plan says (no springs between it and the ground)
+        ownFeet = true; hipsSnap = true; wantYaw = a.yaw; swing = .9; look = 'none';
+        st.x = c.O[0] + c.d[0] * hs * SC; st.z = c.O[1] + c.d[1] * hs * SC;
+        const tilt = Math.atan2(Math.sin(th), Math.cos(th));
+        if (at >= c.tR1) { pv.rotation.z = 0; HPw.set(0, hy, 0); } else { pv.rotation.z = -side * tilt; pv.position.y = hy; HPw.set(0, H, 0); }
+        const kap = cwKap(th) * (1 - rise);
+        W('chest', 0, 0, -side * kap); W('neck', 0, 0, -side * kap * .25);
+        const up = smooth(.05, .4, at), top = 2.4 + (CW.Z - 2.4) * up;
+        for (const sx of [1, -1]) { arm(sx, -.3 * (1 - up) - .3 * up2, top + (2.4 - top) * up2, (CW.EL * up - .1 * (1 - up)) * (1 - up2) - .15 * up2); hp[sx] = up2 > .3 ? 'spread' : 'open';
+          leg(sx, 0, .06 + .05 * up2, .5 * (1 - up2), 0, sx * (CW.B * smooth(.6, 1.1, at) * (1 - up2) + .06 * up2)); }
+        if (up2 > 0) { W('chest', -.13 * up2, 0, side * .05 * up2); W('head', -.1 * up2, 0, .18 * up2); if (up2 > .3) look = 'cam'; }   // (the ta-da: arms flung up and out, a little lean back, its head on one side, and to you)
+        // the joints as posed, exactly (eased into from how it stood, and back out of at the end)
+        const ex = smooth(.25, .6, at) * (1 - smooth(a.dur - .5, a.dur - .1, at));
+        for (const n of ['chest', 'neck', 'sh1', 'sh-1', 'el1', 'el-1', 'th1', 'th-1', 'kn1', 'kn-1', 'an1', 'an-1', 'to1', 'to-1']) { const j = R.J[n]; for (let k = 0; k < 3; k++) { j.cur[k] += (j.want[k] - j.cur[k]) * ex; j.vel[k] *= 1 - ex; } }
+        // the hands and feet on the ground
+        const lw = th - CW.TH0;
+        for (const ct of c.cs) {
+          if (ct.hand) { const wp = smooth(ct.th0 - .45, ct.th0, th) * (1 - smooth(ct.th1, ct.th1 + .45, th)), wq = smooth(ct.th0 - .8, ct.th0 - .2, th) * (1 - smooth(ct.th1 + .2, ct.th1 + .65, th)); if (wq <= 0) continue;   // (it comes down already turned flat; it lifts, then turns back)
+            place(ct.sx, { frame: 'world', at: ct.at, by: 'palm', palm: [0, -1, 0], fingers: ct.fingers, pole: CW.POLE, snap: true, mix: [wp, wq] }); if (wp > .6) hp[ct.sx] = 'spread'; continue; }
+          let w, p, x = ct.at[0], z = ct.at[2], yaw = ct.yaw, lift = 0;
+          if (ct.first && ct.sx === lead) {   // the lunge: the lead foot steps out to its spot
+            const u = smooth(.22, .62, at), y0 = a.lead0[2]; x = a.lead0[0] + (x - a.lead0[0]) * u; z = a.lead0[1] + (z - a.lead0[1]) * u; yaw = y0 + Math.atan2(Math.sin(yaw - y0), Math.cos(yaw - y0)) * u; lift = Math.sin(Math.PI * u) * .1; p = a.p0[lead] + (.05 - a.p0[lead]) * u; w = 1; }
+          else if (ct.first) { w = 1; p = a.p0[-lead] + (.8 - a.p0[-lead]) * smooth(0, Math.max(.2, ct.th1 - CW.TH0), lw); }   // (the trail foot pushing off from where it stood, up onto its ball)
+          else { w = smooth(ct.th0 - .5, ct.th0, th); p = .35 - .23 * smooth(ct.th0, ct.th0 + .4, th); }
+          if (a.fin && ct === a.fin.T && stepIn > 0) {   // (stepping in beside the lead foot, turned the way it faces)
+            const e = c.d, ex = smooth(.15, .8, stepIn), sT = a.fin.T.s + (a.fin.sT - a.fin.T.s) * ex, w0 = [c.O[0] + e[0] * sT * SC, c.O[1] + e[1] * sT * SC], fy = a.yaw - side * .3 * stepIn;
+            const y1 = ct.yaw + Math.atan2(Math.sin(fy - ct.yaw), Math.cos(fy - ct.yaw)) * ex; x = w0[0] + Math.sin(y1) * .125 * SC; z = w0[1] + Math.cos(y1) * .125 * SC; yaw = y1; lift = Math.sin(Math.PI * stepIn) * .08; }   // (up first, across, then down)
+          if (ct.th1 < Infinity) { p += (1 - p) * smooth(ct.th1 - .35, ct.th1 + .1, th); lift += .07 * smooth(ct.th1, ct.th1 + .3, th); w *= 1 - smooth(ct.th1 + .2, ct.th1 + .55, th); }   // (letting go: up onto its ball, pushing off, up off its spot, then away)
+          if (rise > 0) p += (a.p0[ct.sx] - p) * up2;   // (ending as it stands)
+          if (w > 0) FEET.pin(ct.sx, { x, z, yaw, p, w, lift });
+        }
+      }
       function sneakPose(a, at, len, dt) {
         // each step: the trailing foot comes up off its toe, knee high (held: the joke), reaches forward and sets its toe down
         // ahead; then the weight goes forward over it (only now does the body travel), and the other foot is left trailing
@@ -7352,7 +7491,7 @@ const BEASTS = {
         if (!frozen) { const w = 16, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
           for (const a_ of arms) { const c = SHC[a_.sx]; for (let i = 0; i < n; i++) { c.v += (w * w * (shU[a_.sx] - c.y) - 2 * w * c.v) * h; c.y += c.v * h; } a_.sh.position.y = SH0 + c.y; }
           for (let i = 0; i < n; i++) { SHC.nv += (w * w * (sink - SHC.n) - 2 * w * SHC.nv) * h; SHC.n += SHC.nv * h; } J.neck.position.y = NK0 - SHC.n; }
-        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .05); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); }
+        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .05); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion); }
         cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
         // its words, over its head on your screen; the flash
@@ -10796,9 +10935,10 @@ function jestGlove(parent, sx, m) {
   const h = G(parent);
   P(h, new T.SphereGeometry(.043, 12, 9), m, [-sx * .003, -.05, 0], { scale: [.56, 1.05, 1.02], jitter: 0 });          // the palm
   P(h, new T.SphereGeometry(.03, 10, 7), m, [-sx * .01, -.03, .028], { scale: [.7, 1, .8], jitter: 0 });              // the ball of the thumb
-  P(h, new T.CylinderGeometry(.063, .036, .085, 16, 1, true), m, [0, .022, 0], { jitter: 0 });                          // the cuff, flared
-  P(h, new T.TorusGeometry(.0625, .0055, 6, 20), m, [0, .064, 0], { rot: [Math.PI / 2, 0, 0], jitter: 0, cast: false });   // its rolled edge
-  merge(h);
+  const cuff = G(h);   // (on its own: soft, it goes mostly with the forearm when the wrist bends; see gl.wrist)
+  P(cuff, new T.CylinderGeometry(.063, .036, .085, 16, 1, true), m, [0, .022, 0], { jitter: 0 });                       // the cuff, flared
+  P(cuff, new T.TorusGeometry(.0625, .0055, 6, 20), m, [0, .064, 0], { rot: [Math.PI / 2, 0, 0], jitter: 0, cast: false });   // its rolled edge
+  merge(h); merge(cuff);
   const seg = (par, len, r0, r1, pos, rot) => { const s = G(par, pos, rot);
     P(s, new T.SphereGeometry(r0 * 1.04, 9, 7), m, [0, 0, 0], { jitter: 0, cast: false });
     P(s, new T.CylinderGeometry(r1, r0, len, 9), m, [0, -len / 2, 0], { jitter: 0, cast: false }); merge(s); return s; };
@@ -10816,9 +10956,12 @@ function jestGlove(parent, sx, m) {
   // (for the review checker: points on the glove's surface that must never pass into anything)
   const pts = [...fingers.flatMap((F, i) => [{ n: 'tip' + i, o: F.b, p: [0, -LEN[i][1] - .006, 0] }, { n: 'mid' + i, o: F.a, p: [0, -LEN[i][0], 0] }]),
     { n: 'thumb', o: thumb2, p: [0, -.033, 0] }, { n: 'palm', o: h, p: [-sx * .027, -.05, 0] }, { n: 'back', o: h, p: [sx * .022, -.05, 0] }, { n: 'heel', o: h, p: [-sx * .003, -.01, .03] },
-    ...[0, 1, 2, 3, 4, 5].map(k => ({ n: 'cuff', o: h, p: [Math.cos(k * 1.047) * .062, .064, Math.sin(k * 1.047) * .062] }))];
+    ...[0, 1, 2, 3, 4, 5].map(k => ({ n: 'cuff', o: cuff, p: [Math.cos(k * 1.047) * .062, .064, Math.sin(k * 1.047) * .062] }))];
+  const QI = new T.Quaternion();
   const gl = {
-    h, fingers, thumb, cur, pts,
+    h, fingers, thumb, cur, pts, cuff,
+    // the wrist's bend as it is now (the hand's joint, q): the soft cuff takes only a part of it, staying round the forearm
+    wrist(q, k = .3) { cuff.quaternion.copy(q).invert().slerp(QI, k); },
     pose(p) { const q = typeof p === 'string' ? GLOVE_POSES[p] || GLOVE_POSES.relaxed : p; want.f = [...q.f]; want.th = q.th; want.sp = q.sp ?? 0; return gl; },
     curl(k, sp = 0) { want.f = [0, 1, 2, 3].map(i => Math.max(0, Math.min(1, k + (k > .05 && k < .95 ? (i - 1.5) * .05 : 0)))); want.th = .15 + k * .65; want.sp = sp * .4; return gl; },
     step(dt, rate = 16) { const e = 1 - Math.exp(-dt * rate); for (let i = 0; i < 4; i++) cur.f[i] += (want.f[i] - cur.f[i]) * e; cur.th += (want.th - cur.th) * e; cur.sp += (want.sp - cur.sp) * e; apply(); },
@@ -11076,7 +11219,7 @@ function jesterBody(parent, root, o = {}) {
       ell('calf', G_, L.kn, [0, -.12, -.017], [.038, .092, .036]), ell('foot', G_, L.an, [0, -.016, .03], [.039, .029, .078]), ell('toe', G_, L.to, [0, .0, .08], [.037, .022, .09])]; }),
     ...arms.flatMap(a => { const G_ = 'arm' + a.sx; return [ell('shoulder', G_, a.sh, [a.sx * .016, -.035, 0], [.092, .103, .087]), lat('upper arm', G_, a.sh, [[.046, .06], [.044, .12], [.04, .2], [.036, .27]], [0, 0, -.003], { flip: true }),
       ell('elbow', G_, a.el, [0, 0, 0], [.037, .037, .037]), lat('forearm', G_, a.el, [[.036, 0], [.037, .06], [.033, .14], [.029, .21]], [0, 0, .004], { flip: true }), ell('sleeve cuff', G_, a.el, [0, -.175, .008], [.06, .035, .06]),
-      ell('palm', G_, a.gl.h, [-a.sx * .003, -.05, 0], [.024, .045, .044]), lat('glove cuff', G_, a.gl.h, [[.036, -.0205], [.063, .0645]], [0, 0, 0])]; })];
+      ell('palm', G_, a.gl.h, [-a.sx * .003, -.05, 0], [.024, .045, .044]), lat('glove cuff', G_, a.gl.cuff, [[.036, -.0205], [.063, .0645]], [0, 0, 0])]; })];
   const ring = (o, y, r, n, z = 0) => Array.from({ length: n }, (_, k) => [Math.cos(k / n * 6.283) * r, y, z + Math.sin(k / n * 6.283) * r].map(v => v)).map(p => ({ o, p }));
   const pts = [...arms.flatMap(a => [...a.gl.pts.map(q => ({ ...q, grp: 'arm' + a.sx, hand: a.sx })),
       ...[-.05, -.1, -.15].flatMap(y => ring(a.el, y, .034, 8)).map(q => ({ ...q, n: 'forearm', grp: 'arm' + a.sx })), ...ring(a.el, 0, .036, 8).map(q => ({ ...q, n: 'elbow', grp: 'arm' + a.sx })),
@@ -11161,7 +11304,7 @@ function jestLimbs(J) {
       qTw.setFromAxisAngle(Y, tw);                                                         // (the forearm turns only so far)
       // the wrist bends within its range: back and forth (about its z) more than side to side (about its x)
       const sg = qSw.w < 0 ? -1 : 1, sa = 2 * Math.acos(Math.min(1, Math.abs(qSw.w))), sn = Math.sqrt(Math.max(0, 1 - qSw.w * qSw.w));
-      let rx = sn > 1e-6 ? qSw.x / sn * sa * sg : 0, rz = sn > 1e-6 ? qSw.z / sn * sa * sg : 0; const k = Math.hypot(rx / .55, rz / 1.35); if (k > 1) { rx /= k; rz /= k; }
+      let rx = sn > 1e-6 ? qSw.x / sn * sa * sg : 0, rz = sn > 1e-6 ? qSw.z / sn * sa * sg : 0; const k = Math.hypot(rx / .55, rz / 1.5); if (k > 1) { rx /= k; rz /= k; }
       const ra = Math.hypot(rx, rz); if (ra > 1e-6) qSw.setFromAxisAngle(v3.set(rx / ra, 0, rz / ra), ra); else qSw.identity();
       qE.multiply(qTw);
       setJ('sh' + sx, qU); setJ('el' + sx, qE); setJ('wr' + sx, qSw);
@@ -11172,6 +11315,15 @@ function jestLimbs(J) {
     return out.copy(q2).multiply(qSw);
   }
   const shoulder = (s, out) => out.copy(s.a.sh.position).applyMatrix4(M2.multiplyMatrices(gInv, J.chest.matrixWorld));
+  // the hand as its pose has it this frame (the arm's wanted angles, the wrist straight but for droop and twist, on the chest
+  // as it is now): its wrist P and turn Q in the g frame
+  // (and pole: the way its elbow points, the chest's frame: back along the upper arm's hinge)
+  function poseHand(s, P, Q, pole) { const a = s.a, R_ = J.R.J, sx = a.sx, js = [a.sh, a.el, a.hand], keep = js.map(o => o.rotation.clone()), sp = s.spec;
+    js.forEach((o, i) => { if (i < 2) { const w = R_[['sh', 'el'][i] + sx].want; o.rotation.set(w[0], w[1], w[2]); } else o.rotation.set(0, sp.twist || 0, -sx * (sp.droop || 0)); o.updateMatrix(); });
+    M.copy(a.sh.matrix).multiply(a.el.matrix).multiply(a.hand.matrix);
+    if (pole) { const ax = v4.setFromMatrixPosition(M).sub(a.sh.position).normalize(); pole.set(0, 0, -1).applyQuaternion(a.sh.quaternion); pole.addScaledVector(ax, -pole.dot(ax)); if (pole.lengthSq() < 1e-6) pole.set(0, 0, -1); pole.normalize(); }
+    js.forEach((o, i) => { o.rotation.copy(keep[i]); o.updateMatrix(); });
+    M.premultiply(M2.multiplyMatrices(gInv, J.chest.matrixWorld)); P.setFromMatrixPosition(M); Q.setFromRotationMatrix(M); }
   // the body's solid parts a hand on its way between places goes round (not through)
   const AVOID = J.vol.filter(x => x.grp === 'torso' || x.grp === 'head' || x.n === 'thigh' || x.n === 'thigh top');
   const GROW = .02;   // (it keeps this far clear of the body on its way)
@@ -11259,14 +11411,14 @@ function jestLimbs(J) {
           const e = v2.setFromMatrixPosition(M.multiplyMatrices(gInv, s.a.el.matrixWorld)).applyMatrix4(cMi).sub(s.a.sh.position), wv = v3.copy(s.P).applyMatrix4(cMi).sub(s.a.sh.position).normalize();
           s.pole.copy(e).addScaledVector(wv, -e.dot(wv)); if (s.pole.lengthSq() < 1e-6) s.pole.set(0, -1, 0); s.pole.normalize(); s.poleV.set(0, 0, 0);
           s.bz.set(0, 0, 1).applyQuaternion(q1.setFromRotationMatrix(M.multiplyMatrices(cMi, M2.multiplyMatrices(gInv, s.a.sh.matrixWorld)))); }
-        const Q = L.target(s), w = s.spec.rate || 18, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n; s.tw0 = s.tw; s.twStep = 14 * dt;
+        const Q = L.target(s), w = s.spec.rate || 18, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, mx = s.spec.mix, snap = s.spec.snap || mx; s.tw0 = s.tw; s.twStep = 14 * dt;
         // the part of the hand being placed: when it changes (the wrist, then the front of a fist), it slides from one to the other
-        if (s.fresh || s.spec.snap) s.off.copy(s.offT); else s.off.lerp(s.offT, 1 - Math.exp(-dt * w)); s.fresh = false;
+        if (s.fresh || snap) s.off.copy(s.offT); else s.off.lerp(s.offT, 1 - Math.exp(-dt * w)); s.fresh = false;
         { const pl = s.spec.pole || [.7, -.4, -1], pw = v1.set(sx * pl[0], pl[1], pl[2]).normalize();   // the elbow's way, eased (a new pole never snaps the arm round)
-          if (s.spec.snap) s.pole.copy(pw); else for (let i = 0; i < n; i++) { v2.copy(pw).sub(s.pole).multiplyScalar(w * w).addScaledVector(s.poleV, -2 * w); s.poleV.addScaledVector(v2, h); s.pole.addScaledVector(s.poleV, h); }
+          if (snap) s.pole.copy(pw); else for (let i = 0; i < n; i++) { v2.copy(pw).sub(s.pole).multiplyScalar(w * w).addScaledVector(s.poleV, -2 * w); s.poleV.addScaledVector(v2, h); s.pole.addScaledVector(s.poleV, h); }
           if (s.pole.lengthSq() < 1e-6) s.pole.copy(pw); }
         // the turn first (it decides where the wrist must be for the chosen part to be on its mark)
-        if (Q) { if (s.spec.snap) s.Q.copy(Q); else for (let i = 0; i < n; i++) {
+        if (Q) { if (snap) s.Q.copy(Q); else for (let i = 0; i < n; i++) {
             q1.copy(Q).multiply(q2.copy(s.Q).invert()); if (q1.w < 0) q1.set(-q1.x, -q1.y, -q1.z, -q1.w);
             const an = 2 * Math.acos(Math.min(1, q1.w)), sn = Math.sqrt(Math.max(0, 1 - q1.w * q1.w));
             if (sn > 1e-6) v1.set(q1.x / sn * an, q1.y / sn * an, q1.z / sn * an); else v1.set(0, 0, 0);
@@ -11274,11 +11426,14 @@ function jestLimbs(J) {
             const wl = s.w0.length() * h; if (wl > 1e-9) { q1.setFromAxisAngle(v2.copy(s.w0).normalize(), wl); s.Q.premultiply(q1).normalize(); } } }
         // where the wrist should be; then on its way there: a spring for the point and its own for the distance from the
         // shoulder (so it swings round the shoulder in an arc instead of cutting in close to it)
-        const Wf = s.W.copy(s.off).applyQuaternion(s.Q).negate().add(s.goal), Wt = s.spec.snap ? Wf : via(s, s.P, Wf, s.V ??= V(0, 0, 0)) || Wf, Sh = shoulder(s, V(0, 0, 0)), rt = Wt.distanceTo(Sh);
-        if (s.spec.snap) { s.P.copy(Wt); s.Pv.set(0, 0, 0); s.r = rt; s.rv = 0; }
+        // mix = [how far to its mark, how far turned the way asked]: blended exactly from where its pose has the hand (a hand
+        // coming down onto the ground mid-cartwheel, or lifting off it)
+        if (mx) { poseHand(s, v8, q3, v7); s.Q.slerpQuaternions(q3, Q || q3, mx[1]); const pl = s.spec.pole || [.7, -.4, -1]; s.pole.copy(v7).lerp(v6.set(sx * pl[0], pl[1], pl[2]).normalize(), mx[1]).normalize(); }
+        const Wf = s.W.copy(s.off).applyQuaternion(s.Q).negate().add(s.goal), Wt = mx ? v8.lerp(Wf, mx[0]) : snap ? Wf : via(s, s.P, Wf, s.V ??= V(0, 0, 0)) || Wf, Sh = shoulder(s, V(0, 0, 0)), rt = Wt.distanceTo(Sh);
+        if (snap) { s.P.copy(Wt); s.Pv.set(0, 0, 0); s.r = rt; s.rv = 0; }
         else for (let i = 0; i < n; i++) { v1.copy(Wt).sub(s.P).multiplyScalar(w * w).addScaledVector(s.Pv, -2 * w); s.Pv.addScaledVector(v1, h); s.P.addScaledVector(s.Pv, h);
           s.rv += (w * w * (rt - s.r) - 2 * w * s.rv) * h; s.r += s.rv * h; }
-        const P = V(0, 0, 0).copy(s.P).sub(Sh), far = s.P.distanceTo(Wf);
+        const P = V(0, 0, 0).copy(s.P).sub(Sh), far = mx ? 0 : s.P.distanceTo(Wf);
         if (P.lengthSq() > 1e-8) P.setLength(Math.max(.06, s.r * Math.min(1, far / .04) + P.length() * (1 - Math.min(1, far / .04)))).add(Sh); else P.copy(s.P);   // (the arc fades out as it arrives)
         const k = Math.min(1, Math.max(0, (far - .01) / .07));
         // on its way: round the body, not through it (the palm's middle kept clear of every solid part; less so as it
@@ -11287,11 +11442,11 @@ function jestLimbs(J) {
         if (k > 0) { const P0 = v8.copy(P);
           for (let it = 0; it < 2; it++) { const pw = v5.set(HAND_AT.palm[0] * sx, HAND_AT.palm[1], HAND_AT.palm[2]).applyQuaternion(s.Q).add(P0).add(s.pushW).applyMatrix4(J.g.matrixWorld);
             for (const vl of AVOID) { const dd = pushOut(vl, pw); if (dd > 0 && dd < .05) s.pushW.addScaledVector(v4.transformDirection(gInv), dd / J.SC * k); } } }   // (deeper in, it is crossing: via() takes it round)
-        if (s.spec.snap) { s.push.copy(s.pushW); s.pushV.set(0, 0, 0); }
+        if (snap) { s.push.copy(s.pushW); s.pushV.set(0, 0, 0); }
         else { const wp = w * 1.5; for (let i = 0; i < n; i++) { v1.copy(s.pushW).sub(s.push).multiplyScalar(wp * wp).addScaledVector(s.pushV, -2 * wp); s.pushV.addScaledVector(v1, h); s.push.addScaledVector(s.pushV, h); } }
         P.add(s.push);
         // solve; then once more with the hand's turn as the wrist could make it (a clamped wrist moves the chosen part)
-        let made = solve(s, P, Q ? s.Q : null, s.spec, q3);
+        let made = solve(s, P, Q || mx ? s.Q : null, s.spec, q3);
         if (Q && s.off.lengthSq() > 0) { v1.copy(s.off).applyQuaternion(made).sub(v2.copy(s.off).applyQuaternion(s.Q)); if (v1.lengthSq() > 1e-8) { P.sub(v1); made = solve(s, P, s.Q, s.spec, q3); } }
         // what is left over (the bones' small offsets, the chest's breathing) taken off, and solved once more
         const want = v8.copy(s.off).applyQuaternion(made).add(P);
@@ -11322,7 +11477,7 @@ function jestFeet(J) {
   const F = {};
   for (const L of J.legs) F[L.sx] = { L, mode: 'air', w: 0, lock: V(0, 0, 0), yaw: 0, step: null, from: V(0, 0, 0), fromYaw: 0,
     fk: { A: V(0, 0, 0), Q: new T.Quaternion(), th: new T.Quaternion(), toe: 0, ball: V(0, 0, 0), yaw: 0, p: 0, gap: 0, v: 0, prev: V(0, 0, 0), had: false }, A: V(0, 0, 0), Q: new T.Quaternion(), toe: 0, tball: V(0, 0, 0), since: 0, g0: 0, hA: V(0, 0, 0), hQ: new T.Quaternion(), hToe: 0 };
-  let free = {}, pivot = false, hold = false, slideTo = {}, gait = null, s = J.SC, dt_ = 1 / 60, D = 0, Dv = 0;   // (D: how far the hips have sunk to let a leg reach)
+  let free = {}, pivot = false, hold = false, slideTo = {}, pins = {}, gait = null, s = J.SC, dt_ = 1 / 60, D = 0, Dv = 0;   // (D: how far the hips have sunk to let a leg reach)
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   // a point of the foot (heel, instep, ball) in the world, for a foot turned Q at the ankle with its toe bent `toe`, from the ankle
   const off = (name, Q, toe, L, out) => { const p = FOOT_AT[name]; out.set(p[0], p[1], p[2]);
@@ -11409,7 +11564,7 @@ function jestFeet(J) {
   }
   const Fx = {
     F,
-    begin() { free = {}; pivot = false; hold = false; slideTo = {}; gait = null; },
+    begin() { free = {}; pivot = false; hold = false; slideTo = {}; pins = {}; gait = null; },
     // walking: ph its stride's phase (a half turn of it per stride), half: how far the body goes in a stride (0: stepping round
     // on the spot), dir: the way it goes [x, z] (world), lift: how high a foot is carried
     // shape (optional): pk < 1 rises early (the knee drawn up first), a0..a1 when in its swing it goes across, pmax how
@@ -11422,7 +11577,11 @@ function jestFeet(J) {
     // slide(sx, x, z, p): a planted foot drawn along the ground to (x, z) (its ball, in the world), its heel raised p (less
     // than 0: the heel down and the toes up, a leg stretched out along the ground); the act moves it smoothly
     slide(sx, x, z, p = 0) { slideTo[sx] = [x, z, p]; },
+    // pin(sx, {x, z, yaw, p, w, lift}): the act holds this foot itself, its ball on (x, z) pointing yaw, heel raised p, lifted
+    // `lift` off the ground, w of the way from its pose (1: exactly there), whichever way up the body is (acrobatics)
+    pin(sx, o) { pins[sx] = o; },
     reset() { for (const sx in F) { F[sx].mode = 'air'; F[sx].w = 0; F[sx].step = null; } },
+    get sunk() { return D; },   // (how far the hips are sunk just now to let the legs reach)
     solve(dt, o = {}) {
       s = J.g.getWorldScale(v1).y; dt_ = dt;
       J.g.updateMatrixWorld(true);
@@ -11432,6 +11591,7 @@ function jestFeet(J) {
       for (const sx of [1, -1]) readFK(F[sx]);
       for (const sx of [1, -1]) {
         const f = F[sx], k = f.fk, o2 = F[-sx];
+        if (pins[sx]) { const q = pins[sx]; if (f.mode !== 'plant') { f.since = 0; f.g0 = 0; } f.mode = 'plant'; f.step = f.gs = null; f.sh = 0; f.lock.set(q.x, 0, q.z); f.yaw = q.yaw; f.w = q.w; continue; }
         if (free[sx] || !up) { if (f.mode !== 'air') { f.mode = 'air'; f.step = null; } f.w = Math.max(0, f.w - dt * (free[sx] || 9)); continue; }
         if (gait && f.mode !== 'step') { walkFoot(f, dt); continue; }   // (a step already under way finishes first)
         if (f.mode === 'gait') {   // stopped mid-stride: the foot in the air finishes as a step down to where the pose puts it
@@ -11464,7 +11624,7 @@ function jestFeet(J) {
       // the hips sink if a planted leg can't reach its foot (never more than a little: past that the foot steps)
       let drop = 0;
       for (const sx of [1, -1]) { const f = F[sx]; if (f.mode === 'air' && f.w <= 0) continue;
-        const k = f.fk, st = f.step || f.gs, at = f.mode === 'step' || f.mode === 'gait' ? f.tball : f.lock, ls = st ? Math.sin(Math.PI * (st.pk ? Math.pow(st.u, st.pk) : st.u)) : 0, lift = st ? ls * st.lift + (st.h0 || 0) * (1 - smooth(0, 1, st.u)) : 0, p = st ? Math.min(st.pmax || LIFT_PMAX, Math.max(.15, k.p)) * ls + Math.max(0, Math.min(PMAX, k.p)) * (1 - ls) : slideTo[sx] && f.mode === 'plant' ? slideTo[sx][2] : Math.max(0, Math.min(PMAX, k.p));
+        const k = f.fk, st = f.step || f.gs, at = f.mode === 'step' || f.mode === 'gait' ? f.tball : f.lock, ls = st ? Math.sin(Math.PI * (st.pk ? Math.pow(st.u, st.pk) : st.u)) : 0, lift = pins[sx] ? pins[sx].lift || 0 : st ? ls * st.lift + (st.h0 || 0) * (1 - smooth(0, 1, st.u)) : 0, p = pins[sx] ? pins[sx].p || 0 : st ? Math.min(st.pmax || LIFT_PMAX, Math.max(.15, k.p)) * ls + Math.max(0, Math.min(PMAX, k.p)) * (1 - ls) : slideTo[sx] && f.mode === 'plant' ? slideTo[sx][2] : Math.max(0, Math.min(PMAX, k.p));
         if (f.mode === 'plant' && f.sh > 0) { f.sh = f.sh < .002 ? 0 : f.sh * (1 - Math.min(1, dt * 16)); }   // (just put down from a little above: it settles)
         if (f.mode === 'air') { f.A.copy(f.hA); f.Q.copy(f.hQ); f.toe = f.hToe; }   // (lifting off: from the foot as it was last held)
         else { onGround(f, at, f.yaw, p, lift + (f.mode === 'plant' ? f.sh || 0 : 0)); f.tball.copy(at); f.hA.copy(f.A); f.hQ.copy(f.Q); f.hToe = f.toe; }
@@ -11472,7 +11632,7 @@ function jestFeet(J) {
           f.A.set(f.A.x + (k.A.x - f.A.x) * rh, f.A.y + (k.A.y - f.A.y) * rv + Math.sin(Math.PI * r) * Math.min(.07, across * .4), f.A.z + (k.A.z - f.A.z) * rh); }
         else f.A.lerpVectors(k.A, v2.copy(f.A), f.w);
         f.Q.slerpQuaternions(k.Q, q2.copy(f.Q), f.w); f.toe = k.toe + (f.toe - k.toe) * f.w;
-        if (f.mode !== 'air') { const bb = off('ball', f.Q, f.toe, f.L, v4); f.A.x = at.x - bb.x; f.A.z = at.z - bb.z; }   // (on the ground, its ball is on its spot from the first frame; the rest of the foot settles)
+        if (f.mode !== 'air' && !(pins[sx] && f.w < 1)) { const bb = off('ball', f.Q, f.toe, f.L, v4); f.A.x = at.x - bb.x; f.A.z = at.z - bb.z; }   // (on the ground, its ball is on its spot from the first frame; the rest of the foot settles)
         { let lo = 1e9; for (const n of ['heel', 'instep', 'ball', 'tip']) { const w = v5.copy(f.A).add(off(n, f.Q, f.toe, f.L, v4)); lo = Math.min(lo, w.y - landY(w.x, w.z)); }
           if (lo < .002) f.A.y += .002 - lo; }   // (half put down, half posed: never under the ground)
         f.L.th.getWorldPosition(v3); drop = Math.max(drop, (f.A.distanceTo(v3) / s - (REACH - .002)) * f.w); }
