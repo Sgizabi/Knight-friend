@@ -1,45 +1,49 @@
 {
-  "start": "2026-11-29T18:55:20+00:00",
+  "start": "2026-11-29T21:01:39+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
-      "action": "sit",
+      "place": "desk",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "inspect shelf",
       "thoughts": [
-        "The rain sounds like a drum circle."
+        "Shelf still wobbles a tad",
+        "Rain makes the wood swell"
       ]
     },
     {
       "place": "fire",
-      "action": "gaze",
+      "action": "sit",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Fire is the only coworker that doesn’t complain."
+        "Fire is a reliable coworker",
+        "Rain sounds like a drum line"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to update the stone log before it gets messy."
+        "Need to sharpen the chisel",
+        "Glass shards still rattle"
       ]
     },
     {
-      "place": "forge",
-      "action": "stand",
+      "place": "bedroll",
+      "action": "sit",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Maybe I can tighten the bellows while the rain pauses."
+        "Warm enough for a short nap",
+        "Will check roof later"
       ]
     }
   ]

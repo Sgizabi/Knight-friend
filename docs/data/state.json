@@ -35,75 +35,74 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 94,
-    "last_wake": "2026-11-29T18:55:20+00:00",
+    "wakeups": 95,
+    "last_wake": "2026-11-29T21:01:39+00:00",
     "nights_slept_through": 40
   },
   "plan": {
-    "start": "2026-11-29T18:55:20+00:00",
+    "start": "2026-11-29T21:01:39+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
-        "action": "sit",
+        "place": "desk",
+        "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "sigh",
+        "note": "inspect shelf",
         "thoughts": [
-          "The rain sounds like a drum circle."
+          "Shelf still wobbles a tad",
+          "Rain makes the wood swell"
         ]
       },
       {
         "place": "fire",
-        "action": "gaze",
+        "action": "sit",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Fire is the only coworker that doesn’t complain."
+          "Fire is a reliable coworker",
+          "Rain sounds like a drum line"
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
+        "place": "workbench",
+        "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to update the stone log before it gets messy."
+          "Need to sharpen the chisel",
+          "Glass shards still rattle"
         ]
       },
       {
-        "place": "forge",
-        "action": "stand",
+        "place": "bedroll",
+        "action": "sit",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Maybe I can tighten the bellows while the rain pauses."
+          "Warm enough for a short nap",
+          "Will check roof later"
         ]
       }
-    ],
-    "applied_until": "2026-11-29T20:30:25+00:00",
-    "live_thought": {
-      "text": "Rain drums, fire steadies, stone feels warm beneath me.",
-      "time": "2026-11-29T20:30:25+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-29T21:00:32+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-11-29T21:01:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "build a simple shelf from reclaimed wood to organize tools and shards",
-    "thought": "The rain drums on the roof, the fire hums steady. I have ideas for a little shelf to keep the ink bottle and shards tidy."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 78.9,
-    "warmth": 80.4,
-    "inspiration": 98.6,
-    "spirit": 64.6
+    "rest": 72.9,
+    "warmth": 82.5,
+    "inspiration": 86.6,
+    "spirit": 71.7
   },
   "needs_prev": {
     "rest": 78.2,
@@ -111,7 +110,7 @@
     "inspiration": 98.6,
     "spirit": 64.9
   },
-  "needs_at": "2026-11-29T21:00:32+00:00",
+  "needs_at": "2026-11-29T21:01:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -198,128 +197,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Reinforced Lantern Handle",
-        "about": "A sturdy handle for a lantern, easy to grip and mount",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.03,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.04,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.08
-            ],
-            "pos": [
-              -0.06,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.08
-            ],
-            "pos": [
-              0.06,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              -0.06,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              0.06,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          }
-        ],
-        "made": "2026-11-25T01:00:38+00:00"
-      },
       {
         "name": "Lantern Handle Guard",
         "about": "A small metal guard to reinforce a lantern handle and protect the hand.",
@@ -2266,6 +2143,128 @@
           }
         ],
         "made": "2026-11-29T13:00:34+00:00"
+      },
+      {
+        "name": "Simple Desk Shelf",
+        "about": "A small wooden shelf for the desk, three shelves high.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.4,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.19,
+              0.15,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.25,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.2,
+              0.02
+            ],
+            "pos": [
+              0.19,
+              0.1,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          }
+        ],
+        "made": "2026-11-29T21:00:35+00:00"
       }
     ],
     "buildings": [
@@ -2365,8 +2364,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T20:30:25+00:00",
-    "seen_until": "2026-11-29T18:49:16+00:00"
+    "updated": "2026-11-29T21:01:39+00:00",
+    "seen_until": "2026-11-29T20:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2606,5 +2605,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T21:00:32+00:00"
+  "exported": "2026-11-29T21:01:39+00:00"
 }

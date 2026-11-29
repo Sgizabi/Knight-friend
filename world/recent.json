@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-22T13:01:32+00:00",
-    "activity": "raise",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I tightened the new support beam for the bathhouse. The joint squeaked, so I wedged another thin strip. The strip stayed, no wobble. I sketched a quick note about adding an export button for the shim list. The rain still taps the roof.",
-    "creations": []
-  },
-  {
     "time": "2026-11-22T15:01:34+00:00",
     "activity": "raise",
     "mood": "content",
@@ -523,6 +515,14 @@
     "mood": "content",
     "emote": "dots",
     "text": "I counted the stair stones up to the forty‑fifth row. Found a fresh chip near the edge and marked it with chalk. The rain kept hammering the roof, but the fire stayed steady. I slipped a shard into my pocket and noted the spot in the log.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-29T21:01:39+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new desk shelf in place. The three shelves line up but the middle one leans a bit. I tightened the last screw and nudged it straight. The fire kept its heat while the rain drummed louder. I slipped a stray shard into my pocket again.",
     "creations": []
   }
 ]
