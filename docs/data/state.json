@@ -59,18 +59,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-29T13:00:27+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-11-29T13:00:31+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "add a new decorative metal plate to the lantern guard for extra protection",
+    "thought": "The rain hammers the roof but the fire is steady. I have ideas for another little thing to make."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 64.3,
+    "warmth": 62.8,
     "inspiration": 100.0,
-    "spirit": 63.8
+    "spirit": 63.5
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +78,7 @@
     "inspiration": 100.0,
     "spirit": 63.8
   },
-  "needs_at": "2026-11-29T13:00:27+00:00",
+  "needs_at": "2026-11-29T13:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2562,5 +2562,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T13:00:27+00:00"
+  "exported": "2026-11-29T13:00:31+00:00"
 }
