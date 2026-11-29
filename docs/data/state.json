@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-29T22:00:33+00:00",
+    "applied_until": "2026-11-29T22:30:23+00:00",
     "live_thought": {
-      "text": "Rain drums, I tighten the last bolt, stone steady beneath my hands.",
-      "time": "2026-11-29T22:00:33+00:00"
+      "text": "Fire crackles, rain drums, I stare at the shelf.",
+      "time": "2026-11-29T22:30:23+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T22:00:33+00:00",
+    "since": "2026-11-29T22:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.3,
+    "warmth": 81.6,
+    "inspiration": 86.6,
+    "spirit": 70.2
+  },
+  "needs_prev": {
     "rest": 70.9,
     "warmth": 83.1,
     "inspiration": 86.6,
     "spirit": 70.7
   },
-  "needs_prev": {
-    "rest": 71.8,
-    "warmth": 82.6,
-    "inspiration": 86.6,
-    "spirit": 71.2
-  },
-  "needs_at": "2026-11-29T22:00:33+00:00",
+  "needs_at": "2026-11-29T22:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2369,7 +2369,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T22:00:33+00:00",
+    "updated": "2026-11-29T22:30:23+00:00",
     "seen_until": "2026-11-29T20:55:30+00:00"
   },
   "gifts": [],
@@ -2615,5 +2615,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T22:00:33+00:00"
+  "exported": "2026-11-29T22:30:24+00:00"
 }
