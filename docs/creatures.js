@@ -7231,17 +7231,18 @@ const BEASTS = {
   },
   animals: {
     name: 'Small life', hour: 13,
-    blurb: 'The ordinary animals about the keep, decided hour by hour by the time of day, the season and the weather: crows on the walls, small birds in the dead tree, hares on the plain, deer at the forest edge, butterflies in summer, an owl and bats at night, a fox on the plain, fish in the lake, and now and then a stray cat. They shy away from anything big or hostile, and from the knight if he comes close.',
+    blurb: 'The ordinary animals about the keep, decided hour by hour by the time of day, the season and the weather: crows on the walls, small birds in the dead tree, hares on the plain, deer at the forest edge, butterflies in summer, an owl and bats at night, a fox on the plain, fish in the lake, and now and then a stray cat. Further off (drawn in batches, so they cost little): a herd on the far plain, a flock over the forest, ducks on the lake, a hawk over the hills, geese going south in autumn, fireflies on summer nights. They shy away from anything big or hostile, and from the knight if he comes close.',
     view: [[-6, 2.6, 6], [-11, 1.2, -2]],
-    variants: [['crows', 'crows'], ['songbirds', 'small birds'], ['hares', 'hares'], ['deer', 'deer'], ['butterflies', 'butterflies'], ['owl', 'an owl'], ['bats', 'bats'], ['fox', 'a fox'], ['fish', 'fish'], ['cat', 'a stray cat']],
+    variants: [['crows', 'crows'], ['songbirds', 'small birds'], ['hares', 'hares'], ['deer', 'deer'], ['butterflies', 'butterflies'], ['owl', 'an owl'], ['bats', 'bats'], ['fox', 'a fox'], ['fish', 'fish'], ['cat', 'a stray cat'], ['herd', 'far: a herd'], ['flock', 'far: a flock'], ['ducks', 'far: ducks'], ['hawk', 'far: a hawk'], ['geese', 'far: geese'], ['fireflies', 'far: fireflies']],
     knight: { place: 'courtyard', action: 'stand', emote: 'dots', note: 'watching the animals' },
     build(root) {
       const kind = root.userData.appearance?.variant?.kind || 'crows';
       const VIEW = { crows: [[-9, 2.4, 3], [-11, 1.4, -4]], songbirds: [[-6.6, 1.6, .6], [-8.8, 1.3, -1.6]], hares: [[-2, 2, 8.5], [2, .4, 15]], deer: [[-21, 2, 6], [-31, 1.1, 2]],
-        butterflies: [[-7.5, 1.6, 3], [-11, .9, 0]], owl: [[-7, 1.9, .2], [-8.85, 2.4, -2.15]], bats: [[-9, 1.6, 7], [-6, 5, 0]], fox: [[-12, 2.2, 3.5], [-10, .3, 9]], fish: [[18, 2.5, 13], [26, -.3, 22]], cat: [[-9.5, 1.9, -1.2], [-11, 1.3, -4.3]] };
+        butterflies: [[-7.5, 1.6, 3], [-11, .9, 0]], owl: [[-7, 1.9, .2], [-8.85, 2.4, -2.15]], bats: [[-9, 1.6, 7], [-6, 5, 0]], fox: [[-12, 2.2, 3.5], [-10, .3, 9]], fish: [[18, 2.5, 13], [26, -.3, 22]], cat: [[-9.5, 1.9, -1.2], [-11, 1.3, -4.3]],
+        herd: [[-2, 4, 22], [0, 1, 42]], flock: [[-26, 6, 8], [-56, 16, 0]], ducks: [[19, 2.2, 15], [27, .2, 23]], hawk: [[4, 4, -12], [4, 22, -38]], geese: [[-4, 3, 10], [0, 26, -6]], fireflies: [[-2, 2.2, 7.5], [2, .8, 20]] };
       const [[cx, cy, cz], [tx, ty, tz]] = VIEW[kind];                   // (heights above the ground there: the land is not flat)
       this.view = [[cx, Math.max(cy, gy(cx, cz) + 1.6), cz], [tx, gy(tx, tz) + Math.max(.4, ty - gy(tx, tz) > 0 ? ty - Math.max(0, gy(tx, tz)) : .6), tz]];
-      this.hour = { owl: 22, bats: 18, fox: 22, deer: 18, hares: 18 }[kind] ?? 13;
+      this.hour = { owl: 22, bats: 18, fox: 22, deer: 18, hares: 18, herd: 17, fireflies: 22.3 }[kind] ?? 13;
       return ANIMALS[kind](root, { scared: () => false });
     },
   },
@@ -10062,6 +10063,466 @@ const ANIMALS = {
     };
   },
 };
+// ================================================================ FAR LIFE
+// Further off on the land, so it is never empty: a herd on the far plain, a flock over the forest, ducks on the
+// lake, a hawk over the hills, geese going south, fireflies on summer nights. Each kind is drawn in one batch or
+// two (instanced): the legs, necks and wings are moved in the vertex shader from four numbers per animal (aA),
+// so a whole herd costs about what one near animal does. Fewer of them on lower quality.
+const FAR_VS = `
+  float fpt = aPart;
+  if (fpt > .5 && fpt < 4.5) {                      // a leg (1 front left, 2 front right, 3 hind left, 4 hind right): swings at the hip
+    float fr = fpt < 2.5 ? 1.0 : 0.0, lf = mod(fpt, 2.0) > .5 ? 1.0 : 0.0;
+    float pw = fr > .5 ? (lf > .5 ? 1.5708 : 4.7124) : (lf > .5 ? 0.0 : 3.1416);   // walking: one foot after another
+    float pg = fr > .5 ? (lf > .5 ? 0.0 : .4) : (lf > .5 ? 3.1416 : 3.54);         // bounding: the fronts together, then the hinds
+    float a = sin(aA.x + mix(pw, pg, aA.w)) * aA.y;
+    vec3 pv = vec3(transformed.x, uLeg.x, fr > .5 ? uLeg.y : uLeg.z);
+    transformed = pv + farRotX(transformed - pv, a * (fr > .5 ? 1.0 : 1.15));
+  }
+  if ((fpt > 4.5 && fpt < 5.5) || fpt > 8.5) {      // the neck (5), and the head on it (9): down to graze, up to listen
+    if (fpt > 8.5) { vec3 hv = vec3(0.0, uNeck.z, uNeck.w); transformed = hv + farRotX(transformed - hv, -.42 * aA.z); }
+    vec3 nv = vec3(0.0, uNeck.x, uNeck.y); transformed = nv + farRotX(transformed - nv, aA.z);
+  }
+  if (fpt > 5.5 && fpt < 7.5) {                     // a wing (6 on the +x side, 7 on the -x): beats, folds, holds a lift
+    float sd = fpt < 6.5 ? 1.0 : -1.0;
+    vec3 wv = vec3(sd * uWing.x, uWing.y, 0.0), d = transformed - wv;
+    d.x *= 1.0 - .82 * aA.z; d.z *= 1.0 + .25 * aA.z;
+    float tip = clamp(abs(d.x) / max(uWing.z, .01), 0.0, 1.0);                     // (the outer wing trails the beat a little)
+    float a = sd * (sin(aA.x - tip * .5) * aA.y + aA.w);
+    transformed = wv + farRotZ(d, a);
+  }`;
+const FAR_ROT = `attribute float aPart;\nattribute vec4 aA;\nuniform vec4 uLeg, uNeck, uWing;
+vec3 farRotX(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c); }
+vec3 farRotZ(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c - v.y * s, v.x * s + v.y * c, v.z); }\n`;
+function farMat(o = {}) {
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: o.rough ?? .9, flatShading: true, side: o.side ?? T.FrontSide });
+  const u = { uLeg: { value: new T.Vector4(...(o.leg || [0, 0, 0, 0])) }, uNeck: { value: new T.Vector4(...(o.neck || [0, 0, 0, 0])) }, uWing: { value: new T.Vector4(...(o.wing || [0, 0, 0, 0])) } };
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u); sh.vertexShader = FAR_ROT + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FAR_VS); };
+  m.customProgramCacheKey = () => 'farlife' + m.side;
+  return m;
+}
+// one geometry from simple pieces: [shape, colour, part, at, turn, scale]; each vertex keeps its colour and its part
+function farGeo(parts) {
+  const P3 = [], N3 = [], C3 = [], A1 = [], col = new T.Color(), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler();
+  for (const [g0, c, part = 0, at = [0, 0, 0], rot = [0, 0, 0], scl = 1] of parts) {
+    const g = g0.index ? g0.toNonIndexed() : g0.clone();
+    g.applyMatrix4(m4.compose(new T.Vector3(...at), q.setFromEuler(e.set(...rot)), new T.Vector3(...(Array.isArray(scl) ? scl : [scl, scl, scl]))));
+    if (!g.attributes.normal) g.computeVertexNormals();
+    col.set(c); const n = g.attributes.position.count;
+    P3.push(...g.attributes.position.array); N3.push(...g.attributes.normal.array);
+    for (let i = 0; i < n; i++) { C3.push(col.r, col.g, col.b); A1.push(part); }
+    g.dispose();
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(P3, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(N3, 3));
+  geo.setAttribute('color', new T.Float32BufferAttribute(C3, 3)); geo.setAttribute('aPart', new T.Float32BufferAttribute(A1, 1));
+  return geo;
+}
+const farTri = (pts) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts.flat(), 3)); g.computeVertexNormals(); return g; };
+const farIco = (d = 1) => new T.IcosahedronGeometry(1, d);
+const farQ = () => ({ low: .5, medium: .75 }[A.qLevel] ?? 1);     // (how many, by the graphics quality)
+// a batch of n animals: place each (where, which way, how big) and move its parts (aA), then done() once a frame
+function farBatch(root, geo, mat, n) {
+  const mesh = new T.InstancedMesh(geo, mat, n); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = false;
+  const aA = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4); aA.setUsage(T.DynamicDrawUsage); geo.setAttribute('aA', aA);
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  const white = new T.Color(1, 1, 1); for (let i = 0; i < n; i++) mesh.setColorAt(i, white);
+  root.add(mesh);
+  const m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(0, 0, 0, 'YXZ'), p = new T.Vector3(), s = new T.Vector3(), zero = new T.Matrix4().makeScale(0, 0, 0);
+  return {
+    mesh, n,
+    set(i, x, y, z, yaw, pitch = 0, roll = 0, k = 1) { q.setFromEuler(e.set(pitch, yaw, roll)); mesh.setMatrixAt(i, m4.compose(p.set(x, y, z), q, s.setScalar(k))); },
+    hide(i) { mesh.setMatrixAt(i, zero); },
+    anim(i, a, b, c, d) { aA.setXYZW(i, a, b, c, d); },
+    tint(i, c) { mesh.setColorAt(i, c); mesh.instanceColor.needsUpdate = true; },
+    done() { mesh.instanceMatrix.needsUpdate = true; aA.needsUpdate = true; },
+  };
+}
+const farTone = (h, s, l) => new T.Color().setHSL(h, s, l, T.SRGBColorSpace);
+const turnTo = (from, to, k) => { let d = to - from; d = Math.atan2(Math.sin(d), Math.cos(d)); return from + d * k; };
+// the focus for 'What is about?': the middle of whoever is showing, and how big the group is
+function farFocus(pts) {
+  if (!pts.length) return null;
+  const c = new T.Vector3(); pts.forEach(p => c.add(p)); c.divideScalar(pts.length);
+  return { center: c, size: Math.max(3, ...pts.map(p => p.distanceTo(c) * 2)) };
+}
+
+// THE HERD: red deer grazing far out on the plain. Mostly heads down, drifting slowly as they graze; one or two
+// always looking up to listen; a fawn keeping near its mother, now and then a stag. They bound away over the
+// plain when something frightening is about, and drift back once it has gone.
+function farDeerGeo(stag) {
+  const coat = '#80603f', pale = '#d6c4a2', cream = '#ece2cf', dark = '#2a1f16';
+  const NL = .5, NN = .56, NP = [0, .98, .5], NH = [0, NP[1] + NN * Math.cos(NL), NP[2] + NN * Math.sin(NL)];
+  const parts = [
+    [farIco(), coat, 0, [0, .97, 0], [0, 0, 0], [.2, .25, .6]], [farIco(), coat, 0, [0, 1.0, .36], [0, 0, 0], [.18, .24, .25]],
+    [farIco(), coat, 0, [0, 1.0, -.36], [0, 0, 0], [.19, .24, .27]], [farIco(), pale, 0, [0, .83, .02], [0, 0, 0], [.15, .1, .46]],
+    [farIco(0), cream, 0, [0, 1.02, -.61], [0, 0, 0], [.12, .15, .06]], [farIco(0), coat, 0, [0, 1.14, -.64], [0, 0, 0], [.04, .07, .03]],
+    [new T.CylinderGeometry(.06, .11, NN, 6), coat, 5, [0, NP[1] + NN / 2 * Math.cos(NL), NP[2] + NN / 2 * Math.sin(NL)], [NL, 0, 0]],
+    [farIco(0), pale, 5, [0, NP[1] + NN * .45 * Math.cos(NL), NP[2] + NN * .45 * Math.sin(NL) + .045], [NL, 0, 0], [.045, .2, .04]],
+    [farIco(), coat, 9, [0, NH[1] + .02, NH[2] + .1], [.3, 0, 0], [.07, .08, .16]], [farIco(0), dark, 9, [0, NH[1] - .03, NH[2] + .24], [0, 0, 0], [.045, .045, .055]],
+    ...[-1, 1].map(sx => [new T.ConeGeometry(.05, .17, 4), coat, 9, [sx * .08, NH[1] + .1, NH[2] + .02], [0, 0, -sx * .75], [1, 1, .45]]),
+  ];
+  for (const [part, sx, z, r0] of [[1, 1, .38, .05], [2, -1, .38, .05], [3, 1, -.4, .075], [4, -1, -.4, .075]]) {
+    parts.push([new T.CylinderGeometry(r0, .035, .46, 5), coat, part, [sx * .1, .69, z], [0, 0, 0]]);
+    parts.push([new T.CylinderGeometry(.03, .022, .42, 5), coat, part, [sx * .1, .25, z + (part < 3 ? 0 : -.03)], [part < 3 ? 0 : .08, 0, 0]]);
+    parts.push([farIco(0), dark, part, [sx * .1, .03, z + .01], [0, 0, 0], [.03, .03, .04]]);
+  }
+  if (stag) for (const sx of [-1, 1]) {        // antlers: a beam each side, swept back and out, with tines
+    const ant = '#cbb89a', b0 = [sx * .05, NH[1] + .1, NH[2] + .04];
+    parts.push([new T.CylinderGeometry(.013, .022, .55, 4), ant, 9, [b0[0] + sx * .1, b0[1] + .24, b0[2] - .07], [-.25, 0, -sx * .4]]);
+    for (const [h, l] of [[.06, .16], [.2, .15], [.36, .13], [.48, .1]]) parts.push([new T.CylinderGeometry(.007, .012, l, 3), ant, 9, [b0[0] + sx * (.03 + h * .4), b0[1] + h * .92 + .04, b0[2] + .05 - h * .14], [.9, 0, -sx * .2]]);
+  }
+  return { geo: farGeo(parts), neck: [NP[1], NP[2], NH[1], NH[2]] };
+}
+function farHerd(root, o) {
+  const q = farQ(), near = ([x, z]) => z > 20 && z < 75 && x > -35 && x < 35;
+  const block = [...(A.trees || []).filter(near).map(([x, z]) => [x, z, 1.3]), ...(A.rocks || []).filter(near).map(([x, z, r]) => [x, z, r + .9])];
+  const clearAt = (x, z) => !block.some(([bx, bz, r]) => Math.hypot(bx - x, bz - z) < r) && Math.hypot(x - 27, (z - 23) * 1.25) > 15;
+  const BOX = [-13, 11, 33, 52], home = [BOX[0] + Math.random() * (BOX[1] - BOX[0]), BOX[2] + Math.random() * (BOX[3] - BOX[2])];
+  const n = Math.max(3, Math.round((7 + Math.floor(Math.random() * 6)) * q)), withStag = Math.random() < .45;
+  const D = farDeerGeo(false), S = farDeerGeo(true);
+  const mat = farMat({ leg: [.92, .38, -.4], neck: D.neck });
+  const does = farBatch(root, D.geo, mat, n), stags = farBatch(root, S.geo, mat, 1);
+  if (!withStag) stags.hide(0);
+  const all = [];
+  for (let i = 0; i < n + (withStag ? 1 : 0); i++) {
+    const stag = i === n, fawn = !stag && i > 0 && i >= n - Math.max(1, Math.floor(n / 5)), mom = fawn ? i - (n - Math.max(1, Math.floor(n / 5))) : -1;
+    let a, r, x, z; for (let k = 0; k < 30; k++) { a = Math.random() * 6.28; r = 1.5 + Math.random() * 5; x = home[0] + Math.cos(a) * r; z = home[1] + Math.sin(a) * r * .7; if (clearAt(x, z)) break; }
+    const d = { b: stag ? stags : does, i: stag ? 0 : i, stag, fawn, mom: mom >= 0 ? mom : -1, k: fawn ? .58 : stag ? 1.12 : .9 + Math.random() * .12,
+      x, z, yaw: Math.random() * 6.28, v: 0, ph: Math.random() * 6, head: 2.45, want: 2.45, sx: Math.cos(a) * r, sz: Math.sin(a) * r * .7,
+      tx: x, tz: z, next: Math.random() * 8, look: Math.random() * 20, sentinel: i === 1, gone: false, bob: 0 };
+    d.b.tint(d.i, new T.Color(1, 1, 1).multiplyScalar(fawn ? 1.12 : .88 + Math.random() * .2).multiply(new T.Color(1, .96 + Math.random() * .06, .9 + Math.random() * .1)));
+    all.push(d);
+  }
+  const cen = { x: home[0], z: home[1], tx: home[0], tz: home[1] };
+  let fled = 0, calmFor = 0;
+  root.userData.focus = () => farFocus(all.filter(d => !d.gone).map(d => new T.Vector3(d.x, gy(d.x, d.z) + .8, d.z)));
+  return (t, dt) => {
+    dt = Math.min(dt, .1);
+    const sc = o.scared(); calmFor = sc ? 0 : calmFor + dt; fled = sc ? 1 : calmFor > 25 ? 0 : fled;
+    // the herd drifts as it grazes: its middle wanders slowly over the plain
+    if (Math.hypot(cen.tx - cen.x, cen.tz - cen.z) < .5) { const nx = BOX[0] + Math.random() * (BOX[1] - BOX[0]), nz = BOX[2] + Math.random() * (BOX[3] - BOX[2]); if (Math.hypot(nx - cen.x, nz - cen.z) < 9) { cen.tx = nx; cen.tz = nz; } }
+    else { const dx = cen.tx - cen.x, dz = cen.tz - cen.z, L = Math.hypot(dx, dz); cen.x += dx / L * .06 * dt; cen.z += dz / L * .06 * dt; }
+    const awayX = cen.x - -6, awayZ = cen.z, aL = Math.hypot(awayX, awayZ) || 1;    // (away from the keep)
+    for (const d of all) {
+      let vmax = .55, gallop = 0;
+      if (fled) {                                                     // bounding away over the plain
+        d.tx = cen.x + awayX / aL * 60 + d.sx * 2; d.tz = cen.z + awayZ / aL * 60 + d.sz * 2; vmax = 7.5 + d.ph * .2; gallop = 1; d.want = -.25;
+      } else if (d.gone) {                                            // back again, walking in from where they went
+        d.gone = false;
+      } else {
+        if (t > d.next) {                                             // a few steps on to fresh grass, now and then
+          const m = d.mom >= 0 ? all[d.mom] : null, bx = m ? m.x + Math.sin(d.ph * 3) * .9 : cen.x + d.sx, bz = m ? m.z + Math.cos(d.ph * 3) * .9 : cen.z + d.sz;
+          for (let k = 0; k < 6; k++) { const nx = bx + (Math.random() - .5) * 2.2, nz = bz + (Math.random() - .5) * 2.2; if (clearAt(nx, nz)) { d.tx = nx; d.tz = nz; break; } }
+          d.next = t + (d.fawn ? 3 : 6) + Math.random() * 10;
+        }
+        const far = Math.hypot(d.tx - d.x, d.tz - d.z);
+        if (far > 4) vmax = 1.3;                                    // (fallen behind: a brisker walk)
+        if (t > d.look) { d.lookUntil = t + 2.5 + Math.random() * 4; d.look = t + (d.sentinel ? 6 : 14) + Math.random() * 18; }
+        const listening = t < (d.lookUntil || 0), moving = d.v > .15;
+        d.want = listening ? -.2 : moving ? .22 : 2.45 + Math.sin(t * .7 + d.ph) * .08;
+      }
+      // move: ease the speed, turn toward where it is going, legs by the ground covered
+      const dx = d.tx - d.x, dz = d.tz - d.z, dist = Math.hypot(dx, dz), wantV = dist > .15 ? Math.min(vmax, Math.sqrt(2 * (fled ? 6 : 1.2) * dist)) : 0;
+      d.v += Math.max(-4 * dt, Math.min((fled ? 9 : 1.5) * dt, wantV - d.v));
+      if (dist > .1 && d.v > .01) { const st = Math.min(dist, d.v * dt); d.x += dx / dist * st; d.z += dz / dist * st; d.yaw = turnTo(d.yaw, Math.atan2(dx, dz), 1 - Math.exp(-dt * (fled ? 5 : 2.5))); }
+      for (const [bx, bz, r] of block) { const ex = d.x - bx, ez = d.z - bz, e = Math.hypot(ex, ez); if (e < r && e > 1e-3) { d.x = bx + ex / e * r; d.z = bz + ez / e * r; } }   // (round a rock or a tree, never through)
+      d.head += (d.want - d.head) * (1 - Math.exp(-dt * (d.want < d.head ? 3.5 : 1.4)));   // (up quickly to listen, down slowly)
+      const stride = gallop ? 3.4 * d.k : 1.25 * d.k; d.ph += d.v * dt / stride * 6.283;
+      const amp = Math.min(1, d.v / (gallop ? 4 : .5)) * (gallop ? .75 : .25);
+      const bound = gallop * Math.min(1, d.v / 4), y = gy(d.x, d.z) + Math.max(0, Math.sin(d.ph)) * .28 * bound * d.k;
+      const pitch = Math.cos(d.ph) * .14 * bound + (d.head > 1.5 ? .05 : 0);
+      const farFrom = Math.hypot(d.x - cen.x, d.z - cen.z);
+      if (fled && farFrom > 40) { d.gone = true; d.b.hide(d.i); continue; }
+      if (d.gone) { d.b.hide(d.i); continue; }
+      d.b.set(d.i, d.x, y, d.z, d.yaw, pitch, 0, d.k);
+      d.b.anim(d.i, d.ph, amp, d.head, bound);
+    }
+    does.done(); stags.done();
+  };
+}
+
+// THE FLOCK: a cloud of small dark birds wheeling over the forest, the whole cloud stretching, folding and turning
+// as one; now and then it pours down into the trees and is gone, then bursts up again. Scared: up and away west.
+function farFlock(root, o) {
+  const q = farQ(), n = Math.round(54 * q);
+  const body = '#1c1c22';
+  const geo = farGeo([
+    [farIco(), body, 0, [0, 0, 0], [0, 0, 0], [.034, .03, .085]], [farIco(0), body, 0, [0, .012, .075], [0, 0, 0], [.026, .025, .03]],
+    [farTri([[0, 0, -.06], [.03, 0, -.13], [-.03, 0, -.13]]), body, 0],
+    [farTri([[.02, .005, .035], [.2, 0, -.04], [.02, .005, -.03]]), '#24242c', 6], [farTri([[-.02, .005, .035], [-.02, .005, -.03], [-.2, 0, -.04]]), '#24242c', 7],
+  ]);
+  const mat = farMat({ wing: [.02, .005, .18], side: T.DoubleSide });
+  const B = farBatch(root, geo, mat, n);
+  const roost = (A.trees || []).filter(([x, z]) => x < -40 && x > -75 && Math.abs(z) < 30).sort(() => Math.random() - .5).slice(0, 4);
+  const birds = Array.from({ length: n }, (_, i) => {
+    const u = Math.random() * 2 - 1, a = Math.random() * 6.28, r = Math.cbrt(Math.random());
+    const tr = roost[i % Math.max(1, roost.length)] || [-50, 0, 1];
+    return { s: [Math.sqrt(1 - u * u) * Math.cos(a) * r, u * r, Math.sqrt(1 - u * u) * Math.sin(a) * r], ph: Math.random() * 6.28, w: Math.random() * 6.28,
+      crown: new T.Vector3(tr[0] + (Math.random() - .5) * 1.4, gy(tr[0], tr[1]) + 2.6 * (tr[2] || 1) + Math.random() * 1.2, tr[1] + (Math.random() - .5) * 1.4), delay: Math.random() * 3,
+      p: new T.Vector3(), prev: null, yaw: 0, pitch: 0, roll: 0 };
+  });
+  B.mesh.instanceColor && birds.forEach((b, i) => B.tint(i, farTone(.66, .08, .08 + Math.random() * .07)));
+  const CYCLE = 170, DOWN = 118, UP = 150;                                       // (wheeling, then into the trees, then up again)
+  let off = Math.random() * CYCLE, away = 0;
+  const cloud = new T.Vector3(), tmp = new T.Vector3();
+  root.userData.focus = () => away > .9 ? null : farFocus(birds.filter(b => b.shown).map(b => b.p));
+  return (t, dt) => {
+    dt = Math.min(dt, .1);
+    away += ((o.scared() ? 1 : 0) - away) * (1 - Math.exp(-dt * (o.scared() ? .5 : .08)));
+    const ct = (t + off) % CYCLE;
+    const cx = -56 + Math.sin(t * .045) * 10 + Math.sin(t * .11) * 3, cz = Math.sin(t * .033 + 1) * 20;
+    cloud.set(cx - away * 80, gy(cx, cz) + 15 + Math.sin(t * .09) * 4 + away * 25, cz);
+    const ax = 5 + Math.sin(t * .21) * 2.8, ay = 1.1 + Math.sin(t * .33 + 1) * .7, az = 3 + Math.sin(t * .17 + 2) * 2, rot = t * .16 + Math.sin(t * .07) * 2.2;
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    for (let i = 0; i < n; i++) {
+      const b = birds[i], w = Math.sin(t * .9 + b.w) * .25;
+      const lx = b.s[0] * ax * (1 + w), ly = b.s[1] * ay + Math.sin(t * 1.3 + b.ph) * .35, lz = b.s[2] * az * (1 - w * .5);
+      tmp.set(cloud.x + lx * cr - lz * sr, cloud.y + ly + Math.sin(lx * .4 + t * .8) * .8, cloud.z + lx * sr + lz * cr);
+      // into the trees and out again, each bird a moment apart (a pour, not a block)
+      const into = smooth(DOWN + b.delay, DOWN + b.delay + 9, ct) * (1 - smooth(UP + b.delay * .5, UP + b.delay * .5 + 5, ct));
+      if (into > 0 && away < .5) tmp.lerp(b.crown, into);
+      if (!b.prev) b.prev = tmp.clone();
+      const vx = tmp.x - b.prev.x, vy = tmp.y - b.prev.y, vz = tmp.z - b.prev.z, sp = Math.hypot(vx, vz) / Math.max(dt, 1e-3);
+      if (sp > .05) { const ny = Math.atan2(vx, vz), dy = Math.atan2(Math.sin(ny - b.yaw), Math.cos(ny - b.yaw)); b.roll += (-dy / Math.max(dt, 1e-3) * .08 - b.roll) * (1 - Math.exp(-dt * 4)); b.yaw = turnTo(b.yaw, ny, 1 - Math.exp(-dt * 8)); }
+      b.pitch += (-Math.atan2(vy, Math.hypot(vx, vz) + 1e-4) - b.pitch) * (1 - Math.exp(-dt * 5));
+      b.prev.copy(tmp); b.p.copy(tmp);
+      b.shown = into < .97 && away < .97;
+      if (!b.shown) { B.hide(i); continue; }
+      const glide = Math.sin(t * .6 + b.ph * .3) > .55 ? .15 : 1;                // (bursts of beats, then a short glide)
+      B.set(i, tmp.x, tmp.y, tmp.z, b.yaw, b.pitch, Math.max(-.8, Math.min(.8, b.roll)), 1.1);
+      B.anim(i, t * 26 + b.ph, .85 * glide * (1 - into * .5), into > .8 ? (into - .8) * 5 : 0, glide < 1 ? .12 : 0);
+    }
+    B.done();
+  };
+}
+
+// DUCKS on the lake: mallards, the drakes green-headed, the hens brown, paddling slowly in pairs, upending to feed
+// (tail to the sky, a ring spreading), now and then a pair taking a lap round the lake and splashing down again.
+// Scared: up off the water and away east; they come back once it is quiet, and land.
+function farDuckGeo(drake) {
+  const body = drake ? '#a39e96' : '#8a6a48', chest = drake ? '#6a3a26' : '#7a5a3c', head = drake ? '#1f5230' : '#7a5c40', bill = drake ? '#d8b030' : '#c08a3a', wing = drake ? '#7e766a' : '#74583c';
+  return farGeo([
+    [farIco(), body, 0, [0, .06, 0], [0, 0, 0], [.1, .075, .19]], [farIco(), body, 0, [0, .095, -.12], [-.3, 0, 0], [.07, .06, .1]],
+    [farIco(), chest, 0, [0, .075, .12], [0, 0, 0], [.085, .07, .08]], [farIco(), head, 0, [0, .13, .145], [0, 0, 0], [.04, .06, .04]],
+    [farIco(), head, 0, [0, .18, .165], [0, 0, 0], [.048, .052, .062]], [farIco(0), bill, 0, [0, .17, .232], [.15, 0, 0], [.022, .011, .05]],
+    ...(drake ? [[farIco(0), '#ecebe4', 0, [0, .115, .145], [0, 0, 0], [.044, .01, .044]], [farIco(0), '#141414', 0, [0, .13, -.21], [-.8, 0, 0], [.018, .03, .025]]] : [[farIco(0), '#5a4430', 0, [0, .11, -.21], [-.5, 0, 0], [.03, .02, .04]]]),
+    [farIco(), wing, 6, [.19, .1, -.02], [0, 0, 0], [.13, .012, .065]], [farIco(), wing, 7, [-.19, .1, -.02], [0, 0, 0], [.13, .012, .065]],
+  ]);
+}
+function farDucks(root, o) {
+  const LK = [27, 23], LV = -.35, RX = 8.6, RZ = 6.8, q = farQ();
+  const pairs = Math.max(2, Math.round((2 + Math.floor(Math.random() * 2)) * q)), extraHens = Math.random() < .5 ? 1 : 0;
+  const mat = farMat({ wing: [.06, .1, .26] });
+  const drakes = farBatch(root, farDuckGeo(true), mat, pairs), hens = farBatch(root, farDuckGeo(false), mat, pairs + extraHens);
+  const ringG = new T.RingGeometry(.85, 1, 22); ringG.rotateX(-Math.PI / 2);
+  const rings = new T.InstancedMesh(ringG, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: true }), 10);
+  rings.frustumCulled = false; root.add(rings); const ringAt = [], rm = new T.Matrix4(), rc = new T.Color();
+  for (let i = 0; i < 10; i++) { ringAt.push({ x: 0, z: 0, t: -99, big: 1 }); rings.setColorAt(i, rc.setRGB(0, 0, 0)); }
+  let ri = 0; const ring = (x, z, t, big = 1) => Object.assign(ringAt[ri++ % 10], { x, z, t, big });
+  const inLake = (x, z) => Math.hypot((x - LK[0]) / RX, (z - LK[1]) / RZ) < 1;
+  const spot = () => { for (;;) { const x = LK[0] + (Math.random() - .5) * 2 * RX, z = LK[1] + (Math.random() - .5) * 2 * RZ; if (inLake(x, z)) return [x, z]; } };
+  const ducks = [];
+  for (let i = 0; i < pairs * 2 + extraHens; i++) {
+    const drake = i < pairs, b = drake ? drakes : hens, bi = drake ? i : i - pairs, [x, z] = spot();
+    ducks.push({ b, i: bi, x, z, yaw: Math.random() * 6.28, v: 0, tx: x, tz: z, next: Math.random() * 5, ph: Math.random() * 6, dab: -9, mode: 'swim', fl: null, mate: drake ? null : bi < pairs ? bi : null });
+  }
+  ducks.forEach(d => { if (d.mate !== null) d.mate = ducks[d.mate]; });
+  let lapNext = 90 + Math.random() * 120, wasScared = false;
+  // a flight: from where it is, round a path, down onto the water (with a skid); or away and gone
+  const fly = (d, t, kind) => {
+    const a0 = Math.atan2(d.x - LK[0], d.z - LK[1]), side = Math.random() < .5 ? 1 : -1, [lx, lz] = spot();
+    d.mode = 'fly'; d.fl = { t0: t, kind, from: [d.x, d.z], a0, side, land: [lx, lz], dur: kind === 'lap' ? 26 : 14 };
+  };
+  root.userData.focus = () => farFocus(ducks.filter(d => d.mode !== 'gone').map(d => new T.Vector3(d.x, d.y ?? LV, d.z)));
+  return (t, dt) => {
+    dt = Math.min(dt, .1);
+    const sc = o.scared();
+    if (sc && !wasScared) ducks.forEach((d, k) => { if (d.mode === 'swim') { d.mode = 'wait'; d.go = t + k * .25 + Math.random() * .4; } });
+    if (!sc && wasScared) ducks.forEach(d => { if (d.mode === 'wait') d.mode = 'swim'; });
+    wasScared = sc;
+    if (!sc && t > lapNext) { const d = ducks.find(x => x.mode === 'swim' && x.mate === null); if (d) { fly(d, t, 'lap'); const m = ducks.find(x => x.mate === d || d.mate === x); if (m && m.mode === 'swim') { fly(m, t + .3, 'lap'); m.fl.land = [d.fl.land[0] + .8, d.fl.land[1] + .5]; m.fl.side = d.fl.side; } } lapNext = t + 150 + Math.random() * 200; }
+    for (const d of ducks) {
+      let y = LV, pitch = 0, roll = 0, flap = 0, fold = 1, lift = 0, k = 1;
+      if (d.mode === 'wait' && t > d.go) { fly(d, t, 'away'); }
+      if (d.mode === 'gone' && !sc && t > d.back) { const a = Math.random() * 6.28; d.x = LK[0] + 45 * Math.cos(a); d.z = LK[1] + 45 * Math.sin(a); fly(d, t, 'in'); }
+      if (d.mode === 'swim' || d.mode === 'wait') {
+        if (t > d.next) { if (d.mate && d.mate.mode === 'swim') { d.tx = d.mate.x - Math.sin(d.mate.yaw) * .7 + Math.cos(d.ph) * .3; d.tz = d.mate.z - Math.cos(d.mate.yaw) * .7; } else [d.tx, d.tz] = Math.random() < .6 ? [d.x + (Math.random() - .5) * 4, d.z + (Math.random() - .5) * 4] : spot(); if (!inLake(d.tx, d.tz)) [d.tx, d.tz] = spot(); d.next = t + 4 + Math.random() * 8; if (Math.random() < .3) d.dab = t + 1 + Math.random() * 2; }
+        const dx = d.tx - d.x, dz = d.tz - d.z, dist = Math.hypot(dx, dz), want = d.dab < t && t < d.dab + 3.5 ? 0 : Math.min(.32, dist * .4);
+        d.v += (want - d.v) * (1 - Math.exp(-dt * 1.5));
+        if (dist > .05) { d.x += dx / dist * d.v * dt; d.z += dz / dist * d.v * dt; d.yaw = turnTo(d.yaw, Math.atan2(dx, dz), 1 - Math.exp(-dt * 1.8)); }
+        const du = (t - d.dab) / 3.5, up = du > 0 && du < 1 ? smooth(0, .15, du) * (1 - smooth(.8, 1, du)) : 0;   // upending: tail to the sky
+        if (du > 0 && du < .02 && !d.rang) { ring(d.x, d.z, t, .5); d.rang = true; } if (du > 1) d.rang = false;
+        y = LV + Math.sin(t * 1.7 + d.ph) * .008; pitch = up * 1.75 + Math.sin(t * 1.1 + d.ph) * .02;
+      } else if (d.mode === 'fly') {
+        const f = d.fl, u = (t - f.t0) / f.dur;
+        if (u < 0) { y = LV; }
+        else if (f.kind === 'away' || f.kind === 'lap' || f.kind === 'in') {
+          let px, pz, py;
+          if (f.kind === 'away') { const a = f.a0 + u * 1.2 * f.side, r = 3 + u * 70; px = f.from[0] + Math.sin(a) * r * .4 + u * 60; pz = f.from[1] + Math.cos(a) * r * .4 - u * 20; py = LV + smooth(0, .25, u) * 3 + u * 22; }
+          else if (f.kind === 'lap') { const a = f.a0 + u * 6.283 * f.side, R = 16 + Math.sin(u * 3.14) * 8, rise = Math.sin(Math.min(1, u * 1.15) * Math.PI); const lu = smooth(.78, 1, u);
+            px = (LK[0] + Math.sin(a) * R) * (1 - lu) + f.land[0] * lu; pz = (LK[1] + Math.cos(a) * R * .8) * (1 - lu) + f.land[1] * lu; py = LV + rise * 9 + smooth(0, .06, u) * .3 * (1 - lu); if (u < .06) { px = f.from[0] * (1 - u / .06) + px * u / .06; pz = f.from[1] * (1 - u / .06) + pz * u / .06; } }
+          else { const lu = smooth(0, 1, u); px = (f.fx ??= d.x) * (1 - lu) + f.land[0] * lu; pz = (f.fz ??= d.z) * (1 - lu) + f.land[1] * lu; py = LV + Math.sin((1 - u) * Math.PI / 2) * 18 * (1 - u) + (1 - smooth(.85, 1, u)) * .25; }
+          const vx = px - d.x, vz = pz - d.z, vy = py - (d.y ?? LV), sp = Math.hypot(vx, vz);
+          if (sp > 1e-4) { const ny = Math.atan2(vx, vz); roll = Math.max(-.6, Math.min(.6, -Math.atan2(Math.sin(ny - d.yaw), Math.cos(ny - d.yaw)) * 18)); d.yaw = turnTo(d.yaw, ny, 1 - Math.exp(-dt * 6)); }
+          d.x = px; d.z = pz; y = py; pitch = -Math.atan2(vy, sp + 1e-4) * .6;
+          fold = 0; flap = .95; lift = .05;
+          const landing = (f.kind === 'lap' || f.kind === 'in') && u > .9;
+          if (landing) { flap = .6; pitch = -.45 * (1 - smooth(.97, 1, u)); }                // (braking: wings wide, tail down, feet first)
+          if (u >= 1) { if (f.kind === 'away') { d.mode = 'gone'; d.back = t + 30 + Math.random() * 40; } else { d.mode = 'swim'; d.v = .5; ring(d.x, d.z, t, 1.2); d.next = t + 2; if (sc) { d.mode = 'wait'; d.go = t + .5; } } }
+        }
+      }
+      d.y = y;
+      if (d.mode === 'gone') { d.b.hide(d.i); continue; }
+      d.b.set(d.i, d.x, y, d.z, d.yaw, pitch, roll, k);
+      d.b.anim(d.i, t * (fold < .5 ? 24 : 0) + d.ph, flap, fold, lift);
+    }
+    drakes.done(); hens.done();
+    for (let i = 0; i < 10; i++) { const r = ringAt[i], kk = (t - r.t) / 2.6; if (kk < 0 || kk > 1) { rings.setMatrixAt(i, rm.makeScale(0, 0, 0)); continue; }
+      const s = (.15 + kk * 1.1) * r.big; rm.makeScale(s, 1, s).setPosition(r.x, LV + .015, r.z); rings.setMatrixAt(i, rm); rings.setColorAt(i, rc.setRGB(.35, .4, .42).multiplyScalar(1 - kk)); }
+    rings.instanceMatrix.needsUpdate = true; rings.instanceColor.needsUpdate = true;
+  };
+}
+
+// THE HAWK: a buzzard over the hills to the north, circling in a thermal on held wings, a few heavy beats now and
+// then; it drifts from one hill to the next, and sometimes hangs in the wind, beating hard, then drops.
+function farHawk(root, o) {
+  const brown = '#5a4632', paleU = '#c9b796', darkT = '#2a2018';
+  const geo = farGeo([
+    [farIco(), brown, 0, [0, 0, 0], [0, 0, 0], [.085, .08, .22]], [farIco(), paleU, 0, [0, -.03, .05], [0, 0, 0], [.07, .055, .14]],
+    [farIco(), '#4e3c2a', 0, [0, .03, .21], [0, 0, 0], [.055, .05, .065]], [farIco(0), darkT, 0, [0, .015, .27], [.4, 0, 0], [.015, .015, .03]],
+    [farTri([[0, 0, -.12], [.11, 0, -.36], [-.11, 0, -.36]]), '#6a5238', 0], [farTri([[0, -.001, -.12], [-.11, -.001, -.36], [.11, -.001, -.36]]), paleU, 0],
+    ...[1, -1].flatMap(sd => {
+      const p = sd > 0 ? 6 : 7, X = v => [v[0] * sd, v[1], v[2]], tri = (a, b, c, col) => [farTri(sd > 0 ? [X(a), X(b), X(c)] : [X(a), X(c), X(b)]), col, p];
+      return [tri([.06, 0, .1], [.44, 0, .06], [.06, 0, -.17], brown), tri([.06, 0, -.17], [.44, 0, .06], [.44, 0, -.2], brown),
+        tri([.44, 0, .06], [.62, 0, .0], [.44, 0, -.2], brown), tri([.62, 0, .0], [.6, 0, -.16], [.44, 0, -.2], brown),
+        tri([.06, -.002, .1], [.06, -.002, -.17], [.44, -.002, .06], paleU), tri([.06, -.002, -.17], [.44, -.002, -.2], [.44, -.002, .06], paleU),
+        ...[0, 1, 2, 3].map(f => tri([.6, 0, -.01 - f * .045], [.74 - f * .02, 0, -.02 - f * .05], [.6, 0, -.04 - f * .045], darkT))];
+    }),
+  ]);
+  const mat = farMat({ wing: [.06, 0, .7], side: T.DoubleSide });
+  const n = Math.random() < .25 ? 2 : 1, B = farBatch(root, geo, mat, n);
+  const HILLS = [[-18, -40], [4, -44], [22, -34], [36, -14], [-30, -30]];
+  const hs = Array.from({ length: n }, (_, i) => ({ c: HILLS[(Math.floor(Math.random() * HILLS.length) + i) % HILLS.length].slice(), to: null, a: Math.random() * 6.28, R: 9 + Math.random() * 5, alt: 24 + Math.random() * 6 + i * 4,
+    dir: i ? -1 : 1, flapUntil: 0, nextFlap: 3 + Math.random() * 8, kite: -99, nextKite: 50 + Math.random() * 60, nextMove: 40 + Math.random() * 40, ph: Math.random() * 6, p: new T.Vector3(), yaw: 0, roll: 0 }));
+  root.userData.focus = () => farFocus(hs.map(h => h.p));
+  return (t, dt) => {
+    dt = Math.min(dt, .1);
+    for (let i = 0; i < n; i++) {
+      const h = hs[i];
+      if (t > h.nextMove && !h.to) { h.to = HILLS[Math.floor(Math.random() * HILLS.length)].slice(); h.nextMove = t + 60 + Math.random() * 60; }
+      if (h.to) { const dx = h.to[0] - h.c[0], dz = h.to[1] - h.c[1], L = Math.hypot(dx, dz); if (L < .5) h.to = null; else { h.c[0] += dx / L * 2.2 * dt; h.c[1] += dz / L * 2.2 * dt; } }
+      const ku = (t - h.kite) / 9, kiting = ku > 0 && ku < 1;
+      if (!kiting && t > h.nextKite) { h.kite = t; h.nextKite = t + 70 + Math.random() * 80; }
+      let flap = 0, lift = .13, fold = 0, pitch = 0;
+      if (!kiting) h.a += h.dir * dt * (5.2 / h.R);                                  // (about 5 m/s round the thermal)
+      const gx = h.c[0] + Math.sin(h.a) * h.R, gz = h.c[1] + Math.cos(h.a) * h.R, base = Math.max(gy(gx, gz), 0) + h.alt + Math.sin(t * .2 + h.ph) * 1.5;
+      let x = gx, z = gz, y = base, yaw = h.a + h.dir * Math.PI / 2, roll = -h.dir * .32;
+      if (kiting) {                                                                   // hanging in the wind, beating hard; then a drop, and back up
+        const drop = smooth(.62, .78, ku) * (1 - smooth(.8, 1, ku));
+        y = base - drop * 9; flap = ku < .62 ? .55 : drop > .3 ? 0 : .7; fold = drop > .3 ? .55 : 0; lift = ku < .62 ? .05 : .2; pitch = drop * .9 - (ku < .62 ? .25 : 0); roll = 0; yaw = h.yaw;
+      } else if (t < h.flapUntil) { flap = .5; lift = .05; }
+      else if (t > h.nextFlap) { h.flapUntil = t + 1.6; h.nextFlap = t + 8 + Math.random() * 14; }
+      h.yaw = turnTo(h.yaw, yaw, 1 - Math.exp(-dt * 3)); h.roll += (roll - h.roll) * (1 - Math.exp(-dt * 2));
+      h.p.set(x, y, z);
+      B.set(i, x, y, z, h.yaw, pitch, h.roll, 1.15);
+      B.anim(i, t * (kiting && ku < .62 ? 15 : 9) + h.ph, flap, fold, lift);
+    }
+    B.done();
+  };
+}
+
+// GEESE going south: a long V high over the land every few minutes, honking (one day, with sound), the wingbeats
+// rippling back along each arm; sometimes one arm is much longer, or the V is a ragged line.
+function farGeese(root, o) {
+  const q = farQ(), N = Math.round(15 * q);
+  const wingIn = '#5e5646', wingOut = '#3a342a';
+  const geo = farGeo([
+    [farIco(), '#6a6252', 0, [0, 0, 0], [0, 0, 0], [.15, .13, .36]], [farIco(), '#cfc6b4', 0, [0, -.05, .02], [0, 0, 0], [.12, .08, .28]],
+    [farIco(0), '#ecebe4', 0, [0, -.01, -.3], [0, 0, 0], [.08, .06, .06]], [farIco(0), '#2a2620', 0, [0, 0, -.4], [0, 0, 0], [.07, .02, .08]],
+    [new T.CylinderGeometry(.028, .04, .4, 5), '#151515', 0, [0, .04, .5], [Math.PI / 2, 0, 0]], [farIco(), '#151515', 0, [0, .05, .72], [0, 0, 0], [.04, .042, .075]],
+    [farIco(0), '#e8e6e0', 0, [0, .03, .7], [0, 0, 0], [.042, .022, .035]], [farIco(0), '#151515', 0, [0, .04, .8], [0, 0, 0], [.017, .013, .045]],
+    ...[1, -1].flatMap(sd => { const p = sd > 0 ? 6 : 7; return [
+      [new T.BoxGeometry(.36, .02, .26), wingIn, p, [sd * .28, .03, 0], [0, -sd * .08, 0]], [new T.BoxGeometry(.4, .016, .18), wingOut, p, [sd * .64, .03, -.07], [0, -sd * .22, 0]]]; }),
+  ]);
+  const mat = farMat({ wing: [.1, .03, .85] });
+  const B = farBatch(root, geo, mat, N);
+  for (let i = 0; i < N; i++) { B.hide(i); B.tint(i, farTone(.1, .1, .55 + Math.random() * .2)); }
+  let sk = null, next = 6 + Math.random() * 18;
+  const start = t => {
+    const n = Math.max(5, Math.round(N * (.55 + Math.random() * .45))), h = -.65 + (Math.random() - .5) * .6;   // heading about south-west
+    const dir = new T.Vector3(Math.sin(h), 0, Math.cos(h));
+    const mid = new T.Vector3(-6 + (Math.random() - .5) * 50, 0, 4 + (Math.random() - .5) * 40);
+    const shape = Math.random(), lean = shape < .2 ? 1 : shape < .35 ? -1 : 0, left = Math.round(n / 2 + lean * n * .3);
+    sk = { t0: t, n, dir, mid, alt: 30 + Math.random() * 12, v: 11 + Math.random() * 2, len: 340, slots: [] };
+    for (let i = 0; i < n; i++) { const r = i === 0 ? 0 : i <= left ? i : i - left, side = i === 0 ? 0 : i <= left ? 1 : -1;
+      sk.slots.push({ r, side, ph: Math.random() * .4, wob: Math.random() * 6.28 }); }
+  };
+  const P = new T.Vector3(), fwd = new T.Vector3(), rt = new T.Vector3(), shown = [];
+  root.userData.focus = () => farFocus(shown);
+  return (t, dt) => {
+    shown.length = 0;
+    if (!sk && t > next) start(t);
+    if (!sk) return;
+    const u = (t - sk.t0) * sk.v - sk.len / 2, a = .62;                               // (u: along the way, 0 = overhead the middle)
+    fwd.copy(sk.dir); rt.set(fwd.z, 0, -fwd.x);
+    for (let i = 0; i < N; i++) {
+      const s = sk.slots[i];
+      if (!s) { B.hide(i); continue; }
+      const back = s.r * 1.9, wob = Math.sin(t * .7 + s.wob) * .35;
+      P.copy(sk.mid).addScaledVector(fwd, u - back * Math.cos(a) + wob * .5).addScaledVector(rt, s.side * back * Math.sin(a) + Math.sin(t * .5 + s.wob) * .25);
+      P.y = Math.max(sk.alt, gy(P.x, P.z) + 14) + Math.sin(t * .9 + s.wob) * .3 - s.r * .08;
+      B.set(i, P.x, P.y, P.z, Math.atan2(fwd.x, fwd.z), 0, Math.sin(t * .8 + s.wob) * .05, 1);
+      B.anim(i, t * 15.5 - s.r * .7 + s.ph, .62, 0, .1);
+      if (Math.abs(u) < 150) shown.push(P.clone());
+    }
+    B.done();
+    if (u > sk.len / 2 + 40) { sk = null; next = t + 140 + Math.random() * 170; for (let i = 0; i < N; i++) B.hide(i); B.done(); }
+  };
+}
+
+// FIREFLIES on summer nights: low over the meadow, along the forest edge and in the reeds by the lake, each one
+// a slow drifting point that flashes (quick on, slow fade; some flash twice), drawn as one batch of points with
+// its own little shader. They go dark when something frightening is about, and come back slowly.
+function farFireflies(root, o) {
+  const q = farQ(), n = Math.round(220 * q), pos = new Float32Array(n * 3), seed = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    let x, z; const r = Math.random();
+    for (let k = 0; k < 20; k++) {
+      if (r < .55) { x = -22 + Math.random() * 44; z = 6 + Math.random() * 24; }
+      else if (r < .82) { x = -39 + Math.random() * 9; z = -14 + Math.random() * 32; }
+      else { const a = Math.random() * 6.28, rr = 9.5 + Math.random() * 3.5; x = 27 + Math.cos(a) * rr; z = 23 + Math.sin(a) * rr * .8; }
+      if (!(x > -17.8 && x < 6.2 && Math.abs(z) < 5.6)) break;
+    }
+    pos.set([x, Math.max(gy(x, z), -.3) + .25 + Math.pow(Math.random(), 1.6) * 1.7, z], i * 3);
+    seed.set([Math.random(), Math.random(), Math.random()], i * 3);
+  }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('seed', new T.BufferAttribute(seed, 3));
+  const u = { uT: { value: 0 }, uDim: { value: 1 }, uFog: { value: .02 }, uPx: { value: 1 } };
+  const mat = new T.ShaderMaterial({
+    uniforms: u, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: `attribute vec3 seed; uniform float uT, uDim, uFog, uPx; varying float vA;
+      void main() {
+        vec3 p = position + vec3(sin(uT * .31 + seed.x * 40.) * .7 + sin(uT * .13 + seed.y * 9.) * .5, sin(uT * .47 + seed.z * 30.) * .22, cos(uT * .27 + seed.y * 50.) * .7);
+        float per = 2.2 + seed.y * 3.2, tt = mod(uT + seed.x * 20., per);
+        float f = smoothstep(0., .1, tt) * (1. - smoothstep(.1, 1.1, tt));
+        if (seed.z > .7) { float t2 = tt - .9; f = max(f, smoothstep(0., .1, t2) * (1. - smoothstep(.1, .6, t2))); }
+        vec4 mv = modelViewMatrix * vec4(p, 1.); float d = -mv.z;
+        vA = f * uDim * exp(-uFog * uFog * d * d * .6) * (.55 + .45 * seed.z);
+        gl_PointSize = clamp(.8 * uPx * 300. / d, 2.2, 18.); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying float vA;
+      void main() { vec2 c = gl_PointCoord - .5; float r = length(c) * 2.; float a = (smoothstep(1., .0, r) * .55 + smoothstep(.35, .0, r)) * vA;
+        if (a < .004) discard; gl_FragColor = vec4(vec3(.82, 1., .38) * a * 1.6, a); }`,
+  });
+  const pts = new T.Points(geo, mat); pts.frustumCulled = false; root.add(pts);
+  const box = new T.Vector3(0, 1, 16);
+  root.userData.focus = () => u.uDim.value > .3 ? { center: box, size: 26 } : null;
+  return (t, dt) => {
+    dt = Math.min(dt, .1);
+    const sc = o.scared(); u.uDim.value += ((sc ? 0 : 1) - u.uDim.value) * (1 - Math.exp(-dt * (sc ? 1.5 : .05)));
+    u.uT.value = t; u.uFog.value = A.scene.fog?.density ?? .02; u.uPx.value = Math.min(devicePixelRatio, 2) * (innerHeight / 900);
+  };
+}
+Object.assign(ANIMALS, { herd: farHerd, flock: farFlock, ducks: farDucks, hawk: farHawk, geese: farGeese, fireflies: farFireflies });
 // For the live keep: one kind of animal while it is about. o: { scared(near) } (the page says when to shy away;
 // near: whether the knight is close to a given spot, for the ground animals).
 export function spawnAnimals(kind, api, o = {}) {

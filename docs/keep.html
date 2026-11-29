@@ -469,6 +469,7 @@ function roadDist(x, z) {
   return best;
 }
 const LAKE = [27, 23], LAKE_LEVEL = -.35;
+let landRocks = [];   // [x, z, radius] of every rock on the land (buildLand)
 let landTrees = [];   // [x, z, size, turn, shade] of every tree on the land (buildLand)
 function landHeight(x, z) {
   const kx = (x + 6) / 27, kz = z / 19, d = Math.sqrt(kx * kx + kz * kz);
@@ -562,7 +563,7 @@ function buildLand() {
   instanced(facet(new THREE.IcosahedronGeometry(1, 0), .15, 9), M.stone, 120, d => {
     const x = (rnd() - .5) * 230, z = (rnd() - .5) * 230, kx = (x + 6) / 27, kz = z / 19;
     if (Math.sqrt(kx * kx + kz * kz) < 1.4 || roadDist(x, z) < 3 || Math.hypot(x - LAKE[0], (z - LAKE[1]) * 1.25) < 12) return false;
-    d.position.set(x, landHeight(x, z) - .2, z); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); d.scale.set(.4 + rnd() * 1.6, .3 + rnd(), .4 + rnd() * 1.4); return true;
+    d.position.set(x, landHeight(x, z) - .2, z); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); d.scale.set(.4 + rnd() * 1.6, .3 + rnd(), .4 + rnd() * 1.4); landRocks.push([x, z, Math.max(d.scale.x, d.scale.z)]); return true;
   });
   // the barrow: an old grave mound beyond the west wall, with standing stones
   const bx = -24.5, bz = -1.5, barrow = new THREE.Group(); barrow.position.set(bx, landHeight(bx, bz), bz); land.add(barrow);
@@ -2230,7 +2231,8 @@ const onLand = (x, h, z) => new THREE.Vector3(x, Math.max(groundAt(x, z), landHe
 const PLACES = [['The keep', [7, 5, 11], [0, 1.4, 0]], ['The courtyard', [-6.5, 3.2, 6.5], [-11.5, .6, 0]], ['The plain', [-4, 4.5, 7], [3, 0, 21]],
   ['The lake', [14, 4, 12], [27, 0, 23]], ['The forest edge', [-20, 3.5, 9], [-32, 1.5, 1]], ['The barrow', [-16.5, 3, 5.5], [-24.5, .8, -1.5]],
   ['High above', [10, 20, 32], [-4, 0, 2]]];
-const ANIMAL_NAMES = { crows: 'Crows', songbirds: 'Small birds', hares: 'Hares', deer: 'Deer', butterflies: 'Butterflies', owl: 'An owl', bats: 'Bats', fox: 'A fox', fish: 'Fish in the lake', cat: 'A stray cat' };
+const ANIMAL_NAMES = { crows: 'Crows', songbirds: 'Small birds', hares: 'Hares', deer: 'Deer', butterflies: 'Butterflies', owl: 'An owl', bats: 'Bats', fox: 'A fox', fish: 'Fish in the lake', cat: 'A stray cat',
+  herd: 'A herd of deer, far out on the plain', flock: 'A flock over the forest', ducks: 'Ducks on the lake', hawk: 'A hawk over the hills', geese: 'Geese going south', fireflies: 'Fireflies over the meadow' };
 let hereI = 0;
 // someone on the road, in a few words: a pedlar or a knight by name, a traveller by their trade
 const TRADE_SAYS = { minstrel: 'A minstrel', woodcutter: 'A woodcutter', herbalist: 'A herb-gatherer', messenger: 'A messenger', scholar: 'A wandering scholar' };
@@ -2251,8 +2253,12 @@ function whatsHere() {
   for (const [id, m] of traceMarks) if (m?.root) list.push([m.root, TRACE_SAYS.find(([re]) => re.test(id))?.[1] || 'Something left a mark here']);
   for (let n = 0; n < list.length; n++) {
     const [obj, name] = list[hereI++ % list.length], box = new THREE.Box3();
+    if (obj.userData.focus) {   // (far life, drawn in batches: it says where it is itself, or that it is not showing just now)
+      const f = obj.userData.focus(); if (!f) continue;
+      box.setFromCenterAndSize(f.center, new THREE.Vector3(f.size, f.size * .4, f.size));
+    }
     obj.updateMatrixWorld(true);
-    obj.traverse(o => { if (!o.isMesh || o.isSprite) return; let v = o, shown = true; while (v) { if (!v.visible) shown = false; v = v.parent; } if (shown) box.union(new THREE.Box3().setFromObject(o)); });
+    if (!obj.userData.focus) obj.traverse(o => { if (!o.isMesh || o.isSprite) return; let v = o, shown = true; while (v) { if (!v.visible) shown = false; v = v.parent; } if (shown) box.union(new THREE.Box3().setFromObject(o)); });
     if (box.isEmpty()) continue;
     if (obj.userData.horror) {   // (the horror beings are never framed: the camera goes back to him, and his glances show where)
       setCam('follow'); return toast(`Something is here. ${firstName()} keeps looking toward ${obj.userData.hint || 'something'}.${list.length > 1 ? ' (📍 again for the next)' : ''}`);
@@ -3226,7 +3232,7 @@ window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { re
   get flareLeft() { return +(logFlareUntil - clock.elapsedTime).toFixed(2); }, get fireIntensity() { return +fireLight.intensity.toFixed(1); } };
 let benchT = 0;
 const creatureApi = () => ({
-  THREE, scene, camera, M, BM, mat, part, facet, hash, rand, cyl, box, ico, onTick, K, fireLight, updateSky, toast, ground: landHeight, wind: windNow, sky, get qLevel() { return qLevel; },
+  THREE, scene, camera, M, BM, mat, part, facet, hash, rand, cyl, box, ico, onTick, K, fireLight, updateSky, toast, ground: landHeight, wind: windNow, sky, get qLevel() { return qLevel; }, get trees() { return landTrees; }, get rocks() { return landRocks; },
   view: window.__keep.view, setHour(h) { skyHour = h; updateSky(); }, get hour() { return skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60); },
   setFireDim(v) { fireDim = v; }, force(goal) { window.__force = goal; },
   get weather() { return wxNow(); },   // (the jester writes in the fog only when there is fog)

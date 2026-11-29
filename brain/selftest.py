@@ -249,9 +249,14 @@ import animals  # noqa: E402
 _sch = {"periods": []}
 _h = _dt.datetime(2026, 7, 1, 23, tzinfo=_dt.timezone.utc)                # 6 pm in July
 assert animals.about(_sch, _h) == animals.about(_sch, _h + _dt.timedelta(minutes=40))
-assert all(not set(animals.about(_sch, _dt.datetime(2026, 1, 10, h, tzinfo=_dt.timezone.utc))) & {"butterflies", "bats", "songbirds"} for h in range(24))
+assert all(not set(animals.about(_sch, _dt.datetime(2026, 1, 10, h, tzinfo=_dt.timezone.utc))) & {"butterflies", "bats", "fireflies", "geese"} for h in range(24))
 _seen = {k for d in range(60) for h in range(24) for k in animals.about(_sch, _dt.datetime(2026, 6, 1, tzinfo=_dt.timezone.utc) + _dt.timedelta(days=d, hours=h))}
-assert _seen == set(animals.KINDS), _seen                                  # in a summer, every one of them turns up
+assert _seen == set(animals.KINDS) - {"geese"}, _seen                      # in a summer, every one of them turns up (but the geese)
+assert "geese" in {k for d in range(30) for h in range(24) for k in animals.about(_sch, _dt.datetime(2026, 10, 1, tzinfo=_dt.timezone.utc) + _dt.timedelta(days=d, hours=h))}
+assert {"herd", "flock", "ducks"} & {k for h in range(24) for k in animals.about(_sch, _dt.datetime(2026, 11, 29, h, tzinfo=_dt.timezone.utc))}
+for _d in range(10):                                                     # near and far life told apart in his line
+    _t = _dt.datetime(2026, 7, 2 + _d, 2, tzinfo=_dt.timezone.utc); _l = animals.line(_sch, _t)
+    assert ("Further off:" in _l) == any(animals.KINDS[k].get("far") for k in animals.about(_sch, _t)), _l
 assert len(animals.export(_sch, _h)) == animals.SLOTS and animals.line({"periods": [{"start": "2000-01-01T00:00:00+00:00", "end": "2100-01-01T00:00:00+00:00", "kind": "storm"}]}, _h) in ("", animals.line({"periods": [{"start": "2000-01-01T00:00:00+00:00", "end": "2100-01-01T00:00:00+00:00", "kind": "storm"}]}, _h))
 
 # encounters: fair rules, the floor, damage that never destroys, arcs and slow presences
