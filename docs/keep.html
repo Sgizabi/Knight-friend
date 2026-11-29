@@ -2935,8 +2935,13 @@ function unlockTeaseAudio() {
   try { teaseAudio ??= new (window.AudioContext || window.webkitAudioContext)(); if (teaseAudio.state !== 'running') teaseAudio.resume(); } catch { /* no sound here */ }
 }
 addEventListener('pointerdown', unlockTeaseAudio, true); addEventListener('keydown', unlockTeaseAudio, true);
+// sound only while someone is actually here: the mouse or keys used on the page in the last minute and a half.
+// (a page can count as 'visible' while nobody looks: a window left open behind others, an app's hidden panel)
+let viewerActive = -1e9;
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, () => { viewerActive = performance.now(); }, { capture: true, passive: true });
+addEventListener('blur', () => { viewerActive = Math.min(viewerActive, performance.now() - 60e3); });   // (gone elsewhere: half a minute's grace at most)
 function jingle(at) {
-  const A = teaseAudio; if (!A || A.state !== 'running' || document.hidden) return false;
+  const A = teaseAudio; if (!A || A.state !== 'running' || document.hidden || performance.now() - viewerActive > 90e3) return false;
   const v = at.clone().project(camera), dist = at.distanceTo(camera.position);
   const out = A.createGain(); out.gain.value = .055 * Math.min(1, 7 / Math.max(3, dist));
   if (A.createStereoPanner) { const pan = A.createStereoPanner(); pan.pan.value = Math.max(-.75, Math.min(.75, v.x * (v.z < 1 ? 1 : -1))); out.connect(pan).connect(A.destination); }
