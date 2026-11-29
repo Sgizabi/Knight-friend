@@ -77,15 +77,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-29T14:00:26+00:00",
+    "applied_until": "2026-11-29T14:30:25+00:00",
     "live_thought": {
-      "text": "Rain taps the stone, I read and wait.",
-      "time": "2026-11-29T14:00:26+00:00"
+      "text": "Rain taps the stone, fire steadies my mind",
+      "time": "2026-11-29T14:30:25+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T14:00:27+00:00",
+    "since": "2026-11-29T14:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -93,18 +93,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.3,
+    "warmth": 71.1,
+    "inspiration": 88.4,
+    "spirit": 69.3
+  },
+  "needs_prev": {
     "rest": 92.0,
     "warmth": 70.3,
     "inspiration": 88.4,
     "spirit": 69.8
   },
-  "needs_prev": {
-    "rest": 93.6,
-    "warmth": 72.7,
-    "inspiration": 88.0,
-    "spirit": 70.3
-  },
-  "needs_at": "2026-11-29T14:00:27+00:00",
+  "needs_at": "2026-11-29T14:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2358,7 +2358,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T14:00:26+00:00",
+    "updated": "2026-11-29T14:30:25+00:00",
     "seen_until": "2026-11-29T12:55:29+00:00"
   },
   "gifts": [],
@@ -2602,5 +2602,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T14:00:27+00:00"
+  "exported": "2026-11-29T14:30:25+00:00"
 }
