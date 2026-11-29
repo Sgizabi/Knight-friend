@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-29T15:00:31+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-11-29T15:01:34+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "record any new chips and note their positions",
-  "thought": "The rain drums on the roof, the fire hums, and the stair still has a few chips I haven’t logged yet."
+  "note": "",
+  "thought": ""
 }
