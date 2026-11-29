@@ -1,7 +1,7 @@
 {
   "start": "2026-11-29T11:00:32+00:00",
   "mood": "content",
-  "applied_until": "2026-11-29T12:00:32+00:00",
+  "applied_until": "2026-11-29T12:30:30+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -13,6 +13,6 @@
   ],
   "live_thought": {
     "text": "Rain drums, stone cold, fire warm.",
-    "time": "2026-11-29T12:00:32+00:00"
+    "time": "2026-11-29T12:30:30+00:00"
   }
 }

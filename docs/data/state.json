@@ -42,7 +42,7 @@
   "plan": {
     "start": "2026-11-29T11:00:32+00:00",
     "mood": "content",
-    "applied_until": "2026-11-29T12:00:32+00:00",
+    "applied_until": "2026-11-29T12:30:30+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -54,12 +54,12 @@
     ],
     "live_thought": {
       "text": "Rain drums, stone cold, fire warm.",
-      "time": "2026-11-29T12:00:32+00:00"
+      "time": "2026-11-29T12:30:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T12:00:32+00:00",
+    "since": "2026-11-29T12:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -68,17 +68,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 64.3,
+    "inspiration": 100.0,
+    "spirit": 63.8
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 65.8,
     "inspiration": 100.0,
     "spirit": 64.1
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 68.8,
-    "inspiration": 99.5,
-    "spirit": 64.7
-  },
-  "needs_at": "2026-11-29T12:00:32+00:00",
+  "needs_at": "2026-11-29T12:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2313,7 +2313,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T12:00:32+00:00",
+    "updated": "2026-11-29T12:30:30+00:00",
     "seen_until": "2026-11-29T02:25:23+00:00"
   },
   "gifts": [],
@@ -2564,5 +2564,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T12:00:32+00:00"
+  "exported": "2026-11-29T12:30:30+00:00"
 }
