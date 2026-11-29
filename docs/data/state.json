@@ -64,15 +64,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-29T04:00:28+00:00",
+    "applied_until": "2026-11-29T04:30:24+00:00",
     "live_thought": {
-      "text": "The fire's crackle matches the storm's beat.",
-      "time": "2026-11-29T04:00:28+00:00"
+      "text": "Storm drums, stone warm, fire steady.",
+      "time": "2026-11-29T04:30:24+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T04:00:29+00:00",
+    "since": "2026-11-29T04:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +80,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.0,
+    "warmth": 86.4,
+    "inspiration": 92.9,
+    "spirit": 69.4
+  },
+  "needs_prev": {
     "rest": 63.9,
     "warmth": 86.0,
     "inspiration": 92.9,
     "spirit": 69.9
   },
-  "needs_prev": {
-    "rest": 62.8,
-    "warmth": 85.5,
-    "inspiration": 92.9,
-    "spirit": 70.4
-  },
-  "needs_at": "2026-11-29T04:00:29+00:00",
+  "needs_at": "2026-11-29T04:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2326,7 +2326,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T04:00:28+00:00",
+    "updated": "2026-11-29T04:30:24+00:00",
     "seen_until": "2026-11-29T02:25:23+00:00"
   },
   "gifts": [],
@@ -2564,5 +2564,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T04:00:29+00:00"
+  "exported": "2026-11-29T04:30:24+00:00"
 }
