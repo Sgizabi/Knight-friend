@@ -1,5 +1,5 @@
 {
-  "start": "2026-11-28T23:01:38+00:00",
+  "start": "2026-11-29T01:01:33+00:00",
   "mood": "content",
   "steps": [
     {
@@ -9,37 +9,37 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The storm sounds louder than the fire."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Need to sharpen the hammer before the next bolt."
+        "the stone still pretends I'm lazy"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "List the shards I’ve collected today."
+        "need another line about the damp wood"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "drying logs can wait until the storm passes"
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "A short nap might reset the rest meter."
+        "storm lull might give a quick nap"
       ]
     }
   ]

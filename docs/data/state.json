@@ -35,12 +35,12 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 88,
-    "last_wake": "2026-11-28T23:02:41+00:00",
+    "wakeups": 89,
+    "last_wake": "2026-11-29T01:01:33+00:00",
     "nights_slept_through": 36
   },
   "plan": {
-    "start": "2026-11-28T23:01:38+00:00",
+    "start": "2026-11-29T01:01:33+00:00",
     "mood": "content",
     "steps": [
       {
@@ -50,59 +50,54 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The storm sounds louder than the fire."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Need to sharpen the hammer before the next bolt."
+          "the stone still pretends I'm lazy"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "List the shards I’ve collected today."
+          "need another line about the damp wood"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "drying logs can wait until the storm passes"
         ]
       },
       {
         "place": "bedroll",
         "action": "sleep",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "zzz",
         "note": "",
         "thoughts": [
-          "A short nap might reset the rest meter."
+          "storm lull might give a quick nap"
         ]
       }
-    ],
-    "applied_until": "2026-11-29T00:30:26+00:00",
-    "live_thought": {
-      "text": "Stone flickers, fire sighs, storm drums.",
-      "time": "2026-11-29T00:30:26+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-29T01:00:30+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-11-29T01:01:33+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue noting cracks and chips on the broken stair rows",
-    "thought": "The storm rattles the roof but the fire stays steady. I can keep counting the stones while the wind howls."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 74.5,
+    "rest": 71.5,
     "warmth": 85.5,
-    "inspiration": 57.5,
+    "inspiration": 69.5,
     "spirit": 72.7
   },
   "needs_prev": {
@@ -111,7 +106,7 @@
     "inspiration": 57.5,
     "spirit": 73.3
   },
-  "needs_at": "2026-11-29T01:00:30+00:00",
+  "needs_at": "2026-11-29T01:01:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2346,8 +2341,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T00:30:26+00:00",
-    "seen_until": "2026-11-28T22:55:33+00:00"
+    "updated": "2026-11-29T01:01:33+00:00",
+    "seen_until": "2026-11-29T00:55:28+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2569,5 +2564,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T01:00:30+00:00"
+  "exported": "2026-11-29T01:01:33+00:00"
 }
