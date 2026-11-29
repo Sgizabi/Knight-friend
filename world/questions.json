@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261127",
-      "items": [
-        {
-          "id": "t20261127-0",
-          "text": "Did the new slab wobble mess up your night?"
-        },
-        {
-          "id": "t20261127-1",
-          "text": "That copy‑button still nudging left—still bugging you?"
-        },
-        {
-          "id": "t20261127-2",
-          "text": "How’s the lantern guard fitting the post now?"
-        },
-        {
-          "id": "t20261127-3",
-          "text": "Ever catch the thunder rattling the roof while you work?"
-        },
-        {
-          "id": "t20261127-4",
-          "text": "Do you ever miss the old broken window’s view?"
-        },
-        {
-          "id": "t20261127-5",
-          "text": "Is the bathhouse tooltip flicker driving you mad?"
-        }
-      ]
-    },
-    {
       "date": "20261128",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261128-5",
           "text": "Do the stairs still feel firm after counting the steps?"
+        }
+      ]
+    },
+    {
+      "date": "20261129",
+      "items": [
+        {
+          "id": "t20261129-0",
+          "text": "Your stool finally stopped wobbling, huh?"
+        },
+        {
+          "id": "t20261129-1",
+          "text": "Did the new lantern guard clang louder than the rain?"
+        },
+        {
+          "id": "t20261129-2",
+          "text": "Why do you keep slipping glass shards into your pocket?"
+        },
+        {
+          "id": "t20261129-3",
+          "text": "Did you notice any new cracks on the stair after the rain?"
+        },
+        {
+          "id": "t20261129-4",
+          "text": "What’s the vibe of that sketch on the bookshelf?"
+        },
+        {
+          "id": "t20261129-5",
+          "text": "Do the damp woodshed logs ever get dry enough for a good fire?"
         }
       ]
     }

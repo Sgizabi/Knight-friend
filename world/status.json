@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-29T13:00:31+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-11-29T13:01:38+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "add a new decorative metal plate to the lantern guard for extra protection",
-  "thought": "The rain hammers the roof but the fire is steady. I have ideas for another little thing to make."
+  "note": "",
+  "thought": ""
 }

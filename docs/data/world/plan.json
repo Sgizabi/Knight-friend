@@ -1,25 +1,38 @@
 {
-  "start": "2026-11-29T02:40:33+00:00",
+  "start": "2026-11-29T13:01:37+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "The rain sounds like a drum solo"
+        "Rain keeps the fire busy.",
+        "The wood will dry eventually."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Check the lantern guard bolts.",
+        "Maybe tighten the stool brace a bit."
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to dry that wood before the next forge run"
+        "Catalog the glass shards.",
+        "Wonder if I’ll find a use for the extra piece."
       ]
     }
   ]
