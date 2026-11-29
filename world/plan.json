@@ -1,5 +1,5 @@
 {
-  "start": "2026-11-29T15:01:34+00:00",
+  "start": "2026-11-29T17:01:35+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,35 +7,40 @@
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "warm up while the rain taps the roof",
       "thoughts": [
-        "Rain's a nuisance, but at least the fire's cooperative"
+        "The fire is stubbornly steady today"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 20,
+      "minutes": 25,
       "emote": "sigh",
-      "note": "",
+      "note": "tighten the Lantern Guard bolts again",
       "thoughts": [
-        "Got a loose stone; a bit of mortar should hold it"
+        "Metal clicks louder than the rain"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 15,
       "emote": "sigh",
-      "note": "",
+      "note": "review the inventory list of broken glass",
       "thoughts": [
-        "Updating the shard inventory before it overflows my pocket"
+        "Got too many shards in my pockets"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 30,
+      "emote": "sigh",
+      "note": "short nap before the next rain burst",
+      "thoughts": [
+        "Hope the roof holds up"
       ]
     }
-  ],
-  "applied_until": "2026-11-29T16:30:25+00:00",
-  "live_thought": {
-    "text": "Rain drums, fire steadies my mind.",
-    "time": "2026-11-29T16:30:25+00:00"
-  }
+  ]
 }

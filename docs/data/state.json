@@ -35,12 +35,12 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 92,
-    "last_wake": "2026-11-29T15:01:34+00:00",
+    "wakeups": 93,
+    "last_wake": "2026-11-29T17:01:35+00:00",
     "nights_slept_through": 40
   },
   "plan": {
-    "start": "2026-11-29T15:01:34+00:00",
+    "start": "2026-11-29T17:01:35+00:00",
     "mood": "content",
     "steps": [
       {
@@ -48,51 +48,56 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "warm up while the rain taps the roof",
         "thoughts": [
-          "Rain's a nuisance, but at least the fire's cooperative"
+          "The fire is stubbornly steady today"
         ]
       },
       {
         "place": "workbench",
         "action": "work",
-        "minutes": 20,
+        "minutes": 25,
         "emote": "sigh",
-        "note": "",
+        "note": "tighten the Lantern Guard bolts again",
         "thoughts": [
-          "Got a loose stone; a bit of mortar should hold it"
+          "Metal clicks louder than the rain"
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
+        "place": "bookshelf",
+        "action": "read",
+        "minutes": 15,
         "emote": "sigh",
-        "note": "",
+        "note": "review the inventory list of broken glass",
         "thoughts": [
-          "Updating the shard inventory before it overflows my pocket"
+          "Got too many shards in my pockets"
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sit",
+        "minutes": 30,
+        "emote": "sigh",
+        "note": "short nap before the next rain burst",
+        "thoughts": [
+          "Hope the roof holds up"
         ]
       }
-    ],
-    "applied_until": "2026-11-29T16:30:25+00:00",
-    "live_thought": {
-      "text": "Rain drums, fire steadies my mind.",
-      "time": "2026-11-29T16:30:25+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-29T17:00:31+00:00",
-    "place": "workbench",
-    "action": "draw",
+    "awake": false,
+    "since": "2026-11-29T17:01:35+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "record the shapes and chips of the stair stones for later reference",
-    "thought": "The rain drums on the roof while the fire keeps its steady glow. I notice the stair stones each have tiny quirks. Might be a good time to sketch them."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 88.5,
+    "rest": 85.5,
     "warmth": 76.0,
-    "inspiration": 91.9,
+    "inspiration": 94.9,
     "spirit": 67.3
   },
   "needs_prev": {
@@ -101,7 +106,7 @@
     "inspiration": 91.9,
     "spirit": 67.7
   },
-  "needs_at": "2026-11-29T17:00:31+00:00",
+  "needs_at": "2026-11-29T17:01:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2355,8 +2360,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T16:30:25+00:00",
-    "seen_until": "2026-11-29T14:55:30+00:00"
+    "updated": "2026-11-29T17:01:35+00:00",
+    "seen_until": "2026-11-29T16:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2602,5 +2607,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T17:00:31+00:00"
+  "exported": "2026-11-29T17:01:35+00:00"
 }
