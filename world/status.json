@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-29T21:00:28+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-11-29T21:00:32+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "build a simple shelf from reclaimed wood to organize tools and shards",
+  "thought": "The rain drums on the roof, the fire hums steady. I have ideas for a little shelf to keep the ink bottle and shards tidy."
 }
