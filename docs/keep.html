@@ -2756,6 +2756,308 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
 }
 
 // =====================================================================================
+// A teaser: someone is coming. A playbill on a post by the road, stray confetti and a faint
+// bell with nobody there, and on some evenings, for a few minutes at dusk, a circus sky.
+// This screen only (no AI, nothing in the record). It grows a little day by day and switches
+// itself off at TEASE.end. Previews: ?demo&tease (on), &tease=sky (the sky now), &teaseday=N
+// (as on day N). Testing: __keep.tease.burst() / .jingle() / .sky(k) / .state.
+// =====================================================================================
+const TEASE = { start: new Date(2026, 10, 29).getTime(), end: new Date(2026, 11, 13).getTime(),
+                bill: [-23.2, 2.4], face: Math.atan2(.45, -.9),
+                cols: ['#d19634', '#2f8a8c', '#f4efe2', '#c9a24a', '#b8402e'] };
+const teaseOn = () => DEMO ? params.has('tease') : Date.now() >= TEASE.start && Date.now() < TEASE.end;
+const teaseDay = () => DEMO && params.has('teaseday') ? +params.get('teaseday') : Math.max(0, Math.floor((Date.now() - TEASE.start) / 864e5));
+const teaseRamp = () => Math.min(1, .35 + .13 * teaseDay());   // day 0 about a third, full from day 5
+
+// the playbill: parchment, inked by hand. Older bills gather stuck confetti, then lose a corner.
+function billInk(c, day) {
+  const r = rand(5309), W = 512, ink = a => `rgba(43,29,18,${a})`;
+  const wob = (pts, close) => { c.beginPath(); pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x + (r() - .5) * 1.6, y + (r() - .5) * 1.6)); if (close) c.closePath(); };
+  const edge = (x0, y0, x1, y1, n) => Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]);
+  const frame = (m, w) => { c.lineWidth = w; c.strokeStyle = ink(.85);
+    wob([...edge(m, m, W - m, m, 12), ...edge(W - m, m, W - m, 704 - m, 16), ...edge(W - m, 704 - m, m, 704 - m, 12), ...edge(m, 704 - m, m, m, 16)], true); c.stroke(); };
+  frame(26, 3); frame(36, 1.2);
+  const diamond = (x, y, s, fill) => { c.fillStyle = fill; wob([[x, y - s], [x + s * .7, y], [x, y + s], [x - s * .7, y]], true); c.fill(); c.lineWidth = 1.6; c.strokeStyle = ink(.9); c.stroke(); };
+  for (const [x, y] of [[31, 31], [481, 31], [31, 673], [481, 673]]) diamond(x, y, 13, 'rgba(209,150,52,.8)');
+  for (const [x, y] of [[256, 31], [256, 673]]) diamond(x, y, 9, 'rgba(47,138,140,.75)');
+  // the jester's cap behind the mask: three floppy points, each with a bell
+  const cx = 256, cy = 228;
+  for (const s of [-1, 1]) {
+    c.beginPath(); c.moveTo(cx + s * 20, cy - 74); c.quadraticCurveTo(cx + s * 136, cy - 118, cx + s * 140, cy + 4);
+    c.quadraticCurveTo(cx + s * 106, cy - 58, cx + s * 64, cy - 24); c.closePath();
+    c.fillStyle = s < 0 ? 'rgba(47,138,140,.82)' : 'rgba(209,150,52,.85)'; c.fill(); c.lineWidth = 2.6; c.strokeStyle = ink(.85); c.stroke();
+  }
+  c.beginPath(); c.moveTo(cx - 40, cy - 60); c.quadraticCurveTo(cx - 30, 70, cx + 30, 64); c.quadraticCurveTo(cx + 62, 70, cx + 52, 98);
+  c.quadraticCurveTo(cx + 28, 92, cx + 40, cy - 60); c.closePath(); c.fillStyle = 'rgba(184,64,46,.78)'; c.fill(); c.lineWidth = 2.6; c.strokeStyle = ink(.85); c.stroke();
+  const bell = (x, y) => { c.fillStyle = 'rgba(201,162,74,.95)'; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); c.lineWidth = 2; c.strokeStyle = ink(.9); c.stroke();
+    c.beginPath(); c.moveTo(x - 6, y + 2); c.lineTo(x + 6, y + 2); c.stroke(); c.beginPath(); c.arc(x, y + 5, 2.2, 0, 7); c.fillStyle = ink(.9); c.fill(); };
+  bell(cx - 140, cy + 14); bell(cx + 140, cy + 14); bell(cx + 54, 104);
+  // the mask: glazed white, a brass rim, closed upward-arc eyes, a wide grin, a gold diamond on the brow
+  c.save(); c.beginPath(); c.ellipse(cx, cy, 70, 84, 0, 0, 7); c.fillStyle = '#f7f2e6'; c.fill(); c.clip();
+  const sh = c.createLinearGradient(cx - 70, 0, cx + 70, 0); sh.addColorStop(0, 'rgba(120,110,95,.25)'); sh.addColorStop(.45, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(120,110,95,.12)');
+  c.fillStyle = sh; c.fillRect(cx - 80, cy - 90, 160, 180); c.restore();
+  c.lineWidth = 4.5; c.strokeStyle = 'rgba(184,137,46,.95)'; c.beginPath(); c.ellipse(cx, cy, 66, 80, 0, 0, 7); c.stroke();
+  c.lineWidth = 3; c.strokeStyle = ink(.9); c.beginPath(); c.ellipse(cx, cy, 71, 85, 0, 0, 7); c.stroke();
+  c.lineWidth = 4.5; c.lineCap = 'round';
+  for (const s of [-1, 1]) { c.beginPath(); c.arc(cx + s * 27, cy - 2, 15, Math.PI + .35, Math.PI * 2 - .35); c.stroke(); }
+  c.beginPath(); c.moveTo(cx - 48, cy + 24); c.quadraticCurveTo(cx - 52, cy + 16, cx - 56, cy + 13);
+  c.moveTo(cx + 48, cy + 24); c.quadraticCurveTo(cx + 52, cy + 16, cx + 56, cy + 13); c.lineWidth = 3; c.stroke();
+  c.beginPath(); c.moveTo(cx - 48, cy + 24); c.quadraticCurveTo(cx, cy + 44, cx + 48, cy + 24); c.quadraticCurveTo(cx, cy + 82, cx - 48, cy + 24);
+  c.fillStyle = ink(.92); c.fill();
+  c.beginPath(); c.moveTo(cx - 40, cy + 31); c.quadraticCurveTo(cx, cy + 47, cx + 40, cy + 31); c.lineWidth = 1.4; c.strokeStyle = 'rgba(247,242,230,.7)'; c.stroke();
+  diamond(cx, cy - 52, 10, 'rgba(212,166,64,.95)');
+  // the words, letter by letter, as a hand would ink them
+  const say = (text, font, y, tilt) => {
+    c.font = font; const ws = [...text].map(ch => c.measureText(ch).width), total = ws.reduce((a, b) => a + b, 0);
+    let x = (W - total) / 2;
+    [...text].forEach((ch, i) => {
+      c.save(); c.translate(x + ws[i] / 2, y + (r() - .5) * 4); c.rotate((r() - .5) * .09 + tilt);
+      c.fillStyle = ink(.3); c.fillText(ch, -ws[i] / 2 + .7, .6);
+      c.fillStyle = ink(.82 + r() * .16); c.fillText(ch, -ws[i] / 2, 0); c.restore(); x += ws[i];
+    });
+  };
+  c.textBaseline = 'alphabetic';
+  say('The Jester', 'italic 700 80px "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif', 418, -.01);
+  say('is coming...', 'italic 600 54px "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif', 488, .01);
+  c.lineWidth = 2.4; c.strokeStyle = ink(.8); c.beginPath(); c.moveTo(142, 514); c.bezierCurveTo(210, 530, 300, 500, 370, 516);
+  c.quadraticCurveTo(392, 521, 384, 508); c.stroke();
+  // three juggling balls on their arcs
+  c.setLineDash([3, 6]); c.lineWidth = 1.6; c.strokeStyle = ink(.5);
+  c.beginPath(); c.moveTo(168, 640); c.quadraticCurveTo(256, 520, 344, 640); c.stroke(); c.setLineDash([]);
+  [[188, 608, 'rgba(209,150,52,.9)'], [256, 571, 'rgba(47,138,140,.85)'], [324, 608, 'rgba(184,64,46,.85)']].forEach(([x, y, f]) => {
+    c.beginPath(); c.arc(x, y, 15, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 2.2; c.strokeStyle = ink(.9); c.stroke();
+    c.beginPath(); c.arc(x - 5, y - 5, 4, 0, 7); c.fillStyle = 'rgba(255,250,235,.5)'; c.fill(); });
+  // a few days up: confetti stuck to it
+  if (day >= 2) for (let i = 0; i < 5 + Math.min(10, day * 2); i++) {
+    const x = 50 + r() * 412, y = 50 + r() * 600, col = TEASE.cols[Math.floor(r() * 5)];
+    c.save(); c.translate(x, y); c.rotate(r() * 6.3); c.fillStyle = 'rgba(60,40,20,.25)'; c.fillRect(-7, -3, 15, 9);
+    c.fillStyle = col; c.fillRect(-8, -5, 15, 9); c.restore();
+  }
+}
+function billTexture(day, back) {
+  const W = 512, H = 704, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), r = rand(907);
+  c.fillStyle = '#e8dbb8'; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W / 2, H / 2, 140, W / 2, H / 2, 480);
+  g.addColorStop(0, 'rgba(255,248,225,.35)'); g.addColorStop(1, `rgba(120,84,40,${.32 + Math.min(.2, day * .03)})`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1100; i++) { c.fillStyle = `rgba(${r() < .5 ? '90,62,30' : '255,250,235'},${.04 + r() * .08})`; c.fillRect(r() * W, r() * H, 1 + r() * 2.5, 1 + r() * 2.5); }
+  for (let i = 0; i < 50; i++) { const x = r() * W, y = r() * H; c.strokeStyle = `rgba(110,80,45,${.05 + r() * .06})`; c.lineWidth = .8;
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 60 - 30, y + r() * 60 - 30); c.stroke(); }
+  const stain = (x, y, rad, a) => { const s = c.createRadialGradient(x, y, rad * .5, x, y, rad); s.addColorStop(0, `rgba(150,105,50,${a * .25})`);
+    s.addColorStop(.85, `rgba(130,90,40,${a})`); s.addColorStop(1, 'rgba(130,90,40,0)'); c.fillStyle = s; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); };
+  stain(410, 560, 44, .1); if (day >= 3) stain(104, 150, 58, .14);
+  if (back) { c.globalAlpha = .1; billInk(c, 0); c.globalAlpha = 1; } else billInk(c, day);   // (from behind, the ink shows through faintly)
+  if (day >= 4) {   // the bottom corner torn away, a crease from the tear
+    c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(W + 2, H - 168);
+    for (let i = 1; i < 12; i++) { const k = i / 12; c.lineTo(W - 132 * k + (r() - .5) * 9, H - 168 * (1 - k) + (r() - .5) * 9); }
+    c.lineTo(W - 132, H + 2); c.lineTo(W + 2, H + 2); c.closePath(); c.fill(); c.globalCompositeOperation = 'source-over';
+    c.strokeStyle = 'rgba(90,62,30,.22)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W - 70, H - 80); c.lineTo(W - 250, H - 260); c.stroke();
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const teaseBrass = new THREE.MeshStandardMaterial({ color: '#c9a24a', metalness: .6, roughness: .38, flatShading: true });
+function buildPlaybill(day) {
+  const [x, z] = TEASE.bill, G = new THREE.Group();
+  G.position.set(x, landHeight(x, z), z); G.rotation.y = TEASE.face;
+  part(G, box(.13, 2.25, .13), M.woodD, [0, 1.07, -.07], { jitter: .015 });
+  part(G, box(.8, 1.02, .04), M.wood, [0, 1.42, -.0], { jitter: .012 });
+  part(G, box(.94, .035, .3), M.woodD, [0, 1.99, .07], { rot: [.34, 0, 0], jitter: .01 });
+  // the bill itself, a little wavy, its bottom corner lifting more as the days go by
+  const w = .6, h = .82, geo = new THREE.PlaneGeometry(w, h, 8, 10), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const px = p.getX(i), py = p.getY(i), low = Math.max(0, -py / (h / 2) - .35) / .65;
+    p.setZ(i, .004 * Math.sin(py * 9 + px * 4) + (.025 + Math.min(.06, day * .012)) * low * low * (.4 + .6 * (px / w + .5)));
+  }
+  geo.computeVertexNormals();
+  const front = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: billTexture(day, false), roughness: .95, alphaTest: .5 }));
+  const bgeo = geo.clone(); bgeo.rotateY(Math.PI); const uv = bgeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+  const back = new THREE.Mesh(bgeo, new THREE.MeshStandardMaterial({ map: billTexture(day, true), roughness: .95, alphaTest: .5 }));
+  for (const m of [front, back]) { m.position.set(0, 1.42, .03); m.receiveShadow = true; G.add(m); }
+  back.position.z = .028;
+  for (const [nx, ny] of [[-.26, .37], [.26, .37], [-.26, -.36], [.0, .4]]) part(G, cyl(.009, .009, .016, 5), M.steelD, [nx, 1.42 + ny, .036], { rot: [Math.PI / 2, 0, 0], cast: false });
+  // a little brass bell under the roof's corner; it swings when a jingle comes from here
+  const swing = new THREE.Group(); swing.position.set(.4, 1.9, .16); G.add(swing);
+  part(swing, cyl(.002, .002, .1, 3), M.woodD, [0, -.05, 0], { cast: false });
+  part(swing, cyl(.012, .036, .045, 7), teaseBrass, [0, -.12, 0]);
+  part(swing, ico(.01, 0), teaseBrass, [0, -.147, 0], { cast: false });
+  G.userData.swing = swing;
+  return G;
+}
+
+// confetti: paper flecks that flutter down, lie in the grass a while, then are gone
+const CONF_N = 90, confetti = new THREE.InstancedMesh(new THREE.PlaneGeometry(.05, .032),
+  new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, emissive: '#3a3026' }), CONF_N);
+confetti.instanceMatrix.setUsage(THREE.DynamicDrawUsage); confetti.frustumCulled = false; confetti.visible = false;
+const flecks = Array.from({ length: CONF_N }, (_, i) => { confetti.setColorAt(i, new THREE.Color(TEASE.cols[i % 5])); return { on: false, p: new THREE.Vector3(), ax: new THREE.Vector3(1, 0, 0) }; });
+const _cq = new THREE.Quaternion(), _cq2 = new THREE.Quaternion(), _cs = new THREE.Vector3(), _cm = new THREE.Matrix4(), _UP = new THREE.Vector3(0, 1, 0), _FLAT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+function confettiBurst(at, n = 14 + Math.floor(Math.random() * 12)) {
+  for (const f of flecks) {
+    if (f.on) continue; if (n-- <= 0) break;
+    const a = Math.random() * 6.3, d = Math.sqrt(Math.random()) * .7;
+    f.on = true; f.land = 0; f.p.set(at.x + Math.cos(a) * d, at.y + Math.random() * .6, at.z + Math.sin(a) * d);
+    f.ax.set(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize();
+    f.ang = Math.random() * 6.3; f.spin = 5 + Math.random() * 6; f.fall = .36 + Math.random() * .28;
+    f.ph = Math.random() * 6.3; f.fq = 1.6 + Math.random() * 1.6; f.yaw = Math.random() * 6.3; f.rest = 7 + Math.random() * 7; f.s = .8 + Math.random() * .5;
+  }
+  confetti.visible = true;
+}
+function confettiTick(t, dt) {
+  if (!confetti.visible) return;
+  let any = false;
+  flecks.forEach((f, i) => {
+    let s = 0;
+    if (f.on) {
+      const ground = landHeight(f.p.x, f.p.z) + .006;
+      if (!f.land) {
+        f.p.y -= f.fall * (.75 + .5 * Math.abs(Math.sin(f.ang))) * dt;   // (edge-on falls faster, flat floats)
+        f.p.x += (.12 + .28 * Math.sin(t * f.fq + f.ph)) * dt; f.p.z += .22 * Math.cos(t * f.fq * .8 + f.ph) * dt;
+        f.ang += f.spin * dt;
+        _cq.setFromAxisAngle(f.ax, f.ang);
+        if (f.p.y <= ground) { f.p.y = ground; f.land = t; }
+      } else _cq.setFromAxisAngle(_UP, f.yaw).multiply(_FLAT);
+      const gone = f.land ? (t - f.land - f.rest) / 1.5 : 0;
+      if (gone >= 1) f.on = false; else { s = f.s * (1 - Math.max(0, gone)); any = true; }
+    }
+    _cm.compose(f.p, _cq, _cs.setScalar(s)); confetti.setMatrixAt(i, _cm);
+  });
+  confetti.instanceMatrix.needsUpdate = true; confetti.instanceColor.needsUpdate = true;
+  if (!any) confetti.visible = false;
+}
+
+// the bell: a few quick strikes of small brass bells, synthesised, faint. Browsers only let a page
+// make sound after the viewer has clicked or pressed a key, so until then it stays silent.
+let teaseAudio = null;
+function unlockTeaseAudio() {
+  if (!teaseOn()) return;
+  try { teaseAudio ??= new (window.AudioContext || window.webkitAudioContext)(); if (teaseAudio.state !== 'running') teaseAudio.resume(); } catch { /* no sound here */ }
+}
+addEventListener('pointerdown', unlockTeaseAudio, true); addEventListener('keydown', unlockTeaseAudio, true);
+function jingle(at) {
+  const A = teaseAudio; if (!A || A.state !== 'running' || document.hidden) return false;
+  const v = at.clone().project(camera), dist = at.distanceTo(camera.position);
+  const out = A.createGain(); out.gain.value = .055 * Math.min(1, 7 / Math.max(3, dist));
+  if (A.createStereoPanner) { const pan = A.createStereoPanner(); pan.pan.value = Math.max(-.75, Math.min(.75, v.x * (v.z < 1 ? 1 : -1))); out.connect(pan).connect(A.destination); }
+  else out.connect(A.destination);
+  const base = 1900 + Math.random() * 700, hits = 4 + Math.floor(Math.random() * 4);
+  let t = A.currentTime + .03;
+  for (let h = 0; h < hits; h++) {
+    const f = base * (1 + (Math.random() - .5) * .14), a = h ? .4 + Math.random() * .5 : 1;
+    for (const [ratio, amp, dec] of [[1, 1, .32], [2.32, .45, .16], [4.25, .22, .08], [6.9, .1, .045]]) {
+      const o = A.createOscillator(), g = A.createGain(), end = t + dec * (1.3 + Math.random() * .6);
+      o.frequency.value = f * ratio; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a * amp, t + .003);
+      g.gain.exponentialRampToValueAtTime(.0001, end); o.connect(g).connect(out); o.start(t); o.stop(end + .02);
+    }
+    t += .045 + Math.random() * .09;
+  }
+  return true;
+}
+
+// the circus sky: the sky turns into a big top for a few minutes, its panels unfurling from the
+// crown down to a scalloped hem, then rolling back up. Once an evening at most, likelier each night.
+const circusMat = new THREE.ShaderMaterial({
+  uniforms: { uK: { value: 0 }, uT: { value: 0 }, uA: { value: 1 } },
+  vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform float uK, uT, uA; varying vec3 vD;
+    const float PI = 3.14159265;
+    const vec3 SAF = vec3(.98, .66, .2), TEA = vec3(.16, .62, .62), CRM = vec3(.97, .94, .87), BRS = vec3(.9, .7, .32);
+    float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    void main() {
+      vec3 d = normalize(vD); float e = d.y;
+      if (e < .05) discard;
+      float a = atan(d.z, d.x) / (2. * PI) + .5 + uT * .003, s = a * 14., u = fract(s), id = floor(s);
+      float hem = .25 - .085 * sin(PI * u) + .008 * sin(uT * .7 + id * 1.9);
+      float edge = 1. - uK * (1.02 - hem);   // unfurling from the crown
+      float shown = smoothstep(edge - .04, edge + .005, e) * smoothstep(hem - .005, hem + .005, e);
+      vec3 col = mod(id, 2.) < .5 ? SAF : TEA;
+      col = mix(col, CRM, smoothstep(.04, .0, min(u, 1. - u)) * .85);
+      col *= .8 + .25 * e + .14 * sin(PI * u);
+      float trim = smoothstep(hem + .002, hem + .01, e) * (1. - smoothstep(hem + .024, hem + .032, e));
+      col = mix(col, BRS, trim);
+      col = mix(col, BRS * 1.08, smoothstep(.972, .976, e));
+      float alpha = shown * (.36 + .3 * smoothstep(.2, .95, e));
+      vec2 g = vec2(a * 260., e * 70.), c = floor(g); float r = h21(c);
+      float tw = step(.986, r) * smoothstep(.32, .0, length(fract(g) - .5)) * (.5 + .5 * sin(uT * (1.5 + r * 4.) + r * 40.)) * uK;
+      gl_FragColor = vec4(col + tw * BRS * 1.6, max(alpha, tw * .85) * uA);
+    }`,
+  transparent: true, depthWrite: false, side: THREE.BackSide, fog: false });
+const circus = new THREE.Mesh(new THREE.SphereGeometry(330, 56, 28), circusMat);
+circus.renderOrder = -1; circus.visible = false; circus.frustumCulled = false;
+function circusSlot(now = new Date()) {   // tonight's few minutes, the same for everyone, or none
+  const key = now.getFullYear() * 400 + now.getMonth() * 32 + now.getDate();
+  const day = DEMO && params.has('teaseday') ? teaseDay() : Math.max(0, Math.floor((now - TEASE.start) / 864e5));
+  if (hash(key, 3, 1) > Math.min(.95, .4 + .1 * day)) return null;
+  const from = 17.3 + hash(key, 5, 2) * 2.25;   // (dusk on this page is 17:00 to 20:00)
+  return [from, from + .1];   // six minutes
+}
+function circusWanted() {
+  if (DEMO && params.get('tease') === 'sky') return true;
+  const k = wxNow().kind;
+  if (k === 'storm' || k === 'fog') return false;   // never over a storm (and fog would hide the hem)
+  const now = Date.now();
+  if ((state?.creatures?.current || []).some(a => (a.render || a.kind) === 'stitched' && Date.parse(a.start) <= now && now < Date.parse(a.end))) return false;
+  const slot = circusSlot(), h = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60);
+  return !!slot && h >= slot[0] && h < slot[1];
+}
+
+let teaseG = null, teaseNext = 0, circusK = 0, circusForce = null, teaseLastDay = -1;
+function teaseSpot() {   // somewhere in view, open to the sky, a few metres off
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize();
+  for (let i = 0; i < 6; i++) {
+    const d = 4 + Math.random() * 7, side = (Math.random() - .5) * .7 * d;
+    const x = camera.position.x + f.x * d - f.z * side, z = camera.position.z + f.z * d + f.x * side;
+    if (x > -5.9 && x < 5.9 && z > -4.6 && z < 4.6) continue;   // (not under the hall's roof)
+    return new THREE.Vector3(x, landHeight(x, z) + 2.2 + Math.random() * 1.4, z);
+  }
+  return null;
+}
+function teaseEvent(kind) {
+  const nearBill = teaseG && camera.position.distanceTo(teaseG.position) < 28;
+  const atBill = nearBill && Math.random() < .25;
+  const at = atBill ? teaseG.localToWorld(new THREE.Vector3(.4, 2.05, .3)) : teaseSpot();
+  if (!at) return;
+  kind ??= Math.random() < .45 ? 'both' : Math.random() < .55 ? 'confetti' : 'jingle';
+  if (kind !== 'confetti') {
+    jingle(at);
+    if (atBill) teaseG.userData.kick = clock.elapsedTime;
+    if (Math.random() < .35) notice(at, '?', false, 3);   // Rooken hears it too, and looks: nobody there
+  }
+  if (kind !== 'jingle') setTimeout(() => confettiBurst(at), kind === 'both' ? 350 : 0);
+}
+function teaseTick(t, dt) {
+  const on = teaseOn();
+  if (!on) { if (teaseG) { teaseG.removeFromParent(); teaseG = null; } circus.visible = false; return; }
+  const day = teaseDay();
+  if (day !== teaseLastDay) { if (teaseG) teaseG.removeFromParent(); teaseG = buildPlaybill(day); scene.add(teaseG); teaseLastDay = day; shadowsDirty = true; }
+  const sw = teaseG.userData.swing, kick = t - (teaseG.userData.kick ?? -99);
+  sw.rotation.z = .05 * Math.sin(t * 1.3) * (.4 + .6 * Math.sin(t * .27) ** 2) + (kick < 4 ? .5 * Math.exp(-kick * 1.2) * Math.sin(kick * 9) : 0);
+  sw.rotation.x = .03 * Math.sin(t * 1.1 + 1);
+  // stray confetti and the bell: every few minutes while someone is watching, more often day by day
+  if (dt > 1) teaseNext = Math.max(teaseNext, t + 15);   // (just came back to the page)
+  if (!teaseNext) teaseNext = t + (DEMO ? 4 : 25 + Math.random() * 35);
+  else if (t >= teaseNext) { teaseEvent(); teaseNext = t + (DEMO ? 10 + Math.random() * 8 : (300 - 160 * teaseRamp()) * (.6 + .8 * Math.random())); }
+  confettiTick(t, dt);
+  // the circus sky eases in and out over about forty seconds
+  const want = circusForce ?? (circusWanted() ? 1 : 0);
+  circusK += Math.max(-dt / 40, Math.min(dt / 40, want - circusK));
+  circus.visible = circusK > .001;
+  if (circus.visible) {
+    circus.position.copy(camera.position);
+    circusMat.uniforms.uT.value = t; circusMat.uniforms.uK.value = circusK * circusK * (3 - 2 * circusK);
+    circusMat.uniforms.uA.value = Math.min(1, circusK * 3) * (wxNow().kind === 'rain' || wxNow().kind === 'snow' ? .6 : 1);
+  }
+}
+function teaseInit() {
+  if (CREATURE && !params.has('tease')) return;   // (creature previews stay as they are)
+  scene.add(confetti, circus);
+  onTick.push(teaseTick);
+  queueMicrotask(() => { if (window.__keep) window.__keep.tease = {
+    burst: () => teaseEvent('confetti'), jingle: () => teaseEvent('jingle'), both: () => teaseEvent('both'),
+    sky(k) { circusForce = k; if (k != null) circusK = k; }, slot: circusSlot,
+    get state() { return { on: teaseOn(), day: teaseDay(), ramp: teaseRamp(), next: teaseNext - clock.elapsedTime, sky: circusK, audio: teaseAudio?.state ?? 'locked' }; } }; });
+}
+
+// =====================================================================================
 // Start
 // =====================================================================================
 async function refresh() {
@@ -2767,7 +3069,7 @@ async function refresh() {
 }
 scene.add(buildLand());
 addWeather();
-updateSky(); setInterval(updateSky, 60000);
+updateSky(); setInterval(updateSky, 60000); teaseInit();
 applyQuality(qLevel);
 setCam('follow');
 if (DEMO) state = demoState();
