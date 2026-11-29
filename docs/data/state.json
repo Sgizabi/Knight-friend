@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-29T00:00:32+00:00",
+    "applied_until": "2026-11-29T00:30:26+00:00",
     "live_thought": {
-      "text": "Storm rattles, I tap the hammer lightly on the desk.",
-      "time": "2026-11-29T00:00:32+00:00"
+      "text": "Stone flickers, fire sighs, storm drums.",
+      "time": "2026-11-29T00:30:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-29T00:00:33+00:00",
+    "since": "2026-11-29T00:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.7,
+    "warmth": 85.0,
+    "inspiration": 57.5,
+    "spirit": 73.3
+  },
+  "needs_prev": {
     "rest": 69.2,
     "warmth": 86.0,
     "inspiration": 56.1,
     "spirit": 73.9
   },
-  "needs_prev": {
-    "rest": 70.8,
-    "warmth": 88.4,
-    "inspiration": 56.1,
-    "spirit": 74.5
-  },
-  "needs_at": "2026-11-29T00:00:33+00:00",
+  "needs_at": "2026-11-29T00:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2346,7 +2346,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-29T00:00:32+00:00",
+    "updated": "2026-11-29T00:30:26+00:00",
     "seen_until": "2026-11-28T22:55:33+00:00"
   },
   "gifts": [],
@@ -2566,5 +2566,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-29T00:00:33+00:00"
+  "exported": "2026-11-29T00:30:26+00:00"
 }
