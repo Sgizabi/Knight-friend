@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-30T19:00:33+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-11-30T19:00:36+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count the stones to break the craft loop and note any new chips",
+  "thought": "The forge has kept me busy, but the stones under my feet are still there, waiting."
 }
