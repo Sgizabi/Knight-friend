@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-30T23:00:42+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-11-30T23:01:49+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The fire is humming, the fog outside is thick. I have a spare piece of wood and a few nails. I could make a simple handle for the lantern guard so it’s easier t"
+  "note": "",
+  "thought": ""
 }

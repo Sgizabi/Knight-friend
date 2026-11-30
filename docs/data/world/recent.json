@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-23T15:01:38+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the reinforced lantern handle on the table and tested the grip. It feels solid, no wobble. The fire was a bit shy, so I added another log. My glass shards still rattle in the pouch. I counted the steps on the broken stair before climbing to the tower and found a loose board; I nailed it in place. The roof patch holds for now.",
-    "creations": []
-  },
-  {
     "time": "2026-11-23T17:01:36+00:00",
     "activity": "craft",
     "mood": "content",
@@ -518,6 +510,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I checked the stair again. Found a stone that had shifted near the top. Pushed it back and tightened the mortar. The fire muttered about my slow pace. A glass shard fell from my pocket and rolled under a board. I set it aside for later.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-30T23:01:48+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I moved the last loose slab on the east wall and filled the gap with fresh mortar. The lantern guard handle fits snugly now. A stray glass piece slipped from my pocket onto the floor, but I tossed it into the organizer.",
     "creations": []
   }
 ]
