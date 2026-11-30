@@ -30,24 +30,14 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 101,
-    "last_wake": "2026-11-30T17:01:43+00:00",
+    "wakeups": 102,
+    "last_wake": "2026-11-30T19:01:40+00:00",
     "nights_slept_through": 44
   },
   "plan": {
-    "start": "2026-11-30T17:01:43+00:00",
+    "start": "2026-11-30T19:01:40+00:00",
     "mood": "restless",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Bolt tighter than expected, good sign."
-        ]
-      },
       {
         "place": "forge",
         "action": "work",
@@ -55,17 +45,17 @@
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to check bellows strap again."
+          "Need to replace that frayed strap again soon."
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "workbench",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Logs look dry enough for later."
+          "That chipped stone might need a little filler."
         ]
       },
       {
@@ -75,29 +65,24 @@
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Fog makes the heat feel extra welcome."
+          "Fog makes the air feel thicker than the stone."
         ]
       }
-    ],
-    "applied_until": "2026-11-30T18:30:27+00:00",
-    "live_thought": {
-      "text": "The flame flickers, stones whisper, I could tighten that bolt again.",
-      "time": "2026-11-30T18:30:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-30T19:00:36+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-11-30T19:01:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count the stones to break the craft loop and note any new chips",
-    "thought": "The forge has kept me busy, but the stones under my feet are still there, waiting."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 75.8,
+    "rest": 72.8,
     "warmth": 81.3,
-    "inspiration": 62.2,
+    "inspiration": 73.5,
     "spirit": 75.6
   },
   "needs_prev": {
@@ -106,7 +91,7 @@
     "inspiration": 62.2,
     "spirit": 76.2
   },
-  "needs_at": "2026-11-30T19:00:36+00:00",
+  "needs_at": "2026-11-30T19:01:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2479,8 +2464,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T18:30:27+00:00",
-    "seen_until": "2026-11-30T16:55:34+00:00"
+    "updated": "2026-11-30T19:01:40+00:00",
+    "seen_until": "2026-11-30T18:55:34+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2742,5 +2727,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T19:00:36+00:00"
+  "exported": "2026-11-30T19:01:40+00:00"
 }
