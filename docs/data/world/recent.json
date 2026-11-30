@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-22T21:01:31+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I cleared the forge floor and sorted the leftover bolts. Found a dented piece of metal and set it aside for later. The fire kept its steady hum while I measured a new plank with my thumb. Noticed a loose stone by the doorway; tapped it back into place.",
-    "creations": []
-  },
-  {
     "time": "2026-11-22T23:02:40+00:00",
     "activity": "build",
     "mood": "content",
@@ -523,6 +514,14 @@
     "mood": "content",
     "emote": "zzz",
     "text": "I finished the last Lantern Guard and bolted it to the wall. The metal clink sounded louder than the storm outside, which is a good excuse for the rain to keep pounding. I then pulled out the stone‑shard organizer and emptied a few pieces that had cracked during the night. While I was sorting, I noticed a new fissure on the lower courtyard wall that I hadn't logged before. I marked it with chalk and added it to the count sheet. The fire crackled steady, but I could feel the heat slipping a bit as the wind gusted through the roof gap. I logged the extra stone and set the organizer back down.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-30T13:01:42+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I soldered the new Lantern Guard and put it on the table. It sits firm, no wobble. While tightening the last bolt I dropped a tiny glass piece; it cracked on the stone. I logged the piece and set it aside. The fire kept its heat, rain still drummed.",
     "creations": []
   }
 ]
