@@ -1,41 +1,46 @@
 {
-  "start": "2026-11-30T19:01:40+00:00",
-  "mood": "restless",
+  "start": "2026-11-30T21:01:44+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "spark",
+      "note": "adjust bellows",
       "thoughts": [
-        "Need to replace that frayed strap again soon."
+        "The bellows squeak like a tired mule"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "spark",
+      "note": "assemble next lantern guard",
       "thoughts": [
-        "That chipped stone might need a little filler."
+        "Metal parts are stubborn today"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "re‑count stones",
+      "thoughts": [
+        "Counting feels like a quiet chant"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "spark",
+      "note": "rest and warm",
       "thoughts": [
-        "Fog makes the air feel thicker than the stone."
+        "Heat is a decent coworker"
       ]
     }
-  ],
-  "applied_until": "2026-11-30T20:30:29+00:00",
-  "live_thought": {
-    "text": "Fog drapes the stones, fire hums, bolt still waits.",
-    "time": "2026-11-30T20:30:29+00:00"
-  }
+  ]
 }

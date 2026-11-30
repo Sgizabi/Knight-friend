@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-11-30T21:00:36+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-11-30T21:01:44+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "finish the Lantern Guard and log any glass shards",
-  "thought": "The fog's thick but the forge is warm. I have a half‑finished Lantern Guard waiting on the bench."
+  "note": "",
+  "thought": ""
 }

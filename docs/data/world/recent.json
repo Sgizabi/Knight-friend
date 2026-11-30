@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-23T13:01:48+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "dots",
-    "text": "I updated the stone size log this morning. The regular stones match the previous entries, but two slabs are half the height of the others. I marked them and set them aside for later fitting. The fire crackled low, so I added a fresh log. My pocket still jingles with glass shards, so I tightened the leather pouch.",
-    "creations": []
-  },
-  {
     "time": "2026-11-23T15:01:38+00:00",
     "activity": "craft",
     "mood": "content",
@@ -519,6 +510,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I did another stone count on the stair. Got to the seventy‑second row this time. One stone had a fresh chip near the edge. I noted it and set a tiny piece of wood beside it for later repair.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-30T21:01:44+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I checked the stair again. Found a stone that had shifted near the top. Pushed it back and tightened the mortar. The fire muttered about my slow pace. A glass shard fell from my pocket and rolled under a board. I set it aside for later.",
     "creations": []
   }
 ]
