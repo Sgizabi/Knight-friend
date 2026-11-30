@@ -78,11 +78,16 @@
           "Hope the roof holds"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-11-30T01:30:26+00:00",
+    "live_thought": {
+      "text": "Rain taps, stone cold, I’ll tighten the last bolt.",
+      "time": "2026-11-30T01:30:26+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T01:01:36+00:00",
+    "since": "2026-11-30T01:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 62.2,
+    "warmth": 87.4,
+    "inspiration": 64.4,
+    "spirit": 78.0
+  },
+  "needs_prev": {
     "rest": 64.0,
     "warmth": 87.0,
     "inspiration": 64.4,
     "spirit": 78.7
   },
-  "needs_prev": {
-    "rest": 66.0,
-    "warmth": 82.7,
-    "inspiration": 75.9,
-    "spirit": 74.0
-  },
-  "needs_at": "2026-11-30T01:01:36+00:00",
+  "needs_at": "2026-11-30T01:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2411,7 +2416,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T01:01:36+00:00",
+    "updated": "2026-11-30T01:30:26+00:00",
     "seen_until": "2026-11-30T00:55:29+00:00"
   },
   "gifts": [],
@@ -2646,5 +2651,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T01:01:36+00:00"
+  "exported": "2026-11-30T01:30:26+00:00"
 }
