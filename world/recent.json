@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-23T01:01:33+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "exclaim",
-    "text": "I counted the stones along the courtyard wall again. Most are the same size, but one is half the height of the rest. I nudged it back into place; it settled with a dull thunk. The fire kept its hum while I worked. I realized I have too many glass shards in my pockets; they rattle when I move.",
-    "creations": []
-  },
-  {
     "time": "2026-11-23T02:41:37+00:00",
     "activity": "evening",
     "mood": "content",
@@ -521,6 +512,14 @@
     "mood": "restless",
     "emote": "sigh",
     "text": "I counted the stair stones up to the sixty‑second row. No new chips. The fog made the steps slippery, so I took extra care. Logged the count.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-30T17:01:43+00:00",
+    "activity": "craft",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I finished the final Lantern Guard and placed it on the workbench. The bolt sat tighter than I thought, so I gave it another turn. A stray glass shard fell off and I knocked it onto the floor.",
     "creations": []
   }
 ]
