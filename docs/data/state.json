@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-11-30T02:33:32+00:00",
+    "since": "2026-11-30T02:36:37+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "keep hands busy and tidy my pockets",
-    "thought": "The rain drums, the fire hums. I could make something useful while I wait."
+    "note": "Create a simple wooden rack to hold hammers and tongs near the forge, keeping tools organized and within reach.",
+    "thought": "The rain drums louder, but the fire is steady. I could use the time to make something useful before the storm passes."
   },
   "needs": {
-    "rest": 63.6,
-    "warmth": 89.5,
-    "inspiration": 53.7,
-    "spirit": 81.3
+    "rest": 57.6,
+    "warmth": 90.6,
+    "inspiration": 41.7,
+    "spirit": 85.0
   },
   "needs_prev": {
     "rest": 62.7,
@@ -106,7 +106,7 @@
     "inspiration": 64.4,
     "spirit": 77.3
   },
-  "needs_at": "2026-11-30T02:33:32+00:00",
+  "needs_at": "2026-11-30T02:36:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -193,108 +193,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Handle Guard",
-        "about": "A simple metal guard for a lantern handle, fits on a table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.15,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.015,
-              0.015
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.04,
-              0.01
-            ],
-            "pos": [
-              0.06,
-              0.167,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.04,
-              0.01
-            ],
-            "pos": [
-              -0.06,
-              0.167,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "torus",
-            "size": [
-              0.03,
-              0.005
-            ],
-            "pos": [
-              0.0,
-              0.18,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-11-25T13:00:36+00:00"
-      },
       {
         "name": "Lantern Guard",
         "about": "A small metal cage that holds a lantern and protects it from wind.",
@@ -2297,6 +2195,147 @@
           }
         ],
         "made": "2026-11-30T02:30:31+00:00"
+      },
+      {
+        "name": "Stone Shard Pocket Organizer",
+        "about": "A small stone box with compartments for broken glass shards.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.35,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.02,
+              0.18
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              -0.12,
+              0.07,
+              0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              -0.12,
+              0.07,
+              -0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              0.12,
+              0.07,
+              0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              0.12,
+              0.07,
+              -0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.13,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          }
+        ],
+        "made": "2026-11-30T02:33:36+00:00"
       }
     ],
     "buildings": [
@@ -2620,5 +2659,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T02:33:32+00:00"
+  "exported": "2026-11-30T02:36:37+00:00"
 }
