@@ -32,5 +32,10 @@
         "Fog outside makes the room feel cooler"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-11-30T23:30:26+00:00",
+  "live_thought": {
+    "text": "Bolt still loose, fire's warm, fog drifts past the shed.",
+    "time": "2026-11-30T23:30:26+00:00"
+  }
 }
