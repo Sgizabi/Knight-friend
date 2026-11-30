@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-30T16:00:31+00:00",
+    "applied_until": "2026-11-30T16:30:27+00:00",
     "live_thought": {
-      "text": "Fog clings to the stone, I’ll tighten the last bolt.",
-      "time": "2026-11-30T16:00:31+00:00"
+      "text": "Fog clings, fire crackles, I could tighten that bolt.",
+      "time": "2026-11-30T16:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T16:00:32+00:00",
+    "since": "2026-11-30T16:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.3,
+    "warmth": 74.2,
+    "inspiration": 74.2,
+    "spirit": 73.5
+  },
+  "needs_prev": {
     "rest": 82.8,
     "warmth": 67.6,
     "inspiration": 74.2,
     "spirit": 74.1
   },
-  "needs_prev": {
-    "rest": 84.4,
-    "warmth": 67.6,
-    "inspiration": 74.2,
-    "spirit": 74.7
-  },
-  "needs_at": "2026-11-30T16:00:32+00:00",
+  "needs_at": "2026-11-30T16:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2531,7 +2531,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T16:00:31+00:00",
+    "updated": "2026-11-30T16:30:27+00:00",
     "seen_until": "2026-11-30T14:55:35+00:00"
   },
   "gifts": [],
@@ -2787,5 +2787,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T16:00:32+00:00"
+  "exported": "2026-11-30T16:30:27+00:00"
 }
