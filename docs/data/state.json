@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-30T17:30:27+00:00",
+    "applied_until": "2026-11-30T18:00:32+00:00",
     "live_thought": {
-      "text": "The bolt glints, I’ll tighten it till it sings.",
-      "time": "2026-11-30T17:30:27+00:00"
+      "text": "The woodshed smells damp, bolt still loose.",
+      "time": "2026-11-30T18:00:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T17:30:27+00:00",
+    "since": "2026-11-30T18:00:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 74.2,
+    "warmth": 75.7,
+    "inspiration": 62.2,
+    "spirit": 76.9
+  },
+  "needs_prev": {
     "rest": 75.8,
     "warmth": 76.9,
     "inspiration": 62.2,
     "spirit": 77.6
   },
-  "needs_prev": {
-    "rest": 77.8,
-    "warmth": 77.6,
-    "inspiration": 62.2,
-    "spirit": 78.3
-  },
-  "needs_at": "2026-11-30T17:30:27+00:00",
+  "needs_at": "2026-11-30T18:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2479,7 +2479,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T17:30:27+00:00",
+    "updated": "2026-11-30T18:00:32+00:00",
     "seen_until": "2026-11-30T16:55:34+00:00"
   },
   "gifts": [],
@@ -2641,16 +2641,6 @@
   },
   "animals": [
     {
-      "start": "2026-11-30T17:00:00+00:00",
-      "end": "2026-11-30T18:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "fish",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-11-30T18:00:00+00:00",
       "end": "2026-11-30T19:00:00+00:00",
       "kinds": [
@@ -2732,6 +2722,18 @@
         "fish",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-01T01:00:00+00:00",
+      "end": "2026-12-01T02:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "owl",
+        "bats",
+        "fish",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2739,5 +2741,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T17:30:27+00:00"
+  "exported": "2026-11-30T18:00:33+00:00"
 }
