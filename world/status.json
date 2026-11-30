@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-11-30T17:00:32+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-11-30T17:00:36+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue crafting a more secure Lantern Guard",
+  "thought": "I've been at the forge a lot today. The rain's still drumming but the fire is steady. I think I should make another Lantern Guard, maybe tweak the bolt design s"
 }
