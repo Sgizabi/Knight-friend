@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-30T18:00:32+00:00",
+    "applied_until": "2026-11-30T18:30:27+00:00",
     "live_thought": {
-      "text": "The woodshed smells damp, bolt still loose.",
-      "time": "2026-11-30T18:00:32+00:00"
+      "text": "The flame flickers, stones whisper, I could tighten that bolt again.",
+      "time": "2026-11-30T18:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T18:00:33+00:00",
+    "since": "2026-11-30T18:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 75.0,
+    "warmth": 80.7,
+    "inspiration": 62.2,
+    "spirit": 76.2
+  },
+  "needs_prev": {
     "rest": 74.2,
     "warmth": 75.7,
     "inspiration": 62.2,
     "spirit": 76.9
   },
-  "needs_prev": {
-    "rest": 75.8,
-    "warmth": 76.9,
-    "inspiration": 62.2,
-    "spirit": 77.6
-  },
-  "needs_at": "2026-11-30T18:00:33+00:00",
+  "needs_at": "2026-11-30T18:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2479,7 +2479,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T18:00:32+00:00",
+    "updated": "2026-11-30T18:30:27+00:00",
     "seen_until": "2026-11-30T16:55:34+00:00"
   },
   "gifts": [],
@@ -2571,6 +2571,12 @@
         "end": "2026-12-02T00:00:45+00:00",
         "kind": "cloudy",
         "intensity": 0.51
+      },
+      {
+        "start": "2026-12-02T00:00:45+00:00",
+        "end": "2026-12-02T05:47:34+00:00",
+        "kind": "wind",
+        "intensity": 0.71
       }
     ],
     "effects": {
@@ -2741,5 +2747,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T18:00:33+00:00"
+  "exported": "2026-11-30T18:30:27+00:00"
 }
