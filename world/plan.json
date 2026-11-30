@@ -42,5 +42,10 @@
         "need more slots for shards"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-11-30T13:30:29+00:00",
+  "live_thought": {
+    "text": "The forge glows, I’ll finish the next piece.",
+    "time": "2026-11-30T13:30:29+00:00"
+  }
 }
