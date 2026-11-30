@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards sit in my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.56,
-    "craft": 24.56
+    "repair": 24.578,
+    "craft": 24.578
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 37,
-      "strength": 12.745,
-      "last": "2026-11-30T02:39:44+00:00"
+      "times": 38,
+      "strength": 13.195,
+      "last": "2026-11-30T15:00:38+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,15 +50,12 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 1.34,
+      "strength": 1.286,
       "last": "2026-11-29T17:00:33+00:00"
     }
   ],
   "last_long": "2026-11-30T02:30:25+00:00",
   "recent_thoughts": [
-    "Rain drums, I tighten the last bolt, stone steady beneath my hands.",
-    "Fire crackles, rain drums, I stare at the shelf.",
-    "Rain drums, stone warm, I’ll finish the shelf after this page.",
     "Rain drums, fire steadies, the shelf waits.",
     "Rain drums, fire steadies, stone warm beneath me.",
     "Rain taps, stone cold, I’ll tighten the last bolt.",
@@ -67,10 +64,13 @@
     "Rain drums, stone warm, I’ll tighten the last bolt.",
     "Rain drums, stone warm, I’ll tighten the last bolt.",
     "The fog clings to the stone, quiet as a held breath.",
-    "Fog clings to stone, I’ll tighten the last bolt."
+    "Fog clings to stone, I’ll tighten the last bolt.",
+    "The forge glows, I’ll finish the next piece.",
+    "The wood smells fresh, time to finish this piece.",
+    "Stone warm, fire steady, I’ll watch the flames a while."
   ],
-  "last_glance": "2026-11-30T12:30:28+00:00",
-  "visits_seen_until": "2026-11-30T12:55:33+00:00",
+  "last_glance": "2026-11-30T14:30:27+00:00",
+  "visits_seen_until": "2026-11-30T14:55:35+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},

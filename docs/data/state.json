@@ -30,74 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 99,
-    "last_wake": "2026-11-30T13:01:43+00:00",
+    "wakeups": 100,
+    "last_wake": "2026-11-30T15:01:40+00:00",
     "nights_slept_through": 44
   },
   "plan": {
-    "start": "2026-11-30T13:01:42+00:00",
-    "mood": "content",
+    "start": "2026-11-30T15:01:40+00:00",
+    "mood": "restless",
     "steps": [
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "stone still stubborn"
+          "bolt on rack still loose"
         ]
       },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "rain beats the anvil"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "logs smell like damp"
+          "fire's still lazy today"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "need more slots for shards"
+          "need a column for glass shards"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "fog makes the cold bite"
         ]
       }
-    ],
-    "applied_until": "2026-11-30T14:30:27+00:00",
-    "live_thought": {
-      "text": "Stone warm, fire steady, I’ll watch the flames a while.",
-      "time": "2026-11-30T14:30:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-11-30T15:00:36+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-11-30T15:01:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "I’m tired of bolts and lenses. The stones in the courtyard are waiting for another count."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 89.4,
+    "rest": 86.4,
     "warmth": 68.0,
-    "inspiration": 63.2,
+    "inspiration": 74.2,
     "spirit": 75.3
   },
   "needs_prev": {
@@ -106,7 +101,7 @@
     "inspiration": 63.2,
     "spirit": 75.9
   },
-  "needs_at": "2026-11-30T15:00:36+00:00",
+  "needs_at": "2026-11-30T15:01:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2531,8 +2526,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T14:30:27+00:00",
-    "seen_until": "2026-11-30T12:55:33+00:00"
+    "updated": "2026-11-30T15:01:40+00:00",
+    "seen_until": "2026-11-30T14:55:35+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2784,5 +2779,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T15:00:36+00:00"
+  "exported": "2026-11-30T15:01:40+00:00"
 }
