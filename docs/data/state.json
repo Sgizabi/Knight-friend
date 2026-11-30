@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-11-30T04:00:27+00:00",
+    "applied_until": "2026-11-30T04:30:26+00:00",
     "live_thought": {
       "text": "Rain drums, stone warm, I’ll tighten the last bolt.",
-      "time": "2026-11-30T04:00:27+00:00"
+      "time": "2026-11-30T04:30:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T04:00:28+00:00",
+    "since": "2026-11-30T04:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 55.6,
+    "warmth": 89.7,
+    "inspiration": 43.1,
+    "spirit": 84.5
+  },
+  "needs_prev": {
     "rest": 54.3,
     "warmth": 89.4,
     "inspiration": 43.1,
     "spirit": 85.4
   },
-  "needs_prev": {
-    "rest": 47.8,
-    "warmth": 91.2,
-    "inspiration": 41.7,
-    "spirit": 86.4
-  },
-  "needs_at": "2026-11-30T04:00:28+00:00",
+  "needs_at": "2026-11-30T04:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2550,7 +2550,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T04:00:27+00:00",
+    "updated": "2026-11-30T04:30:26+00:00",
     "seen_until": "2026-11-30T02:25:27+00:00"
   },
   "gifts": [],
@@ -2565,12 +2565,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-11-29T00:00:09+00:00",
-        "end": "2026-11-29T02:09:47+00:00",
-        "kind": "storm",
-        "intensity": 0.86
-      },
       {
         "start": "2026-11-29T02:09:47+00:00",
         "end": "2026-11-29T04:27:09+00:00",
@@ -2788,5 +2782,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T04:00:28+00:00"
+  "exported": "2026-11-30T04:30:27+00:00"
 }
