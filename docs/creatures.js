@@ -9315,7 +9315,31 @@ function owlNew(root, o) {
     P(body, A.ico(.025, 1), feather, [sx * .03, -.12, .02], { scale: [.9, 1.2, 1], jitter: 0 });
     for (const a of [-.3, 0, .3]) bone(body, [sx * .03, -.135, .03], [sx * .03 + Math.sin(a) * .02, -.15, .055], .004, .002, claw, 3, 0);
   }
-  const T0 = [-8.8, 2.39, -2.2];                                   // on top of the dead tree's broken trunk
+  // its perch: up in the dead tree where its head is in the open. Looked for over the tree from above, like the small
+  // birds' boughs: a top surface over 2 m up, nothing higher within a head's width round it, level enough one way
+  // to grip across (it faces along that way, the side looking out over the courtyard). If none, the broken trunk top.
+  let T0 = [-8.8, 2.39, -2.2], FACE = .64, PSCORE = null;
+  const SEEN = [[-6.5, 3.2, 6.5], [-4, 2, 2.5], [-9, 2.4, 3.5], [-12.5, 2.2, 3], [-3, 4, -1], [-14, 2.6, -.5], [-5, 6, 9]];
+  { let best = 99; surfaceY(-8.8, -2.2, 3.8, 1.9);
+    const ray = new T.Raycaster(), down = new T.Vector3(0, -1, 0), from = new T.Vector3();   // (anything at all, steep sides too)
+    const topAny = (x, z) => { ray.set(from.set(x, 3.8, z), down); ray.far = 1.9; const h = ray.intersectObjects(SURF || [], false)[0]; return h ? h.point.y : null; };
+    for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) {
+      const x = -8.8 + i * .08, z = -2.2 + j * .08, y = surfaceY(x, z, 3.8, 1.9);
+      if (y === null || y < 1.7 || topAny(x, z) > y + .02) continue;
+      let clear = true;
+      for (let r of [.08, .16]) for (let k = 0; k < 10 && clear; k++) { const a = k / 10 * 6.283, yy = topAny(x + Math.cos(a) * r, z + Math.sin(a) * r); if (yy !== null && yy > y + .05) clear = false; }
+      if (!clear) continue;
+      let lev = null;                                                // the most level way across, and which way it faces
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI, dx = Math.sin(a) * .05, dz = Math.cos(a) * .05, y1 = surfaceY(x + dx, z + dz, 3.8, 1.9), y2 = surfaceY(x - dx, z - dz, 3.8, 1.9);
+        if (y1 === null || y2 === null) continue; const sl = Math.abs(y1 - y2) / .1; if (!lev || sl < lev[0]) lev = [sl, a]; }
+      if (!lev || lev[0] > .5) continue;
+      // and seen: from where people usually look at the tree (the courtyard, mostly south and east of it), its head is not behind a branch
+      let hid = 0; const head = new T.Vector3(x, y + .36, z);
+      for (const c of SEEN) { const dir = new T.Vector3(...c).sub(head), L = dir.length(); ray.set(head, dir.normalize()); ray.far = Math.min(L, 3); if (ray.intersectObjects(SURF || [], false).length) hid++; }
+      const d = Math.hypot(x + 8.8, z + 2.2) + hid * 2;
+      if (d < best) { best = d; const f = [lev[1], lev[1] + Math.PI].sort((p, q) => Math.abs(Math.atan2(Math.sin(p - .64), Math.cos(p - .64))) - Math.abs(Math.atan2(Math.sin(q - .64), Math.cos(q - .64))))[0]; T0 = [x, y - .01, z]; FACE = f; }
+    } PSCORE = Math.round(best * 100) / 100; }
+  g.userData.perch = { at: T0, face: FACE, score: PSCORE };   // (for testing: under 2 = seen from everywhere it checks)
   let fly = -1, next = 25 + Math.random() * 30, look = 0, lookWant = 0, lookNext = 0, bob = -9, blinkT = 3, fluff = -9;
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
@@ -9326,7 +9350,7 @@ function owlNew(root, o) {
       fly += dt / 9; const a = fly * 6.283; x += Math.sin(a) * 7; z += (1 - Math.cos(a)) * 4; y += Math.sin(fly * Math.PI) * 3;
       g.rotation.y = a + Math.PI / 2; flying = fly > .03 && fly < .97;
       if (fly >= 1 && !sc) { fly = -1; next = t + 40 + Math.random() * 40; }
-    } else g.rotation.y = .64;                                        // perched, it faces out over the courtyard
+    } else g.rotation.y = FACE;                                       // perched, it faces out over the courtyard
     g.position.set(x, y, z); g.visible = !(sc && fly > .3 && fly < .7) || !sc;
     // on the branch: the head turns a long way round and holds; sometimes a bob to judge a distance; slow blinks; a fluff and a shake
     if (t > lookNext) { lookWant = Math.random() < .3 ? 0 : (Math.random() - .5) * 4.2; lookNext = t + 3 + Math.random() * 6; if (Math.random() < .25) bob = t; if (Math.random() < .08) fluff = t; }
