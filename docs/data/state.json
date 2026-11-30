@@ -78,11 +78,16 @@
           "Fog makes the heat feel extra welcome."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-11-30T17:30:27+00:00",
+    "live_thought": {
+      "text": "The bolt glints, I’ll tighten it till it sings.",
+      "time": "2026-11-30T17:30:27+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-11-30T17:01:43+00:00",
+    "since": "2026-11-30T17:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 75.8,
+    "warmth": 76.9,
+    "inspiration": 62.2,
+    "spirit": 77.6
+  },
+  "needs_prev": {
     "rest": 77.8,
     "warmth": 77.6,
     "inspiration": 62.2,
     "spirit": 78.3
   },
-  "needs_prev": {
-    "rest": 83.3,
-    "warmth": 74.2,
-    "inspiration": 74.2,
-    "spirit": 73.5
-  },
-  "needs_at": "2026-11-30T17:01:44+00:00",
+  "needs_at": "2026-11-30T17:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2474,7 +2479,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-11-30T17:01:43+00:00",
+    "updated": "2026-11-30T17:30:27+00:00",
     "seen_until": "2026-11-30T16:55:34+00:00"
   },
   "gifts": [],
@@ -2734,5 +2739,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-11-30T17:01:44+00:00"
+  "exported": "2026-11-30T17:30:27+00:00"
 }
