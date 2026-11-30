@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-22T17:01:34+00:00",
-    "activity": "raise",
-    "mood": "content",
-    "emote": "spark",
-    "text": "The bathhouse is finally up. I ran a quick soak and the water held steady, no leaks. I wiped the stone and noted the temperature is a nice rise. The lantern on the shelf still flickers, but the new beams feel solid. I logged the work in my notebook.",
-    "creations": []
-  },
-  {
     "time": "2026-11-22T19:01:34+00:00",
     "activity": "craft",
     "mood": "content",
@@ -523,6 +515,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I tightened the Lantern Guard bolts again. One bolt slipped a bit, so I added a washer. The metal clank was louder than the rain this time. The fire stayed steady, no complaints from the wood. I slipped another shard into my pocket while checking the fit.",
+    "creations": []
+  },
+  {
+    "time": "2026-11-30T01:01:36+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I checked the forge bellows. One leather strap was frayed, so I stitched it. The rain hammered the roof, but the fire kept the forge warm. I slipped a glass shard into my pocket while wiping the soot.",
     "creations": []
   }
 ]
