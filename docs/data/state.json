@@ -82,11 +82,16 @@
           "Maybe add another organizer slot."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-01T15:30:32+00:00",
+    "live_thought": {
+      "text": "Stone bites the blade, need sharper edge.",
+      "time": "2026-12-01T15:30:32+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T15:01:51+00:00",
+    "since": "2026-12-01T15:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.0,
+    "warmth": 80.3,
+    "inspiration": 81.6,
+    "spirit": 73.3
+  },
+  "needs_prev": {
     "rest": 89.5,
     "warmth": 76.2,
     "inspiration": 81.6,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 92.2,
-    "warmth": 75.4,
-    "inspiration": 73.7,
-    "spirit": 74.4
-  },
-  "needs_at": "2026-12-01T15:01:51+00:00",
+  "needs_at": "2026-12-01T15:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2523,7 +2528,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T15:01:51+00:00",
+    "updated": "2026-12-01T15:30:32+00:00",
     "seen_until": "2026-12-01T14:55:44+00:00"
   },
   "gifts": [],
@@ -2770,5 +2775,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T15:01:51+00:00"
+  "exported": "2026-12-01T15:30:33+00:00"
 }
