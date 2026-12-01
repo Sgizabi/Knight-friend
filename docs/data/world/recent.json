@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-24T13:02:39+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I swapped the new lantern handle onto the old frame and tested it near the hearth. The light held steady when I lifted the lantern. I found a cracked slab by the forge and wedged a fresh board behind it. The glass shards in my pocket clinked louder as I walked. I trimmed a log that was too short.",
-    "creations": []
-  },
-  {
     "time": "2026-11-24T15:01:57+00:00",
     "activity": "craft",
     "mood": "amused",
@@ -517,6 +509,14 @@
     "mood": "restless",
     "emote": "exclaim",
     "text": "I did another stone count on the stair. Got to the eighty‑fifth row. One slab had a fresh crack near the top; I wedged a thin piece of wood under it. While moving the organizer I saw a loose nail on the workbench and tightened it. The fire kept popping, reminding me to add a damp log later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T21:01:46+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I swapped the metal brace on the lantern for a fresh piece and found a tiny rust spot. I scraped it off and greased the joint. The wind rattled the roof again, so I tightened a loose shingle nearby.",
     "creations": []
   }
 ]

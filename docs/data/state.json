@@ -30,42 +30,42 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 110,
-    "last_wake": "2026-12-01T19:01:37+00:00",
+    "wakeups": 111,
+    "last_wake": "2026-12-01T21:01:46+00:00",
     "nights_slept_through": 48
   },
   "plan": {
-    "start": "2026-12-01T19:01:37+00:00",
-    "mood": "restless",
+    "start": "2026-12-01T21:01:46+00:00",
+    "mood": "content",
     "steps": [
-      {
-        "place": "fire",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Why does this stone always chip first?"
-        ]
-      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Nail was stubborn, but I got it."
+          "Why does this bolt always loosen?"
         ]
       },
       {
         "place": "forge",
-        "action": "work",
+        "action": "stand",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Should I start the next batch of tools?"
+          "The bellows need a little oil."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Logs are damp, good for the fire."
         ]
       },
       {
@@ -75,30 +75,35 @@
         "emote": "heart",
         "note": "",
         "thoughts": [
-          "A damp log will keep the wind out."
+          "Warmth feels like a coworker finally taking a break."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Need to update the inventory list."
         ]
       }
-    ],
-    "applied_until": "2026-12-01T20:30:28+00:00",
-    "live_thought": {
-      "text": "The fire pops, the wind rattles the stones, I could tighten that nail.",
-      "time": "2026-12-01T20:30:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-01T21:00:40+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-01T21:01:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue work on the reinforcement to improve stability",
-    "thought": "The fire’s popping reminds me I still have a few tweaks to make on the lantern guard."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 76.1,
-    "warmth": 89.4,
-    "inspiration": 79.7,
-    "spirit": 72.4
+    "rest": 70.1,
+    "warmth": 90.5,
+    "inspiration": 67.7,
+    "spirit": 77.9
   },
   "needs_prev": {
     "rest": 75.4,
@@ -106,7 +111,7 @@
     "inspiration": 79.7,
     "spirit": 73.0
   },
-  "needs_at": "2026-12-01T21:00:40+00:00",
+  "needs_at": "2026-12-01T21:01:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -193,147 +198,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Sturdy Stool Brace",
-        "about": "A simple brace to stop the new stool wobbling",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.45
-            ],
-            "pos": [
-              0.0,
-              0.225,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.44,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.44,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              1.5708,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.25
-            ],
-            "pos": [
-              -0.06,
-              0.125,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.25
-            ],
-            "pos": [
-              0.06,
-              0.125,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              -0.06,
-              0.25,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.06,
-              0.25,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-11-28T19:00:34+00:00"
-      },
       {
         "name": "Lantern Guard",
         "about": "A small metal holder for a lantern, sits on a table.",
@@ -2444,6 +2308,128 @@
           }
         ],
         "made": "2026-12-01T17:00:39+00:00"
+      },
+      {
+        "name": "Lantern Guard Reinforcement",
+        "about": "A simple metal brace to keep lanterns from tipping",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.04,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              -0.04,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.03
+            ],
+            "pos": [
+              0.04,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.03
+            ],
+            "pos": [
+              -0.04,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          }
+        ],
+        "made": "2026-12-01T21:00:43+00:00"
       }
     ],
     "buildings": [
@@ -2543,8 +2529,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T20:30:28+00:00",
-    "seen_until": "2026-12-01T18:55:30+00:00"
+    "updated": "2026-12-01T21:01:46+00:00",
+    "seen_until": "2026-12-01T20:55:38+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2790,5 +2776,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T21:00:40+00:00"
+  "exported": "2026-12-01T21:01:46+00:00"
 }
