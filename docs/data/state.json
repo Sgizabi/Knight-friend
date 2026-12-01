@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-01T18:00:34+00:00",
+    "applied_until": "2026-12-01T18:30:26+00:00",
     "live_thought": {
-      "text": "The shard sits quiet, the mist hums against stone.",
-      "time": "2026-12-01T18:00:34+00:00"
+      "text": "The fire crackles, stone cool, I could tighten the bolt later.",
+      "time": "2026-12-01T18:30:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T18:00:34+00:00",
+    "since": "2026-12-01T18:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 79.2,
+    "warmth": 82.6,
+    "inspiration": 71.0,
+    "spirit": 75.4
+  },
+  "needs_prev": {
     "rest": 78.5,
     "warmth": 78.1,
     "inspiration": 71.0,
     "spirit": 76.0
   },
-  "needs_prev": {
-    "rest": 79.7,
-    "warmth": 80.9,
-    "inspiration": 71.0,
-    "spirit": 76.7
-  },
-  "needs_at": "2026-12-01T18:00:34+00:00",
+  "needs_at": "2026-12-01T18:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2543,7 +2543,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T18:00:34+00:00",
+    "updated": "2026-12-01T18:30:26+00:00",
     "seen_until": "2026-12-01T16:55:32+00:00"
   },
   "gifts": [],
@@ -2796,5 +2796,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T18:00:34+00:00"
+  "exported": "2026-12-01T18:30:27+00:00"
 }
