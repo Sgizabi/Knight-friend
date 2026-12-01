@@ -1,38 +1,25 @@
 {
-  "start": "2026-12-01T15:01:51+00:00",
-  "mood": "restless",
+  "start": "2026-12-01T17:01:42+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
       "emote": "sigh",
-      "note": "tend the hearth",
+      "note": "adjust bellows and test heat",
       "thoughts": [
-        "Stone still complains when I step.",
-        "Logs are drying too fast."
+        "the bellows feel like a stubborn mule"
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
+      "place": "woodshed",
+      "action": "stand",
       "minutes": 20,
       "emote": "sigh",
-      "note": "sharpen tools",
+      "note": "swap a dry log for a damp one",
       "thoughts": [
-        "My blade needs a new edge.",
-        "Thumb measurement again."
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "check seedlings",
-      "thoughts": [
-        "Seedlings look hungry.",
-        "Mist makes leaves glisten."
+        "dry wood makes the fire a bit too eager"
       ]
     },
     {
@@ -40,10 +27,19 @@
       "action": "write",
       "minutes": 20,
       "emote": "sigh",
-      "note": "update inventory",
+      "note": "update inventory list with the kicked shard",
       "thoughts": [
-        "Need to log the new stool fix.",
-        "Maybe add another organizer slot."
+        "maybe I should label the pockets"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "rest a moment by the warmth",
+      "thoughts": [
+        "the fire pretends it's not watching me"
       ]
     }
   ]
