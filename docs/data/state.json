@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-01T02:33:30+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "since": "2026-12-01T02:36:32+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "resume stone counting and log sizes",
-    "thought": "I’m tired of the same metal work. The courtyard wall still has stones I haven’t measured. I’ll keep counting and note any odd ones."
+    "note": "tighten the final bolts and polish the handle for the lantern guard",
+    "thought": "The fire is demanding more work, and I keep hearing that one glass shard rolls out when I finish a piece. I should finish the lantern guard handle before the ni"
   },
   "needs": {
-    "rest": 57.8,
+    "rest": 54.8,
     "warmth": 93.0,
-    "inspiration": 50.9,
+    "inspiration": 62.9,
     "spirit": 79.8
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 38.9,
     "spirit": 80.6
   },
-  "needs_at": "2026-12-01T02:33:30+00:00",
+  "needs_at": "2026-12-01T02:36:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2809,5 +2809,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T02:33:30+00:00"
+  "exported": "2026-12-01T02:36:32+00:00"
 }
