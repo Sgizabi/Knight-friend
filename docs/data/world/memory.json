@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.67,
-    "craft": 24.67
+    "repair": 24.683,
+    "craft": 24.683
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 42,
-      "strength": 14.023,
+      "strength": 13.462,
       "last": "2026-12-01T02:39:37+00:00"
     },
     {
@@ -50,27 +50,27 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 1.007,
+      "strength": 0.967,
       "last": "2026-11-29T17:00:33+00:00"
     }
   ],
   "last_long": "2026-12-01T02:30:24+00:00",
   "recent_thoughts": [
-    "The flame flickers, stones whisper, I could tighten that bolt again.",
-    "The stone feels warm under my hands, fog outside drifts by",
-    "Fog clings, fire crackles, bolt still loose.",
-    "Fog drapes the stones, fire hums, bolt still waits.",
-    "Stone feels warm, bolt still loose.",
     "The fire's crackle keeps the fog at bay",
     "Fog curls, fire steadies, I could tighten that bolt again",
     "Bolt still loose, fire's warm, fog drifts past the shed.",
     "Fog drifts, fire crackles, bolt still loose.",
     "The fire crackles, fog sighs, bolt still waits.",
     "Bolt still loose, fog drifts, fire keeps me warm",
-    "The bolt still rattles while the fire hisses."
+    "The bolt still rattles while the fire hisses.",
+    "Fog drifts, bolt still rattles, fire keeps me warm.",
+    "Fog drifts, fire hums, bolt still loose.",
+    "The fire's crackle feels like a stone's sigh.",
+    "Mist clings to stone, the fire's glow feels like a sigh.",
+    "The fire's crackle feels like a stone sigh."
   ],
-  "last_glance": "2026-12-01T02:00:29+00:00",
-  "visits_seen_until": "2026-12-01T02:25:26+00:00",
+  "last_glance": "2026-12-01T12:30:27+00:00",
+  "visits_seen_until": "2026-12-01T12:55:35+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},
@@ -79,7 +79,7 @@
     "answer": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261130",
+  "questions_date": "20261201",
   "beings_since": [],
   "last_encounter": "2026-11-24T00:31:49+00:00"
 }

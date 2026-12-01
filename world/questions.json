@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261129",
-      "items": [
-        {
-          "id": "t20261129-0",
-          "text": "Your stool finally stopped wobbling, huh?"
-        },
-        {
-          "id": "t20261129-1",
-          "text": "Did the new lantern guard clang louder than the rain?"
-        },
-        {
-          "id": "t20261129-2",
-          "text": "Why do you keep slipping glass shards into your pocket?"
-        },
-        {
-          "id": "t20261129-3",
-          "text": "Did you notice any new cracks on the stair after the rain?"
-        },
-        {
-          "id": "t20261129-4",
-          "text": "What’s the vibe of that sketch on the bookshelf?"
-        },
-        {
-          "id": "t20261129-5",
-          "text": "Do the damp woodshed logs ever get dry enough for a good fire?"
-        }
-      ]
-    },
-    {
       "date": "20261130",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261130-5",
           "text": "How’s the bathhouse’s steam treating your cold nights?"
+        }
+      ]
+    },
+    {
+      "date": "20261201",
+      "items": [
+        {
+          "id": "t20261201-0",
+          "text": "You counted 80‑second rows—how does time feel up there?"
+        },
+        {
+          "id": "t20261201-1",
+          "text": "That glass shard keeps slipping—any trick to keep it safe?"
+        },
+        {
+          "id": "t20261201-2",
+          "text": "Why did the fire seem to grin when you wedged the stool?"
+        },
+        {
+          "id": "t20261201-3",
+          "text": "Do you ever miss the sound of the broken window?"
+        },
+        {
+          "id": "t20261201-4",
+          "text": "What’s the most satisfying part of mending the east wall?"
+        },
+        {
+          "id": "t20261201-5",
+          "text": "Bathhouse Builder update—did the final verification change anything?"
         }
       ]
     }
