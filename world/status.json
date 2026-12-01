@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-01T01:00:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-01T01:00:34+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Add a small compartment for a spare blade and a wax seal for the lantern guard handle",
+  "thought": "The forge feels good, but I’ve been turning bolts all day. I want to make something useful that isn’t just another guard."
 }
