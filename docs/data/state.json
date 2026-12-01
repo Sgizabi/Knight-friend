@@ -88,11 +88,16 @@
           "Need to update the inventory list."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-01T21:30:29+00:00",
+    "live_thought": {
+      "text": "Forge heat sings, blade waiting",
+      "time": "2026-12-01T21:30:29+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T21:01:46+00:00",
+    "since": "2026-12-01T21:30:29+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.4,
+    "warmth": 89.3,
+    "inspiration": 67.7,
+    "spirit": 77.2
+  },
+  "needs_prev": {
     "rest": 70.1,
     "warmth": 90.5,
     "inspiration": 67.7,
     "spirit": 77.9
   },
-  "needs_prev": {
-    "rest": 75.4,
-    "warmth": 89.1,
-    "inspiration": 79.7,
-    "spirit": 73.0
-  },
-  "needs_at": "2026-12-01T21:01:46+00:00",
+  "needs_at": "2026-12-01T21:30:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2529,7 +2534,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T21:01:46+00:00",
+    "updated": "2026-12-01T21:30:29+00:00",
     "seen_until": "2026-12-01T20:55:38+00:00"
   },
   "gifts": [],
@@ -2776,5 +2781,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T21:01:46+00:00"
+  "exported": "2026-12-01T21:30:29+00:00"
 }
