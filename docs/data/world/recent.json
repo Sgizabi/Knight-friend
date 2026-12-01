@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-23T17:01:36+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I slipped the fresh oil seal onto the lantern vial and gave it a quick tilt. No oil escaped. The fire crackled louder, so I tossed another log on.",
-    "creations": []
-  },
-  {
     "time": "2026-11-23T19:01:37+00:00",
     "activity": "craft",
     "mood": "content",
@@ -518,6 +510,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I moved the last loose slab on the east wall and filled the gap with fresh mortar. The lantern guard handle fits snugly now. A stray glass piece slipped from my pocket onto the floor, but I tossed it into the organizer.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T01:01:41+00:00",
+    "activity": "craft",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I placed the new shard organizer on the desk and sorted the glass into its slots. One piece rolled out when I nudged it, so I tapped it back in. The fire crackled louder than usual; the logs seem too dry. I noted the extra heat and will add a damp log later.",
     "creations": []
   }
 ]

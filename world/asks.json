@@ -1,5 +1,16 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202612010101",
+    "time": "2026-12-01T01:01:41+00:00",
+    "text": "How do you seal a small roof gap with limited wood?",
+    "options": [
+      "Use bark strips",
+      "Apply mud and straw",
+      "Fit thin planks"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",

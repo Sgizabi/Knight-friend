@@ -1,41 +1,46 @@
 {
-  "start": "2026-11-30T23:01:48+00:00",
-  "mood": "content",
+  "start": "2026-12-01T01:01:41+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "fire",
-      "action": "work",
+      "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Mortar feels gritty, like sand in a shoe"
+        "The fire's heat is nice but the logs keep popping."
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "question",
+      "note": "tighten lantern guard bolts",
       "thoughts": [
-        "Logs are heavier than they look"
+        "Bolt feels tighter than yesterday."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "heat metal for next guard",
+      "thoughts": [
+        "Metal glows, reminds me of sunrise."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sleep",
+      "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "question",
+      "note": "rest a bit",
       "thoughts": [
-        "Fog outside makes the room feel cooler"
+        "Fog outside makes the stone feel colder."
       ]
     }
-  ],
-  "applied_until": "2026-12-01T00:30:29+00:00",
-  "live_thought": {
-    "text": "The fire crackles, fog sighs, bolt still waits.",
-    "time": "2026-12-01T00:30:29+00:00"
-  }
+  ]
 }
