@@ -1,55 +1,45 @@
 {
-  "start": "2026-12-01T21:01:46+00:00",
+  "start": "2026-12-01T23:01:38+00:00",
   "mood": "content",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Why does this bolt always loosen?"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The bellows need a little oil."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Logs are damp, good for the fire."
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Warmth feels like a coworker finally taking a break."
+        "The fire’s still picky about logs."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
+      "place": "workbench",
+      "action": "work",
+      "minutes": 25,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to update the inventory list."
+        "Need to tighten a few more bolts."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 30,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Maybe forge a spare nail batch."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 15,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Wind outside feels louder than usual."
       ]
     }
   ]

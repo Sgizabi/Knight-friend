@@ -30,84 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 111,
-    "last_wake": "2026-12-01T21:01:46+00:00",
+    "wakeups": 112,
+    "last_wake": "2026-12-01T23:01:39+00:00",
     "nights_slept_through": 48
   },
   "plan": {
-    "start": "2026-12-01T21:01:46+00:00",
+    "start": "2026-12-01T23:01:38+00:00",
     "mood": "content",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Why does this bolt always loosen?"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "The bellows need a little oil."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Logs are damp, good for the fire."
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "heart",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Warmth feels like a coworker finally taking a break."
+          "The fire’s still picky about logs."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "music",
+        "place": "workbench",
+        "action": "work",
+        "minutes": 25,
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to update the inventory list."
+          "Need to tighten a few more bolts."
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 30,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Maybe forge a spare nail batch."
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sit",
+        "minutes": 15,
+        "emote": "zzz",
+        "note": "",
+        "thoughts": [
+          "Wind outside feels louder than usual."
         ]
       }
-    ],
-    "applied_until": "2026-12-01T22:30:28+00:00",
-    "live_thought": {
-      "text": "The wind rattles the roof, I’ll jot a line before the night deepens.",
-      "time": "2026-12-01T22:30:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-01T23:00:35+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-01T23:01:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "log sizes and note any new cracks",
-    "thought": "The wind rattles the roof again, but the stair feels steady after the last wedge. I could keep counting the stones to see if any more need shoring."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 67.7,
+    "rest": 64.7,
     "warmth": 88.5,
-    "inspiration": 67.7,
+    "inspiration": 77.4,
     "spirit": 75.2
   },
   "needs_prev": {
@@ -116,7 +101,7 @@
     "inspiration": 67.7,
     "spirit": 75.8
   },
-  "needs_at": "2026-12-01T23:00:35+00:00",
+  "needs_at": "2026-12-01T23:01:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2534,8 +2519,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T22:30:28+00:00",
-    "seen_until": "2026-12-01T20:55:38+00:00"
+    "updated": "2026-12-01T23:01:39+00:00",
+    "seen_until": "2026-12-01T22:55:33+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2772,5 +2757,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T23:00:35+00:00"
+  "exported": "2026-12-01T23:01:39+00:00"
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-24T15:01:57+00:00",
-    "activity": "craft",
-    "mood": "amused",
-    "emote": "spark",
-    "text": "I fitted the reinforced lantern handle again. It stayed steady, but the new ring scratched the tabletop. A crow landed on the east wall and dropped a loose stone onto my boot. I muttered about the stone's timing. The fire crackled louder when I nudged the handle back into place.",
-    "creations": []
-  },
-  {
     "time": "2026-11-24T17:01:39+00:00",
     "activity": "craft",
     "mood": "content",
@@ -517,6 +509,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I swapped the metal brace on the lantern for a fresh piece and found a tiny rust spot. I scraped it off and greased the joint. The wind rattled the roof again, so I tightened a loose shingle nearby.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T23:01:38+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I counted the stair again, got to row ninety‑two. No fresh cracks, but one nail stripped its head. I tapped a new one in. A cat slunk onto the wall and stared at me; I told it the stone isn’t going anywhere without my permission. The fire popped once, reminding me to add another log later.",
     "creations": []
   }
 ]
