@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-01T19:00:29+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-01T19:00:33+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count each stone and note size changes",
+    "thought": "I keep making stuff but the stones are still shifting. Need to see if I missed any."
   },
   "needs": {
-    "rest": 79.2,
-    "warmth": 82.6,
+    "rest": 79.8,
+    "warmth": 83.1,
     "inspiration": 71.0,
-    "spirit": 75.4
+    "spirit": 74.8
   },
   "needs_prev": {
     "rest": 79.2,
@@ -106,7 +106,7 @@
     "inspiration": 71.0,
     "spirit": 75.4
   },
-  "needs_at": "2026-12-01T19:00:29+00:00",
+  "needs_at": "2026-12-01T19:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2788,5 +2788,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T19:00:29+00:00"
+  "exported": "2026-12-01T19:00:33+00:00"
 }
