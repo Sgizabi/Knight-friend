@@ -42,5 +42,10 @@
         "A damp log will keep the wind out."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-01T19:30:28+00:00",
+  "live_thought": {
+    "text": "Wood under my nails, stone waiting, wind humming outside.",
+    "time": "2026-12-01T19:30:28+00:00"
+  }
 }

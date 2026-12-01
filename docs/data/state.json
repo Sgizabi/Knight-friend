@@ -78,11 +78,16 @@
           "A damp log will keep the wind out."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-01T19:30:28+00:00",
+    "live_thought": {
+      "text": "Wood under my nails, stone waiting, wind humming outside.",
+      "time": "2026-12-01T19:30:28+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T19:01:37+00:00",
+    "since": "2026-12-01T19:30:28+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -91,17 +96,17 @@
   },
   "needs": {
     "rest": 76.8,
+    "warmth": 85.8,
+    "inspiration": 79.7,
+    "spirit": 74.2
+  },
+  "needs_prev": {
+    "rest": 76.8,
     "warmth": 83.1,
     "inspiration": 79.7,
     "spirit": 74.8
   },
-  "needs_prev": {
-    "rest": 79.2,
-    "warmth": 82.6,
-    "inspiration": 71.0,
-    "spirit": 75.4
-  },
-  "needs_at": "2026-12-01T19:01:37+00:00",
+  "needs_at": "2026-12-01T19:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2538,7 +2543,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T19:01:37+00:00",
+    "updated": "2026-12-01T19:30:28+00:00",
     "seen_until": "2026-12-01T18:55:30+00:00"
   },
   "gifts": [],
@@ -2618,6 +2623,12 @@
         "end": "2026-12-03T01:28:14+00:00",
         "kind": "gale",
         "intensity": 0.62
+      },
+      {
+        "start": "2026-12-03T01:28:14+00:00",
+        "end": "2026-12-03T04:43:19+00:00",
+        "kind": "wind",
+        "intensity": 0.82
       }
     ],
     "effects": {
@@ -2783,5 +2794,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T19:01:37+00:00"
+  "exported": "2026-12-01T19:30:28+00:00"
 }
