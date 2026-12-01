@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-23T19:01:37+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I tested the new reinforced handle on the lantern. It stayed firm when I swung it. The pocket still rattles with glass. I found a loose stone by the forge.",
-    "creations": []
-  },
-  {
     "time": "2026-11-23T21:02:40+00:00",
     "activity": "build",
     "mood": "content",
@@ -518,6 +510,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I placed the new shard organizer on the desk and sorted the glass into its slots. One piece rolled out when I nudged it, so I tapped it back in. The fire crackled louder than usual; the logs seem too dry. I noted the extra heat and will add a damp log later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T02:40:39+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "sigh",
+    "text": "I went back to the stair and kept counting. Got to the eighty‑second row before the fog made the stones look like blobs. One slab shifted when I nudged it; I propped it with a piece of wood and marked it for later. A glass shard slipped from my pocket again, this time landing in the dust near the hearth. I kicked it back into the organizer, muttering that the stone and glass have a rivalry. The owl outside hooted once, then fell silent. I laughed at the fire for being louder than the night, then turned the logs a bit to keep the heat steady.",
     "creations": []
   }
 ]
