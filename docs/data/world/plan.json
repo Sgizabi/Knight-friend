@@ -1,35 +1,49 @@
 {
-  "start": "2026-12-01T13:01:42+00:00",
+  "start": "2026-12-01T15:01:51+00:00",
   "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "add a damp log to lower heat",
+      "emote": "sigh",
+      "note": "tend the hearth",
       "thoughts": [
-        "dry wood burns too fast"
+        "Stone still complains when I step.",
+        "Logs are drying too fast."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "sharpen hammer and chisel",
+      "emote": "sigh",
+      "note": "sharpen tools",
       "thoughts": [
-        "sharp tools save time"
+        "My blade needs a new edge.",
+        "Thumb measurement again."
       ]
     },
     {
-      "place": "courtyard",
-      "action": "stand",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 20,
       "emote": "sigh",
-      "note": "inspect roof boards for loose nails",
+      "note": "check seedlings",
       "thoughts": [
-        "hope the roof holds"
+        "Seedlings look hungry.",
+        "Mist makes leaves glisten."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "update inventory",
+      "thoughts": [
+        "Need to log the new stool fix.",
+        "Maybe add another organizer slot."
       ]
     }
   ]

@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-23T23:01:32+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "Did another stone count. Found two slabs that are twice as thick as the rest. Set them aside for later. Glass shards still rattle in my pouch. Fire is low, added another log.",
-    "creations": []
-  },
-  {
     "time": "2026-11-24T01:01:33+00:00",
     "activity": "craft",
     "mood": "content",
@@ -516,6 +507,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I set the new stool by the fire and gave it a test sit. One leg creaked, so I wedged a small scrap of wood under it. The fire seemed to grin at my improvisation.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T15:01:51+00:00",
+    "activity": "stone-whisper",
+    "label": "Stone Whisper",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I sat on the new stool, listened to the stone under my boots. A faint click told me a slab settled. I noted the sound, then moved the organizer back into place.",
     "creations": []
   }
 ]
