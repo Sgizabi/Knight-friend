@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-01T15:00:40+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-01T15:00:46+00:00",
+  "place": "courtyard",
+  "action": "stand",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Create a new pastime to give my hands something quiet but purposeful.",
+  "thought": "I've been fixing stuff all day. My mind is buzzing, want a break that still feels useful."
 }
