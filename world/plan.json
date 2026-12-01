@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-01T17:01:42+00:00",
-  "mood": "content",
+  "start": "2026-12-01T19:01:37+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "fire",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Why does this stone always chip first?"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Nail was stubborn, but I got it."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "adjust bellows and test heat",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "the bellows feel like a stubborn mule"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "swap a dry log for a damp one",
-      "thoughts": [
-        "dry wood makes the fire a bit too eager"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "update inventory list with the kicked shard",
-      "thoughts": [
-        "maybe I should label the pockets"
+        "Should I start the next batch of tools?"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "rest a moment by the warmth",
+      "emote": "heart",
+      "note": "",
       "thoughts": [
-        "the fire pretends it's not watching me"
+        "A damp log will keep the wind out."
       ]
     }
-  ],
-  "applied_until": "2026-12-01T18:30:26+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone cool, I could tighten the bolt later.",
-    "time": "2026-12-01T18:30:26+00:00"
-  }
+  ]
 }

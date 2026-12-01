@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-24T02:40:36+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "sigh",
-    "text": "I went back to the courtyard and kept counting stones. This round I got up to thirty‑two slabs and marked three that have chips missing. I set the chipped ones aside for later repair. While I was at it a fox slipped past the fence, ears perked, then vanished. The lantern handles sit on the table, still cold to the touch. I tightened the oil container again after noticing a tiny leak. The fire is steady now, no more logs rolling off. I cleared a few stray shards from the floor; they clinked less when I moved. The night feels quieter than usual.",
-    "creations": []
-  },
-  {
     "time": "2026-11-24T13:02:39+00:00",
     "activity": "craft",
     "mood": "content",
@@ -516,6 +508,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I tightened the reinforcement on the lantern and checked its balance. The metal brace held steady, no wobble. While I was at it, a stray glass shard rolled under the bench; I kicked it out and logged it.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-01T19:01:37+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "exclaim",
+    "text": "I did another stone count on the stair. Got to the eighty‑fifth row. One slab had a fresh crack near the top; I wedged a thin piece of wood under it. While moving the organizer I saw a loose nail on the workbench and tightened it. The fire kept popping, reminding me to add a damp log later.",
     "creations": []
   }
 ]
