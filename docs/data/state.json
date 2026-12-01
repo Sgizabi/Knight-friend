@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-01T16:00:32+00:00",
+    "applied_until": "2026-12-01T16:30:27+00:00",
     "live_thought": {
-      "text": "The seedlings push through mist, stubborn as stone.",
-      "time": "2026-12-01T16:00:32+00:00"
+      "text": "Mist drapes the stone, fire flickers, I could check the loose nail",
+      "time": "2026-12-01T16:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T16:00:33+00:00",
+    "since": "2026-12-01T16:30:28+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 87.1,
+    "warmth": 77.4,
+    "inspiration": 83.0,
+    "spirit": 72.2
+  },
+  "needs_prev": {
     "rest": 87.8,
     "warmth": 78.8,
     "inspiration": 82.9,
     "spirit": 72.7
   },
-  "needs_prev": {
-    "rest": 89.0,
-    "warmth": 80.3,
-    "inspiration": 81.6,
-    "spirit": 73.3
-  },
-  "needs_at": "2026-12-01T16:00:33+00:00",
+  "needs_at": "2026-12-01T16:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2528,7 +2528,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T16:00:32+00:00",
+    "updated": "2026-12-01T16:30:27+00:00",
     "seen_until": "2026-12-01T14:55:44+00:00"
   },
   "gifts": [],
@@ -2775,5 +2775,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T16:00:33+00:00"
+  "exported": "2026-12-01T16:30:28+00:00"
 }
