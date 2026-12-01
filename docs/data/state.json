@@ -78,11 +78,16 @@
           "Wind outside feels louder than usual."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-01T23:30:25+00:00",
+    "live_thought": {
+      "text": "Wind rattles stones, I'll finish this joint",
+      "time": "2026-12-01T23:30:25+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T23:01:39+00:00",
+    "since": "2026-12-01T23:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.0,
+    "warmth": 90.1,
+    "inspiration": 77.4,
+    "spirit": 74.6
+  },
+  "needs_prev": {
     "rest": 64.7,
     "warmth": 88.5,
     "inspiration": 77.4,
     "spirit": 75.2
   },
-  "needs_prev": {
-    "rest": 67.6,
-    "warmth": 89.2,
-    "inspiration": 67.7,
-    "spirit": 75.8
-  },
-  "needs_at": "2026-12-01T23:01:39+00:00",
+  "needs_at": "2026-12-01T23:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2519,7 +2524,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T23:01:39+00:00",
+    "updated": "2026-12-01T23:30:25+00:00",
     "seen_until": "2026-12-01T22:55:33+00:00"
   },
   "gifts": [],
@@ -2757,5 +2762,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T23:01:39+00:00"
+  "exported": "2026-12-01T23:30:25+00:00"
 }
