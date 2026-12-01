@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-01T14:00:37+00:00",
+    "applied_until": "2026-12-01T14:30:34+00:00",
     "live_thought": {
-      "text": "The roof boards creak, the mist clings, I could check the loose nail.",
-      "time": "2026-12-01T14:00:37+00:00"
+      "text": "The fire crackles, the bolt rattles, I could tighten it later.",
+      "time": "2026-12-01T14:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T14:00:37+00:00",
+    "since": "2026-12-01T14:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.2,
+    "warmth": 75.4,
+    "inspiration": 73.7,
+    "spirit": 74.4
+  },
+  "needs_prev": {
     "rest": 91.9,
     "warmth": 74.7,
     "inspiration": 73.7,
     "spirit": 75.0
   },
-  "needs_prev": {
-    "rest": 93.5,
-    "warmth": 77.3,
-    "inspiration": 73.7,
-    "spirit": 75.6
-  },
-  "needs_at": "2026-12-01T14:00:37+00:00",
+  "needs_at": "2026-12-01T14:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2514,7 +2514,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T14:00:37+00:00",
+    "updated": "2026-12-01T14:30:34+00:00",
     "seen_until": "2026-12-01T12:55:35+00:00"
   },
   "gifts": [],
@@ -2750,5 +2750,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T14:00:37+00:00"
+  "exported": "2026-12-01T14:30:34+00:00"
 }
