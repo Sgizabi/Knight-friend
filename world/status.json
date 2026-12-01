@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-01T02:30:27+00:00",
+  "since": "2026-12-01T02:33:30+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "resume counting and noting stone sizes in the courtyard wall",
-  "thought": "I need a change of pace. The fire’s chatter is fine, but the stone counts are waiting."
+  "note": "resume stone counting and log sizes",
+  "thought": "I’m tired of the same metal work. The courtyard wall still has stones I haven’t measured. I’ll keep counting and note any odd ones."
 }
