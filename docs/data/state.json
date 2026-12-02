@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-02T17:00:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-02T17:00:43+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Count the stones in the courtyard walls and note any new cracks or shifts.",
+    "thought": "The wind is strong but the roof is patched. I feel steady and a bit curious about the stones I haven’t measured yet."
   },
   "needs": {
-    "rest": 84.7,
-    "warmth": 85.1,
+    "rest": 85.2,
+    "warmth": 85.6,
     "inspiration": 75.5,
-    "spirit": 74.8
+    "spirit": 74.2
   },
   "needs_prev": {
     "rest": 84.7,
@@ -96,7 +96,7 @@
     "inspiration": 75.5,
     "spirit": 74.8
   },
-  "needs_at": "2026-12-02T17:00:39+00:00",
+  "needs_at": "2026-12-02T17:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2671,5 +2671,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T17:00:39+00:00"
+  "exported": "2026-12-02T17:00:43+00:00"
 }
