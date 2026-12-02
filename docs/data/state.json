@@ -72,15 +72,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-02T20:00:34+00:00",
+    "applied_until": "2026-12-02T20:30:29+00:00",
     "live_thought": {
-      "text": "The fire's glow makes the stone feel like a tired old friend.",
-      "time": "2026-12-02T20:00:34+00:00"
+      "text": "The fire's glow feels like a quiet friend.",
+      "time": "2026-12-02T20:30:29+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T20:00:35+00:00",
+    "since": "2026-12-02T20:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -88,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.7,
+    "warmth": 91.1,
+    "inspiration": 70.8,
+    "spirit": 75.6
+  },
+  "needs_prev": {
     "rest": 72.9,
     "warmth": 90.8,
     "inspiration": 70.8,
     "spirit": 76.2
   },
-  "needs_prev": {
-    "rest": 73.1,
-    "warmth": 88.7,
-    "inspiration": 70.8,
-    "spirit": 76.9
-  },
-  "needs_at": "2026-12-02T20:00:35+00:00",
+  "needs_at": "2026-12-02T20:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2386,7 +2386,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T20:00:34+00:00",
+    "updated": "2026-12-02T20:30:29+00:00",
     "seen_until": "2026-12-02T18:55:37+00:00"
   },
   "gifts": [],
@@ -2600,5 +2600,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T20:00:35+00:00"
+  "exported": "2026-12-02T20:30:30+00:00"
 }
