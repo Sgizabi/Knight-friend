@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-02T01:00:33+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-02T01:02:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Add right‑edge padding to the tooltip text and test on phone and tablet.",
-  "thought": "The wind rattles the roof again, but the forge is humming and I have a tooltip bug to fix."
+  "note": "",
+  "thought": ""
 }

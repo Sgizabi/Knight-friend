@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-01T23:01:38+00:00",
+  "start": "2026-12-02T01:02:43+00:00",
   "mood": "content",
   "steps": [
     {
@@ -9,43 +9,48 @@
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "The fire’s still picky about logs."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 25,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to tighten a few more bolts."
+        "The wind makes the flame dance oddly."
       ]
     },
     {
       "place": "forge",
       "action": "work",
-      "minutes": 30,
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to oil the bellows before the next batch."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
       "emote": "exclaim",
       "note": "",
       "thoughts": [
-        "Maybe forge a spare nail batch."
+        "Logs are damp enough for a steady fire."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Catalog the new shards before they clatter."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
-      "minutes": 15,
+      "action": "sleep",
+      "minutes": 20,
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Wind outside feels louder than usual."
+        "Hope the roof holds through the gusts."
       ]
     }
-  ],
-  "applied_until": "2026-12-02T00:30:32+00:00",
-  "live_thought": {
-    "text": "The wind rattles the stones, I watch the crows settle.",
-    "time": "2026-12-02T00:30:32+00:00"
-  }
+  ]
 }
