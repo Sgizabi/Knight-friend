@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-02T13:00:43+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-02T13:01:50+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue the reinforcement to keep the lantern stable",
-  "thought": "The fire is steady, the forge hums, and the lantern guard needs another brace."
+  "note": "",
+  "thought": ""
 }
