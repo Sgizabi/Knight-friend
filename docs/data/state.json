@@ -68,11 +68,16 @@
           "A log will keep the wind at bay"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-02T03:30:26+00:00",
+    "live_thought": {
+      "text": "The flame flickers, the wind howls, I watch the shadows dance.",
+      "time": "2026-12-02T03:30:26+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T02:40:43+00:00",
+    "since": "2026-12-02T03:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 41.6,
+    "warmth": 88.7,
+    "inspiration": 90.8,
+    "spirit": 75.0
+  },
+  "needs_prev": {
     "rest": 43.9,
     "warmth": 87.9,
     "inspiration": 90.8,
     "spirit": 76.1
   },
-  "needs_prev": {
-    "rest": 54.2,
-    "warmth": 90.2,
-    "inspiration": 61.4,
-    "spirit": 76.8
-  },
-  "needs_at": "2026-12-02T02:40:43+00:00",
+  "needs_at": "2026-12-02T03:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2509,7 +2514,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T02:40:43+00:00",
+    "updated": "2026-12-02T03:30:26+00:00",
     "seen_until": "2026-12-02T02:25:31+00:00"
   },
   "gifts": [],
@@ -2665,14 +2670,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-02T02:00:00+00:00",
-      "end": "2026-12-02T03:00:00+00:00",
-      "kinds": [
-        "deer",
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-02T03:00:00+00:00",
       "end": "2026-12-02T04:00:00+00:00",
       "kinds": [
@@ -2721,6 +2718,15 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-02T10:00:00+00:00",
+      "end": "2026-12-02T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2728,5 +2734,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T02:40:43+00:00"
+  "exported": "2026-12-02T03:30:27+00:00"
 }
