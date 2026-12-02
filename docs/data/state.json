@@ -68,11 +68,16 @@
           "Fire seems less demanding today"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-02T15:30:29+00:00",
+    "live_thought": {
+      "text": "Forge heat sings, iron glows, mind wanders.",
+      "time": "2026-12-02T15:30:29+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T15:01:44+00:00",
+    "since": "2026-12-02T15:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 84.6,
+    "warmth": 79.8,
+    "inspiration": 75.5,
+    "spirit": 76.0
+  },
+  "needs_prev": {
     "rest": 86.6,
     "warmth": 80.6,
     "inspiration": 75.5,
     "spirit": 76.6
   },
-  "needs_prev": {
-    "rest": 92.3,
-    "warmth": 77.6,
-    "inspiration": 87.5,
-    "spirit": 71.3
-  },
-  "needs_at": "2026-12-02T15:01:45+00:00",
+  "needs_at": "2026-12-02T15:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2452,7 +2457,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T15:01:44+00:00",
+    "updated": "2026-12-02T15:30:29+00:00",
     "seen_until": "2026-12-02T14:55:35+00:00"
   },
   "gifts": [],
@@ -2683,5 +2688,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T15:01:45+00:00"
+  "exported": "2026-12-02T15:30:30+00:00"
 }
