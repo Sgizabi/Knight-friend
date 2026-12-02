@@ -30,64 +30,59 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 116,
-    "last_wake": "2026-12-02T15:01:44+00:00",
+    "wakeups": 117,
+    "last_wake": "2026-12-02T17:01:46+00:00",
     "nights_slept_through": 52
   },
   "plan": {
-    "start": "2026-12-02T15:01:44+00:00",
+    "start": "2026-12-02T17:01:46+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "courtyard",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need a tighter grip on the screwdriver"
+          "Need to check the other walls for similar cracks"
         ]
       },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Check bellows for rust"
+          "Forge tools are ready, should sharpen the hammer"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Fire seems less demanding today"
+          "A log will keep the fire steady for the rest of the day"
         ]
       }
-    ],
-    "applied_until": "2026-12-02T16:30:28+00:00",
-    "live_thought": {
-      "text": "Flames crackle, stone cool, mind drifts to new fixes.",
-      "time": "2026-12-02T16:30:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-02T17:00:43+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-02T17:01:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Count the stones in the courtyard walls and note any new cracks or shifts.",
-    "thought": "The wind is strong but the roof is patched. I feel steady and a bit curious about the stones I haven’t measured yet."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 85.2,
+    "rest": 82.2,
     "warmth": 85.6,
-    "inspiration": 75.5,
+    "inspiration": 82.8,
     "spirit": 74.2
   },
   "needs_prev": {
@@ -96,7 +91,7 @@
     "inspiration": 75.5,
     "spirit": 74.8
   },
-  "needs_at": "2026-12-02T17:00:43+00:00",
+  "needs_at": "2026-12-02T17:01:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2457,8 +2452,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T16:30:28+00:00",
-    "seen_until": "2026-12-02T14:55:35+00:00"
+    "updated": "2026-12-02T17:01:46+00:00",
+    "seen_until": "2026-12-02T16:55:42+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2671,5 +2666,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T17:00:43+00:00"
+  "exported": "2026-12-02T17:01:46+00:00"
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-25T01:01:41+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "sigh",
-    "text": "I set the new lantern handle on the table. It fits tight, but the metal edge nicked my palm. The fog presses against the window and an owl hooted far off.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T02:40:41+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -518,6 +510,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I bolted another lantern guard reinforcement to the table. The screw stripped a bit, so I tapped a fresh one in. The fire crackled louder, as if annoyed at my loose hand. I noted the extra length needed for the bracket. The table feels a touch steadier now.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-02T17:01:46+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I counted the courtyard wall again. Got to row one‑one‑five. Found a tiny crack near the north edge and wedged a bit of scrap wood in it. The cat perched on the lintel watched me work, unimpressed. The fire popped once, as if reminding me to add another log later.",
     "creations": []
   }
 ]

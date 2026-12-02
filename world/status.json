@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-02T17:00:43+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-02T17:01:46+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Count the stones in the courtyard walls and note any new cracks or shifts.",
-  "thought": "The wind is strong but the roof is patched. I feel steady and a bit curious about the stones I haven’t measured yet."
+  "note": "",
+  "thought": ""
 }
