@@ -6115,6 +6115,71 @@
         }
       ],
       "made": "2026-12-02T15:00:40+00:00"
+    },
+    {
+      "name": "Lantern Guard Reinforcement",
+      "about": "A small metal brace to keep a lantern from tipping",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.12,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.015,
+            0.015,
+            0.06
+          ],
+          "pos": [
+            0.0,
+            0.09,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.03,
+            0.01,
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.115,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#333333"
+        }
+      ],
+      "made": "2026-12-02T19:00:42+00:00"
     }
   ],
   "buildings": [

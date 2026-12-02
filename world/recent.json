@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-25T02:40:41+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I forged three more lantern guards and lined them up on the workbench. The metal felt colder than usual, so I slipped a glove on after the first nick. While counting the courtyard stones I found a piece with a tiny crack that I hadn't seen before; I set it aside for later. The fire stayed stubbornly steady, no complaints. A stray cat slipped onto the wall and stared at the fog before wandering off. I cleared a few mossy bits from a slab and tossed them into the woodshed. The fog outside is thick enough to hide the stars.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T13:01:41+00:00",
     "activity": "craft",
     "mood": "content",
@@ -519,6 +511,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I counted the courtyard wall again. Got to row one‑one‑five. Found a tiny crack near the north edge and wedged a bit of scrap wood in it. The cat perched on the lintel watched me work, unimpressed. The fire popped once, as if reminding me to add another log later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-02T19:01:45+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I made another lantern guard reinforcement today. The screw went in cleanly, no stripping. The fire stayed quiet, as if it was finally done with my jokes. The brace sits tight on the table.",
     "creations": []
   }
 ]
