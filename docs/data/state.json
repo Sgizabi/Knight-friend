@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-01T23:30:25+00:00",
+    "applied_until": "2026-12-02T00:00:32+00:00",
     "live_thought": {
-      "text": "Wind rattles stones, I'll finish this joint",
-      "time": "2026-12-01T23:30:25+00:00"
+      "text": "Heat sings, wind rattles, nail still loose",
+      "time": "2026-12-02T00:00:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-01T23:30:25+00:00",
+    "since": "2026-12-02T00:00:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 62.9,
+    "warmth": 89.5,
+    "inspiration": 77.4,
+    "spirit": 74.0
+  },
+  "needs_prev": {
     "rest": 65.0,
     "warmth": 90.1,
     "inspiration": 77.4,
     "spirit": 74.6
   },
-  "needs_prev": {
-    "rest": 64.7,
-    "warmth": 88.5,
-    "inspiration": 77.4,
-    "spirit": 75.2
-  },
-  "needs_at": "2026-12-01T23:30:25+00:00",
+  "needs_at": "2026-12-02T00:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2524,7 +2524,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-01T23:30:25+00:00",
+    "updated": "2026-12-02T00:00:32+00:00",
     "seen_until": "2026-12-01T22:55:33+00:00"
   },
   "gifts": [],
@@ -2686,18 +2686,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-01T23:00:00+00:00",
-      "end": "2026-12-02T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "cat",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-02T00:00:00+00:00",
       "end": "2026-12-02T01:00:00+00:00",
       "kinds": [
@@ -2755,6 +2743,14 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-02T07:00:00+00:00",
+      "end": "2026-12-02T08:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2762,5 +2758,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-01T23:30:25+00:00"
+  "exported": "2026-12-02T00:00:33+00:00"
 }
