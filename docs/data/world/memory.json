@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.772,
-    "craft": 24.772
+    "repair": 24.781,
+    "craft": 24.781
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 48,
-      "strength": 15.031,
+      "strength": 14.43,
       "last": "2026-12-02T02:39:42+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 0.697,
+      "strength": 0.669,
       "last": "2026-11-29T17:00:33+00:00"
     },
     {
@@ -62,15 +62,12 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.722,
+      "strength": 0.693,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
   "last_long": "2026-12-02T02:30:29+00:00",
   "recent_thoughts": [
-    "Wind hums, stone cold, I watch the crows on the wall.",
-    "The wind rattles the roof, I’ll jot a line before the night deepens.",
-    "Wind rattles stones, I'll finish this joint",
     "Heat sings, wind rattles, nail still loose",
     "The wind rattles the stones, I watch the crows settle.",
     "The hammer sings, wind rattles stones, blade waits.",
@@ -79,10 +76,13 @@
     "The flame flickers, stone sighs, I watch the shadows dance.",
     "Stone's warm, wind's howl—just watch the flames flicker.",
     "Stone feels cold, but the fire keeps me warm",
-    "Stone's cold, but the fire's edge keeps my mind awake."
+    "Stone's cold, but the fire's edge keeps my mind awake.",
+    "The wood shavings settle like dust on the stone.",
+    "Flames dance, stone listens, mind wanders.",
+    "Stone cold, fire warm, mind drifts."
   ],
-  "last_glance": "2026-12-02T12:30:29+00:00",
-  "visits_seen_until": "2026-12-02T12:55:42+00:00",
+  "last_glance": "2026-12-02T14:30:27+00:00",
+  "visits_seen_until": "2026-12-02T14:55:35+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},

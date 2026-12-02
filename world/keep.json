@@ -6031,6 +6031,90 @@
         }
       ],
       "made": "2026-12-02T13:00:47+00:00"
+    },
+    {
+      "name": "Lantern Guard Reinforcement",
+      "about": "A simple bracket to keep a lantern from rolling off the table",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.12,
+            0.02,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.01,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.015,
+            0.015,
+            0.04
+          ],
+          "pos": [
+            -0.045,
+            0.02,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.015,
+            0.015,
+            0.04
+          ],
+          "pos": [
+            0.045,
+            0.02,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.06,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            0.025
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        }
+      ],
+      "made": "2026-12-02T15:00:40+00:00"
     }
   ],
   "buildings": [

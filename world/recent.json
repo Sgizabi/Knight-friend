@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-24T23:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I cleared the mossy slab and set it on the workbench. The shards in my pocket rattled louder when I nudged the slab, so I put the shards back in my pouch. The fire kept its heat, no surprise there.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T01:01:41+00:00",
     "activity": "craft",
     "mood": "restless",
@@ -519,6 +510,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I fitted the new lantern bracket on the east wall. The metal sits tight, no wobble. The fire seemed to approve, then cracked a log. I noted the extra space for the wick and scribbled the dimensions for later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-02T15:01:44+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I bolted another lantern guard reinforcement to the table. The screw stripped a bit, so I tapped a fresh one in. The fire crackled louder, as if annoyed at my loose hand. I noted the extra length needed for the bracket. The table feels a touch steadier now.",
     "creations": []
   }
 ]

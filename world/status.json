@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-02T15:00:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-02T15:01:44+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "strengthen the lantern mount to reduce rattling and improve safety",
-  "thought": "The fire's crack gave me an idea for a sturdier lantern guard. I’ll make a new bracket while the morning is quiet."
+  "note": "",
+  "thought": ""
 }
