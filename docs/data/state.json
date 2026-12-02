@@ -35,68 +35,41 @@
     "nights_slept_through": 48
   },
   "plan": {
-    "start": "2026-12-02T02:40:43+00:00",
+    "start": "2026-12-02T05:00:29+00:00",
     "mood": "content",
+    "applied_until": "2026-12-02T05:00:29+00:00",
     "steps": [
       {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "These slabs keep me busy"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Need to heat the new metal brace"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "A log will keep the wind at bay"
-        ]
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 120,
+        "emote": "zzz",
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-02T04:30:24+00:00",
-    "live_thought": {
-      "text": "Stone's warm, wind's howl—just watch the flames flicker.",
-      "time": "2026-12-02T04:30:24+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T04:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-02T05:00:29+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 45.3,
+    "warmth": 90.7,
+    "inspiration": 90.8,
+    "spirit": 73.2
+  },
+  "needs_prev": {
     "rest": 44.1,
     "warmth": 90.4,
     "inspiration": 90.8,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 42.9,
-    "warmth": 90.1,
-    "inspiration": 90.8,
-    "spirit": 74.4
-  },
-  "needs_at": "2026-12-02T04:30:25+00:00",
+  "needs_at": "2026-12-02T05:00:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2514,7 +2487,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T04:30:24+00:00",
+    "updated": "2026-12-02T05:00:29+00:00",
     "seen_until": "2026-12-02T02:25:31+00:00"
   },
   "gifts": [],
@@ -2670,13 +2643,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-02T04:00:00+00:00",
-      "end": "2026-12-02T05:00:00+00:00",
-      "kinds": [
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-02T05:00:00+00:00",
       "end": "2026-12-02T06:00:00+00:00",
       "kinds": []
@@ -2730,6 +2696,18 @@
         "deer",
         "flock"
       ]
+    },
+    {
+      "start": "2026-12-02T12:00:00+00:00",
+      "end": "2026-12-02T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2737,5 +2715,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T04:30:25+00:00"
+  "exported": "2026-12-02T05:00:29+00:00"
 }

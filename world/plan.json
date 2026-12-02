@@ -1,41 +1,14 @@
 {
-  "start": "2026-12-02T02:40:43+00:00",
+  "start": "2026-12-02T05:00:29+00:00",
   "mood": "content",
+  "applied_until": "2026-12-02T05:00:29+00:00",
   "steps": [
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "These slabs keep me busy"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need to heat the new metal brace"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "A log will keep the wind at bay"
-      ]
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 120,
+      "emote": "zzz",
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-02T04:30:24+00:00",
-  "live_thought": {
-    "text": "Stone's warm, wind's howl—just watch the flames flicker.",
-    "time": "2026-12-02T04:30:24+00:00"
-  }
+  ]
 }
