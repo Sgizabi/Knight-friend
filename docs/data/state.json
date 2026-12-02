@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-02T19:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-02T19:00:39+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "fit the extra metal onto the east wall to secure the next lantern bracket",
+    "thought": "The fire is humming, the stone count is up to one‑one‑seven, and I have a few extra bits of metal left over from the last lantern guard job."
   },
   "needs": {
-    "rest": 80.5,
-    "warmth": 88.3,
+    "rest": 81.1,
+    "warmth": 88.7,
     "inspiration": 82.8,
-    "spirit": 72.5
+    "spirit": 72.0
   },
   "needs_prev": {
     "rest": 80.5,
@@ -96,7 +96,7 @@
     "inspiration": 82.8,
     "spirit": 72.5
   },
-  "needs_at": "2026-12-02T19:00:34+00:00",
+  "needs_at": "2026-12-02T19:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2672,5 +2672,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T19:00:34+00:00"
+  "exported": "2026-12-02T19:00:39+00:00"
 }

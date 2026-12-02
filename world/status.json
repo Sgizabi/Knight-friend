@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-02T19:00:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-02T19:00:39+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "fit the extra metal onto the east wall to secure the next lantern bracket",
+  "thought": "The fire is humming, the stone count is up to one‑one‑seven, and I have a few extra bits of metal left over from the last lantern guard job."
 }
