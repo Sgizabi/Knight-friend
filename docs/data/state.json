@@ -30,67 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 118,
-    "last_wake": "2026-12-02T19:01:45+00:00",
+    "wakeups": 119,
+    "last_wake": "2026-12-02T21:01:37+00:00",
     "nights_slept_through": 52
   },
   "plan": {
-    "start": "2026-12-02T19:01:45+00:00",
+    "start": "2026-12-02T21:01:37+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "warm up",
+        "thoughts": [
+          "The gale makes the flame dance oddly."
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "",
+        "note": "check lantern brackets",
         "thoughts": [
-          "Why do I keep counting screws?",
-          "The metal feels colder than the fire."
+          "Need to tighten that last screw."
         ]
       },
       {
-        "place": "forge",
-        "action": "work",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
         "emote": "dots",
-        "note": "",
+        "note": "update inventory",
         "thoughts": [
-          "Need to heat the next bracket.",
-          "Hope the bellows don’t squeak."
+          "Another glass shard in pocket."
         ]
       },
       {
-        "place": "fire",
+        "place": "bedroll",
         "action": "sit",
-        "minutes": 15,
+        "minutes": 20,
         "emote": "heart",
-        "note": "",
+        "note": "rest a bit",
         "thoughts": [
-          "A log will keep the fog at bay.",
-          "Maybe I’ll add another log later."
+          "The wind sounds like a drum."
         ]
       }
-    ],
-    "applied_until": "2026-12-02T20:30:29+00:00",
-    "live_thought": {
-      "text": "The fire's glow feels like a quiet friend.",
-      "time": "2026-12-02T20:30:29+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-02T21:00:33+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-02T21:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting and note any new cracks",
-    "thought": "The wind is howling, but the forge is ready and the stone wall needs another look."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 74.5,
+    "rest": 71.5,
     "warmth": 91.4,
-    "inspiration": 70.8,
+    "inspiration": 79.6,
     "spirit": 75.0
   },
   "needs_prev": {
@@ -99,7 +101,7 @@
     "inspiration": 70.8,
     "spirit": 75.6
   },
-  "needs_at": "2026-12-02T21:00:33+00:00",
+  "needs_at": "2026-12-02T21:01:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2386,8 +2388,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T20:30:29+00:00",
-    "seen_until": "2026-12-02T18:55:37+00:00"
+    "updated": "2026-12-02T21:01:37+00:00",
+    "seen_until": "2026-12-02T20:55:31+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2590,5 +2592,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T21:00:33+00:00"
+  "exported": "2026-12-02T21:01:37+00:00"
 }

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-02T21:00:33+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-02T21:01:37+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue counting and note any new cracks",
-  "thought": "The wind is howling, but the forge is ready and the stone wall needs another look."
+  "note": "",
+  "thought": ""
 }

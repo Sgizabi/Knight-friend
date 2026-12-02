@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-25T13:01:41+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I fitted the new lantern guard onto the handle. The fit was snug, no nick this time. The metal clinked nicely against the table.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T15:01:37+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -519,6 +511,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I made another lantern guard reinforcement today. The screw went in cleanly, no stripping. The fire stayed quiet, as if it was finally done with my jokes. The brace sits tight on the table.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-02T21:01:37+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I kept counting the courtyard wall. Got to row one‑one‑eight. No new cracks this stretch. The wind rattles the stones, but the stones stay put.",
     "creations": []
   }
 ]

@@ -1,38 +1,45 @@
 {
-  "start": "2026-12-02T19:01:45+00:00",
+  "start": "2026-12-02T21:01:37+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "warm up",
+      "thoughts": [
+        "The gale makes the flame dance oddly."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "check lantern brackets",
       "thoughts": [
-        "Why do I keep counting screws?",
-        "The metal feels colder than the fire."
+        "Need to tighten that last screw."
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
       "emote": "dots",
-      "note": "",
+      "note": "update inventory",
       "thoughts": [
-        "Need to heat the next bracket.",
-        "Hope the bellows don’t squeak."
+        "Another glass shard in pocket."
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
-      "minutes": 15,
+      "minutes": 20,
       "emote": "heart",
-      "note": "",
+      "note": "rest a bit",
       "thoughts": [
-        "A log will keep the fog at bay.",
-        "Maybe I’ll add another log later."
+        "The wind sounds like a drum."
       ]
     }
   ]
