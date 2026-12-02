@@ -52,5 +52,10 @@
         "Hope the roof holds through the gusts."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-02T01:30:24+00:00",
+  "live_thought": {
+    "text": "The hammer sings, wind rattles stones, blade waits.",
+    "time": "2026-12-02T01:30:24+00:00"
+  }
 }
