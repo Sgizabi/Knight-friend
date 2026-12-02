@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-25T15:01:37+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I kept counting stones after the last run. Hit fifty slabs this time. One was unusually flat, so I set it aside for the bench. The shards in my pocket rattled louder than usual, but the fire stayed exactly the same. Not much else changed.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T17:01:40+00:00",
     "activity": "craft",
     "mood": "content",
@@ -520,6 +511,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I kept counting the courtyard wall. Got to row one‑one‑eight. No new cracks this stretch. The wind rattles the stones, but the stones stay put.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-02T23:01:40+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened the new brace on the table. The screw held without stripping this time. The fire stayed quiet, which I took as a good sign. I noticed a loose nail on the bench and set it aside.",
     "creations": []
   }
 ]

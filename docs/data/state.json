@@ -30,12 +30,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 119,
-    "last_wake": "2026-12-02T21:01:37+00:00",
+    "wakeups": 120,
+    "last_wake": "2026-12-02T23:02:42+00:00",
     "nights_slept_through": 52
   },
   "plan": {
-    "start": "2026-12-02T21:01:37+00:00",
+    "start": "2026-12-02T23:01:40+00:00",
     "mood": "content",
     "steps": [
       {
@@ -43,62 +43,57 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "warm up",
+        "note": "warm my hands while the gale rattles the roof",
         "thoughts": [
-          "The gale makes the flame dance oddly."
+          "the wind is louder than the fire today"
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "check lantern brackets",
+        "emote": "spark",
+        "note": "tighten the loose nail on the bench",
         "thoughts": [
-          "Need to tighten that last screw."
+          "nails always find a way to be loose"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "dots",
-        "note": "update inventory",
+        "emote": "spark",
+        "note": "update the inventory list with new glass shards",
         "thoughts": [
-          "Another glass shard in pocket."
+          "still finding shards in my pockets"
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "heart",
-        "note": "rest a bit",
+        "emote": "zzz",
+        "note": "catch a short rest before the night deepens",
         "thoughts": [
-          "The wind sounds like a drum."
+          "the gale will keep me from wandering"
         ]
       }
-    ],
-    "applied_until": "2026-12-02T22:30:26+00:00",
-    "live_thought": {
-      "text": "The fire's glow makes the stone feel like an old friend.",
-      "time": "2026-12-02T22:30:26+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-02T23:00:34+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-02T23:02:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The wind rattles the roof but the forge is ready, and I have a few ideas for another lantern guard."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 70.4,
-    "warmth": 89.1,
-    "inspiration": 79.6,
-    "spirit": 72.6
+    "rest": 64.4,
+    "warmth": 90.2,
+    "inspiration": 67.6,
+    "spirit": 78.1
   },
   "needs_prev": {
     "rest": 69.5,
@@ -106,7 +101,7 @@
     "inspiration": 79.6,
     "spirit": 73.2
   },
-  "needs_at": "2026-12-02T23:00:34+00:00",
+  "needs_at": "2026-12-02T23:02:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -193,109 +188,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard",
-        "about": "A small metal holder for a lantern, sits on a table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.03,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.155,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.04
-            ],
-            "pos": [
-              -0.04,
-              0.175,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.04
-            ],
-            "pos": [
-              0.04,
-              0.175,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.008,
-              0.008,
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.19,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#bbbbbb"
-          }
-        ],
-        "made": "2026-11-30T01:00:33+00:00"
-      },
       {
         "name": "Lantern Guard",
         "about": "A small metal bracket that holds a lantern on the wall",
@@ -2294,6 +2186,109 @@
           }
         ],
         "made": "2026-12-02T19:00:42+00:00"
+      },
+      {
+        "name": "Lantern Guard Reinforcement",
+        "about": "A simple metal brace to keep a lantern from tipping over on the table",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              -0.05,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.05,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.06
+            ],
+            "pos": [
+              -0.05,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              1.5708,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.06
+            ],
+            "pos": [
+              0.05,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              1.5708,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.005,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          }
+        ],
+        "made": "2026-12-02T23:00:36+00:00"
       }
     ],
     "buildings": [
@@ -2393,8 +2388,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T22:30:26+00:00",
-    "seen_until": "2026-12-02T20:55:31+00:00"
+    "updated": "2026-12-02T23:02:42+00:00",
+    "seen_until": "2026-12-02T22:55:31+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2605,5 +2600,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T23:00:34+00:00"
+  "exported": "2026-12-02T23:02:43+00:00"
 }

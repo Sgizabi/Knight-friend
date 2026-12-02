@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-02T21:01:37+00:00",
+  "start": "2026-12-02T23:01:40+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,45 +7,40 @@
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "warm up",
+      "note": "warm my hands while the gale rattles the roof",
       "thoughts": [
-        "The gale makes the flame dance oddly."
+        "the wind is louder than the fire today"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "check lantern brackets",
+      "emote": "spark",
+      "note": "tighten the loose nail on the bench",
       "thoughts": [
-        "Need to tighten that last screw."
+        "nails always find a way to be loose"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "dots",
-      "note": "update inventory",
+      "emote": "spark",
+      "note": "update the inventory list with new glass shards",
       "thoughts": [
-        "Another glass shard in pocket."
+        "still finding shards in my pockets"
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "heart",
-      "note": "rest a bit",
+      "emote": "zzz",
+      "note": "catch a short rest before the night deepens",
       "thoughts": [
-        "The wind sounds like a drum."
+        "the gale will keep me from wandering"
       ]
     }
-  ],
-  "applied_until": "2026-12-02T22:30:26+00:00",
-  "live_thought": {
-    "text": "The fire's glow makes the stone feel like an old friend.",
-    "time": "2026-12-02T22:30:26+00:00"
-  }
+  ]
 }
