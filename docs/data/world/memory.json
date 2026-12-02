@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.752,
-    "craft": 24.752
+    "repair": 24.762,
+    "craft": 24.762
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 1,
+  "entries_since_condense": 2,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 44,
-      "strength": 12.309,
-      "last": "2026-12-01T23:00:36+00:00"
+      "times": 48,
+      "strength": 15.657,
+      "last": "2026-12-02T02:39:42+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 0.756,
+      "strength": 0.726,
       "last": "2026-11-29T17:00:33+00:00"
     },
     {
@@ -62,14 +62,12 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.783,
+      "strength": 0.752,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
-  "last_long": "2026-12-01T02:30:24+00:00",
+  "last_long": "2026-12-02T02:30:29+00:00",
   "recent_thoughts": [
-    "The damp log smells of rain, a quiet reminder of the woods outside.",
-    "The shard sits quiet, the mist hums against stone.",
     "The fire crackles, stone cool, I could tighten the bolt later.",
     "Wood under my nails, stone waiting, wind humming outside.",
     "The forge heat sings, I need to shape another blade.",
@@ -79,10 +77,12 @@
     "The wind rattles the roof, I’ll jot a line before the night deepens.",
     "Wind rattles stones, I'll finish this joint",
     "Heat sings, wind rattles, nail still loose",
-    "The wind rattles the stones, I watch the crows settle."
+    "The wind rattles the stones, I watch the crows settle.",
+    "The hammer sings, wind rattles stones, blade waits.",
+    "The wind gnaws at the wood, but the shed stays solid"
   ],
-  "last_glance": "2026-12-02T00:30:32+00:00",
-  "visits_seen_until": "2026-12-02T00:55:32+00:00",
+  "last_glance": "2026-12-02T02:00:28+00:00",
+  "visits_seen_until": "2026-12-02T02:25:31+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},

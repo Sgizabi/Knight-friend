@@ -1,61 +1,36 @@
 {
-  "start": "2026-12-02T01:02:43+00:00",
+  "start": "2026-12-02T02:40:43+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "The wind makes the flame dance oddly."
+        "These slabs keep me busy"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need to oil the bellows before the next batch."
+        "Need to heat the new metal brace"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "exclaim",
+      "emote": "heart",
       "note": "",
       "thoughts": [
-        "Logs are damp enough for a steady fire."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Catalog the new shards before they clatter."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the gusts."
+        "A log will keep the wind at bay"
       ]
     }
-  ],
-  "applied_until": "2026-12-02T02:00:28+00:00",
-  "live_thought": {
-    "text": "The wind gnaws at the wood, but the shed stays solid",
-    "time": "2026-12-02T02:00:28+00:00"
-  }
+  ]
 }
