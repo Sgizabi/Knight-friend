@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-02T02:36:37+00:00",
+  "since": "2026-12-02T02:39:40+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "continue counting stones and note any fresh cracks",
-  "thought": "The wind rattles the roof again, so I should see if any new cracks showed up in the courtyard wall."
+  "note": "continue counting stones in the courtyard walls and note any new cracks",
+  "thought": "The wind rattles the roof again, but the lantern is steady. I should keep counting the stones before the night deepens."
 }

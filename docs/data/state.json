@@ -97,17 +97,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-02T02:36:37+00:00",
+    "since": "2026-12-02T02:39:40+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "continue counting stones and note any fresh cracks",
-    "thought": "The wind rattles the roof again, so I should see if any new cracks showed up in the courtyard wall."
+    "note": "continue counting stones in the courtyard walls and note any new cracks",
+    "thought": "The wind rattles the roof again, but the lantern is steady. I should keep counting the stones before the night deepens."
   },
   "needs": {
-    "rest": 49.9,
+    "rest": 46.9,
     "warmth": 87.9,
-    "inspiration": 81.3,
+    "inspiration": 86.9,
     "spirit": 76.1
   },
   "needs_prev": {
@@ -116,7 +116,7 @@
     "inspiration": 61.4,
     "spirit": 76.8
   },
-  "needs_at": "2026-12-02T02:36:37+00:00",
+  "needs_at": "2026-12-02T02:39:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2753,5 +2753,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T02:36:37+00:00"
+  "exported": "2026-12-02T02:39:40+00:00"
 }
