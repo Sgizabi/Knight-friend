@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-02T22:00:34+00:00",
+    "applied_until": "2026-12-02T22:30:26+00:00",
     "live_thought": {
-      "text": "The wind slams the shutters, I stare at the desk.",
-      "time": "2026-12-02T22:00:34+00:00"
+      "text": "The fire's glow makes the stone feel like an old friend.",
+      "time": "2026-12-02T22:30:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T22:00:34+00:00",
+    "since": "2026-12-02T22:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 69.5,
+    "warmth": 88.7,
+    "inspiration": 79.6,
+    "spirit": 73.2
+  },
+  "needs_prev": {
     "rest": 70.0,
     "warmth": 90.3,
     "inspiration": 79.6,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 71.6,
-    "warmth": 92.7,
-    "inspiration": 79.6,
-    "spirit": 74.4
-  },
-  "needs_at": "2026-12-02T22:00:34+00:00",
+  "needs_at": "2026-12-02T22:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2393,7 +2393,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T22:00:34+00:00",
+    "updated": "2026-12-02T22:30:26+00:00",
     "seen_until": "2026-12-02T20:55:31+00:00"
   },
   "gifts": [],
@@ -2603,5 +2603,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T22:00:34+00:00"
+  "exported": "2026-12-02T22:30:27+00:00"
 }
