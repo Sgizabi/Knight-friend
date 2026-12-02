@@ -1,16 +1,5 @@
 {
-  "current": {
-    "id": "a202612010101",
-    "time": "2026-12-01T01:01:41+00:00",
-    "text": "How do you seal a small roof gap with limited wood?",
-    "options": [
-      "Use bark strips",
-      "Apply mud and straw",
-      "Fit thin planks"
-    ],
-    "tally": {},
-    "said": []
-  },
+  "current": null,
   "past": [
     {
       "id": "a202611192101",
@@ -44,6 +33,19 @@
       "tally": {},
       "said": [],
       "closed": "2026-11-22T15:00:29+00:00"
+    },
+    {
+      "id": "a202612010101",
+      "time": "2026-12-01T01:01:41+00:00",
+      "text": "How do you seal a small roof gap with limited wood?",
+      "options": [
+        "Use bark strips",
+        "Apply mud and straw",
+        "Fit thin planks"
+      ],
+      "tally": {},
+      "said": [],
+      "closed": "2026-12-02T15:00:35+00:00"
     }
   ]
 }
