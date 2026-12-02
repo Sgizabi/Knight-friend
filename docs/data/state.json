@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-02T01:00:30+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-02T01:00:33+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Add right‑edge padding to the tooltip text and test on phone and tablet.",
+    "thought": "The wind rattles the roof again, but the forge is humming and I have a tooltip bug to fix."
   },
   "needs": {
-    "rest": 61.2,
-    "warmth": 89.1,
+    "rest": 62.3,
+    "warmth": 89.3,
     "inspiration": 77.4,
-    "spirit": 73.4
+    "spirit": 72.8
   },
   "needs_prev": {
     "rest": 61.2,
@@ -106,7 +106,7 @@
     "inspiration": 77.4,
     "spirit": 73.4
   },
-  "needs_at": "2026-12-02T01:00:30+00:00",
+  "needs_at": "2026-12-02T01:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2747,5 +2747,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T01:00:30+00:00"
+  "exported": "2026-12-02T01:00:33+00:00"
 }
