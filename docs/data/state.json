@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-02T00:00:32+00:00",
+    "applied_until": "2026-12-02T00:30:32+00:00",
     "live_thought": {
-      "text": "Heat sings, wind rattles, nail still loose",
-      "time": "2026-12-02T00:00:32+00:00"
+      "text": "The wind rattles the stones, I watch the crows settle.",
+      "time": "2026-12-02T00:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-02T00:00:33+00:00",
+    "since": "2026-12-02T00:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 61.2,
+    "warmth": 89.1,
+    "inspiration": 77.4,
+    "spirit": 73.4
+  },
+  "needs_prev": {
     "rest": 62.9,
     "warmth": 89.5,
     "inspiration": 77.4,
     "spirit": 74.0
   },
-  "needs_prev": {
-    "rest": 65.0,
-    "warmth": 90.1,
-    "inspiration": 77.4,
-    "spirit": 74.6
-  },
-  "needs_at": "2026-12-02T00:00:33+00:00",
+  "needs_at": "2026-12-02T00:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2524,7 +2524,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-02T00:00:32+00:00",
+    "updated": "2026-12-02T00:30:32+00:00",
     "seen_until": "2026-12-01T22:55:33+00:00"
   },
   "gifts": [],
@@ -2758,5 +2758,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-02T00:00:33+00:00"
+  "exported": "2026-12-02T00:30:32+00:00"
 }
