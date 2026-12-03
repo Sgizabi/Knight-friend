@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-03T03:00:28+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am, eyes on the lantern light, listening for any sound.",
-  "thought": "That light's moving. Better see what it wants."
+  "since": "2026-12-03T03:01:48+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I step forward, keep my lantern steady, and ask what word it carries.",
+  "thought": "It feels like a bargain with a ghost, but I’m not hungry."
 }

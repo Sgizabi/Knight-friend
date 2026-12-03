@@ -77,17 +77,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-03T03:00:28+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am, eyes on the lantern light, listening for any sound.",
-    "thought": "That light's moving. Better see what it wants."
+    "since": "2026-12-03T03:01:48+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I step forward, keep my lantern steady, and ask what word it carries.",
+    "thought": "It feels like a bargain with a ghost, but I’m not hungry."
   },
   "needs": {
     "rest": 55.9,
     "warmth": 91.5,
-    "inspiration": 77.3,
+    "inspiration": 79.3,
     "spirit": 77.6
   },
   "needs_prev": {
@@ -96,7 +96,7 @@
     "inspiration": 77.3,
     "spirit": 78.3
   },
-  "needs_at": "2026-12-03T03:00:28+00:00",
+  "needs_at": "2026-12-03T03:01:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2634,8 +2634,8 @@
         "caption": "You watch. It goes on with whatever it came for. The figure stops at the inner edge of the wall, turning the lantern so the faint glow illuminates the hollow space beneath the rim where a small shape shifts. It remains perfectly still, wait",
         "caption_at": "2026-12-03T03:00:31+00:00",
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-03T03:00:28+00:00"
+          "choice": "speak",
+          "at": "2026-12-03T03:01:48+00:00"
         },
         "render": "warden",
         "nature": "courteous",
@@ -2645,5 +2645,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T03:00:31+00:00"
+  "exported": "2026-12-03T03:01:48+00:00"
 }
