@@ -1,7 +1,7 @@
 {
   "start": "2026-12-03T11:30:28+00:00",
   "mood": "curious",
-  "applied_until": "2026-12-03T11:30:28+00:00",
+  "applied_until": "2026-12-03T12:00:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -10,5 +10,9 @@
       "emote": "zzz",
       "note": "asleep for the night"
     }
-  ]
+  ],
+  "live_thought": {
+    "text": "Fog drapes the stone, crows watch my breath.",
+    "time": "2026-12-03T12:00:33+00:00"
+  }
 }
