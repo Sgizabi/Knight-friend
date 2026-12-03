@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-03T03:03:07+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "heart",
-  "note": "I reach into my satchel, pull out a piece of broken glass, and hold it out.",
-  "thought": "A word for a glass shard? Might be worth a try."
+  "awake": false,
+  "since": "2026-12-03T03:03:11+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

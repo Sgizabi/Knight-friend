@@ -109,7 +109,19 @@
         "at": "2026-12-03T03:03:07+00:00"
       },
       "caption": "It pays no attention to what you offer. It pauses on the wall and stares at the glass as if it were air. The lantern swings gently, and the figure turns back toward the dark. In its own time, it goes.",
-      "caption_at": "2026-12-03T03:03:09+00:00"
+      "caption_at": "2026-12-03T03:03:09+00:00",
+      "met": {
+        "outcome": "neutral",
+        "steps": 3,
+        "time": "2026-12-03T03:03:11+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "To exchange a secret for a trinket of small value.",
+        "approach": "distant",
+        "doing": "It stands at the edge of the firelight, lantern held low. The wind pushes at the heavy robe, but it does not step closer.",
+        "says": "The wind carries more than dust tonight. I trade whispers for small gold."
+      }
     },
     {
       "id": "hill-202612032032",
