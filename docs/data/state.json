@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-03T19:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-03T19:30:28+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue counting and note any shifts",
+    "thought": "The stone in the courtyard shifted a hair. I want to see if more will move."
   },
   "needs": {
-    "rest": 79.3,
-    "warmth": 84.2,
+    "rest": 79.9,
+    "warmth": 84.7,
     "inspiration": 74.7,
-    "spirit": 73.9
+    "spirit": 73.3
   },
   "needs_prev": {
     "rest": 79.3,
@@ -106,7 +106,7 @@
     "inspiration": 74.7,
     "spirit": 73.9
   },
-  "needs_at": "2026-12-03T19:30:25+00:00",
+  "needs_at": "2026-12-03T19:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2520,5 +2520,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T19:30:25+00:00"
+  "exported": "2026-12-03T19:30:28+00:00"
 }
