@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-03T03:01:48+00:00",
+  "since": "2026-12-03T03:03:07+00:00",
   "place": "courtyard",
   "action": "stand",
-  "emote": "question",
-  "note": "I step forward, keep my lantern steady, and ask what word it carries.",
-  "thought": "It feels like a bargain with a ghost, but I’m not hungry."
+  "emote": "heart",
+  "note": "I reach into my satchel, pull out a piece of broken glass, and hold it out.",
+  "thought": "A word for a glass shard? Might be worth a try."
 }
