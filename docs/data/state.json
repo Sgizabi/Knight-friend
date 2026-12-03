@@ -77,12 +77,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-03T20:30:26+00:00",
-    "place": "courtyard",
-    "action": "stand",
+    "since": "2026-12-03T20:31:46+00:00",
+    "place": "window",
+    "action": "gaze",
     "emote": "exclaim",
-    "note": "I place the lantern guard reinforcements by the door. I bank the fire.",
-    "thought": "The hum feels like a hidden visitor"
+    "note": "I stay where I am and keep an eye on the approaching thing.",
+    "thought": "I’m curious but I don’t want to waste the fire"
   },
   "needs": {
     "rest": 74.7,
@@ -96,7 +96,7 @@
     "inspiration": 82.3,
     "spirit": 72.8
   },
-  "needs_at": "2026-12-03T20:30:26+00:00",
+  "needs_at": "2026-12-03T20:31:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2502,8 +2502,8 @@
         "caption": "You do what you can before it comes. The green hill to the south remains still, its vast flank undisturbed by the fire's warmth.",
         "caption_at": "2026-12-03T20:30:29+00:00",
         "chose": {
-          "choice": "prepare",
-          "at": "2026-12-03T20:30:26+00:00"
+          "choice": "watch",
+          "at": "2026-12-03T20:31:46+00:00"
         },
         "render": "hill",
         "nature": "neutral",
@@ -2513,5 +2513,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T20:30:29+00:00"
+  "exported": "2026-12-03T20:31:46+00:00"
 }
