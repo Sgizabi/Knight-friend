@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T14:00:30+00:00",
+    "applied_until": "2026-12-03T14:30:27+00:00",
     "live_thought": {
-      "text": "The brace fits tight, stone sighs under my hands.",
-      "time": "2026-12-03T14:00:30+00:00"
+      "text": "Fog clings, stones mute, I keep my pace.",
+      "time": "2026-12-03T14:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T14:00:30+00:00",
+    "since": "2026-12-03T14:30:28+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.0,
+    "warmth": 71.6,
+    "inspiration": 75.8,
+    "spirit": 74.2
+  },
+  "needs_prev": {
     "rest": 93.6,
     "warmth": 74.5,
     "inspiration": 75.8,
     "spirit": 74.8
   },
-  "needs_prev": {
-    "rest": 94.0,
-    "warmth": 68.9,
-    "inspiration": 75.8,
-    "spirit": 75.4
-  },
-  "needs_at": "2026-12-03T14:00:30+00:00",
+  "needs_at": "2026-12-03T14:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2407,7 +2407,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T14:00:30+00:00",
+    "updated": "2026-12-03T14:30:27+00:00",
     "seen_until": "2026-12-03T13:25:30+00:00"
   },
   "gifts": [],
@@ -2659,5 +2659,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T14:00:30+00:00"
+  "exported": "2026-12-03T14:30:28+00:00"
 }
