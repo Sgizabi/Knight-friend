@@ -69,34 +69,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T02:30:25+00:00",
+    "applied_until": "2026-12-03T03:00:26+00:00",
     "live_thought": {
       "text": "The fire crackles, stone warm, mind drifts.",
       "time": "2026-12-03T02:30:25+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-03T02:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-03T03:00:28+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am, eyes on the lantern light, listening for any sound.",
+    "thought": "That light's moving. Better see what it wants."
   },
   "needs": {
+    "rest": 55.9,
+    "warmth": 91.5,
+    "inspiration": 77.3,
+    "spirit": 77.6
+  },
+  "needs_prev": {
     "rest": 54.7,
     "warmth": 91.2,
     "inspiration": 77.3,
     "spirit": 78.3
   },
-  "needs_prev": {
-    "rest": 54.3,
-    "warmth": 91.7,
-    "inspiration": 77.3,
-    "spirit": 79.0
-  },
-  "needs_at": "2026-12-03T02:30:25+00:00",
+  "needs_at": "2026-12-03T03:00:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2560,16 +2560,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T02:00:00+00:00",
-      "end": "2026-12-03T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "deer",
-        "owl",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-03T03:00:00+00:00",
       "end": "2026-12-03T04:00:00+00:00",
       "kinds": [
@@ -2615,6 +2605,17 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-03T10:00:00+00:00",
+      "end": "2026-12-03T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2630,6 +2631,10 @@
           "mark": "",
           "age": ""
         },
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-03T03:00:28+00:00"
+        },
         "render": "warden",
         "nature": "courteous",
         "times": 0
@@ -2638,5 +2643,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T02:30:25+00:00"
+  "exported": "2026-12-03T03:00:28+00:00"
 }

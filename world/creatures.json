@@ -101,7 +101,13 @@
         "age": ""
       },
       "drive": "to trade a secret",
-      "temper": "wary"
+      "temper": "wary",
+      "queued": true,
+      "queued_at": "2026-12-03T03:00:24+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-03T03:00:28+00:00"
+      }
     },
     {
       "id": "hill-202612032032",
