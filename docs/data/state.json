@@ -68,11 +68,16 @@
           "List the cracks I found tonight"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-03T02:00:30+00:00",
+    "live_thought": {
+      "text": "The fire flickers, stone sighs, I’ll tighten the loose nail.",
+      "time": "2026-12-03T02:00:30+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T01:09:48+00:00",
+    "since": "2026-12-03T02:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 54.3,
+    "warmth": 91.7,
+    "inspiration": 77.3,
+    "spirit": 79.0
+  },
+  "needs_prev": {
     "rest": 55.1,
     "warmth": 89.7,
     "inspiration": 77.3,
     "spirit": 80.3
   },
-  "needs_prev": {
-    "rest": 69.2,
-    "warmth": 88.1,
-    "inspiration": 68.8,
-    "spirit": 76.0
-  },
-  "needs_at": "2026-12-03T01:09:48+00:00",
+  "needs_at": "2026-12-03T02:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2399,7 +2404,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T01:09:48+00:00",
+    "updated": "2026-12-03T02:00:30+00:00",
     "seen_until": "2026-12-03T00:54:32+00:00"
   },
   "gifts": [],
@@ -2561,11 +2566,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T01:00:00+00:00",
-      "end": "2026-12-03T02:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-03T02:00:00+00:00",
       "end": "2026-12-03T03:00:00+00:00",
       "kinds": [
@@ -2614,12 +2614,35 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-03T09:00:00+00:00",
+      "end": "2026-12-03T10:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "warden-202612030310",
+        "kind": "warden",
+        "start": "2026-12-03T03:10:00+00:00",
+        "end": "2026-12-03T04:40:00+00:00",
+        "variant": {
+          "size": 0.98,
+          "hue": 0.003,
+          "mark": "",
+          "age": ""
+        },
+        "render": "warden",
+        "nature": "courteous",
+        "times": 0
+      }
+    ],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T01:09:48+00:00"
+  "exported": "2026-12-03T02:00:30+00:00"
 }
