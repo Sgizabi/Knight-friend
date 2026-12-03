@@ -1,18 +1,36 @@
 {
-  "start": "2026-12-03T11:30:28+00:00",
-  "mood": "curious",
-  "applied_until": "2026-12-03T12:55:48+00:00",
+  "start": "2026-12-03T13:31:39+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "warm up",
+      "thoughts": [
+        "The fire is finally quiet enough for a coffee."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "tighten another brace",
+      "thoughts": [
+        "Need to check the torque on this one."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "inspect wall",
+      "thoughts": [
+        "Stone feels colder than my thumb today."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Fog clings to stone, crows stare, fire whispers ideas.",
-    "time": "2026-12-03T12:55:48+00:00"
-  }
+  ]
 }

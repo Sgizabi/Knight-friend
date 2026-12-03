@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-25T21:01:37+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I slipped the fresh lantern guard onto the handle and gave it a quick shake. The metal stayed clear of my glove this time. I set the lantern on the bench and watched the flame stay steady. The extra piece I set aside earlier fits nicely as a spare.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T23:02:38+00:00",
     "activity": "build",
     "mood": "content",
@@ -518,6 +510,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "The robed figure came back as the wind battered the walls. I asked again what word it carried. I guessed \"steady\" and watched it vanish. I marked the spot and slipped another glass shard into the crack. The fire popped, urging me to add another log.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-03T13:31:39+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I fitted the new lantern guard today. The screw held on the first try, no wobble. The bracket sits flush, so the lantern won't swing when the wind gusts. I set it on the west wall.",
     "creations": []
   }
 ]

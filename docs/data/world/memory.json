@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.828,
-    "craft": 24.828
+    "repair": 24.835,
+    "craft": 24.835
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 53,
-      "strength": 15.692,
+      "strength": 15.064,
       "last": "2026-12-03T01:05:40+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 0.522,
+      "strength": 0.501,
       "last": "2026-11-29T17:00:33+00:00"
     },
     {
@@ -62,27 +62,27 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.541,
+      "strength": 0.519,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
   "last_long": "2026-12-03T00:59:30+00:00",
   "recent_thoughts": [
-    "The fire's glow makes the stone feel like a tired old friend.",
-    "The fire's glow feels like a quiet friend.",
-    "Stone feels steady under my hands.",
-    "The wind slams the shutters, I stare at the desk.",
-    "The fire's glow makes the stone feel like an old friend.",
     "Loose nail on the bench, time to tighten it.",
     "Glass shards glint, reminding me the stone's still sharp enough.",
     "Stone warms my back, fire keeps the cold at bay.",
     "The fire flickers, stone sighs, I’ll tighten the loose nail.",
     "The fire crackles, stone warm, mind drifts.",
     "A lantern ghost wants a secret for a word.",
-    "Stone warm, fire crackles, mind drifts."
+    "Stone warm, fire crackles, mind drifts.",
+    "Stone feels solid, nail needs a turn.",
+    "Stone cracks whisper as wind rattles the old stones",
+    "Fog drapes the stone, crows watch my breath.",
+    "Fog drapes the stone, crows keep watch, fire still smolders.",
+    "Fog clings to stone, crows stare, fire whispers ideas."
   ],
-  "last_glance": "2026-12-03T03:14:44+00:00",
-  "visits_seen_until": "2026-12-03T03:25:24+00:00",
+  "last_glance": "2026-12-03T12:55:48+00:00",
+  "visits_seen_until": "2026-12-03T13:25:30+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},
@@ -91,7 +91,7 @@
     "answer": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261202",
+  "questions_date": "20261203",
   "beings_since": [],
   "last_encounter": "2026-12-03T03:03:11+00:00"
 }
