@@ -39,6 +39,7 @@ function stage(o = {}) {
   STAGE.cam = [[st.x + Math.sin(y) * d, 1.55, st.z + Math.cos(y) * d], [st.x, 1.0, st.z]];
   restoreCam();
   K().advance(2.5, DT);   // settle into standing
+  if (o.idle) { for (let k = 0; k < 60 * 120 && st.idleKind !== o.idle; k++) frame(); K().advance(1.2, DT); }   // (o.idle: start from that idle pose, settled)
 }
 const restoreCam = () => K().view(...STAGE.cam);
 const frame = () => { K().advance(DT, DT); };
@@ -132,6 +133,7 @@ export function check(name, o = {}) {
     L.push('BOTH FEET OFF THE GROUND: ' + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ') + (runs.length > 6 ? ', ...' : '')); }
   const Ai = [1, -1].map(sx => aims[sx].worst && aims[sx].worst.e > .015 ? `${side(sx)} wrist ${mm(aims[sx].worst.e)} off its aim at ${f2(aims[sx].worst.at)} s` : null).filter(Boolean);
   L.push(Ai.length ? 'HELD AIMS MISSED (past 15 mm): ' + Ai.join('; ') : 'HELD AIMS: on target');
+  if (a.jg && J.toss) { const E = J.toss.S.err; L.push(`TOSS PATHS (holding point vs its planned path, worst): L ${mm(E[1].e * SC)} at ${f2(E[1].at)} s, R ${mm(E[-1].e * SC)} at ${f2(E[-1].at)} s (act time after the lead-in)`); }   // (an act on the toss-and-catch system)
   for (const sx of [1, -1]) { const T_ = salute.filter(x => x[0] === sx).map(x => x[1]); if (!T_.length) continue; const runs = []; let r0 = T_[0], r1 = T_[0];
     for (const x of T_.slice(1)) { if (x - r1 > DT * 1.5) { runs.push([r0, r1]); r0 = x; } r1 = x; } runs.push([r0, r1]);
     L.push(`SALUTE-LIKE ARM (straight, raised forward, palm down), ${side(sx)}: ` + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ')); }
@@ -201,14 +203,15 @@ export function strip(name, t0, t1, n = 10, o = {}) {
   for (let t = 0; t <= t1 && running(a); t += DT) { if (t >= t0) { const h = J.hips.getWorldPosition(v()); lo.min(h); hi.max(h); } frame(); }
   stage(o); a = begin(name);
   const y = yaw0 + (o.yawOff ?? .55), P = lo.clone().add(hi).multiplyScalar(.5), d = o.dist || Math.max(4.6, hi.distanceTo(lo) * 1.5 + 3.2), gy = J.g.position.y;
-  const cam = [[P.x + Math.sin(y) * d, gy + 1.4, P.z + Math.cos(y) * d], [P.x, gy + .95, P.z]];
+  const cam = [[P.x + Math.sin(y) * d, gy + (o.camH ?? 1.4), P.z + Math.cos(y) * d], [P.x, gy + (o.lookY ?? .95), P.z]];   // (o.camH / o.lookY: the camera's and its aim's heights over the ground)
   const cols = o.cols || Math.min(6, n + 1), rows = Math.ceil((n + 1) / cols), TW = o.tw || 320, TH = Math.round(TW * .75);
   const cv = document.createElement('canvas'); cv.width = TW * cols; cv.height = TH * rows; const ctx = cv.getContext('2d');
   const keys = { 'L wrist': [J.arms[0].hand, '#ffcf4a'], 'R wrist': [J.arms[1].hand, '#4ae0d8'], head: [J.head, '#ff6b8a'], hips: [J.hips, '#ffffff'], 'L foot': [J.legs[0].an, '#c58cff'], 'R foot': [J.legs[1].an, '#7dff7a'] };
+  if (o.balls && J.toss) { if (o.balls === 'only') for (const k of ['head', 'hips', 'L foot', 'R foot']) delete keys[k]; J.toss.S.objs.forEach((x, i) => keys['ball ' + (i + 1)] = [x.mesh, ['#ff8a1a', '#1ab0ff', '#f4f4f4'][i % 3]]); }   // (o.balls: the things it throws too; 'only': just them and the wrists)
   const trail = Object.fromEntries(Object.keys(keys).map(k => [k, []]));
   let t = 0, i = 0; const next = k => t0 + (t1 - t0) * k / Math.max(1, n - 1);
   while (t <= t1 + 1e-6 && running(a)) {
-    if (t >= t0) for (const k in keys) if (Math.round(t * FPS) % 2 === 0) trail[k].push(keys[k][0].getWorldPosition(v()));
+    if (t >= t0) for (const k in keys) if (Math.round(t * FPS) % (o.every || 2) === 0) trail[k].push(shown(keys[k][0]) ? keys[k][0].getWorldPosition(v()) : null);
     if (i < n && t >= next(i) - 1e-6) { K().view(...cam); const c = K().render(); tile(ctx, c, (i % cols) * TW, Math.floor(i / cols) * TH, TW, TH, `${name} ${f2(t)} s`, o.crop || .7); restoreCam(); i++; }
     frame(); t += DT;
   }
@@ -218,8 +221,8 @@ export function strip(name, t0, t1, n = 10, o = {}) {
   const sw = c.width * crop, sh = Math.min(c.height, sw * TH / TW), toPx = p => { const s = p.clone().project(camO), px = (s.x * .5 + .5) * c.width, py = (-s.y * .5 + .5) * c.height;
     return [x0 + (px - (c.width - sw) / 2) * TW / sw, y0 + (py - (c.height - sh) / 2) * TH / sh]; };
   ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, TW, TH); ctx.clip();
-  for (const k in keys) { const pts = trail[k].map(toPx); ctx.strokeStyle = keys[k][1]; ctx.fillStyle = keys[k][1]; ctx.lineWidth = 1.2; ctx.beginPath(); pts.forEach(([x, yy], j) => j ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy)); ctx.stroke();
-    for (const [x, yy] of pts) { ctx.beginPath(); ctx.arc(x, yy, 1.6, 0, 6.3); ctx.fill(); } }
+  for (const k in keys) { const pts = trail[k].map(p => p && toPx(p)); ctx.strokeStyle = keys[k][1]; ctx.fillStyle = keys[k][1]; ctx.lineWidth = 1.2; ctx.beginPath(); let up = true; pts.forEach(p => { if (!p) { up = true; return; } if (up) ctx.moveTo(...p); else ctx.lineTo(...p); up = false; }); ctx.stroke();
+    for (const p of pts) if (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, 6.3); ctx.fill(); } }
   ctx.restore(); restoreCam();
   ctx.font = 'bold 12px sans-serif'; let lx = x0 + 6; for (const k in keys) { ctx.fillStyle = keys[k][1]; ctx.fillText(k, lx, y0 + TH - 8); lx += ctx.measureText(k).width + 10; }
   return overlay(cv);

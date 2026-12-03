@@ -6652,7 +6652,9 @@ const BEASTS = {
       const env = (at, dur, a = .35, b = .35) => smooth(0, a, at) * (1 - smooth(dur - b, dur, at));
       const LOCAL = (w, out) => g.worldToLocal(out.copy(w));
       // hands placed by the limb system (jestLimbs): a world point, a point in its own frame, a point by the face; place() takes a full spec
-      const LIMB = J.limbs = jestLimbs(J), FEET = J.feet = jestFeet(J);
+      const LIMB = J.limbs = jestLimbs(J), FEET = J.feet = jestFeet(J), TOSS = J.toss = jestToss(J);
+      const tballs = balls.map(m => TOSS.obj(m, .045));   // (the juggling balls, now things it can throw and catch)
+      let tossAt = null;                                 // (an act using them says its time here each frame: they are placed once the arms are solved)
       const SH0 = arms[0].sh.position.y, NK0 = J.neck.position.y, SHC = { 1: { y: 0, v: 0 }, '-1': { y: 0, v: 0 }, n: 0, nv: 0 };   // (the shoulders' and neck's rest heights; how far they are drawn now)
       const place = (sx, spec) => { aim[sx] = spec.frame ? null : [...spec.at]; LIMB.place(sx, { ...spec, at: [...spec.at] }); };
       const reach = (sx, w, o) => place(sx, { at: w.toArray(), frame: 'world', ...o });
@@ -6686,6 +6688,87 @@ const BEASTS = {
       const knightNear = () => { const K = knight(); if (!K) return null; const p = K.root.position; return p.x > -16.5 && p.x < -5.8 && p.z > -3.5 && p.z < 3.9 ? p : null; };
       // is Rooken looking its way just now? (his head's facing against the way to it)
       const knightSees = () => { const K = knight(); if (!K?.J?.head) return false; K.J.head.getWorldPosition(tmp); K.J.head.getWorldDirection(tmp2); head.getWorldPosition(tmp3); tmp3.sub(tmp).normalize(); return tmp2.dot(tmp3) > .72; };
+      // ---- juggling: a real three-ball cascade, on the toss-and-catch system (jestToss). Two balls out of the pouch; one is
+      // lobbed across to the other hand while the first hand dips back in for the third. Then the cascade: each ball thrown
+      // from the inside of one hand, across, caught on the outside of the other, carried down and in and thrown again, the
+      // hands alternating on one beat; the arcs cross in front of its chest and peak at its eyes, and its head follows the
+      // peaks. Little differences from throw to throw (height, where it is caught), as a real juggler's. To finish: a high
+      // throw, caught; ta-da with the balls; one ball lobbed into the pouch, the other two put back by hand.
+      const JUG = { HT: .44, Y: H + .25, Z: .3, XI: .075, XO: .235, N: 13, HI: .85, T0: 2.15, L0: .5 };   // (heights in its own frame: H the hips)
+      const nrm3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+      const juggleBegin = a => {
+        const X = TOSS, jit = s => (Math.random() - .5) * 2 * s;
+        X.clear(); g.updateMatrixWorld(true);
+        const gq = g.getWorldQuaternion(new T.Quaternion()).invert();
+        // each hand starts from where it is now, turned as it is now
+        const now = sx => { const A_ = arms.find(x => x.sx === sx); A_.hand.updateWorldMatrix(true, false); const q = A_.hand.getWorldQuaternion(new T.Quaternion()).premultiply(gq);
+          return { t: 0, kind: 'rest', p: LOCAL(A_.hand.localToWorld(V(...X.slotAt(sx, 0))), V()).toArray(), palm: V(-sx, 0, 0).applyQuaternion(q).toArray(), fingers: V(0, -1, 0).applyQuaternion(q).toArray() }; };
+        J.pouch.updateWorldMatrix(true, false);
+        const PO = LOCAL(J.pouch.localToWorld(V(0, .05, .03)), V()).toArray(), PIN = { palm: [-1, -.2, .15], fingers: [.1, -1, .3] };   // (the pouch's mouth; a hand in it: palm in toward the hip, fingers down)
+        const F = 2 * Math.sqrt(2 * JUG.HT / X.G), b = F / 1.7, Y = JUG.Y, Z = JUG.Z, ev = { 1: [now(1)], '-1': [now(-1)] }, rest = (sx, t, p, o = {}) => ev[sx].push({ t, kind: 'rest', p, ...o });
+        // which ball is in which hand (slot 0 the palm, slot 1 the fingers), and from when: each stay becomes a hold
+        const held = { 1: [], '-1': [] }, apex = [];
+        const fin = (sx, e, t) => X.hold(e.o, sx, e.since, t, e.slot, e.from, .2);
+        const take = (o, sx, t, slot = 0) => held[sx].push({ o, since: t, slot, from: slot });
+        const shift = (sx, e, t, slot) => { fin(sx, e, t); e.since = t; e.from = e.slot; e.slot = slot; };
+        const release = (sx, t) => { const q = held[sx], i = q.findIndex(e => e.slot === 0), e = q[i]; fin(sx, e, t); q.splice(i, 1); for (const r of q) shift(sx, r, t, 0); return e.o; };
+        const arrive = (o, sx, t) => { for (const r of held[sx]) shift(sx, r, Math.max(r.since + .05, t - .35), 1); take(o, sx, t, 0); };   // (a ball already there rolls onto the fingers first)
+        const toss = (sx, t, o, p0, p1, Fk, to, dip) => { const { v0, v1 } = X.fly(o, t, p0, p1, Fk);
+          ev[sx].push({ t, kind: 'throw', p: p0, v: v0, dip, palm: nrm3([v0[0] * .5, 1, v0[2] * .3]) });       // (the palm turned a little the way it throws)
+          if (to) { ev[to].push({ t: t + Fk, kind: 'catch', p: p1, v: v1, palm: nrm3([-v1[0] * .45, 1, 0]) }); arrive(o, to, t + Fk); }   // (and toward the ball coming in)
+          const ta = v0[1] / X.G; return { t, F: Fk, o, top: [p0[0] + v0[0] * ta, p0[1] + v0[1] * ta / 2, p0[2] + v0[2] * ta] }; };
+        // out of the pouch: two balls; one lobbed across; back in for the third; up, ready
+        const B = tballs, R1 = [.15, Y + .02, Z - .03];
+        rest(1, .42, PO, { ...PIN }); rest(1, .52, PO, { ...PIN }); take(B[1], 1, .48, 0); take(B[0], 1, .48, 1); rest(1, .82, R1);
+        rest(-1, .75, [-.17, Y + .03, Z]);
+        const tA = 1.0; toss(1, tA, release(1, tA), [.09, Y + .01, Z], [-.17, Y + .06, Z], .36, -1, .06);
+        rest(-1, 1.7, [-.16, Y, Z - .01]);
+        rest(1, 1.46, PO, { ...PIN }); rest(1, 1.58, PO, { ...PIN }); take(B[2], 1, 1.52, 1); rest(1, 1.9, R1);
+        // the cascade, and the high throw at the end (hand 1 starts: it holds two)
+        let tk = 0; const N = JUG.N;
+        for (let k = 0; k <= N; k++) { const hk = k % 2 ? -1 : 1, hi = k === N; tk = JUG.T0 + k * b;
+          const p0 = [hk * (JUG.XI + jit(.012)), Y + jit(.008) + (hi ? .03 : 0), Z + jit(.01)];   // (the high one let go a little higher: its drive needs the room)
+          const p1 = hi ? [-hk * (JUG.XO - .04), Y + .07, Z] : [-hk * (JUG.XO + jit(.015)), Y + .035 + jit(.012), Z + jit(.012)];
+          apex.push({ ...toss(hk, tk, release(hk, tk), p0, p1, hi ? JUG.HI : F * (1 + jit(.03)), -hk, hi ? .14 : .11), hi }); }
+        const tHi = tk + JUG.HI, tT = tHi + .75, tL = tT + 1.05, tP = tL + .75, end = tP + .8;
+        // the last catches soak down and settle (hand 1 waits low for the high ball, then rises to meet it)
+        const cN1 = apex[N - 1].t + apex[N - 1].F, cN2 = apex[N - 2].t + apex[N - 2].F;
+        rest(1, cN2 + .35, [.21, Y - .01, Z]); rest(1, tHi + .32, [.2, Y - .03, Z - .02]); rest(-1, cN1 + .35, [-.19, Y - .02, Z - .02]);
+        // ta-da: both hands up and out, palms up, the balls shown
+        for (const sx of [1, -1]) { const o = { palm: nrm3([sx * .2, 1, .2]), fingers: nrm3([sx * .25, .1, 1]) }; rest(sx, tT, [sx * .33, Y + .2, .26], o); rest(sx, tT + .65, [sx * .34, Y + .22, .27], o); }
+        // one lobbed into the pouch (the other hand out of the way); the other two put back by hand
+        rest(1, tL + .2, [.25, Y + .02, Z - .03]);
+        toss(-1, tL, release(-1, tL), [-.06, Y + .03, Z - .02], PO, .5, 0, .07); rest(-1, tL + .5, [-.17, Y - .06, Z - .06]); rest(-1, end, [-.17, Y - .08, Z - .08]);
+        rest(1, tP, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); rest(1, tP + .14, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); for (const e of held[1]) fin(1, e, tP - .02); held[1].length = 0;
+        rest(1, end, [.2, Y - .12, Z - .12]);
+        for (const sx of [1, -1]) X.plan(sx, ev[sx]);
+        a.dur = end + JUG.L0; return { apex, tA, tHi, tT, tL, tP, end, b, lk: null, kk: {} };
+      };
+      const juggleTick = (a, at, dt) => {
+        // first the arms come down to its sides from whatever they were doing (folded, behind its back, chin in hand), going
+        // round the body as any let-go arm does; then everything is planned from where the hands are
+        if (at < JUG.L0) { for (const sx of [1, -1]) arm(sx, -.08, .14, -.3); hp[1] = hp[-1] = 'relaxed'; J.pouch.updateWorldMatrix(true, false); look = 'none'; lookW(J.pouch.localToWorld(tmp.set(0, .04, .03)), .7); return; }
+        at -= JUG.L0; const jg = a.jg ??= juggleBegin(a), X = TOSS; tossAt = at;
+        // the hands on their paths, exactly (the elbows eased between their ways: down at its sides while juggling)
+        for (const sx of [1, -1]) { const k = X.at(sx, at, jg.kk[sx] ??= {}), pin = (sx > 0 && ((at > .3 && at < .62) || (at > 1.36 && at < 1.66) || (at > jg.tP - .2 && at < jg.tP + .2)));
+          const pole = pin ? [.8, -.5, -.3] : [.42, -1, -.3];   // (elbows down and a little out, ta-da too: a presenting gesture, palms up)
+          place(sx, { frame: 'g', at: k.p, by: TOSS_SLOT[0], palm: k.palm, fingers: k.fingers, pole, snap: true, easePole: true });
+          hp[sx] = pin ? 'pinch' : (sx > 0 ? at > jg.tP + .05 : at > jg.tL + .15) ? 'relaxed' : 'cup'; }
+        // a little give in the knees on the beat while juggling
+        const on = smooth(JUG.T0 - .4, JUG.T0, at) * (1 - smooth(jg.tHi - .2, jg.tHi + .3, at)); HPw.y -= on * (.008 + .005 * Math.cos((at - JUG.T0) / jg.b * Math.PI * 2));
+        // where it looks: into the pouch; the lobbed ball; the peaks (each throw's top, drawn halfway in to the middle);
+        // the high ball itself; then you
+        let tg = null;
+        if (at < .6 || (at > 1.36 && at < 1.62) || at > jg.tL - .1) { J.pouch.updateWorldMatrix(true, false); tg = J.pouch.localToWorld(tmp.set(0, .04, .03)); }
+        else if (at > jg.tA - .1 && at < 1.36) tg = g.localToWorld(X.where(tballs[1], Math.max(at, jg.tA), tmp) || tmp.set(-.17, JUG.Y, JUG.Z));
+        else if (at >= 1.62 && at < jg.tHi + .05) { const last = jg.apex.filter(x => x.t <= at + .12).pop();
+          if (!last) tg = g.localToWorld(tmp.set(0, JUG.Y + JUG.HT, JUG.Z));
+          else if (last.hi && at > last.t) { tg = g.localToWorld(X.where(last.o, Math.min(at + .15, last.t + last.F - .01), tmp) || tmp.set(...last.top)); W('chest', -.08 * smooth(last.t, last.t + .3, at)); }   // (the high one: its eyes a little ahead of it, leaning back to watch)
+          else tg = g.localToWorld(tmp.set(last.top[0] * .5, last.top[1], last.top[2])); }
+        if (tg) { jg.lk = jg.lk ? jg.lk.lerp(tg, 1 - Math.exp(-dt * 9)) : tg.clone(); look = 'none'; lookW(jg.lk, .9); } else { jg.lk = null; look = 'cam'; }
+        // ta-da: chest up, head on one side, to you
+        const td = smooth(jg.tT - .35, jg.tT, at) * (1 - smooth(jg.tL - .35, jg.tL, at)); if (td > 0) { W('chest', -.1 * td); W('head', 0, 0, (st.cheeky ? -.24 : .2) * td); }
+      };
       const tada = (k = 1) => { arm(1, -.3 * k, 2.4 * k, -.15); arm(-1, -.3 * k, 2.4 * k, -.15); hp[1] = hp[-1] = 'spread'; W('chest', -.13 * k); leg(1, -.42 * k, .05, .95 * k, 0, .12); leg(-1, .03, .08, .3, -.25, -.04); W('head', -.1, 0, .15 * k); };
       const seatFor = x => SEATS.slice().sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0];
       // a walk of a few legs (route: [[x, z], ...]); true once it has arrived
@@ -6712,14 +6795,8 @@ const BEASTS = {
           else if (spin) { hand(-1, maskHinge, [.16, -.03, .06], { by: 'pinch', palm: [-.6, .6, 0], fingers: [.2, .6, 1], pole: [.55, -.8, .3], rate: 26 }); hp[-1] = 'open'; }
           else if (at < f2 - .42) { hand(-1, 'chest', [.13, .45, .33], { palm: [-.2, 1, .2], fingers: [-.45, .55, .7], pole: [.6, -.8, .1] }); hp[-1] = 'open'; }   // (look: upside down)
           const b = beat(at, [0, .8, 1.35, 1.9]); W('head', R.J.head.want[0], 0, [0, .32, -.3, 0][b]); if (b === 1 || b === 2) onHip(1); } },
-        // juggling: three balls out of the pouch, round and round, caught at the end
-        juggle: { dur: 7.4, kind: 'show', pose(a, at) { const P_ = .95, hy = H + .32, k = env(at, a.dur, .6, .6);
-          if (at < .5) { reachL(1, [.18, H - .02, .14]); hp[1] = 'pinch'; balls.forEach(b => b.visible = false); return; }
-          if (at > 6.6) { for (const sx of [1, -1]) reachL(sx, [sx * .07, H + .3, .3]); hp[1] = hp[-1] = 'fist'; balls.forEach(b => b.visible = false); look = 'cam'; return; }
-          for (const x of arms) { const ph = (at / P_ + (x.sx > 0 ? 0 : .5)) * Math.PI * 2; reachL(x.sx, [x.sx * (.2 + Math.cos(ph) * .05), hy + Math.sin(ph) * .05, .34]); }
-          balls.forEach((b, i) => { const u = ((at / (P_ * 1.5) + i / 3) % 1), half = u < .5, w = (half ? u : u - .5) * 2, from = half ? .12 : -.12, to = -from;
-            b.visible = k > .2; b.position.set(from + (to - from) * w, hy + .04 + Math.sin(w * Math.PI) * .62, .36); });
-          hp[1] = hp[-1] = 'cup'; look = 'balls'; } },
+        // juggling: a real three-ball cascade (juggleBegin / juggleTick, on the toss-and-catch system)
+        juggle: { dur: 11.8, kind: 'show', pose(a, at, t, dt) { juggleTick(a, at, dt); } },
         // a deep bow, with a flourish: one foot back, a hand raised high, swept down across its middle as it bows, the other arm
         // out behind; held; up again (cheeky: it peeks up at you from the bottom of the bow)
         bow: { dur: 3.4, kind: 'show', pose(a, at) { const b = beat(at, [0, .28, .7, 1.1, 2.45, 2.9]);
@@ -7600,7 +7677,7 @@ const BEASTS = {
         if (!st.target) st.turnTo = false; if (!walking) st.spd = 0; if (walking || !st.target) st.turnT = 0; st.wasWalking = walking;
         wantYaw = walking || st.turnTo ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
         // ---- the base pose, then the act on top
-        aim[1] = aim[-1] = null; LIMB.begin(); FEET.begin(); look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false; ownFeet = false; shU = { 1: 0, '-1': 0 }; sink = 0;
+        aim[1] = aim[-1] = null; LIMB.begin(); FEET.begin(); tossAt = null; look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false; ownFeet = false; shU = { 1: 0, '-1': 0 }; sink = 0;
         pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
         st.nod = 0; st.walkT = walking ? (st.walkT || 0) + dt : 0; if (walking) { const am = Math.min(1, speed / .9); st.ph += speed * dt / STRIDE * Math.PI; walkPose(st.ph, am); FEET.walk(st.ph, STRIDE, st.dir, strutLift(st.ph, am), STRUT); } else stand(t, hos);
         if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); FEET.walk(st.ph, 0, [0, 0], .05); } }   // (far round: it steps round to face you)
@@ -7670,7 +7747,8 @@ const BEASTS = {
         if (!frozen) { const w = 16, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
           for (const a_ of arms) { const c = SHC[a_.sx]; for (let i = 0; i < n; i++) { c.v += (w * w * (shU[a_.sx] - c.y) - 2 * w * c.v) * h; c.y += c.v * h; } a_.sh.position.y = SH0 + c.y; }
           for (let i = 0; i < n; i++) { SHC.nv += (w * w * (sink - SHC.n) - 2 * w * SHC.nv) * h; SHC.n += SHC.nv * h; } J.neck.position.y = NK0 - SHC.n; }
-        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .05); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion); }
+        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .05); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion);
+          if (tossAt != null) TOSS.place(tossAt); }   // (the things in its hands, on the hands as solved; the things in the air on their arcs)
         cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
         // its words, over its head on your screen; the flash
@@ -11594,7 +11672,7 @@ function jestLimbs(J) {
         // the part of the hand being placed: when it changes (the wrist, then the front of a fist), it slides from one to the other
         if (s.fresh || snap) s.off.copy(s.offT); else s.off.lerp(s.offT, 1 - Math.exp(-dt * w)); s.fresh = false;
         { const pl = s.spec.pole || [.7, -.4, -1], pw = v1.set(sx * pl[0], pl[1], pl[2]).normalize();   // the elbow's way, eased (a new pole never snaps the arm round)
-          if (snap) s.pole.copy(pw); else for (let i = 0; i < n; i++) { v2.copy(pw).sub(s.pole).multiplyScalar(w * w).addScaledVector(s.poleV, -2 * w); s.poleV.addScaledVector(v2, h); s.pole.addScaledVector(s.poleV, h); }
+          if (snap && !s.spec.easePole) s.pole.copy(pw); else for (let i = 0; i < n; i++) { v2.copy(pw).sub(s.pole).multiplyScalar(w * w).addScaledVector(s.poleV, -2 * w); s.poleV.addScaledVector(v2, h); s.pole.addScaledVector(s.poleV, h); }
           if (s.pole.lengthSq() < 1e-6) s.pole.copy(pw); }
         // the turn first (it decides where the wrist must be for the chosen part to be on its mark)
         if (Q) { if (snap) s.Q.copy(Q); else for (let i = 0; i < n; i++) {
@@ -11637,6 +11715,96 @@ function jestLimbs(J) {
     },
   };
   return L;
+}
+// ---- Things it throws and catches: juggling balls now; later anything (a flower tossed to you, an apple, Rooken's
+// helmet, a thing passed to another being). One clock for the hands and the things. Each hand follows a path made of
+// keys (where its holding point is, how fast it is moving, which way the palm faces and the fingers point), planned from
+// its events: rests (held still there), catches (there at that moment, moving down with the thing to soak it up) and
+// throws (there at that moment, moving at the speed the thing leaves with: before it the hand dips under the throw
+// point and drives up through it; after it, it follows through and heads for what comes next). Each thing is, at any
+// moment, in a hand (at that hand's holding point as the hand really is once its arm is solved, so it never floats off
+// the palm), in the air (a true ballistic arc from where it left to where it is caught, in the time it is given, under
+// the world's gravity), lying still somewhere, or put away (hidden). Everything is a function of the act's own time:
+// the same at any frame rate, and it can be scrubbed. Points are in its own frame (g: x its left, y up, z forward).
+//   T.obj(mesh, r) a thing (its mesh goes into g)    T.clear()
+//   T.hold(o, sx, t0, t1, slot, from, ease)  in hand sx from t0 to t1 (slot 0 the palm, 1 toward the fingers; from: the
+//                                            slot it slides over from, over ease seconds)
+//   T.fly(o, t0, p0, p1, F, spin) -> { v0, v1 }  in the air from p0 at t0 to p1 at t0 + F
+//   T.lie(o, t0, t1, p)                      still at p      T.plan(sx, events)   T.at(sx, t) the hand's key path
+//   T.place(t) after the arms are solved: every thing where it is at t (and the hands' planned-vs-real error, for review)
+const TOSS_SLOT = [[-.077, -.064, 0], [-.088, -.14, .05]];   // (a ball's middle: resting in the palm; held by the fingers. The left hand's frame)
+function jestToss(J) {
+  const G = 9.81 / J.SC;                                     // (gravity in its own frame: g is scaled)
+  const M = new T.Matrix4(), gInv = new T.Matrix4(), q1 = new T.Quaternion(), q2 = new T.Quaternion(), v1 = V(0, 0, 0), v2 = V(0, 0, 0), v3 = V(0, 0, 0), ax = V(0, 0, 0);
+  const S = { objs: [], keys: { 1: [], '-1': [] }, err: { 1: { e: 0, at: 0 }, '-1': { e: 0, at: 0 } }, G };
+  const arm = sx => J.arms.find(a => a.sx === sx);
+  const slotAt = (sx, i) => { const s = TOSS_SLOT[i]; return [s[0] * sx, s[1], s[2]]; };
+  const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const sm = u => u * u * (3 - 2 * u);
+  // where a hand's chosen part (in its own frame) is in g, as the hand really is now
+  const handPt = (sx, off, out) => { const a = arm(sx); M.multiplyMatrices(gInv, a.hand.matrixWorld); return out.set(off[0], off[1], off[2]).applyMatrix4(M); };
+  const T_ = {
+    S, G, SLOT: TOSS_SLOT, slotAt,
+    obj(mesh, r) { J.g.add(mesh); const o = { mesh, r, seg: [], cur: null }; S.objs.push(o); mesh.visible = false; return o; },
+    clear() { S.keys[1].length = S.keys[-1].length = 0; for (const o of S.objs) { o.seg.length = 0; o.cur = null; } S.err[1] = { e: 0, at: 0 }; S.err[-1] = { e: 0, at: 0 }; },
+    hold(o, sx, t0, t1, slot = 0, from = slot, ease = .18) { o.seg.push({ k: 'hand', t0, t1, sx, slot, from, ease }); },
+    fly(o, t0, p0, p1, F, spin = 7) { const v0 = [(p1[0] - p0[0]) / F, (p1[1] - p0[1]) / F + .5 * G * F, (p1[2] - p0[2]) / F];
+      o.seg.push({ k: 'fly', t0, t1: t0 + F, p0: [...p0], v0, spin }); return { v0, v1: [v0[0], v0[1] - G * F, v0[2]] }; },
+    lie(o, t0, t1, p) { o.seg.push({ k: 'lie', t0, t1, p: [...p] }); },
+    // a hand's keys from its events: { t, kind: 'rest' | 'catch' | 'throw', p, v (a catch: the thing's speed as it
+    // arrives; a throw: the speed it leaves with), palm, fingers, dip (how far under the throw point it drives from) }
+    plan(sx, ev) {
+      ev = ev.slice().sort((a, b) => a.t - b.t); const K = S.keys[sx]; K.length = 0;
+      const UP = [0, 1, 0], FW = nrm([-sx * .35, .1, 1]);
+      for (let i = 0; i < ev.length; i++) { const e = ev[i], nx = ev[i + 1], pr = K[K.length - 1];
+        const palm = e.palm || UP, fingers = e.fingers || FW;
+        if (e.kind === 'throw') { const v = e.v, dip = e.dip ?? .11;
+          // the drive up: from under the throw point, as long as it can be without sinking first (the deeper the dip, the
+          // gentler the drive: its hardest push is 2v²/3dip), at most .15 s
+          let d2 = Math.min(.15, 2.95 * dip / Math.max(.4, v[1])); if (pr) d2 = Math.min(d2, (e.t - pr.t) * .6);
+          const B = [e.p[0] + (pr ? (pr.p[0] - e.p[0]) * .35 : 0), e.p[1] - dip, e.p[2] + (pr ? (pr.p[2] - e.p[2]) * .35 : 0)];
+          K.push({ t: e.t - d2, p: B, v: [(e.p[0] - B[0]) / d2, 0, (e.p[2] - B[2]) / d2], palm: nrm([palm[0] * .5, 1, palm[2] * .5]), fingers });
+          K.push({ t: e.t, p: [...e.p], v: [...v], palm, fingers });
+          // the follow-through: on up along the throw a little, slowing to a stop in height, then on to what comes next
+          const tf = Math.min(.1, nx ? (nx.t - e.t) * .33 : .1), sp = Math.hypot(v[0], v[1], v[2]) || 1, d = sp * tf * .45, Fp = [e.p[0] + v[0] / sp * d, e.p[1] + v[1] / sp * d, e.p[2] + v[2] / sp * d];
+          const nt = nx ? nx.t - (nx.kind === 'throw' ? .12 : 0) : 0, gone = nx ? Math.max(.05, nt - e.t - tf) : 1;
+          K.push({ t: e.t + tf, p: Fp, v: nx ? [(nx.p[0] - Fp[0]) / gone * .7, 0, (nx.p[2] - Fp[2]) / gone * .7] : [0, 0, 0], palm, fingers }); }
+        else K.push({ t: e.t, p: [...e.p], v: e.kind === 'catch' ? [...e.v] : [0, 0, 0], palm, fingers, catch: e.kind === 'catch' });
+      }
+      // a catch soaks the thing up: the hand moving down with it but slower, never sinking under the key after it
+      for (let i = 0; i < K.length; i++) { const k = K[i]; if (!k.catch) continue; const n = K[i + 1];
+        const f = n ? Math.max(.12, Math.min(.55, 2.7 * Math.max(0, k.p[1] - n.p[1]) / (Math.abs(k.v[1]) * (n.t - k.t) || 1))) : .25; k.v = k.v.map(x => x * f); }
+      return K;
+    },
+    // the hand's planned path at t: its holding point (g), and the way the palm faces and the fingers point
+    at(sx, t, out = {}) { const K = S.keys[sx]; if (!K.length) return null;
+      let i = 0; while (i < K.length - 1 && K[i + 1].t <= t) i++;
+      const a = K[i], b = K[i + 1]; out.p ??= [0, 0, 0];
+      if (!b || t <= a.t) { const k = t <= a.t ? a : a; out.p[0] = k.p[0]; out.p[1] = k.p[1]; out.p[2] = k.p[2]; out.palm = k.palm; out.fingers = k.fingers; return out; }
+      const d = b.t - a.t, u = (t - a.t) / d, u2 = u * u, u3 = u2 * u, h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+      for (let j = 0; j < 3; j++) out.p[j] = h00 * a.p[j] + h10 * d * a.v[j] + h01 * b.p[j] + h11 * d * b.v[j];
+      const w = sm(u); out.palm = nrm(a.palm.map((x, j) => x + (b.palm[j] - x) * w)); out.fingers = nrm(a.fingers.map((x, j) => x + (b.fingers[j] - x) * w));
+      return out; },
+    keyed: (sx, t) => { const K = S.keys[sx]; return K.length > 0 && t >= K[0].t && t <= K[K.length - 1].t; },
+    // where a thing is at t (g), if anywhere
+    where(o, t, out) { const s = o.seg.find(x => t >= x.t0 && t < x.t1); if (!s) return null;
+      if (s.k === 'fly') { const u = t - s.t0; return out.set(s.p0[0] + s.v0[0] * u, s.p0[1] + s.v0[1] * u - .5 * G * u * u, s.p0[2] + s.v0[2] * u); }
+      if (s.k === 'lie') return out.set(...s.p);
+      const w = s.slot === s.from ? 1 : sm(Math.min(1, Math.max(0, (t - s.t0) / s.ease))), A0 = slotAt(s.sx, s.from), A1 = slotAt(s.sx, s.slot);
+      return handPt(s.sx, [A0[0] + (A1[0] - A0[0]) * w, A0[1] + (A1[1] - A0[1]) * w, A0[2] + (A1[2] - A0[2]) * w], out); },
+    place(t) {
+      J.g.updateMatrixWorld(true); gInv.copy(J.g.matrixWorld).invert();
+      for (const o of S.objs) { const s = o.seg.find(x => t >= x.t0 && t < x.t1); o.mesh.visible = !!s; if (!s) { o.cur = null; continue; }
+        T_.where(o, t, o.mesh.position);
+        // its turn: in the air it spins about the level line across its flight; in a hand it turns with the hand
+        if (s !== o.cur) { s.q0 = o.mesh.quaternion.clone(); if (s.k === 'hand') { arm(s.sx).hand.getWorldQuaternion(q1); J.g.getWorldQuaternion(q2); s.rel = q1.premultiply(q2.invert()).invert().multiply(o.mesh.quaternion); } o.cur = s; }
+        if (s.k === 'fly') { ax.set(-s.v0[2], 0, s.v0[0]); if (ax.lengthSq() < 1e-6) ax.set(1, 0, 0); ax.normalize(); o.mesh.quaternion.setFromAxisAngle(ax, -s.spin * (t - s.t0)).multiply(s.q0); }
+        else if (s.k === 'hand') { arm(s.sx).hand.getWorldQuaternion(q1); J.g.getWorldQuaternion(q2); o.mesh.quaternion.copy(q1.premultiply(q2.invert())).multiply(s.rel); } }
+      // (for review: how far each keyed hand's holding point is from where its path says)
+      for (const sx of [1, -1]) if (T_.keyed(sx, t)) { const k = T_.at(sx, t, S._k ??= {}); const e = handPt(sx, slotAt(sx, 0), v1).distanceTo(v2.set(...k.p)); if (e > S.err[sx].e) S.err[sx] = { e, at: t }; }
+    },
+  };
+  return T_;
 }
 // ---- The jester's feet. A foot that bears weight stays where it was put down: held to that spot on the ground (by its
 // ball, the part it stands on) and to the way it pointed, with the leg solved to reach it, so the body can sway, bob,

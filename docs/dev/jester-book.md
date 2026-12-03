@@ -181,8 +181,38 @@ rework). It doesn't ship at a 7.
 
 ## 11. Current state of each act (honest, before the work)
 
-**Rebuild** (the approach itself falls short):
-- juggling (not a real cascade)
+**Rebuilt 2026-12-03, waiting for the keeper: juggling.** Built on a general **toss-and-catch system** (`jestToss` in
+creatures.js, beside the hand system), so later props use the same thing: a flower tossed to you, an apple, Rooken's
+helmet, a thing passed to another being. One clock drives hands and objects:
+- Each hand follows a path of keys (its holding point, its speed, which way the palm faces and the fingers point)
+  planned from its events: *rests* (held still there), *catches* (there at that moment, moving down with the thing,
+  slower, to soak it up) and *throws* (there at that moment, moving at the exact speed the thing leaves with). Before
+  a throw the hand dips under the throw point and drives up through it: as long a drive as it can be without sinking
+  first, so its hardest push is 2v²/3·dip. After it the hand follows through and heads for its next event. Hermite
+  curves between keys, so speeds match at every key.
+- Each object is in a hand (on that hand's holding point *as the arm was actually solved*, so it never floats off
+  the palm), in the air (a true ballistic arc from release point to catch point in its given flight time, under the
+  world's gravity, spinning about the level line across its flight), lying somewhere, or put away (hidden). A second
+  ball in one hand rolls onto the fingers.
+- Everything is a function of the act's own time. It's the same at any frame rate and can be scrubbed.
+
+The act: the arms first come down to its sides (0.5 s, routed round the body as any released arm). Into the pouch for
+two balls; one lobbed across to the other hand while the first goes back in for the third. Then a three-ball cascade
+of 13 throws: from the inside of one hand, across, caught outside the other, carried down and in, thrown again. The
+hands alternate on a 0.38 s beat with a dwell of 65%. The arcs cross in front of the upper chest and peak at eye
+level, and the head follows each peak (drawn halfway to the middle). Each throw varies a little in height and in where
+it's caught, and the knees give on the beat. To finish: a high throw (about 0.9 m over the hand). Its eyes stay a
+little ahead of it as it leans back to watch, and it's caught into a hand already holding one. Then a ta-da
+(palms up, elbows down, chest up, head tilted), one ball lobbed into the pouch, and the other two put back by hand.
+About 11.8 s.
+Numbers (all seven friendly idles plus three cheeky ones as starting poses): every holding point within 4-9 mm of
+its planned path, no joint flips in the pattern, hardest hand move about 60 m/s² (a throw's drive), no clipping in the
+pattern, +0.04 ms per frame. Tools: R.check reports TOSS PATHS; R.strip(..., { balls: true | 'only', every: 1, camH,
+lookY }) draws the balls' trails; check/sheet/strip take { idle } to start from a given idle pose.
+Known, shared with every act (for the full review): leaving some idles clips for about 0.05-0.1 s as the arms come
+away. This happens with hands behind the back, two fists on the hips (cheeky), twirl, and the crossed-ankle lean (the
+shins). The fingertips swing into the breeches or the wrist flips. It's the same as bow and flower starting from
+those idles.
 
 **Rebuilt 2026-11-29, waiting for the keeper: the cartwheel.** Two (one if there isn't room for two, about 10 m),
 worked out before it starts as a wheel rolling along a line: arms up, a lunge onto the lead foot, the body bending
