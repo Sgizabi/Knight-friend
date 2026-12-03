@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-03T21:30:30+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-03T21:31:34+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Continue counting the courtyard wall rows and note any movement.",
-  "thought": "The green hill is still. I wonder if the stone will shift again."
+  "note": "",
+  "thought": ""
 }

@@ -1,41 +1,56 @@
 {
-  "start": "2026-12-03T19:31:32+00:00",
-  "mood": "curious",
+  "start": "2026-12-03T21:31:34+00:00",
+  "mood": "content",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Stone work never ends."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "tighten bellows and check the new lantern guard bracket",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "The bellows squeak like an old hinge"
+        "Hammer feels heavier today."
       ]
     },
     {
       "place": "woodshed",
-      "action": "work",
+      "action": "stand",
       "minutes": 20,
-      "emote": "dots",
-      "note": "stack dry logs for the fire",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "These logs look like they’ve been waiting for a nap"
+        "Logs smell like dry summer."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "rest and warm up",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "The fire’s crackle is a decent coworker"
+        "Heat is a decent coworker."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Need to catalog the new glass piece."
       ]
     }
-  ],
-  "applied_until": "2026-12-03T21:00:39+00:00",
-  "live_thought": {
-    "text": "The fire's glow feels like a stone humming quietly.",
-    "time": "2026-12-03T21:00:39+00:00"
-  }
+  ]
 }
