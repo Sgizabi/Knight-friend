@@ -68,11 +68,16 @@
           "Stone feels colder than my thumb today."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-03T14:00:30+00:00",
+    "live_thought": {
+      "text": "The brace fits tight, stone sighs under my hands.",
+      "time": "2026-12-03T14:00:30+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T13:31:40+00:00",
+    "since": "2026-12-03T14:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 93.6,
+    "warmth": 74.5,
+    "inspiration": 75.8,
+    "spirit": 74.8
+  },
+  "needs_prev": {
     "rest": 94.0,
     "warmth": 68.9,
     "inspiration": 75.8,
     "spirit": 75.4
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 66.9,
-    "inspiration": 87.0,
-    "spirit": 69.8
-  },
-  "needs_at": "2026-12-03T13:31:41+00:00",
+  "needs_at": "2026-12-03T14:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2402,7 +2407,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T13:31:40+00:00",
+    "updated": "2026-12-03T14:00:30+00:00",
     "seen_until": "2026-12-03T13:25:30+00:00"
   },
   "gifts": [],
@@ -2564,17 +2569,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T13:00:00+00:00",
-      "end": "2026-12-03T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-03T14:00:00+00:00",
       "end": "2026-12-03T15:00:00+00:00",
       "kinds": [
@@ -2645,6 +2639,19 @@
         "herd",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-03T21:00:00+00:00",
+      "end": "2026-12-03T22:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "cat",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2652,5 +2659,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T13:31:41+00:00"
+  "exported": "2026-12-03T14:00:30+00:00"
 }
