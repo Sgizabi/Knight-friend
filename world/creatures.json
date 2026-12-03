@@ -143,7 +143,9 @@
       "chose": {
         "choice": "prepare",
         "at": "2026-12-03T20:30:26+00:00"
-      }
+      },
+      "caption": "You do what you can before it comes. The green hill to the south remains still, its vast flank undisturbed by the fire's warmth.",
+      "caption_at": "2026-12-03T20:30:29+00:00"
     },
     {
       "id": "thorn-202612041625",
