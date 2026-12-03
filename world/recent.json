@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-25T19:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I tightened the new lantern guard and the edge snagged my glove again. I set it aside and checked the courtyard stones; found a loose slab that shifted when I stepped.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T21:01:37+00:00",
     "activity": "craft",
     "mood": "content",
@@ -519,6 +510,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I finished another lantern guard reinforcement. The screw went in cleanly, no stripping. While I was tightening it, a gust slammed the door and I heard a loose stone shift in the courtyard wall. I marked the spot and slipped a scrap piece of glass into the crack. The fire popped once, reminding me to add another log. I noted the bracket needed a millimetre more length for a tighter fit. The night is loud, but the work feels steady.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-03T03:31:32+00:00",
+    "activity": "write",
+    "mood": "curious",
+    "emote": "question",
+    "text": "The robed figure came back as the wind battered the walls. I asked again what word it carried. I guessed \"steady\" and watched it vanish. I marked the spot and slipped another glass shard into the crack. The fire popped, urging me to add another log.",
     "creations": []
   }
 ]

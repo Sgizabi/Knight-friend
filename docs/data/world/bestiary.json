@@ -29,6 +29,11 @@
       "first": "2026-11-24T00:41:00+00:00",
       "count": 1,
       "last": "2026-11-24T00:41:00+00:00"
+    },
+    "warden": {
+      "regard": 0,
+      "name": "Lantern‑bound Trader",
+      "note": "It stood on the wall, lit a hollow and offered a trade. It ignored my glass and waited for my reply."
     }
   }
 }
