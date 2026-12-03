@@ -1,55 +1,35 @@
 {
-  "start": "2026-12-03T21:31:34+00:00",
+  "start": "2026-12-03T23:31:33+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "",
+      "emote": "question",
+      "note": "replace latch",
       "thoughts": [
-        "Stone work never ends."
+        "Why do bolts always need two turns?"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "",
+      "emote": "dots",
+      "note": "heat new metal",
       "thoughts": [
-        "Hammer feels heavier today."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Logs smell like dry summer."
+        "Hope the coal stays hot enough."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "spark",
-      "note": "",
+      "emote": "heart",
+      "note": "warm up",
       "thoughts": [
-        "Heat is a decent coworker."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Need to catalog the new glass piece."
+        "The fire's a demanding coworker again."
       ]
     }
   ]
