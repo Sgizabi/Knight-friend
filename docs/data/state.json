@@ -30,64 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 124,
-    "last_wake": "2026-12-03T15:31:36+00:00",
+    "wakeups": 125,
+    "last_wake": "2026-12-03T17:31:34+00:00",
     "nights_slept_through": 56
   },
   "plan": {
-    "start": "2026-12-03T15:31:36+00:00",
+    "start": "2026-12-03T17:31:34+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "courtyard",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Stone numbers are a decent distraction."
+        ]
+      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to heat the new bracket for the lantern."
+          "Need a sharper file for the next brace."
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "woodshed",
+        "action": "stand",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The screwdriver is finally fitting the screws."
+          "Log is dry enough, fire will stay warm."
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "A log will keep the fog at bay for a while."
+          "Stone jokes are still fresh."
         ]
       }
-    ],
-    "applied_until": "2026-12-03T17:00:32+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stones settle, crows keep watch.",
-      "time": "2026-12-03T17:00:32+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-03T17:30:31+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-03T17:31:34+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "record each stone size and note any shifts",
-    "thought": "The courtyard stones look like they could use another count."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 85.2,
+    "rest": 82.2,
     "warmth": 82.4,
-    "inspiration": 63.8,
+    "inspiration": 74.7,
     "spirit": 75.7
   },
   "needs_prev": {
@@ -96,7 +101,7 @@
     "inspiration": 63.8,
     "spirit": 76.3
   },
-  "needs_at": "2026-12-03T17:30:31+00:00",
+  "needs_at": "2026-12-03T17:31:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2236,8 +2241,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T17:00:32+00:00",
-    "seen_until": "2026-12-03T15:25:28+00:00"
+    "updated": "2026-12-03T17:31:34+00:00",
+    "seen_until": "2026-12-03T17:25:28+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2494,5 +2499,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T17:30:31+00:00"
+  "exported": "2026-12-03T17:31:34+00:00"
 }

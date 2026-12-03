@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-03T17:30:31+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-03T17:31:34+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "record each stone size and note any shifts",
-  "thought": "The courtyard stones look like they could use another count."
+  "note": "",
+  "thought": ""
 }
