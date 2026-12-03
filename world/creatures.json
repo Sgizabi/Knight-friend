@@ -121,7 +121,8 @@
         "approach": "distant",
         "doing": "It stands at the edge of the firelight, lantern held low. The wind pushes at the heavy robe, but it does not step closer.",
         "says": "The wind carries more than dust tonight. I trade whispers for small gold."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "hill-202612032032",
@@ -137,10 +138,24 @@
       },
       "drive": "it stirs in its sleep",
       "temper": "calm"
+    },
+    {
+      "id": "thorn-202612041625",
+      "kind": "thorn",
+      "day": "2026-12-04",
+      "start": "2026-12-04T16:25:00+00:00",
+      "end": "2026-12-04T17:01:00+00:00",
+      "variant": {
+        "size": 1.07,
+        "hue": -0.037,
+        "mark": "",
+        "age": ""
+      },
+      "drive": "where the brambles want to grow",
+      "temper": "wary"
     }
   ],
   "planned": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
@@ -149,14 +164,16 @@
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
     "golem": "2026-12-01T00:41:00+00:00",
     "bloom": "2026-12-01T00:41:00+00:00",
     "warden": "2026-12-10T03:10:00+00:00",
-    "hill": "2027-02-01T20:32:00+00:00"
+    "hill": "2027-02-01T20:32:00+00:00",
+    "thorn": "2026-12-24T16:25:00+00:00"
   },
   "chains": {},
   "arcs": {

@@ -1,5 +1,5 @@
 {
-  "points": 10,
+  "points": 14,
   "step": 1,
   "kinds": {
     "fog": {
@@ -33,7 +33,10 @@
     "warden": {
       "regard": 0,
       "name": "Lantern‑bound Trader",
-      "note": "It stood on the wall, lit a hollow and offered a trade. It ignored my glass and waited for my reply."
+      "note": "It stood on the wall, lit a hollow and offered a trade. It ignored my glass and waited for my reply.",
+      "first": "2026-12-03T03:10:00+00:00",
+      "count": 1,
+      "last": "2026-12-03T03:10:00+00:00"
     }
   }
 }

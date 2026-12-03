@@ -35,78 +35,41 @@
     "nights_slept_through": 52
   },
   "plan": {
-    "start": "2026-12-03T03:31:32+00:00",
+    "start": "2026-12-03T05:30:25+00:00",
     "mood": "curious",
+    "applied_until": "2026-12-03T05:30:25+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "question",
-        "note": "add another log",
-        "thoughts": [
-          "The wood is stubborn today"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "tighten a brace",
-        "thoughts": [
-          "Screw feels right this time"
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "question",
-        "note": "check the cracked wall",
-        "thoughts": [
-          "Wind rattles the stones again"
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
-        "emote": "question",
-        "note": "catch some rest",
-        "thoughts": [
-          "Warmth keeps the cold at bay"
-        ]
+        "minutes": 120,
+        "emote": "zzz",
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-03T04:30:33+00:00",
-    "live_thought": {
-      "text": "Stone cracks whisper as wind rattles the old stones",
-      "time": "2026-12-03T04:30:33+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T04:30:33+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-03T05:30:25+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 60.2,
+    "warmth": 89.2,
+    "inspiration": 68.5,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 51.9,
     "warmth": 89.8,
     "inspiration": 67.3,
     "spirit": 79.9
   },
-  "needs_prev": {
-    "rest": 53.5,
-    "warmth": 93.2,
-    "inspiration": 67.3,
-    "spirit": 80.7
-  },
-  "needs_at": "2026-12-03T04:30:33+00:00",
+  "needs_at": "2026-12-03T05:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2418,7 +2381,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T04:30:33+00:00",
+    "updated": "2026-12-03T05:30:25+00:00",
     "seen_until": "2026-12-03T03:25:24+00:00"
   },
   "gifts": [],
@@ -2580,13 +2543,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T04:00:00+00:00",
-      "end": "2026-12-03T05:00:00+00:00",
-      "kinds": [
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-03T05:00:00+00:00",
       "end": "2026-12-03T06:00:00+00:00",
       "kinds": []
@@ -2639,35 +2595,24 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-03T12:00:00+00:00",
+      "end": "2026-12-03T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "cat",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "warden-202612030310",
-        "kind": "warden",
-        "start": "2026-12-03T03:10:00+00:00",
-        "end": "2026-12-03T04:40:00+00:00",
-        "variant": {
-          "size": 0.98,
-          "hue": 0.003,
-          "mark": "",
-          "age": ""
-        },
-        "caption": "It pays no attention to what you offer. It pauses on the wall and stares at the glass as if it were air. The lantern swings gently, and the figure turns back toward the dark. In its own time, it goes.",
-        "caption_at": "2026-12-03T03:03:09+00:00",
-        "chose": {
-          "choice": "offer",
-          "at": "2026-12-03T03:03:07+00:00"
-        },
-        "render": "warden",
-        "nature": "courteous",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T04:30:33+00:00"
+  "exported": "2026-12-03T05:30:25+00:00"
 }
