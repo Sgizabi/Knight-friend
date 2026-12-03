@@ -71,24 +71,24 @@
     ],
     "applied_until": "2026-12-03T20:30:25+00:00",
     "live_thought": {
-      "text": "Log stacks stare back, cold wood waiting.",
-      "time": "2026-12-03T20:00:32+00:00"
+      "text": "The hill moves like a slow breathing animal.",
+      "time": "2026-12-03T20:31:50+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-03T20:31:46+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and keep an eye on the approaching thing.",
-    "thought": "I’m curious but I don’t want to waste the fire"
+    "awake": false,
+    "since": "2026-12-03T20:31:51+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 74.7,
     "warmth": 86.7,
-    "inspiration": 82.3,
-    "spirit": 72.3
+    "inspiration": 86.5,
+    "spirit": 75.1
   },
   "needs_prev": {
     "rest": 74.9,
@@ -96,7 +96,7 @@
     "inspiration": 82.3,
     "spirit": 72.8
   },
-  "needs_at": "2026-12-03T20:31:46+00:00",
+  "needs_at": "2026-12-03T20:31:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2236,7 +2236,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T20:00:32+00:00",
+    "updated": "2026-12-03T20:31:50+00:00",
     "seen_until": "2026-12-03T19:25:27+00:00"
   },
   "gifts": [],
@@ -2507,11 +2507,12 @@
         },
         "render": "hill",
         "nature": "neutral",
+        "met": true,
         "times": 0
       }
     ],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T20:31:48+00:00"
+  "exported": "2026-12-03T20:31:51+00:00"
 }

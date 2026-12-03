@@ -37,6 +37,17 @@
       "first": "2026-12-03T03:10:00+00:00",
       "count": 1,
       "last": "2026-12-03T03:10:00+00:00"
+    },
+    "hill": {
+      "regard": 0,
+      "tells": [
+        "the grass ripples just before it moves"
+      ],
+      "worked": [
+        "I stay where I am and keep an eye on the approaching thing."
+      ],
+      "name": "Green Breathing Hill",
+      "note": "It shifted its slope in a wave before settling. It has an eye-sized opening like a cottage."
     }
   }
 }

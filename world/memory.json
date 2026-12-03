@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-03T00:59:30+00:00",
   "recent_thoughts": [
-    "Fog drapes the stone, crows keep watch, fire still smolders.",
     "Fog clings to stone, crows stare, fire whispers ideas.",
     "The brace fits tight, stone sighs under my hands.",
     "Fog clings, stones mute, I keep my pace.",
@@ -79,7 +78,8 @@
     "The iron glows, crows watch, stone stays warm.",
     "The wood smells dry, crows keep watch.",
     "The fire crackles, stones settle, crows keep watch.",
-    "Log stacks stare back, cold wood waiting."
+    "Log stacks stare back, cold wood waiting.",
+    "The hill moves like a slow breathing animal."
   ],
   "last_glance": "2026-12-03T20:00:32+00:00",
   "visits_seen_until": "2026-12-03T19:25:27+00:00",
@@ -92,6 +92,12 @@
   },
   "questions_waiting": [],
   "questions_date": "20261203",
-  "beings_since": [],
-  "last_encounter": "2026-12-03T03:03:11+00:00"
+  "beings_since": [
+    {
+      "time": "2026-12-03T20:30:25+00:00",
+      "kind": "hill",
+      "text": "The ground hums under your feet. Trees out on the plain to the south sway with no wind. Then you see it: a long green hill lying on the plain to the south that was not there before, trees and boulders on its back, breathing so slowly you have to watch to be sure; now and then a fold in its side peels open on an eye the size of a cottage. It looks as if it could talk. You chose to prepare (I place the lantern guard reinforcements by the door. I bank the fire.). You do what you can before it comes. The green hill to the south remains still, its vast flank undisturbed by the fire's warmth. You chose to watch (I stay where I am and keep an eye on the approaching thing.). You watch, and it lets you. The grass on the lower slope ripples in a long, slow wave as the hillside shifts, then the movement ceases and the green settles into stillness. You notice something about it: the grass ripples ju"
+    }
+  ],
+  "last_encounter": "2026-12-03T20:31:50+00:00"
 }

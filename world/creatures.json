@@ -145,7 +145,19 @@
         "at": "2026-12-03T20:31:46+00:00"
       },
       "caption": "You watch, and it lets you. The grass on the lower slope ripples in a long, slow wave as the hillside shifts, then the movement ceases and the green settles into stillness. You notice something about it: the grass ripples just before it mov",
-      "caption_at": "2026-12-03T20:31:48+00:00"
+      "caption_at": "2026-12-03T20:31:48+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-03T20:31:50+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The fire's warmth presses against its flank, disturbing the half-formed dream.",
+        "approach": "distant",
+        "doing": "The ridge to the south rises an imperceptible inch. A low vibration hums through the ground, shaking ash from the knight's fire.",
+        "says": ""
+      }
     },
     {
       "id": "thorn-202612041625",
