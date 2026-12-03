@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T14:30:27+00:00",
+    "applied_until": "2026-12-03T15:00:30+00:00",
     "live_thought": {
-      "text": "Fog clings, stones mute, I keep my pace.",
-      "time": "2026-12-03T14:30:27+00:00"
+      "text": "Fog clings, stone warm, fire whispers ideas.",
+      "time": "2026-12-03T15:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T14:30:28+00:00",
+    "since": "2026-12-03T15:00:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.3,
+    "warmth": 72.4,
+    "inspiration": 75.8,
+    "spirit": 73.6
+  },
+  "needs_prev": {
     "rest": 92.0,
     "warmth": 71.6,
     "inspiration": 75.8,
     "spirit": 74.2
   },
-  "needs_prev": {
-    "rest": 93.6,
-    "warmth": 74.5,
-    "inspiration": 75.8,
-    "spirit": 74.8
-  },
-  "needs_at": "2026-12-03T14:30:28+00:00",
+  "needs_at": "2026-12-03T15:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2407,7 +2407,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T14:30:27+00:00",
+    "updated": "2026-12-03T15:00:30+00:00",
     "seen_until": "2026-12-03T13:25:30+00:00"
   },
   "gifts": [],
@@ -2569,16 +2569,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T14:00:00+00:00",
-      "end": "2026-12-03T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "deer",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-03T15:00:00+00:00",
       "end": "2026-12-03T16:00:00+00:00",
       "kinds": [
@@ -2652,6 +2642,20 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-03T22:00:00+00:00",
+      "end": "2026-12-03T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2659,5 +2663,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T14:30:28+00:00"
+  "exported": "2026-12-03T15:00:31+00:00"
 }
