@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-03T15:30:27+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-03T15:30:30+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "secure the west wall lantern to stop it swinging in gusts",
+  "thought": "The fire's crackle feels steady today, so I’ll tighten another lantern guard before the wind picks up again."
 }
