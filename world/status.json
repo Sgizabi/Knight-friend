@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-03T00:59:30+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-03T00:59:33+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "check for new cracks and log stone sizes",
+  "thought": "I've been tightening braces all day. The fire's quiet, but my hands itch for something else."
 }
