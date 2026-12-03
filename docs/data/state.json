@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T18:00:32+00:00",
+    "applied_until": "2026-12-03T18:30:27+00:00",
     "live_thought": {
-      "text": "The iron glows, crows watch, stone stays warm.",
-      "time": "2026-12-03T18:00:32+00:00"
+      "text": "The wood smells dry, crows keep watch.",
+      "time": "2026-12-03T18:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T18:00:33+00:00",
+    "since": "2026-12-03T18:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 78.6,
+    "warmth": 80.1,
+    "inspiration": 74.7,
+    "spirit": 74.5
+  },
+  "needs_prev": {
     "rest": 80.2,
     "warmth": 81.5,
     "inspiration": 74.7,
     "spirit": 75.1
   },
-  "needs_prev": {
-    "rest": 82.2,
-    "warmth": 82.4,
-    "inspiration": 74.7,
-    "spirit": 75.7
-  },
-  "needs_at": "2026-12-03T18:00:33+00:00",
+  "needs_at": "2026-12-03T18:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2246,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T18:00:32+00:00",
+    "updated": "2026-12-03T18:30:27+00:00",
     "seen_until": "2026-12-03T17:25:28+00:00"
   },
   "gifts": [],
@@ -2505,5 +2505,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T18:00:33+00:00"
+  "exported": "2026-12-03T18:30:27+00:00"
 }
