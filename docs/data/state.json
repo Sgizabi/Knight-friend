@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-03T21:30:27+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-03T21:30:30+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Continue counting the courtyard wall rows and note any movement.",
+    "thought": "The green hill is still. I wonder if the stone will shift again."
   },
   "needs": {
-    "rest": 75.4,
-    "warmth": 87.2,
+    "rest": 76.1,
+    "warmth": 87.6,
     "inspiration": 86.5,
-    "spirit": 74.5
+    "spirit": 73.9
   },
   "needs_prev": {
     "rest": 75.4,
@@ -96,7 +96,7 @@
     "inspiration": 86.5,
     "spirit": 74.5
   },
-  "needs_at": "2026-12-03T21:30:27+00:00",
+  "needs_at": "2026-12-03T21:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2511,5 +2511,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T21:30:27+00:00"
+  "exported": "2026-12-03T21:30:30+00:00"
 }
