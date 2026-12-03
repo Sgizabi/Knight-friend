@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-03T17:31:34+00:00",
-  "mood": "content",
+  "start": "2026-12-03T19:31:32+00:00",
+  "mood": "curious",
   "steps": [
-    {
-      "place": "courtyard",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Stone numbers are a decent distraction."
-      ]
-    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "dots",
+      "note": "tighten bellows and check the new lantern guard bracket",
       "thoughts": [
-        "Need a sharper file for the next brace."
+        "The bellows squeak like an old hinge"
       ]
     },
     {
       "place": "woodshed",
-      "action": "stand",
+      "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "dots",
+      "note": "stack dry logs for the fire",
       "thoughts": [
-        "Log is dry enough, fire will stay warm."
+        "These logs look like they’ve been waiting for a nap"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "dots",
+      "note": "rest and warm up",
       "thoughts": [
-        "Stone jokes are still fresh."
+        "The fire’s crackle is a decent coworker"
       ]
     }
-  ],
-  "applied_until": "2026-12-03T19:00:30+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stones settle, crows keep watch.",
-    "time": "2026-12-03T19:00:30+00:00"
-  }
+  ]
 }
