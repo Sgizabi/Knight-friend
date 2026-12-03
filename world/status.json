@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-03T03:30:22+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-03T03:30:25+00:00",
+  "place": "desk",
+  "action": "write",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "record the encounter and any thoughts it sparks",
+  "thought": "The lantern‑bearer still lingers in my mind. I want to put the words down before they fade."
 }
