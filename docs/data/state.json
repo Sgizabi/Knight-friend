@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T18:30:27+00:00",
+    "applied_until": "2026-12-03T19:00:30+00:00",
     "live_thought": {
-      "text": "The wood smells dry, crows keep watch.",
-      "time": "2026-12-03T18:30:27+00:00"
+      "text": "The fire crackles, stones settle, crows keep watch.",
+      "time": "2026-12-03T19:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T18:30:27+00:00",
+    "since": "2026-12-03T19:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 79.3,
+    "warmth": 84.2,
+    "inspiration": 74.7,
+    "spirit": 73.9
+  },
+  "needs_prev": {
     "rest": 78.6,
     "warmth": 80.1,
     "inspiration": 74.7,
     "spirit": 74.5
   },
-  "needs_prev": {
-    "rest": 80.2,
-    "warmth": 81.5,
-    "inspiration": 74.7,
-    "spirit": 75.1
-  },
-  "needs_at": "2026-12-03T18:30:27+00:00",
+  "needs_at": "2026-12-03T19:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2246,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T18:30:27+00:00",
+    "updated": "2026-12-03T19:00:30+00:00",
     "seen_until": "2026-12-03T17:25:28+00:00"
   },
   "gifts": [],
@@ -2261,12 +2261,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-02T11:19:24+00:00",
-        "end": "2026-12-02T16:33:05+00:00",
-        "kind": "fog",
-        "intensity": 0.5
-      },
       {
         "start": "2026-12-02T16:33:05+00:00",
         "end": "2026-12-02T20:50:38+00:00",
@@ -2408,15 +2402,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T18:00:00+00:00",
-      "end": "2026-12-03T19:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-03T19:00:00+00:00",
       "end": "2026-12-03T20:00:00+00:00",
       "kinds": [
@@ -2498,12 +2483,36 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-04T02:00:00+00:00",
+      "end": "2026-12-04T03:00:00+00:00",
+      "kinds": [
+        "hares",
+        "owl"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "hill-202612032032",
+        "kind": "hill",
+        "start": "2026-12-03T20:32:00+00:00",
+        "end": "2026-12-03T23:51:00+00:00",
+        "variant": {
+          "size": 1.12,
+          "hue": -0.006,
+          "mark": "",
+          "age": ""
+        },
+        "render": "hill",
+        "nature": "neutral",
+        "times": 0
+      }
+    ],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T18:30:27+00:00"
+  "exported": "2026-12-03T19:00:30+00:00"
 }
