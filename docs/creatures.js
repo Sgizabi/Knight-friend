@@ -6711,8 +6711,11 @@ const BEASTS = {
         const fin = (sx, e, t) => X.hold(e.o, sx, e.since, t, e.slot, e.from, .2);
         const take = (o, sx, t, slot = 0) => held[sx].push({ o, since: t, slot, from: slot });
         const shift = (sx, e, t, slot) => { fin(sx, e, t); e.since = t; e.from = e.slot; e.slot = slot; };
-        const release = (sx, t) => { const q = held[sx], i = q.findIndex(e => e.slot === 0), e = q[i]; fin(sx, e, t); q.splice(i, 1); for (const r of q) shift(sx, r, t, 0); return e.o; };
-        const arrive = (o, sx, t) => { for (const r of held[sx]) shift(sx, r, Math.max(r.since + .05, t - .35), 1); take(o, sx, t, 0); };   // (a ball already there rolls onto the fingers first)
+        // (catches are planned when the throw is, but land later: they wait here and are put in the hand in time order, so a
+        // hand never 'holds' a ball that is still in the air)
+        const due = [], settle = t => { due.sort((x, y) => x.t - y.t); while (due.length && due[0].t <= t) { const d = due.shift(); for (const r of held[d.sx]) shift(d.sx, r, Math.max(r.since + .05, d.t - .35), 1); take(d.o, d.sx, d.t, 0); } };   // (a ball already there rolls onto the fingers first)
+        const release = (sx, t) => { settle(t); const q = held[sx], i = q.findIndex(e => e.slot === 0), e = q[i]; fin(sx, e, t); q.splice(i, 1); for (const r of q) shift(sx, r, t, 0); return e.o; };
+        const arrive = (o, sx, t) => due.push({ o, sx, t });
         const toss = (sx, t, o, p0, p1, Fk, to, dip) => { const { v0, v1 } = X.fly(o, t, p0, p1, Fk);
           ev[sx].push({ t, kind: 'throw', p: p0, v: v0, dip, palm: nrm3([v0[0] * .5, 1, v0[2] * .3]) });       // (the palm turned a little the way it throws)
           if (to) { ev[to].push({ t: t + Fk, kind: 'catch', p: p1, v: v1, palm: nrm3([-v1[0] * .45, 1, 0]) }); arrive(o, to, t + Fk); }   // (and toward the ball coming in)
@@ -6739,7 +6742,7 @@ const BEASTS = {
         // one lobbed into the pouch (the other hand out of the way); the other two put back by hand
         rest(1, tL + .2, [.25, Y + .02, Z - .03]);
         toss(-1, tL, release(-1, tL), [-.06, Y + .03, Z - .02], PO, .5, 0, .07); rest(-1, tL + .5, [-.17, Y - .06, Z - .06]); rest(-1, end, [-.17, Y - .08, Z - .08]);
-        rest(1, tP, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); rest(1, tP + .14, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); for (const e of held[1]) fin(1, e, tP - .02); held[1].length = 0;
+        rest(1, tP, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); rest(1, tP + .14, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); settle(tP); for (const e of held[1]) fin(1, e, tP - .02); held[1].length = 0;
         rest(1, end, [.2, Y - .12, Z - .12]);
         for (const sx of [1, -1]) X.plan(sx, ev[sx]);
         a.dur = end + JUG.L0; return { apex, tA, tHi, tT, tL, tP, end, b, lk: null, kk: {} };

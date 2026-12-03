@@ -78,7 +78,7 @@ export function check(name, o = {}) {
   const air = [], aims = { 1: { hold: 0, prev: null, worst: null }, '-1': { hold: 0, prev: null, worst: null } }, track = { 'L wrist': J.arms[0].hand, 'R wrist': J.arms[1].hand, head: J.head, hips: J.hips, 'L foot': J.legs[0].an, 'R foot': J.legs[1].an };
   const paths = Object.fromEntries(Object.keys(track).map(k => [k, []])), joints = Object.keys(J.R.J), prevJ = {}, jumps = [];
   const w = v(), q = v(), tw = v();
-  let t = 0, n = 0, prevYaw = st.yaw, yawSnaps = []; const salute = [];
+  let t = 0, n = 0, prevYaw = st.yaw, yawSnaps = []; const salute = [], ballPrev = [], ballJumps = [];
   while (live() && t < max) {
     // clipping: every limb point against every volume outside its own group
     const vols = J.vol.filter(x => shown(x.o));
@@ -108,6 +108,8 @@ export function check(name, o = {}) {
     // paths (for pops), joints (for flips), its turning
     for (const k in track) paths[k].push(st.gone > 0 || !J.g.visible ? null : track[k].getWorldPosition(v()));   // (gone in a puff of confetti: its pops are meant)
     for (const nm of joints) { const q = J.R.J[nm].obj.quaternion; if (prevJ[nm]) { const d = prevJ[nm].angleTo(q); if (d > .35) jumps.push(`${nm} ${f2(d)} rad at ${f2(t)} s`); } (prevJ[nm] ??= q.clone()).copy(q); }   // (a real turn of the joint in one frame, not its angles' bookkeeping)
+    // things it throws: a ball moving faster than any throw could send it has jumped (a planning slip, not a move)
+    if (J.toss) J.toss.S.objs.forEach((x, i) => { if (!shown(x.mesh)) { ballPrev[i] = null; return; } const p = x.mesh.getWorldPosition(v()); if (ballPrev[i]) { const s = p.distanceTo(ballPrev[i]) * FPS; if (s > 7) ballJumps.push(`ball ${i + 1} ${f2(s, 1)} m/s at ${f2(t)} s`); } ballPrev[i] = p; });
     let dy = st.yaw - prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) > .15) yawSnaps.push(`${f2(dy)} rad at ${f2(t)} s`); prevYaw = st.yaw;
     frame(); t += DT; n++;
   }
@@ -133,6 +135,7 @@ export function check(name, o = {}) {
     L.push('BOTH FEET OFF THE GROUND: ' + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ') + (runs.length > 6 ? ', ...' : '')); }
   const Ai = [1, -1].map(sx => aims[sx].worst && aims[sx].worst.e > .015 ? `${side(sx)} wrist ${mm(aims[sx].worst.e)} off its aim at ${f2(aims[sx].worst.at)} s` : null).filter(Boolean);
   L.push(Ai.length ? 'HELD AIMS MISSED (past 15 mm): ' + Ai.join('; ') : 'HELD AIMS: on target');
+  if (a.jg && J.toss) L.push(ballJumps.length ? `BALL JUMPS (faster than 7 m/s), ${ballJumps.length}: ` + ballJumps.slice(0, 6).join('; ') : 'BALLS: no jumps');
   if (a.jg && J.toss) { const E = J.toss.S.err; L.push(`TOSS PATHS (holding point vs its planned path, worst): L ${mm(E[1].e * SC)} at ${f2(E[1].at)} s, R ${mm(E[-1].e * SC)} at ${f2(E[-1].at)} s (act time after the lead-in)`); }   // (an act on the toss-and-catch system)
   for (const sx of [1, -1]) { const T_ = salute.filter(x => x[0] === sx).map(x => x[1]); if (!T_.length) continue; const runs = []; let r0 = T_[0], r1 = T_[0];
     for (const x of T_.slice(1)) { if (x - r1 > DT * 1.5) { runs.push([r0, r1]); r0 = x; } r1 = x; } runs.push([r0, r1]);
