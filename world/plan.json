@@ -52,5 +52,10 @@
         "Need to catalog the new glass piece."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-03T22:00:28+00:00",
+  "live_thought": {
+    "text": "The iron glows, crows keep watch, stone stays warm.",
+    "time": "2026-12-03T22:00:28+00:00"
+  }
 }
