@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-03T01:08:41+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-03T01:09:48+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue crafting the reinforcement for the table",
-  "thought": "The wind is screaming outside, but the fire is calm. I’ve been tightening bolts all day. My hands itch for another piece to build. I’ll finish another lantern g"
+  "note": "",
+  "thought": ""
 }

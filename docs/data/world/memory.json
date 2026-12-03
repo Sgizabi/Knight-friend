@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.814,
-    "craft": 24.814
+    "repair": 24.821,
+    "craft": 24.821
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 50,
-      "strength": 14.027,
-      "last": "2026-12-02T21:00:35+00:00"
+      "times": 53,
+      "strength": 16.346,
+      "last": "2026-12-03T01:05:40+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 2,
-      "strength": 0.567,
+      "strength": 0.544,
       "last": "2026-11-29T17:00:33+00:00"
     },
     {
@@ -62,15 +62,12 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.588,
+      "strength": 0.564,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
-  "last_long": "2026-12-02T02:30:29+00:00",
+  "last_long": "2026-12-03T00:59:30+00:00",
   "recent_thoughts": [
-    "Forge heat sings, iron glows, mind wanders.",
-    "The fire crackles, stone sighs, I watch the sparks.",
-    "Flames crackle, stone cool, mind drifts to new fixes.",
     "The iron glows, my mind keeps ticking.",
     "The fire flickers, stone hums, ideas settle like ash.",
     "The fire crackles, stone warm, ideas settle.",
@@ -79,10 +76,13 @@
     "The fire's glow feels like a quiet friend.",
     "Stone feels steady under my hands.",
     "The wind slams the shutters, I stare at the desk.",
-    "The fire's glow makes the stone feel like an old friend."
+    "The fire's glow makes the stone feel like an old friend.",
+    "Loose nail on the bench, time to tighten it.",
+    "Glass shards glint, reminding me the stone's still sharp enough.",
+    "Stone warms my back, fire keeps the cold at bay."
   ],
-  "last_glance": "2026-12-02T22:30:26+00:00",
-  "visits_seen_until": "2026-12-02T22:55:31+00:00",
+  "last_glance": "2026-12-03T00:30:26+00:00",
+  "visits_seen_until": "2026-12-03T00:54:32+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},

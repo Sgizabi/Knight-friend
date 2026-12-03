@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-02T23:01:40+00:00",
+  "start": "2026-12-03T01:09:48+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to check bellows alignment"
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm my hands while the gale rattles the roof",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "the wind is louder than the fire today"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "tighten the loose nail on the bench",
-      "thoughts": [
-        "nails always find a way to be loose"
+        "Wind howls, hope the roof holds"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "spark",
-      "note": "update the inventory list with new glass shards",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "still finding shards in my pockets"
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "catch a short rest before the night deepens",
-      "thoughts": [
-        "the gale will keep me from wandering"
+        "List the cracks I found tonight"
       ]
     }
-  ],
-  "applied_until": "2026-12-03T00:30:26+00:00",
-  "live_thought": {
-    "text": "Stone warms my back, fire keeps the cold at bay.",
-    "time": "2026-12-03T00:30:26+00:00"
-  }
+  ]
 }

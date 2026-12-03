@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-25T17:01:40+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I forged another lantern guard today. The metal was thinner than the previous one, so I had to hammer it twice. It fits the handle but the edge still catches my glove. I set it on the workbench and noted the extra piece for later.",
-    "creations": []
-  },
-  {
     "time": "2026-11-25T19:01:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -519,6 +511,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I tightened the new brace on the table. The screw held without stripping this time. The fire stayed quiet, which I took as a good sign. I noticed a loose nail on the bench and set it aside.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-03T01:09:48+00:00",
+    "activity": "evening",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I finished another lantern guard reinforcement. The screw went in cleanly, no stripping. While I was tightening it, a gust slammed the door and I heard a loose stone shift in the courtyard wall. I marked the spot and slipped a scrap piece of glass into the crack. The fire popped once, reminding me to add another log. I noted the bracket needed a millimetre more length for a tighter fit. The night is loud, but the work feels steady.",
     "creations": []
   }
 ]
