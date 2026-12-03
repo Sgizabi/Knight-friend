@@ -496,6 +496,50 @@ def recent_phrases(entries, k=4, limit=10):
     return (repeated + latest[:5])[:limit]
 
 
+NUMBER_WORDS = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                "fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy "
+                "eighty ninety hundred thousand first second third fourth fifth sixth seventh eighth "
+                "ninth tenth eleventh twelfth").split()
+_NUM = re.compile(r"\b(?:\d+(?:st|nd|rd|th)?|(?:%s)(?:[-‐‑ ]+(?:%s|and))*)\b"
+                  % ("|".join(NUMBER_WORDS), "|".join(NUMBER_WORDS)), re.I)
+
+
+def entry_sentences(text):
+    """An entry's sentences, with numbers masked: 'Got to row 118' and 'Got to row
+    one-one-nine' are the same sentence as far as repetition goes."""
+    out = []
+    for s in re.split(r"(?<=[.!?])\s+", text.strip()):
+        words = [w for w in re.findall(r"[a-z']+", _NUM.sub(" # ", s.lower()).replace("#", " num "))
+                 if w not in PHRASE_STOP]
+        if len(words) >= 2:
+            out.append((s.strip(), words))
+    return out
+
+
+def worn_sentences(entries, k=8, limit=5):
+    """Sentences its recent diary keeps coming back to in nearly the same words, like
+    'Not much else changed.' or 'The screw went in cleanly, no stripping.' Two sentences
+    from different entries match when most of their words (small words and numbers
+    left aside) are the same.
+    Phrase lists miss these: the wording shifts a little each time, the shape stays.
+    Returns the latest wording of each, most repeated first."""
+    seen = [entry_sentences(e.get("text", "")) for e in entries[-k:]]
+    groups = []   # [latest wording, word set, entries it appeared in]
+    for n, sents in enumerate(seen):
+        for text, words in sents:
+            ws = set(words)
+            for g in groups:
+                common = len(ws & g[1])
+                if common >= 2 and common / max(len(ws), len(g[1])) >= .6:
+                    g[0], g[2] = text, g[2] | {n}
+                    break
+            else:
+                groups.append([text, ws, {n}])
+    worn = [g for g in groups if len(g[2]) >= 2]
+    worn.sort(key=lambda g: (-len(g[2]), -max(g[2])))
+    return [g[0] for g in worn[:limit]]
+
+
 def checkpoint(message):
     """In the cloud, save progress to GitHub so the website sees it mid-session."""
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("KNIGHT_PRACTICE"):
@@ -1108,22 +1152,32 @@ class Knight:
         worn = recent_phrases(self.diary)
         worn_part = ("\nWords your recent entries keep using (find new ones this time): "
                      + "; ".join(f"'{p}'" for p in worn) + ".") if worn else ""
+        # The wording shifts a little each time but the same sentences come back ("Got to row
+        # 118." / "Got to row 119.", "Not much else changed."): name them, whatever the numbers.
+        stale = worn_sentences(self.diary)
+        if stale:
+            worn_part += ("\nSentences your recent entries keep coming back to, in nearly the same words "
+                          "(don't reuse them, even with new numbers; you can still say what you did, "
+                          "just in other words): "
+                          + " / ".join(f"\"{s[:140]}\"" for s in stale) + ".")
         if self.diary:   # a quiet hour tempts it to retell the last entry; it shouldn't
             worn_part += (f"\nYour previous entry, already written (do not retell or rephrase it): "
                           f"\"{self.diary[-1]['text'][:320]}\"")
-            # the same job again (the east wall twice, with a nap between) tempts it to retell
-            # that day too: show it what it wrote then, and let a same-again day be short
+            # the same job again (the courtyard wall, a lantern guard, over and over) tempts it to
+            # retell those entries: show it what it wrote the last two times, and let it move on
             doing = (decision or {}).get("activity")
-            same = next((e for e in reversed(self.diary[:-1]) if e.get("activity") == doing), None) \
-                if doing and self.diary[-1].get("activity") != doing else None
-            if same:
-                worn_part += (f"\nThe last time you did this ({doing}, {ago(same['time'])}) you wrote: "
-                              f"\"{same['text'][:320]}\"")
-            if same or (doing and self.diary[-1].get("activity") == doing):
-                worn_part += ("\nYou've done this before, so don't retell that entry: say what was different "
-                              "this time (how far it got, what went wrong or right, what you thought). If "
-                              "nothing much was new, keep it short and say so plainly; never make something "
-                              "up just to seem new.")
+            before = [e for e in reversed(self.diary[-12:-1]) if doing and e.get("activity") == doing][:2]
+            for e in before:
+                worn_part += (f"\nYou did this before too ({doing}, {ago(e['time'])}) and wrote: "
+                              f"\"{e['text'][:260]}\"")
+            if before or (doing and self.diary[-1].get("activity") == doing):
+                worn_part += ("\nYou've done this before, so don't retell those entries or follow their "
+                              "pattern (same opening, same kind of progress report, same closing line). "
+                              "Say what was different this time, if anything was. If the work went much "
+                              "the same, a single short line about it is enough, and the rest can be about "
+                              "something else that is really here: a thought, something you wondered, the "
+                              "weather, an animal, a visitor. Stay true to what you did just now (above): "
+                              "never add things you didn't do just to seem new.")
         if self.events and all(e.get("activity") in ("sleep", "rest") for e in self.events):
             worn_part += ("\nYou mostly slept or rested this time. One or two lines about that (how "
                           "you slept, what you woke up thinking, how it feels to stop) is plenty.")

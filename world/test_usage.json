@@ -1,51 +1,17 @@
 {
-  "date": "2026-11-27",
-  "tokens": 56496,
+  "date": "2026-12-03",
+  "tokens": 14882,
   "by_model": {
-    "openai/gpt-oss-120b": 34146,
-    "qwen/qwen3.8-27b": 17678,
-    "openai/gpt-oss-20b": 4672
+    "openai/gpt-oss-120b": 14882
   },
   "runs": [
     {
-      "note": "Tidekin traders: one encounter test",
-      "tokens": 8142
+      "note": "diary near-repeat fix",
+      "tokens": 7353
     },
     {
-      "note": "Burrowfolk youngster encounter test (estimate)",
-      "tokens": 8142
-    },
-    {
-      "note": "Kitemakers sheltering in a gale: one encounter test",
-      "tokens": 9723
-    },
-    {
-      "note": "road test: pedlar spicer",
-      "tokens": 7635
-    },
-    {
-      "note": "road test: traveller scholar",
-      "tokens": 6951
-    },
-    {
-      "note": "road test: knight errant",
-      "tokens": 10111
-    },
-    {
-      "note": "road test: knight mind turns",
-      "tokens": 1435
-    },
-    {
-      "note": "road test: knight mind turns",
-      "tokens": 1465
-    },
-    {
-      "note": "road test: knight mind turns",
-      "tokens": 1448
-    },
-    {
-      "note": "road test: knight mind turns",
-      "tokens": 1444
+      "note": "diary near-repeat fix",
+      "tokens": 7529
     }
   ]
 }
