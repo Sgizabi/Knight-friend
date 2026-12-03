@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T04:00:29+00:00",
+    "applied_until": "2026-12-03T04:30:33+00:00",
     "live_thought": {
-      "text": "Stone feels solid, nail needs a turn.",
-      "time": "2026-12-03T04:00:29+00:00"
+      "text": "Stone cracks whisper as wind rattles the old stones",
+      "time": "2026-12-03T04:30:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T04:00:29+00:00",
+    "since": "2026-12-03T04:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 51.9,
+    "warmth": 89.8,
+    "inspiration": 67.3,
+    "spirit": 79.9
+  },
+  "needs_prev": {
     "rest": 53.5,
     "warmth": 93.2,
     "inspiration": 67.3,
     "spirit": 80.7
   },
-  "needs_prev": {
-    "rest": 53.1,
-    "warmth": 91.9,
-    "inspiration": 67.3,
-    "spirit": 81.5
-  },
-  "needs_at": "2026-12-03T04:00:29+00:00",
+  "needs_at": "2026-12-03T04:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2418,7 +2418,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T04:00:29+00:00",
+    "updated": "2026-12-03T04:30:33+00:00",
     "seen_until": "2026-12-03T03:25:24+00:00"
   },
   "gifts": [],
@@ -2504,6 +2504,12 @@
         "end": "2026-12-04T10:14:10+00:00",
         "kind": "snow",
         "intensity": 0.57
+      },
+      {
+        "start": "2026-12-04T10:14:10+00:00",
+        "end": "2026-12-04T13:24:55+00:00",
+        "kind": "snow",
+        "intensity": 0.69
       }
     ],
     "effects": {
@@ -2663,5 +2669,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T04:00:29+00:00"
+  "exported": "2026-12-03T04:30:33+00:00"
 }
