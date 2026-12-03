@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-03T01:02:36+00:00",
+    "since": "2026-12-03T01:05:38+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "check for new cracks and note stone sizes",
-    "thought": "The wind is howling, but the stones feel steady. I should see if any new cracks opened."
+    "note": "continue checking for cracks and recording stone sizes",
+    "thought": "I’ve been at the lantern guards all night. My arms are sore and the fire’s jokes are wearing thin. The wind rattles the walls, so I’ll go back to the courtyard "
   },
   "needs": {
-    "rest": 67.1,
+    "rest": 64.1,
     "warmth": 88.5,
-    "inspiration": 78.2,
+    "inspiration": 84.7,
     "spirit": 75.4
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 68.8,
     "spirit": 76.0
   },
-  "needs_at": "2026-12-03T01:02:36+00:00",
+  "needs_at": "2026-12-03T01:05:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2615,5 +2615,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T01:02:36+00:00"
+  "exported": "2026-12-03T01:05:38+00:00"
 }
