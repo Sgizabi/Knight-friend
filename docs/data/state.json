@@ -69,34 +69,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-03T20:00:32+00:00",
+    "applied_until": "2026-12-03T20:30:25+00:00",
     "live_thought": {
       "text": "Log stacks stare back, cold wood waiting.",
       "time": "2026-12-03T20:00:32+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-03T20:00:32+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-03T20:30:26+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "exclaim",
+    "note": "I place the lantern guard reinforcements by the door. I bank the fire.",
+    "thought": "The hum feels like a hidden visitor"
   },
   "needs": {
+    "rest": 74.7,
+    "warmth": 86.7,
+    "inspiration": 82.3,
+    "spirit": 72.3
+  },
+  "needs_prev": {
     "rest": 74.9,
     "warmth": 84.9,
     "inspiration": 82.3,
     "spirit": 72.8
   },
-  "needs_prev": {
-    "rest": 76.9,
-    "warmth": 84.7,
-    "inspiration": 82.3,
-    "spirit": 73.3
-  },
-  "needs_at": "2026-12-03T20:00:32+00:00",
+  "needs_at": "2026-12-03T20:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2499,6 +2499,10 @@
           "mark": "",
           "age": ""
         },
+        "chose": {
+          "choice": "prepare",
+          "at": "2026-12-03T20:30:26+00:00"
+        },
         "render": "hill",
         "nature": "neutral",
         "times": 0
@@ -2507,5 +2511,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T20:00:32+00:00"
+  "exported": "2026-12-03T20:30:26+00:00"
 }

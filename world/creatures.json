@@ -137,7 +137,13 @@
         "age": ""
       },
       "drive": "it stirs in its sleep",
-      "temper": "calm"
+      "temper": "calm",
+      "queued": true,
+      "queued_at": "2026-12-03T20:30:23+00:00",
+      "chose": {
+        "choice": "prepare",
+        "at": "2026-12-03T20:30:26+00:00"
+      }
     },
     {
       "id": "thorn-202612041625",
