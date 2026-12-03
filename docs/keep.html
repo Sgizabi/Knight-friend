@@ -3352,7 +3352,7 @@ function whoHelped() {
 // about. They shy away from anything hostile or proud that is here, and the ground animals from the
 // knight if he comes close.
 const animalMarks = new Map(), _av = new THREE.Vector3();
-const animalsScared = () => { const now = Date.now(); return (state?.creatures?.current || []).some(a => Date.parse(a.start) <= now && now < Date.parse(a.end) && ['hostile', 'proud'].includes(a.nature)); };
+const animalsScared = () => { const now = Date.now(); return (state?.creatures?.current || []).some(a => Date.parse(a.start) <= now && now < Date.parse(a.end) && (['hostile', 'proud'].includes(a.nature) || a.kind === 'stranger')); };   // (the Stranger scares them even when its visit is calm)
 async function showAnimals() {
   if (CREATURE || !beingsReady) return;
   const now = Date.now(), slot = (state?.animals || []).find(s => Date.parse(s.start) <= now && now < Date.parse(s.end)), want = new Set(slot?.kinds || []);

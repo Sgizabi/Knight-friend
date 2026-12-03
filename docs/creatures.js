@@ -6658,7 +6658,10 @@ const BEASTS = {
       const SH0 = arms[0].sh.position.y, NK0 = J.neck.position.y, SHC = { 1: { y: 0, v: 0 }, '-1': { y: 0, v: 0 }, n: 0, nv: 0 };   // (the shoulders' and neck's rest heights; how far they are drawn now)
       const place = (sx, spec) => { aim[sx] = spec.frame ? null : [...spec.at]; LIMB.place(sx, { ...spec, at: [...spec.at] }); };
       const reach = (sx, w, o) => place(sx, { at: w.toArray(), frame: 'world', ...o });
-      const reachL = (sx, p, pole) => place(sx, { at: p, pole });
+      const reachL = (sx, p, pole) => place(sx, { at: p, pole, clear: true });
+      // a point by its knee (its own frame): up and forward of the joint by the given amounts, d along the shin toward the ankle
+      const byKnee = (sx, up, fw, d = 0) => { const Lg = J.legs.find(l => l.sx === sx); Lg.kn.updateWorldMatrix(true, false); Lg.an.updateWorldMatrix(true, false);
+        const k = LOCAL(Lg.kn.getWorldPosition(tmp), V(0, 0, 0)), an = LOCAL(Lg.an.getWorldPosition(tmp), V(0, 0, 0)); k.lerp(an, d); return [k.x, k.y + up, k.z + fw]; };
       const reachFace = (sx, w) => place(sx, { at: w.toArray(), frame: 'world', pole: [.55, -.8, .3] });   // (elbow down and a little forward)
       // a hand placed by a spec written once for its left hand (x out to its own side) and mirrored for the right: in a
       // frame ('chest', 'head', 'g', or a part: hips, the mask), by a part of the hand (HAND_AT), the palm facing and the
@@ -6741,7 +6744,7 @@ const BEASTS = {
         for (const sx of [1, -1]) { const o = { palm: nrm3([sx * .2, 1, .2]), fingers: nrm3([sx * .25, .1, 1]) }; rest(sx, tT, [sx * .33, Y + .2, .26], o); rest(sx, tT + .65, [sx * .34, Y + .22, .27], o); }
         // one lobbed into the pouch (the other hand out of the way); the other two put back by hand
         rest(1, tL + .2, [.25, Y + .02, Z - .03]);
-        toss(-1, tL, release(-1, tL), [-.06, Y + .03, Z - .02], PO, .5, 0, .07); rest(-1, tL + .5, [-.17, Y - .06, Z - .06]); rest(-1, end, [-.17, Y - .08, Z - .08]);
+        toss(-1, tL, release(-1, tL), [-.05, Y + .02, Z + .05], PO, .38, 0, .07); rest(-1, tL + .5, [-.17, Y - .06, Z - .06]); rest(-1, end, [-.17, Y - .08, Z - .08]);
         rest(1, tP, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); rest(1, tP + .14, [PO[0], PO[1] - .01, PO[2]], { ...PIN }); settle(tP); for (const e of held[1]) fin(1, e, tP - .02); held[1].length = 0;
         rest(1, end, [.2, Y - .12, Z - .12]);
         for (const sx of [1, -1]) X.plan(sx, ev[sx]);
@@ -6806,7 +6809,7 @@ const BEASTS = {
           if (b >= 1 && b <= 4) { leg(-1, b >= 3 && b < 4 ? .45 : .32, .35, .5, -.2, -.06); leg(1, b >= 3 && b < 4 ? -.2 : -.08, .3, .3, 0, .06); }
           if (b === 1) { arm(-1, -2.5, .55, -.25); hp[-1] = 'spread'; onHip(1); W('chest', -.12); W('head', -.15, 0, -.12); }
           if (b === 2) { arm(-1, -1.2, -.15, -1.1); hp[-1] = 'open'; arm(1, .3, .5, -.2); W('chest', .5); look = 'down'; }
-          if (b === 3) { reachL(-1, [.02, H + .22, .2], [.6, -.6, .4]); hp[-1] = 'relaxed'; arm(1, .75, 1.0, -.1); hp[1] = 'open'; W('chest', 1.05); W('hips', .22); HPw.z = -.05; look = st.cheeky && at > 1.7 && at < 2.25 ? 'peek' : 'down'; }
+          if (b === 3) { hand(-1, 'chest', [.07, .28, .23], { palm: [0, -.1, -1], fingers: [-1, -.25, 0], pole: [.85, -.5, .1] }); hp[-1] = 'relaxed'; arm(1, .75, 1.0, -.1); hp[1] = 'open'; W('chest', 1.05); W('hips', .22); HPw.z = -.05; look = st.cheeky && at > 1.7 && at < 2.25 ? 'peek' : 'down'; }
           if (b === 4) { arm(-1, -.4, .3, -.4); W('chest', .1); } } },
         // the bells: hands on hips, a shimmy that sets every bell ringing
         jingle: { dur: 2, kind: 'act', pose(a, at) { const k = env(at, a.dur, .15, .3); pv.rotation.z = Math.sin(at * 34) * .05 * k; pv.rotation.x = Math.sin(at * 29) * .03 * k; onHip(1); onHip(-1); swing = 1.1;
@@ -6857,8 +6860,8 @@ const BEASTS = {
               if (d < .12) { a.phase = 'peek'; a.p0 = a.clock; } else sneakPose(a, a.clock, Math.min(.36, d), dt); wantYaw = a.yaw;
               if (a.phew && t - a.phew < .7) look = 'cam'; return; }
             if (a.phase === 'peek') { const u = a.clock - a.p0; wantYaw = Math.PI; const wl = LOCAL(tmp.set(st.x, WALL.top + .02, WALL.face), tmp);
-              HPw.y = H - .16; leg(1, -.25, .35, .1); leg(-1, -.15, .3, .1); W('chest', .32); for (const sx of [1, -1]) reachL(sx, [sx * .2, wl.y / 1 + .0, wl.z - .02]); hp[1] = hp[-1] = 'grip'; look = 'knight';
-              if (u > 3.4) { look = 'cam'; hand(-1, 'head', [-.01, .045, .155], { by: 'tip', palm: [-1, 0, -.1], fingers: [.05, .8, -.6], pole: [.3, -.95, .35] }); hp[-1] = 'point'; W('head', .05, 0, .18); }
+              HPw.y = H - .16; leg(1, -.25, .35, .1); leg(-1, -.15, .3, .1); W('chest', .32); for (const sx of [1, -1]) reachL(sx, [sx * .3, wl.y, wl.z - .02], [1, -.4, -.3]); hp[1] = hp[-1] = 'grip'; look = 'knight';
+              if (u > 3.4) { look = 'cam'; W('chest', .32 - .24 * smooth(3.4, 3.8, u)); hand(-1, 'head', [-.01, .045, .155], { by: 'tip', palm: [-1, 0, -.1], fingers: [-.5, .8, -.25], pole: [.7, -.5, .5] }); hp[-1] = 'point'; W('head', .05, 0, .18); }
               a.yaw = Math.PI; if (u > 5.6) { a.phase = 'back'; a.back = a.clock; a.d = [Math.sin(a.yaw + Math.PI), Math.cos(a.yaw + Math.PI)]; }
               return; }
             const u = a.clock - a.back; if (u < 4.2) { a.yaw = Math.atan2(a.from[0] - st.x, a.from[1] - st.z); a.d = [Math.sin(a.yaw), Math.cos(a.yaw)]; sneakPose(a, u, .38, dt); wantYaw = a.yaw; }
@@ -6941,7 +6944,7 @@ const BEASTS = {
             if (u < 1.3) { const k = smooth(.2, 1.2, u); a.z0 ??= st.z; st.z = a.z0 + (Z - a.z0) * k; if (u > .2 && u < 1.2) { st.ph += .016 * 9; walkPose(-st.ph, .35); } return; }
             if (u > a.len + 1.3) { const k = smooth(a.len + 1.3, a.len + 2, u); st.z = Z + (6.0 - Z) * k; return; }
             st.z = Z; HPw.set(0, H - .13, -.02);
-            leg(1, -.36, .1, .12, 0, -.13); leg(-1, -.28, .08, .1, 0, .02);
+            leg(1, -.47, .17, .16, 0, -.13); leg(-1, -.24, .06, .08, 0, -.02);
             const m = Math.floor(u / 6.5) % 5;
             if (m === 2 && (u % 6.5) < 2.4) { arm(1, -2.9, .35, -.5); arm(-1, -2.9, .35, -.5); W('chest', -.2); hp[1] = hp[-1] = 'spread'; look = 'sky'; return; }       // a stretch
             fold(1); W('chest', -.06);
@@ -6975,7 +6978,7 @@ const BEASTS = {
             const gone = a.done != null ? at - a.done : -1;
             if (gone > 1.2) { a.dur = at; return; }
             if (gone >= 0) { a.yaw = null; HPw.y = H - .3; leg(1, -.9, 1.4, -.3); leg(-1, -.9, 1.4, -.3); W('chest', .3); wantYaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); return; }
-            HPw.set(0, .2, -.05); leg(1, -2.25, 2.55, -.25, 0, .1); leg(-1, -2.25, 2.55, -.25, 0, -.1); for (const sx of [1, -1]) reachL(sx, [sx * .075, .5, .33]); hp[1] = hp[-1] = 'grip';
+            HPw.set(0, .2, -.05); leg(1, -2.25, 2.55, -.25, 0, .1); leg(-1, -2.25, 2.55, -.25, 0, -.1); for (const sx of [1, -1]) { const p = byKnee(sx, .07, .1); p[0] = sx * .02 + p[0] * .5; handAbs(sx, 'g', p, { by: 'wrist', palm: [-sx * .3, -.3, -1], fingers: [-sx * .4, -.9, .15], pole: [.6, -.75, .1] }); } hp[1] = hp[-1] = 'relaxed';
             W('chest', .3 + (a.caught ? .12 : 0)); look = 'none'; W('neck', .2, 0, 0); W('head', .25, 0, 0); swing = .02;
             const watched = onView(head, .7);
             if (!a.peekAt && at > a.next) { a.peekAt = at; a.peekLen = .9 + a.peeks * .7; a.caught = false; }
@@ -7005,7 +7008,7 @@ const BEASTS = {
             if (at < 4.2) { const cp = A.camera.position, yK = Math.atan2(K0.x - st.x, K0.z - st.z), yC = Math.atan2(cp.x - st.x, cp.z - st.z); let d = yK - yC; d = Math.atan2(Math.sin(d), Math.cos(d)); wantYaw = yC + d * .5;
               LOCAL(K0, tmp3); const kl = Math.hypot(tmp3.x, tmp3.z) || 1, kx = tmp3.x / kl, kz = tmp3.z / kl, sn = kx >= 0 ? 1 : -1;   // (his way, in its own frame; the side he is on)
               const u = smooth(.25, .85, at), th = Math.PI * (1 - u), fd = [kx, -.75 * (1 - u) + .12 * u, kz];
-              for (const [sx, at_] of [[sn, [sn * .26 + kx * .22, H + .14, .12 + kz * .2]], [-sn, [sn * .04 + kx * .2, H + .38, .27 + kz * .18]]]) {
+              for (const [sx, at_] of [[sn, [sn * .26 + kx * .22, H + .14, .12 + kz * .2]], [-sn, [sn * .04 + kx * .2, H + .38, .4 + kz * .18]]]) {
                 const w = [-kz * sx, 0, kx * sx], palm = [w[0] * Math.sin(th), Math.cos(th), w[2] * Math.sin(th)];
                 handAbs(sx, 'g', at_, { palm, fingers: fd, pole: sx === sn ? [.45, -.9, -.05] : [.8, -.6, .05] }); hp[sx] = u < .6 ? 'relaxed' : 'open'; }
               look = at < 2.2 ? 'knight' : 'cam'; W('chest', -.04, 0, 0); W('head', R.J.head.want[0], R.J.head.want[1], .12); }
@@ -7023,8 +7026,9 @@ const BEASTS = {
             if (!LIVE) A.view([c.cx + c.vx * 14, 2.4, c.cz + c.vz * 14], [c.cx, .8, c.cz]); },
           pose(a, at, t) { if (st.gone > 0) return; const c = a.c;
             wantYaw = Math.atan2(c.cx - st.x, c.cz - st.z);
-            if (!a.caught) { HPw.set(0, .3, -.1); leg(1, -1.85, 2.5, -.6, .65, .03); leg(-1, -1.85, 2.5, -.6, .65, -.03); W('chest', .92);
-              for (const sx of [1, -1]) reachL(sx, [sx * .05, .36, .3]); hp[1] = hp[-1] = 'grip'; look = 'none'; st.crouch = true;
+            if (!a.caught) { HPw.set(0, .3, -.1); leg(1, -1.85, 2.5, -.6, .65, .16); leg(-1, -1.85, 2.5, -.6, .65, -.16); W('chest', .92);
+              if (at < 1.1) { for (const sx of [1, -1]) arm(sx, -.45, .5, -.8); hp[1] = hp[-1] = 'relaxed'; }   // (folding down first, arms loose and forward; then round its shins)
+              else { for (const sx of [1, -1]) { const p = byKnee(sx, .07, .1); p[0] = sx * .02 + p[0] * .5; handAbs(sx, 'g', p, { by: 'wrist', palm: [-sx * .3, -.3, -1], fingers: [-sx * .4, -.9, .15], pole: [.6, -.75, .1] }); } hp[1] = hp[-1] = 'relaxed'; } look = 'none'; st.crouch = true;
               // peeking: half the mask out past the cover's edge, on the side away from where it was last seen
               const cyc = (at + a.peek) % 9, out = smooth(4.2, 4.9, cyc) * (1 - smooth(7.4, 8.1, cyc)), side = Math.floor((at + a.peek) / 9) % 2 ? 1 : -1;
               const cl = LOCAL(tmp.set(c.cx, 0, c.cz), tmp), off = side * c.r * .62 / J.SC;   // (the cover's edge as it looks from your side, in its own frame)
@@ -7477,33 +7481,34 @@ const BEASTS = {
         gag.grp.visible = true; let triLen = 0, spread = 0, camSize = 0, ext = 0, under = 0, panOn = false, cardOn = false;
         const pouchL = LOCAL(pouchW, tmp4).toArray(), hand1 = () => gloveW(1, handW);
         look = 'cam';
+        const gq = g.getWorldQuaternion(new T.Quaternion()), gd = (x, y, z) => V(x, y, z).applyQuaternion(gq).toArray(), side = sx => ({ palm: gd(-sx, 0, 0), fingers: gd(-sx * .15, -.25, 1), pole: [1, -.5, .5] });
         // pulling the tripod out, hand over hand (its far end still in the pouch until the last)
         if (b === 0) { reachL(-1, camLocal(.9, H + .45)); hp[-1] = 'point'; W('head', 0, 0, .2); }
         if (b === 1) { reachL(1, pouchL); hp[1] = 'pinch'; look = 'down'; }
         if (b === 2 || b === 3) { const u = b === 2 ? smooth(.9, 1.8, at) : 1, lead = b === 3 ? -1 : 1;
           reachL(1, [.16 + u * .1, H + .05 + u * .85, .12]); hp[1] = 'grip';
-          if (b === 3) { const v = smooth(1.9, 2.8, at); reachL(-1, [.05 - v * .1, H + .05 + v * .95, .14]); hp[-1] = 'grip'; }
+          if (b === 3) { const v = smooth(1.9, 2.8, at); hand(-1, 'g', [v * .1 - .05, H + .05 + v * .95, .21 - v * .07], { palm: [-1, 0, 0], fingers: [-.3, 0, 1], pole: [.8, -.5, -.2] }); hp[-1] = 'grip'; }
           hand1(); triLen = Math.min(1.5, handW.distanceTo(pouchW) / J.SC * (b === 3 ? 1 + smooth(1.9, 2.8, at) * .5 : 1)); gag.tripod(handW, pouchW, triLen * J.SC, 0); look = 'up'; W('chest', -.15); }
         // planting it before you; the legs swing open with a thunk
         if (b === 4) { const u = smooth(2.9, 3.4, at); spread = smooth(3.25, 3.55, at); triLen = 1.5;
           const top = tmp.copy(hand1()).lerp(triTop, u), bot = tmp2.copy(top).sub(V(0, 1.5 * J.SC, 0)).lerp(triBase, u); gag.tripod(top, bot, 1.5 * J.SC * (1 - spread * .07), spread);
-          const gq = g.getWorldQuaternion(new T.Quaternion()), gd = (x, y, z) => V(x, y, z).applyQuaternion(gq).toArray();   // (a pole is gripped thumb up, the palm to its side)
-          reach(1, top.clone().add(V(0, .02, 0)), { palm: gd(-1, 0, 0), fingers: gd(-.3, 0, 1) }); hp[1] = 'grip'; hand(-1, 'g', [.1, H + .5, PL[2] * .6], { palm: [-1, 0, 0], fingers: [-.3, 0, 1] }); hp[-1] = 'grip'; W('chest', .25);
+          // (a pole is gripped thumb up, the palm to its side)
+          reach(1, top.clone().add(V(0, .02, 0)), { palm: gd(-1, 0, 0), fingers: gd(-.3, 0, 1) }); hp[1] = 'grip'; hand(-1, 'g', [.1, H + .5, PL[2] * .46], { palm: [-1, 0, 0], fingers: [-.3, 0, 1] }); hp[-1] = 'grip'; W('chest', .25);
           if (spread > .9 && !a.thunk) { a.thunk = 1; conf.burst(triBase, 6, ['#7a6a52', '#8d7c61'], .5, .7, .4); } }
         if (b >= 5) { spread = 1; triLen = 1.5; if (b <= 23) gag.tripod(triTop, triBase, 1.5 * J.SC * .93, 1); }
         // the camera, out of the pouch (far bigger than the pouch), onto the tripod; the bellows drawn out
         if (b === 5) { reachL(1, pouchL); hp[1] = 'pinch'; look = 'down'; }
         if (b === 6) { const u = smooth(4.0, 4.7, at); reachL(1, [.22, H + .05 + u * .45, .16 + u * .1]); hp[1] = 'grip'; camSize = .12 + u * .88; hand1(); gag.camera(handW.clone().add(V(0, .06, 0)), camQ, camSize, 0); look = 'hands'; }
-        if (b === 7) { const u = smooth(4.8, 5.3, at); camSize = 1; hand1(); const p = handW.clone().add(V(0, .06, 0)).lerp(camAt, u); gag.camera(p, camQ, 1, 0); reach(1, p.clone().add(V(0, -.04, 0))); reach(-1, p.clone().add(V(0, -.02, -.05))); hp[1] = hp[-1] = 'grip'; W('chest', .2); }
+        if (b === 7) { const u = smooth(4.8, 5.3, at); camSize = 1; hand1(); const p = handW.clone().add(V(0, .06, 0)).lerp(camAt, u); gag.camera(p, camQ, 1, 0); reach(1, p.clone().add(V(0, -.04, 0))); reach(-1, p.clone().add(V(0, -.02, -.05)), side(-1)); hp[1] = hp[-1] = 'grip'; W('chest', .2); }
         if (b >= 8 && b <= 21) { camSize = 1; ext = b === 8 ? smooth(5.4, 5.8, at) : 1; gag.camera(camAt, camQ, 1, ext);
-          if (b === 8) { const fr = tmp.set(0, 0, .02 + ext * .13).applyQuaternion(camQ).add(camAt); reach(-1, fr); hp[-1] = 'pinch'; reach(1, camAt.clone().add(V(0, .1, 0))); hp[1] = 'grip'; } }
+          if (b === 8) { const fr = tmp.set(0, 0, .02 + ext * .13).applyQuaternion(camQ).add(camAt); reach(-1, fr, side(-1)); hp[-1] = 'pinch'; reach(1, camAt.clone().add(V(0, .1, 0)), side(1)); hp[1] = 'grip'; } }
         // under the cloth: bent over behind the camera, legs and cap point sticking out; a leg kicks up, a hand finds the lens
-        if (b === 9) { under = smooth(5.8, 6.3, at); W('chest', 1.0 * under); W('hips', .15 * under); reach(1, camAt.clone().add(V(0, .12, 0))); hp[1] = 'grip'; look = 'down'; }
+        if (b === 9) { under = smooth(5.8, 6.3, at); W('chest', 1.0 * under); W('hips', .15 * under); reach(1, camAt.clone().add(V(0, .12, 0)), side(1)); hp[1] = 'grip'; look = 'down'; }
         if (b === 10) { under = 1; W('chest', 1.05); W('hips', .18); HPw.z = .04; look = 'none'; W('neck', .2, 0, 0);
-          const fr = tmp.set(0, 0, .2).applyQuaternion(camQ).add(camAt); reach(-1, fr); hp[-1] = 'pinch';
-          reach(1, camAt.clone().add(V(0, .1, 0))); hp[1] = 'grip';
+          const fr = tmp.set(0, 0, .2).applyQuaternion(camQ).add(camAt); reach(-1, fr, side(-1)); hp[-1] = 'pinch';
+          reach(1, camAt.clone().add(V(0, .1, 0)), side(1)); hp[1] = 'grip';
           if (at > 7.3 && at < 8.4) { leg(-1, .55, 1.1, .6, Math.sin(t * 14) * .5, -.05); } }
-        if (b === 11) { under = 1 - smooth(9.4, 9.6, at); W('chest', -.12); arm(1, -1.2, .9, -.3); arm(-1, -1.2, .9, -.3); hp[1] = hp[-1] = 'spread'; }
+        if (b === 11) { under = 1 - smooth(9.4, 9.6, at); W('chest', -.12); arm(1, -1.2, .9, -.6); arm(-1, -1.2, .9, -.6); hp[1] = hp[-1] = 'spread'; }
         // the flash pan held high; the countdown on its other hand: three, two, one
         if (b >= 12 && b <= 16) { panOn = true; const k = b === 12 ? smooth(9.8, 10.2, at) : 1; arm(1, -2.75 * k, .35, -.15); hp[1] = 'grip';
           reachL(-1, [-.26, H + .62, .36], [.6, -.8, .1]); hp[-1] = b === 13 ? 'three' : b === 14 ? 'two' : b === 15 ? 'one' : 'spread'; twist[-1] = -1.3; W('chest', -.05);
@@ -7514,16 +7519,16 @@ const BEASTS = {
         if (a.flare != null) { const u = at - a.flare; gag.flare.visible = u < .5; gag.flare.scale.setScalar(.2 + u * 3); gag.flare.material.opacity = Math.max(0, 1 - u * 2); }
         // the picture: out of the back of the camera, looked at, then turned round to show you
         const cardHold = () => { gloveW(1, tmp); arms[0].gl.h.updateMatrixWorld(true); };
-        if (b === 17) { const u = smooth(14.0, 14.5, at); reach(1, camAt.clone().add(V(0, .14 + u * .06, 0))); hp[1] = 'pinch'; W('chest', .25); cardOn = u > .2;
+        if (b === 17) { const u = smooth(14.0, 14.5, at); reach(1, camAt.clone().add(V(0, .14 + u * .06, 0)), side(1)); hp[1] = 'pinch'; W('chest', .25); cardOn = u > .2;
           if (cardOn) { gag.card.position.copy(camAt).add(V(0, .12 + u * .1, 0)); gag.card.quaternion.copy(camQ); } }
         if (b === 18) { reachL(1, [.06, H + .62, .3]); hp[1] = 'pinch'; cardOn = true; cardHold(); gag.card.position.copy(tmp).add(V(0, .05, 0)); head.getWorldPosition(tmp2); gag.card.lookAt(tmp2); look = 'card'; W('head', R.J.head.want[0], R.J.head.want[1], .25); }
         if (b === 19) { reachL(1, [.4, H + .5, .42]); hp[1] = 'pinch'; cardOn = true; cardHold(); gag.card.position.copy(tmp).add(V(0, .06, 0)); gag.card.lookAt(A.camera.position); W('head', -.05, 0, .2); onHip(-1); }
         if (b === 20) { const u = smooth(18.4, 18.7, at); arm(1, -2.9 * u, .4, -.1); hp[1] = 'open'; cardOn = u < .95; cardHold(); gag.card.position.copy(tmp).add(V(0, .06 + u * .6, 0)); gag.card.rotation.set(u * 9, u * 6, 0);
           if (u > .9 && !a.tossed) { a.tossed = 1; conf.burst(gag.card.position, 40, CONF, 1.6, 1.8, 1.2); } look = 'up'; }
         // packing it all away again: the camera into the pouch, the tripod's legs folded, the tripod pushed down into the pouch
-        if (b === 21) { const u = smooth(19.0, 19.8, at); camSize = 1 - u * .88; reach(1, camAt.clone().lerp(pouchW, u).add(V(0, .05, 0))); hp[1] = 'grip'; gag.camera(camAt.clone().lerp(pouchW, u).add(V(0, .06 * (1 - u), 0)), camQ, camSize, 1 - u); look = 'hands'; }
+        if (b === 21) { const u = smooth(19.0, 19.8, at); camSize = 1 - u * .88; reach(1, camAt.clone().lerp(pouchW, u).add(V(0, .05, 0)), side(1)); hp[1] = 'grip'; gag.camera(camAt.clone().lerp(pouchW, u).add(V(0, .06 * (1 - u), 0)), camQ, camSize, 1 - u); look = 'hands'; }
         if (b === 22) { const u = smooth(19.9, 20.25, at); gag.tripod(triTop, triBase, 1.5 * J.SC * .93, 1 - u); reach(-1, triTop.clone().add(V(0, -.1, 0))); hp[-1] = 'grip'; }
-        if (b === 23) { const u = smooth(20.3, 21.5, at), len = 1.5 * (1 - u); const top = tmp.copy(pouchW).add(V(0, len * J.SC, 0)); gag.tripod(top, pouchW, len * J.SC, 0);
+        if (b === 23) { const u = smooth(20.3, 21.5, at), len = 1.5 * (1 - u); const top = tmp.copy(pouchW).add(V(0, len * J.SC, 0)).add(V(...gd(.17 * Math.min(1, len / .55) * J.SC, 0, .04 * Math.min(1, len / .55) * J.SC))); gag.tripod(top, pouchW, len * J.SC, 0);
           reach(1, top.clone().add(V(0, .02, 0))); hp[1] = 'fist'; look = 'down'; W('chest', .1); }
         if (b === 24) { reachL(1, pouchL); hp[1] = 'open'; }
         if (b === 25) { for (const sx of [1, -1]) reachL(sx, [sx * .05, H + .3, .26 + (Math.floor(t * 8) % 2 ? .04 : 0) * sx]); hp[1] = hp[-1] = 'open'; }
@@ -7555,7 +7560,7 @@ const BEASTS = {
         if (kind === 'loose') { lo(1); lo(-1); }
         if (kind === 'hip') { onHip(1); lo(-1); }
         if (kind === 'hips' || kind === 'lean') { onHip(1); onHip(-1); }
-        if (kind === 'lean') { HPw.x = .04; W('hips', 0, .1, .07); leg(-1, -.12, .4, .55, -.5, .16); leg(1, 0, .02, .1, 0, .03); }   // weight on one leg, the other crossed over on its toe
+        if (kind === 'lean') { HPw.x = .04; W('hips', 0, .1, .07); leg(-1, -.34, .62, .62, -.5, .1); leg(1, .04, .02, .1, 0, .03); }   // weight on one leg, the other crossed over on its toe
         if (kind === 'behind') behind();
         // thinking: the forefinger's tip to its chin (from in front: the ruff fills the space under it), that elbow down at
         // its side, the other fist on its hip. (Its forearms are too short, and its chest too padded, for the other hand to
@@ -7653,6 +7658,7 @@ const BEASTS = {
         // ---- what it does by itself
         let a = st.act, at = a ? t - a.t0 : 0;
         if (a && at > a.dur) { if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; }
+          st.armEase = t;   // (its arms come down from the act's last pose at an easy pace, not sprung down)
           if (a.name === 'cheese') gag.hideAll(); if (ACTS[a.name]?.kind === 'rest') { st.rest = t + (LIVE ? 60 + Math.random() * 60 : 25); if (st.z < 6.1 && !st.target) st.target = [st.x, 6.35, 1.1]; } st.act = a = null; }   // (after a rest by the wall: away from it again)
         if (!a && hos < .5 && !st.noAuto) {
           const go = n => start(n, t) && (a = st.act, at = 0, true);
@@ -7750,7 +7756,8 @@ const BEASTS = {
         if (!frozen) { const w = 16, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
           for (const a_ of arms) { const c = SHC[a_.sx]; for (let i = 0; i < n; i++) { c.v += (w * w * (shU[a_.sx] - c.y) - 2 * w * c.v) * h; c.y += c.v * h; } a_.sh.position.y = SH0 + c.y; }
           for (let i = 0; i < n; i++) { SHC.nv += (w * w * (sink - SHC.n) - 2 * w * SHC.nv) * h; SHC.n += SHC.nv * h; } J.neck.position.y = NK0 - SHC.n; }
-        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .05); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion);
+        { const ke = st.armEase != null && !st.act ? smooth(0, 1.8, t - st.armEase) ** 2 : 1; for (const sx of [1, -1]) { R.rate('sh' + sx, 18 * (.3 + .7 * ke)); R.rate('el' + sx, 20 * (.3 + .7 * ke)); } LIMB.pace = .3 + .7 * ke; }
+        if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .3); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion);
           if (tossAt != null) TOSS.place(tossAt); }   // (the things in its hands, on the hands as solved; the things in the air on their arcs)
         cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
@@ -11510,7 +11517,7 @@ function jestLimbs(J) {
   const gInv = new T.Matrix4(), M = new T.Matrix4(), M2 = new T.Matrix4(), cM = new T.Matrix4(), cMi = new T.Matrix4(), qC = new T.Quaternion(), qG = new T.Quaternion(), e1 = new T.Euler();
   const q1 = new T.Quaternion(), q2 = new T.Quaternion(), q3 = new T.Quaternion(), qU = new T.Quaternion(), qE = new T.Quaternion(), qTw = new T.Quaternion(), qSw = new T.Quaternion();
   const v1 = V(0, 0, 0), v2 = V(0, 0, 0), v3 = V(0, 0, 0), v4 = V(0, 0, 0), v5 = V(0, 0, 0), v6 = V(0, 0, 0), v7 = V(0, 0, 0), v8 = V(0, 0, 0), X = V(1, 0, 0), Y = V(0, 1, 0), basis = new T.Matrix4();
-  const S = {};
+  const S = {}, eW = V(0, 0, 0);
   for (const a of J.arms) S[a.sx] = { a, spec: null, was: false, P: V(0, 0, 0), Pv: V(0, 0, 0), r: 0, rv: 0, Q: new T.Quaternion(), Qw: new T.Quaternion(), w0: V(0, 0, 0), W: V(0, 0, 0), goal: V(0, 0, 0), off: V(0, 0, 0),
     pole: V(0, -1, 0), poleV: V(0, 0, 0), bz: V(0, 0, 1) };
   // a joint set straight to a turn: of the two ways to write it as angles, the one nearer where the joint was (so a joint
@@ -11543,6 +11550,14 @@ function jestLimbs(J) {
     const pv = v3.copy(s.pole), axis = v5.crossVectors(dir, pv);
     if (axis.lengthSq() < 1e-6) axis.set(1, 0, 0); axis.normalize();
     const u = v4.copy(dir).applyAxisAngle(axis, ang);                                   // the upper arm (turned toward the pole)
+    // the elbow kept out of the body: if the elbow or the forearm's middle would be inside the torso, the arm swivels about
+    // the line from shoulder to wrist (the wrist stays put), the way that takes the elbow out to its side first, just as far
+    // as clears it. The swivel grows and shrinks with how deep it would go, so it never pops.
+    { const elIn = ph => { eW.copy(u).applyAxisAngle(dir, ph); const ex = sh.x + eW.x * LA, ey = sh.y + eW.y * LA, ez = sh.z + eW.z * LA;
+        return Math.min(inside(ex, ey, ez) / .92, inside((ex + t.x) / 2, (ey + t.y) / 2, (ez + t.z) / 2) / .8); };
+      if (elIn(0) < 1) { if (!s.swSg) { eW.copy(u).applyAxisAngle(dir, .2); s.swSg = eW.x * sx > u.x * sx ? 1 : -1; }
+        let ph = 0; for (let i = 1; i <= 10 && !ph; i++) { const p = s.swSg * i * .12; if (elIn(p) >= 1) ph = p; }   // (only a swivel that clears it, and no more than 1.2 rad)
+        if (ph) u.applyAxisAngle(dir, ph); } else s.swSg = 0; }
     const f = v5.copy(t).sub(v6.copy(sh).addScaledVector(u, LA)).normalize();           // the forearm
     const bend = Math.acos(Math.min(1, Math.max(-1, u.dot(f))));
     // the way the elbow bends (the upper arm's forward); nearly straight, the way it was (so it never flips)
@@ -11571,8 +11586,9 @@ function jestLimbs(J) {
       return out.copy(qC).multiply(qU).multiply(qE).multiply(qSw);
     }
     e1.set(0, spec.twist || 0, -sx * (spec.droop || 0)); qSw.setFromEuler(e1);
+    { const tw = s.tw0 != null ? s.tw0 - Math.max(-s.twStep, Math.min(s.twStep, s.tw0)) : 0; s.tw = tw; if (tw) qE.multiply(qTw.setFromAxisAngle(Y, tw)); }   // (no turn asked: the forearm unrolls at its own pace, never in one frame)
     setJ('sh' + sx, qU); setJ('el' + sx, qE); setJ('wr' + sx, qSw);
-    return out.copy(q2).multiply(qSw);
+    return out.copy(qC).multiply(qU).multiply(qE).multiply(qSw);
   }
   const shoulder = (s, out) => out.copy(s.a.sh.position).applyMatrix4(M2.multiplyMatrices(gInv, J.chest.matrixWorld));
   // the hand as its pose has it this frame (the arm's wanted angles, the wrist straight but for droop and twist, on the chest
@@ -11587,6 +11603,7 @@ function jestLimbs(J) {
   // the body's solid parts a hand on its way between places goes round (not through)
   const AVOID = J.vol.filter(x => x.grp === 'torso' || x.grp === 'head' || x.n === 'thigh' || x.n === 'thigh top');
   const GROW = .02;   // (it keeps this far clear of the body on its way)
+  const PUSH_AT = [[...HAND_AT.palm.slice(0, 2), 0, .05], [-.012, -.15, .02, .1]];   // (the palm's middle and the fingertips; how deep in each may still push out)
   const pushOut = (vl, wp) => {   // how far a world point is inside a part grown by GROW (world units); v4 = the way out (world)
     const q = v3.copy(wp).applyMatrix4(M2.copy(vl.o.matrixWorld).invert());
     if (vl.kind === 'ell') { if (!vl.o.visible) return 0; const r0 = vl.r[0] + GROW, r1 = vl.r[1] + GROW, r2 = vl.r[2] + GROW, x = q.x - vl.c[0], y = q.y - vl.c[1], z = q.z - vl.c[2], k = Math.hypot(x / r0, y / r1, z / r2); if (k >= 1) return 0;
@@ -11619,7 +11636,7 @@ function jestLimbs(J) {
     return out.set(dx * R, y, dz * R * ZS).applyMatrix4(cM);
   }
   const L = {
-    S, HAND_AT,
+    S, HAND_AT, pace: 1,   // (pace: every placed hand's speed, for an easy hand-over from an act's last pose)
     begin() { S[1].spec = S[-1].spec = null; },
     place(sx, spec) { S[sx].spec = spec; },
     free(sx) { S[sx].spec = null; },
@@ -11652,6 +11669,9 @@ function jestLimbs(J) {
       const sp = s.spec, sx = s.a.sx; if (sp.frame && sp.frame.isObject3D) sp.frame.updateWorldMatrix(true, false);   // (a part that moved this frame: the other arm's elbow, the mask)
       frameM(sp.frame || 'g', M);
       s.goal.set(sp.at[0], sp.at[1], sp.at[2]).applyMatrix4(M);
+      if (sp.clear) {   // (a point given in its own frame, for a body that may bend onto it: kept just outside the torso's outline)
+        cM.multiplyMatrices(gInv, J.chest.matrixWorld); cMi.copy(cM).invert(); const c = v1.copy(s.goal).applyMatrix4(cMi), e = inside(c.x, c.y, c.z);
+        if (e < 1 && e > .05) { c.x /= e; c.z /= e; s.goal.copy(c).applyMatrix4(cM); } }
       const by = typeof sp.by === 'string' ? HAND_AT[sp.by] || HAND_AT.wrist : sp.by || HAND_AT.wrist; (s.offT ??= V(0, 0, 0)).set(by[0] * sx, by[1], by[2]);
       if (!sp.palm && !sp.fingers) return null;
       qG.setFromRotationMatrix(M);
@@ -11671,7 +11691,7 @@ function jestLimbs(J) {
           const e = v2.setFromMatrixPosition(M.multiplyMatrices(gInv, s.a.el.matrixWorld)).applyMatrix4(cMi).sub(s.a.sh.position), wv = v3.copy(s.P).applyMatrix4(cMi).sub(s.a.sh.position).normalize();
           s.pole.copy(e).addScaledVector(wv, -e.dot(wv)); if (s.pole.lengthSq() < 1e-6) s.pole.set(0, -1, 0); s.pole.normalize(); s.poleV.set(0, 0, 0);
           s.bz.set(0, 0, 1).applyQuaternion(q1.setFromRotationMatrix(M.multiplyMatrices(cMi, M2.multiplyMatrices(gInv, s.a.sh.matrixWorld)))); }
-        const Q = L.target(s), w = s.spec.rate || 18, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, mx = s.spec.mix, snap = s.spec.snap || mx; s.tw0 = s.tw; s.twStep = 14 * dt;
+        const Q = L.target(s), w = (s.spec.rate || 18) * L.pace, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, mx = s.spec.mix, snap = s.spec.snap || mx; s.tw0 = s.tw; s.twStep = 14 * dt;
         // the part of the hand being placed: when it changes (the wrist, then the front of a fist), it slides from one to the other
         if (s.fresh || snap) s.off.copy(s.offT); else s.off.lerp(s.offT, 1 - Math.exp(-dt * w)); s.fresh = false;
         { const pl = s.spec.pole || [.7, -.4, -1], pw = v1.set(sx * pl[0], pl[1], pl[2]).normalize();   // the elbow's way, eased (a new pole never snaps the arm round)
@@ -11700,8 +11720,8 @@ function jestLimbs(J) {
         // arrives). The push is eased in and out like everything else, so it never jerks the hand aside in one frame.
         s.pushW ??= V(0, 0, 0); s.push ??= V(0, 0, 0); s.pushV ??= V(0, 0, 0); s.pushW.set(0, 0, 0);
         if (k > 0) { const P0 = v8.copy(P);
-          for (let it = 0; it < 2; it++) { const pw = v5.set(HAND_AT.palm[0] * sx, HAND_AT.palm[1], HAND_AT.palm[2]).applyQuaternion(s.Q).add(P0).add(s.pushW).applyMatrix4(J.g.matrixWorld);
-            for (const vl of AVOID) { const dd = pushOut(vl, pw); if (dd > 0 && dd < .05) s.pushW.addScaledVector(v4.transformDirection(gInv), dd / J.SC * k); } } }   // (deeper in, it is crossing: via() takes it round)
+          for (let it = 0; it < 2; it++) for (const hp_ of PUSH_AT) { const pw = v5.set(hp_[0] * sx, hp_[1], hp_[2]).applyQuaternion(s.Q).add(P0).add(s.pushW).applyMatrix4(J.g.matrixWorld);
+            for (const vl of AVOID) { const dd = pushOut(vl, pw); if (dd > 0 && dd < hp_[3]) s.pushW.addScaledVector(v4.transformDirection(gInv), dd / J.SC * k); } } }   // (deeper in, it is crossing: via() takes it round)
         if (snap) { s.push.copy(s.pushW); s.pushV.set(0, 0, 0); }
         else { const wp = w * 1.5; for (let i = 0; i < n; i++) { v1.copy(s.pushW).sub(s.push).multiplyScalar(wp * wp).addScaledVector(s.pushV, -2 * wp); s.pushV.addScaledVector(v1, h); s.push.addScaledVector(s.pushV, h); } }
         P.add(s.push);

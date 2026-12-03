@@ -181,6 +181,61 @@ rework). It doesn't ship at a 7.
 
 ## 11. Current state of each act (honest, before the work)
 
+**Full review (trimmed), 2026-12-03.** Every act run through `R.checkAll` (numbers, no sheets), the props checked
+with the new `R.props(act)` (the juggling balls against the body, the holding hands left out), from the hip idle and
+from the others. What the hand system gained (it applies to every act, so the old acts got it too):
+- *Elbow kept out of the body.* If a placed arm's elbow or the middle of its forearm would be inside the torso, the
+  arm swivels about the line from shoulder to wrist (the wrist stays put), outward first, just as far as clears it
+  (at most 1.2 rad; if nothing clears within that, it doesn't swivel). Trade-off: a pose that can only be made with
+  the elbow inside keeps its clip rather than jumping.
+- *Points given in its own frame are kept off the torso* (`reachL`): an old act that put a hand at a fixed spot in
+  front of it while the chest bends over that spot now has the hand on the chest's surface instead of inside it.
+- *Fingertips go round the body too* (not only the palm's middle), so a fist leaving the hip turns open without its
+  fingers sweeping through the breeches.
+- *Arms come down from an act's last pose at an easy pace*: for about 1.8 s after an act, while no other act runs,
+  the arm joints and every placed hand move at 30% of their speed, easing back to full. The arms after a ta-da came
+  down at up to 23 m/s; now at most about 7 m/s (handstand), 2-6 m/s for the rest. Trade-off: an idle gesture
+  chosen right after an act is a little slower to arrive.
+- *No forearm roll in one frame*: when a hand stops asking for a turn, the forearm unrolls at its usual roll speed
+  (flower's 1.75 rad flick at 0.82 s is gone).
+Act fixes: bow (the right hand flat on its belly, placed in the chest's frame so it goes down with the bow); cheese
+(hands on the camera and tripod held thumb up with the elbow out and forward, never palm down on a straight arm; the
+tripod pushed into the pouch leans out past the chest; the hand drawing it up starts in front of the belly);
+sulk (forearms along the tops of its knees); hide (arms loose while it folds down, then on its knees, knees a little
+apart); spotlight (the hand at its chest further out in front); creep (it straightens up to shush, the finger comes
+to the lips angled from the side, elbow forward); lean act and lean idle (the crossing leg further in front: the
+crossed ankles no longer meet); juggle (the last ball lobbed into the pouch on a lower, flatter arc from further out:
+it went 44 mm into the chest; now clear). Small fix bundled: the animals hide from a calm Stranger too.
+
+Result (from the hip idle, friendly; cheeky checked for bow, flower, spin, who-me, peek, juggle): **clean** (nothing
+over 15 mm): juggle, bow, jingle, flower, cartwheel, sneak, lounge, tilt, peek, who-me, shrug, knock, aside, duck,
+bored, and all the cheeky ones. Backflip and comeback didn't start on the review stage (no room / no reason), so they
+weren't re-run. **What is left, explained:**
+- spin: the crossed fists of the wind-up bring the gauntlet cuffs into each other for 2-3 frames (the cuffs are big:
+  section 12).
+- flip, maskoff: fingers behind the mask's rim reach the hood (up to 48 mm, 0.25 s in flip). The checker treats the
+  mask as solid (section 12); read by eye at the keeper's feel review.
+- marionette: a thumb brushes the thigh for 0.2 s at the very end (24 mm).
+- handstand: the lead knee brushes the puffed sleeve at the bottom of the hinge (16 mm, was 28); the salute flag is
+  one frame each way as the arms pass level (it is the hinge itself).
+- creep: the shush cuff against the doublet (59 mm, was 169); the arms are short for the chest (section 12). The
+  sneak's legs cross for a moment while walking (up to 53 mm, a few frames).
+- copy: the legs cross briefly while it copies Rooken's steps (55 mm, 0.7 s). Once a 209 mm foot jump at its end;
+  not seen again (copy follows Rooken live, so each run differs). Watch for it.
+- wallsit: the legs pass through each other for 0.2 s while climbing up (57 mm).
+- lean (act): folded arms bring the cuffs together (section 12: folded hands).
+- sulk: sitting down (0.2 s) a shin and forearm pass through a thigh.
+- spotlight: the far elbow 26-46 mm into the chest while presenting; tips brush the thigh in the bow to him.
+- cheese: the arm under the cloth meets the hood (hidden by the cloth); 2 frames of salute flag as the card comes
+  up (14.67 s); a 53 mm wrist jump at 0.52 s (as before).
+- hide: the crouch is too tight for its legs (shin into the other thigh, up to 71 mm) and a forearm rests 56-68 mm
+  into a thigh; mostly out of sight behind its cover, but a real fix means rebuilding the crouch.
+- fog: a 35 mm wrist jump at 6.38 s between strokes.
+- leaving the **hands-behind-back idle** still sweeps the gripping hand's fingertips through the back of the breeches
+  for 3-5 frames (up to about 100 mm in spin): its fingers point across its back and the hand slides out round the
+  hip. Tried and kept out: turning first, moving first, routing hands that rest on the body. From the other idles the
+  start is clean.
+
 **Rebuilt 2026-12-03, waiting for the keeper: juggling.** Built on a general **toss-and-catch system** (`jestToss` in
 creatures.js, beside the hand system), so later props use the same thing: a flower tossed to you, an apple, Rooken's
 helmet, a thing passed to another being. One clock drives hands and objects:
@@ -209,7 +264,7 @@ Numbers (all seven friendly idles plus three cheeky ones as starting poses): eve
 its planned path, no joint flips in the pattern, hardest hand move about 60 m/s² (a throw's drive), no clipping in the
 pattern, +0.04 ms per frame. Tools: R.check reports TOSS PATHS; R.strip(..., { balls: true | 'only', every: 1, camH,
 lookY }) draws the balls' trails; check/sheet/strip take { idle } to start from a given idle pose.
-Known, shared with every act (for the full review): leaving some idles clips for about 0.05-0.1 s as the arms come
+Known, shared with every act (fixed in the full review except from hands-behind-back, see above): leaving some idles clips for about 0.05-0.1 s as the arms come
 away. This happens with hands behind the back, two fists on the hips (cheeky), twirl, and the crossed-ankle lean (the
 shins). The fingertips swing into the breeches or the wrist flips. It's the same as bow and flower starting from
 those idles.
@@ -264,7 +319,7 @@ then the left foot slides out along the ground heel down; up again the same way 
 hand to its knee as it rises); shrug (shoulders really drawn up, neck sunk, elbows in, forearms out,
 palms up, head on one side), spotlight (the presenting gesture above, with the wrist roll)
 
-**Review against this book** (may be fine, may not; graded during the full review):
+**Review against this book** (graded in the full review of 2026-12-03 above; the feel is the keeper's):
 - trick, spin, bow, jingle, flower, marionette, copy,
 - wallsit, lean, tilt, who-me,
   comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile

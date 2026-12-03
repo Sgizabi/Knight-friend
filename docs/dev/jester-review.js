@@ -7,6 +7,7 @@
 //   const R = await import('./dev/jester-review.js?v=' + Date.now());
 //   R.check('peek')                       -> text: clipping, ground, feet, hand aims, pops (worst first)
 //   R.checkAll()                          -> every act, a line or two each
+//   R.props('juggle')                     -> the things it throws, against its body (the hands holding them left out)
 //   R.sheet('peek', [.3, 1.0, 2.0])       -> a picture over the page: at each time front, three-quarter, both hands, head
 //   R.strip('cartwheel', 0, 3.6, 10)      -> a picture: frames across the act, and a last frame with motion trails
 //   R.hide()                              -> take the picture away
@@ -286,4 +287,20 @@ export function contacts(name, o = {}) {
   return `${name}: ${f2(t)} s${a.cw ? `, ${a.cw.n} cartwheel(s), contacts ${a.cw.cs.map(c => c.k + '@' + f2(c.th0) + '-' + f2(c.th1)).join(' ')}` : ''}\n` +
     `HAND OFF ITS MARK (${out.hand.length} frames): ${top(out.hand)}\nFOOT OFF ITS SPOT (${out.foot.length} frames): ${top(out.foot)}\nUNDER THE GROUND: ${top(out.under)}\nPALM TILTED OFF FLAT (rad): ${out.flat.sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => f2(x[0]) + ' ' + x[2] + ' at ' + f2(x[1]) + ' s (' + f2(x[3]) + ')').join('; ')}` +
     (a.cw ? '\nSHORT OF REACH before letting go (mm): ' + a.cw.cs.map(c => c.k + ' ' + Math.round(c.over * 1000)).join(', ') : '');
+}
+
+// ---- props: the things it throws (the toss system's objects) against its body, every frame of an act; the hands and
+// gloves that hold them are left out (a ball in the palm is meant to touch it). props('juggle') -> text
+export function props(name, o = {}) {
+  stage(o); const J = jest().J, SC = J.SC, a = begin(name); if (!a) return `${name}: did not start`;
+  const vols = () => J.vol.filter(x => shown(x.o) && !x.grp.startsWith('arm')), w = v(), q = v(), worst = new Map(); let t = 0;
+  while (running(a) && t < (o.max ?? 30)) {
+    if (J.toss) J.toss.S.objs.forEach((x, i) => { if (!shown(x.mesh)) return; x.mesh.getWorldPosition(w);
+      const r = (x.r ?? .045) * .9, c0 = w.clone();   // (its surface: the middle and six points round it, a little inside its skin)
+      for (const vl of vols()) { let dd = 0; for (const o of [[0, 0, 0], [r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]]) { const d = depth(vl, w.copy(c0).add(v(...o)), q) * SC; if (d > dd) dd = d; }
+        if (dd > .005) { const k = `ball ${i + 1} into ${vl.n}`, c = worst.get(k) || { d: 0, at: 0, n: 0 }; c.n++; if (dd > c.d) { c.d = dd; c.at = t; } worst.set(k, c); } } });
+    frame(); t += DT;
+  }
+  const L = [...worst.entries()].sort((x, y) => y[1].d - x[1].d);
+  return `${name} props: ` + (L.length ? L.slice(0, 6).map(([k, c]) => `${mm(c.d)} ${k} at ${f2(c.at)} s (${c.n} frames)`).join('; ') : 'clear (ball middles never inside the body)');
 }
