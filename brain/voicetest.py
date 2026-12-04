@@ -163,6 +163,7 @@ def show(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["groq", "gemini"])
+    ap.add_argument("--out", default="jester-voice-test.md", help="file name in docs/dev (a new name for each round)")
     args = ap.parse_args()
     cols = {}
     gk, mk = key("GROQ_API_KEY"), key("GEMINI_API_KEY")
@@ -175,7 +176,7 @@ def main():
         cols["gemini"] = run(gemini, "gemini")
     if not cols:
         sys.exit("No keys found (GROQ_API_KEY / GEMINI_API_KEY in the environment or .env).")
-    path = ROOT / "docs" / "dev" / "jester-voice-test.md"
+    path = ROOT / "docs" / "dev" / args.out
     old = {}
     if path.exists() and args.only:                       # keep the other side from an earlier run
         try:
