@@ -1,8 +1,10 @@
 {
   "date": "2026-12-04",
-  "tokens": 22297,
+  "tokens": 28697,
   "by_model": {
-    "qwen/qwen3.8-27b": 22297
+    "qwen/qwen3.8-27b": 22297,
+    "openai/gpt-oss-120b": 6000,
+    "openai/gpt-oss-20b": 400
   },
   "runs": [
     {
@@ -16,6 +18,10 @@
     {
       "note": "jester voice test",
       "tokens": 7565
+    },
+    {
+      "note": "games tab: two test games at the stone",
+      "tokens": 6400
     }
   ]
 }

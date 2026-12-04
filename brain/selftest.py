@@ -659,4 +659,76 @@ _gb._gemini_post = _g429                                                  # its 
 assert minds.arrive(_gb, _jm, Path(tempfile.mkdtemp()), "dusk") and _gb.gemini_off and not _gb.gemini_ok()
 assert not FakeBrain().gemini_ok() or os.environ.get("GEMINI_API_KEY")   # no key, no Gemini
 assert "GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}" in (Path(__file__).resolve().parent.parent / ".github/workflows/wake.yml").read_text(encoding="utf-8")
+# the game stone (games.py): his choice first, world limits before it; one table; turns kept; the end goes to him as a visit
+import games  # noqa: E402
+_now = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
+_awake = {"status": {"awake": True, "since": _now.isoformat(), "place": "desk", "action": "write", "note": "writing"},
+          "needs": {"rest": 70, "warmth": 60, "inspiration": 50, "spirit": 60}, "plan": {"mood": "content"}, "creatures": {"current": []}}
+assert games.world_says_no(_awake) is None
+assert games.world_says_no({**_awake, "status": {}, "plan": {"start": _now.isoformat(), "steps": [{"action": "sleep", "minutes": 60}]}}) == "asleep"
+assert games.world_says_no({**_awake, "creatures": {"current": [{"start": (_now + __import__("datetime").timedelta(minutes=10)).isoformat(),
+                                                                "end": (_now + __import__("datetime").timedelta(minutes=40)).isoformat()}]}}) == "being"
+assert games.world_says_no({**_awake, "needs": {"rest": 5}}) == "spent"
+assert .25 <= games.strength({**_awake, "needs": {"rest": 0}, "plan": {"mood": "sleepy"}}, "tictactoe") < games.strength(_awake, "tictactoe") <= .97
+_said, _recorded = [], []
+def _speak(system, prompt, tokens, json_mode):
+    _said.append((prompt.split("\n")[0], json_mode))
+    return '{"play": true, "line": "Go on then."}' if json_mode else "Nice one."
+_clock = [1000.0]
+_tb = games.Table(speak=_speak, record=_recorded.append, clock=lambda: _clock[0])
+_tb.context(_awake, {"name": "Rooken"})
+_ok, _ = _tb.invite("me", "Ada", "tictactoe", _awake, {"name": "Rooken"})
+assert _ok and not _tb.invite("you", "", "tictactoe", _awake, {})[0]                # one game at a time
+import time as _time  # noqa: E402
+for _ in range(50):
+    if _tb.view("me")["table"]["status"] != "asking":
+        break
+    _time.sleep(.02)
+_v = _tb.view("me")
+assert _v["me"] == "player" and _tb.view("you")["me"] == "watcher" and _v["table"]["status"] == "playing", _v
+assert _v["table"]["lines"][0]["text"] == "Go on then." and _said[0] == ("TASK: a visitor asks you to play", True)
+_first = _v["table"]["first"]
+_seq = [("visitor", 4), ("rooken", 0), ("visitor", 2), ("rooken", 6), ("visitor", 3), ("rooken", 5), ("visitor", 1), ("rooken", 7), ("visitor", 8)]
+if _first == "rooken":
+    _seq = [(("rooken" if s == "visitor" else "visitor"), m) for s, m in _seq]
+assert not _tb.move("you", 0, _seq[0][1], _seq[0][0])                             # only the player's screen moves
+assert not _tb.move("me", 0, _seq[0][1], "rooken" if _seq[0][0] == "visitor" else "visitor")   # not his turn
+for _i, (_side, _m) in enumerate(_seq):
+    _clock[0] += 10
+    assert _tb.move("me", _i, _m, _side, end="draw" if _i == 8 else None), (_i, _side, _m)
+assert not _tb.move("me", 9, 0, "rooken")                                          # over
+for _ in range(50):
+    if _recorded and not _tb.view("me")["table"]["speaking"]:
+        break
+    _time.sleep(.02)
+assert _recorded and games.visit_item(_recorded[0]) == "tictactoe:drew:Ada:9", _recorded
+assert visitors.valid("game", "tictactoe:drew:Ada:9") and visitors.valid("game", "tictactoe:won:-:5")
+assert not visitors.valid("game", "tictactoe:drew:Ada9:9") and not visitors.valid("game", "chess:won:-:3") and not visitors.valid("game", "-")
+assert visitors.parse_title("Visit · game · tictactoe:left:-:4") == ("game", "tictactoe:left:-:4")
+assert "game" in visitors.KINDS and visitors.DAILY_CAPS["game"] >= 20
+_clock[0] += games.LINGER["over"] + 1
+assert _tb.view("me")["table"] is None                                             # the stone is free again
+_tb2 = games.Table(speak=lambda *a: '{"play": true, "line": ""}', record=_recorded.append, clock=lambda: _clock[0])
+assert _tb2.invite("me", "", "tictactoe", _awake, {})[0]
+for _ in range(50):
+    if _tb2.view("me")["table"]["status"] == "playing":
+        break
+    _time.sleep(.02)
+_t2 = _tb2.view("me")["table"]
+assert _tb2.move("me", 0, 4, _t2["first"])
+_tb2.leave("me")                                                                  # left mid-game: over, and he hears of it
+for _ in range(50):
+    if len(_recorded) > 1:
+        break
+    _time.sleep(.02)
+assert _tb2.view("me")["table"]["result"] == "left" and games.visit_item(_recorded[-1]) == "tictactoe:left:-:1"
+_tb3 = games.Table(speak=lambda *a: None, clock=lambda: _clock[0])                 # no answer to be had: no game, no guess
+assert _tb3.invite("me", "", "tictactoe", _awake, {})[0]
+for _ in range(50):
+    if _tb3.view("me")["table"]["status"] != "asking":
+        break
+    _time.sleep(.02)
+assert _tb3.view("me")["table"]["status"] == "declined" and _tb3.view("me")["table"]["reason"] == "quiet"
+assert games.clean_line("(quiet)") == "" and games.clean_line('"Well played — truly."') == "Well played, truly."
+assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 print("all checks passed")

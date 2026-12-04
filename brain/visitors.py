@@ -23,6 +23,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import games
+
 ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent))
 WORLD = ROOT / "world"
 DECK = json.loads((Path(__file__).parent / "question_deck.json").read_text(encoding="utf-8"))
@@ -39,10 +41,10 @@ GIFTS = {
     "book:tools": ("a book about old tools", "📙 A book about old tools"),
     "book:birds": ("a book about birds", "📕 A book about birds"),
 }
-KINDS = ["knock", "gift", "candle", "question", "answer", "help"]
-DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60}   # per day, all visitors
+KINDS = ["knock", "gift", "candle", "question", "answer", "help", "game"]
+DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60, "game": 40}   # per day, all visitors
 GIFT_EACH = 3                                                           # of any one gift, per day
-TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help) · (.*)$")
+TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help|game) · (.*)$")
 # Helping drive off a hostile being (DESIGN.md section 8): each visitor counts once per being, and
 # the "driving it off" meter is full at HELP_FULL different helpers. A visitor is an anonymous tag
 # kept in a cookie by the home page, so a reload is the same visitor (no accounts: a private
@@ -391,6 +393,8 @@ def valid(kind, item, world=WORLD, at=None):
         return bool(a) and help_open(a, at or _now())
     if kind in ("knock", "candle"):
         return item in ("", "-")
+    if kind == "game":                     # a game finished at the stone (games.visit_item)
+        return games.parse_item(item) is not None
     if kind == "gift":
         return item in GIFTS
     if kind == "question":
@@ -508,6 +512,10 @@ def check():
         verdict, _ = letterbox.screen(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), "a visitor", parse_answer(item)[2])
         if verdict is False:
             sys.exit("the checker held this answer back")   # the reason isn't logged: the run is public
+    if kind == "game" and games.parse_item(item)["name"] and os.environ.get("GROQ_API_KEY"):
+        from llm import Brain
+        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), games.parse_item(item)["name"]) is False:
+            sys.exit("the checker held this name back")
     if kind == "help" and parse_help(item)[2] and os.environ.get("GROQ_API_KEY"):
         from llm import Brain
         if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), parse_help(item)[2]) is False:

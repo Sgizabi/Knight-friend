@@ -1839,7 +1839,14 @@ class Knight:
         self.memory["questions_waiting"] = waiting[3:][-6:]   # the rest, for another wake-up
         self.read_answers(by_kind["answer"])
 
-        if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards):
+        played = [g for g in (visits.games.parse_item(e["item"]) for e in by_kind["game"]) if g]
+        if played:                                       # games at the stone: kept as a tally, his to look back on
+            tally = self.memory.setdefault("games", {})
+            for g in played:
+                row = tally.setdefault(g["game"], {"played": 0, "won": 0, "lost": 0, "drew": 0, "left": 0})
+                row["played"] += 1
+                row[g["result"]] = row.get(g["result"], 0) + 1
+        if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played):
             return
         news = ["Since you last looked, people came by the gate (visitors who look in on you from "
                 "outside; they never come in):"]
@@ -1855,6 +1862,12 @@ class Knight:
             n = len(by_kind["candle"])
             news.append(f"- {'A candle was' if n == 1 else f'{n} candles were'} lit in your window from outside "
                         "while it was dark.")
+        if played:
+            how = {"won": "you won", "lost": "they won", "drew": "a draw", "left": "they left before the end"}
+            news.append("- Games at the game stone on your low south wall (you sat on your side, they stood "
+                        "on the road): " + "; ".join(
+                            f"{visits.games.GAMES[g['game']]['name']} with {g['name'] or 'a visitor'}, {how[g['result']]}"
+                            for g in played) + ".")
         if self.question_cards:
             news.append("- Question cards left at the gate (visitors pick them from a deck; the words are "
                         "the deck's, not theirs):\n" + "\n".join(
@@ -1866,7 +1879,8 @@ class Knight:
         logs = sum(1 for e in by_kind["gift"] if e["item"] == "log")
         books = sum(1 for e in by_kind["gift"] if e["item"].startswith("book:"))
         others = len(by_kind["gift"]) - logs - books
-        lift = len(by_kind["knock"]) + 1.5 * len(by_kind["candle"]) + 2 * others + len(by_kind["question"])
+        lift = (len(by_kind["knock"]) + 1.5 * len(by_kind["candle"]) + 2 * others + len(by_kind["question"])
+                + min(8, 2 * len(played)))
         life.change(self.needs, {"warmth": min(18, 6 * logs), "inspiration": min(12, 4 * books),
                                  "spirit": min(12, lift)}, self.keep)
         kept = [{"item": e["item"], "time": e["time"]} for e in by_kind["gift"] if e["item"] != "log"]

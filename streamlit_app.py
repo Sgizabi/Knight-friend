@@ -8,6 +8,7 @@ import os
 import sys
 import time
 import urllib.request
+import uuid
 from html import escape
 from pathlib import Path
 
@@ -23,6 +24,7 @@ st.markdown("""
   @import url('https://fonts.googleapis.com/css2?family=VT323&family=EB+Garamond:ital@0;1&display=swap');
   :root { color-scheme: dark; }
   html, body, [class*="st-"] { font-family: 'EB Garamond', Georgia, serif; }
+  [data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }   /* (the expanders' arrows are a font too) */
   h1, h2, h3, .stTabs [data-baseweb="tab"] { font-family: 'VT323', monospace !important; letter-spacing: .03em; }
   .stTabs [data-baseweb="tab"] { font-size: 1.25rem; }
   .entry { border: 1px solid #3a2f27; background: #1c1714; border-radius: 10px; padding: 14px 18px; margin: 0 0 12px; }
@@ -148,7 +150,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "letterbox", "visitors")
+BRAIN_MODULES = ("llm", "games", "letterbox", "visitors")
 
 
 def fresh_brain():
@@ -169,6 +171,7 @@ def fresh_brain():
 
 
 fresh_brain()
+import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
 
@@ -201,8 +204,8 @@ PER_VISIT = {"knock": 1, "gift": 2, "candle": 1, "question": 1, "answer": 3, "he
 def secret(key):
     try:
         return str(st.secrets[key]).strip()
-    except Exception:
-        return ""
+    except Exception:            # (a local test run can hand one in as KNIGHT_APP_<NAME>; the live app never does)
+        return os.environ.get(f"KNIGHT_APP_{key.upper()}", "").strip()
 
 
 def keeper_day_start():
@@ -252,14 +255,15 @@ def visit_counts(found):
             "updated": now.replace(microsecond=0).isoformat()}
 
 
-def send_visit(kind, item="-"):
-    """Press the Visit workflow's button; its run checks the visit and records it."""
+def send_visit(kind, item="-", token=None):
+    """Press the Visit workflow's button; its run checks the visit and records it.
+    (token: the gate key, handed in when this runs outside a page run, as a finished game does.)"""
     body = json.dumps({"ref": META.get("branch", "main"), "inputs": {"kind": kind, "item": item}}).encode("utf-8")
     request = urllib.request.Request(
         f"https://api.github.com/repos/{META['repo']}/actions/workflows/visit.yml/dispatches",
         data=body, method="POST",
         headers={"Accept": "application/vnd.github+json", "Content-Type": "application/json",
-                 "Authorization": f"Bearer {secret('github_token')}",
+                 "Authorization": f"Bearer {token or secret('github_token')}",
                  "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "knight-keep-home/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
@@ -279,7 +283,7 @@ svgs = {g["file"]: read_text(f"docs/{g['file']}") or "" for g in keep_state.get(
 keep_page = (APP / "docs" / "keep.html").read_text(encoding="utf-8")
 # In the browser the keep re-reads its state from the website (GitHub Pages) every minute.
 payload = json.dumps({"state": keep_state, "svgs": svgs,
-                      "asset_base": PAGES or (f"{RAW}/docs/" if RAW else None)})
+                      "asset_base": os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)})   # (KEEP_ASSET_BASE: local tests)
 st.iframe(keep_page.replace("__DATA__", payload.replace("</", "<\\/")), height=600)
 
 
@@ -309,7 +313,7 @@ links = f" · <a href='{pages_url}keep.html' target='_blank'>open it full screen
 st.markdown(f"<p class='muted' style='text-align:center'>{escape(fresh)} · Click the keep to use the "
             f"keyboard{links}</p>", unsafe_allow_html=True)
 
-tabs = st.tabs(["Diary", "Visit", "Gallery", "Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"])
+tabs = st.tabs(["Diary", "Visit", "Games", "Gallery", "Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"])
 
 # ------------------------------------------------------------------ diary
 with tabs[0]:
@@ -320,6 +324,136 @@ with tabs[0]:
             f"<div class='entry'><div class='when'>{escape(when(entry['time']))} · "
             f"{escape(entry.get('label') or entry.get('activity', ''))} · <span class='mood'>{escape(entry.get('mood', ''))}"
             f"</span></div>{escape(entry['text'])}</div>", unsafe_allow_html=True)
+
+
+# ------------------------------------------------------------------ games: the game stone (brain/games.py, docs/games.js)
+# One stone for everyone on this page: whoever is here sees the game in the keep above. The table lives in
+# this app's memory; the Games tab hands it to the keep every two seconds through a tiny bridge on the page
+# (window.__gameBridge), and the keep hands back the moves.
+GAME_BRIDGE_JS = """
+export default function (component) {
+  const { data, setTriggerValue } = component;
+  const before = window.__gameBridge;
+  window.__gameBridge = { v: ((before && before.v) || 0) + 1, data, send: m => setTriggerValue('act', Object.assign({}, m, { at: Date.now() + Math.random() })) };
+}
+"""
+SOON = "nine men's morris, draughts, fox and geese, knucklebones, chess and hnefatafl"
+
+
+@st.cache_resource(show_spinner=False)
+def game_bridge():
+    return st.components.v2.component("game_stone_bridge", js=GAME_BRIDGE_JS)
+
+
+@st.cache_resource(show_spinner=False)
+def game_stone():
+    """The one game stone, shared by everyone on this page. His lines come from his own model with
+    a daily allowance of their own (games.GAMES_BUDGET); a finished game goes to him as a visit."""
+    allowance, key, token = games.Allowance(), secret("groq_api_key"), secret("github_token")
+
+    def speak(system, prompt, max_tokens, json_mode):
+        job = allowance.pick() if key else None
+        if not job:
+            return None
+        from llm import Brain
+        brain = Brain(key, world=ROOT / "world", remember=False)
+        try:
+            return brain.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+                              max_tokens=max_tokens, model=job, json_mode=json_mode, effort="low", temperature=.9)
+        except Exception as err:     # never the prompt in the logs
+            print(f"[games] no words this time: {type(err).__name__}", file=sys.stderr)
+            return None
+        finally:
+            allowance.spend(job, brain.tokens_used)
+            print(f"[games] {job}: {brain.tokens_used} tokens (today {allowance.used[job]})", file=sys.stderr)
+
+    def record(snapshot):
+        item = games.visit_item(snapshot)
+        if not (token and META.get("repo")):
+            print(f"[games] a game ended (no gate key here, so not sent): {item}", file=sys.stderr)
+            return
+        if not send_visit("game", item, token=token):
+            print("[games] a finished game could not be sent", file=sys.stderr)
+
+    return games.Table(speak=speak, record=record)
+
+
+@st.fragment(run_every=2)   # the table, every two seconds (just this part reruns; the keep above stays)
+def games_tab():
+    state = st.session_state
+    sid = state.setdefault("game_sid", uuid.uuid4().hex)
+    stone = game_stone()
+    now_state = read_json("docs/data/state.json", {}) or keep_state
+    memory = read_json("world/memory.json", {}) or {}
+    stone.context(now_state, identity)
+    stone.seen(sid)
+
+    def ask(name, game):
+        ok, said = stone.invite(sid, name, game, now_state, identity, memory.get("games"))
+        state.game_note = said
+        return ok
+
+    result = game_bridge()(data=stone.view(sid), key="game_bridge", on_act_change=lambda: None)
+    act = getattr(result, "act", None)
+    if isinstance(act, dict) and act.get("at") != state.get("game_last_act"):
+        state.game_last_act = act.get("at")
+        kind = act.get("kind")
+        if kind == "move":
+            stone.move(sid, act.get("n"), act.get("move"), act.get("side"), str(act.get("moment") or "")[:20],
+                       str(act.get("board") or "")[:900], act.get("end"))
+        elif kind == "seated":
+            stone.start_line(sid)
+        elif kind == "leave":
+            stone.leave(sid)
+        elif kind == "again" and state.get("game_choice"):
+            ask(*state.game_choice)
+    view = stone.view(sid)
+    table, me = view["table"], view["me"]
+    knight = identity.get("name") or "The knight"
+
+    st.markdown(f"{escape(knight)} plays visitors over the courtyard's low south wall, on a flat stone he "
+                "keeps there. You stay on the road side; the board comes up over the keep above, and "
+                "everyone here can watch. Whether he plays is up to him.")
+    if table and me == "player":
+        if table["status"] == "asking":
+            st.info("You've called over the wall. He's thinking about it…")
+        elif table["status"] == "playing":
+            st.success("You're at the stone. Play on the board over the keep above.")
+        elif table["status"] == "declined":
+            st.info("Not this time. You can ask again later, or for a different game.")
+        else:
+            st.info("The game is over. The board above has the end of it.")
+    elif table:
+        who = escape(table.get("name") or "A visitor")
+        game_name = games.GAMES[table["game"]]["name"]
+        st.info(f"{who} is at the stone ({game_name}). Watch it in the keep above (the ♟ button there); "
+                "the stone is free again when they're done.")
+    else:
+        c1, c2 = st.columns([3, 2])
+        game = c1.radio("Game", list(games.GAMES), format_func=lambda g: games.GAMES[g]["name"].capitalize(),
+                        horizontal=True, key="game_pick")
+        who = c2.text_input("A name to be remembered by (optional)", key="game_name", max_chars=16,
+                            placeholder="letters only", help=f"{knight} may say it, and hear of the game later.")
+        if st.button("♟ Call him over to play", key="game_ask"):
+            who = (who or "").strip()
+            if who and not games.NAME.fullmatch(who):
+                st.warning("Names are letters only, 2 to 16 of them. Or leave it blank.")
+            elif who and name_ok(who) is False:
+                st.warning("That name can't be used. Try another, or leave it blank.")
+            else:
+                state.game_choice = (who, game)
+                ask(who, game)
+                st.rerun(scope="fragment")
+        if state.get("game_note"):
+            st.caption(state.game_note)
+    if state.get("game_note") and table and me == "player" and table["status"] == "declined":
+        state.game_note = ""
+    st.markdown("#### The rules")
+    for gid, g in games.GAMES.items():
+        with st.expander(g["name"].capitalize()):
+            st.markdown(games.RULES[gid])
+    st.caption(f"Coming to the stone later: {SOON}.")
+
 
 # ------------------------------------------------------------------ visit
 def react_in_keep(kind, item="-"):
@@ -529,7 +663,7 @@ def visit_tab():
         return
     start = keeper_day_start().isoformat()
     today = [r for r in (found or []) if r["time"] >= start]
-    if len([r for r in today if r["kind"] != "help"]) >= VISITS_PER_DAY:
+    if len([r for r in today if r["kind"] not in ("help", "game")]) >= VISITS_PER_DAY:
         st.info(f"The gate is quiet for today: {escape(name)} has had a lot of visitors. Come back tomorrow!")
         return
     of_kind = lambda kind: sum(1 for r in today if r["kind"] == kind)
@@ -606,11 +740,14 @@ def visit_tab():
                     f"{escape(a['question'])}</div>{escape(a['answer'])}</div>", unsafe_allow_html=True)
 
 
+with tabs[2]:
+    games_tab()
+
 with tabs[1]:
     visit_tab()
 
 # ------------------------------------------------------------------ gallery
-with tabs[2]:
+with tabs[3]:
     if not gallery:
         st.markdown("<p class='muted'>Nothing on the walls yet.</p>", unsafe_allow_html=True)
     else:
@@ -625,7 +762,7 @@ with tabs[2]:
         st.markdown(f"<div class='gal'>{''.join(cells)}</div>", unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ workshop
-with tabs[3]:
+with tabs[4]:
     projects = sorted(memory.get("projects") or [], key=lambda p: p.get("updated", ""), reverse=True)
     if not projects:
         st.markdown("<p class='muted'>The workbench is bare.</p>", unsafe_allow_html=True)
@@ -645,7 +782,7 @@ with tabs[3]:
             st.markdown(f"[Open it on the knight's own website]({pages_url}workshop/{chosen['slug']}.html)")
 
 # ------------------------------------------------------------------ writings
-with tabs[4]:
+with tabs[5]:
     if not writings:
         st.markdown("<p class='muted'>No writings yet.</p>", unsafe_allow_html=True)
     for w in reversed(writings[-20:]):
@@ -654,7 +791,7 @@ with tabs[4]:
                     f"<pre>{escape(w['text'])}</pre></div>", unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ mind
-with tabs[5]:
+with tabs[6]:
     if identity.get("self_description"):
         st.markdown(f"### In its own words\n> {identity['self_description']}")
     sheet, added = identity.get("sheet") or {}, identity.get("added") or {}
@@ -735,7 +872,7 @@ with tabs[5]:
 # ------------------------------------------------------------------ bestiary
 SEEING_STEPS = ("anyone", "unsettled", "wary", "seeing", "beyond")
 
-with tabs[6]:
+with tabs[7]:
     name = identity.get("name") or "The knight"
     kinds = bestiary.get("kinds") or {}
     step = int(bestiary.get("step", 0) or 0)
@@ -859,7 +996,7 @@ def letter_form(settings):
         st.error("The mailbox couldn't post your letter just now. Please try again later.")
 
 
-with tabs[7]:
+with tabs[8]:
     st.markdown("Friends of the keeper can leave Rooken a letter here. It reads new letters when it "
                 "next wakes and may write back, or may not: it's a knight, not a chatbot. Letters "
                 "and replies are public, like everything here.")
@@ -888,7 +1025,7 @@ with tabs[7]:
                    f"(https://github.com/{META['repo']}/edit/{META.get('branch', 'main')}/world/letters.md)")
 
 # ------------------------------------------------------------------ about
-with tabs[8]:
+with tabs[9]:
     name = identity.get("name") or "the knight"
     epithet = identity.get("epithet") or ""
     keep_link = f"{pages_url}keep.html" if pages_url else ""

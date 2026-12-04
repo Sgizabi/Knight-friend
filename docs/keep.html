@@ -59,6 +59,33 @@
   #updown button { width:46px; height:46px; font-size:18px; color:var(--ink); background:rgba(20,16,14,.45); border:1px solid var(--line); border-radius:10px; touch-action:none; }
   body.touch #stick { display:block; } body.touch #updown { display:flex; }
   @media (max-width:640px) { #placesMenu { top:auto; bottom:196px; } }
+  /* the game stone (games.js): a parchment board over the keep, and a chip for those who might watch */
+  #gamePanel { position:fixed; right:12px; top:52px; width:clamp(250px, 32vw, 350px); max-height:calc(100% - 64px); overflow:auto;
+               display:none; flex-direction:column; gap:4px; padding:10px 12px 10px; z-index:7; color:#3b2a1a; border-radius:6px;
+               background:radial-gradient(ellipse at 50% 40%, #f3e7cb 55%, #e2cfa6 100%); border:1px solid #9c8358;
+               box-shadow:0 6px 22px rgba(0,0,0,.55), inset 0 0 26px rgba(120,86,40,.28); }
+  #gamePanel.on { display:flex; }
+  #gamePanel b { font-weight:normal; font-size:24px; line-height:1; }
+  #gamePanel .gp-who { font-size:17px; color:#6b5434; }
+  #gpBoard { width:100%; aspect-ratio:1; display:block; cursor:default; touch-action:manipulation; }
+  #gpBoard.mine { cursor:pointer; }
+  #gpStatus { font-size:20px; text-align:center; min-height:22px; }
+  #gpSaid { font-size:18px; font-style:italic; color:#5a3d22; min-height:0; text-align:center; }
+  #gpSaid:not(:empty)::before { content:'Rooken: '; font-style:normal; color:#8a6a40; }
+  #gamePanel .gp-btns { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  #gamePanel button { font:inherit; font-size:17px; color:#3b2a1a; background:rgba(255,248,230,.55); border:1px solid #9c8358;
+                      border-radius:99px; padding:0 11px; cursor:pointer; }
+  #gamePanel button:hover { background:#fff6de; }
+  #gpRulesText { display:none; font-size:17px; line-height:1.2; border-top:1px dashed #9c8358; padding-top:5px; }
+  #gpRulesText.on { display:block; }
+  #gpRulesText p { margin:2px 0; }
+  #gameChip { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); display:none; padding:3px 14px; font-size:19px;
+              z-index:6; cursor:pointer; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
+  #gameChip:hover { border-color:#b8742c; color:#ffd27a; }
+  @media (max-width:620px) {
+    #gamePanel { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:62%; padding:6px 10px; }
+    #gpBoard { width:min(62vw, 230px); align-self:center; }
+  }
   #toast { position:fixed; top:52px; right:10px; color:var(--ember); font-size:17px; opacity:0; transition:opacity .4s; pointer-events:none; }
   @media (max-width: 560px) {
     #who { transform:scale(.85); transform-origin:top left; }
@@ -95,6 +122,15 @@
 <div id="crosshair"></div>
 <div id="card" class="panel"></div>
 <div class="bubble" id="bubble"></div>
+<div id="gamePanel" aria-live="polite">
+  <div><b id="gpTitle"></b> <span class="gp-who" id="gpWho"></span></div>
+  <canvas id="gpBoard" width="600" height="600" aria-label="The game board"></canvas>
+  <div id="gpStatus"></div>
+  <div id="gpSaid"></div>
+  <div class="gp-btns"><button id="gpRules">Rules</button><button id="gpAgain">Ask for another game</button><button id="gpLeave"></button></div>
+  <div id="gpRulesText"></div>
+</div>
+<div id="gameChip" class="panel" role="button" tabindex="0"></div>
 <div id="caption" class="panel"></div>
 <script id="knight-data" type="application/json">__DATA__</script>
 <script type="module">
@@ -244,6 +280,7 @@ function info(group, size, pos, title, sub) {
 // The keep (rebuilt whenever the knight repairs something or makes something new)
 // =====================================================================================
 const WALL_H = .45;
+const GAME_X = -7.3, GAME_Z = 3.3, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.97;   // the game stone (south wall) and his seat
 function wallRun(axis, fixed, from, to, rowsAt, opening, seed) {
   const r = rand(seed);
   let a = from, col = 0;
@@ -313,7 +350,14 @@ function buildWorld(st) {
   // courtyard: low outer walls, a dead tree, an old well
   wallRun('z', -17.2, -4.3, 4.3, c => 2 + Math.floor(hash(c, 2, 8) * 2), null, 61);
   wallRun('x', -4.3, -17.2, -5.6, c => 2 + Math.floor(hash(c, 4, 8) * 2), null, 67);
-  wallRun('x', 4.3, -17.2, -5.6, c => 1 + Math.floor(hash(c, 6, 8) * 2), null, 71);
+  wallRun('x', 4.3, -17.2, -5.6, (c, a) => Math.abs(a - GAME_X) < .75 ? 1 : 1 + Math.floor(hash(c, 6, 8) * 2), null, 71);
+  // the game stone: a flat capstone on a low stretch of the south wall, where he plays visitors over the
+  // wall (docs/games.js), and the upturned bucket he sits on
+  slab(box(1.0, GAME_TOP - WALL_H, .7), M.stoneL, [GAME_X, (WALL_H + GAME_TOP) / 2, 4.09], { jitter: .012, seed: 5 });
+  slab(cyl(.135, .17, GAME_SEAT - .02, 10), M.wood, [GAME_X, (GAME_SEAT - .02) / 2, GAME_Z], { jitter: .01 });
+  for (const y of [.07, GAME_SEAT - .1]) slab(cyl(.168 - y * .09, .172 - y * .09, .025, 12), M.iron, [GAME_X, y, GAME_Z]);
+  slab(box(.05, .012, .012), M.paper, [GAME_X + .41, GAME_TOP + .006, 4.33], { rot: [0, .5, 0] });             // a stub of chalk
+  info(g, [1.0, .5, .9], [GAME_X, GAME_TOP - .1, 4.05], 'The game stone', 'where the knight plays visitors over the wall (the Games tab)');
   slab(cyl(.16, .24, 2.4, 6), M.woodD, [-8.8, 1.2, -2.2], { jitter: .05 });
   for (const [ry, rz, l, y] of [[.3, .9, 1.1, 1.9], [2.4, -.8, .9, 2.2], [4.2, .7, .8, 1.5], [1.2, -1.0, .7, 2.5]])
     slab(cyl(.05, .09, l, 5), M.woodD, [-8.8 + Math.cos(ry) * l * .35, y + .3, -2.2 + Math.sin(ry) * l * .35], { rot: [0, ry, rz], jitter: .03 });
@@ -1587,6 +1631,7 @@ const SPOTS = {
   workbench: { p: [2.9, -2.7], yaw: PI, label: 'at the workbench' },
   bedroll:   { p: [-2.2, 2.7], yaw: PI / 2, label: 'on the bedroll' },
   courtyard: { p: [-7.4, 1.0], yaw: -PI / 2, label: 'in the courtyard' },
+  game:      { p: [GAME_X, GAME_Z], yaw: 0, seat: GAME_SEAT, label: 'at the game stone' },   // (playing a visitor over the wall)
   roadside:  { p: [-9.6, 3.5], yaw: 0, label: 'at the south wall, talking over it' },   // (to people stopped on the road outside)
   bout:      { p: [-8.95, 5.65], yaw: -PI / 2, label: 'outside the south wall, sparring' },   // (over the wall, on the grass by the road: a friendly bout)
   tower:     { p: [4.35, -2.6], yaw: PI / 2, label: 'atop the tower' },
@@ -1708,6 +1753,7 @@ function poseFor(action, spot, t, phase) {
     case 'gaze': return { hipsY: .95, grip: .35, joints: { torso: [-.04, 0, 0], head: [-.35 + Math.sin(t * .3) * .05, look * .6, 0],
       shL: [.15, 0, .08], shR: [.15, 0, -.08], elL: [-.6, 0, 0], elR: [-.6, 0, 0] } };
     case 'spar': return fencePose('R', boutNow, t);
+    case 'play': return gamePose(spot, t);
     case 'sleep': return { hipsY: .95, lie: true, grip: .25, joints: { torso: [-.02 * Math.sin(t * 1.2), 0, 0], head: [-.1, .5, 0],
       shL: [0, 0, .12], shR: [0, 0, -.12], elL: [-.3, 0, 0], elR: [-.3, 0, 0], knL: [.25, 0, 0], thL: [-.2, 0, 0] } };
     default: return { hipsY: .95, grip: .35, joints: { head: [.05 + Math.sin(t * .4) * .05, look, 0],
@@ -1848,6 +1894,7 @@ const DEMO_THOUGHTS = [["The fire's quiet tonight. Suits me.", "Somebody should 
 const DEMO_MOODS = ['proud', 'curious', 'content', 'delighted', 'frustrated', 'restless', 'wistful', 'absorbed', 'melancholy', 'sleepy', 'amused', 'lonely'];
 function current(now) {
   if (window.__force) return window.__force;   // for testing poses and paths
+  if (G.goal) return G.goal;                     // at the game stone with a visitor (docs/games.js)
   if (DEMO) {
     const step = Math.floor(now / 1000 / 16);
     const [place, action, emote, note] = DEMO_STEPS[step % DEMO_STEPS.length];
@@ -1922,7 +1969,7 @@ function demoState() {
 // =====================================================================================
 const NEED_LOOK = { rest: ['Rest', '#7aa0d8'], warmth: ['Warmth', '#f0a04b'], inspiration: ['Inspiration', '#b48ad8'], spirit: ['Spirit', '#7cc08a'] };
 const GLYPH = { music: '♪', exclaim: '!', question: '?', dots: '…', heart: '♥', zzz: 'z z', spark: '✦', cloud: '☁', sigh: '~', anger: '#' };
-const DOING = { sit: 'sitting', stand: 'standing', gaze: 'gazing out', read: 'reading', write: 'writing', draw: 'painting',
+const DOING = { play: 'playing', sit: 'sitting', stand: 'standing', gaze: 'gazing out', read: 'reading', write: 'writing', draw: 'painting',
                 work: 'working', pace: 'pacing', sleep: 'asleep', vigil: 'keeping vigil', walk: 'walking', spar: 'sparring' };
 function showState() {
   const id = state?.identity || {};
@@ -2109,6 +2156,7 @@ function setCam(mode, note) {
 }
 function updateCamera(dt) {
   if (grab.on) return grabCamera(dt);   // (a being holds the camera)
+  if (G.viewOn && camMode === 'follow') return gameCamera(dt);   // (watching a game at the stone, from the road side)
   if (snapCamera && camMode === 'follow') {   // jump straight to a good view of where it really is
     snapCamera = false;
     K.J.hips.getWorldPosition(hipsWorld);
@@ -2496,10 +2544,316 @@ function setSword(mode) {
 }
 setSword(false);
 
+// =====================================================================================
+// The game stone: a visitor plays him over the low south wall (rules and boards: docs/games.js; the
+// shared table: brain/games.py, reached through the home page's Games tab, which hands its news in
+// through window.parent.__gameBridge). The server keeps the moves; this page replays them, shows the
+// board, and acts him out: walking over, sitting on his bucket, thinking, reaching out to chalk his
+// mark, and taking the end. His moves are worked out on the player's screen; watchers see the same.
+// =====================================================================================
+const G = {
+  mod: null, loading: null, latest: null, bridgeV: -1, send: null,
+  me: 'free', watch: false, closed: '', table: null, game: null, tableId: null, goal: null,
+  moves: [], shown: 0, pos: null, pendingAt: 0,
+  anim: 'wait', reach: null, think: null, thinkFrom: 0, react: null,
+  said: new Set(), say: null, lastSaid: '',
+  grow: null, strike: null, hover: null, dirty: true,
+  seatedSent: false, playingSince: 0, viewOn: false, flyIn: false, offset: 0, board3d: null, heardAsk: '',
+};
+const GAME_LOOK = new THREE.Vector3(GAME_X, 1.0, 3.7), GAME_EYE = new THREE.Vector3(GAME_X + .6, 1.62, 6.5);   // (a visitor standing on the road)
+const GAME_SEAT_AT = new THREE.Vector3(GAME_X, 0, GAME_Z);
+const loadGames = () => G.loading ??= import(`${ASSETS || './'}games.js?v=${Date.now()}`)
+  .then(m => (G.mod = m)).catch(err => { G.loading = null; console.warn('games.js', err); });
+
+const gSide = who => (G.table?.first === 'rooken') === (who === 'rooken') ? 0 : 1;   // 0 = moves first
+const gWho = side => side === gSide('rooken') ? 'rooken' : 'visitor';
+const gTurn = () => gWho(G.moves.length % 2);
+const gSeated = () => !!G.goal && !path.length && pos.distanceTo(GAME_SEAT_AT) < .08;
+const gName = () => G.table?.name || (G.me === 'player' ? 'you' : 'a visitor');
+
+function gameUpdate(view) {          // the latest table from the home page (every couple of seconds)
+  if (!view) return;
+  G.latest = view;
+  if (view.table && !G.mod) { loadGames().then(() => G.mod && gameApply()); return; }
+  gameApply();
+}
+function gameApply() {
+  const v = G.latest; if (!v) return;
+  G.me = v.me || 'free';
+  const t = v.table;
+  if (!t) { gameClear(); return; }
+  const game = G.mod.GAMES[t.game];
+  if (!game) return;
+  if (t.id !== G.tableId) {                         // a new game at the stone
+    G.tableId = t.id; G.game = game; G.moves = (t.moves || []).slice(); G.shown = G.moves.length;
+    G.pos = G.mod.replay(game, G.moves); G.reach = G.think = G.react = G.strike = G.grow = null;
+    G.said = new Set((t.lines || []).map(l => l.id)); G.lastSaid = t.lines?.at(-1)?.text || '';
+    G.seatedSent = false; G.playingSince = 0; G.watch = G.me === 'player'; G.closed = ''; G.heardAsk = '';
+    if (G.board3d) scene.remove(G.board3d.group);
+    G.board3d = game.table(THREE);
+    G.board3d.group.position.set(GAME_X, GAME_TOP + .001, GAME_BOARD_Z);
+    scene.add(G.board3d.group);
+    $('gpTitle').textContent = game.name;
+    $('gpRulesText').innerHTML = `<p>${esc(game.rules.goal)}</p>` + game.rules.how.map(h => `<p>· ${esc(h)}</p>`).join('')
+      + `<p><i>${esc(game.rules.tip)}</i></p>`;
+  }
+  G.table = t;
+  // the moves: the server's list, unless ours is ahead with a move still on its way
+  const server = t.moves || [], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const agree = server.every((m, i) => i >= G.moves.length || same(m, G.moves[i]));
+  if (!agree || server.length >= G.moves.length || performance.now() - G.pendingAt > 15000) {
+    if (!agree || server.length < G.shown) { G.shown = Math.min(G.shown, server.length); G.reach = null; }
+    G.moves = server.slice();
+    G.pos = G.mod.replay(G.game, G.moves.slice(0, G.shown)); G.dirty = true;
+  }
+  for (const l of t.lines || []) if (!G.said.has(l.id)) {     // something he said
+    G.said.add(l.id); G.lastSaid = l.text; G.dirty = true;
+    G.say = { text: l.text, until: performance.now() + THREE.MathUtils.clamp(l.text.length * 95, 3800, 8500) };
+  }
+  if (t.status === 'asking' && G.heardAsk !== t.id) {   // a call over the wall: he looks up toward it
+    G.heardAsk = t.id; notice(new THREE.Vector3(GAME_X, 1.3, 5.0), '?', false, 5);
+  }
+  if (t.status === 'playing' && !G.playingSince) G.playingSince = performance.now();
+  const atStone = t.status === 'playing' || t.status === 'over';
+  G.goal = atStone ? { place: 'game', action: 'play', emote: 'dots', note: `${game.name} with ${t.name || 'a visitor'} over the wall` } : null;
+  gamePanel();
+}
+function gameClear() {
+  if (!G.table && !G.goal) return;
+  G.table = null; G.goal = null; G.tableId = null; G.reach = G.think = G.react = null; G.watch = false;
+  gamePanel();
+}
+
+function gameSend(msg) { try { G.send?.(msg); } catch (e) { console.warn('game send', e); } }
+
+// a move made on this screen (the visitor's click, or his move, worked out here when this is the player's screen)
+function gameMove(move, who) {
+  const before = G.mod.replay(G.game, G.moves), after = G.game.play(before, move);
+  const end = G.game.over(after), his = gSide('rooken');
+  const n = G.moves.length;
+  G.moves.push(move); G.pendingAt = performance.now();
+  gameSend({ kind: 'move', n, move, side: who, moment: G.game.moment(before, move, after), board: G.game.describe(after, his),
+             end: end ? (end.winner === null ? 'draw' : gWho(end.winner)) : null });
+}
+
+function gameReveal(i) {   // a move appears on the stone and the parchment
+  G.shown = i + 1; G.pos = G.mod.replay(G.game, G.moves.slice(0, G.shown));
+  G.grow = { cell: G.moves[i], t0: performance.now() }; G.dirty = true;
+}
+
+function gameFrame(t) {
+  if (G.board3d && !G.table && !G.goal && pos.distanceTo(GAME_SEAT_AT) > 1.5) { scene.remove(G.board3d.group); G.board3d = null; }   // he's gone: the stone is wiped
+  if (G.board3d && G.pos) G.board3d.sync(G.pos, performance.now());
+  const tb = G.table;
+  if (!tb || !G.game || !G.goal) { G.anim = 'wait'; return; }
+  const seated = gSeated();
+  if (!seated && G.playingSince && performance.now() - G.playingSince > 30000 && !path.length) { pos.copy(GAME_SEAT_AT); }   // (a page left in the background)
+  if (seated && G.me === 'player' && !G.seatedSent) { G.seatedSent = true; gameSend({ kind: 'seated' }); G.dirty = true; }
+  // moves appear in order: his when his hand reaches the stone, the visitor's at once
+  while (!G.reach && G.shown < G.moves.length) {
+    if (gWho(G.shown % 2) === 'rooken') { if (seated) G.reach = { i: G.shown, move: G.moves[G.shown], t0: t, dur: 1.35 }; break; }
+    gameReveal(G.shown);
+  }
+  if (G.reach) {
+    const p = (t - G.reach.t0) / G.reach.dur;
+    if (p >= .52 && G.shown === G.reach.i) gameReveal(G.reach.i);
+    if (p >= 1) G.reach = null;
+  }
+  const over = G.game.over(G.pos || G.game.start()) || tb.status === 'over';
+  // his move, worked out on the player's screen while he sits over it
+  if (G.me === 'player' && tb.status === 'playing' && seated && !over && gTurn() === 'rooken'
+      && !G.think && !G.reach && G.shown === G.moves.length) {
+    const r = G.game.think(G.pos, tb.strength ?? .7);
+    G.think = { until: t + r.ms / 1000, move: r.move };
+  }
+  if (G.think && t >= G.think.until) {
+    const m = G.think.move; G.think = null;
+    if (tb.status === 'playing' && gTurn() === 'rooken' && G.shown === G.moves.length) gameMove(m, 'rooken');
+  }
+  // how he sits
+  const prev = G.anim;
+  if (G.reach) G.anim = 'reach';
+  else if (over && G.shown === G.moves.length) {
+    const end = G.game.over(G.pos);
+    G.anim = tb.result === 'left' ? 'road' : end ? (end.winner === null ? 'shrug' : gWho(end.winner) === 'rooken' ? 'pleased' : 'beaten') : 'wait';
+    if (end?.line && G.strike === null) G.strike = performance.now();
+  } else G.anim = !seated ? 'wait' : gTurn() === 'rooken' && !over ? 'think' : 'wait';
+  if (G.anim !== prev) { G.animT0 = t; if (G.anim === 'think') G.thinkFrom = t; G.dirty = true; }
+  if (G.dirty || G.grow || (G.strike && performance.now() - G.strike < 900)) gamePanelDraw();
+}
+
+// ------------------------------------------------------------------ his body at the stone
+const _gv = new THREE.Vector3();
+function gameRootLocal(world) { K.root.updateMatrixWorld(true); return K.root.worldToLocal(world.clone()); }
+function gamePose(spot, t) {
+  const seat = spot.seat ?? GAME_SEAT, D = GAME_BOARD_Z - GAME_Z, top = GAME_TOP;
+  const cam = gameRootLocal(camera.position);
+  const toYou = THREE.MathUtils.clamp(Math.atan2(cam.x, cam.z), -.9, .9);
+  const knees = { L: [.17, seat + .17, .38], R: [-.17, seat + .17, .38] };
+  const base = { hipsY: seat + .06, grip: .6, fullIk: true, joints: { torso: [.3, 0, 0], head: [.45, 0, 0], ...sitLegs(seat) }, ik: { ...knees } };   // (fullIk: hands go all the way, onto the stone)
+  const since = t - (G.animT0 || 0), wob = Math.sin(t * .9) * .03;
+  switch (G.anim) {
+    case 'think': {   // sitting over his move: chin on his fist, then leaning in, then a finger tapping the stone
+      const kind = Math.floor((t - G.thinkFrom) / 2.7 + (G.tableId ? G.tableId.charCodeAt(0) : 0)) % 3;
+      if (kind === 0) {
+        K.J.head.getWorldPosition(_gv); const h = gameRootLocal(_gv);
+        return { ...base, grip: 1.1, joints: { ...base.joints, torso: [.42, .04, 0], head: [.22 + wob, .05, .1] },
+                 ik: { L: [.15, seat + .2, .34], R: [h.x - .01, h.y - .17, h.z + .12] } };
+      }
+      if (kind === 1) return { ...base, grip: .5, joints: { ...base.joints, torso: [.45, wob, 0], head: [.38, -wob * 2, 0] },
+                               ik: { L: [.21, top + .05, D - .3], R: [-.21, top + .05, D - .3] } };
+      const tap = Math.max(0, Math.sin(t * 8.5)) * .03;
+      return { ...base, grip: .9, joints: { ...base.joints, torso: [.36, -.05, 0], head: [.45, -.08 + wob, 0] },
+               ik: { L: knees.L, R: [-.13, top + .055 + tap, D - .28] } };
+    }
+    case 'reach': {   // out to the square, down onto the stone, and back
+      const r = G.reach, [cx, cz] = G.game.cell(r.move), p = THREE.MathUtils.clamp((t - r.t0) / r.dur, 0, 1);
+      const at = [cx, top + .06, D + cz], rest = [-.17, seat + .2, .4];
+      const lean = THREE.MathUtils.clamp((D + cz - .4) * 2.6, .4, .95);
+      const ease = x => x * x * (3 - 2 * x);
+      let hand;
+      if (p < .45) { const s = ease(p / .45); hand = rest.map((v, i) => v + (at[i] - v) * s); hand[1] += Math.sin(s * PI) * .1; }
+      else if (p < .62) hand = [at[0], at[1] - .01 * Math.sin((p - .45) / .17 * PI), at[2]];
+      else { const s = ease((p - .62) / .38); hand = at.map((v, i) => v + (rest[i] - v) * s); hand[1] += Math.sin(s * PI) * .06; }
+      const bend = p < .75 ? lean : lean + (.3 - lean) * ease((p - .75) / .25);
+      return { ...base, grip: .95, joints: { ...base.joints, torso: [bend, -cx * .8, 0], head: [.75, -cx * 1.2, 0] },
+               ik: { L: [.2, top + .05, D - .3], R: hand } };
+    }
+    case 'pleased': {   // he won: sits back, a nod or two, an open hand toward you: good game
+      const nod = since < 1.6 ? Math.sin(since * 7) * .12 * (1 - since / 1.6) : 0;
+      return { ...base, grip: .3, joints: { ...base.joints, torso: [.08, 0, 0], head: [.12 + nod, toYou * .8, 0] },
+               ik: { L: knees.L, R: since < 3 ? [-.2, seat + .42, .48] : knees.R } };
+    }
+    case 'beaten': {   // you won: head down a moment, a hand to the back of his helm, then he looks up at you
+      K.J.head.getWorldPosition(_gv); const h = gameRootLocal(_gv);
+      const up = since > 2.2;
+      return { ...base, grip: .6, joints: { ...base.joints, torso: [up ? .2 : .45, 0, 0], head: [up ? .1 : .8, up ? toYou * .8 : 0, 0] },
+               ik: { L: knees.L, R: since < 3.4 ? [h.x - .04, h.y + .04, h.z - .1] : knees.R } };
+    }
+    case 'shrug': {   // a draw: a shrug, palms up
+      const s = since < 2.4 ? Math.sin(Math.min(1, since / .5) * PI / 2) : Math.max(0, 1 - (since - 2.4) / .6);
+      return { ...base, grip: .2, joints: { ...base.joints, torso: [.18, 0, 0], head: [.15 - s * .1, toYou * .7, s * .12],
+                                            shL: [0, 0, s * .25], shR: [0, 0, -s * .25] },
+               ik: s > .05 ? { L: [.32, seat + .3 + s * .12, .36], R: [-.32, seat + .3 + s * .12, .36] } : knees };
+    }
+    case 'road':      // they left before the end: he looks off down the road
+      return { ...base, joints: { ...base.joints, torso: [.15, 0, 0], head: [.05, .8 + wob, 0] } };
+    default: {        // the visitor's move: watching the stone, and now and then you
+      const glance = (t % 6.5) > 4.9;
+      return { ...base, joints: { ...base.joints, torso: [.24, 0, 0], head: glance ? [.02, toYou, 0] : [.45 + wob, wob, 0] } };
+    }
+  }
+}
+
+// ------------------------------------------------------------------ the parchment board and the chip
+function gamePanel() {
+  const tb = G.table, panel = $('gamePanel'), chip = $('gameChip');
+  const mine = G.me === 'player';
+  const show = !!tb && G.closed !== tb.id && (mine ? true : G.watch);
+  panel.classList.toggle('on', show);
+  const watchable = !!tb && !mine && !G.watch && ['asking', 'playing', 'over'].includes(tb.status);
+  chip.style.display = watchable ? 'block' : 'none';
+  if (watchable) chip.textContent = tb.status === 'asking' ? `♟ ${tb.name || 'A visitor'} asks him to play ${G.game?.name.toLowerCase() || 'a game'} · watch`
+                                                          : `♟ He's playing ${G.game?.name.toLowerCase() || 'a game'} with ${tb.name || 'a visitor'} at the game stone · watch`;
+  const viewOn = show && ['playing', 'over'].includes(tb?.status);
+  if (viewOn && !G.viewOn) { if (camMode !== 'follow') setCam('follow'); G.flyIn = true; }
+  G.viewOn = viewOn;
+  gameOffset();
+  if (!show) return;
+  const over = tb.status === 'over' || tb.status === 'declined';
+  $('gpBoard').style.display = tb.status === 'asking' || tb.status === 'declined' ? 'none' : 'block';
+  $('gpAgain').style.display = mine && over ? '' : 'none';
+  $('gpLeave').textContent = !mine ? 'Stop watching' : over ? 'Close' : 'Leave the game';
+  G.dirty = true; gamePanelText();
+}
+function gamePanelText() {
+  const tb = G.table; if (!tb || !G.game) return;
+  const mine = G.me === 'player', seated = gSeated(), marks = G.game.marks || ['', ''];
+  const yourMark = marks[gSide('visitor')], hisMark = marks[gSide('rooken')];
+  $('gpWho').textContent = tb.first ? `${mine ? 'you' : tb.name || 'a visitor'} (${yourMark}) · Rooken (${hisMark})` : '';
+  let s;
+  const end = G.pos && G.game.over(G.pos);
+  if (tb.status === 'asking') s = mine ? 'You call over the wall. He looks up…' : `${tb.name || 'A visitor'} asks him to play.`;
+  else if (tb.status === 'declined') s = tb.reason === 'quiet' ? 'No answer comes. Maybe another time.' : mine ? 'Not this time.' : 'Not this time, he says.';
+  else if (tb.status === 'over' && G.shown === G.moves.length) {
+    s = tb.result === 'left' ? 'The game was left unfinished.' : !end ? 'Over.' : end.winner === null ? 'A draw.'
+      : gWho(end.winner) === 'rooken' ? 'He wins.' : mine ? 'You win!' : `${tb.name || 'The visitor'} wins.`;
+  } else if (!seated) s = 'He’s coming over to the stone…';
+  else if (gTurn() === 'rooken') s = 'He’s thinking…';
+  else s = mine ? `Your move: chalk an ${yourMark}.` : `${tb.name || 'The visitor'} to move.`;
+  $('gpStatus').textContent = s;
+  $('gpSaid').textContent = G.lastSaid || '';
+  $('gpBoard').classList.toggle('mine', gMyTurn());
+}
+const gMyTurn = () => G.me === 'player' && G.table?.status === 'playing' && gSeated() && gTurn() === 'visitor'
+                      && !G.reach && G.shown === G.moves.length && !(G.pos && G.game.over(G.pos));
+function gamePanelDraw() {
+  G.dirty = false;
+  if (!$('gamePanel').classList.contains('on') || !G.game || !G.pos) return;
+  gamePanelText();
+  const cv = $('gpBoard'), ctx = cv.getContext('2d'), now = performance.now();
+  const colors = [0, 1].map(s => gWho(s) === 'rooken' ? G.mod.INK.rooken : G.mod.INK.visitor);
+  let grow = null;
+  if (G.grow) { const p = Math.min(1, (now - G.grow.t0) / 420); grow = { cell: G.grow.cell, p }; if (p >= 1) G.grow = null; }
+  const strike = G.strike ? Math.min(1, (now - G.strike) / 700) : null;
+  G.game.panel.draw(ctx, cv.width, cv.height, G.pos, { colors, hover: gMyTurn() ? G.hover : null, grow, strike });
+}
+function gameOffset() {   // with the board over the right of the view, frame him in the space that's left
+  $('gamePanel').style.top = innerWidth > 620 ? Math.round($('top').getBoundingClientRect().bottom + 8) + 'px' : '';   // (under the buttons, however many rows they take)
+  const on = G.viewOn && innerWidth > 620;
+  const P = on ? $('gamePanel').offsetWidth + 24 : 0;
+  if (P === G.offset) return;
+  G.offset = P;
+  if (P) { camera.aspect = (innerWidth + P) / innerHeight; camera.setViewOffset(innerWidth + P, innerHeight, P, 0, innerWidth, innerHeight); }
+  else { camera.clearViewOffset(); camera.aspect = innerWidth / innerHeight; }
+  camera.updateProjectionMatrix();
+}
+function gameCamera(dt) {   // the view from the road side of the wall, over the stone to him
+  const before = controls.target.clone();
+  controls.target.lerp(GAME_LOOK, 1 - Math.exp(-dt * 3));
+  camera.position.add(controls.target.clone().sub(before));
+  if (G.flyIn) {
+    camera.position.lerp(GAME_EYE, 1 - Math.exp(-dt * 2.2));
+    if (camera.position.distanceTo(GAME_EYE) < .04) G.flyIn = false;
+  }
+}
+{
+  const cv = $('gpBoard');
+  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
+  cv.addEventListener('pointermove', e => { if (!G.game || !G.pos) return; const h = G.game.panel.pick(...at(e), cv.width, cv.height, G.pos); if (h !== G.hover) { G.hover = h; G.dirty = true; } });
+  cv.addEventListener('pointerleave', () => { G.hover = null; G.dirty = true; });
+  cv.addEventListener('click', e => {
+    if (!gMyTurn()) return;
+    const m = G.game.panel.pick(...at(e), cv.width, cv.height, G.pos);
+    if (m === null || !G.game.legal(G.pos).some(x => JSON.stringify(x) === JSON.stringify(m))) return;
+    gameMove(m, 'visitor'); G.hover = null;
+  });
+  $('gpRules').onclick = e => { $('gpRulesText').classList.toggle('on'); e.currentTarget.blur(); };
+  $('gpAgain').onclick = e => { gameSend({ kind: 'again' }); e.currentTarget.blur(); };
+  $('gpLeave').onclick = e => {
+    e.currentTarget.blur();
+    const tb = G.table; if (!tb) return;
+    if (G.me !== 'player') { G.watch = false; gamePanel(); return; }
+    if (tb.status === 'over' || tb.status === 'declined') { G.closed = tb.id; gamePanel(); return; }
+    gameSend({ kind: 'leave' });
+  };
+  const chip = $('gameChip'), watch = () => { G.watch = true; gamePanel(); };
+  chip.onclick = watch; chip.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') watch(); };
+  addEventListener('resize', () => { G.offset = -1; gameOffset(); });
+  // the home page's Games tab leaves the latest table here (same page: the keep is its frame)
+  setInterval(() => {
+    try {
+      const b = window.parent !== window ? window.parent.__gameBridge : null;
+      if (b && b.v !== G.bridgeV) { G.bridgeV = b.v; G.send = b.send; gameUpdate(b.data); }
+    } catch (e) { /* the full-screen keep: no home page around it, no games */ }
+  }, 400);
+}
+
 function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the whole scene, Rooken too, without drawing)
   const dt = stepDt ?? Math.min(clock.getDelta(), .25), t = clock.elapsedTime + benchT, now = Date.now();   // (benchT: time skipped ahead by the test hooks, 0 otherwise)
   const k = 1 - Math.exp(-dt * 7);
   const goal = current(now);
+  gameFrame(t);
   const spot0 = SPOTS[goal.place] || SPOTS.fire;
   const spot = (goal.action === 'sit' || goal.action === 'read') && spot0.sit ? { ...spot0.sit, label: spot0.label } : spot0;
   const target = new THREE.Vector3(spot.p[0], 0, spot.p[1]);
@@ -2700,7 +3054,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     const th = goal.thought && Math.floor(t / 6) % 2 === 0 ? goal.thought : '';
     bubble.textContent = th || '.'.repeat(1 + Math.floor(t * 2) % 3);
     bubbleIsThought = !!th;
-  } else if (!moving && nowMs > nextBubble) {   // now and then: a passing thought, or how it feels
+  } else if (!moving && nowMs > nextBubble && !G.goal) {   // now and then: a passing thought, or how it feels
     const th = Math.random() < .65 ? pickThought(goal, now) : '';
     bubble.textContent = th || GLYPH[goal.emote] || '…';
     bubbleIsThought = !!th;
@@ -2718,6 +3072,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const greeting = t < reactUntil, hearing = !greeting && t < hearUntil;
   if (greeting) { show = true; bubble.textContent = reactGlyph; bubbleIsThought = false; }
   if (hearing && hearGlyph) { show = true; bubble.textContent = hearGlyph; bubbleIsThought = false; }
+  if (G.say && nowMs < G.say.until) { show = true; bubble.textContent = G.say.text; bubbleIsThought = true; }   // what he says at the game stone
   bubble.style.opacity = show && headScreen.z < 1 ? 1 : 0;
   bubble.className = 'bubble ' + (greeting ? (reactGlyph === '♥' ? 'heart' : reactGlyph === '♪' ? 'music' : '')
                                  : hearing && hearGlyph ? (hearGlyph === '!' ? 'exclaim' : hearGlyph === '?' ? 'question' : hearGlyph === '♥' ? 'heart' : 'zzz')
@@ -3189,7 +3544,7 @@ function teaseInit() {
 const noTricks = () => store.get('keep.noTricks') === '1';
 const jesterHere = () => CREATURE === 'jester' || (state?.creatures?.current || []).some(c => c.kind === 'jester');   // (the option shows only where he can be)
 $('help').addEventListener('change', e => { if (e.target.id === 'notricks') { store.set('keep.noTricks', e.target.checked ? '1' : '0'); if (e.target.checked) takeBack(); } });
-const TAKE = { tabs: { Diary: "Jester's Diary", Visit: 'Visit ME', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
+const TAKE = { tabs: { Diary: "Jester's Diary", Visit: 'Visit ME', Games: 'Rigged Games', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
     Mind: 'Mischief Mind', Bestiary: 'Bestiary (+1: me)', Letters: 'Fan Letters', About: 'About Me!' },
   own: { name: n => n + ' & the Jester', places: () => '🎪', logbtn: () => '🤹', helpbtn: () => '?!' }, title: "The Jester's Keep ✶",
   css: "font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#c8463c;display:inline-block;transform:rotate(VAR);transition:transform .2s" };
@@ -3431,7 +3786,7 @@ window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { re
     camera.position.set(...p); camera.lookAt(...at);
     const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); lookYaw = e.y; lookPitch = e.x; flyVel.set(0, 0, 0);
   },
-  updateSky, visitorArrived,
+  updateSky, visitorArrived, gameUpdate, G,   // (G: the game stone's state, for testing)
   setCreatures(list, traces = [], helpers) { state = { ...(state || {}), creatures: { seeing: 4, current: list, traces, ...(helpers ? { helpers } : {}) } }; return showBeings().then(() => beings.size); },   // testing
   whoHelped, beingCaption, beingRoot: id => beings.get(id)?.root, get card() { return $('card').innerText; }, get caption() { return $('caption').innerText; },   // testing
   get tracesHere() { return [...traceMarks.keys()]; },

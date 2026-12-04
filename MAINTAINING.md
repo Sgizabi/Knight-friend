@@ -84,6 +84,7 @@ All of these are set in the repository: **Settings → Secrets and variables →
 | Visits or letters on the home page fail ("could not send") | The GitHub token in the Streamlit secrets has probably expired. Make a new fine-grained token at GitHub → Settings → Developer settings → Personal access tokens. Limit it to the Knight-friend repository with **Actions: Read and write**, and put it in the Streamlit secret `github_token`. |
 | No check-ins at all (Actions shows no *Alarm check-in* runs) | The alarm lives at [cron-job.org](https://cron-job.org). It stops a job after too many failures in a row, so check it there. The job POSTs to `https://api.github.com/repos/Sgizabi/Knight-friend/actions/workflows/wake.yml/dispatches` with the body `{"ref":"main","inputs":{"check_in":"true"}}`. If its token has expired, make a new one like the one above (Actions read/write on this repository only) and paste it into the job's `Authorization: Bearer …` header. |
 | Switching the creatures on or off | **Variable** `KNIGHT_CREATURES`: `on` lets beings come to the keep (from wave 1); delete it, or set anything else, and none come. Nothing is lost either way. |
+| No games at the stone / he never answers a game (the Games tab) | His game lines use the Streamlit secret `groq_api_key`, from a daily allowance of their own (`GAMES_BUDGET` in `brain/games.py`: 25,000 tokens on his model, then 25,000 on the checker's, then he plays in silence). The app's logs show `[games] main: … tokens (today …)` per line. A finished game reaches him as a *Visit* run titled `Visit · game · …`, so it needs the same `github_token` as visits. |
 | The home page says the app is asleep | Streamlit apps sleep after a few days without visitors. Opening the page and pressing the button wakes it. Rooken itself keeps living either way. |
 
 **Streamlit secrets** are under share.streamlit.io → the app → **Settings → Secrets**. There
@@ -106,6 +107,11 @@ It adds the tokens to `world/test_usage.json` in the real project, then commits 
 that one file straight away. Rooken only ever reads this file, so it never clashes with its
 own commits. Only tokens spent on the models Rooken uses count against its cap, because each
 model has its own allowance.
+
+To try the Games tab locally against your own copy of the keep page, run the app with
+`KNIGHT_APP_GROQ_API_KEY` set (a local stand-in for the Streamlit secret) and `KEEP_ASSET_BASE`
+pointing at a local server for `docs/` that allows cross-origin requests (the keep loads
+`games.js` from there). The live app uses neither.
 
 For trying things out without spending anything, use `--fake` (see the README) or
 `KNIGHT_ROOT` pointing at a scratch copy of `world/` and `docs/`.
