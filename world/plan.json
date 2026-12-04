@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-04T11:00:31+00:00",
+  "start": "2026-12-04T13:01:47+00:00",
   "mood": "content",
-  "applied_until": "2026-12-04T12:30:26+00:00",
   "steps": [
     {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Ice melt makes the fire hiss, like gossip."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Hinge still squeaks, stone jokes again."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Need to sort more glass shards later."
+      ]
+    },
+    {
       "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Snow outside, still too wild for courtyard work."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Cold stone under me, crows still watching.",
-    "time": "2026-12-04T12:30:26+00:00"
-  }
+  ]
 }

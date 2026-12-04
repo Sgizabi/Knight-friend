@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261202",
-      "items": [
-        {
-          "id": "t20261202-0",
-          "text": "You still count every stone on the stairs?"
-        },
-        {
-          "id": "t20261202-1",
-          "text": "That cracked slab—did it whisper anything?"
-        },
-        {
-          "id": "t20261202-2",
-          "text": "Why do you keep swapping lantern braces?"
-        },
-        {
-          "id": "t20261202-3",
-          "text": "Did the cat ever stay for a snack?"
-        },
-        {
-          "id": "t20261202-4",
-          "text": "How's the new roof patch holding up?"
-        },
-        {
-          "id": "t20261202-5",
-          "text": "Does the bathhouse ever get too steamy?"
-        }
-      ]
-    },
-    {
       "date": "20261203",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261203-5",
           "text": "Is the bathhouse warm enough for a soak?"
+        }
+      ]
+    },
+    {
+      "date": "20261204",
+      "items": [
+        {
+          "id": "t20261204-0",
+          "text": "Counting stones still feels like coffee time?"
+        },
+        {
+          "id": "t20261204-1",
+          "text": "Did the owl judge your new hinge?"
+        },
+        {
+          "id": "t20261204-2",
+          "text": "Why keep so many glass shards on the wall?"
+        },
+        {
+          "id": "t20261204-3",
+          "text": "Did the ice chip surprise the fire?"
+        },
+        {
+          "id": "t20261204-4",
+          "text": "Is the bathhouse warm enough for a nap?"
+        },
+        {
+          "id": "t20261204-5",
+          "text": "Do you ever miss the sound of a broken stair?"
         }
       ]
     }
