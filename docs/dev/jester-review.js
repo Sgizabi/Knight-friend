@@ -5,7 +5,7 @@
 //
 // On keep.html?demo&creature=jester&kind=friendly (or cheeky):
 //   const R = await import('./dev/jester-review.js?v=' + Date.now());
-//   R.check('peek')                       -> text: clipping, ground, feet, hand aims, pops (worst first)
+//   R.check('peek')                       -> text: clipping, ground, feet, hand aims, pops, stepping (worst first)
 //   R.checkAll()                          -> every act, a line or two each
 //   R.props('juggle')                     -> the things it throws, against its body (the hands holding them left out)
 //   R.sheet('peek', [.3, 1.0, 2.0])       -> a picture over the page: at each time front, three-quarter, both hands, head
@@ -26,7 +26,7 @@ const side = sx => (sx > 0 ? 'L' : 'R');   // (its own left is +x: it faces +z)
 const f2 = (x, d = 2) => (+x).toFixed(d), mm = x => Math.round(x * 1000) + ' mm';
 
 export const ACTS = ['spin', 'flip', 'juggle', 'bow', 'jingle', 'flower', 'maskoff', 'marionette', 'cartwheel', 'backflip', 'handstand', 'sneak', 'creep', 'copy',
-  'wallsit', 'lounge', 'lean', 'tilt', 'peek', 'whome', 'shrug', 'comeback', 'sulk', 'knock', 'spotlight', 'aside', 'cheese', 'hide', 'fog', 'duck', 'bored'];
+  'wallsit', 'lounge', 'lean', 'tilt', 'peek', 'whome', 'shrug', 'comeback', 'sulk', 'knock', 'spotlight', 'aside', 'cheese', 'hide', 'fog', 'duck', 'bored', 'takeover', 'vlog', 'shy', 'poke'];
 
 // ---- the stage: the jester at home, quiet (it chooses nothing by itself), the camera a few metres in front of it
 const STAGE = { at: [-8.6, 6.5], cam: null };
@@ -78,6 +78,7 @@ export function check(name, o = {}) {
   const max = Math.min(o.max ?? 45, (a.dur || 10) + 1), clip = new Map(), ground = new Map(), feet = { 1: { plant: null, slides: [] }, '-1': { plant: null, slides: [] } };
   const air = [], aims = { 1: { hold: 0, prev: null, worst: null }, '-1': { hold: 0, prev: null, worst: null } }, track = { 'L wrist': J.arms[0].hand, 'R wrist': J.arms[1].hand, head: J.head, hips: J.hips, 'L foot': J.legs[0].an, 'R foot': J.legs[1].an };
   const paths = Object.fromEntries(Object.keys(track).map(k => [k, []])), joints = Object.keys(J.R.J), prevJ = {}, jumps = [];
+  const body = { hips: [], chest: [], 'L hand': [], 'R hand': [] }, bw = v();   // (for the stepping check: as you see them, in the world)
   const w = v(), q = v(), tw = v();
   let t = 0, n = 0, prevYaw = st.yaw, yawSnaps = []; const salute = [], ballPrev = [], ballJumps = [];
   while (live() && t < max) {
@@ -108,6 +109,8 @@ export function check(name, o = {}) {
       if (bend < .4 && dir.y > .1 && dir.z > .6 && palm.y < -.5) salute.push([A_.sx, t]); }
     // paths (for pops), joints (for flips), its turning
     for (const k in track) paths[k].push(st.gone > 0 || !J.g.visible ? null : track[k].getWorldPosition(v()));   // (gone in a puff of confetti: its pops are meant)
+    { const gone = st.gone > 0 || !J.g.visible, loc = (o, p) => gone ? null : o.localToWorld(bw.set(...p)).clone();
+      body.hips.push(loc(J.hips, [0, 0, 0])); body.chest.push(loc(J.chest, [0, .4, 0])); body['L hand'].push(loc(J.arms[0].hand, [0, -.06, 0])); body['R hand'].push(loc(J.arms[1].hand, [0, -.06, 0])); }
     for (const nm of joints) { const q = J.R.J[nm].obj.quaternion; if (prevJ[nm]) { const d = prevJ[nm].angleTo(q); if (d > .35) jumps.push(`${nm} ${f2(d)} rad at ${f2(t)} s`); } (prevJ[nm] ??= q.clone()).copy(q); }   // (a real turn of the joint in one frame, not its angles' bookkeeping)
     // things it throws: a ball moving faster than any throw could send it has jumped (a planning slip, not a move)
     if (J.toss) J.toss.S.objs.forEach((x, i) => { if (!shown(x.mesh)) { ballPrev[i] = null; return; } const p = x.mesh.getWorldPosition(v()); if (ballPrev[i]) { const s = p.distanceTo(ballPrev[i]) * FPS; if (s > 7) ballJumps.push(`ball ${i + 1} ${f2(s, 1)} m/s at ${f2(t)} s`); } ballPrev[i] = p; });
@@ -143,14 +146,36 @@ export function check(name, o = {}) {
     L.push(`SALUTE-LIKE ARM (straight, raised forward, palm down), ${side(sx)}: ` + runs.slice(0, 6).map(([x, y]) => `${f2(x)}-${f2(y)} s`).join(', ')); }
   L.push(pops.length ? `POPS, ${pops.length}: ` + pops.slice(0, 8).join('; ') : 'POPS: none');
   if (jumps.length) L.push(`JOINT FLIPS, ${jumps.length}: ` + jumps.slice(0, 6).join('; '));
+  { const S_ = stepping(body, a.holds || j.ACTS?.[name]?.holds || []); L.push(S_.length ? `STEPPING (slows to near 0 mid-move, then on again the same way), ${S_.length}: ` + S_.slice(0, 6).join('; ') : 'STEPPING: none'); }
   if (yawSnaps.length) L.push(`TURN SNAPS, ${yawSnaps.length}: ` + yawSnaps.slice(0, 4).join('; '));
   L.push('hardest moves: ' + hard.join(', '));
   restoreCam(); return L.join('\n');
 }
 
+// ---- stepping: a move that slows almost to a stop partway and then carries on the same way, with no beat planned there
+// (a pose reached in two goes instead of one). Speeds of the hips, the top of the chest and both hands, as seen in the
+// world, smoothed over 1/12 s. A stall is flagged when the speed between two peaks falls under a quarter of the smaller peak,
+// the move after it goes on within .5 s, and its direction is within 60 degrees of the move before (a hand that turns
+// back, as in juggling or a shimmy, is not stepping). Planned holds are declared on the act: holds: [[from, to], ...] (s).
+const STEP_MIN = { hips: .25, chest: .3, 'L hand': .4, 'R hand': .4 };   // (peaks slower than this, m/s, are settling, not moves)
+function stepping(body, holds) {
+  const out = [], W = 5, inHold = t => holds.some(([x, y]) => t >= x && t <= y);
+  for (const k in body) { const P = body[k], n = P.length, vel = [];
+    for (let i = 0; i < n - 1; i++) vel.push(P[i] && P[i + 1] ? P[i + 1].clone().sub(P[i]).multiplyScalar(FPS) : null);
+    const sp = vel.map((_, i) => { let s = 0, c = 0; for (let j = Math.max(0, i - (W >> 1)); j <= Math.min(vel.length - 1, i + (W >> 1)); j++) if (vel[j]) { s += vel[j].length(); c++; } return c ? s / c : 0; });
+    const dirAt = i => { const d = v(); for (let j = Math.max(0, i - 3); j <= Math.min(vel.length - 1, i + 3); j++) if (vel[j]) d.add(vel[j]); return d; };
+    const peaks = []; for (let i = 1; i < sp.length - 1; i++) { if (sp[i] < STEP_MIN[k]) continue; let top = true; for (let j = Math.max(0, i - 6); j <= Math.min(sp.length - 1, i + 6); j++) if (sp[j] > sp[i]) { top = false; break; } if (top && (!peaks.length || i - peaks[peaks.length - 1] > 6)) peaks.push(i); }
+    for (let p = 0; p < peaks.length - 1; p++) { const i0 = peaks[p], i1 = peaks[p + 1]; if ((i1 - i0) * DT > 1.2) continue;
+      let m = i0; for (let i = i0; i <= i1; i++) if (sp[i] < sp[m]) m = i;
+      const lo = Math.min(sp[i0], sp[i1]); if (sp[m] > .25 * lo || (i1 - m) * DT > .5 || inHold(m * DT)) continue;
+      const d0 = dirAt(i0), d1 = dirAt(i1); if (d0.angleTo(d1) > Math.PI / 3) continue;
+      out.push(`${k} ${f2(sp[i0])} m/s at ${f2(i0 * DT)} s, down to ${f2(sp[m])} at ${f2(m * DT)} s, ${f2(sp[i1])} again at ${f2(i1 * DT)} s`); } }
+  return out;
+}
+
 export function checkAll(o = {}) {
   const out = [];
-  for (const n of o.acts || ACTS) { const r = check(n, o).split('\n'); out.push(r.filter(l => !/^(UNDER THE GROUND: none|PLANTED FEET SLIDING: none|HELD AIMS: on target|POPS: none|CLIPPING: none|hardest)/.test(l) && !/^  /.test(l)).join(' | ')); }
+  for (const n of o.acts || ACTS) { const r = check(n, o).split('\n'); out.push(r.filter(l => !/^(UNDER THE GROUND: none|PLANTED FEET SLIDING: none|HELD AIMS: on target|POPS: none|CLIPPING: none|STEPPING: none|hardest)/.test(l) && !/^  /.test(l)).join(' | ')); }
   return out.join('\n');
 }
 

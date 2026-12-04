@@ -2102,10 +2102,13 @@ function setCam(mode, note) {
     + (touchy ? '<br>On a phone: the stick at the bottom left flies, ▲ ▼ go up and down, drag anywhere else to look.' : '')
     + '<br>Click Rooken to say hello. 🪵 tosses a log on the fire. (Both just for you: they don\'t reach Rooken.)'
     + (injected ? '<br>To knock, leave a gift, light a candle or leave a question (these do reach it), use the <b>Visit</b> tab below.'
-                : `<br>To knock, leave a gift, light a candle or leave a question (these do reach it), visit <a href="${HOME}" target="_blank">its home page</a>.`);
+                : `<br>To knock, leave a gift, light a candle or leave a question (these do reach it), visit <a href="${HOME}" target="_blank">its home page</a>.`)
+    + (jesterHere() ? '<br><label><input type="checkbox" id="notricks"> <b>No tricks, please</b></label>: the jester stays in the keep and leaves this page alone.' : '');
+  if ($('notricks')) $('notricks').checked = noTricks();
   if (note) toast(note);
 }
 function updateCamera(dt) {
+  if (grab.on) return grabCamera(dt);   // (a being holds the camera)
   if (snapCamera && camMode === 'follow') {   // jump straight to a good view of where it really is
     snapCamera = false;
     K.J.hips.getWorldPosition(hipsWorld);
@@ -2180,6 +2183,7 @@ function updateCamera(dt) {
 const MOVE_KEYS = ['w', 'a', 's', 'd', 'q', 'e', 'c', ' ', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
 const STARTS_FREE = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
 addEventListener('keydown', ev => {
+  if (grab.on) { if (ev.key === 'Escape') { ev.preventDefault(); grabEnd('visitor'); } return; }   // (someone else holds the camera: only Esc, which hands it back)
   if (ev.target.tagName === 'SELECT') return;
   const k = ev.key.toLowerCase();
   if (k === 'f') return setCam(camMode === 'follow' ? 'free' : 'follow');
@@ -2749,7 +2753,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   yardGlow.intensity = yardGlowBase * (.85 + .1 * Math.sin(t * 7.3) + .05 * Math.sin(t * 17.1));
 
   updateCamera(dt);
-  if (camMode === 'follow') controls.update();   // in free mode we steer the camera ourselves
+  if (camMode === 'follow' && !grab.on) controls.update();   // in free mode we steer the camera ourselves
   // shadows: redrawn a few times a second (the light itself flickers every frame)
   const hz = QUALITY[qLevel].hz;
   if (fireLight.castShadow && (shadowsDirty || (hz && nowMs - lastShadow > 1000 / hz))) {
@@ -3173,6 +3177,212 @@ function teaseInit() {
 }
 
 // =====================================================================================
+// The jester's TAKEOVER: for a few seconds the page around the keep is his. The app's tabs (when the keep sits in the
+// app), this page's own buttons and the browser tab's title and icon are relabelled in his hand, one after another,
+// each keeping its real name in it so it still reads; every control still works. Any click or key puts every word
+// back as soon as that click or key has done its work (so a tab still opens: words put back sooner would shift the
+// tabs under the pointer); else they go back by themselves after a few seconds. A word the page has changed meanwhile (the
+// camera button, say) is left as the page has it. "No tricks, please" (the help panel) keeps him off the page.
+// The putting back lives in the page around the keep (a small script planted there), so it happens even if the app
+// rebuilds the keep in the middle; and a keep starting up puts back anything a lost one left.
+// =====================================================================================
+const noTricks = () => store.get('keep.noTricks') === '1';
+const jesterHere = () => CREATURE === 'jester' || (state?.creatures?.current || []).some(c => c.kind === 'jester');   // (the option shows only where he can be)
+$('help').addEventListener('change', e => { if (e.target.id === 'notricks') { store.set('keep.noTricks', e.target.checked ? '1' : '0'); if (e.target.checked) takeBack(); } });
+const TAKE = { tabs: { Diary: "Jester's Diary", Visit: 'Visit ME', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
+    Mind: 'Mischief Mind', Bestiary: 'Bestiary (+1: me)', Letters: 'Fan Letters', About: 'About Me!' },
+  own: { name: n => n + ' & the Jester', places: () => '🎪', logbtn: () => '🤹', helpbtn: () => '?!' }, title: "The Jester's Keep ✶",
+  css: "font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#c8463c;display:inline-block;transform:rotate(VAR);transition:transform .2s" };
+// (the script planted in the page around the keep: it keeps what it changed and puts it back, on its own clock)
+const TAKE_PARENT = `(function(){if(window.__jesterTO)return;var S={on:false,saved:[],timer:0,docs:[]};function later(){setTimeout(back,0);}
+function back(){if(!S.on)return;S.on=false;clearTimeout(S.timer);S.saved.forEach(function(r){try{if(r.el.isConnected&&r.el.textContent===r.mine){r.el.textContent=r.text;r.el.style.cssText=r.css;}}catch(e){}});S.saved=[];
+S.docs.forEach(function(d){try{if(d.doc.title===d.mine)d.doc.title=d.title;d.added.forEach(function(l){l.remove();});d.icons.forEach(function(x){x.l.href=x.href;});d.doc.removeEventListener('click',later,true);d.doc.removeEventListener('keydown',later,true);}catch(e){}});S.docs=[];}
+function put(r,i){setTimeout(function(){if(!S.on||!r.el.isConnected)return;r.text=r.el.textContent;r.css=r.el.style.cssText;r.el.textContent=r.mine;r.el.style.cssText=r.css+';'+r.style;S.saved.push(r);},i*110);}
+window.__jesterTO={get on(){return S.on;},back:back,start:function(items,title,icon,ms){back();S.on=true;items.forEach(put);
+var ds=[document];try{if(window.top!==window&&window.top.document)ds.push(window.top.document);}catch(e){}
+ds.forEach(function(doc){try{var d={doc:doc,title:doc.title,mine:title,added:[],icons:[]};doc.title=title;var ls=doc.querySelectorAll('link[rel~="icon"]');
+if(ls.length)ls.forEach(function(l){d.icons.push({l:l,href:l.href});l.href=icon;});else{var l=doc.createElement('link');l.rel='icon';l.href=icon;doc.head.appendChild(l);d.added.push(l);}
+doc.addEventListener('click',later,true);doc.addEventListener('keydown',later,true);S.docs.push(d);}catch(e){}});S.timer=setTimeout(back,ms);}};})();`;
+function takeParent() {   // the page around the keep, if there is one it can reach (the app), with its putting-back script in it
+  if (window.parent === window) return null;
+  try { const P = window.parent; if (!P.__jesterTO) { const s = P.document.createElement('script'); s.textContent = TAKE_PARENT; P.document.head.appendChild(s); } return P.__jesterTO ? P : null; } catch { return null; }
+}
+function maskIcon() {   // his mask, for the browser tab: white glaze, closed smiling eyes, the wide grin, the gold diamond
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#f4efe6'; g.beginPath(); g.ellipse(32, 34, 24, 28, 0, 0, 7); g.fill(); g.strokeStyle = '#b8742c'; g.lineWidth = 3; g.stroke();
+  g.strokeStyle = '#1b1414'; g.lineWidth = 3.5; g.lineCap = 'round';
+  for (const x of [22, 42]) { g.beginPath(); g.arc(x, 31, 6, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.fillStyle = '#7a1f1f'; g.beginPath(); g.moveTo(15, 41); g.quadraticCurveTo(32, 60, 49, 41); g.quadraticCurveTo(32, 50, 15, 41); g.fill();
+  g.fillStyle = '#e2b54a'; g.beginPath(); g.moveTo(32, 9); g.lineTo(36, 15); g.lineTo(32, 21); g.lineTo(28, 15); g.closePath(); g.fill();
+  return c.toDataURL('image/png');
+}
+const takeOwn = [];   // (this page's own words while they are his)
+let takeHost = null;   // (the page whose script keeps and puts back the rest)
+const takeOn = () => { try { return !!takeHost?.__jesterTO?.on; } catch { return false; } };
+function takeBack() {
+  for (const r of takeOwn.splice(0)) if (r.el.textContent === r.mine) { r.el.textContent = r.text; r.el.style.cssText = r.css; r.el.title = r.tip; }
+  try { const P = window.parent !== window && window.parent.__jesterTO ? window.parent : window; P.__jesterTO?.back(); } catch { }
+  document.removeEventListener('click', takeBackLater, true); document.removeEventListener('keydown', takeBackLater, true);
+}
+const takeBackLater = () => setTimeout(takeBack, 0);   // (after the click has done what it was for: a tab still opens, a button still works)
+function takeover(ms = 9000) {
+  if (noTricks() || takeOn()) return false;
+  const tilt = () => ((Math.random() - .5) * 5).toFixed(1) + 'deg', style = () => TAKE.css.replace('VAR', tilt());
+  const P = takeParent(), items = [];
+  if (P) for (const p of P.document.querySelectorAll('[role="tab"] p, [role="tab"] div > p')) { const t = p.textContent.trim(); if (TAKE.tabs[t]) items.push({ el: p, mine: TAKE.tabs[t], style: style() }); }
+  // (on its own, as the full-screen keep, this page is the one with the browser tab: it plants the same script in itself)
+  const host = P || (() => { if (!window.__jesterTO) { const s = document.createElement('script'); s.textContent = TAKE_PARENT; document.head.appendChild(s); } return window; })();
+  takeHost = host; host.__jesterTO.start(items, TAKE.title, maskIcon(), ms);
+  Object.entries(TAKE.own).forEach(([id, f], i) => { const el = $(id); if (!el) return;
+    setTimeout(() => { if (!host.__jesterTO.on) return; const r = { el, text: el.textContent, css: el.style.cssText, tip: el.title, mine: f(el.textContent) };
+      el.textContent = r.mine; el.style.cssText = r.css + ';' + style(); if (r.tip) el.title = r.tip + ' (his, for now)'; takeOwn.push(r); }, (items.length + i) * 110); });
+  document.addEventListener('click', takeBackLater, true); document.addEventListener('keydown', takeBackLater, true);
+  setTimeout(() => { if (!host.__jesterTO.on) takeBack(); }, ms + 50);   // (the page around it put its words back: so does this one)
+  const poll = setInterval(() => { if (!host.__jesterTO.on) { clearInterval(poll); takeBack(); } }, 250);   // (a click out in the app puts these back too)
+  return true;
+}
+try { if (window.parent !== window && window.parent.__jesterTO?.on) window.parent.__jesterTO.back(); } catch { }   // (a keep rebuilt mid-takeover: put back what the last one left)
+
+// =====================================================================================
+// The jester and the page's small things. tabAway: while you're in another browser tab, this one's title and icon
+// are his ("Peekaboo!", his mask), put back the moment you return (or if the page has changed the title meanwhile,
+// left as the page has it). pagePoke: the ? button pressed (a small press, as if tapped) and the help panel opened,
+// then closed again as it was. pageNote: a line in his red ink added under the caption for a few seconds.
+// All of it off with "No tricks, please".
+// =====================================================================================
+const away = { docs: null };
+function tabAway(text) {
+  if (noTricks() || away.docs) return false; const icon = maskIcon(), ds = [document];
+  try { if (window.top !== window && window.top.document) ds.push(window.top.document); } catch { }
+  away.docs = ds.map(doc => { try { const d = { doc, title: doc.title, mine: text, added: [], icons: [] }; doc.title = text;
+    const ls = doc.querySelectorAll('link[rel~="icon"]'); if (ls.length) ls.forEach(l => { d.icons.push({ l, href: l.href }); l.href = icon; }); else { const l = doc.createElement('link'); l.rel = 'icon'; l.href = icon; doc.head.appendChild(l); d.added.push(l); }
+    return d; } catch { return null; } }).filter(Boolean);
+  return true;
+}
+function tabBack() { if (!away.docs) return; for (const d of away.docs) { try { if (d.doc.title === d.mine) d.doc.title = d.title; d.added.forEach(l => l.remove()); d.icons.forEach(x => x.l.href = x.href); } catch { } } away.docs = null; }
+const POKE = { help: 'helpbtn' };
+function pageWhere(what) { const el = $(POKE[what]); if (!el) return null; const r = el.getBoundingClientRect(); if (!r.width) return null; return [(r.left + r.width / 2) / innerWidth * 2 - 1, -((r.top + r.height / 2) / innerHeight * 2 - 1)]; }
+let pokeWas = null;
+function pagePoke(what) { if (noTricks()) return false; const el = $(POKE[what]); if (!el) return false;
+  el.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.82) rotate(-6deg)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+  if (what === 'help') { const h = $('help'); pokeWas ??= h.style.display; h.style.display = 'block'; } return true; }
+function pageUnpoke(what) { if (what === 'help' && pokeWas != null) { $('help').style.display = pokeWas === 'block' ? 'block' : 'none'; pokeWas = null; } }
+function pageNote(text, ms = 7000) { if (noTricks()) return false; const c = $('caption'); if (!c || getComputedStyle(c).display === 'none') return false;
+  const n = document.createElement('span'); n.textContent = text; n.style.cssText = "display:block;font:italic 17px Georgia,'Times New Roman',serif;color:#d0574a;opacity:0;transition:opacity .5s;transform:rotate(-1deg)";
+  c.appendChild(n); requestAnimationFrame(() => n.style.opacity = 1); setTimeout(() => { n.style.opacity = 0; setTimeout(() => n.remove(), 600); }, ms); return true; }
+
+// =====================================================================================
+// The jester gone camera shy: a parchment card inked in his hand (never anything like a browser's own box), "The jester
+// would like to close this tab. He's a little camera shy." with two inked buttons. A page can't close a tab it didn't
+// open (rightly), so "Let him try" gets him closing the show instead (shyClose, below): shyAsk(cb) calls
+// cb('try' | 'stay') once (Esc, or no answer in 15 s: 'stay').
+// =====================================================================================
+const shyUI = document.createElement('div');
+shyUI.style.cssText = 'position:fixed;left:50%;bottom:16%;z-index:9;transform:translate(-50%,40px) rotate(-1.5deg);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.3,1);'
+  + "max-width:min(88vw,430px);padding:14px 20px 12px;background:#ead9b4;color:#3a2414;font:italic 20px/1.3 Georgia,'Times New Roman',serif;text-align:center;"
+  + 'border:1px solid #9b7a4c;border-radius:3px;box-shadow:3px 5px 0 rgba(40,24,10,.35)';
+shyUI.innerHTML = `<div>The jester would like to close this tab.<br>He's a little camera shy.</div><div style="margin-top:10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <button data-a="try" style="font:inherit;font-size:18px;color:#f4ead4;background:#8a2a22;border:1px solid #5c1414;border-radius:3px;padding:4px 14px;cursor:pointer;transform:rotate(1deg)">Let him try</button>
+  <button data-a="stay" style="font:inherit;font-size:18px;color:#3a2414;background:transparent;border:1px solid #9b7a4c;border-radius:3px;padding:4px 14px;cursor:pointer;transform:rotate(-1deg)">Keep watching</button></div>`;
+document.body.appendChild(shyUI);
+let shyCb = null, shyTimer = 0;
+const shyAnswer = a => { if (!shyCb) return; const f = shyCb; shyCb = null; clearTimeout(shyTimer); shyUI.style.opacity = 0; shyUI.style.transform = 'translate(-50%,40px) rotate(-1.5deg)'; shyUI.style.pointerEvents = 'none'; f(a); };
+shyUI.addEventListener('click', e => { const a = e.target.dataset?.a; if (a) { e.stopPropagation(); shyAnswer(a); } });
+addEventListener('keydown', e => { if (shyCb && e.key === 'Escape') shyAnswer('stay'); });
+function shyAsk(cb) { if (shyCb || noTricks()) return false; shyCb = cb; shyUI.style.pointerEvents = 'auto'; shyUI.style.opacity = 1; shyUI.style.transform = 'translate(-50%,0) rotate(-1.5deg)'; shyTimer = setTimeout(() => shyAnswer('stay'), 15000); return true; }
+// The show closed: "Let him try" is the visitor's own choice, so his curtains close across the whole page they are on
+// (the app around the keep when it can be reached, else this page): two heavy red stage curtains with a gold fringe meet
+// in the middle, a notice pinned between them, "Closed. (He's shy.)"; shut for a few seconds, then they part slowly. A
+// click anywhere on them opens them at once. Like the takeover, the script lives in that page and opens them on its own
+// clock, so nobody is ever left behind them; a keep starting up opens any a lost one left shut. Reduced motion: they
+// fade instead of sweeping. shyClose() starts it; shyCurtainState() is 'open' | 'closing' | 'closed' | 'opening'.
+const CURTAIN_SCRIPT = `(function(){if(window.__jesterCurtain)return;var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,S={state:'open',t:[]};
+var box=d.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden';
+var cloth='background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 12%,rgba(0,0,0,0) 88%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#5a1210 0,#8a2620 3.2vw,#a8352b 4.4vw,#7a1e1a 6vw,#5a1210 8vw);box-shadow:0 0 40px rgba(0,0,0,.6);';
+var fringe='position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#e2b54a 0 3px,#a87c26 3px 6px);border-top:4px solid #c9a24a';
+function panel(side){var p=d.createElement('div');p.style.cssText='position:absolute;top:0;bottom:0;width:51%;'+side+':0;'+cloth+'transform-origin:'+(side==='left'?'0':'100%')+' 0;';var f=d.createElement('div');f.style.cssText=fringe;p.appendChild(f);box.appendChild(p);return p;}
+var L=panel('left'),R=panel('right'),top=d.createElement('div');top.style.cssText='position:absolute;left:0;right:0;top:0;height:7vh;min-height:40px;'+cloth+'background-size:auto;border-bottom:6px solid #c9a24a;transform:translateY(-100%)';box.appendChild(top);
+var note=d.createElement('div');note.textContent="Closed. (He's shy.)";note.style.cssText="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-3deg);padding:10px 18px;background:#ead9b4;color:#3a2414;font:italic 22px Georgia,'Times New Roman',serif;border:1px solid #9b7a4c;box-shadow:2px 4px 0 rgba(40,24,10,.4);opacity:0;transition:opacity .4s";box.appendChild(note);
+function at(k,ms){[L,R,top].forEach(function(p){p.style.transition=rm?'opacity '+ms+'ms ease':'transform '+ms+'ms cubic-bezier(.45,.05,.25,1)';});
+ if(rm){[L,R,top].forEach(function(p){p.style.transform='none';p.style.opacity=k;});}else{L.style.transform='translateX('+(-100+100*k)+'%)';R.style.transform='translateX('+(100-100*k)+'%)';top.style.transform='translateY('+(-100+100*k)+'%)';}}
+function clear(){S.t.forEach(clearTimeout);S.t=[];}
+function open(){if(S.state==='open'||S.state==='opening')return;clear();S.state='opening';note.style.opacity=0;box.style.pointerEvents='none';at(0,rm?600:1700);S.t.push(setTimeout(function(){S.state='open';},rm?650:1750));}
+function close(hold){clear();if(!box.isConnected)d.body.appendChild(box);at(0,0);void L.offsetWidth;S.state='closing';box.style.pointerEvents='auto';at(1,rm?500:950);
+ S.t.push(setTimeout(function(){S.state='closed';note.style.opacity=1;L.animate&&!rm&&[L,R].forEach(function(p,i){p.animate([{transform:'translateX(0) skewX(0deg)'},{transform:'translateX(0) skewX('+(i?-1.2:1.2)+'deg)'},{transform:'translateX(0) skewX(0deg)'}],{duration:700,easing:'ease-out'});});},rm?520:980));
+ S.t.push(setTimeout(open,(rm?520:980)+(hold||2600)));S.t.push(setTimeout(open,15000));}
+box.addEventListener('click',function(e){e.stopPropagation();open();});
+window.__jesterCurtain={get state(){return S.state;},close:close,open:open};})();`;
+let curtainHost = null;
+function curtainPage() {   // the page the curtains close across (with their script planted in it)
+  for (const W of (window.parent !== window ? [window.parent, window] : [window])) {
+    try { if (!W.__jesterCurtain) { const s = W.document.createElement('script'); s.textContent = CURTAIN_SCRIPT; W.document.head.appendChild(s); } if (W.__jesterCurtain) return W; } catch { }
+  }
+  return null;
+}
+function shyClose(hold = 2600) { if (noTricks()) return false; curtainHost = curtainPage(); if (!curtainHost) return false; curtainHost.__jesterCurtain.close(hold); return true; }
+const shyCurtainState = () => { try { return curtainHost?.__jesterCurtain?.state ?? 'open'; } catch { return 'open'; } };
+try { if (window.parent !== window && window.parent.__jesterCurtain && window.parent.__jesterCurtain.state !== 'open') window.parent.__jesterCurtain.open(); } catch { }   // (a keep rebuilt behind shut curtains: open them)
+
+// =====================================================================================
+// A being holding the camera (the jester's vlog). While it holds it, the view is where it puts it (grabSet: where the
+// camera is, what it looks at, how wide, how tilted); the visitor can't fly or orbit, but can press and drag to glance
+// a little way from where it points (about 30 degrees left or right, 20 up or down: looking through a camera someone
+// else holds, never turning round), and the glance eases back on letting go. A parchment button, "Hand it back" (or
+// Esc), ends it at once: a quick fade and the camera is exactly where it was. The being can also hide the world for a
+// while (its own place around it: grabHide), and everything comes back when the camera does.
+// =====================================================================================
+const grab = { on: false, pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 45, roll: 0, oy: 0, op: 0, ty: 0, tp: 0, drag: null, saved: null, onEnd: null, hidden: null };
+const GLANCE = { yaw: .52, pitch: .35 };
+const grabUI = document.createElement('div'); grabUI.id = 'grabUI';
+grabUI.style.cssText = 'position:fixed;inset:0;z-index:7;display:none;cursor:grab;touch-action:none;opacity:0;transition:opacity .35s';
+grabUI.innerHTML = `<div style="position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 62%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 62%,#000 100%)"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 60%,rgba(10,6,4,.45) 100%)"></div>
+  <button id="handBack" style="position:absolute;right:16px;bottom:18px;font:italic 19px Georgia,'Times New Roman',serif;color:#3a2414;background:#ead9b4;
+  border:1px solid #9b7a4c;border-radius:3px;padding:6px 14px 7px;transform:rotate(-2deg);box-shadow:2px 3px 0 rgba(40,24,10,.35);cursor:pointer">Hand it back</button>`;
+document.body.appendChild(grabUI);
+const grabFade = document.createElement('div'); grabFade.style.cssText = 'position:fixed;inset:0;z-index:8;background:#0b0908;opacity:0;pointer-events:none;transition:opacity .2s';
+document.body.appendChild(grabFade);
+$('handBack').addEventListener('click', e => { e.stopPropagation(); grabEnd('visitor'); });
+grabUI.addEventListener('pointerdown', e => { if (e.target.id === 'handBack') return; grab.drag = { x: e.clientX, y: e.clientY, ty: grab.ty, tp: grab.tp }; grabUI.setPointerCapture(e.pointerId); grabUI.style.cursor = 'grabbing'; });
+grabUI.addEventListener('pointermove', e => { const d = grab.drag; if (!d) return; const s = 2.2 / Math.max(innerWidth, innerHeight);   // (a drag across the screen: a full glance)
+  grab.ty = THREE.MathUtils.clamp(d.ty + (e.clientX - d.x) * s, -GLANCE.yaw, GLANCE.yaw); grab.tp = THREE.MathUtils.clamp(d.tp + (e.clientY - d.y) * s, -GLANCE.pitch, GLANCE.pitch); });
+const grabRelease = () => { grab.drag = null; grabUI.style.cursor = 'grab'; };
+grabUI.addEventListener('pointerup', grabRelease); grabUI.addEventListener('pointercancel', grabRelease);
+function grabStart(onEnd) {
+  if (grab.on) return false;
+  grab.saved = { pos: camera.position.clone(), quat: camera.quaternion.clone(), target: controls.target.clone(), fov: camera.fov, near: camera.near, enabled: controls.enabled, lookYaw, lookPitch };
+  const d = new THREE.Vector3(); camera.getWorldDirection(d);
+  grab.pos.copy(camera.position); grab.look.copy(camera.position).add(d); grab.fov = camera.fov; grab.roll = 0; grab.oy = grab.op = grab.ty = grab.tp = 0; grab.drag = null;
+  grab.on = true; grab.onEnd = onEnd || null; controls.enabled = false; camera.near = .02; camera.updateProjectionMatrix();
+  grabUI.style.display = 'block'; requestAnimationFrame(() => grabUI.style.opacity = 1);
+  return true;
+}
+function grabSet(pos, look, fov, roll = 0) { if (!grab.on) return; grab.pos.copy(pos); grab.look.copy(look); if (fov) grab.fov = fov; grab.roll = roll; }
+function grabCamera(dt) {
+  if (!grab.drag) { const k = Math.exp(-dt * 6); grab.ty *= k; grab.tp *= k; }   // (let go: the glance eases back to where it points)
+  const k = 1 - Math.exp(-dt * 14); grab.oy += (grab.ty - grab.oy) * k; grab.op += (grab.tp - grab.op) * k;
+  camera.position.copy(grab.pos); camera.up.set(0, 1, 0); camera.lookAt(grab.look);
+  camera.rotateOnWorldAxis(UP, -grab.oy); camera.rotateX(-grab.op); camera.rotateZ(grab.roll);
+  if (Math.abs(camera.fov - grab.fov) > .01) { camera.fov = grab.fov; camera.updateProjectionMatrix(); }
+}
+function grabHide(keep = []) {   // the world put away, but for what is kept (and the lights)
+  if (grab.hidden) return; grab.hidden = { list: [], fog: scene.fog, bg: scene.background };
+  for (const c of scene.children) if (c.visible && !c.isLight && !keep.includes(c)) { c.visible = false; grab.hidden.list.push(c); }
+  scene.fog = null; shadowsDirty = true;
+}
+function grabShow() { const h = grab.hidden; if (!h) return; for (const c of h.list) c.visible = true; scene.fog = h.fog; scene.background = h.bg; grab.hidden = null; shadowsDirty = true; }
+function grabEnd(by = 'being') {
+  if (!grab.on) return;
+  const back = () => { const s = grab.saved; grabShow();
+    camera.position.copy(s.pos); camera.quaternion.copy(s.quat); camera.fov = s.fov; camera.near = s.near; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0);
+    controls.target.copy(s.target); controls.enabled = s.enabled; lookYaw = s.lookYaw; lookPitch = s.lookPitch; grab.on = false; grab.drag = null;
+    grabUI.style.opacity = 0; setTimeout(() => { if (!grab.on) grabUI.style.display = 'none'; }, 350);
+    const f = grab.onEnd; grab.onEnd = null; f?.(by); };
+  if (by === 'visitor') { grabFade.style.opacity = 1; setTimeout(() => { back(); grabFade.style.opacity = 0; }, 200); } else back();
+}
+
+// =====================================================================================
 // Start
 // =====================================================================================
 async function refresh() {
@@ -3193,7 +3403,8 @@ refresh(); setInterval(refresh, 60000);
 refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at most, well within GitHub's limit
 resize();
 requestAnimationFrame(tick);
-window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE,
+window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
+ 
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back
     if (!creatureMod) creatureMod = await loadCreatures(); const p = { id: 'test-' + seed, seed, t0: Date.now() - ago * 1000 };
     passers.get(p.id)?.remove(); passers.set(p.id, Object.assign(creatureMod.spawnPasser(p, creatureApi()), { t0: p.t0 })); return passers.get(p.id).label; },
@@ -3238,6 +3449,15 @@ const creatureApi = () => ({
   view: window.__keep.view, setHour(h) { skyHour = h; updateSky(); }, get hour() { return skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60); },
   setFireDim(v) { fireDim = v; }, force(goal) { window.__force = goal; },
   get weather() { return wxNow(); },   // (the jester writes in the fog only when there is fog)
+  takeover: { get allowed() { return !noTricks(); }, get on() { return takeOn(); }, start: ms => takeover(ms), back: () => takeBack() },   // (the jester's TAKEOVER of the page)
+  camGrab: { get allowed() { return !noTricks(); }, get on() { return grab.on; }, start: f => grabStart(f), set: grabSet, end: () => grabEnd('being'),   // (a being holding the camera: the jester's vlog)
+    get glance() { return [grab.oy, grab.op]; }, hide: keep => grabHide(keep), show: () => grabShow(), get dragging() { return !!grab.drag; } },
+  get reduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches; },
+  // a being's hidden things made ready to draw ahead of time (its shaders compiled in the background), so showing them
+  // later never stalls a frame: visible just for the moment the compile is started, hidden again at once
+  precompile(obj) { const was = obj.visible; obj.visible = true; let p; try { p = renderer.compileAsync ? renderer.compileAsync(obj, camera, scene) : (renderer.compile(obj, camera, scene), null); } catch (e) { p = null; } obj.visible = was; return Promise.resolve(p).catch(() => {}); },
+  page: { get allowed() { return !noTricks(); }, away: t => tabAway(t), back: () => tabBack(), where: w => pageWhere(w), poke: w => pagePoke(w), unpoke: w => pageUnpoke(w), note: (t, ms) => pageNote(t, ms) },   // (the jester and the page's small things)
+  shy: { get allowed() { return !noTricks(); }, ask: cb => shyAsk(cb), answer: a => shyAnswer(a), close: hold => shyClose(hold), get curtain() { return shyCurtainState(); } },   // (the jester gone camera shy)
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy

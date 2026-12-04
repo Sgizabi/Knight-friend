@@ -6507,7 +6507,7 @@ const BEASTS = {
     name: 'The jester', hour: 15,
     blurb: 'A trickster in saffron-and-teal motley with bells on every point, a white mask with closed, smiling eyes and a grin that never changes, and nothing behind the mask but a slow swirl of stars. Its face never moves, so it acts with its whole body: quick into a pose, a held beat, then the next. It knows it is being watched and it plays to you (click it for a trick); between shows it rests on the wall, lounges in the grass or leans and watches. When it turns hostile its bells go silent first: they freeze mid-swing and dull, it stops moving, and it turns its grin aside. Under it is another face, with no mouth, and stars through its eyes.',
     variants: [['friendly', 'friendly'], ['cheeky', 'cheeky'], ['hostile', 'hostile (bells silent)']],
-    triggers: [['trick', 'a trick (or click it)'], ['spin', 'spark spin'], ['flip', 'mask flip'], ['juggle', 'juggling'], ['bow', 'a deep bow'], ['jingle', 'bell jingle'],
+    triggers: [['trick', 'a trick (or click it)'], ['spin', 'spark spin'], ['flip', 'mask flip'], ['juggle', 'juggling'], ['bow', 'a deep bow'], ['takeover', 'TAKEOVER (the page)'], ['vlog', 'the vlog (takes the view)'], ['shy', 'camera shy (the card)'], ['poke', 'plays with the page'], ['jingle', 'bell jingle'],
                ['flower', 'paper flower'], ['maskoff', 'mask off'], ['marionette', 'the marionette'], ['cartwheel', 'cartwheels'], ['backflip', 'backflip'], ['handstand', 'handstand walk'],
                ['sneak', 'tiptoe sneak'], ['creep', 'sneak up on Rooken'], ['copy', 'copy Rooken'], ['wallsit', 'rest: sit on the wall'], ['lounge', 'rest: lounge'], ['lean', 'rest: lean on the wall'],
                ['tilt', 'act: head tilts'], ['peek', 'act: peek through fingers'], ['whome', 'act: who, me?'], ['shrug', 'act: shrug'],
@@ -6554,7 +6554,7 @@ const BEASTS = {
       // ---- what this viewer has already been shown at this visit (the gags come once, or a few times, per visit per viewer;
       // kept in this browser only). The preview counts only while the page is open.
       const memKey = 'jest:' + (ap.id || 'preview'), mem = (() => { if (!LIVE) return {}; try { return JSON.parse(localStorage.getItem(memKey)) || {}; } catch { return {}; } })();
-      const CAPS = { cheese: 1, knock: 1, spotlight: 1, fog: 1, hide: 1, sulk: 1, creep: 2, copy: 2, aside: 4, marionette: 2 };
+      const CAPS = { cheese: 1, knock: 1, spotlight: 1, fog: 1, hide: 1, sulk: 1, takeover: 1, vlog: 1, shy: 1, away: 1, poke: 1, creep: 2, copy: 2, aside: 4, marionette: 2 };
       const mayDo = n => (mem[n] || 0) < (CAPS[n] ?? 99) * (LIVE || n === 'cheese' ? 1 : 3), spend = n => { mem[n] = (mem[n] || 0) + 1; if (LIVE) try { localStorage.setItem(memKey, JSON.stringify(mem)); } catch { } };
       // the mouse (computers only): where it points; a click (not a drag) on the jester asks for a trick
       const ptr = { x: 0, y: 0, at: -1e9 }; let down = null;
@@ -6641,6 +6641,15 @@ const BEASTS = {
       root.userData.hint = 'outside the south wall';
       root.userData.trigger = name => { st.trig = name; };   // (the preview's Trigger menu)
       root.userData.jest = { st, J, ACTS: null, quiet(v = true) { st.noAuto = v; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
+      // the tab title while you're away (keep.html tabAway): leave his page for another tab and its title and icon are his
+      // ("Peekaboo!"); come back and they're put back, and he gives you a curious tilt. Once a visit; not while he's hostile;
+      // and never once he has left the keep (the listener takes itself away).
+      const AWAY_TEXT = ['Peekaboo!', 'Come back! ✶', 'He’s waiting…'];
+      let awayOn = false;
+      const onVis = () => { if (!root.parent) { document.removeEventListener('visibilitychange', onVis); return; }
+        if (document.hidden) { if (!awayOn && A.page?.allowed && st.mood < .5 && mayDo('away') && (!LIVE || st.watched > 10) && A.page.away(AWAY_TEXT[Math.floor(Math.random() * AWAY_TEXT.length)])) { awayOn = true; spend('away'); } }
+        else if (awayOn) { awayOn = false; A.page.back(); if (!st.act && st.mood < .5) st.trig = 'tilt'; } };
+      document.addEventListener('visibilitychange', onVis);
       // ---- posing. Its joints move quickly and settle cleanly into each pose (no springy overshoot: that is the stranger's), and
       // its acts are built pose to pose: a quick move into a clear pose, a held beat, the next. beat() says which pose is now.
       const W = (n, x = 0, y = 0, z = 0) => R.want(n, x, y, z);
@@ -6650,6 +6659,57 @@ const BEASTS = {
       const arm = (sx, x, z, el, y = 0) => { W('sh' + sx, x, y, sx * z); W('el' + sx, el); aim[sx] = null; LIMB.free(sx); };
       const beat = (at, marks) => { let i = -1; for (const m of marks) if (at >= m) i++; return i; };
       const env = (at, dur, a = .35, b = .35) => smooth(0, a, at) * (1 - smooth(dur - b, dur, at));
+      // ---- fluid moves (the book: one eased motion between real key poses, on arcs, never stopping partway). keyPath puts
+      // a hand on one smooth curve through its key poses: keys [{ t, p: [x, y, z], palm, fingers, pole, stop }]. The curve
+      // carries its speed through every inner key (so it bends round them on an arc instead of stopping at each); it starts
+      // and stops only where a key says stop (the first and last always do; a hold is two stop keys at the same place).
+      // Palm, fingers and elbow turn between keys, eased the same way.
+      const nrmA = (a, b, u) => { const x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = a[2] + (b[2] - a[2]) * u, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+      const keyPath = (K, at) => {
+        const n = K.length, out = {}; if (at <= K[0].t) return { ...K[0] }; if (at >= K[n - 1].t) return { ...K[n - 1] };
+        let i = 0; while (K[i + 1].t < at) i++;
+        const A_ = K[i], B_ = K[i + 1], h = B_.t - A_.t, s = (at - A_.t) / h, s2 = s * s, s3 = s2 * s;
+        const stop = k => k === 0 || k === n - 1 || K[k].stop, tan = k => stop(k) ? [0, 0, 0] : [0, 1, 2].map(j => (K[k + 1].p[j] - K[k - 1].p[j]) / (K[k + 1].t - K[k - 1].t));
+        const mA = tan(i), mB = tan(i + 1);
+        out.p = [0, 1, 2].map(j => (2 * s3 - 3 * s2 + 1) * A_.p[j] + (s3 - 2 * s2 + s) * h * mA[j] + (-2 * s3 + 3 * s2) * B_.p[j] + (s3 - s2) * h * mB[j]);
+        const a0 = stop(i), b0 = stop(i + 1), u = a0 && b0 ? s2 * (3 - 2 * s) : a0 ? 2 * s2 - s3 : b0 ? s + s2 - s3 : s;   // (turning eases in and out only where the hand does)
+        if (A_.palm && B_.palm && A_.fingers && B_.fingers) Object.assign(out, oriAt(A_, B_, u));
+        if (A_.pole && B_.pole) out.pole = nrmA(A_.pole, B_.pole, u);
+        return out;
+      };
+      // the hand's turn between two keys: as one turn the short way round (never through a halfway with no clear way, as
+      // blending the two directions apart would be when a hand turns right over)
+      const keyQ = k => k._q ??= (() => { const y = V(...k.fingers).normalize(), x = V(...k.palm); x.addScaledVector(y, -x.dot(y)).normalize(); return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, V(0, 0, 0).crossVectors(x, y))); })();
+      const oriAt = (A_, B_, u) => { const q = keyQ(A_).clone().slerp(keyQ(B_), u), p = V(1, 0, 0).applyQuaternion(q), f = V(0, 1, 0).applyQuaternion(q); return { palm: p.toArray(), fingers: f.toArray() }; };
+      // where a hand is now, as a key (in the chest's frame, written for its left hand: x out to its own side), so a move can start from it
+      // (or in another frame, a part of the body, by a part of the hand: handKey(sx, t, hips, 'fist'); the elbow's way is always in the chest's frame)
+      const handKey = (sx, t, F = J.chest, by = null) => { F.updateWorldMatrix(true, false); J.chest.updateWorldMatrix(true, false); const A_ = arms.find(x => x.sx === sx); A_.hand.updateWorldMatrix(true, false);
+        const b = by ? HAND_AT[by] : [0, 0, 0], p = F.worldToLocal(A_.hand.localToWorld(V(b[0] * sx, b[1], b[2]))), q = F.getWorldQuaternion(new T.Quaternion()).invert().multiply(A_.hand.getWorldQuaternion(new T.Quaternion()));
+        const palm = V(-sx, 0, 0).applyQuaternion(q), fing = V(0, -1, 0).applyQuaternion(q);
+        const el = J.chest.worldToLocal(A_.el.getWorldPosition(V(0, 0, 0))), sh = J.chest.worldToLocal(A_.sh.getWorldPosition(V(0, 0, 0))), wc = J.chest.worldToLocal(A_.hand.getWorldPosition(V(0, 0, 0))), pole = el.sub(sh.add(wc).multiplyScalar(.5)).normalize();   // (all in the chest's frame, whatever frame the hand's key is in)   // (the elbow's way from the middle of shoulder and wrist)
+        const s0 = J.chest.worldToLocal(A_.sh.getWorldPosition(V(0, 0, 0)));   // (its shoulder, for moves that need it)
+        return { t, p: [p.x * sx, p.y, p.z], palm: [palm.x * sx, palm.y, palm.z], fingers: [fing.x * sx, fing.y, fing.z], pole: [pole.x * sx, pole.y, pole.z], sh: [s0.x * sx, s0.y, s0.z], stop: true }; };
+      // the start of a two-handed move: each hand from where it is, its elbow where it is. Hands folded, behind its back, at
+      // its chin or on its hip come out to its sides first, and on into the move without stopping; returns how long that
+      // takes (lead: the move's own times start then; 0 when both hands are already down at its sides). Sets a.K (its right
+      // hand's keys so far) and a.KL (its left's); handsThen(a.K, keys, lead) adds the move's own keys after them.
+      //   (first straight away from the body, out from its middle and to its side; then wide round the hip and in. A hand
+      //   holding the other's wrist behind its back lets go first, the held one a beat later. On the way the hand turns as
+      //   an arm hangs, the fingers along the arm and the palm in: a turn straight from how it was to how it will be can
+      //   need more roll than a forearm has, and the wrist would jump)
+      const HAND_SIDE = { p: [.24, -.04, .12], palm: [-1, 0, .1], fingers: [0, -1, .1], pole: [.85, -.5, .1] };   // (a hand loose at its side, clear of the thigh)
+      const handsLead = a => {
+        const S0 = HAND_SIDE, kR = handKey(-1, 0), kL = handKey(1, 0), far = k => Math.hypot(k.p[0] - S0.p[0], k.p[1] - S0.p[1], k.p[2] - S0.p[2]) > .07;
+        const L0 = a.lead = far(kR) || far(kL) ? .45 : 0;
+        const nat = (k, p) => { const d = [p[0] - k.sh[0], p[1] - k.sh[1], p[2] - k.sh[2]], l = Math.hypot(...d) || 1; return { palm: [-1, 0, 0], fingers: d.map(x => x / l) }; };
+        const out = (k, wait = 0) => { const r = Math.hypot(k.p[0], k.p[2]) || 1, w = [k.p[0] + k.p[0] / r * .1 + .08, k.p[1] - .02, k.p[2] + k.p[2] / r * .1], m = [Math.max(.33, w[0]), (w[1] + S0.p[1]) / 2, (w[2] + S0.p[2]) / 2];
+          return [k, ...(wait ? [{ ...k, t: wait }] : []), { t: .18 + wait * .5, p: w, ...nat(k, w), pole: k.pole }, { t: .32 + wait * .3, p: m, ...nat(k, m), pole: S0.pole }, { t: .45, ...S0 }]; };
+        a.K = L0 ? out(kR) : [kR]; a.KL = L0 ? out(kL, st.idleKind === 'behind' ? .1 : 0) : [kL]; return L0;
+      };
+      const handsThen = (K, keys, L0) => [...K, ...keys.map(x => ({ ...x, t: x.t + L0 }))];
+      // a joint's pose blended over the base pose by f (the base is what stand() asked for this frame)
+      const mixW = (n, f, x = 0, y = 0, z = 0) => { const w = R.J[n].want; W(n, w[0] + (x - w[0]) * f, w[1] + (y - w[1]) * f, w[2] + (z - w[2]) * f); };
+      const mixLeg = (sx, f, th, kn, an, to = 0, thz = sx * .05) => { mixW('th' + sx, f, th, 0, thz); mixW('kn' + sx, f, kn); mixW('an' + sx, f, an); mixW('to' + sx, f, to); };
       const LOCAL = (w, out) => g.worldToLocal(out.copy(w));
       // hands placed by the limb system (jestLimbs): a world point, a point in its own frame, a point by the face; place() takes a full spec
       const LIMB = J.limbs = jestLimbs(J), FEET = J.feet = jestFeet(J), TOSS = J.toss = jestToss(J);
@@ -6779,6 +6839,248 @@ const BEASTS = {
       const seatFor = x => SEATS.slice().sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0];
       // a walk of a few legs (route: [[x, z], ...]); true once it has arrived
       const route = a => { if (st.target) return false; if (a.route?.length) { const [x, z] = a.route.shift(); st.target = [x, z, a.pace || 1.2]; return false; } return true; };
+      // ---- his own place, where the vlog takes you: a round stage striped in his saffron and teal, ringed with striped poles
+      // hung with pennants, juggling balls drifting in the air over it, all under a dome of the slow stars that are behind his
+      // mask (a slow swirl overhead, nebula in his colours). Built the first time it's needed, around wherever he stands;
+      // lit by itself, so it reads by day or night. And the swirl that takes you there and back (a disc of his star swirl).
+      let DIM = null; root.userData.jest.dim = () => DIM;   // (for testing)
+      const dimBuild = () => {
+        const grp = new T.Group(); grp.visible = false;
+        const skyM = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, side: T.BackSide, depthWrite: false,
+          vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+          fragmentShader: `uniform float uT; varying vec3 vD;
+            float h(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+            float n(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+              return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y),
+                         mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
+            float fbm(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * n(p); p *= 2.03; a *= .5; } return s; }
+            void main(){
+              vec3 d = normalize(vD); float a = uT * .015, c = cos(a), s = sin(a); d.xz = mat2(c, -s, s, c) * d.xz;
+              vec3 col = mix(vec3(.015, .012, .04), vec3(.04, .03, .1), smoothstep(-.2, .9, d.y));
+              col += mix(vec3(.06, .26, .28), vec3(.42, .24, .08), .5 + .5 * sin(atan(d.z, d.x) * 2. + .7)) * exp(-abs(d.y - .03) * 7.) * .85;   // (a haze along the horizon: the dancers stand out against it)
+              float nb = fbm(d * 2.6 + vec3(0., uT * .01, 0.));
+              col += mix(vec3(.05, .28, .32), vec3(.9, .58, .2), smoothstep(.45, .75, nb)) * pow(nb, 3.) * 1.1 * smoothstep(-.4, .5, d.y);
+              vec2 q = d.xz / (1. + max(d.y, 0.)); float r = length(q), th = atan(q.y, q.x) + 1.7 / (r + .25) - uT * .07;
+              float arm = pow(.5 + .5 * sin(th * 3.), 6.) * exp(-r * 2.5) * smoothstep(.1, .7, d.y);
+              col += mix(vec3(.9, .58, .2), vec3(.2, .6, .62), r) * arm * .5 + vec3(1., .85, .6) * exp(-r * 7.) * .25 * smoothstep(.3, .9, d.y);
+              for (int L = 0; L < 2; L++) { float S = L == 0 ? 60. : 130.; vec3 cl = d * S, id = floor(cl); float st = h(id + float(L) * 17.);
+                col += vec3(1., .93, .8) * step(L == 0 ? .985 : .975, st) * smoothstep(.32, .0, length(fract(cl) - .5)) * (.65 + .35 * sin(uT * 1.7 + st * 60.)) * (L == 0 ? 1.4 : .8); }
+              gl_FragColor = vec4(col, 1.);
+            }` });
+        grp.add(new T.Mesh(new T.SphereGeometry(40, 48, 24), skyM));
+        // the stage: sixteen wedges, saffron and teal, a thin line of gold between; a brass rim
+        const wedges = canvasTex(512, 512, (c, w) => { const n = 16; for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? JEST.teal : JEST.saffron; c.beginPath(); c.moveTo(w / 2, w / 2); c.arc(w / 2, w / 2, w / 2, i / n * 6.2832, (i + 1) / n * 6.2832); c.closePath(); c.fill(); }
+          c.strokeStyle = JEST.brass; c.lineWidth = 3; for (let i = 0; i < n; i++) { const a = i / n * 6.2832; c.beginPath(); c.moveTo(w / 2, w / 2); c.lineTo(w / 2 + Math.cos(a) * w / 2, w / 2 + Math.sin(a) * w / 2); c.stroke(); }
+          c.fillStyle = JEST.brass; c.beginPath(); c.arc(w / 2, w / 2, 26, 0, 6.3); c.fill(); });
+        const stage = new T.Mesh(new T.CircleGeometry(3.2, 64), new T.MeshBasicMaterial({ map: wedges, color: '#b8ab98' })); stage.rotation.x = -Math.PI / 2; grp.add(stage);
+        const brassM = new T.MeshStandardMaterial({ color: JEST.brass, metalness: .7, roughness: .35, emissive: '#5a4210', emissiveIntensity: .5 });
+        const rim = new T.Mesh(new T.TorusGeometry(3.2, .06, 8, 96), brassM); rim.rotation.x = Math.PI / 2; rim.position.y = .03; grp.add(rim);
+        // the poles: striped, brass-topped; pennants hung in a sag between each pair
+        const bands = canvasTex(64, 256, (c, w, h) => { for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? JEST.teal : JEST.saffron; c.fillRect(0, i * h / 16, w, h / 16); } });
+        const poleM = new T.MeshBasicMaterial({ map: bands, color: '#c9bba6' }), tops = [], N = 8, PR = 4.6, PH = 3.2;
+        for (let i = 0; i < N; i++) { const a = i / N * 6.2832 + .2, x = Math.cos(a) * PR, z = Math.sin(a) * PR;
+          const pole = new T.Mesh(new T.CylinderGeometry(.05, .06, PH, 10), poleM); pole.position.set(x, PH / 2, z); grp.add(pole);
+          const top = new T.Mesh(new T.IcosahedronGeometry(.11, 2), brassM); top.position.set(x, PH + .08, z); grp.add(top); tops.push(top.position); }
+        const pos = [], col = [], cc = new T.Color(), FL = 7;
+        for (let i = 0; i < N; i++) { const p0 = tops[i], p1 = tops[(i + 1) % N];
+          for (let k = 0; k < FL; k++) { const u = (k + .5) / FL, x = p0.x + (p1.x - p0.x) * u, z = p0.z + (p1.z - p0.z) * u, y = PH - .05 - Math.sin(u * Math.PI) * .45, dx = (p1.x - p0.x) / FL * .42, dz = (p1.z - p0.z) / FL * .42;
+            pos.push(x - dx, y, z - dz, x + dx, y, z + dz, x, y - .32, z); cc.set(CONF[(i * FL + k) % CONF.length]); for (let v = 0; v < 3; v++) col.push(cc.r, cc.g, cc.b); } }
+        const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); fg.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+        grp.add(new T.Mesh(fg, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
+        // juggling balls drifting over the stage, each on its own slow loop
+        const balls_ = [...Array(7)].map((_, i) => { const m = new T.Mesh(new T.IcosahedronGeometry(.09, 2), new T.MeshStandardMaterial({ color: CONF[i % CONF.length], roughness: .45, emissive: CONF[i % CONF.length], emissiveIntensity: .25 }));
+          grp.add(m); return { m, r: 1.6 + (i % 3) * .8, a: i * .9, y: 1.4 + (i % 4) * .45, s: .12 + (i % 3) * .05 }; });
+        const lamp = new T.PointLight('#ffd9a0', 7, 14, 1.6); lamp.position.set(0, 3.4, 1); grp.add(lamp, new T.HemisphereLight('#6d6aa8', '#2a1c10', .9));
+        // (the swirl covers the view outright while the world changes behind it: dark at heart, his colours wound into it,
+        // stars, its rim fading out)
+        const portal = new T.Mesh(new T.CircleGeometry(1, 64), new T.ShaderMaterial({ uniforms: { uT: { value: 0 }, uOpen: { value: 0 }, uCam: { value: new T.Vector3() } }, transparent: true, depthWrite: false, depthTest: false,
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+          fragmentShader: `uniform float uT, uOpen; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+            void main(){ vec2 c = vUv * 2. - 1.; float r = length(c), sw = atan(c.y, c.x) + 2.2 / (r + .25) - uT * .7;
+              vec3 col = mix(vec3(.015, .012, .04), vec3(.04, .16, .18), smoothstep(.95, .25, r));
+              float arms = pow(.5 + .5 * sin(sw * 3.), 5.) * (1.1 - r);
+              col += mix(vec3(.9, .58, .2), vec3(.12, .45, .48), r) * arms * .9 + vec3(1., .85, .6) * exp(-r * 6.) * .6;
+              vec2 sp = vec2(sw * 3., r * 14.); float st = h(floor(sp)); col += vec3(1., .93, .8) * step(.95, st) * smoothstep(.4, 0., length(fract(sp) - .5));
+              gl_FragColor = vec4(col, smoothstep(1., .82, r) * uOpen); }` }));
+        portal.renderOrder = 999; portal.visible = false;
+        // his mask, drawn: white glaze, a brass rim, closed smiling eyes, the wide grin, the gold diamond on the brow (never any
+        // other face: the moon and the clouds wear exactly his). soft: faint pale strokes only, blurred, for the clouds
+        const drawMask = (c, cx, cy, h, soft) => { const w = h * .78; c.save(); c.lineCap = 'round';
+          if (soft) { c.shadowColor = '#fff'; c.shadowBlur = h * .06; c.strokeStyle = 'rgba(255,245,225,.9)'; c.lineWidth = h * .035; c.beginPath(); c.ellipse(cx, cy, w / 2, h / 2, 0, 0, 6.3); c.stroke(); }
+          else { c.fillStyle = '#f4efe6'; c.beginPath(); c.ellipse(cx, cy, w / 2, h / 2, 0, 0, 6.3); c.fill(); c.strokeStyle = JEST.brass; c.lineWidth = h * .045; c.stroke(); }
+          c.strokeStyle = soft ? 'rgba(255,245,225,.95)' : '#1b1414'; c.lineWidth = h * .05;
+          for (const sx of [-1, 1]) { c.beginPath(); c.arc(cx + sx * w * .22, cy - h * .06, w * .12, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+          if (soft) { c.lineWidth = h * .045; c.beginPath(); c.moveTo(cx - w * .3, cy + h * .12); c.quadraticCurveTo(cx, cy + h * .42, cx + w * .3, cy + h * .12); c.stroke(); }
+          else { c.fillStyle = '#7a1f1f'; c.beginPath(); c.moveTo(cx - w * .32, cy + h * .1); c.quadraticCurveTo(cx, cy + h * .45, cx + w * .32, cy + h * .1); c.quadraticCurveTo(cx, cy + h * .24, cx - w * .32, cy + h * .1); c.fill();
+            c.fillStyle = '#e2b54a'; c.beginPath(); c.moveTo(cx, cy - h * .42); c.lineTo(cx + w * .05, cy - h * .35); c.lineTo(cx, cy - h * .28); c.lineTo(cx - w * .05, cy - h * .35); c.closePath(); c.fill(); }
+          c.restore(); };
+        // the moon, low behind his stage, wearing his mask (the focus of the place); a warm haze round it
+        const moonTex = canvasTex(512, 512, (c, w) => { const g_ = c.createRadialGradient(w * .45, w * .42, w * .05, w / 2, w / 2, w * .49); g_.addColorStop(0, '#fbf3e2'); g_.addColorStop(1, '#c9bfae');
+          c.fillStyle = g_; c.beginPath(); c.arc(w / 2, w / 2, w * .48, 0, 6.3); c.fill();
+          for (let i = 0; i < 14; i++) { const a = nz(i) * 6.28, r = nz(i + 40) * w * .38, rr = w * (.02 + nz(i + 80) * .05); c.fillStyle = 'rgba(120,108,96,.18)'; c.beginPath(); c.arc(w / 2 + Math.cos(a) * r, w / 2 + Math.sin(a) * r, rr, 0, 6.3); c.fill(); }
+          drawMask(c, w / 2, w / 2 + w * .02, w * .8, false); });
+        const moon = new T.Sprite(new T.SpriteMaterial({ map: moonTex, depthWrite: false, fog: false })); moon.scale.setScalar(18); moon.position.set(0, 10, -31); grp.add(moon);
+        const haze = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#ffcf8a', transparent: true, opacity: .45, depthWrite: false, blending: T.AdditiveBlending, fog: false })); haze.scale.setScalar(40); haze.position.copy(moon.position).add(V(0, 0, -.5)); grp.add(haze);
+        // his mask again and again in the clouds, faint, each fading in and out on its own (you notice them only after a moment)
+        const cloudTex = canvasTex(256, 256, (c, w) => drawMask(c, w / 2, w / 2, w * .7, true)), clouds = new T.Group(); grp.add(clouds);
+        const cm = [...Array(13)].map((_, i) => { const az = nz(i + 7) * 6.28, el = .18 + nz(i + 21) * .75, d = 33, m = new T.Sprite(new T.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+          m.position.set(Math.cos(az) * Math.cos(el) * d, Math.sin(el) * d, Math.sin(az) * Math.cos(el) * d); m.scale.setScalar(4 + nz(i + 33) * 5); m.material.rotation = (nz(i + 51) - .5) * .5; clouds.add(m); return { m, w: .15 + nz(i + 61) * .2, ph: nz(i + 71) * 6.28, top: .07 + nz(i + 91) * .1 }; });
+        // the others: his troupe of shadows, dancing in a ring out past the poles. Each is his own body (jesterBody), all of it
+        // one flat black, his mask black too but for two red dots where his eyes are, and each dances a dance of its own,
+        // slowly (a strut round the ring, a slow pirouette, a courtly bow, a sway with its arms up, a skip round the ring,
+        // slow hand flourishes). Glance at one (press and drag) and it stops, turns and stares, until you look away; they
+        // never come any closer. Posed joint by joint only (none of his hand, foot or cloth systems): cheap enough for six.
+        const shade = new T.MeshBasicMaterial({ color: '#07050b' }), red = new T.MeshBasicMaterial({ color: '#ff2a1e' }), glowM = new T.SpriteMaterial({ map: puff(), color: '#ff3a24', transparent: true, opacity: .8, depthWrite: false, blending: T.AdditiveBlending, fog: false });
+        const STYLES = ['strut', 'spin', 'bow', 'sway', 'skip', 'flourish'];
+        const dancers = STYLES.map((style, i) => { const root_ = new T.Group(); grp.add(root_); const B = jesterBody(root_, root_);
+          root_.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) { o.material = shade; o.castShadow = o.receiveShadow = false; } else if (o.isSprite) o.visible = false; });
+          B.vortex.visible = false; B.motes.forEach(m => m.visible = false);
+          const eyes = [-1, 1].map(sx => { const e = new T.Mesh(new T.SphereGeometry(.014, 6, 4), red); e.position.set(sx * .036, .13, .125); B.head.add(e); const gl = new T.Sprite(glowM); gl.scale.setScalar(.06); gl.position.copy(e.position); B.head.add(gl); return gl; });
+          const a0 = i / STYLES.length * 6.283 + .3;
+          return { style, root: root_, B, eyes, a: a0, r: 8.8 + (i % 2) * .6, ph: i * 1.3, tempo: .42 + (i % 3) * .05, look: 0, held: 0, spin: 0 }; });
+        A.scene.add(grp, portal);
+        const camF = V(0, 0, 0), dTo = V(0, 0, 0), hw = V(0, 0, 0);
+        return { grp, skyM, moon, balls: balls_, portal, dancers, tick(t, dt = 1 / 60) { skyM.uniforms.uT.value = t; for (const b of balls_) { const a = b.a + t * b.s; b.m.position.set(Math.cos(a) * b.r, b.y + Math.sin(t * .7 + b.a) * .25, Math.sin(a) * b.r); b.m.rotation.y = t * .5 + b.a; }
+            portal.material.uniforms.uT.value = t; clouds.rotation.y = -t * .015;
+            for (const c_ of cm) c_.m.material.opacity = c_.top * Math.max(0, Math.sin(t * c_.w + c_.ph)) ** 2;
+            // the troupe: each its own slow dance; caught in your glance, it eases still, turns to you and stares, eyes brighter
+            A.camera.getWorldDirection(camF); const gl_ = A.camGrab?.glance || [0, 0], glancing = A.camGrab?.dragging || Math.hypot(gl_[0], gl_[1]) > .06;
+            const few = A.qLevel === 'low';   // (on the lowest quality, half the troupe: each is his whole body, many pieces to draw)
+            for (const d of dancers) { d.root.visible = !few || dancers.indexOf(d) % 2 === 0; if (!d.root.visible) continue; const B = d.B, Wd = (n, x = 0, y = 0, z = 0) => B.R.want(n, x, y, z), m = 1 - d.look;
+              B.head.getWorldPosition(hw); dTo.subVectors(hw, A.camera.position); const seen_ = glancing && camF.angleTo(dTo) < .3;
+              d.held = seen_ ? 1.2 : Math.max(0, d.held - dt); d.look += ((d.held > 0 ? 1 : 0) - d.look) * Math.min(1, dt * 3);
+              d.ph += dt * d.tempo * 6.283 * m; const ph = d.ph, s1 = Math.sin(ph), c1 = Math.cos(ph), up = Math.max(0, s1), dn = Math.max(0, -s1);
+              const moves = d.style === 'strut' || d.style === 'skip'; d.a += dt * (moves ? .07 : 0) * m;
+              const x = Math.cos(d.a) * d.r, z = Math.sin(d.a) * d.r; d.root.position.set(x, 0, z);
+              grp.worldToLocal(dTo.copy(A.camera.position)); const yC = Math.atan2(dTo.x - x, dTo.z - z), yIn = Math.atan2(-x, -z), yT = Math.atan2(-Math.sin(d.a), Math.cos(d.a)) * -1;   // (to you; in to the stage; along the ring)
+              let yaw = moves ? Math.atan2(-Math.sin(d.a), Math.cos(d.a)) : yIn; let dy = yC - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); d.root.rotation.y = yaw + dy * d.look;
+              for (const n of ['chest', 'neck', 'head', 'hips']) Wd(n); for (const sx of [1, -1]) { Wd('sh' + sx, 0, 0, sx * .12); Wd('el' + sx, -.15); Wd('wr' + sx); Wd('th' + sx, 0, 0, sx * .05); Wd('kn' + sx); Wd('an' + sx); Wd('to' + sx); }
+              let dip = 0, spinV = 0;
+              if (d.style === 'strut') { for (const sx of [1, -1]) { const k = Math.max(0, Math.sin(ph + (sx > 0 ? 0 : Math.PI))); Wd('th' + sx, -.55 * k * m, 0, sx * .05); Wd('kn' + sx, 1.0 * k * m); Wd('an' + sx, .35 * k * m); Wd('sh' + sx, .35 * Math.sin(ph + (sx > 0 ? Math.PI : 0)) * m, 0, sx * .25); Wd('el' + sx, -.5 * m - .15); }
+                Wd('chest', -.06 * m, 0, .06 * s1 * m); Wd('head', -.12 * m, 0, .05 * c1 * m); dip = .025 * Math.abs(c1); }
+              if (d.style === 'spin') { spinV = .8; for (const sx of [1, -1]) { Wd('sh' + sx, -.1 * m, 0, sx * (.4 + 1.3 * m + .25 * s1 * m)); Wd('el' + sx, -.1); } Wd('th1', -.55 * m, 0, .05); Wd('kn1', 1.25 * m); Wd('an1', .5 * m); Wd('head', -.15 * m, 0, .1 * s1 * m); }
+              if (d.style === 'bow') { const b = Math.pow(Math.max(0, Math.sin(ph * .5)), 2) * m; Wd('chest', .9 * b - .08 * (1 - b) * m); Wd('hips', .2 * b); Wd('sh-1', -2.2 * (1 - b) * m - 1.0 * b, 0, -.4 * m); Wd('el-1', -.4 - .6 * b); Wd('sh1', .7 * b, 0, .3 + .7 * b); Wd('th-1', .35 * b * m, 0, -.05); Wd('kn-1', .35 * b * m); Wd('th1', -.2 * b * m, 0, .05); Wd('head', .3 * b); }
+              if (d.style === 'sway') { for (const sx of [1, -1]) { Wd('sh' + sx, -.3 * m, 0, sx * (.3 + 2.0 * m)); Wd('el' + sx, -.5 * m - .15); } Wd('chest', 0, 0, .28 * s1 * m); Wd('head', 0, 0, -.18 * s1 * m); B.pv.rotation.z = .05 * s1 * m; for (const sx of [1, -1]) Wd('kn' + sx, .2 * (1 + sx * s1) * m); dip = .03 * (1 - Math.abs(s1)) * m; }
+              if (d.style === 'skip') { for (const sx of [1, -1]) { const k = Math.max(0, Math.sin(ph * 2 + (sx > 0 ? 0 : Math.PI))); Wd('th' + sx, -.7 * k * m, 0, sx * .05); Wd('kn' + sx, 1.3 * k * m); Wd('an' + sx, .4 * k * m); Wd('sh' + sx, -.2 * m, 0, sx * (.3 + 1.6 * up * m)); Wd('el' + sx, -.3 - .4 * dn * m); } Wd('chest', -.1 * m); dip = -.08 * Math.abs(Math.sin(ph * 2)) * m; }
+              if (d.style === 'flourish') { for (const sx of [1, -1]) { const k = Math.max(0, Math.sin(ph + (sx > 0 ? 0 : Math.PI))); Wd('sh' + sx, -.5 * k * m, 0, sx * (.2 + 1.2 * k * m)); Wd('el' + sx, -.3 - .7 * k * m); Wd('wr' + sx, 0, 1.4 * Math.sin(ph * 2) * k * m, 0); } Wd('head', 0, .25 * s1 * m, .22 * c1 * m); Wd('chest', -.05 * m, .15 * s1 * m); d.root.rotation.y += .35 * Math.sin(ph * .3) * m; }
+              if (d.style !== 'sway') B.pv.rotation.z = 0;
+              d.spin += dt * spinV * m; if (d.look > .01) d.spin += (Math.round(d.spin / 6.283) * 6.283 - d.spin) * Math.min(1, dt * 3 * d.look); B.pv.rotation.y = d.spin;   // (caught mid-turn: it turns round to face you)
+              // its head to you while it stares (else where the dance has it)
+              let hy = yC - d.root.rotation.y - d.spin; hy = Math.atan2(Math.sin(hy), Math.cos(hy)); const hw_ = B.R.J.head.want; Wd('head', hw_[0] * m, hy * d.look * .8 + hw_[1] * m, hw_[2] * m);
+              B.pv.position.y = 1 - dip; B.R.step(dt);
+              for (const e of d.eyes) e.scale.setScalar(.06 + .04 * d.look); } } };
+      };
+      // the swirl: open (0..1) at a world point, facing the camera
+      const swirl = (at, open, t) => { const P_ = DIM.portal; P_.visible = open > .005; if (!P_.visible) return; P_.position.copy(at); P_.quaternion.copy(A.camera.quaternion);
+        P_.scale.setScalar(.15 + .85 * open); P_.material.uniforms.uOpen.value = Math.min(1, open * 1.4); };
+      // ---- the vlog (see ACTS.vlog). The camera sits just off the palm of his right glove, looking where he points it; it is
+      // carried on the hand's own smooth path, with a little handheld wobble (none with reduced motion).
+      const VLOG = { on: false };
+      const vlogStop = () => { VLOG.on = false; if (DIM) { DIM.grp.visible = false; DIM.portal.visible = false; } if (A.camGrab?.on) A.camGrab.end(); };
+      const holdsOf = K => { const out = []; for (let i = 0; i < K.length - 1; i++) { const p = K[i], q = K[i + 1]; if (p.stop && q.stop && Math.hypot(p.p[0] - q.p[0], p.p[1] - q.p[1], p.p[2] - q.p[2]) < 1e-4) out.push([p.t, q.t]); } return out; };
+      const VT = { grab: .75, held: 1.5, show: 4.0, back: 7.0, swap: 8.3, out: 8.9, home: 16.0, swapBack: 16.6, end: 17.2 };
+      const vlogPose = (a, at, t) => {
+        const sxR = -1, AR = arms.find(x => x.sx === sxR), mk = () => { mask.updateMatrixWorld(true); return mask.localToWorld(V(0, -.02, .05)); };
+        if (!a.K) { const L0 = handsLead(a); a.dur = 18.6 + L0;
+          const UP = [.95, 0, .25], DN = HAND_SIDE.pole, shR = handKey(-1, 0).sh, hd = (() => { const d = [-.12, .8, .58], l = Math.hypot(...d); return d.map(x => x / l); })();
+          // (held up high: as far up and forward as his short arm goes with the elbow still bent and out, never the salute's straight arm)
+          const HIGH = { p: [shR[0] + hd[0] * .47, shR[1] + hd[1] * .47, shR[2] + hd[2] * .47], palm: [-.1, -.7, -.7], fingers: [.05, .7, -.7], pole: UP }, OUT = { p: [.26, .5, .44], palm: [.1, .1, 1], fingers: [0, 1, -.1], pole: [.9, -.35, .15] };   // (held out in front, filming what he faces)
+          const s = (t_, k) => ({ t: t_, ...k, stop: true }), m = (t_, k, o = {}) => ({ t: t_, ...k, ...o });
+          const R_ = [s(.55, { p: [.22, .42, .38], palm: [0, .1, 1], fingers: [.1, .75, .65], pole: [.8, -.5, .15] }), s(.75, { p: [.22, .42, .38], palm: [0, .1, 1], fingers: [.1, .75, .65], pole: [.8, -.5, .15] }),   // (reaching out to you, and taking it)
+            s(1.5, HIGH), m(2.3, HIGH, { p: [shR[0] + hd[0] * .43, shR[1] + hd[1] * .43, shR[2] + hd[2] * .43] }), s(3.2, HIGH), s(4.0, HIGH), s(4.8, OUT), s(6.2, OUT), s(7.0, HIGH), s(8.9, HIGH),   // (a close-up; out to show the knight; back)
+            m(10.5, HIGH, { p: [HIGH.p[0] + .06, HIGH.p[1] - .03, HIGH.p[2]] }), m(12.5, HIGH, { p: [HIGH.p[0] - .05, HIGH.p[1] - .02, HIGH.p[2]] }), s(16.0, HIGH), m(17.0, { p: [.26, .3, .3], palm: [-.6, -.3, .5], fingers: [0, -.2, 1], pole: DN }), s(18.0, HAND_SIDE)];   // (in his place; then down)
+          // his free hand: down; a wave; presenting the knight (palm up, toward him, at his waist); presenting his place; a wave goodbye
+          const kL = handKey(1, 0), PRES = { p: [.28, .16, .34], palm: [.05, .95, .3], fingers: [.35, .1, 1], pole: DN };   // (he has turned to face the knight: presenting him, palm up, out in front)
+          const WV = (t_, f) => ({ t: t_, p: [.3, .42, .25], palm: [0, 0, 1], fingers: [f, 1, .1], pole: DN });
+          const L_ = [s(1.5, HAND_SIDE), WV(2.2, .3), WV(2.5, -.3), WV(2.8, .3), WV(3.1, -.3), s(3.7, HAND_SIDE), s(4.8, PRES), s(6.2, PRES), s(7.0, HAND_SIDE), s(9.4, HAND_SIDE),
+            m(10.2, { p: [.42, .42, .3], palm: [.2, .95, .2], fingers: [.85, .2, .45], pole: DN }), s(11.2, { p: [.46, .5, .05], palm: [.25, .9, -.1], fingers: [.85, .3, -.4], pole: DN }), m(11.9, { p: [.38, .2, .1], palm: [-1, 0, 0], fingers: (() => { const d = [.38 - kL.sh[0], .2 - kL.sh[1], .1 - kL.sh[2]], l = Math.hypot(...d); return d.map(x => x / l); })(), pole: DN }), s(12.6, HAND_SIDE),   // (down by way of the arm's own hang: no forearm roll past what it has)
+            WV(17.4, .3), WV(17.7, -.3), WV(18.0, .3), s(18.5, HAND_SIDE)];
+          a.K = handsThen(a.K, R_, L0); a.KL = handsThen(a.KL, L_, L0); a.holds = [...holdsOf(a.K), ...holdsOf(a.KL)]; }
+        const L0 = a.lead, bt = at - L0;
+        for (const [sx, K] of [[-1, a.K], [1, a.KL]]) { const k = keyPath(K, at); hand(sx, 'chest', k.p, { palm: k.palm, fingers: k.fingers, pole: k.pole, snap: true }); }
+        hp[-1] = bt < .55 ? 'open' : bt < 17.0 ? 'grip' : 'relaxed'; hp[1] = (bt > 2.1 && bt < 3.4) || bt > 17.3 ? 'spread' : (bt > 4.5 && bt < 6.5) || (bt > 9.9 && bt < 12.2) ? 'open' : 'relaxed';
+        // showing you the knight: he turns round to face him (stepping round), filming him over his outstretched hand, and back
+        if (a.yaw0 == null && a.show) { a.yaw0 = a.yaw ?? st.yaw; const kp = a.show === 'knight' && knight() ? knight().root.getWorldPosition(V(0, 0, 0)) : a.keepAt; a.yawK = Math.atan2(kp.x - st.x, kp.z - st.z); }
+        if (a.yaw0 != null) { let d = a.yawK - a.yaw0; d = Math.atan2(Math.sin(d), Math.cos(d)); d = Math.max(-2, Math.min(2, d)); a.yaw = a.yaw0 + d * smooth(3.9, 5.3, bt) * (1 - smooth(6.0, 7.4, bt)); }   // (slow enough for his feet to step round cleanly; never quite all the way round: the knight at the frame's edge)
+        if (bt > .3 && (bt < 3.9 || bt > 7.4)) FEET.hold();
+        // where the view goes (once it's his): its target, and the camera just off his palm toward it
+        const M_ = mk().add(V(0, .14, 0));   // (aimed a little over his mask: him low in the frame, the world behind him above)
+        // (what he shows: the knight, if nothing solid stands between them; else the keep itself, up at its towers)
+        if (!a.show) { const kn = knight() ? knight().root.getWorldPosition(V(0, 0, 0)).add(V(0, 1.1, 0)) : null, from = V(st.x, gy(st.x, st.z) + 1.6, st.z);
+          const clear = kn && [...Array(24)].every((_, k) => { const p_ = from.clone().lerp(kn, (k + 1) / 25); return !inSolid(p_.x, p_.y, p_.z, 0); });
+          a.show = clear ? 'knight' : 'keep'; a.keepAt = V(KC[0], 3.2, KC[1]); }
+        const kn_ = a.show === 'knight' && knight(), Rk = kn_ ? kn_.root.getWorldPosition(V(0, 0, 0)).add(V(0, 1.1, 0)) : a.keepAt;   // (gone meanwhile: the keep)
+        const fw = V(Math.sin(st.yaw), 0, Math.cos(st.yaw)), lf = V(Math.cos(st.yaw), 0, -Math.sin(st.yaw)), SW = V(st.x, gy(st.x, st.z) + 1.45, st.z).addScaledVector(lf, 1.1).addScaledVector(fw, .25);
+        const palm = AR.hand.localToWorld(V(HAND_AT.palm[0] * sxR, HAND_AT.palm[1], HAND_AT.palm[2]));
+        let tgt = M_.clone();
+        if (bt > 4.0 && bt < 7.0) tgt.lerp(Rk, smooth(4.0, 4.8, bt) * (1 - smooth(6.2, 7.0, bt)));
+        if (bt > 7.0 && bt < VT.swap) tgt.lerp(SW, smooth(7.0, 7.6, bt));
+        if (bt > 9.4 && bt < 14.6) { const side = M_.clone().addScaledVector(lf, -3).add(V(0, .4, 0)), sky = DIM.moon.getWorldPosition(V(0, 0, 0));   // (in his place: off to his right, to the dancers, then up to his moon)
+          tgt.lerp(side, smooth(9.4, 10.6, bt) * (1 - smooth(11.6, 12.8, bt))).lerp(sky, smooth(11.6, 12.8, bt) * (1 - smooth(13.6, 14.6, bt))); }
+        // (the view sits a hand's breadth past his fingertips, as if he held the camera by its far end: a little above his head, looking down)
+        const up_ = V(0, -1, 0).applyQuaternion(AR.hand.getWorldQuaternion(new T.Quaternion()));
+        let pos = palm.clone().addScaledVector(up_, .2).addScaledVector(tgt.clone().sub(palm).normalize(), -.03), fov = 86;   // (up past his fingertips, so his glove sits low at the frame's edge, not in front)   // (a wide lens, held close)
+        if (!A.reduced) pos.add(V(Math.sin(t * 1.3) * .004, Math.sin(t * 1.7 + 1) * .004, Math.sin(t * 1.1 + 2) * .003));   // (handheld)
+        // taking the view: from where it was, gliding into his hand
+        if (bt >= VT.grab && !a.grabbed) { a.grabbed = 1; const c = A.camera, d = V(0, 0, 0); c.getWorldDirection(d);
+          a.c0 = { pos: c.position.clone(), look: c.position.clone().addScaledVector(d, 4), fov: c.fov };
+          if (!A.camGrab.start(by => { if (by === 'visitor') { a.cut = 1; VLOG.on = false; if (DIM) { DIM.grp.visible = false; DIM.portal.visible = false; } st.trig = 'shrug'; } })) { a.dur = at + .1; return; } }
+        if (!a.grabbed || a.cut) { look = 'cam'; return; }
+        const e = smooth(VT.grab, VT.held, bt); if (e < 1) { pos = a.c0.pos.clone().lerp(pos, e); tgt = a.c0.look.clone().lerp(tgt, e); fov = a.c0.fov + (86 - a.c0.fov) * e; }
+        // into his place: the swirl opens beside him, the view turns to it and goes in (with reduced motion: it opens in front)
+        DIM ??= dimBuild(); if (DIM.grp.visible) DIM.tick(t, 1 / 60);
+        let open = 0, sAt = SW;
+        if (bt > 7.0 && bt < VT.swap) { open = smooth(7.0, 7.5, bt);
+          if (A.reduced) { sAt = pos.clone().addScaledVector(tgt.clone().sub(pos).normalize(), .3); open = smooth(7.6, 8.2, bt); }
+          else { const p_ = smooth(7.6, VT.swap, bt); pos.lerp(SW.clone().addScaledVector(SW.clone().sub(pos).normalize(), -.05), p_); fov += 22 * p_; } }
+        if (bt >= VT.swap && !a.inside) { a.inside = 1; DIM.grp.position.set(st.x, gy(st.x, st.z) + .004, st.z); DIM.grp.rotation.y = st.yaw; DIM.grp.visible = true; DIM.tick(t); A.camGrab.hide([root, DIM.grp, DIM.portal]); }
+        const front = () => pos.clone().addScaledVector(tgt.clone().sub(pos).normalize(), .3);
+        if (bt >= VT.swap && bt < VT.out) { sAt = front(); open = 1 - smooth(VT.swap, VT.out, bt); }
+        // and back: a swirl in front of the view; behind it the world returns and the view is where it was
+        if (bt >= VT.home && bt < VT.swapBack) { sAt = front(); open = smooth(VT.home, VT.swapBack, bt); }
+        if (bt >= VT.swapBack && !a.home) { a.home = 1; DIM.grp.visible = false; A.camGrab.show(); }
+        if (bt >= VT.swapBack) { pos = a.c0.pos.clone(); tgt = a.c0.look.clone(); fov = a.c0.fov; sAt = front(); open = 1 - smooth(VT.swapBack, VT.end, bt); }
+        swirl(sAt, open, t);
+        if (bt >= VT.end) { if (A.camGrab.on) A.camGrab.end(); VLOG.on = false; DIM.portal.visible = false; }
+        else A.camGrab.set(pos, tgt, fov, 0);
+        // him: looking up into the lens while it's his (a little lean back), at you again once he's handed it back
+        if (bt < VT.swapBack) { W('chest', R.J.chest.want[0] - .08 * smooth(.6, 1.5, bt)); look = 'none'; lookW(A.camera.position, .9); }
+      };
+      // ---- camera shy, "Let him try" (see ACTS.shy): the cord, the yank, the curtains, the sulk. The cord is a gold rope hung
+      // from far above, its tassel low; once he has it, its end goes where his lower hand goes.
+      let CORD = null;
+      const cordAt = (show, bottom) => { if (!CORD) { const m = new T.MeshStandardMaterial({ color: JEST.brass, metalness: .55, roughness: .45, emissive: '#3a2a08', emissiveIntensity: .4 });
+          const rope = new T.Mesh(new T.CylinderGeometry(.011, .011, 1, 8), m), tas = new T.Group(); tas.add(new T.Mesh(new T.ConeGeometry(.035, .11, 10), m), new T.Mesh(new T.IcosahedronGeometry(.025, 1), m)); tas.children[0].position.y = -.06; tas.children[1].position.y = .01;
+          g.add(rope, tas); CORD = { rope, tas }; }
+        CORD.rope.visible = CORD.tas.visible = show; if (!show) return; const top = H + 4.5;
+        CORD.rope.position.set(bottom.x, (top + bottom.y) / 2, bottom.z); CORD.rope.scale.y = top - bottom.y; CORD.tas.position.set(bottom.x, bottom.y, bottom.z); };
+      const shyTry = (a, at) => {
+        const u = at - a.t1, cs = A.shy.curtain;
+        if (!a.sit) {   // reaching up for the cord, the yank, the curtains closing
+          hp[1] = hp[-1] = u > .6 ? 'grip' : 'relaxed'; a.yaw = a.yaw0;
+          const lo = arms.find(x => x.sx === 1).hand.localToWorld(V(HAND_AT.palm[0], HAND_AT.palm[1], HAND_AT.palm[2]));
+          const bottom = u < .75 ? V(0, H + 3.6 - (3.6 - .5) * smooth(.15, .65, u), .31) : g.worldToLocal(lo.clone()).add(V(-.03, -.09, 0));
+          cordAt(true, bottom);
+          const wind = smooth(1.0, 1.2, u) * (1 - smooth(1.2, 1.3, u)), yank = smooth(1.2, 1.45, u); HPw.y += .02 * wind - .07 * yank; W('chest', R.J.chest.want[0] + .22 * yank); look = 'none'; lookW(A.camera.position, .6);
+          if (u > 1.35 && !a.pulled) { a.pulled = at; if (!A.shy.close(2600)) a.dur = at + .2; }   // (no page to close: just the shrug)
+          const cs2 = A.shy.curtain;
+          if (a.pulled && cs2 === 'closed') { a.sit = at; cordAt(false); }
+          if (a.pulled && at - a.pulled > .3 && (cs2 === 'opening' || cs2 === 'open') && !a.sit) a.dur = Math.min(a.dur, at + .1);   // (opened before it shut: no sulk, just the shrug)
+          return; }
+        // behind the curtains: sat down on the ground, back half to you, arms round his shins, chin on his knees
+        if (!a.rev && (cs === 'opening' || cs === 'open')) a.rev = at;
+        const r = a.rev ? at - a.rev : -1, up = r > 4.6 ? smooth(4.6, 5.8, r) : 0, k = 1 - up;
+        if (r >= 5.95 && a.dur > at + .05) a.dur = at;
+        a.yaw = a.yaw0 + .8 * k; st.crouch = k > .5; if (at - a.sit > .6) FEET.hold();
+        HPw.lerp(V(0, .2, -.06), k); mixLeg(1, k, -1.45, 2.3, -.45, .4, .18); mixLeg(-1, k, -1.45, 2.3, -.45, .4, -.18);
+        const notice = r > 2.5 ? smooth(2.5, 3.3, r) : 0, sag = r > 3.3 ? smooth(3.3, 4.0, r) : 0;
+        mixW('chest', k, .7 + .15 * sag); mixW('neck', k, .35 - .3 * notice + .1 * sag, -.5 * notice); mixW('head', k, .25 + .1 * sag, -.25 * notice, .1 * notice); look = 'none';
+        if (up <= 0) { for (const sx of [1, -1]) { const p = byKnee(sx, .05, .08); handAbs(sx, 'g', p, { by: 'wrist', palm: [-sx * .3, -.3, -1], fingers: [-sx * .4, -.9, .15], pole: [.6, -.75, .1] }); } hp[1] = hp[-1] = 'relaxed'; }
+        else { if (!a.upK) a.upK = { R: [handKey(-1, 0), { t: 1.0, ...HAND_SIDE }], L: [handKey(1, 0), { t: 1.0, ...HAND_SIDE }], t: at };
+          for (const [sx, K] of [[-1, a.upK.R], [1, a.upK.L]]) { const q = keyPath(K, at - a.upK.t); hand(sx, 'chest', q.p, { palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); } }
+        if (r > 1.5 && !a.jing) { a.jing = 1; const b = bells[Math.floor(bells.length / 2)]; b.getWorldPosition(tmp); glow2(tmp, 1, '#fff0b0', .4, .6); swing = .6; }   // (one sad jingle)
+        if (r > 5.0 && !a.said) { a.said = 1; say('Worth a try.', 2.5); }
+      };
       // ---- the acts. Each: how long (dur), when it may come by itself (kind: show, rest, gag, act, react), how it begins and its poses
       let look, hp, swing, wantYaw, marWant, maskTilt, flip, open, gOpen, gShow, frozen, droop, twist, shrugK, hipsSnap, ownFeet, shU, sink;
       const ACTS = {
@@ -6803,14 +7105,148 @@ const BEASTS = {
           const b = beat(at, [0, .8, 1.35, 1.9]); W('head', R.J.head.want[0], 0, [0, .32, -.3, 0][b]); if (b === 1 || b === 2) onHip(1); } },
         // juggling: a real three-ball cascade (juggleBegin / juggleTick, on the toss-and-catch system)
         juggle: { dur: 11.8, kind: 'show', pose(a, at, t, dt) { juggleTick(a, at, dt); } },
-        // a deep bow, with a flourish: one foot back, a hand raised high, swept down across its middle as it bows, the other arm
-        // out behind; held; up again (cheeky: it peeks up at you from the bottom of the bow)
-        bow: { dur: 3.4, kind: 'show', pose(a, at) { const b = beat(at, [0, .28, .7, 1.1, 2.45, 2.9]);
-          if (b >= 1 && b <= 4) { leg(-1, b >= 3 && b < 4 ? .45 : .32, .35, .5, -.2, -.06); leg(1, b >= 3 && b < 4 ? -.2 : -.08, .3, .3, 0, .06); }
-          if (b === 1) { arm(-1, -2.5, .55, -.25); hp[-1] = 'spread'; onHip(1); W('chest', -.12); W('head', -.15, 0, -.12); }
-          if (b === 2) { arm(-1, -1.2, -.15, -1.1); hp[-1] = 'open'; arm(1, .3, .5, -.2); W('chest', .5); look = 'down'; }
-          if (b === 3) { hand(-1, 'chest', [.07, .28, .23], { palm: [0, -.1, -1], fingers: [-1, -.25, 0], pole: [.85, -.5, .1] }); hp[-1] = 'relaxed'; arm(1, .75, 1.0, -.1); hp[1] = 'open'; W('chest', 1.05); W('hips', .22); HPw.z = -.05; look = st.cheeky && at > 1.7 && at < 2.25 ? 'peek' : 'down'; }
-          if (b === 4) { arm(-1, -.4, .3, -.4); W('chest', .1); } } },
+        // a deep bow, with a flourish, as one move: the right foot slides back as the right hand rises out and high, rolling
+        // at the wrist to open palm up (the chest drawing back a little: the wind-up); then one sweep, the hand curving out,
+        // down and across to rest on its belly as the body folds forward, the left arm opening out behind; held; and up again
+        // in one go, the hand coming away to its side (cheeky: it peeks up at you from the bottom of the bow). The hand runs
+        // one smooth curve through its key poses (keyPath), the body one eased curve.
+        bow: { dur: 3.5, kind: 'show', holds: [[1.5, 2.45]],
+          pose(a, at) {
+            const POLE_UP = [.9, -.25, .25], POLE_DN = HAND_SIDE.pole, BELLY = [.07, .28, .23], BP = [0, -.1, -1], BF = [-1, -.25, 0], SIDE = HAND_SIDE;
+            if (!a.K) {
+              const L0 = handsLead(a); a.dur = 3.5 + L0; a.holds = [[1.5 + L0, 2.45 + L0]];   // (holds: for the checker, the held bow)
+              const R_ = [{ t: .42, p: [.3, .4, .3], palm: [.05, -1, .25], fingers: [.85, -.25, .45], pole: POLE_UP },        // (rising out: palm down, fingers trailing)
+                { t: .62, p: [.4, .56, .3], palm: [.2, -.1, 1], fingers: [.8, .25, .3], pole: POLE_UP },                     // (rolling over: the palm turned out to you)
+                { t: .8, p: [.42, .64, .22], palm: [.25, .9, .3], fingers: [.65, .5, .55], pole: POLE_UP },                  // (the top: open, palm up)
+                { t: 1.15, p: [.36, .36, .42], palm: [-.55, .25, -.3], fingers: [-.1, -.15, 1], pole: POLE_DN },             // (sweeping down out in front, turning in)
+                { t: 1.5, p: BELLY, palm: BP, fingers: BF, pole: POLE_DN, stop: true },                                    // (on its belly: held)
+                { t: 2.45, p: BELLY, palm: BP, fingers: BF, pole: POLE_DN, stop: true },
+                { t: 2.85, p: [.24, .16, .32], palm: [-.8, -.2, -.5], fingers: [-.2, -1, .3], pole: POLE_DN },               // (coming away forward as it rises)
+                { t: 3.25, ...SIDE, pole: POLE_DN }];
+              // the left hand: loose at its side, then opening out behind as it folds (palm up a little: an open hand), and back
+              const BACK = { p: [.35, -.02, -.19], palm: [.1, .5, -.85], fingers: [.7, -.4, -.5], pole: [.7, -.6, -.4], stop: true };
+              const L_ = [{ t: 1.5, ...BACK }, { t: 2.45, ...BACK }, { t: 3.15, ...SIDE, pole: [.6, -.8, -.1] }];
+              a.K = handsThen(a.K, R_, L0); a.KL = handsThen(a.KL, L0 ? L_ : [{ t: .5, ...SIDE, pole: [.6, -.8, -.1] }, ...L_], L0); }
+            const k = keyPath(a.K, at); hand(-1, 'chest', k.p, { palm: k.palm, fingers: k.fingers, pole: k.pole, snap: true });
+            const kl = keyPath(a.KL, at); hand(1, 'chest', kl.p, { palm: kl.palm, fingers: kl.fingers, pole: kl.pole, snap: true });
+            at -= a.lead;
+            hp[-1] = a.lead && at < -a.lead + .15 ? 'open' : at < .3 || at > 2.7 ? 'relaxed' : at < 1.05 ? 'spread' : at < 1.4 ? 'open' : 'relaxed'; hp[1] = at > 1.1 && at < 2.6 ? 'open' : 'relaxed';   // (letting go of whatever it held: open)
+            // the body: drawn back a little as the hand rises, then one fold forward, held, and up
+            // (on top of its own stance, so it rises straight back into it: cheeky leans back, friendly doesn't)
+            const fold = smooth(.72, 1.5, at) * (1 - smooth(2.45, 3.05, at)), back = smooth(.1, .6, at) * (1 - smooth(.7, 1.05, at));
+            const cw = R.J.chest.want, hw = R.J.hips.want; W('chest', cw[0] - .12 * back + 1.05 * fold, cw[1] * (1 - fold), cw[2] * (1 - fold)); W('hips', hw[0] + .22 * fold, hw[1], hw[2]); HPw.z += (-.05 - HPw.z) * fold;
+            const foot = smooth(.05, .5, at) * (1 - smooth(2.6, 3.2, at));   // (the right foot back, the left knee giving)
+            mixLeg(-1, foot, .32 + .13 * fold, .35, .5, -.2, -.06); mixLeg(1, foot, -.08 - .12 * fold, .3, .3, 0, .06);
+            if (at > .6) FEET.hold();   // (once the foot is back, both stay planted while it folds over them and rises: the pose never lifts one; it steps the foot home after)
+            // the head: chin up, proud, to you as the hand rises; then down with the bow (cheeky: a peek up at you at the bottom)
+            if (at < .75) { const c = smooth(.1, .5, at); W('head', -.15 * c, 0, -.12 * c); } else look = st.cheeky && at > 1.7 && at < 2.25 ? 'peek' : at < 2.75 ? 'down' : 'cam'; } },
+        // TAKEOVER: the page is his for a few seconds (keep.html takeover(): the app's tabs, the page's buttons, the browser
+        // tab, all relabelled in his hand; any click puts them back). He plays it: a sly "watch this", his hands cupped low
+        // in front of him as if holding something; then one big sweep, both arms flung up and out wide on arcs, palms
+        // turning up, a puff of confetti from each glove on the beat, and the words change as they land; held, chin up;
+        // then hands to his hips, proud, while the page stays his. Rare: once a visit at most, never with "No tricks, please".
+        takeover: { dur: 3.6, kind: 'gag', cap: 1, begin(a) { if (!A.takeover?.allowed || A.takeover.on || (LIVE && st.watched < 20)) return false; },   // (only for someone who has been watching a while)
+          pose(a, at) {
+            if (!a.K) { const L0 = handsLead(a); a.dur = 4.1 + L0; a.holds = [[.45 + L0, .8 + L0], [1.25 + L0, 2.2 + L0]];   // (held: the cupped "watch this", and the ta-da)
+              const CUP = { palm: [-.45, .85, .1], fingers: [-.35, -.05, 1] }, UP = [.9, -.3, .2], DN = HAND_SIDE.pole, WIDE = { p: [.5, .6, .14], palm: [.35, .85, .2], fingers: [.8, .4, .3], pole: UP, stop: true };
+              const keys = [{ t: .45, p: [.1, .2, .3], ...CUP, pole: DN, stop: true }, { t: .8, p: [.1, .2, .3], ...CUP, pole: DN, stop: true },   // (cupped low in front: "watch this")
+                { t: 1.02, p: [.3, .42, .4], palm: [.1, .95, .2], fingers: [.45, .2, .9], pole: UP },                      // (rising out in front, palm up)
+                { t: 1.25, ...WIDE }, { t: 2.2, ...WIDE }];                                                                // (flung wide, open: "ta-da")
+              a.K = handsThen(a.K, keys, L0); a.KL = handsThen(a.KL, keys, L0); }
+            const L0 = a.lead, bt = at - L0;
+            if (bt < 2.2) { for (const [sx, K] of [[-1, a.K], [1, a.KL]]) { const k = keyPath(K, at); hand(sx, 'chest', k.p, { palm: k.palm, fingers: k.fingers, pole: k.pole, snap: true }); }
+              hp[1] = hp[-1] = bt < .1 && L0 ? 'open' : bt < .85 ? 'cup' : 'spread'; }
+            else {   // (and in to his hips, as onHip() has them, on a path of their own in the hips' frame)
+              for (const sx of [1, -1]) { const k = keyPath(a['H' + sx] ??= [handKey(sx, 0, hips, 'fist'), { t: .85, p: [.178, -.01, .015], palm: [.15, 0, -1], fingers: [-1, -.3, .05], pole: [1, -.1, -.5] }], bt - 2.2);
+                hand(sx, hips, k.p, { by: 'fist', palm: k.palm, fingers: k.fingers, pole: k.pole, snap: true }); hp[sx] = bt > 2.7 ? 'fist' : 'relaxed'; } }
+            // the body: a little crouch and chin down for "watch this", then up and open, chin up; on the hips, proud
+            const lo = smooth(.05, .45, bt) * (1 - smooth(.8, 1.15, bt)), op = smooth(.8, 1.25, bt), dn = smooth(2.2, 3.0, bt), cw = R.J.chest.want;
+            W('chest', cw[0] + .16 * lo - .14 * op * (1 - dn), cw[1], cw[2]); HPw.y -= .03 * lo;
+            if (bt < .8) { look = 'cam'; W('head', .2 * lo, 0, (st.cheeky ? -.14 : .1) * lo); } else W('head', -.16 * op, 0, (st.cheeky ? -.1 : .14) * smooth(2.2, 2.6, bt));
+            // on the beat (the hands flung out): the confetti from his gloves, and the page is his
+            if (bt > 1.2 && !a.fired) { a.fired = 1; for (const sx of [1, -1]) conf.burst(gloveW(sx, V(0, 0, 0)), 16, CONF, .9, 1.4, 1); A.takeover?.start(9000); } } },
+        // THE VLOG: he reaches out and takes the view, holds it high in his right hand angled down at himself and looks up into
+        // it; a close-up of the grin; out to his side to show you the knight (his free hand presenting him), back; then he turns
+        // it to a swirl of his stars opening beside him and carries you through, into his own place, and shows it off (the
+        // stage, the pennants, the sky); a swirl again, and you are handed back where you were, and he waves you off. You can
+        // press and drag to glance a little way about (keep.html grab); "Hand it back" (or Esc) ends it at once, and he shrugs.
+        // Once a visit at most, for someone who has watched a while; never with "No tricks, please". (Times below are from when
+        // his hands are down at his sides: lead.)
+        vlog: { dur: 18.6, kind: 'gag', cap: 1, begin(a) { if (!A.camGrab?.allowed || A.camGrab.on || (LIVE && st.watched < 20)) return false; VLOG.on = true; DIM ??= dimBuild(); A.precompile?.(DIM.grp); A.precompile?.(DIM.portal); },   // (his place built and made ready now, while he's still reaching for the view: no stall going in)
+          pose(a, at, t) { vlogPose(a, at, t); } },
+        // CAMERA SHY: looked at too long, he notices (a quick cock of the head, frozen), hides his mask behind both hands and
+        // turns half away, peeking through his fingers; and a parchment card asks for him (keep.html shyAsk). "Let him try":
+        // a gold tasselled cord drops into view; he takes it in both hands, winds up and yanks it, and stage curtains close
+        // across your whole page (keep.html shyClose). Behind them he sits down to sulk; they part slowly on him sitting on
+        // the ground, back half to you, chin on his knees, a bell giving one sad jingle; he notices you're still there and
+        // sags; then gets up: "Worth a try." "Keep watching" (or no answer): his hands come down and a bow, a sulky one.
+        // Once a visit at most; never with "No tricks, please".
+        shy: { dur: 30, kind: 'gag', cap: 1, begin(a) { if (!A.shy?.allowed) return false; },
+          pose(a, at) {
+            const DN = HAND_SIDE.pole, FACE = [.45, -.85, .35];   // (hands to the face: elbows down and a little forward)
+            if (!a.K) { const L0 = handsLead(a); a.yaw0 = a.yaw ?? st.yaw; a.holds = [];
+              a.K = handsThen(a.K, [], L0); a.KL = handsThen(a.KL, [], L0); }
+            const L0 = a.lead, bt = at - L0;
+            // the frames change as the hands go from his sides to his face and back: each new path starts from where the hand is
+            const toHead = () => { for (const [sx, k] of [[-1, 'K'], [1, 'KL']]) { const k0 = handKey(sx, 0, J.head, 'palm');   // (its elbow where it is: blended to the face's way, never swung)
+                a[k] = [k0, { t: .35, p: [.2, -.34, .26], palm: [-.6, .2, .3], fingers: [0, 1, .3], pole: FACE }, { t: .8, p: [.046, .125, .156], palm: [0, -.15, -1], fingers: [.12, 1, -.1], pole: [.4, -.7, .6], stop: true }   /* (a palm over each half of the mask's face, fingers spread to peek through) */]; } a.frame = 'head'; a.ft = at; };
+            const toChest = keys => { for (const [sx, k] of [[-1, 'K'], [1, 'KL']]) { a[k] = [handKey(sx, 0), { t: .3, p: [.24, .36, .4], palm: [-.7, -.2, .6], fingers: [.1, .4, 1], pole: FACE }, ...keys(sx)]; } a.frame = 'chest'; a.ft = at; };   // (out in front of the ruff first, then on)
+            if (bt >= .35 && a.frame !== 'head' && !a.ans) toHead();
+            if (a.frame === 'head') { for (const [sx, k] of [[-1, 'K'], [1, 'KL']]) { const q = keyPath(a[k], at - a.ft); hand(sx, J.head, q.p, { by: 'palm', palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); } hp[1] = hp[-1] = 'spread'; }
+            else { for (const [sx, k] of [[-1, 'K'], [1, 'KL']]) { const q = keyPath(a[k], a.ft != null ? at - a.ft : at); hand(sx, 'chest', q.p, { palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); }
+              if (L0 && bt < -L0 + .15) hp[1] = hp[-1] = 'open'; }   // (letting go of whatever they held: open)
+            // turned half away while hidden; peeking round at you now and then
+            const away = smooth(.4, 1.2, bt) * (a.ans ? 1 - smooth(a.t1, a.t1 + .7, at) : 1); a.yaw = a.yaw0 + .65 * away;
+            if (bt < .4) W('head', 0, 0, .22 * smooth(0, .12, bt)); else if (!a.ans) { const pk = Math.max(0, Math.sin((bt - 1.5) * 1.7)) ** 3; W('head', .1, -.35 * pk, .12 * pk); look = 'none'; }
+            if (bt > .3) FEET.hold();
+            // the card, once he's hidden; no answer in 12 s (his own clock): he stays
+            if (bt > 1.3 && !a.asked) { a.asked = 1; if (!A.shy.ask(ans => { a.ans = ans; a.t1 = null; })) a.ans = 'stay'; a.askAt = at; }
+            if (a.ans && a.t1 == null) a.t1 = at;   // (the answer's moment, on its own clock)
+            if (a.asked && !a.ans && at > a.askAt + 12) A.shy.answer('stay');
+            if (a.ans && !a.next) { a.next = 1;
+              if (a.ans === 'try') { const G_ = { palm: [-1, 0, .1], fingers: [-.3, .05, 1], pole: [.8, -.4, .3] }, at_ = (y, z) => ({ p: [.02, y, z], ...G_ });   // (both hands on the cord in front of him, the right one above)
+                toChest(sx => { const o = sx < 0 ? .12 : 0; return [{ t: .75, ...at_(.6 + o, .31), stop: true }, { t: 1.0, ...at_(.6 + o, .31), stop: true }, { t: 1.2, ...at_(.64 + o, .31), stop: true },
+                  { t: 1.45, ...at_(.3 + o, .34), stop: true }, { t: 60, ...at_(.3 + o, .34), stop: true }]; });   // (a wind-up, the yank, and held there until the curtains are shut)
+                a.dur = at + 30; }
+              else { toChest(() => [{ t: .6, ...HAND_SIDE }]); a.dur = at + .7; } }
+            if (a.ans === 'try') shyTry(a, at);
+            if (at >= a.dur - 1 / 60 && !a.done) { a.done = 1; if (a.ans === 'try') { if (!a.sit) { say('Worth a try.', 2.5); st.trig = 'shrug'; } } else { say('Hmph. Stay, then.', 3); st.trig = 'bow'; } } } },
+        // PLAYING WITH THE PAGE (keep.html pagePoke / pageNote), one of two, rarely (once a visit; never with "No tricks,
+        // please"). The ? button: he points at it (elbow soft, thumb up), flicks a spark off his fingertip at it, and the
+        // button gives as if tapped and the help panel opens; he leans in to read it, oh?; waves it shut and shrugs: "Nothing
+        // in there about me." Or his own caption: he writes in the air with one finger, sparks trailing off it, and a line in
+        // his red ink appears under the caption ("...and a jester, being magnificent."); he presents it, palm up, chin up.
+        poke: { dur: 6, kind: 'gag', cap: 1, begin(a) { if (!A.page?.allowed) return false; a.v = A.page.where('help') && Math.random() < .5 ? 'help' : 'note'; },
+          pose(a, at, t) {
+            const sxP = a.sxP ?? -1, AR = arms.find(x => x.sx === sxP), tip = () => AR.hand.localToWorld(V(HAND_AT.tip[0] * sxP, HAND_AT.tip[1], HAND_AT.tip[2]));   // (the hand that points: the one on the button's side)
+            const s = (t_, k) => ({ t: t_, ...k, stop: true }), m = (t_, k) => ({ t: t_, ...k });
+            if (!a.K) { const L0 = handsLead(a), DN = HAND_SIDE.pole;
+              if (a.v === 'help') { const nd = A.page.where('help') || [.9, .9], T_ = V(nd[0], nd[1], .5).unproject(A.camera).sub(A.camera.position).normalize().multiplyScalar(3).add(A.camera.position);
+                const sP = a.sxP = g.worldToLocal(T_.clone()).x > 0 ? 1 : -1, kR = handKey(sP, 0);
+                J.chest.updateMatrixWorld(true); const d = J.chest.worldToLocal(T_).sub(V(kR.sh[0] * sP, kR.sh[1], kR.sh[2])); d.x *= sP; d.y = Math.min(d.y, d.length() * .35); d.normalize();   // (toward the button, never raised steeply; written for the left hand)
+                a.T = T_; const PT = { p: [kR.sh[0] + d.x * .42, kR.sh[1] + d.y * .42, kR.sh[2] + d.z * .42], palm: [-1, .05, 0], fingers: [d.x, d.y, d.z], pole: [.85, -.5, .1] };
+                const SH = { p: [.24, .12, .28], palm: [.15, 1, .1], fingers: [.75, .05, .65], pole: DN };   // (the shrug: forearms out, palms up)
+                const KP = sP < 0 ? 'K' : 'KL', KW = sP < 0 ? 'KL' : 'K';
+                a.dur = 5.2 + L0; a[KP] = handsThen(a[KP], [s(.55, PT), s(1.0, PT), m(1.08, { ...PT, fingers: [d.x, d.y + .25, d.z] }), s(1.3, PT), s(1.9, HAND_SIDE), s(3.9, HAND_SIDE), s(4.2, SH), s(4.6, SH), s(5.1, HAND_SIDE)], L0);
+                const WV = (t_, f) => ({ t: t_, p: [.3, .42, .25], palm: [0, 0, 1], fingers: [f, 1, .1], pole: DN });
+                a[KW] = handsThen(a[KW], [s(3.0, HAND_SIDE), WV(3.3, .3), WV(3.55, -.3), WV(3.8, .3), s(4.2, SH), s(4.6, SH), s(5.1, HAND_SIDE)], L0); }
+              else { const W_ = (t_, x, y) => m(t_, { p: [x, y, .44], palm: [-1, 0, .2], fingers: [-.1, .35, 1], pole: [.85, -.5, .15] });   // (writing across in front of him, his right to his left: as you read it)
+                a.dur = 4.6 + L0; a.K = handsThen(a.K, [s(.5, { p: [.14, .42, .42], palm: [-1, 0, .2], fingers: [-.1, .35, 1], pole: [.85, -.5, .15] }), W_(.85, .1, .46), W_(1.15, .05, .4), W_(1.45, 0, .45), W_(1.75, -.05, .39), W_(2.05, -.1, .44), s(2.3, { p: [-.13, .41, .43], palm: [-1, 0, .2], fingers: [-.1, .35, 1], pole: [.85, -.5, .15] }),
+                  s(2.8, { p: [.22, .2, .38], palm: [.1, 1, .2], fingers: [.2, -.1, 1], pole: DN }), s(3.7, { p: [.22, .2, .38], palm: [.1, 1, .2], fingers: [.2, -.1, 1], pole: DN }), s(4.3, HAND_SIDE)], L0);
+                a.KL = handsThen(a.KL, L0 ? [] : [s(.5, HAND_SIDE)], L0); }
+              a.holds = []; }
+            for (const [sx, K] of [[-1, a.K], [1, a.KL]]) { const q = keyPath(K, at); hand(sx, 'chest', q.p, { palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); }
+            const bt = at - a.lead; if (bt > .3) FEET.hold();
+            if (a.v === 'help') { hp[sxP] = bt > .4 && bt < 1.5 ? 'point' : 'relaxed'; hp[-sxP] = bt > 3.1 && bt < 4.0 ? 'spread' : 'relaxed'; if (a.lead && bt < -a.lead + .15) hp[1] = hp[-1] = 'open';
+              if (bt > 1.0 && !a.flick) { a.flick = 1; const p = tip(), v = a.T.clone().sub(p).normalize().multiplyScalar(6); for (let i = 0; i < 16; i++) sparks.emit(p.x, p.y, p.z, v.x + (Math.random() - .5) * .6, v.y + (Math.random() - .5) * .6, v.z + (Math.random() - .5) * .6, .5, '#ffe2a0'); }
+              if (bt > 1.35 && !a.poked) { a.poked = 1; if (!A.page.poke('help')) a.dur = Math.min(a.dur, at + 1); }
+              const rd = smooth(1.6, 2.0, bt) * (1 - smooth(2.9, 3.2, bt)); W('chest', R.J.chest.want[0] + .12 * rd); W('head', .05 * rd, 0, .2 * rd);
+              if (bt > 3.55 && !a.shut) { a.shut = 1; A.page.unpoke('help'); }
+              const sh_ = smooth(4.0, 4.25, bt) * (1 - smooth(4.6, 4.9, bt)); W('head', R.J.head.want[0], R.J.head.want[1], .14 * sh_); if (sh_ > .3) hp[1] = hp[-1] = 'open'; if (bt > 3.9 && !a.said) { a.said = 1; say('Nothing in there about me.', 2.6); } }
+            else { hp[-1] = bt > .4 && bt < 2.4 ? 'point' : bt < 3.9 ? 'open' : 'relaxed';
+              if (bt > .5 && bt < 2.3 && Math.random() < .6) { const p = tip(); sparks.emit(p.x, p.y, p.z, (Math.random() - .5) * .3, -.2 + Math.random() * .3, (Math.random() - .5) * .3, .7, '#ffd27a'); }
+              if (bt > 2.4 && !a.noted) { a.noted = 1; A.page.note(['...and a jester, being magnificent.', '...and a jester, far more interesting.', '(The jester is also here.)'][Math.floor(Math.random() * 3)], 7000); }
+              const pr = smooth(2.5, 2.9, bt) * (1 - smooth(3.8, 4.2, bt)); W('head', -.15 * pr, 0, (st.cheeky ? -.12 : .12) * pr); W('chest', R.J.chest.want[0] - .06 * pr); } } },
         // the bells: hands on hips, a shimmy that sets every bell ringing
         jingle: { dur: 2, kind: 'act', pose(a, at) { const k = env(at, a.dur, .15, .3); pv.rotation.z = Math.sin(at * 34) * .05 * k; pv.rotation.x = Math.sin(at * 29) * .03 * k; onHip(1); onHip(-1); swing = 1.1;
           if (Math.random() < .5) bells[Math.floor(Math.random() * bells.length)].getWorldPosition(tmp), glow2(tmp, 1, '#fff0b0', .6, .5); } },
@@ -7623,9 +8059,10 @@ const BEASTS = {
         W('neck', pit * .4, y * .45, R.J.neck.want[2]); W('head', pit * .6, y * .55, R.J.head.want[2]); };
       // ---- what it chooses by itself, on this screen. In the preview it shows off often; at the real keep a show piece comes
       // only every few minutes, with long rests between (on the wall, in the grass), and each gag comes once or a few times a visit.
-      const SHOWS = ['juggle', 'cartwheel', 'bow', 'maskoff', 'spin', 'marionette', 'flip', 'backflip', 'handstand', 'sneak', 'flower', 'creep', 'copy', 'aside'], RESTS = ['wallsit', 'lounge', 'lean'], GAGS = ['knock', 'spotlight', 'hide', 'fog'];
+      root.userData.jest.ACTS = ACTS;   // (for the review checker: each act's declared holds)
+      const SHOWS = ['juggle', 'cartwheel', 'bow', 'maskoff', 'spin', 'marionette', 'flip', 'backflip', 'handstand', 'sneak', 'flower', 'creep', 'copy', 'aside'], RESTS = ['wallsit', 'lounge', 'lean'], GAGS = ['knock', 'spotlight', 'hide', 'fog', 'takeover', 'vlog', 'poke'];
       const TRICKS = { friendly: ['spin', 'juggle', 'bow', 'jingle', 'flower', 'flip', 'maskoff', 'backflip', 'peek', 'tilt', 'shrug'], cheeky: ['flip', 'flower', 'spin', 'jingle', 'whome', 'peek', 'bow', 'backflip', 'shrug'] };
-      const LOCK = ['spin', 'flip', 'juggle', 'bow', 'jingle', 'flower', 'maskoff', 'marionette', 'backflip', 'tilt', 'peek', 'whome', 'shrug', 'aside', 'duck', 'bored', 'lounge'];
+      const LOCK = ['vlog', 'shy', 'poke', 'spin', 'flip', 'juggle', 'bow', 'jingle', 'flower', 'maskoff', 'marionette', 'backflip', 'tilt', 'peek', 'whome', 'shrug', 'aside', 'duck', 'bored', 'lounge'];
       const start = (name, t) => {
         if (name === 'turn') { st.want = st.want > .5 ? 0 : 1; return true; }
         if (name === 'trick') name = st.mood > .5 ? 'stare' : (L => L[Math.floor(Math.random() * L.length)])(TRICKS[st.cheeky ? 'cheeky' : 'friendly']);
@@ -7655,6 +8092,7 @@ const BEASTS = {
         st.still = camMoved ? 0 : st.still + dt;
         head.getWorldPosition(tmp); const seen = onView(head, .95) && !st.gone, dist = cam.distanceTo(tmp);
         st.watched = seen ? st.watched + dt : st.watched; st.away = seen ? 0 : st.away + dt;
+        st.gaze = seen && dist < 9 ? (st.gaze || 0) + dt : 0;   // (looked at, close, without a break: past 40 s he goes camera shy)
         // ---- what it does by itself
         let a = st.act, at = a ? t - a.t0 : 0;
         if (a && at > a.dur) { if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; }
@@ -7664,6 +8102,7 @@ const BEASTS = {
           const go = n => start(n, t) && (a = st.act, at = 0, true);
           if (st.away > 25 && !st.still && st.comebacks.filter(x => t - x < 180).length < 3) go('comeback');
           else if (st.away > 25 && st.comebacks.filter(x => t - x < 180).length >= 3 && st.still < 1 && mayDo('sulk')) { if (go('sulk')) { spend('sulk'); st.comebacks = []; } }
+          else if (st.gaze > 40 && mayDo('shy') && A.shy?.allowed) { if (go('shy')) st.gaze = 0; }
           else if (seen && st.still > 6 && dist < 22 && dist > 3 && mayDo('cheese') && (!LIVE || st.watched > 20)) go('cheese');
           else if (!phone && performance.now() - ptr.at < 1500 && t - st.duckAt > 7 && hit() < .28) { if (go('duck')) st.duckAt = t; }
           else if (t > st.auto && !st.target) { const pool = [...SHOWS, ...(Math.random() < .25 ? GAGS : [])].filter(n => n !== st.last && mayDo(n)); for (let k = 0; k < 4 && !go(pool[Math.floor(Math.random() * pool.length)]); k++);
@@ -7672,6 +8111,7 @@ const BEASTS = {
           else if (t > st.next && !st.target) { for (let k = 0; k < 6; k++) { const an = Math.random() * 6.283, r = .6 + Math.random() * 1.6, x = st.home[0] + Math.cos(an) * r, z = st.home[1] + Math.sin(an) * r;
               if (ok(x, z) && clearPath(st.x, st.z, x, z)) { st.target = [x, z, 1.1]; break; } } st.next = t + 3 + Math.random() * 6; }
         }
+        if (VLOG.on && st.act?.name !== 'vlog') vlogStop();   // (the vlog cut short by anything at all: the view is handed back, his place put away)
         if (hos > .5 && st.target && !a) st.target = null;                                 // the hush before it turns: everything stops
         // ---- moving
         if (st.gone > 0) { st.gone -= dt; if (st.gone <= 0 && st.popTo) { [st.x, st.z] = st.popTo; st.popTo = null; conf.burst(V(st.x, gy(st.x, st.z) + 1, st.z), 46, CONF, 2.4, 1.8); } }

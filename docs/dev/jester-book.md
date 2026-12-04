@@ -325,6 +325,101 @@ palms up, head on one side), spotlight (the presenting gesture above, with the w
   comeback, sulk, knock, spotlight, aside, cheese, hide, turn hostile
 - turning on the spot
 
+
+### Part 2 (2026-12-03): fluid moves, the bow, TAKEOVER
+
+**Fluidity.** Nothing blocky or steppy: each move is one eased motion between real key poses, on arcs, with its parts
+overlapping. Holds come only on meant beats (snap-and-hold stays). Tools, in creatures.js beside the posing helpers:
+- `keyPath(keys, t)`: a hand on one smooth curve through its key poses `{ t, p, palm, fingers, pole, stop }` (in the
+  chest's frame, or any frame the act places the hand in). The curve carries its speed through every inner key, so it
+  bends round them instead of stopping; it starts and stops only at `stop` keys (a hold is two stop keys at one place).
+  The hand's turn between keys is one turn the short way round (never through a halfway with no clear direction).
+- `handKey(sx, t, frame, by)`: where a hand is now, as a key (with its elbow's way and its shoulder), so a move starts
+  exactly from it.
+- `handsLead(a)` / `handsThen(K, keys, lead)`: a two-handed move's start. Hands folded, behind the back, at the chin or
+  on the hip come away from the body, round the hip and down to the sides (turning as an arm hangs, so the forearm
+  never has to roll further than it can), then straight on into the move without stopping (.45 s; 0 when the hands
+  are already at the sides). A hand holding the other's wrist lets go first.
+- `mixW` / `mixLeg`: a joint's pose blended over the stance (so a move rises back into his own stance, cheeky or not).
+- The checker's **STEPPING** line (jester-review.js): the hips, the top of the chest and both hands, seen in the world;
+  a move that slows under a quarter of its speed mid-way and goes on the same way within .5 s, outside the act's
+  declared `holds`, is flagged. Old acts it flags are planned beats or the deferred smoothing pass (sneak's placed
+  steps, the stop before spin's ta-da, the cartwheel's landing).
+
+**The bow, rebuilt as one move.** The right foot slides back as the right hand rises out and high, rolling over at the
+wrist to open palm up (the chest drawing back a little: the wind-up); then one sweep, out, down and across to the
+belly as the body folds; held (1.5-2.45 s); up in one go, the hand coming away forward to its side; the left arm opens
+out behind and comes back. Both feet stay planted from the moment the foot is back (no pose lifts one); it steps the
+foot home after. **Clean** from every idle in both moods (default, arms folded, hands behind, chin): no clipping past
+the start pose's own, no stepping, flips, pops, sliding or missed aims.
+
+**TAKEOVER** (gag, once a visit at most, only for someone who has watched a while, never with "No tricks, please").
+He plays it: a sly "watch this", hands cupped low (held); one sweep, both arms flung up and wide, palms turning up, a
+puff of confetti from each glove on the beat, and the page becomes his; held; hands to his hips (on their own path in
+the hips' frame), proud. The page (keep.html `takeover()`): the app's tabs, the keep page's own buttons and Rooken's
+name, and the browser tab's title and icon (his mask) are relabelled in red italic one after another, each keeping its
+real name so it still reads. Every control still works. Any click or key puts every word back right after the click has
+done its work (a tab still opens); else they go back after 9 s. A word the page changed meanwhile is left as the page
+has it. The putting-back is a small script planted in the page around the keep, on its own clock, so it happens even
+if the app rebuilds the keep mid-gag; a keep starting up puts back anything a lost one left. Checked in the real app
+(local): tabs relabelled, a click on "Visit ME" opened Visit and put everything back, the keep removed mid-gag still
+restored on time. **Act clean** in both moods from every idle, but for one or two frames of a fingertip brushing the
+ruff (soft, 9 mm) when leaving the chin idle. "No tricks, please" is a checkbox in the keep's help panel, shown only
+where he can be; it keeps every trick on the page itself off (he still plays in the keep).
+
+
+**THE VLOG** (gag, once a visit, for someone who has watched a while; off with "No tricks, please"). He reaches out and
+takes the view (it glides into his right hand), holds it up angled at himself and looks up into it, a wide lens close
+in with a little handheld wobble: a close-up, a wave; he turns round (stepping) to film the knight over his hand, or
+the keep if a wall stands between, presenting it palm up; back; a swirl of his stars opens beside him, the view turns
+to it and goes in; his own place (a round stage striped saffron and teal, striped poles hung with pennants, juggling
+balls drifting, a dome of his slow stars with a swirl overhead, lit by itself): he shows it off, out to one side, up at
+his sky, back to himself; a swirl in front of the view, and you are exactly where you were; he waves you off. The view
+is his (keep.html grab): you can press and drag to glance about 30 degrees left or right and 20 up or down, easing back
+when you let go, never turning round. "Hand it back" (an inked parchment button, or Esc) ends it at once: a quick fade,
+the camera exactly where it was, the world back, and he shrugs. Anything else cutting the act short hands the view back
+too. Reduced motion: no wobble, and the swirls open in front of the view instead of the push in. **Clean** (both moods,
+every idle). The view sits a hand's breadth past his fingertips, his hand as high as his short arm goes with the elbow
+bent and out (never the salute): a little above him, looking down, so what's behind him shows (keeper's call).
+
+**His place, filled in** (keeper's ideas): a huge moon low behind the stage wearing his mask (the focus; the vlog's
+sky pan lands on it), with a warm haze; faint copies of his mask in the clouds, each fading in and out on its own; and
+his troupe of shadows: six copies of his own body (keeper's call: him, blacked out, not a new outline), all one flat
+black, two red dots where his eyes are, each slowly dancing its own dance in a ring out past the poles (a strut round
+the ring, a slow pirouette, a courtly bow, a sway with its arms up, a skip round the ring, hand flourishes). Glance at
+one (press and drag) and it eases still, turns round and stares, until you look away; they never come closer. Posed
+joint by joint only (none of his hand, foot or cloth systems). Each is 122 pieces, so the lowest quality shows three;
+his place is built and its shaders compiled in the background when the vlog starts, so going in never stalls (about
+.3 ms a frame while it shows). A haze along the horizon in his colours keeps their outlines readable. The moon
+and the clouds wear exactly his face, which never changes.
+
+**CAMERA SHY** (gag, once a visit; looked at closely for 40 s without a break; off with "No tricks, please"). He
+notices (a quick cock of the head, frozen), hides his mask behind both palms and turns half away, peeking round now and
+then; a parchment card in his hand: "The jester would like to close this tab. He's a little camera shy." "Let him try":
+a gold tasselled cord drops into view; he takes it in both hands, winds up and yanks it, and heavy red stage curtains
+(gold pelmet and fringe) close across the visitor's whole page, the app too (a script planted in that page, like the
+takeover's: it opens them on its own clock; a click opens them at once), a notice pinned between them: "Closed. (He's
+shy.)" Behind them he sits down (the change is never seen); they part slowly on him sulking on the ground, back half to
+you, chin on his knees, one sad jingle; he looks round, sees you're still there, sags; gets up: "Worth a try."
+Opened before they shut: just the shrug. "Keep watching" (or Esc, or no answer in 12-15 s): "Hmph. Stay, then." and a
+bow. A page can't close a tab it didn't open, and he never pretends with a browser-like box. Reduced motion: the
+curtains fade. (The joints jump once as he sits, behind the shut curtains, by design.)
+**Clean** but for his gauntlet cuffs resting 12-15 mm into the soft ruff while his palms cover the mask (the big-cuff
+limit below).
+
+**TAB TITLE WHILE YOU'RE AWAY** (once a visit; not while hostile; off with "No tricks, please"). Switch to another browser
+tab and the keep's tab (the app's, when the keep sits in it) reads "Peekaboo!" (or "Come back! ✶", "He's waiting…") with
+his mask as its icon; come back and both are put back at once (a title the page changed meanwhile is left alone), and he
+gives you a curious tilt. The listener takes itself away once he has left the keep.
+
+**PLAYING WITH THE PAGE** (gag, once a visit; off with "No tricks, please"), one of two. The ? button: he points at it
+with the hand on its side (elbow soft, thumb up, never raised steeply), flicks a spark off his fingertip at it, the
+button gives as if tapped and the help panel opens; he leans in to read, oh?; waves it shut (put back as it was) and
+shrugs on his own hand paths, palms up: "Nothing in there about me." Or his own caption: he writes in the air with one
+finger, sparks trailing off it, and a line in his red ink appears under the caption for seven seconds ("...and a jester,
+being magnificent." and others); he presents it, palm up, chin up. **Clean** in both moods from every idle (but for
+the idles' own starting clips).
+
 ## 12. Honest limits
 
 These are the places where a ceiling might be real. Each is listed with what it would take to raise it.
