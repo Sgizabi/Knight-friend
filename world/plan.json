@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-04T15:01:40+00:00",
-  "mood": "content",
+  "start": "2026-12-04T17:01:46+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire seems to need a break today"
+        "The fire feels like a coworker on a slow day."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Should I reinforce the other lanterns?"
+        "Sorting glass shards is oddly satisfying."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "exclaim",
       "note": "",
       "thoughts": [
-        "Catalog the new bracket before the snow melts"
+        "Need to note the stag in the inventory."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "A short nap before the roof creaks."
       ]
     }
-  ],
-  "applied_until": "2026-12-04T16:30:34+00:00",
-  "live_thought": {
-    "text": "A thorny stag that watches, then leaves a trail of shoots.",
-    "time": "2026-12-04T16:33:20+00:00"
-  }
+  ]
 }

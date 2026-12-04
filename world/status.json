@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-04T17:00:38+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-04T17:01:46+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The stag's thorns pulsed and the fire kept its low hum. I could use that tension to tighten another guard."
+  "note": "",
+  "thought": ""
 }

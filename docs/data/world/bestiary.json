@@ -52,6 +52,18 @@
       "first": "2026-12-03T20:32:00+00:00",
       "count": 1,
       "last": "2026-12-03T20:32:00+00:00"
+    },
+    "thorn": {
+      "regard": 1,
+      "tells": [
+        "the brambles grow faster when it is uneasy"
+      ],
+      "worked": [
+        "I stay where I am and keep the fire low while I watch it.",
+        "I take a glass shard from my shelf and place it on the stone near the stag."
+      ],
+      "name": "Brambled Stag",
+      "note": "It stood still, eyes dark, brambles pulsing when uneasy. It nudged my glass shard and walked away, leaving fresh shoots."
     }
   }
 }
