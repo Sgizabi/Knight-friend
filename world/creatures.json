@@ -193,7 +193,8 @@
         "approach": "bold",
         "doing": "Thornmother pushes through the heavy snow with a crashing step of brambles. It plants its hooves in the courtyard, forcing green shoots to pierce the ice.",
         "says": ""
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "pedlar-202612051403",

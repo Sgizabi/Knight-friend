@@ -1,5 +1,5 @@
 {
-  "points": 30,
+  "points": 38,
   "step": 1,
   "kinds": {
     "fog": {
@@ -63,7 +63,10 @@
         "I take a glass shard from my shelf and place it on the stone near the stag."
       ],
       "name": "Brambled Stag",
-      "note": "It stood still, eyes dark, brambles pulsing when uneasy. It nudged my glass shard and walked away, leaving fresh shoots."
+      "note": "It stood still, eyes dark, brambles pulsing when uneasy. It nudged my glass shard and walked away, leaving fresh shoots.",
+      "first": "2026-12-04T16:25:00+00:00",
+      "count": 1,
+      "last": "2026-12-04T16:25:00+00:00"
     }
   }
 }
