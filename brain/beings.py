@@ -338,6 +338,27 @@ CHARACTERS = {
                    note="seen for what it is, and told so, it goes back into the trees"),
         danger=2, hurts=["a wrenched arm", "a long scratch across the back of the hand"], damages=[],
         trace="very long footprints at the forest edge, made by different boots, all the same length"),
+    # a performer who knows he is watched (its mood each visit: FORM_LOOKS / FORM_MIND; creatures.KINDS form_natures)
+    "jester": B(
+        traits=["theatrical", "playful", "curious", "never quite safe", "knows it is watched"],
+        drives=["an audience", "to try a new trick out on someone", "to find out what the knight in the ruin finds funny",
+                "to play a prank, and be there when it is found", "passing between shows, and stopping because someone was watching",
+                "something from last time it hasn't finished with"],
+        signs=["a playbill pasted to the old post by the road, with no name on it", "bells, faint, from somewhere out past the wall",
+               "a juggling ball rolls in under the gate, and nobody comes after it"],
+        looks="a lanky figure in saffron-and-teal motley with a bell on every point of its cap, and a white mask with closed, "
+              "smiling eyes and a wide grin that never changes",
+        looks_seeing="a lanky figure in saffron-and-teal motley with a bell on every point of its cap, and a white mask with "
+                     "closed, smiling eyes and a wide grin that never changes; behind the mask, where a face should be, there "
+                     "is nothing but a slow swirl of stars",
+        tell="it rolls one wrist in a little flourish just before a trick",
+        likes=["laugh", "clap", "applause", "joke", "riddle", "song", "rhyme", "dance", "bow", "flower", "ball", "trick", "cheer"],
+        weakness=B(words=["clap", "applaud", "applause", "bravo", "well done", "encore", "cheer"],
+                   note="a show that has been applauded is over: it bows, and goes"),
+        voice=True, danger=1, hurts=[], damages=[], takes=True,
+        gifts=["a paper flower that never wilts", "a scuffed juggling ball, still warm from its hand",
+               "a playbill with your name inked in at the top"],
+        trace="confetti in the grass by the wall, and a torn notebook page covered in red ink"),
     "glassy1": B(
         traits=["careful", "curious", "solitary", "scientific"],
         drives=["taking samples", "measuring the keep", "looking at him, a little"],
@@ -590,6 +611,10 @@ MORE_WEAKNESSES = {
     "stranger": {"alt": [B(words=["lantern on it", "light on it", "torch on it", "shine", "lamp on it"], note="in a steady light its disguise doesn't hold")],
                  "deep": [B(words=["play along", "pretend not to notice", "greet it as", "treat it as", "as if it were"],
                             note="met as what it pretends to be, it doesn't know what to do, and leaves")]},
+    "jester": {"alt": [B(words=["ignore it", "turn my back", "pay it no mind", "no attention", "carry on working", "don't watch"],
+                         note="no audience, no show")],
+               "deep": [B(words=["tell it a joke", "a joke", "make it laugh", "a riddle", "my own trick", "juggle"],
+                          note="beaten at its own game, it laughs, bows and gives up the stage")]},
 }
 
 # Weather that blunts a being's main weakness (fire is hard to keep up in the rain, a steady
@@ -654,6 +679,10 @@ FORM_LOOKS = {
                               "though the limp keeps changing legs.",
                  "bare": "This time it wears nothing over itself: a far too tall, thin dark body and the smiling mask, walking out "
                          "into the open as if it thinks nobody can see it."},
+    "jester": {"friendly": "It is in a sunny mood: everything it does is big and open, palms up, bells ringing at every step.",
+               "cheeky": "It is in a sly mood: chin down, a fist on its hip, and every trick seems to be aimed at you.",
+               "hostile": "Its bells are silent. It stands square to you and very still, and where the grin was it wears a "
+                          "split red mask with one star-shaped eye."},
     # people on the road: who passes this time (each pedlar is someone he gets to know)
     "traveller": {"minstrel": "This one is a minstrel: a bright, patched doublet, a cap with a long feather, and a lute slung on their back.",
                   "woodcutter": "This one is a woodcutter: broad in the shoulders, an axe over one shoulder and a bundle of sticks on their back.",
@@ -674,6 +703,11 @@ FORM_LOOKS = {
 }
 _DISGUISES = {"cape": "a long hooded cape", "woodsman": "a woodsman's hat, coat, scarf and sticks",
               "bark": "bark and branches, as if you were a tree", "traveller": "a traveller's cloak, pack and staff"}
+JESTER_VOICE = ("You are a court performer who has done this for a very long time, and you know you are being watched: by the "
+                "knight, and by others he can't see. You keep to the open ground outside the keep's walls (you may sit on the "
+                "wall top); you never come in through the gate or over the wall. Your mask never changes, so you act with your "
+                "whole body. When you speak it "
+                "is short and theatrical: a pun, a rhyme, an aside to your unseen audience; never a speech.")
 FORM_MIND = {
     "clockhead": {"": "You have five heads and wear one at a time, each a mood: the clock patient, the hourglass restless, "
                       "the metronome focused, the galaxy far away, the mask unreadable. When your mood changes, the head "
@@ -688,6 +722,11 @@ FORM_MIND = {
                     for f, d in _DISGUISES.items()},
                  "bare": "This time you wear no disguise, and you believe nobody can see you. If anything notices you, you "
                          "realise, look back at it, and go back into the trees. You never speak."},
+    "jester": {"friendly": JESTER_VOICE + " Today you are in a generous mood: you want to delight, to give, and to be applauded.",
+               "cheeky": JESTER_VOICE + " Today you are cheeky: your tricks land on whoever is watching; you tease, but never cruelly.",
+               "hostile": JESTER_VOICE + " Today something has soured. You have put the grin aside and wear the split red mask; your "
+                          "bells are silent. You move little and say less, every word exact. There is no joke in you today, and "
+                          "that is what frightens."},
     "traveller": {"minstrel": "You are a minstrel, travelling from fair to fair with your lute; you love an audience, and a story to make a song of.",
                   "woodcutter": "You are a woodcutter, on your way to or from the forest edge; plain-spoken and practical.",
                   "herbalist": "You gather herbs and make remedies for the villages; you notice every plant, even on old walls.",
@@ -739,7 +778,7 @@ FORM_GIFTS = {"traveller": {"minstrel": ["a song made up on the spot about your 
 # stay dependable puzzles.
 LEARNS = {"dragon": .3, "glassbeak": .3, "barrow": .3, "longman": .3, "well": .25, "doorway": .25, "watcher": .25,
           "bentone": .25, "thincrowd": .2, "basilisk": .15, "ashwolves": .2, "brood": .15, "manyjoint": .15,
-          "golem": .15, "fog": .05, "wyrm": .05, "crawl": 0, "moths": .05, "stranger": .3}
+          "golem": .15, "fog": .05, "wyrm": .05, "crawl": 0, "moths": .05, "stranger": .3, "jester": .25}
 
 # How each one answers him, in plain words: (when it goes well, when it goes badly). The rules
 # pick which; these say what that looks like for this being (its behaviour mind, from session 6,
@@ -820,6 +859,8 @@ REACTS = {
                   "Its hands spin wildly, and you lose a stretch of time you can't account for."),
     "stranger": ("It goes as still as a tree, and when you look again there is only the forest edge.",
                  "It comes out of the trees all at once, far too fast for something so tall, and the smile is right in front of you."),
+    "jester": ("It sweeps you a low bow, bells ringing, and when it comes up it seems, somehow, pleased with you.",
+               "It plays its trick on you instead, quick and close, then bows to someone over your shoulder who isn't there."),
     "glassy1": ("It tilts its head; its light flickers, curious, and it holds something up to look at.",
                 "Its light flares and it hurries back into its craft."),
     "glassy2": ("Their beams stop on you, linger, and move on without hurry.",

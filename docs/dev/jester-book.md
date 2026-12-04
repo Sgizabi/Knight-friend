@@ -420,6 +420,35 @@ finger, sparks trailing off it, and a line in his red ink appears under the capt
 being magnificent." and others); he presents it, palm up, chin up. **Clean** in both moods from every idle (but for
 the idles' own starting clips).
 
+**Keeper's live review (2026-12-04):** the bow, TAKEOVER, the vlog with his place, camera shy, the tab title while away and
+playing with the page all signed off (C. of the quality bar).
+
+### Jester systems (2026-12-04): his mind, on the brain side
+
+Still not released (not in `creatures.RELEASED`): nothing changes for the real keep until the keeper says so.
+
+- **Who he is to the brain** (`brain/beings.py`, `brain/creatures.py`): uncommon (weight 5, 7-day cooldown), any hour
+  8-23, 30-60 minutes, step 0 (anyone can see him). Signs: the nameless playbill on the road post, bells out past the
+  wall, a juggling ball rolling in under the gate. His tell: the wrist roll before a trick. Behind the mask (stars)
+  only once Rooken can see more (seeing 2). Trace: confetti and a torn notebook page in red ink (the wishlist page
+  comes later, director stage 5).
+- **Moods are natures.** Each visit draws a mood, which is his nature that visit: friendly 3 (gentle), cheeky 2
+  (a nuisance), hostile 1 (hostile). The page already reads the mood (`variant.kind`). A hostile mood is only drawn
+  when the hostile caps allow one at that time, and then it counts toward the quiet spell and the weekly limit like
+  any hostile visit (`creatures.hostile_visit`).
+- **What keeps him back** (when cheeky or hostile): applause ("a show that has been applauded is over: it bows, and
+  goes"); now and then being ignored ("no audience, no show"); and, once Rooken knows him, beating him at his own game
+  (a joke, a riddle, a trick of his own). He learns a little (.25), like the other clever ones.
+- **Pranks:** he may make off with something Rooken made (cheeky or hostile, when it goes badly), and it can come
+  back later as usual. **Gifts:** a paper flower that never wilts, a scuffed juggling ball, a playbill with Rooken's
+  name at the top.
+- **Meetings:** toward other beings he follows, sizes up, competes, pinches, ignores; keeps away from hostile ones;
+  never fights. **Quiet rule:** with the Stranger his stance is always "avoid", and his mind is told to stop joking
+  (no puns, no tricks; at most "shh"; bells cupped; away from the trees, toward Rooken; mask on).
+- **Voice:** short and theatrical (a pun, a rhyme, an aside to an audience nobody else sees), never a speech; he keeps
+  to the ground outside the walls (as on the page). Voice test qwen vs Gemini: `brain/voicetest.py`, results in
+  `docs/dev/jester-voice-test.md`.
+
 ## 12. Honest limits
 
 These are the places where a ceiling might be real. Each is listed with what it would take to raise it.

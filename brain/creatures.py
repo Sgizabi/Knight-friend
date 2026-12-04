@@ -75,6 +75,12 @@ KINDS = {
     "stranger":     dict(name="the stranger in the trees", nature="hostile", rarity="rare", step=2, when="dusk", minutes=(30, 60),
                          forms={"cape": 21, "woodsman": 21, "bark": 21, "traveller": 21, "bare": 16}, fresh=True,
                          natures=["hostile", "hostile", "neutral"]),
+    # the jester: a performer who knows he is watched. Each visit comes in a mood (its form), and the mood is its nature
+    # this visit (form_natures): friendly (gentle), cheeky (a nuisance) or, now and then, hostile (bells silent). A
+    # hostile mood is drawn only when the hostile caps allow it then, and then it counts like any hostile visit.
+    "jester":       dict(name="the jester", nature="nuisance", rarity="uncommon", step=0, when="any", minutes=(30, 60),
+                         forms={"friendly": 3, "cheeky": 2, "hostile": 1},
+                         form_natures={"friendly": "gentle", "cheeky": "nuisance", "hostile": "hostile"}),
     # the glassy people: one story told over many months (ARCS)
     "glassy1":      dict(name="the glassy Gardener", nature="neutral", rarity="rare", step=2, when="dusk", minutes=(30, 60), arrives="ship", arc="glassy", stage=1, render="lander"),
     "glassy2":      dict(name="the glassy Scouts", nature="neutral", rarity="rare", step=3, when="dark", minutes=(30, 60), arrives="ship", arc="glassy", stage=2),
@@ -330,12 +336,19 @@ def arc_open(state, kind, start):
     return now_open and not (rest and rest > start)
 
 
+def hostile_visit(a):
+    """Hostile as the caps count it: a hostile kind (whatever this visit's nature: a neutral stranger still
+    counts), or a being whose mood can turn hostile and came hostile this time (the jester)."""
+    k = KINDS.get(a["kind"], {})
+    return k.get("nature") == "hostile" or (bool(k.get("form_natures")) and a.get("nature") == "hostile")
+
+
 def counts_as_danger(a):
     """A hostile visit that counts toward the quiet spell and the weekly limit: not a slow
     presence's return, and exactly one of a pair counts. A pair's members carry an explicit
     "counts" flag (set when the pair is linked); a lone hostile visit counts on its own.
     Beings planned before pairs carried the flag fall back to the old rule."""
-    if KINDS.get(a["kind"], {}).get("nature") != "hostile" or a.get("chain", 1) != 1:
+    if not hostile_visit(a) or a.get("chain", 1) != 1:
         return False
     if "counts" in a:
         return bool(a["counts"])
@@ -346,9 +359,7 @@ def hostile_allowed(state, start):
     """Whether a hostile being may come at this time: a quiet spell after the last, and a weekly limit.
     Judged against the schedule as it stands, both ways: a hostile already planned within three
     days either side of this time blocks it, and so does a week that already has its two."""
-    hostiles = [a for a in state["appearances"]
-                if _parse(a["start"]) and KINDS.get(a["kind"], {}).get("nature") == "hostile"
-                and counts_as_danger(a)]
+    hostiles = [a for a in state["appearances"] if _parse(a["start"]) and counts_as_danger(a)]
     before = [ _parse(a["start"]) for a in hostiles if _parse(a["start"]) <= start]
     after = [_parse(a["start"]) for a in hostiles if _parse(a["start"]) > start]
     if before and start - max(before) < dt.timedelta(days=HOSTILE_QUIET_DAYS):
@@ -411,6 +422,8 @@ def _appearance(kind, day, t, rng, state, chain=None):
     if k.get("forms"):                             # which heads, which disguise (fresh: not the one it wore last time)
         last = next((x.get("variant", {}).get("kind") for x in reversed(state.get("appearances", [])) if x["kind"] == kind), None)
         forms = {f: w for f, w in k["forms"].items() if not (k.get("fresh") and f == last)}
+        if k.get("form_natures") and not hostile_allowed(state, begin):   # (a hostile mood only when one may come then)
+            forms = {f: w for f, w in forms.items() if k["form_natures"][f] != "hostile"}
         variant["kind"] = rng.choices(list(forms), list(forms.values()))[0]
     drives = beings.CHARACTERS.get(kind, {}).get("drives") or [""]
     a = {"id": f"{kind}-{begin.strftime('%Y%m%d%H%M')}", "kind": kind, "day": day.isoformat(),   # its evening, even past midnight
@@ -419,6 +432,8 @@ def _appearance(kind, day, t, rng, state, chain=None):
          "temper": rng.choice(["calm", "calm", "wary", "bold"])}   # its mood this visit
     if k.get("natures"):
         a["nature"] = rng.choice(k["natures"])
+    if k.get("form_natures"):                      # its mood is its nature this visit
+        a["nature"] = k["form_natures"][variant["kind"]]
     if k.get("arrives") and rng.random() < k.get("arrive_chance", 1):
         a["arrival"] = k["arrives"]
     if chain:
@@ -600,6 +615,13 @@ def might(kind, a=None):
 
 def stance(k1, k2, relations, rng):
     """How the first treats the second, from their traits and their kinds' history."""
+    if k1 == "jester" and k2 == "stranger":
+        return "avoid"                             # the one thing he doesn't joke about (minds: QUIET)
+    if k1 == "jester":                             # an audience, a rival act or a mark: never a fight
+        past = relations.get("|".join(sorted([k1, k2])), 0)
+        return rng.choice(["follow", "follow", "size up", "compete", "steal from", "ignore"] +
+                          (["avoid", "avoid", "flee"] if KINDS[k2]["nature"] == "hostile" else []) +
+                          (["follow", "uneasy truce"] if past > 0 else ["compete"] if past < 0 else []))
     t1, t2 = set(traits(k1)), set(traits(k2))
     n1, n2 = KINDS[k1]["nature"], KINDS[k2]["nature"]
     past = relations.get("|".join(sorted([k1, k2])), 0)
@@ -634,7 +656,7 @@ def link_pair(state, a, b, rng):
     a["with"], b["with"] = b["id"], a["id"]
     a["with_kind"], b["with_kind"] = b["kind"], a["kind"]
     a["stance"], b["stance"] = stance(a["kind"], b["kind"], rel, rng), stance(b["kind"], a["kind"], rel, rng)
-    ha, hb = (KINDS[a["kind"]]["nature"] == "hostile", KINDS[b["kind"]]["nature"] == "hostile")
+    ha, hb = hostile_visit(a), hostile_visit(b)
     # (by kind, as the safeguards count it — a stranger's visit nature may be drawn neutral,
     # but the caps still count its kind as hostile)
     a["counts"], b["counts"] = (True, False) if ha else (False, True) if hb else (False, False)

@@ -1,17 +1,13 @@
 {
-  "date": "2026-12-03",
-  "tokens": 14882,
+  "date": "2026-12-04",
+  "tokens": 7189,
   "by_model": {
-    "openai/gpt-oss-120b": 14882
+    "qwen/qwen3.8-27b": 7189
   },
   "runs": [
     {
-      "note": "diary near-repeat fix",
-      "tokens": 7353
-    },
-    {
-      "note": "diary near-repeat fix",
-      "tokens": 7529
+      "note": "jester voice test",
+      "tokens": 7189
     }
   ]
 }

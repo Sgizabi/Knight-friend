@@ -195,6 +195,21 @@ for _i in range(40):                                                     # the s
 assert all(a["variant"]["kind"] != b["variant"]["kind"] for a, b in zip(_sv["appearances"], _sv["appearances"][1:]))
 assert {a["nature"] for a in _sv["appearances"]} == {"hostile", "neutral"} and len({a["variant"]["kind"] for a in _sv["appearances"]}) == 5
 assert creatures.nature_of({"kind": "stranger", "nature": "neutral"}) == "neutral" and creatures.nature_of({"kind": "fog"}) == "hostile"
+# the jester: its mood is its nature this visit; a hostile mood only when the caps allow it then, and then it counts
+_jk, _rj = creatures.KINDS["jester"], __import__("random").Random(4)
+_jv = [creatures._appearance("jester", _t0.date(), _t0, _rj, {"appearances": []}) for _i in range(80)]
+assert all(x["nature"] == _jk["form_natures"][x["variant"]["kind"]] for x in _jv) and {x["variant"]["kind"] for x in _jv} == set(_jk["forms"])
+_jh = {"appearances": [{"kind": "fog", "start": creatures._iso(_t0 + _dt.timedelta(days=1)), "chain": 1}]}   # a hostile one tomorrow
+assert not any(creatures._appearance("jester", _t0.date(), _t0, _rj, _jh)["nature"] == "hostile" for _i in range(60))
+_jx = next(x for x in _jv if x["nature"] == "hostile")
+assert creatures.counts_as_danger(_jx) and not any(creatures.counts_as_danger(x) for x in _jv if x["nature"] != "hostile")
+assert not creatures.hostile_allowed({"appearances": [_jx]}, _parse_t := creatures._parse(_jx["start"]) + _dt.timedelta(days=1))
+assert "jester" not in creatures.RELEASED                                  # preview only until the keeper releases him
+assert creatures.stance("jester", "stranger", {}, _rj) == "avoid"         # the one thing he doesn't joke about
+assert all(creatures.stance("jester", _k, {}, _rj) not in ("chase off", "team up", "rival", "squabble")
+           for _k in creatures.KINDS for _i in range(3))
+_jq = {**_jx, "seeing": 0, "with_kind": "stranger", "stance": "avoid"}
+assert __import__("minds").QUIET in __import__("minds")._who(_jq) and __import__("minds").QUIET not in __import__("minds")._who(_jx)
 _ids = {a["id"]: a for a in _apps}                                       # meetings: now and then, fairly paired
 _seen_pairs = set()
 _pairs = []

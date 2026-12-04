@@ -54,6 +54,12 @@ SYSTEM = (
     "flourishes. Reply in English, as JSON only.")
 
 
+# the jester near the stranger: the one thing he never jokes about (keeper's rule; the page keeps it too)
+QUIET = ("The tall thing at the forest edge is here, and you know what it is. You stop joking at once: no puns, no tricks, "
+         "no show, nothing about it. At most a whispered 'shh'. You cup your cap bells so they don't ring, keep away from "
+         "the trees, and edge toward the knight. Your mask stays on.")
+
+
 def mind_mode():
     """Which mind-interaction mode is on: "arrival" (one reaction plus one reply per
     overlap, at arrival only), "medium" (the reaction only), or "full" (not built yet;
@@ -180,6 +186,8 @@ def _who(a):
                      f"{a.get('stance', 'size up')}" + (" (and fair rules say "
                      + ("you prevail" if a.get("prevails") == a.get("id") else "it prevails") + " between you)"
                      if a.get("prevails") else "") + ".")
+    if a["kind"] == "jester" and a.get("with_kind") == "stranger":
+        lines.append(QUIET)
     if c.get("voice"):
         lines.append("You can talk, in your own manner; you need not.")
     else:
