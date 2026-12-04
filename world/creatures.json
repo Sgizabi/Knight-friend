@@ -173,7 +173,13 @@
         "age": ""
       },
       "drive": "where the brambles want to grow",
-      "temper": "wary"
+      "temper": "wary",
+      "queued": true,
+      "queued_at": "2026-12-04T16:30:32+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-04T16:30:36+00:00"
+      }
     },
     {
       "id": "pedlar-202612051403",
