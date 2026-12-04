@@ -174,10 +174,40 @@
       },
       "drive": "where the brambles want to grow",
       "temper": "wary"
+    },
+    {
+      "id": "pedlar-202612051403",
+      "kind": "pedlar",
+      "day": "2026-12-05",
+      "start": "2026-12-05T14:03:00+00:00",
+      "end": "2026-12-05T14:48:00+00:00",
+      "variant": {
+        "size": 1.04,
+        "hue": 0.054,
+        "mark": "",
+        "age": "",
+        "kind": "spicer"
+      },
+      "drive": "to see if the knight in the ruin needs anything",
+      "temper": "calm",
+      "person": {
+        "id": "pedlar-spicer",
+        "kind": "pedlar",
+        "form": "spicer",
+        "name": "Tamsin Ferrow",
+        "who": "a pedlar of cloth, candles and sweet things",
+        "mule": "Bramble",
+        "manner": "brisk and sharp at a bargain, but honest",
+        "they": "she"
+      },
+      "wares": [
+        "a jar of salve for bruises",
+        "a twist of salt",
+        "a thick wool blanket"
+      ]
     }
   ],
   "planned": [
-    "2026-11-25",
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
@@ -186,7 +216,8 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -194,7 +225,8 @@
     "bloom": "2026-12-01T00:41:00+00:00",
     "warden": "2026-12-10T03:10:00+00:00",
     "hill": "2027-02-01T20:32:00+00:00",
-    "thorn": "2026-12-24T16:25:00+00:00"
+    "thorn": "2026-12-24T16:25:00+00:00",
+    "pedlar": "2026-12-12T14:03:00+00:00"
   },
   "chains": {},
   "arcs": {
@@ -206,5 +238,17 @@
   },
   "relations": {
     "bloom|golem": 0
+  },
+  "people": {
+    "pedlar-spicer": {
+      "id": "pedlar-spicer",
+      "kind": "pedlar",
+      "form": "spicer",
+      "name": "Tamsin Ferrow",
+      "who": "a pedlar of cloth, candles and sweet things",
+      "mule": "Bramble",
+      "manner": "brisk and sharp at a bargain, but honest",
+      "they": "she"
+    }
   }
 }
