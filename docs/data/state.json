@@ -30,75 +30,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 133,
-    "last_wake": "2026-12-04T17:01:46+00:00",
+    "wakeups": 134,
+    "last_wake": "2026-12-04T19:01:39+00:00",
     "nights_slept_through": 60
   },
   "plan": {
-    "start": "2026-12-04T17:01:46+00:00",
-    "mood": "curious",
+    "start": "2026-12-04T19:01:39+00:00",
+    "mood": "content",
     "steps": [
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "these bolts love my thumb"
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The fire feels like a coworker on a slow day."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Sorting glass shards is oddly satisfying."
+          "fire still complains about snow"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "exclaim",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to note the stag in the inventory."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "A short nap before the roof creaks."
+          "glass shards still jingle"
         ]
       }
-    ],
-    "applied_until": "2026-12-04T18:30:27+00:00",
-    "live_thought": {
-      "text": "Stone cracks echo, fire crackles, ideas stir.",
-      "time": "2026-12-04T18:30:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-04T19:00:32+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-04T19:01:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "strengthen the forge door for the next cold snap",
-    "thought": "The snow keeps thudding on the roof but the fire is steady. I could tighten another piece of the forge or make a small shelf for the glass shards I keep finding"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 79.9,
-    "warmth": 79.3,
-    "inspiration": 78.9,
-    "spirit": 79.9
+    "rest": 73.9,
+    "warmth": 81.5,
+    "inspiration": 66.9,
+    "spirit": 83.9
   },
   "needs_prev": {
     "rest": 79.3,
@@ -106,7 +91,7 @@
     "inspiration": 78.9,
     "spirit": 80.7
   },
-  "needs_at": "2026-12-04T19:00:32+00:00",
+  "needs_at": "2026-12-04T19:01:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -193,166 +178,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Stone Shard Pocket Organizer",
-        "about": "A small handheld box that holds broken glass shards in separate slots",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.005,
-              0.06
-            ],
-            "pos": [
-              0.0,
-              0.015,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#c0c0c0"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.018,
-              0.005,
-              0.06
-            ],
-            "pos": [
-              -0.045,
-              0.018,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0b0b0"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.018,
-              0.005,
-              0.06
-            ],
-            "pos": [
-              -0.015,
-              0.018,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0b0b0"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.018,
-              0.005,
-              0.06
-            ],
-            "pos": [
-              0.015,
-              0.018,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0b0b0"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.018,
-              0.005,
-              0.06
-            ],
-            "pos": [
-              0.045,
-              0.018,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0b0b0"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#606060"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.005,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.031,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#404040"
-          }
-        ],
-        "made": "2026-12-01T01:00:37+00:00"
-      },
       {
         "name": "Lantern Guard Handle",
         "about": "A simple metal grip for lanterns, easy to attach and hold",
@@ -2181,6 +2006,185 @@
           }
         ],
         "made": "2026-12-04T17:00:43+00:00"
+      },
+      {
+        "name": "Reinforced Forge Door Hinge",
+        "about": "A sturdy hinge made of two metal plates and a central pivot pin.",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              -0.06,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.06,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              -0.06,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.06,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              -0.06,
+              0.65,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.06,
+              0.65,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.008,
+              0.008,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              1.5708,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.008,
+              0.008,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.65,
+              0.0
+            ],
+            "rot": [
+              1.5708,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-04T19:00:36+00:00"
       }
     ],
     "buildings": [
@@ -2284,8 +2288,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T18:30:27+00:00",
-    "seen_until": "2026-12-04T16:55:35+00:00"
+    "updated": "2026-12-04T19:01:39+00:00",
+    "seen_until": "2026-12-04T18:55:31+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2517,5 +2521,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T19:00:32+00:00"
+  "exported": "2026-12-04T19:01:39+00:00"
 }

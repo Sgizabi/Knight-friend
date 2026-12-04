@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-04T17:01:46+00:00",
-  "mood": "curious",
+  "start": "2026-12-04T19:01:39+00:00",
+  "mood": "content",
   "steps": [
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "these bolts love my thumb"
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The fire feels like a coworker on a slow day."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Sorting glass shards is oddly satisfying."
+        "fire still complains about snow"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "exclaim",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to note the stag in the inventory."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "A short nap before the roof creaks."
+        "glass shards still jingle"
       ]
     }
-  ],
-  "applied_until": "2026-12-04T18:30:27+00:00",
-  "live_thought": {
-    "text": "Stone cracks echo, fire crackles, ideas stir.",
-    "time": "2026-12-04T18:30:27+00:00"
-  }
+  ]
 }
