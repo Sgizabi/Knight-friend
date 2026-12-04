@@ -703,7 +703,7 @@ for _ in range(50):
     _time.sleep(.02)
 assert _recorded and games.visit_item(_recorded[0]) == "tictactoe:drew:Ada:9", _recorded
 assert visitors.valid("game", "tictactoe:drew:Ada:9") and visitors.valid("game", "tictactoe:won:-:5")
-assert not visitors.valid("game", "tictactoe:drew:Ada9:9") and not visitors.valid("game", "chess:won:-:3") and not visitors.valid("game", "-")
+assert not visitors.valid("game", "tictactoe:drew:Ada9:9") and not visitors.valid("game", "go:won:-:3") and not visitors.valid("game", "-")
 assert visitors.parse_title("Visit · game · tictactoe:left:-:4") == ("game", "tictactoe:left:-:4")
 assert "game" in visitors.KINDS and visitors.DAILY_CAPS["game"] >= 20
 _clock[0] += games.LINGER["over"] + 1
@@ -751,6 +751,8 @@ assert len(_r) == 4 and _tb4.move("me", 1, {"a": "throw"}, _next)               
 _tb5 = games.Table(clock=lambda: _clock[0])
 for _g, _good, _bad in (("morris", [{"to": 3}, {"from": 3, "to": 4, "take": 9}], [{"to": 24}, {"to": 3, "x": 1}, 5]),
                         ("draughts", [{"from": 41, "path": [32], "caps": []}], [{"from": 41, "path": [], "caps": []}, {"from": 64, "path": [1], "caps": []}]),
+                        ("chess", [{"from": 52, "to": 36}, {"from": 12, "to": 4, "promo": "n"}],
+                         [{"from": 52, "to": 52}, {"from": 52, "to": 64}, {"from": 12, "to": 4, "promo": "k"}, {"from": 1, "to": 2, "x": 1}]),
                         ("foxgeese", [{"from": 17, "path": [31, 45], "caps": [24, 38]}], [{"from": 17, "path": [49], "caps": []}]),
                         ("tali", [{"a": "throw"}, {"a": "stop"}], [{"a": "roll"}, {"a": "throw", "r": [6, 6, 6, 6]}])):
     assert all(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _good), _g
@@ -760,7 +762,8 @@ _js = (Path(__file__).resolve().parent.parent / "docs/games.js").read_text(encod
 assert f"export const GAMES = {{ {', '.join(games.GAMES)} }};" in _js                 # the stone and the server know the same games
 for _g, _keys in games.GAME_MOMENTS.items():
     assert set(_keys) <= set(games.MOMENTS) | {"mill", "three", "missed_mill", "capture", "multi", "crown", "open", "cornered",
-                                                "venus", "dog", "dog_big", "bank", "big"}, _g
+                                                "venus", "dog", "dog_big", "bank", "big", "check", "queen", "hang",
+                                                "castle", "promote", "missed_mate"}, _g
 assert "TALI_FACES = [1, 3, 4, 6], TALI_WEIGHTS = [1, 4, 4, 1], TALI_GOAL = 100" in _js and games.TALI_GOAL == 100
 assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")

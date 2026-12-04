@@ -428,10 +428,9 @@ function pieceKit(THREE) {
 // { steps, k (how many points it has touched), hand: [x, y, z] }), what he has picked up follows his hand
 // and what he has put down stays where he put it.
 function pieceTable(THREE, { board, pieces, make }) {
-  const group = new THREE.Group(), recs = new Map();
+  const group = new THREE.Group(), recs = new Map(), fading = [];
   if (board) group.add(board);
   let last = null;
-  const drop = r => { group.remove(r.obj); recs.delete(r.key); };
   return {
     group,
     sync(pos, t, carry, his = 1) {
@@ -439,20 +438,22 @@ function pieceTable(THREE, { board, pieces, make }) {
       if (pos !== last) {
         const first = last === null;
         last = pos;
-        const gone = [...recs.values()].filter(r => !r.out && !want.has(r.key));
-        for (const r of gone) r.out = t;
+        // what has left its place (gone, or the other side's piece stands there now: a capture in chess) is paired
+        // with a newcomer of its side, the same kind if there is one, which glides from where it was; the rest fade
+        const gone = [];
+        for (const r of [...recs.values()]) { const p = want.get(r.key); if (!p || p.side !== r.side) { gone.push(r); recs.delete(r.key); } }
         for (const p of list) {
           let r = recs.get(p.key);
-          if (r && !r.out) {
+          if (r) {
             if (r.kind !== p.kind) { group.remove(r.obj); r.obj = make(p.kind, p.side, p.key); r.kind = p.kind; group.add(r.obj); }
             continue;
           }
-          if (r) drop(r);
-          const j = first ? -1 : gone.findIndex(g => g.side === p.side);
+          let j = first ? -1 : gone.findIndex(g => g.side === p.side && g.kind === p.kind);
+          if (j < 0 && !first) j = gone.findIndex(g => g.side === p.side);
           let from = null, obj = null;
           if (j >= 0) {
             const g = gone.splice(j, 1)[0];
-            recs.delete(g.key); from = g.at.slice();
+            from = g.at.slice();
             if (g.kind === p.kind) obj = g.obj; else group.remove(g.obj);
           }
           if (!obj) { obj = make(p.kind, p.side, p.key); group.add(obj); }
@@ -462,6 +463,7 @@ function pieceTable(THREE, { board, pieces, make }) {
                 dur: 260 + dist * 1500, born: from || first ? 0 : t, out: 0 };
           recs.set(p.key, r);
         }
+        for (const g of gone) { g.out = t; fading.push(g); }
       }
       let held = [];
       const put = new Map();
@@ -474,12 +476,11 @@ function pieceTable(THREE, { board, pieces, make }) {
         }
         held = hand;
       }
-      for (const r of [...recs.values()]) {
-        if (r.out) {
-          const s = 1 - (t - r.out) / 260;
-          if (s <= 0) drop(r); else r.obj.scale.setScalar(s);
-          continue;
-        }
+      for (let i = fading.length - 1; i >= 0; i--) {
+        const r = fading[i], s = 1 - (t - r.out) / 260;
+        if (s <= 0) { group.remove(r.obj); fading.splice(i, 1); } else r.obj.scale.setScalar(s);
+      }
+      for (const r of recs.values()) {
         const p = want.get(r.key), h = held.indexOf(r.key);
         let at;
         if (h >= 0 && carry.hand) at = [carry.hand[0], carry.hand[1] + h * .01, carry.hand[2]];
@@ -701,6 +702,32 @@ const drView = (q, his) => his === 0 ? [7 - (q & 7), 7 - (q >> 3)] : [q & 7, q >
 const dr3 = (q, his) => { const [c, r] = drView(q, his); return [(c - 3.5) * DR_Q, (r - 3.5) * DR_Q + DR_Z]; };
 const drPile = (me, j) => [-.3 - Math.floor(j / 6) * .05, me ? -.15 : .19];   // (his to his right: he takes with his right hand)
 const DR_DARK = [...Array(64).keys()].filter(q => ((q >> 3) + (q & 7)) % 2 === 1);
+// the eight-by-eight board (draughts and chess): on the parchment, the dark squares washed and hatched in ink...
+function inkChequer(c, L) {
+  const s = 8 * L.c;
+  for (const q of DR_DARK) {
+    const x0 = L.x0 + (q & 7) * L.c, y0 = L.y0 + (q >> 3) * L.c;
+    c.fillStyle = 'rgba(122,92,48,.2)'; c.fillRect(x0, y0, L.c, L.c);
+    for (let k = 1; k <= 2; k++) inkLine(c, x0 + L.c * k / 3, y0 + 3, x0 + 3, y0 + L.c * k / 3, q * 5 + k, 1, INK.faint);
+  }
+  for (let i = 0; i <= 8; i += 8) {
+    inkLine(c, L.x0 + i * L.c, L.y0, L.x0 + i * L.c, L.y0 + s, 61 + i, 2.6);
+    inkLine(c, L.x0, L.y0 + i * L.c, L.x0 + s, L.y0 + i * L.c, 71 + i, 2.6);
+  }
+}
+// ...and on the stone, hatched in chalk (the dark squares are the same either way round)
+function chalkChequer({ line, ctx, P, k, r }) {
+  const s = 4 * DR_Q;
+  for (const e of [-s, s]) { line(e, -s + DR_Z, e, s + DR_Z); line(-s, e + DR_Z, s, e + DR_Z); }
+  for (const q of DR_DARK) {
+    const [x, z] = dr3(q, 1), h = DR_Q / 2 - .004;
+    for (let i = -2; i <= 2; i++) {
+      const o = i * h * 2 / 3, [a, b] = P(x - h + Math.max(0, o), z - h + Math.max(0, -o)), [c, d] = P(x + h - Math.max(0, -o), z + h - Math.max(0, o));
+      ctx.strokeStyle = `rgba(236,232,220,${.16 + r() * .1})`; ctx.lineWidth = .0028 * k;
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+    }
+  }
+}
 
 export const draughts = {
   id: 'draughts', name: 'Draughts', marks: ['dark', 'pale'],
@@ -793,34 +820,12 @@ export const draughts = {
     motion: m => ({ to: lastOf(m.path), from: m.from, via: m.path.slice(0, -1), gone: m.caps }),
     pick(x, y, w, h, pos, ui) { return clickPick(draughts, pos, ui.sel || [], this.spot(x, y, w, h, pos, ui.his)); },
     draw(ctx, w, h, pos, ui) {
-      drawBoard(draughts, ctx, w, h, pos, ui, (c, L) => {
-        const s = 8 * L.c;
-        for (const q of DR_DARK) {   // the dark squares: a wash and a little hatching
-          const [x, y] = this.xy(q, L, 1), x0 = x - L.c / 2, y0 = y - L.c / 2;
-          c.fillStyle = 'rgba(122,92,48,.2)'; c.fillRect(x0, y0, L.c, L.c);
-          for (let k = 1; k <= 2; k++) inkLine(c, x0 + L.c * k / 3, y0 + 3, x0 + 3, y0 + L.c * k / 3, q * 5 + k, 1, INK.faint);
-        }
-        for (let i = 0; i <= 8; i += 8) {
-          inkLine(c, L.x0 + i * L.c, L.y0, L.x0 + i * L.c, L.y0 + s, 61 + i, 2.6);
-          inkLine(c, L.x0, L.y0 + i * L.c, L.x0 + s, L.y0 + i * L.c, 71 + i, 2.6);
-        }
-      });
+      drawBoard(draughts, ctx, w, h, pos, ui, (c, L) => inkChequer(c, L));
     },
   },
   table(THREE) {
     const kit = pieceKit(THREE);
-    const board = chalkBoard(THREE, .5, DR_Z, ({ line, ctx, P, k, r }) => {
-      const s = 4 * DR_Q;
-      for (const e of [-s, s]) { line(e, -s + DR_Z, e, s + DR_Z); line(-s, e + DR_Z, s, e + DR_Z); }
-      for (const q of DR_DARK) {   // the dark squares hatched in chalk
-        const [x, z] = dr3(q, 1), h = DR_Q / 2 - .004;
-        for (let i = -2; i <= 2; i++) {
-          const o = i * h * 2 / 3, [a, b] = P(x - h + Math.max(0, o), z - h + Math.max(0, -o)), [c, d] = P(x + h - Math.max(0, -o), z + h - Math.max(0, o));
-          ctx.strokeStyle = `rgba(236,232,220,${.16 + r() * .1})`; ctx.lineWidth = .0028 * k;
-          ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
-        }
-      }
-    });
+    const board = chalkBoard(THREE, .5, DR_Z, chalkChequer);
     return pieceTable(THREE, {
       board, make: (kind, side) => kit.disc(side, kind === 'king'),
       pieces(pos, his) {
@@ -1006,6 +1011,627 @@ export const foxgeese = {
     });
   },
 };
+
+// ------------------------------------------------------------------ chess
+// Squares r * 8 + c: row 0 is the eighth rank (black's back row), column 0 the a-file. Side 0 = white (moves
+// first, starts on rows 6-7 and moves up the rows), side 1 = black. A square holds 0 (empty) or the piece's
+// type + 8 * its side: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king.
+// A move is { from, to }, + promo ('q' | 'r' | 'b' | 'n') for a pawn reaching the far row. Castling is the
+// king's two-square step; en passant is the pawn's step onto the square behind the pawn it takes.
+// His look-ahead is chess's own (the shared lookAhead copies a whole position at every step, far too slow
+// here): moves as numbers, made and unmade on one board; a hash of every position, so a repeat counts as the
+// draw it is; and at the end of each line, captures followed until the exchange is over.
+const CH_NAMES = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
+const CH_VAL = [0, 100, 320, 330, 500, 900, 0];
+const CH_PROMO = { n: 2, b: 3, r: 4, q: 5 }, CH_LETTER = ['', '', 'n', 'b', 'r', 'q'];
+const chSq = q => 'abcdefgh'[q & 7] + (8 - (q >> 3));
+const CH_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]];   // 0-3 straight, 4-7 diagonal
+const CH_KN = [], CH_KG = [], CH_RAY = [];   // where a knight and a king reach from each square, and the eight rays out of it
+for (let q = 0; q < 64; q++) {
+  const r = q >> 3, c = q & 7, on = (a, b) => a >= 0 && a < 8 && b >= 0 && b < 8;
+  CH_KN.push([[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]].filter(([a, b]) => on(r + a, c + b)).map(([a, b]) => (r + a) * 8 + c + b));
+  CH_KG.push(CH_DIRS.filter(([a, b]) => on(r + a, c + b)).map(([a, b]) => (r + a) * 8 + c + b));
+  CH_RAY.push(CH_DIRS.map(([a, b]) => { const out = []; for (let k = 1; on(r + a * k, c + b * k); k++) out.push((r + a * k) * 8 + c + b * k); return out; }));
+}
+// castling rights: 1, 2 white's king and queen side, 4, 8 black's; a right goes once its king or rook moves (or is taken)
+const CH_KEEP = Array(64).fill(15);
+CH_KEEP[60] = 12; CH_KEEP[63] = 14; CH_KEEP[56] = 13; CH_KEEP[4] = 3; CH_KEEP[7] = 11; CH_KEEP[0] = 7;
+const chMix = i => { let x = Math.imul(i + 1, 0x9e3779b1) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return x >>> 0; };
+const CH_Z = { p: Array.from({ length: 15 }, (_, v) => Array.from({ length: 64 }, (_, q) => chMix(v * 64 + q))),
+               side: chMix(5000), castle: Array.from({ length: 16 }, (_, k) => chMix(5100 + k)), ep: Array.from({ length: 8 }, (_, k) => chMix(5200 + k)) };
+function chHash(p) {
+  let h = 0;
+  for (let q = 0; q < 64; q++) if (p.b[q]) h ^= CH_Z.p[p.b[q]][q];
+  if (p.turn) h ^= CH_Z.side;
+  h ^= CH_Z.castle[p.castle];
+  if (p.ep >= 0) h ^= CH_Z.ep[p.ep & 7];
+  return h >>> 0;
+}
+// is square q attacked by side `by`?
+function chAttacked(b, q, by) {
+  const o = by << 3, r = q >> 3, c = q & 7, pr = by ? r - 1 : r + 1;   // (a white pawn takes up the board: it sits a row below)
+  if (pr >= 0 && pr < 8 && ((c > 0 && b[pr * 8 + c - 1] === o + 1) || (c < 7 && b[pr * 8 + c + 1] === o + 1))) return true;
+  for (const x of CH_KN[q]) if (b[x] === o + 2) return true;
+  for (const x of CH_KG[q]) if (b[x] === o + 6) return true;
+  const rays = CH_RAY[q];
+  for (let d = 0; d < 8; d++) {
+    const ray = rays[d], slider = d < 4 ? o + 4 : o + 3;
+    for (let i = 0; i < ray.length; i++) {
+      const v = b[ray[i]];
+      if (!v) continue;
+      if (v === slider || v === o + 5) return true;
+      break;
+    }
+  }
+  return false;
+}
+// the moves as numbers: from | to << 6 | promoted type << 12 | kind << 15 (1 en passant, 2 castling, 3 a pawn's double step).
+// Pseudo-legal: whether it leaves the mover's own king in check is tried after making it. caps: only captures and queening.
+function chGen(S, out, caps) {
+  const b = S.b, s = S.turn, o = s << 3, ep = S.ep;
+  for (let q = 0; q < 64; q++) {
+    const v = b[q];
+    if (!v || (v >> 3) !== s) continue;
+    const t = v & 7;
+    if (t === 1) {
+      const up = s ? 8 : -8, one = q + up, c = q & 7, far = (one >> 3) === (s ? 7 : 0);
+      if (!b[one]) {
+        if (far) { out.push(q | one << 6 | 5 << 12); if (!caps) out.push(q | one << 6 | 4 << 12, q | one << 6 | 3 << 12, q | one << 6 | 2 << 12); }
+        else if (!caps) { out.push(q | one << 6); if ((q >> 3) === (s ? 1 : 6) && !b[one + up]) out.push(q | (one + up) << 6 | 3 << 15); }
+      }
+      for (let k = 0; k < 2; k++) {
+        if (k ? c === 7 : c === 0) continue;
+        const to = one + (k ? 1 : -1), w = b[to];
+        if (w && (w >> 3) !== s) {
+          if (far) { out.push(q | to << 6 | 5 << 12); if (!caps) out.push(q | to << 6 | 4 << 12, q | to << 6 | 3 << 12, q | to << 6 | 2 << 12); }
+          else out.push(q | to << 6);
+        } else if (!w && to === ep) out.push(q | to << 6 | 1 << 15);
+      }
+      continue;
+    }
+    if (t === 2 || t === 6) {
+      for (const to of (t === 2 ? CH_KN : CH_KG)[q]) { const w = b[to]; if (w ? (w >> 3) !== s : !caps) out.push(q | to << 6); }
+      if (t === 6 && !caps && q === (s ? 4 : 60) && S.castle & (s ? 12 : 3)) {
+        const them = 1 - s;
+        if (S.castle & (s ? 4 : 1) && !b[q + 1] && !b[q + 2] && b[q + 3] === o + 4 && !chAttacked(b, q, them) && !chAttacked(b, q + 1, them)) out.push(q | (q + 2) << 6 | 2 << 15);
+        if (S.castle & (s ? 8 : 2) && !b[q - 1] && !b[q - 2] && !b[q - 3] && b[q - 4] === o + 4 && !chAttacked(b, q, them) && !chAttacked(b, q - 1, them)) out.push(q | (q - 2) << 6 | 2 << 15);
+      }
+      continue;
+    }
+    const rays = CH_RAY[q], d1 = t === 4 ? 4 : 8;
+    for (let d = t === 3 ? 4 : 0; d < d1; d++) for (const to of rays[d]) {
+      const w = b[to];
+      if (!w) { if (!caps) out.push(q | to << 6); continue; }
+      if ((w >> 3) !== s) out.push(q | to << 6);
+      break;
+    }
+  }
+  return out;
+}
+const chState = p => ({ b: p.b.slice(), turn: p.turn, castle: p.castle, ep: p.ep, half: p.half, hash: p.hash,
+                        kings: [p.b.indexOf(6), p.b.indexOf(14)], hist: p.hist.slice(), stack: [] });
+function chMake(S, m) {
+  const b = S.b, from = m & 63, to = (m >> 6) & 63, promo = (m >> 12) & 7, kind = m >> 15, v = b[from], s = S.turn;
+  const u = { m, cap: b[to], at: to, castle: S.castle, ep: S.ep, half: S.half, hash: S.hash };
+  let h = S.hash ^ CH_Z.p[v][from] ^ CH_Z.castle[S.castle];
+  if (S.ep >= 0) h ^= CH_Z.ep[S.ep & 7];
+  if (kind === 1) { u.at = to + (s ? -8 : 8); u.cap = b[u.at]; }
+  if (u.cap) { h ^= CH_Z.p[u.cap][u.at]; b[u.at] = 0; }
+  b[from] = 0;
+  const put = promo ? (s << 3) + promo : v;
+  b[to] = put; h ^= CH_Z.p[put][to];
+  if (kind === 2) { const rf = to > from ? from + 3 : from - 4, rt = to > from ? from + 1 : from - 1; b[rt] = b[rf]; b[rf] = 0; h ^= CH_Z.p[b[rt]][rf] ^ CH_Z.p[b[rt]][rt]; }
+  if ((v & 7) === 6) S.kings[s] = to;
+  S.castle &= CH_KEEP[from] & CH_KEEP[to];
+  h ^= CH_Z.castle[S.castle];
+  S.ep = -1;
+  if (kind === 3) {   // (the square behind counts for en passant only when an enemy pawn stands ready to take there)
+    const en = ((1 - s) << 3) + 1, c = to & 7;
+    if ((c > 0 && b[to - 1] === en) || (c < 7 && b[to + 1] === en)) { S.ep = (from + to) >> 1; h ^= CH_Z.ep[S.ep & 7]; }
+  }
+  S.half = u.cap || (v & 7) === 1 ? 0 : S.half + 1;
+  S.turn = 1 - s; h ^= CH_Z.side;
+  S.hash = h >>> 0;
+  S.stack.push(u); S.hist.push(S.hash);
+  return u;
+}
+function chUnmake(S) {
+  const u = S.stack.pop(), b = S.b, m = u.m, from = m & 63, to = (m >> 6) & 63, s = 1 - S.turn;
+  S.hist.pop();
+  const v = (m >> 12) & 7 ? (s << 3) + 1 : b[to];
+  b[from] = v; b[to] = 0;
+  if (u.cap) b[u.at] = u.cap;
+  if (m >> 15 === 2) { const rf = to > from ? from + 3 : from - 4, rt = to > from ? from + 1 : from - 1; b[rf] = b[rt]; b[rt] = 0; }
+  if ((v & 7) === 6) S.kings[s] = from;
+  S.turn = s; S.castle = u.castle; S.ep = u.ep; S.half = u.half; S.hash = u.hash;
+}
+const chInCheck = S => chAttacked(S.b, S.kings[S.turn], 1 - S.turn);
+function chLegalInts(S) {
+  const out = [], s = S.turn;
+  for (const m of chGen(S, [], false)) { chMake(S, m); if (!chAttacked(S.b, S.kings[s], 1 - s)) out.push(m); chUnmake(S); }
+  return out;
+}
+const chObj = m => { const o = { from: m & 63, to: (m >> 6) & 63 }, p = (m >> 12) & 7; if (p) o.promo = CH_LETTER[p]; return o; };
+function chInt(p, m) {   // a move as the engine numbers it
+  const t = p.b[m.from] & 7, d = Math.abs(m.to - m.from);
+  const kind = t === 1 && (m.from & 7) !== (m.to & 7) && m.to === p.ep && !p.b[m.to] ? 1 : t === 6 && d === 2 ? 2 : t === 1 && d === 16 ? 3 : 0;
+  return m.from | m.to << 6 | (CH_PROMO[m.promo] || 0) << 12 | kind << 15;
+}
+const chLegal = memo(p => chLegalInts(chState(p)).map(chObj));
+// a repeat of a position since the last capture or pawn move (in his look-ahead, one repeat is as good as the draw)
+const chRepeats = S => { const h = S.hist, n = h.length - 1; for (let i = n - 4; i >= 0 && i >= n - S.half; i -= 2) if (h[i] === h[n]) return true; return false; };
+function chBare(b) {   // too few pieces left for anyone to mate: kings alone, or with one knight or bishop between them
+  let minor = 0;
+  for (const v of b) { const t = v & 7; if (t === 1 || t === 4 || t === 5) return false; if (t === 2 || t === 3) minor++; }
+  return minor <= 1;
+}
+// ---- how good a position looks: material, where each piece stands (tables drawn from white's side; black reads them
+// upside down), the king tucked away while queens are about and stepping out once they're gone, the two bishops
+// together, and with a big lead in the endgame, the losing king driven to the edge (so he can actually mate)
+const CH_PST = [null,
+  [0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50, 50, 50, 50, 10, 10, 20, 30, 30, 20, 10, 10, 5, 5, 10, 25, 25, 10, 5, 5,
+   0, 0, 0, 20, 20, 0, 0, 0, 5, -5, -10, 0, 0, -10, -5, 5, 5, 10, 10, -20, -20, 10, 10, 5, 0, 0, 0, 0, 0, 0, 0, 0],
+  [-50, -40, -30, -30, -30, -30, -40, -50, -40, -20, 0, 0, 0, 0, -20, -40, -30, 0, 10, 15, 15, 10, 0, -30, -30, 5, 15, 20, 20, 15, 5, -30,
+   -30, 0, 15, 20, 20, 15, 0, -30, -30, 5, 10, 15, 15, 10, 5, -30, -40, -20, 0, 5, 5, 0, -20, -40, -50, -40, -30, -30, -30, -30, -40, -50],
+  [-20, -10, -10, -10, -10, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 10, 10, 5, 0, -10, -10, 5, 5, 10, 10, 5, 5, -10,
+   -10, 0, 10, 10, 10, 10, 0, -10, -10, 10, 10, 10, 10, 10, 10, -10, -10, 5, 0, 0, 0, 0, 5, -10, -20, -10, -10, -10, -10, -10, -10, -20],
+  [0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 10, 10, 10, 10, 10, 5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5,
+   -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 5, 5, 0, 0, 0],
+  [-20, -10, -10, -5, -5, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 5, 5, 5, 0, -10, -5, 0, 5, 5, 5, 5, 0, -5,
+   0, 0, 5, 5, 5, 5, 0, -5, -10, 5, 5, 5, 5, 5, 0, -10, -10, 0, 5, 0, 0, 0, 0, -10, -20, -10, -10, -5, -5, -10, -10, -20]];
+const CH_KMID = [-30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30,
+  -30, -40, -40, -50, -50, -40, -40, -30, -20, -30, -30, -40, -40, -30, -30, -20, -10, -20, -20, -20, -20, -20, -20, -10,
+  20, 20, -10, -20, -20, -10, 20, 20, 20, 30, 10, 0, 0, 10, 30, 20];   // (a king stepping up in the middle gives up castling: not for nothing)
+const CH_KEND = [-50, -40, -30, -20, -20, -30, -40, -50, -30, -20, -10, 0, 0, -10, -20, -30, -30, -10, 20, 30, 30, 20, -10, -30,
+  -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 20, 30, 30, 20, -10, -30,
+  -30, -30, 0, 0, 0, 0, -30, -30, -50, -30, -30, -30, -30, -30, -30, -50];
+const CH_PHASE = [0, 0, 1, 1, 2, 4, 0];
+function chEval(b, turn) {   // for the side to move, in hundredths of a pawn
+  let v = 0, phase = 0, kMid = 0, kEnd = 0;
+  const mat = [0, 0], bish = [0, 0], king = [0, 0];
+  for (let q = 0; q < 64; q++) {
+    const x = b[q];
+    if (!x) continue;
+    const s = x >> 3, t = x & 7, i = s ? q ^ 56 : q, sign = s ? -1 : 1;
+    if (t === 6) { king[s] = q; kMid += sign * CH_KMID[i]; kEnd += sign * CH_KEND[i]; continue; }
+    v += sign * (CH_VAL[t] + CH_PST[t][i]);
+    mat[s] += CH_VAL[t]; phase += CH_PHASE[t];
+    if (t === 3) bish[s]++;
+  }
+  phase = Math.min(24, phase);
+  v += (kMid * phase + kEnd * (24 - phase)) / 24;
+  if (bish[0] >= 2) v += 30;
+  if (bish[1] >= 2) v -= 30;
+  const lead = mat[0] - mat[1];
+  if (phase <= 8 && Math.abs(lead) >= 300) {
+    const w = lead > 0 ? 0 : 1, l = king[1 - w], kr = l >> 3, kc = l & 7;
+    const edge = Math.max(3 - kr, kr - 4) + Math.max(3 - kc, kc - 4);
+    const near = 14 - Math.abs((king[0] >> 3) - (king[1] >> 3)) - Math.abs((king[0] & 7) - (king[1] & 7));
+    v += (w ? -1 : 1) * (edge * 12 + near * 4);
+  }
+  return turn ? -v : v;
+}
+// ---- his look-ahead: negamax with alpha-beta, a pass deeper each time while there's time (the last whole pass
+// counts); checks looked at a ply further; at the end of a line, captures only, until the exchange is done.
+// Moves tried best-first: the biggest piece taken by the smallest, queening, then a quiet move that cut off
+// a line at the same depth before. Scores within `margin` of the best come out exact (a slip picks among them).
+const CH_WIN = 1e5;
+function chSearch(S, depth, budget, margin = 250) {
+  const t0 = clock(), killers = [];
+  let nodes = 0, out = false;
+  const order = (ms, ply) => {
+    const b = S.b, k = killers[ply];
+    const sc = ms.map(m => {
+      const cap = b[(m >> 6) & 63] & 7, p = (m >> 12) & 7;
+      return (cap ? 1000 + CH_VAL[cap] * 10 - (b[m & 63] & 7) : m >> 15 === 1 ? 1990 : m === k ? 500 : 0) + (p ? CH_VAL[p] : 0);
+    });
+    return ms.map((_, i) => i).sort((x, y) => sc[y] - sc[x]).map(i => ms[i]);
+  };
+  const tick = () => { if (!(++nodes & 1023) && clock() - t0 > budget) out = true; return out; };
+  const quiet = (a, b, ply) => {
+    const stand = chEval(S.b, S.turn);
+    if (stand >= b || ply > 40 || tick()) return stand;
+    if (stand > a) a = stand;
+    const s = S.turn;
+    for (const m of order(chGen(S, [], true), ply)) {
+      chMake(S, m);
+      if (chAttacked(S.b, S.kings[s], 1 - s)) { chUnmake(S); continue; }
+      const v = -quiet(-b, -a, ply + 1);
+      chUnmake(S);
+      if (v >= b) return v;
+      if (v > a) a = v;
+    }
+    return a;
+  };
+  const nega = (d, a, b, ply) => {
+    if (S.half >= 100 || chRepeats(S)) return 0;
+    const s = S.turn, check = chInCheck(S);
+    if (check && ply < 20) d++;
+    if (d <= 0) return quiet(a, b, ply);
+    if (tick()) return chEval(S.b, s);
+    let best = -Infinity, any = false;
+    for (const m of order(chGen(S, [], false), ply)) {
+      chMake(S, m);
+      if (chAttacked(S.b, S.kings[s], 1 - s)) { chUnmake(S); continue; }
+      any = true;
+      const v = -nega(d - 1, -b, -a, ply + 1);
+      chUnmake(S);
+      if (v > best) best = v;
+      if (v > a) a = v;
+      if (a >= b) { if (!S.b[(m >> 6) & 63]) killers[ply] = m; break; }
+    }
+    if (!any) return check ? ply - CH_WIN : 0;
+    return best;
+  };
+  let scored = chLegalInts(S).map(m => [m, 0]);
+  if (scored.length < 2) return { scored, depth: 0, nodes };
+  let reached = 0;
+  for (let d = 1; d <= depth; d++) {
+    const next = [];
+    let best = -Infinity;
+    for (const [m] of scored) {
+      if (out && d > 1) break;
+      chMake(S, m);
+      const v = -nega(d - 1, -Infinity, -(best - margin), 1);
+      chUnmake(S);
+      next.push([m, v]); if (v > best) best = v;
+    }
+    if (out && d > 1) break;
+    scored = next.sort((x, y) => y[1] - x[1]); reached = d;
+    if (Math.abs(best) > CH_WIN - 500) break;
+  }
+  return { scored, depth: reached, nodes, ms: clock() - t0 };
+}
+function chMateIn1(p) {
+  const S = chState(p), s = S.turn;
+  for (const m of chLegalInts(S)) {
+    chMake(S, m);
+    const mate = chAttacked(S.b, S.kings[1 - s], s) && !chLegalInts(S).length;
+    chUnmake(S);
+    if (mate) return true;
+  }
+  return false;
+}
+// the squares a piece on q attacks
+function chHits(b, q) {
+  const v = b[q], t = v & 7, s = v >> 3;
+  if (t === 1) { const r = (q >> 3) + (s ? 1 : -1), c = q & 7; return r < 0 || r > 7 ? [] : [c - 1, c + 1].filter(x => x >= 0 && x < 8).map(x => r * 8 + x); }
+  if (t === 2) return CH_KN[q];
+  if (t === 6) return CH_KG[q];
+  const out = [];
+  for (let d = t === 3 ? 4 : 0; d < (t === 4 ? 4 : 8); d++) for (const x of CH_RAY[q][d]) { out.push(x); if (b[x]) break; }
+  return out;
+}
+// a fork: the piece just moved attacks two worth taking at once (the king, or more than it's worth, or left unguarded)
+function chFork(b, q) {
+  const s = b[q] >> 3, mine = CH_VAL[b[q] & 7] || 1e4;
+  return chHits(b, q).filter(x => { const v = b[x], t = v & 7; return v && (v >> 3) !== s && t > 1 && (t === 6 || CH_VAL[t] > mine || !chAttacked(b, x, 1 - s)); }).length >= 2;
+}
+// left something to be taken: once the captures that follow the move are played out (each side taking only
+// when it pays), the mover is a piece's worth or more down on what he had before it. A fair trade comes out even.
+const chMaterial = (b, turn) => { let v = 0; for (const x of b) if (x) v += (x >> 3 ? -1 : 1) * CH_VAL[x & 7]; return turn ? -v : v; };
+function chTrade(S, a, b, ply) {
+  const stand = chMaterial(S.b, S.turn);
+  if (stand >= b || ply > 14) return stand;
+  if (stand > a) a = stand;
+  const s = S.turn, ms = chGen(S, [], true).sort((x, y) => (S.b[(y >> 6) & 63] & 7) - (S.b[(x >> 6) & 63] & 7));
+  for (const m of ms) {
+    chMake(S, m);
+    if (chAttacked(S.b, S.kings[s], 1 - s)) { chUnmake(S); continue; }
+    const v = -chTrade(S, -b, -a, ply + 1);
+    chUnmake(S);
+    if (v >= b) return v;
+    if (v > a) a = v;
+  }
+  return a;
+}
+const chHangs = (before, after) => chMaterial(before.b, before.turn) + chTrade(chState(after), -Infinity, Infinity, 0) >= 250;
+const chTaken = (b, s) => {   // what side s has left, by type
+  const n = [0, 0, 0, 0, 0, 0, 0];
+  for (const v of b) if (v && (v >> 3) === s) n[v & 7]++;
+  return n;
+};
+function chSay(last, his) {
+  const mine = last.side === his, whose = mine ? 'your' : 'their', other = mine ? 'their' : 'your';
+  let s = last.castle ? `${whose} king castled on the ${last.to > last.from ? "king's" : "queen's"} side`
+    : `${whose} ${CH_NAMES[last.piece]} from ${chSq(last.from)} to ${chSq(last.to)}`;
+  if (last.cap) s += `, taking ${other} ${CH_NAMES[last.cap]}`;
+  if (last.promo) s += `, and it became a ${CH_NAMES[last.promo]}`;
+  return s;
+}
+const CH_BUDGET = 100;   // ms his look-ahead may take on the player's screen (the page holds still meanwhile: he sits thinking)
+
+export const chess = {
+  id: 'chess', name: 'Chess', marks: ['white', 'black'],
+  rules: {
+    goal: 'Checkmate his king: attack it so that no move can save it.',
+    how: ['A coin decides who plays white; white moves first.',
+          'King: one square any way. Queen: as far as it likes in a straight line or diagonally. Rook: straight. Bishop: diagonally. Knight: an L, two squares then one to the side, jumping over anything in the way. Pawn: one square forward (two from its starting square), and it takes one square diagonally forward.',
+          'Move onto an enemy piece to take it. Only the knight jumps; the others stop at the first piece in their way.',
+          'An attacked king is in check: get it out at once, and never move into check. In check with no way out is checkmate.',
+          'Castling: the king steps two squares toward a rook, and the rook hops over to its other side. Only if neither has moved, nothing stands between them, and the king is not in check, crossing an attacked square or landing on one.',
+          'En passant: a pawn that steps two squares and lands beside an enemy pawn can be taken by it as if it had stepped one, on the very next move only.',
+          'A pawn reaching the far row becomes a queen, rook, bishop or knight: your choice.',
+          'Draws: no legal move while not in check (stalemate), the same position three times, fifty moves each without a capture or a pawn move, or too few pieces left to mate.'],
+    tip: 'Bring your knights and bishops out early and castle. Before every move, ask what his last move attacks.',
+  },
+  start() {
+    const b = Array(64).fill(0), back = [4, 2, 3, 5, 6, 3, 2, 4];
+    for (let c = 0; c < 8; c++) { b[c] = 8 + back[c]; b[8 + c] = 9; b[48 + c] = 1; b[56 + c] = back[c]; }
+    const p = { b, turn: 0, castle: 15, ep: -1, half: 0, n: 0, last: null, taken: [[], []] };
+    p.hash = chHash(p); p.hist = [p.hash];
+    return p;
+  },
+  legal(pos) { return this.over(pos) ? [] : chLegal(pos); },
+  play(pos, m) {
+    const S = chState(pos), int = chInt(pos, m), v = pos.b[m.from], u = chMake(S, int), s = pos.turn;
+    const taken = pos.taken.map(t => t.slice());
+    if (u.cap) taken[s].push(u.cap & 7);
+    const last = { from: m.from, to: m.to, side: s, piece: v & 7, cap: u.cap & 7, at: u.at, promo: CH_PROMO[m.promo] || 0, castle: int >> 15 === 2 };
+    return { b: S.b, turn: S.turn, castle: S.castle, ep: S.ep, half: S.half, hash: S.hash, hist: S.half ? [...pos.hist, S.hash] : [S.hash],
+             n: pos.n + 1, last, taken };
+  },
+  over(pos) {
+    if (!chLegal(pos).length) return chInCheck(chState(pos)) ? { winner: 1 - pos.turn, why: 'checkmate' } : { winner: null, why: 'stalemate' };
+    if (pos.half >= 100) return { winner: null, why: 'fifty moves without a capture or a pawn move' };
+    if (pos.hist.filter(h => h === pos.hash).length >= 3) return { winner: null, why: 'the same position three times' };
+    if (chBare(pos.b)) return { winner: null, why: 'too few pieces left to mate' };
+    if (pos.n >= 400) return { winner: null, why: 'a very long game' };
+    return null;
+  },
+  // He looks 2 to 4 moves ahead (more when fresh), captures followed to the end. Early on he varies his opening
+  // among moves about as good as each other; now and then (more when tired or low) he goes with one that only
+  // looks fine: up to a pawn or two worse, never one that walks into mate.
+  think(pos, strength, rng = Math.random) {
+    const depth = strength < .45 ? 2 : strength < .8 ? 3 : 4;
+    const { scored } = chSearch(chState(pos), depth, CH_BUDGET);
+    if (scored.length === 1) return { move: chObj(scored[0][0]), slip: false, ms: 900 + rng() * 700 };
+    const best = scored[0][1], top = scored.filter(s => s[1] >= best - (pos.n < 10 ? 12 : 6));
+    let pick = top[Math.floor(rng() * top.length)];
+    if (rng() > .45 + .55 * strength) {
+      const near = scored.filter(s => s[1] < best - 6 && s[1] >= best - (30 + 170 * (1 - strength)) && s[1] > -9e4);
+      if (near.length) pick = near[Math.floor(rng() * Math.min(3, near.length))];
+    }
+    const ms = pos.n < 6 ? 1200 + rng() * 1300 : 1800 + Math.min(scored.length, 30) * 60 + rng() * 2400 + (Math.abs(best) < 120 ? 700 : 0);
+    return { move: chObj(pick[0]), slip: pick[1] < best - 6, ms };
+  },
+  moment(before, m, after) {
+    const end = this.over(after);
+    if (end) return end.winner === null ? 'draw' : 'win';
+    const last = after.last;
+    if (chMateIn1(before)) return 'missed_mate';
+    if (last.promo) return 'promote';
+    if (last.cap === 5) return 'queen';
+    if (chFork(after.b, m.to)) return 'fork';
+    if (chHangs(before, after) && chLegal(before).some(x => !chHangs(before, this.play(before, x)))) return 'hang';   // (only when it could have been helped)
+    if (chInCheck(chState(after))) return 'check';
+    if (last.cap >= 2) return 'capture';
+    if (last.castle) return 'castle';
+    return '';
+  },
+  describe(pos, his) {
+    const list = s => { const n = chTaken(pos.b, s); return [5, 4, 3, 2, 1].filter(t => n[t]).map(t => n[t] > 1 ? `${n[t]} ${CH_NAMES[t]}s` : `a ${CH_NAMES[t]}`).join(', ') || 'nothing'; };
+    const pts = s => { const n = chTaken(pos.b, s); return n[1] + 3 * (n[2] + n[3]) + 5 * n[4] + 9 * n[5]; };
+    const d = pts(his) - pts(1 - his);
+    let out = `You play ${this.marks[his]}. Besides the kings, you have ${list(his)}; the visitor has ${list(1 - his)}. `
+      + (d ? `You are ${Math.abs(d)} point${Math.abs(d) === 1 ? '' : 's'} ${d > 0 ? 'ahead' : 'behind'} in material (pawn 1, knight or bishop 3, rook 5, queen 9).` : 'Material is even.');
+    if (pos.last) {
+      const L = pos.last, mine = L.side === his, hits = chHits(pos.b, L.to).filter(x => pos.b[x] && (pos.b[x] >> 3) !== L.side && (pos.b[x] & 7) > 1);
+      out += ` Last move: ${chSay(L, his)}.`;
+      if (hits.length) out += ` That ${CH_NAMES[pos.b[L.to] & 7]} now attacks ${hits.map(x => `${mine ? 'their' : 'your'} ${CH_NAMES[pos.b[x] & 7]} on ${chSq(x)}`).join(' and ')}.`;
+    }
+    if (chInCheck(chState(pos))) out += pos.turn === his ? ' Your king is in check.' : ' Their king is in check.';
+    return out;
+  },
+  clicks: m => m.promo ? [m.from, m.to, m.promo] : [m.from, m.to],
+  hint(pos, sel) {
+    if (sel.length === 2) return 'Your pawn is through! Pick what it becomes.';
+    if (sel.length) return 'Now where it goes.';
+    return chInCheck(chState(pos)) ? 'Check! Your move: get your king out of it.' : 'Your move: pick a piece.';
+  },
+  steps(m, before, his) {
+    const s = before.turn, me = s === his, kind = chInt(before, m) >> 15, out = [];
+    const at = kind === 1 ? m.to + (s ? -8 : 8) : before.b[m.to] ? m.to : -1;
+    if (at >= 0) {   // what he takes comes off first, to his heap on his right
+      const [x, z] = chPile(me, before.taken[s].length);
+      out.push({ at: dr3(at, his), take: 'q' + at }, { at: [x, z], put: true, to: [[x, 0, z]] });
+    }
+    out.push({ at: dr3(m.from, his), pick: 'q' + m.from }, { at: dr3(m.to, his), put: true });
+    if (kind === 2) {
+      const rf = m.to > m.from ? m.from + 3 : m.from - 4, rt = m.to > m.from ? m.from + 1 : m.from - 1;
+      out.push({ at: dr3(rf, his), pick: 'q' + rf }, { at: dr3(rt, his), put: true });
+    }
+    return out;
+  },
+  cell: (m, his) => dr3(m.to, his),
+  panel: {
+    layout: (w, h) => { const s = Math.min(w, h) * .84, c = s / 8; return { x0: (w - s) / 2, y0: (h - s) / 2, c, r: c * .4 }; },
+    xy: (q, L, his) => { const [c, r] = drView(q, his); return [L.x0 + (c + .5) * L.c, L.y0 + (r + .5) * L.c]; },
+    // the four pieces a pawn can become, in a row by the square it reached
+    picker(L, to, his) {
+      const [x, y] = this.xy(to, L, his), cx = Math.min(Math.max(x, L.x0 + 2 * L.c), L.x0 + 6 * L.c);
+      const cy = y + (y < L.y0 + 4 * L.c ? 1.05 : -1.05) * L.c;
+      return ['q', 'r', 'b', 'n'].map((id, i) => [id, cx + (i - 1.5) * L.c, cy]);
+    },
+    spot(x, y, w, h, pos, his, sel = []) {
+      const L = this.layout(w, h);
+      if (sel.length === 2) {
+        for (const [id, bx, by] of this.picker(L, sel[1], his)) if (Math.abs(x - bx) < L.c / 2 && Math.abs(y - by) < L.c * .55) return id;
+        return null;
+      }
+      const col = Math.floor((x - L.x0) / L.c), row = Math.floor((y - L.y0) / L.c);
+      if (col < 0 || col > 7 || row < 0 || row > 7) return null;
+      return his === 0 ? (7 - row) * 8 + 7 - col : row * 8 + col;
+    },
+    pick(x, y, w, h, pos, ui) { return clickPick(chess, pos, ui.sel || [], this.spot(x, y, w, h, pos, ui.his, ui.sel || [])); },
+    draw(ctx, w, h, pos, ui) {
+      const P = this, L = P.layout(w, h), his = ui.his ?? 1, c = L.c, sel = ui.sel || [];
+      const at = q => P.xy(q, L, his), paper = '#f6ecd4';
+      ctx.clearRect(0, 0, w, h);
+      const key = `${w}x${h}:${his}`;
+      if (P.bgKey !== key) {   // the board, with the files and ranks in faint ink in the edge squares
+        P.bg = Object.assign(document.createElement('canvas'), { width: w, height: h });
+        const g = P.bg.getContext('2d');
+        inkChequer(g, L);
+        g.fillStyle = 'rgba(59,42,26,.55)'; g.font = `${Math.round(c * .26)}px VT323, monospace`;
+        for (let i = 0; i < 8; i++) {
+          const file = his === 0 ? 7 - i : i, rank = his === 0 ? i + 1 : 8 - i;
+          g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText('abcdefgh'[file], L.x0 + (i + 1) * c - 3, L.y0 + 8 * c - 1);
+          g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(String(rank), L.x0 + 3, L.y0 + i * c + 2);
+        }
+        P.bgKey = key;
+      }
+      ctx.drawImage(P.bg, 0, 0);
+      const last = pos.last;
+      if (last) for (const q of [last.from, last.to]) { const [x, y] = at(q); ctx.fillStyle = 'rgba(190,140,60,.2)'; ctx.fillRect(x - c / 2 + 2, y - c / 2 + 2, c - 4, c - 4); }
+      const S = chState(pos);
+      if (chInCheck(S)) { const [x, y] = at(S.kings[pos.turn]); inkRing(ctx, x, y, c * .47, 700 + S.kings[pos.turn], 2.8, '#a3271b'); }
+      if (ui.mine && sel.length < 2) for (const id of nextClicks(chess, pos, sel)) {   // where the visitor may click next
+        const [x, y] = at(id), big = id === ui.hover;
+        ctx.fillStyle = big ? 'rgba(122,92,48,.24)' : 'rgba(122,92,48,.14)';
+        if (sel.length && pos.b[id]) { ctx.lineWidth = c * .07; ctx.strokeStyle = ctx.fillStyle; ctx.beginPath(); ctx.arc(x, y, c * .44, 0, Math.PI * 2); ctx.stroke(); }
+        else if (sel.length || big) { ctx.beginPath(); ctx.arc(x, y, big ? c * .3 : c * .14, 0, Math.PI * 2); ctx.fill(); }
+      }
+      if (sel.length) { const [x, y] = at(sel[0]); ctx.fillStyle = 'rgba(122,92,48,.22)'; ctx.fillRect(x - c / 2 + 1, y - c / 2 + 1, c - 2, c - 2); }
+      // the pieces: the latest move glides home, what it took fades, a castling rook hops over with it
+      const g = ui.grow && ui.prev && last ? ui.grow : null, p = g ? ease(g.p) : 1, moving = new Map();
+      const lerp = (a, b) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p - Math.sin(p * Math.PI) * c * .12];
+      if (g) {
+        moving.set(last.to, lerp(at(last.from), at(last.to)));
+        if (last.castle) { const rf = last.to > last.from ? last.from + 3 : last.from - 4, rt = last.to > last.from ? last.from + 1 : last.from - 1; moving.set(rt, lerp(at(rf), at(rt))); }
+        if (last.cap) { const v = ui.prev.b[last.at], [x, y] = at(last.at); chGlyph(ctx, x, y, c * .84, v & 7, v >> 3, ui.colors[v >> 3], paper, 1 - p); }
+      }
+      const draw = q => {
+        const v = pos.b[q], [x, y] = moving.get(q) || at(q), t = g && q === last.to && last.promo && p < 1 ? 1 : v & 7;
+        chGlyph(ctx, x, y, c * .84, t, v >> 3, ui.colors[v >> 3], paper, 1);
+      };
+      for (let q = 0; q < 64; q++) if (pos.b[q] && !moving.has(q)) draw(q);
+      for (const q of moving.keys()) draw(q);
+      // what each has taken, along their own edge (his at the top)
+      for (const s of [0, 1]) {
+        const list = pos.taken[s].slice().sort((a, b) => b - a), top = s === his, y = top ? L.y0 / 2 : h - L.y0 / 2;
+        list.forEach((t, j) => chGlyph(ctx, L.x0 + c * .3 + j * c * .42, y, c * .52, t, 1 - s, ui.colors[1 - s], paper, .85));
+      }
+      if (sel.length === 2) {   // a pawn through: what it becomes
+        const cells = P.picker(L, sel[1], his), s = pos.turn;
+        const x0 = cells[0][1] - c / 2 - 4, y0 = cells[0][2] - c * .55;
+        ctx.fillStyle = 'rgba(244,233,208,.97)'; ctx.fillRect(x0, y0, 4 * c + 8, c * 1.1);
+        inkLine(ctx, x0, y0, x0 + 4 * c + 8, y0, 801, 2.2); inkLine(ctx, x0 + 4 * c + 8, y0, x0 + 4 * c + 8, y0 + c * 1.1, 802, 2.2);
+        inkLine(ctx, x0 + 4 * c + 8, y0 + c * 1.1, x0, y0 + c * 1.1, 803, 2.2); inkLine(ctx, x0, y0 + c * 1.1, x0, y0, 804, 2.2);
+        for (const [id, x, y] of cells) {
+          if (id === ui.hover) { ctx.fillStyle = 'rgba(122,92,48,.18)'; ctx.fillRect(x - c / 2 + 2, y - c / 2, c - 4, c); }
+          chGlyph(ctx, x, y, c * .84, CH_PROMO[id], s, ui.colors[s], paper, 1);
+        }
+      }
+    },
+  },
+  table(THREE) {
+    const make = chessKit(THREE);
+    return pieceTable(THREE, {
+      board: chalkBoard(THREE, .5, DR_Z, chalkChequer), make,
+      pieces(pos, his) {
+        const out = [];
+        for (let q = 0; q < 64; q++) {
+          const v = pos.b[q];
+          if (!v) continue;
+          const s = v >> 3, [x, z] = dr3(q, his);
+          out.push({ key: 'q' + q, side: s, kind: CH_NAMES[v & 7], x, z, face: s === his ? Math.PI / 2 : -Math.PI / 2 });   // (knights look across the board)
+        }
+        for (const s of [0, 1]) pos.taken[s].forEach((t, j) => {
+          const [x, z] = chPile(s === his, j);
+          out.push({ key: `c${s}-${j}`, side: 1 - s, kind: CH_NAMES[t], x, z, face: 0 });
+        });
+        return out;
+      },
+    });
+  },
+};
+// what each has taken, standing in rows of three to their right of the board
+const chPile = (me, j) => [-.285 - (j % 3) * .034, me ? -.05 - Math.floor(j / 3) * .036 : .09 + Math.floor(j / 3) * .036];
+
+// ---- the pieces in ink: plain carved shapes (no crosses or mitres: the king wears a crown with a ball on it, the
+// bishop a tall pointed cap). Drawn part by part, back to front, so each part's outline shows like a carved joint.
+// White pieces are paper with an ink outline, black ones solid ink; the ink is each player's own colour.
+const CH_PARTS = (() => {
+  const base = c => { c.moveTo(-.31, .43); c.lineTo(.31, .43); c.quadraticCurveTo(.33, .31, .22, .3); c.lineTo(-.22, .3); c.quadraticCurveTo(-.33, .31, -.31, .43); c.closePath(); };
+  const collar = (y, rx) => c => c.ellipse(0, y, rx, .04, 0, 0, Math.PI * 2);
+  const body = (w0, w1, y1) => c => { c.moveTo(-w0, .32); c.quadraticCurveTo(-w1 * 1.6, (y1 + .32) / 2, -w1, y1); c.lineTo(w1, y1); c.quadraticCurveTo(w1 * 1.6, (y1 + .32) / 2, w0, .32); c.closePath(); };
+  const ball = (x, y, r) => c => { c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2); };
+  return [null,
+    [body(.2, .06, -.04), collar(-.05, .14), ball(0, -.19, .12), base],                         // pawn
+    [c => {                                                                                      // knight, looking left
+      c.moveTo(.24, .32); c.quadraticCurveTo(.3, 0, .19, -.2); c.quadraticCurveTo(.13, -.33, .05, -.41); c.lineTo(-.01, -.31);
+      c.quadraticCurveTo(-.16, -.29, -.25, -.13); c.quadraticCurveTo(-.35, -.02, -.29, .05); c.quadraticCurveTo(-.22, .09, -.13, .03);
+      c.quadraticCurveTo(-.07, .01, -.03, .07); c.quadraticCurveTo(-.16, .19, -.2, .32); c.closePath();
+    }, base],
+    [body(.19, .065, 0), c => {                                                                  // bishop: a tall pointed cap
+      c.moveTo(0, -.37); c.quadraticCurveTo(.21, -.2, .13, -.07); c.quadraticCurveTo(0, -.01, -.13, -.07); c.quadraticCurveTo(-.21, -.2, 0, -.37); c.closePath();
+    }, collar(-.01, .15), ball(0, -.41, .045), base],
+    [c => { c.moveTo(-.2, .32); c.lineTo(-.17, -.15); c.lineTo(.17, -.15); c.lineTo(.2, .32); c.closePath(); },   // rook
+     c => { const pts = [[-.25, -.12], [-.25, -.4], [-.15, -.4], [-.15, -.31], [-.05, -.31], [-.05, -.4], [.05, -.4], [.05, -.31], [.15, -.31], [.15, -.4], [.25, -.4], [.25, -.12]];
+            c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.closePath(); }, base],
+    [body(.22, .09, -.08), c => {                                                                // queen: a coronet of five points
+      const pts = [[-.16, -.06], [-.27, -.3], [-.19, -.18], [-.14, -.36], [-.07, -.19], [0, -.41], [.07, -.19], [.14, -.36], [.19, -.18], [.27, -.3], [.16, -.06]];
+      c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.closePath();
+    }, c => { for (const [x, y] of [[-.27, -.3], [-.14, -.36], [0, -.41], [.14, -.36], [.27, -.3]]) ball(x, y, .036)(c); }, collar(-.06, .16), base],
+    [body(.22, .1, -.06), c => {                                                                 // king: a crown with a ball on top
+      c.moveTo(-.2, -.06); c.lineTo(-.25, -.27); c.quadraticCurveTo(-.18, -.32, -.11, -.25); c.quadraticCurveTo(0, -.36, .11, -.25);
+      c.quadraticCurveTo(.18, -.32, .25, -.27); c.lineTo(.2, -.06); c.closePath();
+    }, ball(0, -.385, .06), ball(0, -.465, .026), collar(-.06, .17), base],
+  ];
+})();
+const CH_DETAIL = { 2: c => { c.moveTo(-.07, -.19); c.arc(-.09, -.19, .025, 0, Math.PI * 2); },   // the knight's eye and mane
+                    6: c => { c.moveTo(-.22, -.17); c.quadraticCurveTo(0, -.12, .22, -.17); } };
+function chGlyph(ctx, x, y, size, t, side, ink, paper, alpha) {
+  if (alpha <= 0 || !CH_PARTS[t]) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(size, size);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 2.2 / size;
+  ctx.fillStyle = side ? ink : paper; ctx.strokeStyle = ink;
+  for (const part of CH_PARTS[t]) { ctx.beginPath(); part(ctx); ctx.fill(); ctx.stroke(); }
+  if (CH_DETAIL[t]) {
+    ctx.beginPath(); CH_DETAIL[t](ctx);
+    if (side) ctx.strokeStyle = paper;
+    ctx.lineWidth = 1.6 / size; ctx.stroke();
+    if (t === 2) { ctx.fillStyle = side ? paper : ink; ctx.fill(); }
+  }
+  ctx.restore();
+}
+// ---- the pieces on the stone: turned wood (pale birch and dark walnut), the knight's head cut from the same outline as the ink one
+function chessKit(THREE) {
+  const mats = [new THREE.MeshStandardMaterial({ color: 0xdccca6, roughness: .55 }), new THREE.MeshStandardMaterial({ color: 0x3b2a20, roughness: .45 })];
+  const V = (r, y) => new THREE.Vector2(r, y), lathe = pts => new THREE.LatheGeometry(pts.map(p => V(...p)), 20);
+  const foot = (r = .0158) => [[0, 0], [r, 0], [r + .0003, .003], [r - .0033, .0055]];
+  const sphere = r => new THREE.SphereGeometry(r, 14, 10);
+  const head = (() => {   // the knight's outline (as in CH_PARTS), raised and cut out: it looks along -x
+    const sh = new THREE.Shape(), P = (x, y) => [x * .05, .009 + (.32 - y) * .05];
+    sh.moveTo(...P(.24, .32)); sh.quadraticCurveTo(...P(.3, 0), ...P(.19, -.2)); sh.quadraticCurveTo(...P(.13, -.33), ...P(.05, -.41)); sh.lineTo(...P(-.01, -.31));
+    sh.quadraticCurveTo(...P(-.16, -.29), ...P(-.25, -.13)); sh.quadraticCurveTo(...P(-.35, -.02), ...P(-.29, .05)); sh.quadraticCurveTo(...P(-.22, .09), ...P(-.13, .03));
+    sh.quadraticCurveTo(...P(-.07, .01), ...P(-.03, .07)); sh.quadraticCurveTo(...P(-.16, .19), ...P(-.2, .32)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: .009, bevelEnabled: true, bevelThickness: .0018, bevelSize: .0014, bevelSegments: 2, curveSegments: 6 });
+    g.translate(0, 0, -.0045);
+    return g;
+  })();
+  const merlon = new THREE.BoxGeometry(.0052, .0046, .0048);
+  const PARTS = {
+    pawn: [[lathe([...foot(), [.0082, .0105], [.0055, .017], [.0085, .0182], [.0085, .0196], [.0045, .0205], [0, .0205]])], [sphere(.0062), 0, .0258, 0]],
+    knight: [[lathe([...foot(), [.011, .008], [0, .0085]])], [head]],
+    bishop: [[lathe([...foot(), [.0082, .012], [.0052, .022], [.0085, .0235], [.0085, .0255], [.0055, .0265], [.0072, .0295], [.0078, .0335], [.0062, .0385], [.003, .042], [0, .0435]])],
+             [sphere(.0028), 0, .0455, 0]],
+    rook: [[lathe([...foot(), [.0105, .009], [.0098, .025], [.0125, .027], [.0125, .032], [0, .032]])],
+           ...[0, 1, 2, 3].map(k => [merlon, Math.cos(k * Math.PI / 2 + Math.PI / 4) * .0094, .0342, Math.sin(k * Math.PI / 2 + Math.PI / 4) * .0094, -(k * Math.PI / 2 + Math.PI / 4)])],
+    queen: [[lathe([...foot(), [.0088, .013], [.006, .027], [.0098, .0285], [.0098, .0305], [.0065, .0315], [.0085, .039], [.0105, .0435], [.0088, .0445], [0, .041]])],
+            [sphere(.0036), 0, .0445, 0], ...[0, 1, 2, 3, 4, 5, 6].map(k => [sphere(.0021), Math.cos(k * Math.PI * 2 / 7) * .0097, .0452, Math.sin(k * Math.PI * 2 / 7) * .0097])],
+    king: [[lathe([...foot(.0165), [.0092, .014], [.0068, .03], [.0105, .0315], [.0105, .0335], [.0072, .0345], [.0088, .043], [.0102, .0475], [.0085, .0485], [0, .049]])],
+           [sphere(.004), 0, .0528, 0], [sphere(.0019), 0, .0578, 0]],
+  };
+  return (kind, side) => {
+    const g = new THREE.Group();
+    for (const [geo, x = 0, y = 0, z = 0, yaw = 0] of PARTS[kind] || PARTS.pawn) {
+      const m = new THREE.Mesh(geo, mats[side]); m.position.set(x, y, z); m.rotation.y = yaw; m.castShadow = true; g.add(m);
+    }
+    return g;
+  };
+}
 
 // ------------------------------------------------------------------ tali (Roman knucklebones; the scoring is a house game)
 // Four bones, each landing on 1, 3, 4 or 6 (the broad sides, 3 and 4, most often). A turn is a run of
@@ -1221,4 +1847,4 @@ function taliBone(ctx, x, y, s, face, color, seed) {
   ctx.restore();
 }
 
-export const GAMES = { tictactoe, morris, draughts, foxgeese, tali };
+export const GAMES = { tictactoe, morris, draughts, chess, foxgeese, tali };

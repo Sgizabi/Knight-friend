@@ -2824,8 +2824,8 @@ function gamePanelText() {
   if (tb.status === 'asking') s = mine ? 'You call over the wall. He looks up…' : `${tb.name || 'A visitor'} asks him to play.`;
   else if (tb.status === 'declined') s = tb.reason === 'quiet' ? 'No answer comes. Maybe another time.' : mine ? 'Not this time.' : 'Not this time, he says.';
   else if (tb.status === 'over' && G.shown === G.moves.length) {
-    s = tb.result === 'left' ? 'The game was left unfinished.' : !end ? 'Over.' : end.winner === null ? 'A draw.'
-      : gWho(end.winner) === 'rooken' ? 'He wins.' : mine ? 'You win!' : `${tb.name || 'The visitor'} wins.`;
+    s = tb.result === 'left' ? 'The game was left unfinished.' : !end ? 'Over.' : end.winner === null ? (end.why ? `A draw: ${end.why}.` : 'A draw.')
+      : (end.why ? end.why[0].toUpperCase() + end.why.slice(1) + '! ' : '') + (gWho(end.winner) === 'rooken' ? 'He wins.' : mine ? 'You win!' : `${tb.name || 'The visitor'} wins.`);
   } else if (!seated) s = 'He’s coming over to the stone…';
   else if (gAwaiting()) s = 'The bones are in the air…';
   else if (G.reach) s = 'He makes his move…';
@@ -2873,7 +2873,7 @@ function gameCamera(dt) {   // the view from the road side of the wall, over the
   const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
   cv.addEventListener('pointermove', e => {
     if (!G.game || !G.pos) return;
-    const P = G.game.panel, h = P.spot ? P.spot(...at(e), cv.width, cv.height, G.pos, gSide('rooken')) : P.pick(...at(e), cv.width, cv.height, G.pos);
+    const P = G.game.panel, h = P.spot ? P.spot(...at(e), cv.width, cv.height, G.pos, gSide('rooken'), G.sel) : P.pick(...at(e), cv.width, cv.height, G.pos);
     if (h !== G.hover) { G.hover = h; G.dirty = true; }
   });
   cv.addEventListener('pointerleave', () => { G.hover = null; G.dirty = true; });

@@ -36,6 +36,7 @@ GAMES = {
     "morris": {"name": "nine men's morris", "skill": .75, "every": 7, "max_moves": 200,
                "sides": ("dark stones", "pale stones")},
     "draughts": {"name": "draughts", "skill": .72, "every": 8, "max_moves": 300, "sides": ("dark", "pale")},
+    "chess": {"name": "chess", "skill": .66, "every": 10, "max_moves": 400, "sides": ("white pieces", "black pieces")},
     "foxgeese": {"name": "fox and geese", "skill": .7, "every": 7, "max_moves": 300, "sides": ("geese", "fox")},
     "tali": {"name": "tali (knucklebones)", "skill": .8, "every": 6, "max_moves": 400},
 }
@@ -63,6 +64,24 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
                 "- Reach the far row and your piece is crowned a king: it moves and jumps backward too.\n"
                 "- Fifty moves in a row with only kings moving and nothing taken is a draw.\n\n"
                 "*To move: click a piece, then the square it goes to (for a run of jumps, each landing in turn).*",
+    "chess": "**Goal:** checkmate his king: attack it so that no move can save it.\n\n"
+             "- A coin decides who plays white; white moves first.\n"
+             "- King: one square any way. Queen: as far as it likes in a straight line or diagonally. Rook: straight. "
+             "Bishop: diagonally. Knight: an L, two squares then one to the side, jumping over anything in the way. "
+             "Pawn: one square forward (two from its starting square), and it takes one square diagonally forward.\n"
+             "- Move onto an enemy piece to take it. Only the knight jumps; the others stop at the first piece in their way.\n"
+             "- An attacked king is in check: get it out at once, and never move into check. In check with no way out "
+             "is checkmate.\n"
+             "- Castling: the king steps two squares toward a rook, and the rook hops over to its other side. Only if "
+             "neither has moved, nothing stands between them, and the king is not in check, crossing an attacked square "
+             "or landing on one.\n"
+             "- En passant: a pawn that steps two squares and lands beside an enemy pawn can be taken by it as if it had "
+             "stepped one, on the very next move only.\n"
+             "- A pawn reaching the far row becomes a queen, rook, bishop or knight: your choice.\n"
+             "- Draws: no legal move while not in check (stalemate), the same position three times, fifty moves each "
+             "without a capture or a pawn move, or too few pieces left to mate.\n\n"
+             "*To move: click a piece, then its square (to castle, move the king two squares). Before every move, ask "
+             "what his last move attacks.*",
     "foxgeese": "**Goal:** the geese win by hemming the fox in so it can't move. The fox wins by taking five of the "
                 "thirteen geese: then there are too few to hem him in.\n\n"
                 "- A coin decides who plays the geese; the geese move first.\n"
@@ -110,6 +129,18 @@ GAME_MOMENTS = {   # moments that read differently in a game (the same keys as t
         "crown": ("Your piece reached the far row: it's a king now.", "{who}'s piece reached the far row: it's a king now."),
         "open": ("You left a piece where they can jump it.", "{who} left a piece where you can jump it."),
     },
+    "chess": {
+        "check": ("You put their king in check.", "{who} put your king in check."),
+        "capture": ("You took one of their pieces.", "{who} took one of your pieces."),
+        "queen": ("You took their queen.", "{who} took your queen."),
+        "fork": ("Your piece attacks two of theirs at once: they can only save one.",
+                 "{who}'s piece attacks two of yours at once: you can only save one."),
+        "hang": ("You left one of your pieces where they can take it.", "{who} left one of their pieces where you can take it."),
+        "castle": ("You castled, tucking your king away.", "{who} castled, tucking their king away."),
+        "promote": ("Your pawn reached the far row and became a new piece.",
+                    "{who}'s pawn reached the far row and became a new piece."),
+        "missed_mate": ("You had checkmate in one move and missed it.", "{who} had checkmate in one move and missed it."),
+    },
     "foxgeese": {
         "capture": ("Your fox jumped one of their geese.", "{who}'s fox jumped one of your geese."),
         "multi": ("Your fox took several geese in one run of jumps.", "{who}'s fox took several of your geese in one run of jumps."),
@@ -135,7 +166,7 @@ def moment_text(game, key):
 
 
 LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
-        "cornered", "venus", "dog_big"}   # always worth a line (if he wants one)
+        "cornered", "venus", "dog_big", "queen", "hang", "promote", "missed_mate"}   # always worth a line (if he wants one)
 GAMES_BUDGET = {"main": 25000, "check": 25000}   # tokens a day for game talk, per model
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
 CHOICE_TOKENS = 900
@@ -342,7 +373,7 @@ def line_prompt(table, moment, board, mover, state):
     said = [l["text"] for l in table["lines"]][-4:]
     if moment == "start":
         sides = g.get("sides")
-        what = (f"You've just sat down at the stone. "
+        what = (f"You've just sat down at the stone; nobody has moved yet. "
                 + (f"You play the {sides[0 if table['first'] == 'rooken' else 1]}; {'you' if table['first'] == 'rooken' else 'they'} go first."
                    if sides else f"{'You go' if table['first'] == 'rooken' else 'They go'} first."))
     elif moment in ("win", "draw"):
@@ -568,6 +599,9 @@ class Table:
             return (set(move) == {"from", "path", "caps"} and sq(move["from"], top) and isinstance(path, list)
                     and isinstance(caps, list) and 1 <= len(path) <= 12 and len(caps) <= 12
                     and all(sq(v, top) for v in path + caps))
+        if game == "chess":
+            return (set(move) in ({"from", "to"}, {"from", "to", "promo"}) and sq(move["from"], 64) and sq(move["to"], 64)
+                    and move["from"] != move["to"] and move.get("promo", "q") in ("q", "r", "b", "n"))
         if game == "tali":
             return move in ({"a": "throw"}, {"a": "stop"})
         return False
