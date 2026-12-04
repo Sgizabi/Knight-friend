@@ -2507,6 +2507,8 @@
           "mark": "",
           "age": ""
         },
+        "caption": "You watch, and it lets you. The great stag lowers its antlered head, brambles coiling tight around the keep's stone base. It stands perfectly still, watching the knight with heavy, dark eyes as the thorns around its feet pulse faintly with ",
+        "caption_at": "2026-12-04T16:30:40+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-04T16:30:36+00:00"
@@ -2519,5 +2521,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T16:30:36+00:00"
+  "exported": "2026-12-04T16:30:40+00:00"
 }
