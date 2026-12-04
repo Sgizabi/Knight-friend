@@ -1,25 +1,25 @@
 {
-  "start": "2026-12-04T13:01:47+00:00",
+  "start": "2026-12-04T15:01:40+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Ice melt makes the fire hiss, like gossip."
+        "The fire seems to need a break today"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Hinge still squeaks, stone jokes again."
+        "Should I reinforce the other lanterns?"
       ]
     },
     {
@@ -29,23 +29,8 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to sort more glass shards later."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Snow outside, still too wild for courtyard work."
+        "Catalog the new bracket before the snow melts"
       ]
     }
-  ],
-  "applied_until": "2026-12-04T14:30:29+00:00",
-  "live_thought": {
-    "text": "Stone cold, fire warm, mind humming ideas.",
-    "time": "2026-12-04T14:30:29+00:00"
-  }
+  ]
 }

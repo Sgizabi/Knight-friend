@@ -30,32 +30,32 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 131,
-    "last_wake": "2026-12-04T13:01:47+00:00",
+    "wakeups": 132,
+    "last_wake": "2026-12-04T15:01:40+00:00",
     "nights_slept_through": 60
   },
   "plan": {
-    "start": "2026-12-04T13:01:47+00:00",
+    "start": "2026-12-04T15:01:40+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Ice melt makes the fire hiss, like gossip."
+          "The fire seems to need a break today"
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Hinge still squeaks, stone jokes again."
+          "Should I reinforce the other lanterns?"
         ]
       },
       {
@@ -65,40 +65,25 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to sort more glass shards later."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Snow outside, still too wild for courtyard work."
+          "Catalog the new bracket before the snow melts"
         ]
       }
-    ],
-    "applied_until": "2026-12-04T14:30:29+00:00",
-    "live_thought": {
-      "text": "Stone cold, fire warm, mind humming ideas.",
-      "time": "2026-12-04T14:30:29+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-04T15:00:34+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-04T15:01:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "create",
-    "thought": "The fire's crack is steady. I have ideas for more lantern guards."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 94.6,
-    "warmth": 69.4,
-    "inspiration": 100.0,
-    "spirit": 66.5
+    "rest": 88.6,
+    "warmth": 72.6,
+    "inspiration": 88.0,
+    "spirit": 73.2
   },
   "needs_prev": {
     "rest": 94.3,
@@ -106,7 +91,7 @@
     "inspiration": 100.0,
     "spirit": 66.9
   },
-  "needs_at": "2026-12-04T15:00:34+00:00",
+  "needs_at": "2026-12-04T15:01:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -193,185 +178,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard",
-        "about": "A small metal bracket that holds a lantern on a wall or table.",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.3,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.2,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.08,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              -0.05,
-              0.08,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.05,
-              0.08,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.23,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#444444"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.245,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#444444"
-          }
-        ],
-        "made": "2026-11-30T21:00:41+00:00"
-      },
       {
         "name": "Lantern Guard Handle",
         "about": "A small wooden handle to attach to a lantern guard.",
@@ -2257,6 +2063,109 @@
           }
         ],
         "made": "2026-12-04T02:30:32+00:00"
+      },
+      {
+        "name": "Lantern Guard Reinforcement",
+        "about": "A simple metal bracket to hold a lantern on a wall",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.15,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              -0.065,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.065,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.9,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.95,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          }
+        ],
+        "made": "2026-12-04T15:00:37+00:00"
       }
     ],
     "buildings": [
@@ -2360,8 +2269,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T14:30:29+00:00",
-    "seen_until": "2026-12-04T12:55:42+00:00"
+    "updated": "2026-12-04T15:01:40+00:00",
+    "seen_until": "2026-12-04T14:55:32+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2600,5 +2509,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T15:00:34+00:00"
+  "exported": "2026-12-04T15:01:40+00:00"
 }
