@@ -17,6 +17,7 @@ list of moves, whose turn it is, and what he says.
 """
 import datetime as dt
 import json
+import random
 import re
 import threading
 import time
@@ -28,9 +29,15 @@ import uuid
 OPEN = False
 
 GAMES = {
-    # skill: how well he plays it fresh and rested; every: a line about this often (moves) when nothing stands out
+    # skill: how well he plays it fresh and rested; every: a line about this often (moves) when nothing stands out;
+    # sides: what each side is called (side 0 moves first), for telling him which he plays
     "tictactoe": {"name": "tic-tac-toe", "skill": .8, "every": 4, "max_moves": 9,
                   "marks": ("X", "O"), "cells": 9},
+    "morris": {"name": "nine men's morris", "skill": .75, "every": 7, "max_moves": 200,
+               "sides": ("dark stones", "pale stones")},
+    "draughts": {"name": "draughts", "skill": .72, "every": 8, "max_moves": 300, "sides": ("dark", "pale")},
+    "foxgeese": {"name": "fox and geese", "skill": .7, "every": 7, "max_moves": 300, "sides": ("geese", "fox")},
+    "tali": {"name": "tali (knucklebones)", "skill": .8, "every": 6, "max_moves": 400},
 }
 RULES = {   # the rules card on the Games tab (the board over the keep has the same, from docs/games.js)
     "tictactoe": "**Goal:** three of your marks in a row: across, down or corner to corner.\n\n"
@@ -39,6 +46,40 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
                  "- Three in a row wins. A full board with no row is a draw.\n\n"
                  "*With careful play on both sides it is always a draw, so it comes down to who slips first. "
                  "He slips more when he's tired or low.*",
+    "morris": "**Goal:** make mills (three of your stones in a row along a line) to take his stones. Bring him down "
+              "to two, or leave him no move.\n\n"
+              "- Each side has nine stones. A coin decides who plays dark; dark goes first.\n"
+              "- First, take turns placing a stone on any empty point.\n"
+              "- A mill takes one of the other side's stones: any not in a mill, unless all of them are.\n"
+              "- Once all are placed, take turns sliding a stone along a line to the next empty point.\n"
+              "- Down to three stones, you fly: a stone may jump to any empty point.\n"
+              "- Two stones left, or no move to make, and you lose. Fifty moves without a mill once all are placed is a draw.\n\n"
+              "*To move: click a stone, then where it goes; after a mill, click the stone you take.*",
+    "draughts": "**Goal:** take all his pieces, or leave him without a move.\n\n"
+                "- A coin decides who plays dark; dark moves first.\n"
+                "- A piece moves one square diagonally forward, on the dark squares.\n"
+                "- Jump an enemy piece next to you, onto the empty square beyond, to take it; keep jumping while you "
+                "can. When you can take, you must.\n"
+                "- Reach the far row and your piece is crowned a king: it moves and jumps backward too.\n"
+                "- Fifty moves in a row with only kings moving and nothing taken is a draw.\n\n"
+                "*To move: click a piece, then the square it goes to (for a run of jumps, each landing in turn).*",
+    "foxgeese": "**Goal:** the geese win by hemming the fox in so it can't move. The fox wins by taking five of the "
+                "thirteen geese: then there are too few to hem him in.\n\n"
+                "- A coin decides who plays the geese; the geese move first.\n"
+                "- A goose moves one point along a line, forward or sideways, never back.\n"
+                "- The fox moves one point along a line, any way. Or it jumps a goose next to it, onto the empty "
+                "point beyond, and takes it; once jumping, it keeps jumping while it can.\n"
+                "- Nobody can take the fox.\n"
+                "- Fifty moves with nothing taken and no goose stepping forward is a draw.\n\n"
+                "*To move: click a piece, then where it goes.*",
+    "tali": "**Goal:** be the first to bank 100 points.\n\n"
+            "- A coin decides who throws first.\n"
+            "- On your turn, throw the four bones. Each lands on 1, 3, 4 or 6 (3 and 4 most often), and the throw "
+            "adds to your turn's points.\n"
+            "- Then throw again, or stop and bank the turn's points.\n"
+            "- Any 1 in a throw is the dog: the turn's points are lost and the turn passes.\n"
+            "- Venus, all four sides different (1, 3, 4 and 6), beats the dog and doubles the turn's points.\n\n"
+            "*Knucklebones as the Romans threw them. The longer you throw, the likelier the dog comes.*",
 }
 MOMENTS = {   # what a move meant (the same keys as docs/games.js), told from his side: (his move, theirs)
     "fork": ("You made two threats at once: they can only block one.",
@@ -49,7 +90,51 @@ MOMENTS = {   # what a move meant (the same keys as docs/games.js), told from hi
     "missed_win": ("You had a winning move and missed it.", "{who} had a winning move and missed it."),
     "threat": ("You threaten to win with your next move.", "{who} threatens to win with their next move."),
 }
-LOUD = {"win", "draw", "fork", "missed_block", "missed_win"}   # always worth a line (if he wants one)
+GAME_MOMENTS = {   # moments that read differently in a game (the same keys as that game's moment() in docs/games.js)
+    "morris": {
+        "mill": ("You made a mill and took one of their stones.", "{who} made a mill and took one of your stones."),
+        "three": ("You took a stone: they're down to three and can fly now.",
+                  "{who} took a stone: you're down to three and can fly now."),
+        "missed_mill": ("You could have closed a mill and didn't.", "{who} could have closed a mill and didn't."),
+        "missed_block": ("You left their mill open: they can close it next move.",
+                         "{who} left your mill open: you can close it next move."),
+        "block": ("You blocked their mill just in time.", "{who} blocked your mill just in time."),
+        "fork": ("You've set up two mills at once: they can only stop one.",
+                 "{who} set up two mills at once: you can only stop one."),
+        "threat": ("You can close a mill with your next move.", "{who} can close a mill with their next move."),
+    },
+    "draughts": {
+        "capture": ("You jumped one of their pieces.", "{who} jumped one of your pieces."),
+        "multi": ("You took several of their pieces in one run of jumps.", "{who} took several of your pieces in one run of jumps."),
+        "crown": ("Your piece reached the far row: it's a king now.", "{who}'s piece reached the far row: it's a king now."),
+        "open": ("You left a piece where they can jump it.", "{who} left a piece where you can jump it."),
+    },
+    "foxgeese": {
+        "capture": ("Your fox jumped one of their geese.", "{who}'s fox jumped one of your geese."),
+        "multi": ("Your fox took several geese in one run of jumps.", "{who}'s fox took several of your geese in one run of jumps."),
+        "cornered": ("Your geese have the fox nearly hemmed in: it has one move left.",
+                     "{who}'s geese have your fox nearly hemmed in: it has one move left."),
+        "open": ("You left a goose where the fox can jump it.", "{who} left a goose where your fox can jump it."),
+    },
+    "tali": {
+        "venus": ("You threw Venus: your turn's points doubled.", "{who} threw Venus: their turn's points doubled."),
+        "dog": ("Your own throw came up with a 1 (the dog), so you lost your turn's points.",
+                "{who}'s throw came up with a 1 (the dog), so they lost their turn's points."),
+        "dog_big": ("Your own throw came up with a 1 (the dog), so you lost the big pile of points you'd built this turn.",
+                    "{who}'s throw came up with a 1 (the dog), so they lost the big pile of points they'd built this turn."),
+        "bank": ("You stopped and banked your points.", "{who} stopped and banked their points."),
+        "big": ("You've piled up a lot of points this turn and threw again.",
+                "{who} has piled up a lot of points this turn and keeps throwing."),
+    },
+}
+
+
+def moment_text(game, key):
+    return (GAME_MOMENTS.get(game) or {}).get(key) or MOMENTS.get(key)
+
+
+LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
+        "cornered", "venus", "dog_big"}   # always worth a line (if he wants one)
 GAMES_BUDGET = {"main": 25000, "check": 25000}   # tokens a day for game talk, per model
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
 CHOICE_TOKENS = 900
@@ -116,6 +201,59 @@ def world_says_no(state, now=None):
     return None
 
 
+# ---------------------------------------------------------------- tali: the throws are rolled here
+TALI_FACES, TALI_WEIGHTS, TALI_GOAL = (1, 3, 4, 6), (1, 4, 4, 1), 100
+_dice = random.SystemRandom()
+
+
+def tali_roll():
+    return _dice.choices(TALI_FACES, weights=TALI_WEIGHTS, k=4)
+
+
+def tali_kind(r):
+    return "venus" if sorted(r) == [1, 3, 4, 6] else "dog" if 1 in r else "plain"
+
+
+def tali_state(moves):
+    """The same reckoning as tali.play in docs/games.js: scores, the turn's points, whose turn (0: who threw first)."""
+    score, pts, turn, last = [0, 0], 0, 0, None
+    for m in moves:
+        if m.get("a") == "stop":
+            score[turn] += pts
+            last = {"stop": True, "banked": pts}
+            pts, turn = 0, 1 - turn
+            continue
+        r = m["r"]
+        kind, total = tali_kind(r), sum(r)
+        last = {"r": r, "kind": kind, "sum": total, "lost": pts if kind == "dog" else 0}
+        if kind == "dog":
+            pts, turn = 0, 1 - turn
+        else:
+            pts = (pts + total) * 2 if kind == "venus" else pts + total
+    winner = next((i for i in (0, 1) if score[i] >= TALI_GOAL), None)
+    return {"score": score, "pts": pts, "turn": turn, "last": last, "winner": winner}
+
+
+def tali_moment(before, move, after):
+    if after["winner"] is not None:
+        return "win"
+    last = after["last"]
+    if move.get("a") == "stop":
+        return "bank" if last["banked"] >= 30 else ""
+    if last["kind"] == "venus":
+        return "venus"
+    if last["kind"] == "dog":
+        return "dog_big" if last["lost"] >= 25 else "dog"
+    return "big" if after["pts"] >= 40 and before["pts"] < 40 else ""
+
+
+def tali_board(state, his):
+    faces = ", ".join(str(f) for f in state["last"]["r"]) if (state["last"] or {}).get("r") else ""
+    return (f"Scores (first to {TALI_GOAL}): you {state['score'][his]}, the visitor {state['score'][1 - his]}. "
+            + (f"Last throw: {faces}. " if faces else "")
+            + f"{'Your' if state['turn'] == his else 'Their'} turn, {state['pts']} points riding on it.")
+
+
 NO_LINES = {   # (shown by the page, not said by him: he never hears the ask)
     "asleep": "He's asleep. The stone will wait until he wakes.",
     "being": "Something is about the keep. He has no mind for games just now.",
@@ -169,6 +307,15 @@ def setting(name, game):
             f"{GAMES[game]['name']}.")
 
 
+def first_words(game, rooken_first):
+    """'you go first' / 'you play the geese (the geese go first)': what the coin said, from his side."""
+    sides = GAMES[game].get("sides")
+    if not sides:
+        return "you go" if rooken_first else "they go"
+    mine = sides[0 if rooken_first else 1]
+    return f"you play the {mine} ({sides[0]} go{'es' if sides[0] == 'dark' else ''} first)"
+
+
 def choice_prompt(state, game, name, today, first):
     step = doing_now(state)
     needs = state.get("needs") or {}
@@ -182,7 +329,7 @@ def choice_prompt(state, game, name, today, first):
             f"{round(needs.get('warmth', 0))}, inspiration {round(needs.get('inspiration', 0))}, "
             f"spirit {round(needs.get('spirit', 0))}.\n"
             f"Games at the stone today: {played}.\n"
-            f"(If you play, a coin says {'you go' if first == 'rooken' else 'they go'} first.)\n"
+            f"(If you play, a coin says {first_words(game, first == 'rooken')}{'' if GAMES[game].get('sides') else ' first'}.)\n"
             "Whether you play is up to you; either is fine. Answer as JSON: "
             '{"play": true or false, "line": "what you say to them over the wall, one short sentence"}')
 
@@ -193,13 +340,16 @@ def line_prompt(table, moment, board, mover, state):
     mood = (state.get("plan") or {}).get("mood", "content")
     said = [l["text"] for l in table["lines"]][-4:]
     if moment == "start":
-        what = f"You've just sat down at the stone. {'You go' if table['first'] == 'rooken' else 'They go'} first."
+        sides = g.get("sides")
+        what = (f"You've just sat down at the stone. "
+                + (f"You play the {sides[0 if table['first'] == 'rooken' else 1]}; {'you' if table['first'] == 'rooken' else 'they'} go first."
+                   if sides else f"{'You go' if table['first'] == 'rooken' else 'They go'} first."))
     elif moment in ("win", "draw"):
-        what = {"drew": "The game is over: a draw, nobody got a line.",
-                "won": "The game is over: you won. Your last move made your line.",
-                "lost": f"The game is over: {who} won. Their last move made their line."}.get(table.get("result"), "The game is over.")
-    elif moment in MOMENTS:
-        what = MOMENTS[moment][mover != "rooken"].format(who=who)
+        what = {"drew": "The game is over: a draw.",
+                "won": "The game is over: you won with that last move.",
+                "lost": f"The game is over: {who} won with their last move."}.get(table.get("result"), "The game is over.")
+    elif moment_text(table["game"], moment):
+        what = moment_text(table["game"], moment)[mover != "rooken"].format(who=who)
     else:
         what = "You just made your move." if mover == "rooken" else f"{who} just made their move."
     return (f"TASK: say something at the game stone\n\n"
@@ -313,9 +463,19 @@ class Table:
             t = self.t
             if not t or t["sid"] != sid or t["status"] != "playing" or n != len(t["moves"]):
                 return False
-            turn = ("visitor", "rooken")[(n + (t["first"] == "rooken")) % 2]
+            tali = t["game"] == "tali"
+            before = tali_state(t["moves"]) if tali else None
+            turn = ("visitor", "rooken")[((before["turn"] if tali else n) + (t["first"] == "rooken")) % 2]
             if side != turn or not self._valid(t, move) or len(t["moves"]) >= 400:
                 return False
+            if tali:   # the throw is rolled here (no screen can choose it); what it meant is reckoned here too
+                if move["a"] == "stop" and before["pts"] <= 0:
+                    return False
+                move = {"a": "throw", "r": tali_roll()} if move["a"] == "throw" else {"a": "stop"}
+                after = tali_state(t["moves"] + [move])
+                his = 0 if t["first"] == "rooken" else 1
+                moment, board = tali_moment(before, move, after), tali_board(after, his)
+                end = None if after["winner"] is None else ("rooken" if after["winner"] == his else "visitor")
             now = self.clock()
             t["moves"].append(move)
             t["seen"] = now
@@ -391,10 +551,25 @@ class Table:
 
     # ---------------------------------------------------------------- housekeeping
     def _valid(self, t, move):
-        g = GAMES[t["game"]]
-        if t["game"] == "tictactoe":
+        """The shape of a move (the rules themselves are kept by the game code on the player's screen)."""
+        g, game = GAMES[t["game"]], t["game"]
+        sq = lambda v, top: isinstance(v, int) and not isinstance(v, bool) and 0 <= v < top
+        if game == "tictactoe":
             return isinstance(move, int) and 0 <= move < g["cells"] and move not in t["moves"]
-        return len(json.dumps(move)) < 60
+        if not isinstance(move, dict) or len(json.dumps(move)) > 240:
+            return False
+        if game == "morris":
+            return (set(move) <= {"to", "from", "take"} and sq(move.get("to"), 24)
+                    and all(sq(move[k], 24) for k in ("from", "take") if k in move))
+        if game in ("draughts", "foxgeese"):
+            top = 64 if game == "draughts" else 49
+            path, caps = move.get("path"), move.get("caps")
+            return (set(move) == {"from", "path", "caps"} and sq(move["from"], top) and isinstance(path, list)
+                    and isinstance(caps, list) and 1 <= len(path) <= 12 and len(caps) <= 12
+                    and all(sq(v, top) for v in path + caps))
+        if game == "tali":
+            return move in ({"a": "throw"}, {"a": "stop"})
+        return False
 
     def _finish(self):
         t = self.t

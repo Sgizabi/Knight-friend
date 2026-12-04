@@ -1,0 +1,55 @@
+// A stand-in for the home page's game stone (brain/games.py), for trying a game on the keep page alone:
+//   open keep.html, then in the console:  await import('./dev/games-mock.js'); mock('draughts', 'rooken')
+// mock(game, first = 'visitor' | 'rooken', auto = true): a table with you as the player; with auto, the
+// visitor's moves are made for you (his engine at strength .6). Tali throws are rolled here, as the server would.
+// mockLog: every move taken ([side, moment, move]). reachLog(): where his hand was at each touch of his next move.
+window.mockLog = [];
+window.mock = (game, first = 'visitor', auto = true) => {
+  const k = window.__keep, G = k.G;
+  clearInterval(window.mockAuto);
+  const T = { id: 'mk' + Math.random().toString(36).slice(2, 8), game, name: 'Ada', status: 'playing', first, moves: [],
+              lines: [], result: null, strength: .8, reason: '', speaking: false };
+  window.mockT = T;
+  const push = () => k.gameUpdate({ table: JSON.parse(JSON.stringify(T)), me: 'player' });
+  const faces = [1, 3, 3, 3, 3, 4, 4, 4, 4, 6];
+  G.send = msg => {
+    if (msg.kind !== 'move') return;
+    setTimeout(() => {
+      if (msg.n !== T.moves.length || T.status !== 'playing') return;
+      let m = msg.move;
+      if (game === 'tali' && m.a === 'throw') m = { a: 'throw', r: [0, 0, 0, 0].map(() => faces[Math.floor(Math.random() * 10)]) };
+      T.moves.push(m);
+      const gm = G.mod.GAMES[game], end = gm.over(G.mod.replay(gm, T.moves));
+      if (end) { T.status = 'over'; T.result = end.winner === null ? 'drew' : (end.winner === 0) === (first === 'rooken') ? 'won' : 'lost'; }
+      window.mockLog.push([msg.side, msg.moment, JSON.stringify(m)]);
+      push();
+    }, 250);
+  };
+  push();
+  let busy = false;
+  if (auto) window.mockAuto = setInterval(() => {
+    if (busy || !G.mod || T.status !== 'playing' || !G.seatedSent || G.reach || G.shown !== G.moves.length || G.awaiting?.n === T.moves.length) return;
+    const gm = G.mod.GAMES[game], pos = G.mod.replay(gm, T.moves);
+    if (pos.turn !== (first === 'visitor' ? 0 : 1) || gm.over(pos)) return;
+    busy = true;
+    setTimeout(() => {
+      const n = T.moves.length, r = gm.think(pos, .6);
+      G.send({ kind: 'move', n, move: r.move, side: 'visitor', moment: '' });
+      setTimeout(() => { busy = false; }, 400);
+    }, 700);
+  }, 300);
+  return T.id;
+};
+window.reachLog = async () => {
+  const G = window.__keep.G, K = window.__keep.K, out = [];
+  for (let i = 0; i < 6000 && !G.reach; i++) await new Promise(r => setTimeout(r, 50));
+  const R = G.reach, best = R.steps.map(() => 9);
+  while (G.reach === R) {
+    const v = K.root.position.clone(); K.arms[R.side].knuckle.getWorldPosition(v);
+    const b = G.board3d.group.worldToLocal(v);
+    R.steps.forEach((s, j) => { best[j] = Math.min(best[j], Math.hypot(b.x - s.at[0], b.z - s.at[1])); });
+    await new Promise(r => setTimeout(r, 25));
+  }
+  R.steps.forEach((s, j) => out.push({ at: s.at.map(x => +x.toFixed(3)), closest: +best[j].toFixed(3) }));
+  return out;
+};

@@ -112,6 +112,9 @@ To try the Games tab locally against your own copy of the keep page, run the app
 `KNIGHT_APP_GROQ_API_KEY` set (a local stand-in for the Streamlit secret) and `KEEP_ASSET_BASE`
 pointing at a local server for `docs/` that allows cross-origin requests (the keep loads
 `games.js` from there). The live app uses neither.
+To try a game on the keep page alone, with no app and no tokens, open `keep.html` from a local
+server and run `await import('./dev/games-mock.js'); mock('draughts', 'rooken')` in the browser
+console: a stand-in for the stone that plays the visitor's side for you (it rolls tali's throws too).
 
 For trying things out without spending anything, use `--fake` (see the README) or
 `KNIGHT_ROOT` pointing at a scratch copy of `world/` and `docs/`.

@@ -730,6 +730,38 @@ for _ in range(50):
     _time.sleep(.02)
 assert _tb3.view("me")["table"]["status"] == "declined" and _tb3.view("me")["table"]["reason"] == "quiet"
 assert games.clean_line("(quiet)") == "" and games.clean_line('"Well played — truly."') == "Well played, truly."
+# the other games: tali's throws rolled here (never by a screen), turns that run over several throws, move shapes
+_st = games.tali_state([{"a": "throw", "r": [3, 4, 3, 4]}, {"a": "throw", "r": [1, 3, 4, 6]}, {"a": "stop"},
+                        {"a": "throw", "r": [6, 1, 3, 3]}])
+assert _st["score"] == [56, 0] and _st["turn"] == 0 and _st["pts"] == 0 and _st["last"]["kind"] == "dog", _st   # (14, then Venus: (14+14)*2)
+assert all(f in games.TALI_FACES for _ in range(40) for f in games.tali_roll())
+_tb4 = games.Table(speak=lambda *a: '{"play": true, "line": ""}', clock=lambda: _clock[0])
+assert _tb4.invite("me", "", "tali", _awake, {})[0]
+for _ in range(50):
+    if _tb4.view("me")["table"]["status"] == "playing":
+        break
+    _time.sleep(.02)
+_t4 = _tb4.view("me")["table"]
+assert not _tb4.move("me", 0, {"a": "stop"}, _t4["first"])                         # nothing to bank yet
+assert not _tb4.move("me", 0, {"a": "throw", "r": [3, 3, 3, 3]}, _t4["first"])      # no screen picks its own throw
+assert _tb4.move("me", 0, {"a": "throw"}, _t4["first"])
+_r = _tb4.view("me")["table"]["moves"][0]["r"]
+_next = _t4["first"] if games.tali_kind(_r) != "dog" else ("visitor" if _t4["first"] == "rooken" else "rooken")
+assert len(_r) == 4 and _tb4.move("me", 1, {"a": "throw"}, _next)                   # the same thrower again, unless the dog came
+_tb5 = games.Table(clock=lambda: _clock[0])
+for _g, _good, _bad in (("morris", [{"to": 3}, {"from": 3, "to": 4, "take": 9}], [{"to": 24}, {"to": 3, "x": 1}, 5]),
+                        ("draughts", [{"from": 41, "path": [32], "caps": []}], [{"from": 41, "path": [], "caps": []}, {"from": 64, "path": [1], "caps": []}]),
+                        ("foxgeese", [{"from": 17, "path": [31, 45], "caps": [24, 38]}], [{"from": 17, "path": [49], "caps": []}]),
+                        ("tali", [{"a": "throw"}, {"a": "stop"}], [{"a": "roll"}, {"a": "throw", "r": [6, 6, 6, 6]}])):
+    assert all(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _good), _g
+    assert not any(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _bad), _g
+    assert _g in games.RULES and games.parse_item(f"{_g}:won:-:12")
+_js = (Path(__file__).resolve().parent.parent / "docs/games.js").read_text(encoding="utf-8")
+assert f"export const GAMES = {{ {', '.join(games.GAMES)} }};" in _js                 # the stone and the server know the same games
+for _g, _keys in games.GAME_MOMENTS.items():
+    assert set(_keys) <= set(games.MOMENTS) | {"mill", "three", "missed_mill", "capture", "multi", "crown", "open", "cornered",
+                                                "venus", "dog", "dog_big", "bank", "big"}, _g
+assert "TALI_FACES = [1, 3, 4, 6], TALI_WEIGHTS = [1, 4, 4, 1], TALI_GOAL = 100" in _js and games.TALI_GOAL == 100
 assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 print("all checks passed")

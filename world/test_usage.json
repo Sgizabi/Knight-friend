@@ -1,9 +1,9 @@
 {
   "date": "2026-12-04",
-  "tokens": 28697,
+  "tokens": 33858,
   "by_model": {
     "qwen/qwen3.8-27b": 22297,
-    "openai/gpt-oss-120b": 6000,
+    "openai/gpt-oss-120b": 11161,
     "openai/gpt-oss-20b": 400
   },
   "runs": [
@@ -22,6 +22,14 @@
     {
       "note": "games tab: two test games at the stone",
       "tokens": 6400
+    },
+    {
+      "note": "games session 2 line test",
+      "tokens": 4039
+    },
+    {
+      "note": "games session 2 line test",
+      "tokens": 1122
     }
   ]
 }

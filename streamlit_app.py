@@ -341,7 +341,7 @@ export default function (component) {
   window.__gameBridge = { v: ((before && before.v) || 0) + 1, data, send: m => setTriggerValue('act', Object.assign({}, m, { at: Date.now() + Math.random() })) };
 }
 """
-SOON = "nine men's morris, draughts, fox and geese, knucklebones, chess and hnefatafl"
+SOON = "chess, hnefatafl, and hundreds (a second dice game)"
 
 
 @st.cache_resource(show_spinner=False)
