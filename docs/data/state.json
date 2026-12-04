@@ -30,74 +30,59 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 129,
-    "last_wake": "2026-12-04T01:31:34+00:00",
+    "wakeups": 130,
+    "last_wake": "2026-12-04T02:40:41+00:00",
     "nights_slept_through": 56
   },
   "plan": {
-    "start": "2026-12-04T01:31:34+00:00",
+    "start": "2026-12-04T02:40:41+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "The heat is steady, finally worth the effort."
+          "The fire seems to like the new shelf."
         ]
       },
       {
-        "place": "forge",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Check the bellows, make sure the new hinge holds."
+          "Should I add a backing to keep shards from falling?"
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "courtyard",
+        "action": "pace",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Stack a few dry logs before the snow deepens."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the light flakes."
+          "The hare might come back for more snow."
         ]
       }
-    ],
-    "applied_until": "2026-12-04T02:00:27+00:00",
-    "live_thought": {
-      "text": "Stone's heat hums, iron glows, I keep shaping.",
-      "time": "2026-12-04T02:00:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-04T02:39:38+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-04T02:40:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting courtyard stones and note any movements",
-    "thought": "The fire is steady, the owl is watching, the stones keep shifting a bit."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 46.2,
+    "rest": 43.2,
     "warmth": 91.8,
-    "inspiration": 85.9,
+    "inspiration": 90.1,
     "spirit": 79.7
   },
   "needs_prev": {
@@ -106,7 +91,7 @@
     "inspiration": 83.3,
     "spirit": 75.2
   },
-  "needs_at": "2026-12-04T02:39:38+00:00",
+  "needs_at": "2026-12-04T02:40:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2360,8 +2345,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T02:00:27+00:00",
-    "seen_until": "2026-12-04T01:25:25+00:00"
+    "updated": "2026-12-04T02:40:41+00:00",
+    "seen_until": "2026-12-04T02:25:26+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2579,5 +2564,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T02:39:38+00:00"
+  "exported": "2026-12-04T02:40:42+00:00"
 }
