@@ -77,12 +77,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-04T16:31:57+00:00",
+    "since": "2026-12-04T16:33:16+00:00",
     "place": "courtyard",
     "action": "stand",
-    "emote": "question",
-    "note": "I speak to it, asking why it came. I keep my hand on the fire.",
-    "thought": "That thing looks like a garden gone angry."
+    "emote": "heart",
+    "note": "I take a glass shard from my shelf and place it on the stone near the stag.",
+    "thought": "Maybe a piece of glass will calm it."
   },
   "needs": {
     "rest": 87.1,
@@ -96,7 +96,7 @@
     "inspiration": 88.0,
     "spirit": 72.2
   },
-  "needs_at": "2026-12-04T16:31:57+00:00",
+  "needs_at": "2026-12-04T16:33:16+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2510,8 +2510,8 @@
         "caption": "You speak; if it hears, it gives no sign. It stands motionless in the frost, its thorny flanks bristling slightly as the cold air pulls at the brambles woven into its hide. Flowers in its antlers tremble but do not bloom, watching the firel",
         "caption_at": "2026-12-04T16:31:59+00:00",
         "chose": {
-          "choice": "speak",
-          "at": "2026-12-04T16:31:57+00:00"
+          "choice": "offer",
+          "at": "2026-12-04T16:33:16+00:00"
         },
         "render": "thorn",
         "nature": "neutral",
@@ -2521,5 +2521,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T16:31:59+00:00"
+  "exported": "2026-12-04T16:33:16+00:00"
 }
