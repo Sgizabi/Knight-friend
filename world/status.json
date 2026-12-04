@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-04T02:36:35+00:00",
+  "since": "2026-12-04T02:39:38+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "continue counting stones and note movements",
-  "thought": "The stones shifted a bit again. I want to see if the pattern changes."
+  "note": "continue counting courtyard stones and note any movements",
+  "thought": "The fire is steady, the owl is watching, the stones keep shifting a bit."
 }
