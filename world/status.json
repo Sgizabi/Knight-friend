@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-04T02:30:24+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-04T02:30:27+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "design and build a simple wooden shelf to store collected glass shards safely",
+  "thought": "The fire is steady and the owl watches. I think a small shelf for the glass shards would keep them tidy."
 }
