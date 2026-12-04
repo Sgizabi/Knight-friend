@@ -545,6 +545,9 @@ def checkpoint(message):
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("KNIGHT_PRACTICE"):
         return
     try:
+        # the website's copy of what the home page reads, fresh on every save (not only on full
+        # wake-ups: a glance or a meeting changes the bestiary, his status, his memory too)
+        site_builder.mirror_world(WORLD, DOCS)
         subprocess.run(["git", "add", "world", "docs"], cwd=ROOT, check=True)
         changed = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode
         if not changed:

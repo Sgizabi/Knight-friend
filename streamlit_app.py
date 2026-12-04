@@ -745,7 +745,9 @@ with tabs[6]:
         cols = st.columns(2)
         cols[0].metric("Beings recorded", len(kinds))
         cols[1].metric("Seeing", f"Step {step} · {step_label}")
-        ordered = sorted(kinds.items(), key=lambda kv: kv[1].get("last") or kv[1].get("first") or "", reverse=True)
+        # a being he has just met has its name and note before its date (the date comes when it is
+        # counted as witnessed, at the next wake-up after it goes): it is the newest, so it goes first
+        ordered = sorted(kinds.items(), key=lambda kv: kv[1].get("last") or kv[1].get("first") or "~", reverse=True)
         for kind, entry in ordered:
             title = entry.get("name") or "Not yet named"   # (never the internal id: his own words only)
             count = int(entry.get("count", 0) or 0)
@@ -753,6 +755,8 @@ with tabs[6]:
             meta = []
             if last_seen:
                 meta.append(f"last seen {last_seen}")
+            elif not count:
+                meta.append("met just now")
             if count:
                 meta.append(f"seen {count} time{'s' if count != 1 else ''}")
             first_seen = when(entry.get("first") or "")
