@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-04T19:00:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-04T19:00:32+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "strengthen the forge door for the next cold snap",
+  "thought": "The snow keeps thudding on the roof but the fire is steady. I could tighten another piece of the forge or make a small shelf for the glass shards I keep finding"
 }
