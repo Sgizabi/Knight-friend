@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-04T19:01:39+00:00",
-  "mood": "content",
+  "start": "2026-12-04T21:01:35+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "these bolts love my thumb"
+        "still feels loose"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "fire still complains about snow"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "glass shards still jingle"
+        "fire's like a grumpy coworker"
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "shards clink like cheap coins"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "maybe I’ll dream of solid walls"
       ]
     }
-  ],
-  "applied_until": "2026-12-04T20:30:27+00:00",
-  "live_thought": {
-    "text": "The fire's warmth fights the stone's chill.",
-    "time": "2026-12-04T20:30:27+00:00"
-  }
+  ]
 }

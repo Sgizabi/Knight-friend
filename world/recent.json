@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-27T13:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I moved to the ninth row of stones. One slab gave a tiny new crack, so I marked it and tightened the mortar around it. The lantern guard I finished yesterday fit the post without wobble. I noted the extra glass shards in my pocket and tossed a loose piece into the bin.",
-    "creations": []
-  },
-  {
     "time": "2026-11-27T15:01:37+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +493,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I bolted the new reinforced hinge onto the forge door. It fits tight, no wobble. The snow keeps piling against the roof, but the fire stays steady.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-04T21:01:35+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "exclaim",
+    "text": "I counted the courtyard stones again, but this time a robin landed on the low wall and stared. I nudged a loose slab back into place and wondered if the roof boards will hold through the night. The fire kept its heat while I worked.",
     "creations": []
   }
 ]
