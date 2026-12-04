@@ -48,12 +48,14 @@ def key(name):
 class Gemini:
     """Just enough of llm.Brain for the minds: chat() on Gemini's OpenAI-compatible endpoint."""
 
-    def __init__(self, api_key):
+    def __init__(self, api_key, effort="low"):
+        self.effort = effort
         self.key, self.tokens, self.last_finish, self.last_call = api_key, 0, None, 0.0
 
     def chat(self, messages, max_tokens=1500, model=None, json_mode=False, effort="low", temperature=1.0):
-        body = {"model": GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
-                "reasoning_effort": "low"}            # ("none" is refused for this model; low thinks only a little)
+        room = {"low": 0, "medium": 2000, "high": 4000}.get(self.effort, 0)   # (its thinking counts inside max_tokens)
+        body = {"model": GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens + room, "temperature": temperature,
+                "reasoning_effort": self.effort}            # ("none" is refused for this model; low thinks only a little)
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         wait = 13 - (time.time() - self.last_call)    # the free tier allows only a few calls a minute
@@ -160,11 +162,52 @@ def show(d):
     return "<br>".join(parts)
 
 
+def efforts(args):
+    """Gemini only: the chosen cases at each thinking level, a column per level."""
+    mk = key("GEMINI_API_KEY")
+    if not mk:
+        sys.exit("No GEMINI_API_KEY found.")
+    levels = [e.strip() for e in args.efforts.split(",")]
+    allc = cases()
+    pick = [int(x) - 1 for x in args.cases.split(",")] if args.cases else range(len(allc))
+    world = Path(tempfile.mkdtemp())
+    res, spent = {}, {}
+    for lv in levels:
+        g = Gemini(mk, lv)
+        for i in pick:
+            for r in range(args.runs):
+                t = time.time()
+                try:
+                    d = allc[i][2](g, world) or {}
+                except llm.LLMError as err:
+                    d = {"error": str(err)[:200]}
+                res[(lv, i, r)] = (d, round(time.time() - t, 1))
+                print(f"  {lv}: {allc[i][0]} (run {r + 1}): {'ok' if d and not d.get('error') else 'no line'}")
+        spent[lv] = g.tokens
+    lines = [f"# The jester on Gemini: thinking levels ({', '.join(levels)})", "",
+             f"Run {dt.datetime.now().strftime('%Y-%m-%d %H:%M')}, `{GEMINI_MODEL}`, the real mind prompts, {args.runs} run(s) each. "
+             "Tokens include its thinking. Seconds are per call, without the free tier's pacing.", "",
+             "Tokens: " + ", ".join(f"{lv} {spent[lv]} ({round(spent[lv] / max(1, len(pick) * args.runs))} a line)" for lv in levels), ""]
+    for i in pick:
+        lines += [f"## {allc[i][0]}", f"_{allc[i][1]}_", "", "| " + " | ".join(levels) + " |", "|" + "---|" * len(levels)]
+        for r in range(args.runs):
+            lines.append("| " + " | ".join(show(res[(lv, i, r)][0]) + f"<br>_({res[(lv, i, r)][1]} s)_" for lv in levels) + " |")
+        lines.append("")
+    path = ROOT / "docs" / "dev" / args.out
+    path.write_text(chr(10).join(lines), encoding="utf-8")
+    print(f"written: {path}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["groq", "gemini"])
+    ap.add_argument("--efforts", help="Gemini only, thinking levels side by side, e.g. low,medium")
+    ap.add_argument("--cases", help="which cases, e.g. 3,5,9,10 (default all)")
+    ap.add_argument("--runs", type=int, default=1, help="times each case runs at each level")
     ap.add_argument("--out", default="jester-voice-test.md", help="file name in docs/dev (a new name for each round)")
     args = ap.parse_args()
+    if args.efforts:
+        return efforts(args)
     cols = {}
     gk, mk = key("GROQ_API_KEY"), key("GEMINI_API_KEY")
     groq = gemini = None
