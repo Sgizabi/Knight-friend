@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-04T23:00:29+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-04T23:00:33+00:00",
+    "place": "workbench",
+    "action": "draw",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "draw simple shapes of the stones on the wall",
+    "thought": "The fire feels steady and the snow is still pounding the roof. I could use a quiet moment to note the stone shapes."
   },
   "needs": {
-    "rest": 75.0,
-    "warmth": 84.6,
+    "rest": 75.8,
+    "warmth": 85.1,
     "inspiration": 77.6,
-    "spirit": 78.3
+    "spirit": 77.6
   },
   "needs_prev": {
     "rest": 75.0,
@@ -106,7 +106,7 @@
     "inspiration": 77.6,
     "spirit": 78.3
   },
-  "needs_at": "2026-12-04T23:00:29+00:00",
+  "needs_at": "2026-12-04T23:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2531,5 +2531,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T23:00:29+00:00"
+  "exported": "2026-12-04T23:00:33+00:00"
 }
