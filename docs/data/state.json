@@ -68,11 +68,16 @@
           "Catalog the new bracket before the snow melts"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-04T15:30:27+00:00",
+    "live_thought": {
+      "text": "Stone cold, but the metal hums as I shape it.",
+      "time": "2026-12-04T15:30:27+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-04T15:01:40+00:00",
+    "since": "2026-12-04T15:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 88.3,
+    "warmth": 77.4,
+    "inspiration": 88.0,
+    "spirit": 72.7
+  },
+  "needs_prev": {
     "rest": 88.6,
     "warmth": 72.6,
     "inspiration": 88.0,
     "spirit": 73.2
   },
-  "needs_prev": {
-    "rest": 94.3,
-    "warmth": 68.4,
-    "inspiration": 100.0,
-    "spirit": 66.9
-  },
-  "needs_at": "2026-12-04T15:01:40+00:00",
+  "needs_at": "2026-12-04T15:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2269,7 +2274,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T15:01:40+00:00",
+    "updated": "2026-12-04T15:30:27+00:00",
     "seen_until": "2026-12-04T14:55:32+00:00"
   },
   "gifts": [],
@@ -2509,5 +2514,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T15:01:40+00:00"
+  "exported": "2026-12-04T15:30:27+00:00"
 }
