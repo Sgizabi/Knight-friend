@@ -100,6 +100,15 @@ STANCE_SAYS = {   # how the first being treats the second, as he would see it
 DISTRACTED = {"rival", "squabble", "compete", "chase off", "steal from"}   # busy with each other: a chance for him
 TOGETHER = {"team up"}                                                     # hunting together: harder for him
 
+
+def partner_note(lead_kind, lead_entry, kind, stance):
+    """A bestiary note for the one that came along, when he never met it on its own: what he saw,
+    with his own name for the one it came with (no words put in his mouth: the note says only what
+    the scene showed him)."""
+    lead = lead_entry.get("name") or "the one it came with"
+    looks = character(kind).get("looks") or "something else"
+    return f"Seen with {lead}: {looks[0].upper() + looks[1:]}. {STANCE_SAYS.get(stance, '')}".strip()
+
 WEAKNESS_SAYS = "It stops short: whatever you did, it works on it. +"
 PEOPLE_SAYS = {   # the same outcomes, said of a person ({n}: their name); "+" adds how they answer (beings.REACTS)
     ("watch", "good"): "You watch from the wall, and {n} is easy about it. +", ("watch", "neutral"): "You watch. {n} goes on with what they came for.",

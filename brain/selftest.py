@@ -158,7 +158,7 @@ for _d in range(120):
         creatures.update(_cw, weather.update(_cw, _now), _now)
 _st, _be = creatures.load(_cw), creatures.load_bestiary(_cw)
 _apps = _st["appearances"]
-_days = [a["day"] for a in _apps if not a.get("companion")]   # (a companion comes with the day's being)
+_days = [a["day"] for a in _apps if not a.get("companion") and not a.get("person")]   # (a companion comes with the day's being; road people have their own lane)
 assert max(_days.count(d) for d in set(_days)) <= creatures.MAX_NOTABLE_PER_DAY   # at most two notable beings a day
 assert 25 <= len(_apps) <= 60, len(_apps)                                # an encounter every few days (60 kept)
 _seconds = [a for a in _apps if a.get("second")]

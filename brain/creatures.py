@@ -116,7 +116,7 @@ KINDS = {
     "knight":       dict(name="a knight errant", nature="courteous", rarity="uncommon", step=0, when="road", minutes=(30, 60), lane="road",
                          natures=["courteous", "courteous", "proud"], shuns=["storm", "hail"]),
 }
-ROAD_CHANCE = .35                 # someone stops at the keep on a given day (about two or three a week); their own lane
+ROAD_CHANCE = .45                 # someone stops at the keep on a given day (about three a week); their own lane
 ROAD_WEIGHT = {"traveller": 5, "pedlar": 2.5, "knight": 2.5}
 ROAD = {k for k, v in KINDS.items() if v.get("lane") == "road"}
 
@@ -170,7 +170,7 @@ LEFT_AFTER = {"hole", "mounds", "silk"}   # traces left once it has gone (while 
 # usually timed to overlap it, so two beings can be about at once without doubling how often
 # he meets something on his own. At most two notable beings a day in all.
 MAX_NOTABLE_PER_DAY = 2
-SECOND_CHANCE = .18
+SECOND_CHANCE = .22
 SECOND_OVERLAP_BIAS = .7      # this share of second spawns start inside the first one's stay
 # Beings with no young or old: things that are never born or never age (the Seam, the fog, the Long
 # Man...), things not alive in the usual way (the barrow lord, the wall that woke, the Lantern
@@ -209,8 +209,8 @@ def released(kind):
 RARITY_WEIGHT = {"common": 10, "uncommon": 5, "rare": 2, "legendary": .9}   # legendary: about 3-5 a year
 COOLDOWN_DAYS = {"common": 4, "uncommon": 7, "rare": 20, "legendary": 60}
 WITNESS_POINTS = {"common": 1, "uncommon": 2, "rare": 4, "legendary": 8}
-STEPS = [0, 10, 45, 150, 320]     # witness points for each step of seeing: about a week, a month, four months, eight
-DAY_CHANCE = {"normal": .42, "strange": .75, "quiet": .12}   # a notable being, on a given day
+STEPS = [0, 12, 52, 172, 368]     # witness points for each step of seeing (x1.15 with the 12-04 spawn bump, so the pace holds): about a week, a month, four months, eight
+DAY_CHANCE = {"normal": .55, "strange": .75, "quiet": .12}   # a notable being, on a given day
 HOSTILE_QUIET_DAYS = 3            # after anything hostile, no hostile beings for this long
 HOSTILE_PER_WEEK = 2              # at most this many hostile visits in a keeper's week
 HOURS = {"day": range(8, 17), "dusk": range(17, 20), "night": [20, 21, 22, 23, 0, 1],   # (keeper's hours: evenings, when people look in)

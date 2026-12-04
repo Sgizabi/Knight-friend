@@ -747,7 +747,7 @@ with tabs[6]:
         cols[1].metric("Seeing", f"Step {step} · {step_label}")
         ordered = sorted(kinds.items(), key=lambda kv: kv[1].get("last") or kv[1].get("first") or "", reverse=True)
         for kind, entry in ordered:
-            title = entry.get("name") or kind.replace("_", " ").title()
+            title = entry.get("name") or "Not yet named"   # (never the internal id: his own words only)
             count = int(entry.get("count", 0) or 0)
             last_seen = when(entry.get("last") or entry.get("first") or "")
             meta = []

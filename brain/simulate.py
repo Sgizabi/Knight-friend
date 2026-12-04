@@ -33,6 +33,10 @@ import encounters  # noqa: E402
 import life  # noqa: E402
 import weather  # noqa: E402
 
+# Rooken's tokens a meeting: real ones ran ~5-6,000 (11-22 4.8k, 11-24 5.3k, 12-03 12.2k for two);
+# DESIGN planned on 10,000, which made the encounter cap look far busier than it is
+MEETING_COST = 6000
+
 NEUTRAL_WORDS = ["stay calm", "keep my distance", "wait", "talk softly", "wave my arms", "throw a stone",
                  "stand in the doorway", "hold my dagger up"]
 BANK = sorted({w for c in beings.CHARACTERS.values() for w in (c.get("weakness") or {}).get("words", [])}
@@ -133,7 +137,7 @@ def run(years, policy, seed=1, detail=False):
                 needs = {"rest": rng.uniform(30, 85), "warmth": rng.uniform(40, 85), "inspiration": 60, "spirit": 55}
                 said, prepared, rec = [], False, {"time": start, "woke": asleep_at(start)}
                 day_key = now.date().isoformat()             # his caps run by the day, as in the real code
-                if day_tokens[day_key]["enc"] + 10000 > 25000:   # his encounter cap: no more meetings today
+                if day_tokens[day_key]["enc"] + MEETING_COST > 25000:   # his encounter cap: no more meetings today
                     a["met"], a["seen"] = {"outcome": "capped"}, True
                     year["capped"] += 1
                     changed = True
@@ -142,7 +146,7 @@ def run(years, policy, seed=1, detail=False):
                 year["seconds"] += bool(a.get("second"))
                 year["companions"] += bool(a.get("companion"))
                 year[f"n_{nature}"] += 1
-                day_tokens[day_key]["enc"] += 10000          # DESIGN's planning figure: ~10,000 Rooken tokens an encounter
+                day_tokens[day_key]["enc"] += MEETING_COST
                 day_tokens[day_key]["mind"] += 600           # its mind arriving (up to 600 tokens)
                 steps_done, met_steps = 0, []
                 for step in range(1, encounters.STEPS_MOST + 1):

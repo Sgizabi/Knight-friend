@@ -208,7 +208,7 @@ GLANCE_SHARE = 0.8        # light check-ins stop once the day's usage passes thi
 UNWELL_AFTER = 4          # failed check-ins in a row before the pages say it seems unwell
 GLANCE_GAP_MINUTES = 25
 # Beings (only once creatures are switched on): a short awake stretch of 2-3 decisions when one comes
-ENCOUNTER_BUDGET = 25000     # his tokens a day for meeting beings (about 10,000 each)
+ENCOUNTER_BUDGET = 25000     # his tokens a day for meeting beings (planned at 10,000 each; real ones run ~5-6,000)
 ENCOUNTER_RESERVE = 30000    # his own day comes first: no encounters when less than this is left today
 ENCOUNTER_PAUSE = int(os.environ.get("KNIGHT_ENCOUNTER_PAUSE", "75"))   # seconds between decisions, so visitors can watch
 # with someone on the road he goes to the courtyard's south wall and talks to them over it (the page's 'roadside')
@@ -1721,8 +1721,7 @@ class Knight:
                 # a bestiary note for the partner, only when Rooken actually saw it with the lead
                 pentry = best["kinds"].setdefault(partner["kind"], {})
                 if not pentry.get("note"):
-                    pentry["note"] = (f"Seen with {creatures.KINDS[kind]['name']}: "
-                                      f"{encounters.STANCE_SAYS.get(a.get('stance'), '')}").strip()
+                    pentry["note"] = encounters.partner_note(kind, entry, partner["kind"], a.get("stance"))
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
         (WORLD / "bestiary.json").write_text(json.dumps(best, indent=2, ensure_ascii=False), encoding="utf-8")
         encounters.record(WORLD, {"time": iso(start), "id": a["id"], "kind": kind, "woke": woke, "steps": history,

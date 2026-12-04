@@ -101,7 +101,9 @@ notice most days, a proper encounter every few days, quiet days in between.
 
 All together, about **three notable beings a week** (simulated over whole years), with small
 ambient life (animals, wanderers) on top once it is built. With forty kinds, each one on its
-own comes less often than the overall rhythm suggests; that is what keeps them varied.
+own comes less often than the overall rhythm suggests; that is what keeps them varied. (Raised about a quarter on 2026-12-04, after two quiet weeks: a notable being on .55 of normal days,
+up from .42; a second on .22, up from .18; the steps of seeing made 1.15 times longer so his seeing keeps
+its pace.)
 
 At most **two notable beings a day**, plus small ambient life. The first is planned as
 before; a second is rarer (about one notable day in five) and its time is usually biased to
@@ -520,7 +522,7 @@ Ordinary people pass along the old road, and now and then one stops outside the 
 south wall to talk to him over it (he goes to the page's 'roadside' spot, inside the wall).
 
 - **Their own lane.** People are planned apart from the beings of the wild (creatures.road_day,
-  ROAD_CHANCE .35 a day, about two or three a week), so they never take a day's turn from a
+  ROAD_CHANCE .45 a day since 2026-12-04, about three a week), so they never take a day's turn from a
   being, never count toward the hostile limits, and give no seeing points (nothing uncanny about
   them). Nobody sets out in a storm (KINDS shuns). Hours 8 to 20, so they never wake him.
 - **Each is someone.** A traveller is a stranger of some trade (minstrel, woodcutter,
