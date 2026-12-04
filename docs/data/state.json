@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-04T04:00:30+00:00",
+    "applied_until": "2026-12-04T04:29:52+00:00",
     "live_thought": {
-      "text": "The fire crackles, stone hums, I watch the fox.",
-      "time": "2026-12-04T04:00:30+00:00"
+      "text": "The fire's glow keeps the cold at bay.",
+      "time": "2026-12-04T04:29:52+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-04T04:00:30+00:00",
+    "since": "2026-12-04T04:29:53+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 44.0,
+    "warmth": 89.8,
+    "inspiration": 90.1,
+    "spirit": 77.1
+  },
+  "needs_prev": {
     "rest": 42.8,
     "warmth": 89.5,
     "inspiration": 90.1,
     "spirit": 77.8
   },
-  "needs_prev": {
-    "rest": 42.4,
-    "warmth": 90.8,
-    "inspiration": 90.1,
-    "spirit": 78.5
-  },
-  "needs_at": "2026-12-04T04:00:30+00:00",
+  "needs_at": "2026-12-04T04:29:53+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2350,7 +2350,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T04:00:30+00:00",
+    "updated": "2026-12-04T04:29:52+00:00",
     "seen_until": "2026-12-04T02:25:26+00:00"
   },
   "gifts": [],
@@ -2430,6 +2430,12 @@
         "end": "2026-12-05T10:01:42+00:00",
         "kind": "cloudy",
         "intensity": 0.74
+      },
+      {
+        "start": "2026-12-05T10:01:42+00:00",
+        "end": "2026-12-05T14:16:44+00:00",
+        "kind": "cloudy",
+        "intensity": 0.83
       }
     ],
     "effects": {
@@ -2568,5 +2574,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T04:00:30+00:00"
+  "exported": "2026-12-04T04:29:53+00:00"
 }
