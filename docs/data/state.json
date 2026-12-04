@@ -78,11 +78,16 @@
           "Snow outside, still too wild for courtyard work."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-04T13:30:32+00:00",
+    "live_thought": {
+      "text": "Cold stone under my hands, the metal hums.",
+      "time": "2026-12-04T13:30:32+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-04T13:01:47+00:00",
+    "since": "2026-12-04T13:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 96.6,
+    "warmth": 72.2,
+    "inspiration": 100.0,
+    "spirit": 67.7
+  },
+  "needs_prev": {
     "rest": 97.0,
     "warmth": 66.1,
     "inspiration": 100.0,
     "spirit": 68.1
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 67.6,
-    "inspiration": 98.3,
-    "spirit": 68.5
-  },
-  "needs_at": "2026-12-04T13:01:48+00:00",
+  "needs_at": "2026-12-04T13:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2355,7 +2360,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T13:01:47+00:00",
+    "updated": "2026-12-04T13:30:32+00:00",
     "seen_until": "2026-12-04T12:55:42+00:00"
   },
   "gifts": [],
@@ -2578,5 +2583,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T13:01:48+00:00"
+  "exported": "2026-12-04T13:30:33+00:00"
 }
