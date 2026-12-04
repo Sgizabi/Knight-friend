@@ -1,7 +1,17 @@
 {
-  "start": "2026-12-04T21:01:35+00:00",
-  "mood": "restless",
+  "start": "2026-12-04T23:01:36+00:00",
+  "mood": "content",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The heat feels steady despite the snow."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
@@ -9,27 +19,7 @@
       "emote": "question",
       "note": "",
       "thoughts": [
-        "still feels loose"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "fire's like a grumpy coworker"
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "shards clink like cheap coins"
+        "Need to check the hinge bolts again."
       ]
     },
     {
@@ -39,13 +29,8 @@
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "maybe I’ll dream of solid walls"
+        "Hope the roof boards hold through the night."
       ]
     }
-  ],
-  "applied_until": "2026-12-04T22:30:23+00:00",
-  "live_thought": {
-    "text": "The fire's crackle keeps the cold at bay, but my mind wanders.",
-    "time": "2026-12-04T22:30:23+00:00"
-  }
+  ]
 }

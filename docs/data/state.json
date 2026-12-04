@@ -30,14 +30,24 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 135,
-    "last_wake": "2026-12-04T21:01:35+00:00",
+    "wakeups": 136,
+    "last_wake": "2026-12-04T23:01:37+00:00",
     "nights_slept_through": 60
   },
   "plan": {
-    "start": "2026-12-04T21:01:35+00:00",
-    "mood": "restless",
+    "start": "2026-12-04T23:01:36+00:00",
+    "mood": "content",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "The heat feels steady despite the snow."
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
@@ -45,27 +55,7 @@
         "emote": "question",
         "note": "",
         "thoughts": [
-          "still feels loose"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "fire's like a grumpy coworker"
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "shards clink like cheap coins"
+          "Need to check the hinge bolts again."
         ]
       },
       {
@@ -75,29 +65,24 @@
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "maybe I’ll dream of solid walls"
+          "Hope the roof boards hold through the night."
         ]
       }
-    ],
-    "applied_until": "2026-12-04T22:30:23+00:00",
-    "live_thought": {
-      "text": "The fire's crackle keeps the cold at bay, but my mind wanders.",
-      "time": "2026-12-04T22:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-04T23:00:33+00:00",
-    "place": "workbench",
-    "action": "draw",
+    "awake": false,
+    "since": "2026-12-04T23:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "draw simple shapes of the stones on the wall",
-    "thought": "The fire feels steady and the snow is still pounding the roof. I could use a quiet moment to note the stone shapes."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 75.8,
+    "rest": 72.8,
     "warmth": 85.1,
-    "inspiration": 77.6,
+    "inspiration": 84.3,
     "spirit": 77.6
   },
   "needs_prev": {
@@ -106,7 +91,7 @@
     "inspiration": 77.6,
     "spirit": 78.3
   },
-  "needs_at": "2026-12-04T23:00:33+00:00",
+  "needs_at": "2026-12-04T23:01:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2303,8 +2288,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T22:30:23+00:00",
-    "seen_until": "2026-12-04T20:55:30+00:00"
+    "updated": "2026-12-04T23:01:37+00:00",
+    "seen_until": "2026-12-04T22:55:32+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2531,5 +2516,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T23:00:33+00:00"
+  "exported": "2026-12-04T23:01:37+00:00"
 }

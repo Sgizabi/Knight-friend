@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.899,
-    "craft": 24.899
+    "repair": 24.903,
+    "craft": 24.903
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 61,
-      "strength": 15.348,
+      "strength": 14.734,
       "last": "2026-12-04T21:00:34+00:00"
     },
     {
@@ -49,9 +49,9 @@
       "action": "draw",
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
-      "times": 2,
-      "strength": 0.308,
-      "last": "2026-11-29T17:00:33+00:00"
+      "times": 3,
+      "strength": 1.256,
+      "last": "2026-12-04T23:00:36+00:00"
     },
     {
       "slug": "stone-whisper",
@@ -62,7 +62,7 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.318,
+      "strength": 0.305,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "The fire's crackle keeps the cold at bay, but my mind wanders."
   ],
   "last_glance": "2026-12-04T22:30:23+00:00",
-  "visits_seen_until": "2026-12-04T20:55:30+00:00",
+  "visits_seen_until": "2026-12-04T22:55:32+00:00",
   "visits_today": {
     "date": "20261120",
     "gift_each": {},
