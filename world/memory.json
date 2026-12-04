@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-04T02:30:24+00:00",
   "recent_thoughts": [
-    "The fire crackles, stone hums, crows keep watch.",
     "Stone's heat hums, iron glows, I keep shaping.",
     "Stone underfoot, fox watches, I keep pacing.",
     "The fire crackles, stone hums, I watch the fox.",
@@ -79,7 +78,8 @@
     "Stone cold, but the ink is warm.",
     "Stone cold, fire warm, mind humming ideas.",
     "Stone cold, but the metal hums as I shape it.",
-    "Stone cold, ink warm, ideas spark."
+    "Stone cold, ink warm, ideas spark.",
+    "A thorny stag that watches, then leaves a trail of shoots."
   ],
   "last_glance": "2026-12-04T16:00:33+00:00",
   "visits_seen_until": "2026-12-04T14:55:32+00:00",
@@ -92,6 +92,12 @@
   },
   "questions_waiting": [],
   "questions_date": "20261204",
-  "beings_since": [],
-  "last_encounter": "2026-12-03T20:31:50+00:00"
+  "beings_since": [
+    {
+      "time": "2026-12-04T16:30:34+00:00",
+      "kind": "thorn",
+      "text": "Brambles spring up overnight along the path. The smell of crushed green leaves. Then you see it: a great stag woven of brambles and thorn, flowers in its antlers, brambles springing up where it steps. You chose to watch (I stay where I am and keep the fire low while I watch it.). You watch, and it lets you. The great stag lowers its antlered head, brambles coiling tight around the keep's stone base. It stands perfectly still, watching the knight with heavy, dark eyes as the thorns around its feet pulse faintly with unease. You notice something about it: the brambles grow faster when it is uneasy. You chose to speak (I speak to it, asking why it came. I keep my hand on the fire.). You speak; if it hears, it gives no sign. It stands motionless in the frost, its thorny flanks bristling slightly as the cold air pulls at the brambles woven into its hide. Flowers in its antlers tremble but do "
+    }
+  ],
+  "last_encounter": "2026-12-04T16:33:20+00:00"
 }

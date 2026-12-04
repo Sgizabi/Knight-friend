@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-04T16:33:16+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "heart",
-  "note": "I take a glass shard from my shelf and place it on the stone near the stag.",
-  "thought": "Maybe a piece of glass will calm it."
+  "awake": false,
+  "since": "2026-12-04T16:33:20+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

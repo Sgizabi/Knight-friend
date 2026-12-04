@@ -71,24 +71,24 @@
     ],
     "applied_until": "2026-12-04T16:30:34+00:00",
     "live_thought": {
-      "text": "Stone cold, ink warm, ideas spark.",
-      "time": "2026-12-04T16:00:33+00:00"
+      "text": "A thorny stag that watches, then leaves a trail of shoots.",
+      "time": "2026-12-04T16:33:20+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-04T16:33:16+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "heart",
-    "note": "I take a glass shard from my shelf and place it on the stone near the stag.",
-    "thought": "Maybe a piece of glass will calm it."
+    "awake": false,
+    "since": "2026-12-04T16:33:20+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 87.1,
     "warmth": 75.7,
     "inspiration": 90.9,
-    "spirit": 74.5
+    "spirit": 79.6
   },
   "needs_prev": {
     "rest": 86.7,
@@ -96,7 +96,7 @@
     "inspiration": 88.0,
     "spirit": 72.2
   },
-  "needs_at": "2026-12-04T16:33:16+00:00",
+  "needs_at": "2026-12-04T16:33:20+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2274,7 +2274,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T16:00:33+00:00",
+    "updated": "2026-12-04T16:33:20+00:00",
     "seen_until": "2026-12-04T14:55:32+00:00"
   },
   "gifts": [],
@@ -2515,11 +2515,12 @@
         },
         "render": "thorn",
         "nature": "neutral",
+        "met": true,
         "times": 0
       }
     ],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T16:33:18+00:00"
+  "exported": "2026-12-04T16:33:20+00:00"
 }
