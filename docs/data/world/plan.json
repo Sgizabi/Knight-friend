@@ -1,35 +1,45 @@
 {
-  "start": "2026-12-03T23:31:33+00:00",
+  "start": "2026-12-04T01:31:34+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "woodshed",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "replace latch",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Why do bolts always need two turns?"
+        "The heat is steady, finally worth the effort."
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "heat new metal",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Hope the coal stays hot enough."
+        "Check the bellows, make sure the new hinge holds."
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "woodshed",
+      "action": "stand",
       "minutes": 20,
-      "emote": "heart",
-      "note": "warm up",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "The fire's a demanding coworker again."
+        "Stack a few dry logs before the snow deepens."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Hope the roof holds through the light flakes."
       ]
     }
   ]

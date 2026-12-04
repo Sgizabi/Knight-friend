@@ -1,5 +1,5 @@
 {
-  "points": 14,
+  "points": 30,
   "step": 1,
   "kinds": {
     "fog": {
@@ -47,7 +47,10 @@
         "I stay where I am and keep an eye on the approaching thing."
       ],
       "name": "Green Breathing Hill",
-      "note": "It shifted its slope in a wave before settling. It has an eye-sized opening like a cottage."
+      "note": "It shifted its slope in a wave before settling. It has an eye-sized opening like a cottage.",
+      "first": "2026-12-03T20:32:00+00:00",
+      "count": 1,
+      "last": "2026-12-03T20:32:00+00:00"
     }
   }
 }
