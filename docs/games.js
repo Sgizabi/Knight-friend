@@ -544,7 +544,7 @@ export const morris = {
     goal: 'Make mills, three of your stones in a row along a line, to take his stones. Bring him down to two, or leave him no move.',
     how: ['Each side has nine stones. A coin decides who plays dark; dark goes first.',
           'First, take turns placing a stone on any empty point.',
-          'A mill takes one of the other side’s stones: any not in a mill, unless all of them are.',
+          'Make a mill and you take one of his stones: any not in a mill of his own, unless all of them are.',
           'Once all are placed, take turns sliding a stone along a line to the next empty point.',
           'Down to three stones, you fly: a stone may jump to any empty point.',
           'Two stones left, or no move to make, and you lose. Fifty moves without a mill once all are placed is a draw.'],
@@ -708,7 +708,7 @@ export const draughts = {
     goal: 'Take all his pieces, or leave him without a move.',
     how: ['A coin decides who plays dark; dark moves first.',
           'A piece moves one square diagonally forward, on the dark squares.',
-          'Jump an enemy piece next to you, onto the empty square beyond, to take it; keep jumping while you can. When you can take, you must.',
+          'Jump an enemy piece next to you, onto the empty square beyond, to take it; keep jumping while you can. Plain pieces only jump forward. When you can take, you must.',
           'Reach the far row and your piece is crowned a king: it moves and jumps backward too.',
           'Fifty moves in a row with only kings moving and nothing taken is a draw.'],
     tip: 'Keep your back row at home as long as you can: it stops him crowning.',
@@ -880,7 +880,7 @@ export const foxgeese = {
     how: ['A coin decides who plays the geese; the geese move first.',
           'A goose moves one point along a line, forward or sideways, never back.',
           'The fox moves one point along a line, any way. Or it jumps a goose next to it, onto the empty point beyond, and takes it; once jumping, it keeps jumping while it can.',
-          'Nobody can take the fox.',
+          'Nobody can take the fox. If the geese are left with no move at all, they lose.',
           'Fifty moves with nothing taken and no goose stepping forward is a draw.'],
     tip: 'Geese: close up as a wall and never leave a gap behind a goose. Fox: be patient and wait for a gap.',
   },
@@ -1007,7 +1007,7 @@ export const foxgeese = {
   },
 };
 
-// ------------------------------------------------------------------ tali (knucklebones, as the Romans threw them)
+// ------------------------------------------------------------------ tali (Roman knucklebones; the scoring is a house game)
 // Four bones, each landing on 1, 3, 4 or 6 (the broad sides, 3 and 4, most often). A turn is a run of
 // throws, added up, until the player stops and banks them, or throws the dog (any 1) and loses them.
 // Venus, all four sides different, beats the dog and doubles the turn's points. First to 100 banked wins.
@@ -1031,7 +1031,7 @@ export const tali = {
           'Then throw again, or stop and bank the turn’s points.',
           'Any 1 in a throw is the dog: the turn’s points are lost and the turn passes.',
           'Venus, all four sides different (1, 3, 4 and 6), beats the dog and doubles the turn’s points.'],
-    tip: 'Knucklebones as the Romans threw them. The longer you throw, the likelier the dog comes.',
+    tip: 'The bones and the named throws, Venus and the dog, are Roman; the scoring is a simple house game on top. The longer you throw, the likelier the dog comes.',
   },
   start: () => ({ score: [0, 0], pts: 0, turn: 0, n: 0, throws: [], last: null }),
   rolled: m => m.a === 'throw',

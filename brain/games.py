@@ -50,7 +50,7 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
               "to two, or leave him no move.\n\n"
               "- Each side has nine stones. A coin decides who plays dark; dark goes first.\n"
               "- First, take turns placing a stone on any empty point.\n"
-              "- A mill takes one of the other side's stones: any not in a mill, unless all of them are.\n"
+              "- Make a mill and you take one of his stones: any not in a mill of his own, unless all of them are.\n"
               "- Once all are placed, take turns sliding a stone along a line to the next empty point.\n"
               "- Down to three stones, you fly: a stone may jump to any empty point.\n"
               "- Two stones left, or no move to make, and you lose. Fifty moves without a mill once all are placed is a draw.\n\n"
@@ -59,7 +59,7 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
                 "- A coin decides who plays dark; dark moves first.\n"
                 "- A piece moves one square diagonally forward, on the dark squares.\n"
                 "- Jump an enemy piece next to you, onto the empty square beyond, to take it; keep jumping while you "
-                "can. When you can take, you must.\n"
+                "can. Plain pieces only jump forward. When you can take, you must.\n"
                 "- Reach the far row and your piece is crowned a king: it moves and jumps backward too.\n"
                 "- Fifty moves in a row with only kings moving and nothing taken is a draw.\n\n"
                 "*To move: click a piece, then the square it goes to (for a run of jumps, each landing in turn).*",
@@ -69,7 +69,7 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
                 "- A goose moves one point along a line, forward or sideways, never back.\n"
                 "- The fox moves one point along a line, any way. Or it jumps a goose next to it, onto the empty "
                 "point beyond, and takes it; once jumping, it keeps jumping while it can.\n"
-                "- Nobody can take the fox.\n"
+                "- Nobody can take the fox. If the geese are left with no move at all, they lose.\n"
                 "- Fifty moves with nothing taken and no goose stepping forward is a draw.\n\n"
                 "*To move: click a piece, then where it goes.*",
     "tali": "**Goal:** be the first to bank 100 points.\n\n"
@@ -79,7 +79,8 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
             "- Then throw again, or stop and bank the turn's points.\n"
             "- Any 1 in a throw is the dog: the turn's points are lost and the turn passes.\n"
             "- Venus, all four sides different (1, 3, 4 and 6), beats the dog and doubles the turn's points.\n\n"
-            "*Knucklebones as the Romans threw them. The longer you throw, the likelier the dog comes.*",
+            "*The bones and the named throws, Venus and the dog, are Roman; the scoring is a simple house game "
+            "on top. The longer you throw, the likelier the dog comes.*",
 }
 MOMENTS = {   # what a move meant (the same keys as docs/games.js), told from his side: (his move, theirs)
     "fork": ("You made two threats at once: they can only block one.",
