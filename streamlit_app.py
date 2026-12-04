@@ -313,7 +313,11 @@ links = f" · <a href='{pages_url}keep.html' target='_blank'>open it full screen
 st.markdown(f"<p class='muted' style='text-align:center'>{escape(fresh)} · Click the keep to use the "
             f"keyboard{links}</p>", unsafe_allow_html=True)
 
-tabs = st.tabs(["Diary", "Visit", "Games", "Gallery", "Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"])
+# the Games tab only once it's released (games.OPEN), or with ?games in the address (a preview)
+GAMES_SHOWN = games.OPEN or "games" in st.query_params
+tabs = list(st.tabs(["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + ["Gallery", "Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"]))
+if not GAMES_SHOWN:
+    tabs.insert(2, None)   # (keeps the numbering below the same)
 
 # ------------------------------------------------------------------ diary
 with tabs[0]:
@@ -740,8 +744,9 @@ def visit_tab():
                     f"{escape(a['question'])}</div>{escape(a['answer'])}</div>", unsafe_allow_html=True)
 
 
-with tabs[2]:
-    games_tab()
+if GAMES_SHOWN:
+    with tabs[2]:
+        games_tab()
 
 with tabs[1]:
     visit_tab()

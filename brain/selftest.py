@@ -730,5 +730,6 @@ for _ in range(50):
     _time.sleep(.02)
 assert _tb3.view("me")["table"]["status"] == "declined" and _tb3.view("me")["table"]["reason"] == "quiet"
 assert games.clean_line("(quiet)") == "" and games.clean_line('"Well played — truly."') == "Well played, truly."
+assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 print("all checks passed")

@@ -280,6 +280,7 @@ function info(group, size, pos, title, sub) {
 // The keep (rebuilt whenever the knight repairs something or makes something new)
 // =====================================================================================
 const WALL_H = .45;
+const GAMES_OPEN = false;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.3, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.97;   // the game stone (south wall) and his seat
 function wallRun(axis, fixed, from, to, rowsAt, opening, seed) {
   const r = rand(seed);
@@ -357,7 +358,8 @@ function buildWorld(st) {
   slab(cyl(.135, .17, GAME_SEAT - .02, 10), M.wood, [GAME_X, (GAME_SEAT - .02) / 2, GAME_Z], { jitter: .01 });
   for (const y of [.07, GAME_SEAT - .1]) slab(cyl(.168 - y * .09, .172 - y * .09, .025, 12), M.iron, [GAME_X, y, GAME_Z]);
   slab(box(.05, .012, .012), M.paper, [GAME_X + .41, GAME_TOP + .006, 4.33], { rot: [0, .5, 0] });             // a stub of chalk
-  info(g, [1.0, .5, .9], [GAME_X, GAME_TOP - .1, 4.05], 'The game stone', 'where the knight plays visitors over the wall (the Games tab)');
+  info(g, [1.0, .5, .9], [GAME_X, GAME_TOP - .1, 4.05], ...(GAMES_OPEN ? ['The game stone', 'where the knight plays visitors over the wall (the Games tab)']
+                                                                         : ['A flat stone on the low wall', '']));
   slab(cyl(.16, .24, 2.4, 6), M.woodD, [-8.8, 1.2, -2.2], { jitter: .05 });
   for (const [ry, rz, l, y] of [[.3, .9, 1.1, 1.9], [2.4, -.8, .9, 2.2], [4.2, .7, .8, 1.5], [1.2, -1.0, .7, 2.5]])
     slab(cyl(.05, .09, l, 5), M.woodD, [-8.8 + Math.cos(ry) * l * .35, y + .3, -2.2 + Math.sin(ry) * l * .35], { rot: [0, ry, rz], jitter: .03 });
