@@ -68,11 +68,16 @@
           "The fire's a demanding coworker again."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-04T00:00:29+00:00",
+    "live_thought": {
+      "text": "The iron glows, crows keep watch, stone stays warm.",
+      "time": "2026-12-04T00:00:29+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-03T23:31:34+00:00",
+    "since": "2026-12-04T00:00:29+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 63.1,
+    "warmth": 84.7,
+    "inspiration": 95.3,
+    "spirit": 71.2
+  },
+  "needs_prev": {
     "rest": 65.1,
     "warmth": 86.5,
     "inspiration": 95.3,
     "spirit": 71.7
   },
-  "needs_prev": {
-    "rest": 69.9,
-    "warmth": 87.1,
-    "inspiration": 90.5,
-    "spirit": 72.2
-  },
-  "needs_at": "2026-12-03T23:31:34+00:00",
+  "needs_at": "2026-12-04T00:00:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2231,7 +2236,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-03T23:31:34+00:00",
+    "updated": "2026-12-04T00:00:29+00:00",
     "seen_until": "2026-12-03T23:25:26+00:00"
   },
   "gifts": [],
@@ -2387,18 +2392,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-03T23:00:00+00:00",
-      "end": "2026-12-04T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-04T00:00:00+00:00",
       "end": "2026-12-04T01:00:00+00:00",
       "kinds": [
@@ -2458,35 +2451,17 @@
       "kinds": [
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-04T07:00:00+00:00",
+      "end": "2026-12-04T08:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "hill-202612032032",
-        "kind": "hill",
-        "start": "2026-12-03T20:32:00+00:00",
-        "end": "2026-12-03T23:51:00+00:00",
-        "variant": {
-          "size": 1.12,
-          "hue": -0.006,
-          "mark": "",
-          "age": ""
-        },
-        "caption": "You watch, and it lets you. The grass on the lower slope ripples in a long, slow wave as the hillside shifts, then the movement ceases and the green settles into stillness. You notice something about it: the grass ripples just before it mov",
-        "caption_at": "2026-12-03T20:31:48+00:00",
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-03T20:31:46+00:00"
-        },
-        "render": "hill",
-        "nature": "neutral",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-03T23:31:34+00:00"
+  "exported": "2026-12-04T00:00:29+00:00"
 }
