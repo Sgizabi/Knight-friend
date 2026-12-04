@@ -202,9 +202,17 @@ def _clean(text, limit):
     return text[:limit].rsplit(" ", 1)[0] + "..." if len(text) > limit else text
 
 
-def _ask(brain, task, prompt, max_tokens):
-    reply = brain.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"TASK: {task}\n\n{prompt}"}],
-                       max_tokens=max_tokens, model="beings", json_mode=True, temperature=.9)
+def _ask(brain, task, prompt, max_tokens, kind=None):
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"TASK: {task}\n\n{prompt}"}]
+    if llm.KIND_MODELS.get(kind) == "gemini" and getattr(brain, "gemini_ok", lambda: False)():
+        try:                                       # its own model (llm.KIND_MODELS); anything wrong: the beings ladder
+            data = llm.parse_json(brain.chat_gemini(messages, max_tokens=max_tokens, json_mode=True, temperature=.9))
+            if isinstance(data, dict) and data:
+                return data
+        except (llm.LLMError, ValueError):
+            pass
+        print("  [gemini quiet: the beings model answers instead]")
+    reply = brain.chat(messages, max_tokens=max_tokens, model="beings", json_mode=True, temperature=.9)
     return llm.parse_json(reply)
 
 
@@ -229,7 +237,7 @@ def arrive(brain, a, world, setting, now=None):
               "quotation marks); otherwise empty\n"
               'Reply as JSON: {"why": "", "approach": "", "doing": "", "says": ""}')
     try:
-        data = _ask(brain, "being_arrive", prompt, 600)
+        data = _ask(brain, "being_arrive", prompt, 600, a["kind"])
     except llm.LLMError as err:
         print(f"  [its mind is quiet: {err}]")
         return None
@@ -275,7 +283,7 @@ def turn(brain, a, choice, how, out):
               "words you speak aloud, if you can talk and want to (no actions, no quotation marks); otherwise empty.\n"
               'Reply as JSON: {"does": "", "says": ""}')
     try:
-        data = _ask(brain, "being_turn", prompt, 400)
+        data = _ask(brain, "being_turn", prompt, 400, a["kind"])
     except llm.LLMError as err:
         print(f"  [its mind is quiet: {err}]")
         return None
@@ -297,7 +305,7 @@ def react(brain, a, b, world, setting):
               "it, if you can talk and want to (no actions, no quotation marks); otherwise empty.\n"
               'Reply as JSON: {"does": "", "says": ""}')
     try:
-        data = _ask(brain, "being_react", prompt, 400)
+        data = _ask(brain, "being_react", prompt, 400, a["kind"])
     except llm.LLMError as err:
         print(f"  [its mind is quiet: {err}]")
         return None
@@ -321,7 +329,7 @@ def reply(brain, b, a, reaction, world, setting):
               "talk and want to (no actions, no quotation marks); otherwise empty.\n"
               'Reply as JSON: {"does": "", "says": ""}')
     try:
-        data = _ask(brain, "being_reply", prompt, 400)
+        data = _ask(brain, "being_reply", prompt, 400, b["kind"])
     except llm.LLMError as err:
         print(f"  [its mind is quiet: {err}]")
         return None

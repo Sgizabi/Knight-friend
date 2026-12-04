@@ -83,6 +83,7 @@ jobs:
         if: steps.due.outputs.due == 'true'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # the jester's mind (empty: the beings model instead)
           GITHUB_TOKEN: ${{ github.token }}
           MODE: ${{ steps.due.outputs.mode }}
           KNIGHT_MODEL: ${{ vars.KNIGHT_MODEL }}              # optional repo variables; empty = built-in list

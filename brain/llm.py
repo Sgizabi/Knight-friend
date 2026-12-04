@@ -24,6 +24,14 @@ LADDER = {
     # the beings' minds (once creatures are on): never Rooken's own model, so they never spend his allowance
     "beings": ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"],
 }
+# Some beings think on Gemini instead (keeper's choice after the voice test, 2026-12-04: docs/dev/jester-voice-test-*.md).
+# Free tier, its own allowance: its tokens are never counted as Rooken's, and have their own daily cap. Anything wrong
+# (no key, an error, the cap, a slow or odd reply) and that line goes to the beings ladder instead, silently.
+KIND_MODELS = {"jester": "gemini"}
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GEMINI_MODEL = os.environ.get("KNIGHT_GEMINI_MODEL") or "gemini-3.5-flash-lite"
+GEMINI_BUDGET = int(os.environ.get("KNIGHT_GEMINI_BUDGET") or "60000")   # tokens a day (its thinking included)
+GEMINI_ROOM = 400   # its (low) thinking counts inside max_tokens: room for it, so the line itself is never cut off
 # The keeper can name a model outright (GitHub repo variables KNIGHT_MODEL / KNIGHT_CHECK_MODEL);
 # an empty value means "use the list above".
 OVERRIDE = {"main": os.environ.get("KNIGHT_MODEL") or "", "check": os.environ.get("KNIGHT_CHECK_MODEL") or "",
@@ -137,6 +145,10 @@ class Brain:
         self.tokens_by_model = {}
         self.tokens_by_role = {}    # "main", "check", "beings" (or a model's own name)
         self.last_finish = None  # "length" when the last reply was cut off by max_tokens
+        self.gemini_key = (os.environ.get("GEMINI_API_KEY") or "").strip() or None
+        self.gemini_tokens = 0      # this run's Gemini tokens (apart from tokens_by_model: not Rooken's allowance)
+        self.gemini_before = 0      # what Gemini already spent today (the knight sets it from usage.json)
+        self.gemini_off = False     # it refused today (its daily limit): the beings ladder for the rest of the run
 
     @property
     def tokens_used(self):
@@ -250,6 +262,44 @@ class Brain:
             text = data["choices"][0]["message"].get("content") or ""
             return re.sub(r"<think>[\s\S]*?</think>\s*", "", text)
         raise LLMError(f"gave up after retries ({last_error})")
+
+
+    def gemini_ok(self):
+        return bool(self.gemini_key) and not self.gemini_off and self.gemini_before + self.gemini_tokens < GEMINI_BUDGET
+
+    def _gemini_post(self, body):
+        req = urllib.request.Request(GEMINI_URL, data=json.dumps(body).encode("utf-8"),
+                                     headers={"Authorization": f"Bearer {self.gemini_key}", "Content-Type": "application/json",
+                                              "User-Agent": "knight-keep/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as response:
+            return json.load(response)
+
+    def chat_gemini(self, messages, max_tokens=400, json_mode=False, temperature=1.0):
+        """One reply from Gemini (low thinking). Raises LLMError for anything at all, so the caller falls back."""
+        if not self.gemini_ok():
+            raise LLMError("gemini not available")
+        body = {"model": GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens + GEMINI_ROOM,
+                "temperature": temperature, "reasoning_effort": "low"}   # ("none" is refused by this model)
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        try:
+            data = self._gemini_post(body)
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", errors="replace")[:300].replace(self.gemini_key, "<key>")
+            if err.code == 429 and ("per day" in detail.lower() or "quota" in detail.lower() and "minute" not in detail.lower()):
+                self.gemini_off = True
+            raise LLMError(f"gemini HTTP {err.code}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as err:
+            raise LLMError(f"gemini unreachable ({type(err).__name__})")
+        try:
+            choice = data["choices"][0]
+            text = choice["message"].get("content") or ""
+        except (KeyError, IndexError, TypeError):
+            raise LLMError("gemini: no reply")
+        self.gemini_tokens += (data.get("usage") or {}).get("total_tokens", max_tokens)
+        if choice.get("finish_reason") == "length" or not text.strip():
+            raise LLMError("gemini: reply cut off")
+        return text
 
 
 def record_test_usage(brain, note="test", push=True, repo=None):

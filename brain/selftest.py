@@ -630,4 +630,33 @@ _src = open(creatures.__file__, encoding="utf-8").read()
 assert 'item["met"] = True' in _src and 'item["times"]' in _src
 assert 'x["chose"] = {"choice": choice, "at": iso()}' in open(_kn.__file__, encoding="utf-8").read()
 assert _kn.POSE["prepare"][:2] == ("courtyard", "stand") and _kn.POSE["watch"][0] == "window" and _kn.POSE["hide"][:2] == ("fire", "sit")
+# the jester thinks on Gemini (llm.KIND_MODELS): its tokens apart from his, its own cap, and anything wrong -> the beings model
+import json as _js  # noqa: E402
+assert llm.KIND_MODELS.get("jester") == "gemini" and not any(llm.KIND_MODELS.get(k) for k in creatures.KINDS if k != "jester")
+_jm = creatures._appearance("jester", _t0.date(), _t0, __import__("random").Random(2), {"appearances": []})
+_gb = FakeBrain()
+_gb.gemini_key, _gem_calls = "test", []
+def _gpost(body):                                                         # a stand-in Gemini that answers
+    _gem_calls.append(body)
+    return {"choices": [{"message": {"content": _js.dumps({"does": "It bows to nobody you can see.", "says": "Ta-da."})},
+                         "finish_reason": "stop"}], "usage": {"total_tokens": 700}}
+_gb._gemini_post = _gpost
+_t = minds.turn(_gb, _jm, "watch", "I watch it.", {"result": "good", "said": "", "extra": []})
+assert _t["says"] == "Ta-da." and _gb.gemini_tokens == 700 and "fake" not in _gb.tokens_by_model   # not counted as his
+assert _gem_calls[0]["reasoning_effort"] == "low" and _gem_calls[0]["max_tokens"] == 400 + llm.GEMINI_ROOM
+_r = minds.turn(_gb, {"kind": "dragon"}, "speak", "hello", {"result": "good", "said": "", "extra": []})
+assert len(_gem_calls) == 1 and _r["says"] == "We will see."             # other beings stay on the beings model
+_gb.gemini_before = llm.GEMINI_BUDGET                                     # its cap reached: the beings model
+assert minds.turn(_gb, _jm, "watch", "I watch it.", {"result": "good", "said": "", "extra": []})["says"] == "We will see." and len(_gem_calls) == 1
+_gb.gemini_before = 0
+for _bad in ({"choices": [{"message": {"content": "{\"does\": \"It bo"}, "finish_reason": "length"}], "usage": {"total_tokens": 800}},
+             {"choices": []}, {"choices": [{"message": {"content": "not json at all"}, "finish_reason": "stop"}]}):
+    _gb._gemini_post = lambda body, _b=_bad: _b                           # cut off / empty / unreadable: the beings model
+    assert minds.turn(_gb, _jm, "watch", "I watch it.", {"result": "good", "said": "", "extra": []})["says"] == "We will see."
+def _g429(body):
+    raise __import__("urllib.error").error.HTTPError(llm.GEMINI_URL, 429, "quota", {}, __import__("io").BytesIO(b"exceeded quota per day test"))
+_gb._gemini_post = _g429                                                  # its daily limit: off for the rest of the run, no key shown
+assert minds.arrive(_gb, _jm, Path(tempfile.mkdtemp()), "dusk") and _gb.gemini_off and not _gb.gemini_ok()
+assert not FakeBrain().gemini_ok() or os.environ.get("GEMINI_API_KEY")   # no key, no Gemini
+assert "GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}" in (Path(__file__).resolve().parent.parent / ".github/workflows/wake.yml").read_text(encoding="utf-8")
 print("all checks passed")

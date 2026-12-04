@@ -447,7 +447,13 @@ Still not released (not in `creatures.RELEASED`): nothing changes for the real k
   (no puns, no tricks; at most "shh"; bells cupped; away from the trees, toward Rooken; mask on).
 - **Voice:** short and theatrical (a pun, a rhyme, an aside to an audience nobody else sees), never a speech; he keeps
   to the ground outside the walls (as on the page). Voice test qwen vs Gemini: `brain/voicetest.py`, results in
-  `docs/dev/jester-voice-test.md`.
+  `docs/dev/jester-voice-test-round1.md`, `-round2.md`, `jester-voice-thinking.md`.
+- **His own brain (keeper chose 2026-12-04: Gemini, low thinking).** `llm.KIND_MODELS` sends only the jester's mind to
+  `gemini-3.5-flash-lite` (free tier, secret `GEMINI_API_KEY`). Its tokens are kept apart from Rooken's (`usage.json`
+  `gemini_tokens`, cap `GEMINI_BUDGET` 60,000 a day, thinking included) and get 400 extra tokens of room for the
+  thinking. No key, an error, the cap, Google's daily limit, a cut-off or unreadable reply: that line goes to the
+  beings model instead, silently. Why Gemini: across 20 lines it broke no rule (qwen broke 2: an outcome contradicted,
+  the stars mentioned too early), and its lines are shorter. Watch for: it repeats favourite lines between runs.
 
 ## 12. Honest limits
 

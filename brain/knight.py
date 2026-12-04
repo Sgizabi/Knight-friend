@@ -2097,6 +2097,7 @@ def main():
         if not key:
             sys.exit("No GROQ_API_KEY found (set it as a GitHub secret, or in a local .env file).")
         brain = Brain(key, world=WORLD)
+        brain.gemini_before = today_usage().get("gemini_tokens", 0)   # (Gemini's own cap: llm.GEMINI_BUDGET)
 
     if mode == "glance":
         glance_once(brain, usage)
@@ -2216,6 +2217,8 @@ def encounter_once(brain, usage):
         usage["tokens"] += brain.tokens_used - beings_used
         usage["encounter_tokens"] = usage.get("encounter_tokens", 0) + brain.tokens_used - beings_used
         usage["mind_tokens"] = usage.get("mind_tokens", 0) + beings_used
+        if getattr(brain, "gemini_tokens", 0):    # (a being thinking on Gemini: its own allowance, never his)
+            usage["gemini_tokens"] = usage.get("gemini_tokens", 0) + brain.gemini_tokens
         usage["encounters"] = usage.get("encounters", 0) + 1
         usage["by_model"] = {**usage.get("by_model", {}), **{
             m: usage.get("by_model", {}).get(m, 0) + n for m, n in brain.tokens_by_model.items()}}
