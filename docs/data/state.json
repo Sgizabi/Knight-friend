@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-04T21:30:28+00:00",
+    "applied_until": "2026-12-04T22:00:30+00:00",
     "live_thought": {
-      "text": "The fire's glow fights the stone's chill, and my mind keeps ticking.",
-      "time": "2026-12-04T21:30:28+00:00"
+      "text": "Cold stone, warm fire, ink waiting.",
+      "time": "2026-12-04T22:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-04T21:30:28+00:00",
+    "since": "2026-12-04T22:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 69.5,
+    "warmth": 85.6,
+    "inspiration": 76.8,
+    "spirit": 79.0
+  },
+  "needs_prev": {
     "rest": 69.9,
     "warmth": 85.5,
     "inspiration": 76.8,
     "spirit": 79.8
   },
-  "needs_prev": {
-    "rest": 71.0,
-    "warmth": 85.7,
-    "inspiration": 76.8,
-    "spirit": 80.6
-  },
-  "needs_at": "2026-12-04T21:30:28+00:00",
+  "needs_at": "2026-12-04T22:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2303,7 +2303,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T21:30:28+00:00",
+    "updated": "2026-12-04T22:00:30+00:00",
     "seen_until": "2026-12-04T20:55:30+00:00"
   },
   "gifts": [],
@@ -2459,14 +2459,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-04T21:00:00+00:00",
-      "end": "2026-12-04T22:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares"
-      ]
-    },
-    {
       "start": "2026-12-04T22:00:00+00:00",
       "end": "2026-12-04T23:00:00+00:00",
       "kinds": [
@@ -2530,6 +2522,11 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-05T05:00:00+00:00",
+      "end": "2026-12-05T06:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2537,5 +2534,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T21:30:28+00:00"
+  "exported": "2026-12-04T22:00:30+00:00"
 }
