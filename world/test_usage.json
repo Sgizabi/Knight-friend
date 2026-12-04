@@ -1,9 +1,9 @@
 {
   "date": "2026-12-04",
-  "tokens": 41948,
+  "tokens": 48278,
   "by_model": {
     "qwen/qwen3.8-27b": 22297,
-    "openai/gpt-oss-120b": 19251,
+    "openai/gpt-oss-120b": 25581,
     "openai/gpt-oss-20b": 400
   },
   "runs": [
@@ -42,6 +42,14 @@
     {
       "note": "chess voice test round 2 (2 lines)",
       "tokens": 1127
+    },
+    {
+      "note": "hnefatafl voice test",
+      "tokens": 3110
+    },
+    {
+      "note": "hnefatafl voice test 2",
+      "tokens": 3220
     }
   ]
 }

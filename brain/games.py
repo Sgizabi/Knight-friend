@@ -37,6 +37,7 @@ GAMES = {
                "sides": ("dark stones", "pale stones")},
     "draughts": {"name": "draughts", "skill": .72, "every": 8, "max_moves": 300, "sides": ("dark", "pale")},
     "chess": {"name": "chess", "skill": .66, "every": 10, "max_moves": 400, "sides": ("white pieces", "black pieces")},
+    "hnefatafl": {"name": "hnefatafl", "skill": .66, "every": 9, "max_moves": 300, "sides": ("attackers", "defenders, with the king")},
     "foxgeese": {"name": "fox and geese", "skill": .7, "every": 7, "max_moves": 300, "sides": ("geese", "fox")},
     "tali": {"name": "tali (knucklebones)", "skill": .8, "every": 6, "max_moves": 400},
 }
@@ -82,6 +83,22 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
              "without a capture or a pawn move, or too few pieces left to mate.\n\n"
              "*To move: click a piece, then its square (to castle, move the king two squares). Before every move, ask "
              "what his last move attacks.*",
+    "hnefatafl": "**Goal:** the defenders win by getting their king to a corner square. The attackers win by "
+                 "capturing the king.\n\n"
+                 "- A coin decides who plays the attackers (24 pieces round the edges); the attackers move first. The "
+                 "other side has the king, on the throne in the middle, and 12 defenders.\n"
+                 "- Every piece, the king too, moves in a straight line along a row or column, as far as it likes, but "
+                 "never jumps.\n"
+                 "- Only the king may stop on the throne or a corner square. Any piece may pass over the empty throne.\n"
+                 "- Take an enemy piece by closing it in between two of yours along a row or column. A corner, or the "
+                 "empty throne, counts as one of yours. The king helps his side take. Moving in between two enemies "
+                 "is safe.\n"
+                 "- The king is captured when attackers close him in on all four sides, or on three and the empty "
+                 "throne. On the board's edge he can't be captured.\n"
+                 "- A side with no move left loses. The same position three times, or a very long game (300 moves), "
+                 "is a draw.\n\n"
+                 "*To move: click a piece, then its square. Attackers: guard the squares round the corners before "
+                 "chasing the king. Defenders: open two roads at once; they can only block one.*",
     "foxgeese": "**Goal:** the geese win by hemming the fox in so it can't move. The fox wins by taking five of the "
                 "thirteen geese: then there are too few to hem him in.\n\n"
                 "- A coin decides who plays the geese; the geese move first.\n"
@@ -141,6 +158,21 @@ GAME_MOMENTS = {   # moments that read differently in a game (the same keys as t
                     "{who}'s pawn reached the far row and became a new piece."),
         "missed_mate": ("You had checkmate in one move and missed it.", "{who} had checkmate in one move and missed it."),
     },
+    "hnefatafl": {
+        "capture": ("You closed in one of their pieces and took it.", "{who} closed in one of your pieces and took it."),
+        "multi": ("You took several of their pieces with one move.", "{who} took several of your pieces with one move."),
+        "road": ("You moved your own king: it now has a clear road to a corner, so {who} has to block it.",
+                 "{who} moved their king: it now has a clear road to a corner, so you have to block it."),
+        "two_roads": ("You moved your own king: it now has clear roads to two corners at once, and {who} can only block one.",
+                      "{who} moved their king: it now has clear roads to two corners at once, and you can only block one."),
+        "missed_block": ("You (the attackers) left {who}'s king a clear road to a corner: it can escape next move.",
+                         "{who} (the attackers) left your own king a clear road to a corner: it can escape next move."),
+        "block": ("You (the attackers) blocked {who}'s king's road to a corner just in time.",
+                  "{who} (the attackers) blocked your own king's road to a corner just in time."),
+        "hemmed": ("Your attackers have {who}'s king shut in on three sides: one more and it's captured.",
+                   "{who}'s attackers have your own king shut in on three sides: one more and it's captured."),
+        "missed_win": ("You had a winning move and missed it.", "{who} had a winning move and missed it."),
+    },
     "foxgeese": {
         "capture": ("Your fox jumped one of their geese.", "{who}'s fox jumped one of your geese."),
         "multi": ("Your fox took several geese in one run of jumps.", "{who}'s fox took several of your geese in one run of jumps."),
@@ -166,7 +198,7 @@ def moment_text(game, key):
 
 
 LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
-        "cornered", "venus", "dog_big", "queen", "hang", "promote", "missed_mate"}   # always worth a line (if he wants one)
+        "cornered", "venus", "dog_big", "queen", "hang", "promote", "missed_mate", "road", "two_roads", "hemmed"}   # always worth a line (if he wants one)
 GAMES_BUDGET = {"main": 25000, "check": 25000}   # tokens a day for game talk, per model
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
 CHOICE_TOKENS = 900
@@ -294,11 +326,47 @@ NO_LINES = {   # (shown by the page, not said by him: he never hears the ask)
 }
 
 
-def strength(state, game, games_memory=None):
-    """How well he plays right now, 0-1: his skill, a little experience, rest and mood."""
-    base = GAMES[game]["skill"]
-    played = ((games_memory or {}).get(game) or {}).get("played", 0)
-    base += min(.08, played * .004)
+def practice(row):
+    """What his games of one kind have taught him: a loss teaches twice what a win or a draw does; at most +.08
+    (about 20 games' worth: past that, practice alone doesn't make him better)."""
+    row = row or {}
+    lost = row.get("lost", 0)
+    return min(.08, max(0, row.get("played", 0) - lost) * .004 + lost * .008)
+
+
+def person(row, name):
+    """His record at one game with a visitor of this name (from his side: won = he won), or None. Names
+    aren't checked (anyone can type 'Ada'), so it's only ever as true as the names people give."""
+    return ((row or {}).get("people") or {}).get((name or "").lower()) if name else None
+
+
+def care(row, name):
+    """A visitor by this name has beaten him at this game twice or more: he takes a little more care (at
+    most +.03, under what rest and mood can do)."""
+    lost = (person(row, name) or {}).get("lost", 0)
+    return 0 if lost < 2 else min(.03, .0075 * lost)
+
+
+def record_text(row, game, name):
+    """His record with this visitor at this game, for his choice and his lines ('' for no name)."""
+    if not name:
+        return ""
+    rec = person(row, name)
+    if not rec or not sum(rec.get(k, 0) for k in ("won", "lost", "drew", "left")):
+        return f"As far as you know, nobody called {name} has played {GAMES[game]['name']} with you before."
+    bits = [f"you won {rec.get('won', 0)}", f"they won {rec.get('lost', 0)}"]
+    if rec.get("drew"):
+        bits.append(f"{rec['drew']} drawn")
+    if rec.get("left"):
+        bits.append(f"{rec['left']} they left unfinished")
+    return f"Someone called {name} has played {GAMES[game]['name']} with you before: " + ", ".join(bits) + "."
+
+
+def strength(state, game, games_memory=None, name=""):
+    """How well he plays right now, 0-1: his skill, what practice has taught him, care against someone who
+    keeps beating him, then rest and mood."""
+    row = (games_memory or {}).get(game) or {}
+    base = GAMES[game]["skill"] + practice(row) + care(row, name)
     rest = (state.get("needs") or {}).get("rest", 70)
     mood = (state.get("plan") or {}).get("mood", "content")
     lift = {"absorbed": .05, "proud": .02, "curious": .02, "delighted": .02, "content": 0, "amused": 0,
@@ -348,7 +416,7 @@ def first_words(game, rooken_first):
     return f"you play the {mine} ({sides[0]} go{'es' if sides[0] == 'dark' else ''} first)"
 
 
-def choice_prompt(state, game, name, today, first):
+def choice_prompt(state, game, name, today, first, record=""):
     step = doing_now(state)
     needs = state.get("needs") or {}
     mood = (state.get("plan") or {}).get("mood", "content")
@@ -361,7 +429,8 @@ def choice_prompt(state, game, name, today, first):
             f"{round(needs.get('warmth', 0))}, inspiration {round(needs.get('inspiration', 0))}, "
             f"spirit {round(needs.get('spirit', 0))}.\n"
             f"Games at the stone today: {played}.\n"
-            f"(If you play, a coin says {first_words(game, first == 'rooken')}{'' if GAMES[game].get('sides') else ' first'}.)\n"
+            + (f"{record}\n" if record else "")
+            + f"(If you play, a coin says {first_words(game, first == 'rooken')}{'' if GAMES[game].get('sides') else ' first'}.)\n"
             "Whether you play is up to you; either is fine. Answer as JSON: "
             '{"play": true or false, "line": "what you say to them over the wall, one short sentence"}')
 
@@ -384,10 +453,14 @@ def line_prompt(table, moment, board, mover, state):
         what = moment_text(table["game"], moment)[mover != "rooken"].format(who=who)
     else:
         what = "You just made your move." if mover == "rooken" else f"{who} just made their move."
+    sides = g.get("sides")
+    yours = (f"You play the {sides[0 if table['first'] == 'rooken' else 1]}; {who} plays the "
+             f"{sides[1 if table['first'] == 'rooken' else 0]}.\n") if sides and table.get("first") else ""
     return (f"TASK: say something at the game stone\n\n"
-            f"Playing {g['name']} with {who}. Board now:\n{board}\n"
+            f"Playing {g['name']} with {who}. {yours}Board now:\n{board}\n"
             f"What just happened: {what}\n"
             f"Your mood: {mood}.\n"
+            + (f"{table['record']}\n" if table.get("record") else "")
             + (f"You've already said: " + " / ".join(f'"{s}"' for s in said) + "\n" if said else "")
             + "Say one short thing out loud to them across the wall (at most 16 words), in your own voice, "
               "true to what just happened; don't repeat yourself. Only the words you say, no quotes. If "
@@ -448,7 +521,8 @@ class Table:
             now = self.clock()
             self.t = {"id": uuid.uuid4().hex[:10], "sid": sid, "name": name, "game": game, "status": "asking",
                       "first": None, "moves": [], "lines": [], "result": None, "reason": "",
-                      "strength": strength(state, game, games_memory), "since": now, "seen": now,
+                      "strength": strength(state, game, games_memory, name), "since": now, "seen": now,
+                      "record": record_text((games_memory or {}).get(game), game, name),
                       "spoke_at": 0, "spoke_n": 0, "speaking": False, "recorded": False, "started": False}
             table_id = self.t["id"]
         self._roll_day()
@@ -461,7 +535,7 @@ class Table:
             if not t or t["id"] != table_id:
                 return
             t["coin"] = "visitor" if uuid.uuid4().int % 2 else "rooken"   # (tossed before he's asked, so what he says can be right about it)
-            prompt = choice_prompt(state, t["game"], t["name"], self.today, t["coin"])
+            prompt = choice_prompt(state, t["game"], t["name"], self.today, t["coin"], t.get("record", ""))
             system = persona(identity) + "\n\n" + setting(t["name"], t["game"])
         reply = self.speak(system, prompt, CHOICE_TOKENS, True) if self.speak else None
         play, line = None, ""
@@ -602,6 +676,9 @@ class Table:
         if game == "chess":
             return (set(move) in ({"from", "to"}, {"from", "to", "promo"}) and sq(move["from"], 64) and sq(move["to"], 64)
                     and move["from"] != move["to"] and move.get("promo", "q") in ("q", "r", "b", "n"))
+        if game == "hnefatafl":
+            return (set(move) == {"from", "to"} and sq(move["from"], 121) and sq(move["to"], 121)
+                    and move["from"] != move["to"])
         if game == "tali":
             return move in ({"a": "throw"}, {"a": "stop"})
         return False

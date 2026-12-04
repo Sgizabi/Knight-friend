@@ -295,6 +295,11 @@ function inkStone(ctx, x, y, r, color, seed, o = {}) {
   ctx.globalAlpha = a;
   inkRing(ctx, x, y, r, seed, o.hollow ? 3.2 : 2.4, color);
   if (o.king) inkRing(ctx, x, y, r * .5, seed + 5, 2.2, color);
+  if (o.crown) {   // a small crown of three points
+    const k = r * .52, pts = [[-k, k * .5], [-k, -k * .35], [-k * .5, k * .08], [0, -k * .62], [k * .5, k * .08], [k, -k * .35], [k, k * .5]];
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+    ctx.beginPath(); pts.forEach(([a, b], i) => i ? ctx.lineTo(x + a, y + b) : ctx.moveTo(x + a, y + b)); ctx.closePath(); ctx.stroke();
+  }
   if (o.fox) for (const s of [-1, 1]) {   // two ears
     inkLine(ctx, x + s * r * .62, y - r * .72, x + s * r * .5, y - r * 1.38, seed + s, 2.4, color);
     inkLine(ctx, x + s * r * .5, y - r * 1.38, x + s * r * .12, y - r * .98, seed + 3 * s, 2.4, color);
@@ -322,7 +327,7 @@ function drawBoard(game, ctx, w, h, pos, ui, paintBoard) {
   }
   let list = P.pieces(pos, L, his);
   if (ui.grow && ui.prev) {
-    const mo = P.motion(ui.grow.cell), p = ease(ui.grow.p), before = P.pieces(ui.prev, L, his);
+    const mo = P.motion(ui.grow.cell, ui.prev), p = ease(ui.grow.p), before = P.pieces(ui.prev, L, his);
     for (const id of mo.gone) {
       const q = before.find(z => z.id === id);
       if (q) inkStone(ctx, q.x, q.y, r, ui.colors[q.side], q.id * 7 + 1, { ...q, alpha: 1 - p });
@@ -422,15 +427,41 @@ function pieceKit(THREE) {
     },
   };
 }
-// The pieces on the stone. pieces(pos, his) -> [{ key, side, kind, x, z, y?, face? }], make(kind, side, key) -> Object3D.
-// When the position changes, a piece that has moved glides to its new place (paired by side with one that
-// has gone), the rest go (a quick shrink) or come (a quick swell). While his hand is on a move (carry:
-// { steps, k (how many points it has touched), hand: [x, y, z] }), what he has picked up follows his hand
-// and what he has put down stays where he put it.
-function pieceTable(THREE, { board, pieces, make }) {
+// The pieces on the stone. pieces(pos, his) -> [{ key, side, kind, x, z, y?, face?, off?, fall? }],
+// make(kind, side, key) -> Object3D. off: a piece taken, standing in a heap beside the board. fall: [dx, dz],
+// this piece has lost the game (a king mated or captured): it rocks, then tips over that way.
+// When the position changes, a piece that has moved goes to its new place (paired by side with one that has
+// gone): it slides along the stone, or hops (hop(p, pos): how high; a knight, a jump). What it took waits for
+// it to arrive, then (tall pieces) is knocked over, lies a moment and is lifted off to the heap, righting
+// itself on the way; the rest go (a quick shrink) or come (a quick swell). While his hand is on a move (carry:
+// { steps, k (how many points it has touched), hand: [x, y, z] }), what he has picked up follows his hand and
+// what he has put down stays where he put it; a piece he takes, he first tips over with his fingers.
+// size: the pieces a little bigger than they're made (the board stays); foot: their foot's radius as made.
+const LIE = Math.PI / 2 - .2, TOPPLE = 320;   // (lying, a piece rests on its foot's rim and its head)
+function pieceTable(THREE, { board, pieces, make, size = 1.2, tall = false, foot = .014, hop = () => .004 }) {
   const group = new THREE.Group(), recs = new Map(), fading = [];
   if (board) group.add(board);
   let last = null;
+  const Y = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3(), qy = new THREE.Quaternion();
+  const unit = (x, z) => { const l = Math.hypot(x, z); return l > 1e-4 ? [x / l, z / l] : null; };
+  const born = (p, obj) => { obj.scale.setScalar(size); return obj; };
+  // how far over a piece leans just now: knocked over (a take), rocking then falling (the end), or righting itself
+  const tilt = (r, t) => {
+    if (r.rightAt != null && t >= r.rightAt) return LIE * (1 - ease(Math.min(1, (t - r.rightAt) / r.rightDur)));
+    if (r.fallAt == null || t < r.fallAt) return 0;
+    const e = t - r.fallAt;
+    if (r.fallKind === 'end') {
+      if (e < 700) return Math.sin(e / 700 * Math.PI * 2) * .08;
+      const u = Math.min(1, (e - 700) / 480); return LIE * u * u;
+    }
+    const u = Math.min(1, e / TOPPLE); return LIE * u * u;
+  };
+  const place = (r, at, a) => {
+    r.obj.position.set(at[0], at[1] + Math.abs(Math.sin(Math.min(a, 1.5))) * foot * size, at[2]);
+    qy.setFromAxisAngle(Y, r.yaw);
+    if (a) { ax.set(r.dir[1], 0, -r.dir[0]); r.obj.quaternion.setFromAxisAngle(ax, a).multiply(qy); }   // (tipping toward dir)
+    else r.obj.quaternion.copy(qy);
+  };
   return {
     group,
     sync(pos, t, carry, his = 1) {
@@ -439,60 +470,91 @@ function pieceTable(THREE, { board, pieces, make }) {
         const first = last === null;
         last = pos;
         // what has left its place (gone, or the other side's piece stands there now: a capture in chess) is paired
-        // with a newcomer of its side, the same kind if there is one, which glides from where it was; the rest fade
-        const gone = [];
+        // with a newcomer of its side, the same kind if there is one, which goes from where it was; the rest fade
+        const gone = [], fresh = [];
         for (const r of [...recs.values()]) { const p = want.get(r.key); if (!p || p.side !== r.side) { gone.push(r); recs.delete(r.key); } }
         for (const p of list) {
           let r = recs.get(p.key);
           if (r) {
-            if (r.kind !== p.kind) { group.remove(r.obj); r.obj = make(p.kind, p.side, p.key); r.kind = p.kind; group.add(r.obj); }
+            if (r.kind !== p.kind) { group.remove(r.obj); r.obj = born(p, make(p.kind, p.side, p.key)); r.kind = p.kind; group.add(r.obj); }
             continue;
           }
           let j = first ? -1 : gone.findIndex(g => g.side === p.side && g.kind === p.kind);
           if (j < 0 && !first) j = gone.findIndex(g => g.side === p.side);
-          let from = null, obj = null;
+          let from = null, obj = null, yaw = null;
           if (j >= 0) {
             const g = gone.splice(j, 1)[0];
             from = g.at.slice();
-            if (g.kind === p.kind) obj = g.obj; else group.remove(g.obj);
+            if (g.kind === p.kind) { obj = g.obj; yaw = g.yaw; } else group.remove(g.obj);
           }
           if (!obj) { obj = make(p.kind, p.side, p.key); group.add(obj); }
-          obj.scale.setScalar(1);
-          const to = [p.x, p.y || 0, p.z], dist = from ? Math.hypot(to[0] - from[0], to[2] - from[2]) : 0;
+          born(p, obj);
+          const to = [p.x, (p.y || 0) * size, p.z], dist = from ? Math.hypot(to[0] - from[0], to[2] - from[2]) : 0;
           r = { key: p.key, kind: p.kind, side: p.side, obj, at: from || to, from: dist > .002 ? from : null, t0: t,
-                dur: 260 + dist * 1500, born: from || first ? 0 : t, out: 0 };
+                dur: 260 + dist * 1500, born: from || first ? 0 : t, out: 0, lift: 0, off: !!p.off, yaw: yaw ?? obj.rotation.y, dir: [0, 1] };
           recs.set(p.key, r);
+          if (r.from) fresh.push(r);
+        }
+        // the pieces that moved arrive first; what they took goes after them
+        const movers = fresh.filter(r => !r.off), arrive = Math.max(0, ...movers.map(r => r.dur));
+        for (const r of movers) r.lift = hop(want.get(r.key), pos);
+        for (const r of fresh) if (r.off) {
+          const m = movers.map(m => [m, Math.hypot(m.from[0] - r.from[0], m.from[2] - r.from[2])]), to = movers.map(m => { const p = want.get(m.key); return [p.x, p.z]; });
+          let k = 0, best = Infinity;
+          to.forEach(([x, z], i) => { const d = Math.hypot(x - r.from[0], z - r.from[2]); if (d < best) { best = d; k = i; } });
+          // knocked away from the piece that took it (from where it landed; in chess it lands on the very square, so from where it came)
+          r.dir = (movers.length && (unit(r.from[0] - to[k][0], r.from[2] - to[k][1]) || unit(r.from[0] - m[k][0].from[0], r.from[2] - m[k][0].from[2]))) || [0, 1];
+          r.lift = .04;
+          if (tall) { r.fallAt = t + arrive * .8; r.fallKind = 'take'; r.t0 = r.fallAt + TOPPLE + 280; r.rightAt = r.t0; r.rightDur = r.dur; }
+          else r.t0 = t + arrive * .85;
+        }
+        for (const r of recs.values()) {   // the end of the game: the loser's king goes over
+          const p = want.get(r.key);
+          if (p.fall && r.fallAt == null) { r.fallAt = first ? -1e9 : t + arrive + 250; r.fallKind = 'end'; r.dir = unit(...p.fall) || [0, 1]; }
+          else if (!p.fall && r.fallKind === 'end') r.fallAt = r.fallKind = null;
         }
         for (const g of gone) { g.out = t; fading.push(g); }
       }
       let held = [];
-      const put = new Map();
+      const put = new Map(), takes = new Set();
       if (carry) {
         let hand = [];
         for (let i = 0; i < carry.k; i++) {
           const s = carry.steps[i];
-          for (const key of [].concat(s.pick ?? [], s.take ?? [])) hand.push(key);
-          if (s.put) { hand.forEach((key, j) => put.set(key, s.to?.[j] || [s.at[0], j * .009, s.at[1]])); hand = []; }
+          for (const key of [].concat(s.pick ?? [])) hand.push(key);
+          for (const key of [].concat(s.take ?? [])) { hand.push(key); takes.add(key); }
+          if (s.put) { hand.forEach((key, j) => { const q = s.to?.[j] || [s.at[0], j * .009, s.at[1]]; put.set(key, [q[0], q[1] * size, q[2]]); }); hand = []; }
         }
         held = hand;
       }
       for (let i = fading.length - 1; i >= 0; i--) {
         const r = fading[i], s = 1 - (t - r.out) / 260;
-        if (s <= 0) { group.remove(r.obj); fading.splice(i, 1); } else r.obj.scale.setScalar(s);
+        if (s <= 0) { group.remove(r.obj); fading.splice(i, 1); } else r.obj.scale.setScalar(s * size);
       }
       for (const r of recs.values()) {
         const p = want.get(r.key), h = held.indexOf(r.key);
-        let at;
-        if (h >= 0 && carry.hand) at = [carry.hand[0], carry.hand[1] + h * .01, carry.hand[2]];
-        else if (put.has(r.key)) at = put.get(r.key);
+        let at, a = null;
+        if (h >= 0 && carry.hand) {
+          const inHand = [carry.hand[0], carry.hand[1] + h * .01 * size, carry.hand[2]];
+          if (tall && takes.has(r.key)) {   // his fingers tip it over where it stands, then he lifts it, righting it
+            r.takeAt ??= t; r.dir = [0, -1];
+            const e = t - r.takeAt;
+            if (e < TOPPLE + 120) { at = r.at; a = LIE * Math.min(1, e / TOPPLE) ** 2; }
+            else { at = inHand; a = LIE * (1 - ease(Math.min(1, (e - TOPPLE - 120) / 320))); }
+          } else at = inHand;
+        } else if (put.has(r.key)) { at = put.get(r.key); a = 0; }
         else if (r.from) {
-          const u = Math.min(1, (t - r.t0) / r.dur), e = ease(u), to = [p.x, p.y || 0, p.z];
-          at = r.from.map((v, i) => v + (to[i] - v) * e); at[1] += Math.sin(u * Math.PI) * .022;
-          if (u >= 1) r.from = null;
-        } else at = [p.x, p.y || 0, p.z];
-        r.at = at; r.obj.position.set(...at);
-        if (p.face !== undefined && h < 0) r.obj.rotation.y = p.face;
-        if (r.born) { const s = Math.min(1, .3 + (t - r.born) / 230); r.obj.scale.setScalar(s); if (s >= 1) r.born = 0; }
+          if (t < r.t0) at = r.from;   // (taken: waiting for the piece that took it)
+          else {
+            const u = Math.min(1, (t - r.t0) / r.dur), e = ease(u), to = [p.x, (p.y || 0) * size, p.z];
+            at = r.from.map((v, i) => v + (to[i] - v) * e); at[1] += Math.sin(u * Math.PI) * r.lift;
+            if (u >= 1) { r.from = null; if (r.fallKind === 'take') r.fallAt = r.rightAt = r.fallKind = null; }
+          }
+        } else at = [p.x, (p.y || 0) * size, p.z];
+        if (h < 0) r.takeAt = null;
+        if (p.face !== undefined && h < 0) r.yaw = p.face;
+        r.at = at; place(r, at, a ?? tilt(r, t));
+        if (r.born) { const s = Math.min(1, .3 + (t - r.born) / 230); r.obj.scale.setScalar(s * size); if (s >= 1) r.born = 0; }
       }
     },
   };
@@ -650,12 +712,13 @@ export const morris = {
     });
     return pieceTable(THREE, {
       board, make: (kind, side, key) => kit.pebble(side, [...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 9973),
+      hop: (p, pos) => pos.last?.from == null || (mmCount(pos.b, p.side) === 3 && !pos.hand[p.side]) ? .03 : .004,   // (placed, or flying: over the others)
       pieces(pos, his) {
         const out = [], at = (key, side, [x, z]) => out.push({ key, side, kind: 'stone', x, z });
         pos.b.forEach((v, i) => { if (v !== null) at('p' + i, v, mm3(i)); });
         for (const s of [0, 1]) {
           for (let j = 0; j < pos.hand[s]; j++) at(`r${s}-${j}`, s, mmReserve(s === his, j));
-          for (let j = 0, n = mmTakenBy(pos, s); j < n; j++) at(`c${s}-${j}`, 1 - s, mmTaken(s === his, j));
+          for (let j = 0, n = mmTakenBy(pos, s); j < n; j++) { at(`c${s}-${j}`, 1 - s, mmTaken(s === his, j)); out.at(-1).off = true; }
         }
         return out;
       },
@@ -827,12 +890,13 @@ export const draughts = {
     const kit = pieceKit(THREE);
     const board = chalkBoard(THREE, .5, DR_Z, chalkChequer);
     return pieceTable(THREE, {
-      board, make: (kind, side) => kit.disc(side, kind === 'king'),
+      board, make: (kind, side) => kit.disc(side, kind === 'king'), size: 1.08,
+      hop: (p, pos) => pos.last?.caps?.length ? .035 : .004,
       pieces(pos, his) {
         const out = [];
         for (const q of DR_DARK) { const v = pos.b[q]; if (v !== null) { const [x, z] = dr3(q, his); out.push({ key: 'q' + q, side: v & 1, kind: v & 2 ? 'king' : 'man', x, z }); } }
         for (const s of [0, 1]) for (let j = 0, n = 12 - drCount(pos.b, 1 - s); j < n; j++) {
-          const [x, z] = drPile(s === his, j); out.push({ key: `c${s}-${j}`, side: 1 - s, kind: 'man', x, z, y: (j % 6) * .0092 });
+          const [x, z] = drPile(s === his, j); out.push({ key: `c${s}-${j}`, side: 1 - s, kind: 'man', x, z, y: (j % 6) * .0092, off: true });
         }
         return out;
       },
@@ -997,6 +1061,7 @@ export const foxgeese = {
     });
     return pieceTable(THREE, {
       board, make: (kind, side, key) => kind === 'fox' ? kit.fox() : kit.goose([...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 3) % 997),
+      tall: true, foot: .012, hop: (p, pos) => p.kind === 'fox' && pos.last?.caps?.length ? .045 : .004,
       pieces(pos, his) {
         const out = [], up = his === 0 ? Math.PI : 0;   // geese face up the board (toward the fox's side)
         for (const q of FG_PTS) {
@@ -1005,7 +1070,7 @@ export const foxgeese = {
           const [x, z] = fg3(q, his);
           out.push({ key: 'g' + q, side: v, kind: v === 1 ? 'fox' : 'goose', x, z, face: v === 1 ? up + Math.PI : up });
         }
-        for (let j = 0, n = 13 - fgGeese(pos.b); j < n; j++) { const [x, z] = fgPile(his === 1, j); out.push({ key: 'c' + j, side: 0, kind: 'goose', x, z, face: his === 1 ? Math.PI / 2 : -Math.PI / 2 }); }
+        for (let j = 0, n = 13 - fgGeese(pos.b); j < n; j++) { const [x, z] = fgPile(his === 1, j); out.push({ key: 'c' + j, side: 0, kind: 'goose', x, z, face: his === 1 ? Math.PI / 2 : -Math.PI / 2, off: true }); }
         return out;
       },
     });
@@ -1528,18 +1593,21 @@ export const chess = {
   table(THREE) {
     const make = chessKit(THREE);
     return pieceTable(THREE, {
-      board: chalkBoard(THREE, .5, DR_Z, chalkChequer), make,
+      board: chalkBoard(THREE, .5, DR_Z, chalkChequer), make, tall: true, foot: .016,
+      hop: (p, pos) => p.kind === 'knight' || (p.kind === 'rook' && pos.last?.castle) ? .05 : .004,
       pieces(pos, his) {
-        const out = [];
+        const out = [], mated = pos.last && chess.over(pos)?.why === 'checkmate' ? pos.turn : -1;
         for (let q = 0; q < 64; q++) {
           const v = pos.b[q];
           if (!v) continue;
           const s = v >> 3, [x, z] = dr3(q, his);
-          out.push({ key: 'q' + q, side: s, kind: CH_NAMES[v & 7], x, z, face: s === his ? Math.PI / 2 : -Math.PI / 2 });   // (knights look across the board)
+          const p = { key: 'q' + q, side: s, kind: CH_NAMES[v & 7], x, z, face: s === his ? Math.PI / 2 : -Math.PI / 2 };   // (knights look across the board)
+          if (s === mated && (v & 7) === 6) { const [mx, mz] = dr3(pos.last.to, his); p.fall = [x - mx, z - mz]; }   // (away from the piece that mated it)
+          out.push(p);
         }
         for (const s of [0, 1]) pos.taken[s].forEach((t, j) => {
           const [x, z] = chPile(s === his, j);
-          out.push({ key: `c${s}-${j}`, side: 1 - s, kind: CH_NAMES[t], x, z, face: 0 });
+          out.push({ key: `c${s}-${j}`, side: 1 - s, kind: CH_NAMES[t], x, z, face: 0, off: true });
         });
         return out;
       },
@@ -1629,6 +1697,386 @@ function chessKit(THREE) {
     for (const [geo, x = 0, y = 0, z = 0, yaw = 0] of PARTS[kind] || PARTS.pawn) {
       const m = new THREE.Mesh(geo, mats[side]); m.position.set(x, y, z); m.rotation.y = yaw; m.castShadow = true; g.add(m);
     }
+    return g;
+  };
+}
+
+// ------------------------------------------------------------------ hnefatafl (11 by 11; the king escapes to a corner)
+// Squares r * 11 + c: row 0 is the far row as the board lies (rank 11), column 0 the a-file. Side 0 = the attackers
+// (24, round the edges; they move first), side 1 = the defenders (12) and their king, on the throne in the middle.
+// A square holds 0 (empty), 1 (an attacker), 2 (a defender) or 3 (the king). Every piece moves like a rook in chess.
+// Only the king may stop on the throne or a corner; any piece may pass over the empty throne.
+// A piece is taken when the mover closes it in between two of his own along a row or column (the king helps his
+// side take), or between one of his own and a corner, or the empty throne. Moving in between two is safe.
+// The king is taken when attackers close him in on all four sides, or on three and the empty throne; on the board's
+// edge he can't be. He wins on reaching a corner. A side left without a move loses.
+const TF_THRONE = 60, TF_CORNERS = [0, 10, 110, 120];
+const tfOn = (r, c) => r >= 0 && r < 11 && c >= 0 && c < 11;
+const TF_ADJ = [], TF_FAR = [], TF_RAY = [];   // per square, per direction (up, down, left, right): the next square, the one after, the whole line
+for (let q = 0; q < 121; q++) {
+  const r = Math.floor(q / 11), c = q % 11, dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  TF_ADJ.push(dirs.map(([dr, dc]) => tfOn(r + dr, c + dc) ? q + dr * 11 + dc : -1));
+  TF_FAR.push(dirs.map(([dr, dc]) => tfOn(r + 2 * dr, c + 2 * dc) ? q + 2 * (dr * 11 + dc) : -1));
+  TF_RAY.push(dirs.map(([dr, dc]) => { const out = []; for (let k = 1; tfOn(r + k * dr, c + k * dc); k++) out.push(q + k * (dr * 11 + dc)); return out; }));
+}
+const tfCorner = q => q === 0 || q === 10 || q === 110 || q === 120;
+const tfSide = v => v === 1 ? 0 : 1;
+const tfSq = q => 'abcdefghijk'[q % 11] + (11 - Math.floor(q / 11));
+const tfKey = (b, turn) => turn + b.join('');
+const tfCount = b => { const n = [0, 0]; for (const v of b) if (v === 1) n[0]++; else if (v === 2) n[1]++; return n; };
+const tfCornerDist = q => { const r = Math.floor(q / 11), c = q % 11; return Math.min(r, 10 - r) + Math.min(c, 10 - c); };
+const TF_GUARD = [2, 12, 22, 8, 20, 32, 88, 100, 112, 98, 108, 118];   // the three squares across each corner's way in
+const TF_BY_CORNER = [1, 11, 9, 21, 99, 111, 109, 119];                 // right beside a corner: an attacker there is easily taken
+// what closes a piece of side `victim` in from square f: a piece of the other side, a corner, or the throne standing empty
+const tfHostile = (b, f, victim) => b[f] ? tfSide(b[f]) !== victim : tfCorner(f) || f === TF_THRONE;
+function tfKingTaken(b, k) {
+  for (const n of TF_ADJ[k]) if (n < 0 || !(b[n] === 1 || (n === TF_THRONE && !b[n]))) return false;   // (the edge: never)
+  return true;
+}
+// how close the attackers are round the king: how many of his four sides are shut (an attacker, or the empty throne); -1 on the edge
+function tfNear(b, k) {
+  let n = 0;
+  for (const x of TF_ADJ[k]) { if (x < 0) return -1; if (b[x] === 1 || (x === TF_THRONE && !b[x])) n++; }
+  return n;
+}
+// the king's roads: [corners he could reach this move, roads to a corner he could open this move (by reaching an edge
+// square with the way along it clear), and sure ones: edge squares he could reach from which the attackers couldn't
+// shut him out next move (both ways open, or the one way with no square an attacker can reach: right by a corner).
+// `sure` is looked for only when asked (it costs a little).
+function tfRoads(b, k, sure = false) {
+  let one = 0, two = 0, safe = 0;
+  for (let d = 0; d < 4; d++) {
+    const ray = TF_RAY[k][d];
+    if (!ray.length || ray.some(x => b[x])) continue;
+    const e = ray[ray.length - 1];
+    if (tfCorner(e)) { one++; continue; }
+    let open = 0, road = null;
+    for (const dd of d < 2 ? [2, 3] : [0, 1]) if (!TF_RAY[e][dd].some(x => b[x])) { open++; road = TF_RAY[e][dd]; }
+    two += open;
+    if (sure && (open === 2 || (open === 1 && !tfReach(b, road.slice(0, -1))))) safe++;
+  }
+  return [one, two, safe];
+}
+// can an attacker step onto any of these squares this move?
+function tfReach(b, squares) {
+  for (const x of squares) for (let d = 0; d < 4; d++) for (const y of TF_RAY[x][d]) { if (!b[y]) continue; if (b[y] === 1) return true; break; }
+  return false;
+}
+// The engine's own board: moves as numbers (from | to << 7), made and unmade in place
+const tfState = p => ({ b: Int8Array.from(p.b), turn: p.turn, king: p.king, cnt: tfCount(p.b), dead: !!p.dead, stack: [] });
+function tfMake(S, m) {
+  const from = m & 127, to = m >> 7, b = S.b, v = b[from], s = tfSide(v), caps = [];
+  b[to] = v; b[from] = 0;
+  if (v === 3) S.king = to;
+  for (let d = 0; d < 4; d++) {
+    const n = TF_ADJ[to][d], w = n < 0 ? 0 : b[n];
+    if (!w || w === 3 || tfSide(w) === s) continue;
+    const f = TF_FAR[to][d];
+    if (f >= 0 && tfHostile(b, f, 1 - s)) { caps.push(n); b[n] = 0; S.cnt[1 - s]--; }
+  }
+  const dead = S.dead;
+  if (s === 0 && !dead && TF_ADJ[to].includes(S.king) && tfKingTaken(b, S.king)) S.dead = true;
+  S.stack.push([m, v, caps, dead]); S.turn = 1 - S.turn;
+  return caps;
+}
+function tfUnmake(S) {
+  const [m, v, caps, dead] = S.stack.pop(), from = m & 127, to = m >> 7, s = tfSide(v);
+  S.b[from] = v; S.b[to] = 0;
+  if (v === 3) S.king = from;
+  for (const n of caps) S.b[n] = s === 0 ? 2 : 1;
+  S.cnt[1 - s] += caps.length; S.dead = dead; S.turn = 1 - S.turn;
+}
+function tfGen(S, out) {
+  const b = S.b, s = S.turn;
+  for (let q = 0; q < 121; q++) {
+    const v = b[q];
+    if (!v || tfSide(v) !== s) continue;
+    for (let d = 0; d < 4; d++) for (const x of TF_RAY[q][d]) {
+      if (b[x]) break;
+      if (v !== 3 && (x === TF_THRONE || tfCorner(x))) continue;   // (passing over the throne; a corner ends the line anyway)
+      out.push(q | x << 7);
+    }
+  }
+  return out;
+}
+const tfLegal = memo(p => tfGen(tfState(p), []).map(m => ({ from: m & 127, to: m >> 7 })));
+const tfCanTake = p => {   // the attackers to move could capture the king
+  const S = tfState(p);
+  return tfGen(S, []).some(m => { if (!TF_ADJ[S.king].includes(m >> 7)) return false; tfMake(S, m); const d = S.dead; tfUnmake(S); return d; });
+};
+// ---- how good a position looks, for the side to move, in hundredths of an attacker: a defender is worth more
+// (there are half as many); the king's roads to the corners (a fork, two at once, wins), the room he has, how near
+// the nearest corner; attackers closing in on him, or barring the corners' ways in
+function tfEval(S) {
+  const b = S.b, k = S.king, [one, two, sure] = tfRoads(b, k, S.turn === 1), near = tfNear(b, k);
+  if (S.turn === 1 && one) return 9000;   // he walks out next move
+  if (S.turn === 1 && sure) return 7000;  // he steps to an edge square they can't shut him out of
+  if (S.turn === 0 && near === 3) {       // the attackers to move: can one close the last side?
+    const gap = TF_ADJ[k].find(x => !(b[x] === 1 || (x === TF_THRONE && !b[x])));
+    if (!b[gap] && gap !== TF_THRONE && TF_RAY[gap].some(ray => { for (const x of ray) if (b[x]) return b[x] === 1; return false; })) return 9000;
+  }
+  if (S.turn === 0 && one === 1 && !tfCanBlock(b, k)) return -8000;   // a road no attacker can reach in time
+  let v = S.cnt[1] * 170 - S.cnt[0] * 100 + two * 95 - tfCornerDist(k) * 8 + (S.turn === 0 ? (one >= 2 ? 6000 : one * 300) : 0);
+  v += near < 0 ? 30 : -near * near * 40;
+  for (let d = 0; d < 4; d++) for (const x of TF_RAY[k][d]) { if (b[x]) break; v += 4; }
+  for (const q of TF_GUARD) if (b[q] === 1) v -= 45;
+  for (const q of TF_BY_CORNER) if (b[q] === 1) v += 16;
+  return S.turn === 1 ? v : -v;
+}
+// the king has one open road to a corner: can an attacker step onto it this move? (not onto the corner itself)
+function tfCanBlock(b, k) {
+  for (let d = 0; d < 4; d++) {
+    const ray = TF_RAY[k][d];
+    if (ray.length && tfCorner(ray[ray.length - 1]) && !ray.some(x => b[x])) return tfReach(b, ray.slice(0, -1));
+  }
+  return false;
+}
+// ---- his look-ahead (as in chess): negamax with alpha-beta, a pass deeper each time while there's time; moves
+// tried best-first: the king to a corner, a take, the king's moves, closing on the king, a move that cut off a line before
+const TF_WIN = 1e5, TF_BUDGET = 120;
+function tfSearch(S, depth, budget, margin = 220) {
+  const t0 = clock(), killers = [];
+  let nodes = 0, out = false;
+  const tick = () => { if (!(++nodes & 511) && clock() - t0 > budget) out = true; return out; };
+  const order = (ms, ply) => {
+    const b = S.b, s = S.turn, kl = killers[ply];
+    const sc = ms.map(m => {
+      const from = m & 127, to = m >> 7;
+      let v = m === kl ? 400 : 0;
+      if (b[from] === 3) v += tfCorner(to) ? 5000 : 60;
+      for (let d = 0; d < 4; d++) {
+        const n = TF_ADJ[to][d], f = TF_FAR[to][d];
+        if (n >= 0 && b[n] && b[n] !== 3 && tfSide(b[n]) !== s && f >= 0 && f !== from && tfHostile(b, f, 1 - s)) v += 1000;
+      }
+      if (s === 0 && TF_ADJ[to].includes(S.king)) v += 200;
+      return v;
+    });
+    return ms.map((_, i) => i).sort((x, y) => sc[y] - sc[x]).map(i => ms[i]);
+  };
+  const nega = (d, a, b, ply) => {
+    if (S.dead || tfCorner(S.king)) return ply - TF_WIN;   // (the side to move has just lost)
+    if (d <= 0 || tick()) return tfEval(S);
+    const ms = tfGen(S, []);
+    if (!ms.length) return ply - TF_WIN;
+    let best = -Infinity;
+    for (const m of order(ms, ply)) {
+      tfMake(S, m);
+      const v = -nega(d - 1, -b, -a, ply + 1);
+      tfUnmake(S);
+      if (v > best) best = v;
+      if (v > a) a = v;
+      if (a >= b) { killers[ply] = m; break; }
+    }
+    return best;
+  };
+  let scored = order(tfGen(S, []), 0).map(m => [m, 0]);
+  if (scored.length < 2) return { scored, depth: 0, nodes };
+  let reached = 0;
+  for (let d = 1; d <= depth; d++) {
+    const next = [];
+    let best = -Infinity;
+    for (const [m] of scored) {
+      if (out && d > 1) break;
+      tfMake(S, m);
+      const v = -nega(d - 1, -Infinity, -(best - margin), 1);
+      tfUnmake(S);
+      next.push([m, v]); if (v > best) best = v;
+    }
+    if (out && d > 1) break;
+    scored = next.sort((x, y) => y[1] - x[1]); reached = d;
+    if (Math.abs(best) > TF_WIN - 500) break;
+  }
+  return { scored, depth: reached, nodes, ms: clock() - t0 };
+}
+const TF_Q = .042, TF_Z = .02;
+const tf3 = q => [(q % 11 - 5) * TF_Q, (Math.floor(q / 11) - 5) * TF_Q + TF_Z];
+const tfPile = (me, j) => me ? [-.27 - (j % 3) * .03, -.17 + Math.floor(j / 3) * .032] : [.27 + (j % 3) * .03, .21 - Math.floor(j / 3) * .032];
+const TF_WHAT = ['', 'attacker', 'defender', 'king'];
+
+export const hnefatafl = {
+  id: 'hnefatafl', name: 'Hnefatafl', marks: ['attackers', 'defenders'],
+  rules: {
+    goal: 'The defenders win by getting their king to a corner square. The attackers win by capturing the king.',
+    how: ['A coin decides who plays the attackers (24 pieces round the edges); the attackers move first. The other side has the king, on the throne in the middle, and 12 defenders.',
+          'Every piece, the king too, moves in a straight line along a row or column, as far as it likes, but never jumps.',
+          'Only the king may stop on the throne or a corner square. Any piece may pass over the empty throne.',
+          'Take an enemy piece by closing it in between two of yours along a row or column. A corner, or the empty throne, counts as one of yours. The king helps his side take. Moving in between two enemies is safe.',
+          'The king is captured when attackers close him in on all four sides, or on three and the empty throne. On the board\'s edge he can\'t be captured.',
+          'A side with no move left loses. The same position three times, or a very long game, is a draw.'],
+    tip: 'Attackers: guard the squares round the corners before chasing the king. Defenders: open two roads at once; they can only block one.',
+  },
+  start() {
+    const b = Array(121).fill(0);
+    for (const [r, c] of [[0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 5]]) for (const [y, x] of [[r, c], [10 - r, c], [c, r], [c, 10 - r]]) b[y * 11 + x] = 1;
+    for (const [r, c] of [[3, 5], [4, 4], [4, 5], [4, 6], [5, 3], [5, 4], [5, 6], [5, 7], [6, 4], [6, 5], [6, 6], [7, 5]]) b[r * 11 + c] = 2;
+    b[TF_THRONE] = 3;
+    return { b, turn: 0, n: 0, king: TF_THRONE, dead: false, taken: [0, 0], last: null, hist: [tfKey(b, 0)] };
+  },
+  legal(pos) { return this.over(pos) ? [] : tfLegal(pos); },
+  play(pos, m) {
+    const S = tfState(pos), s = pos.turn, caps = tfMake(S, m.from | m.to << 7), b = Array.from(S.b), taken = pos.taken.slice();
+    taken[s] += caps.length;
+    const key = tfKey(b, S.turn);
+    return { b, turn: S.turn, n: pos.n + 1, king: S.king, dead: S.dead, taken, last: { from: m.from, to: m.to, caps, side: s, piece: pos.b[m.from] },
+             hist: caps.length ? [key] : [...pos.hist, key] };
+  },
+  over(pos) {
+    if (tfCorner(pos.king)) return { winner: 1, why: 'the king escaped to a corner' };
+    if (pos.dead) return { winner: 0, why: 'the king was captured' };
+    if (!tfLegal(pos).length) return { winner: 1 - pos.turn, why: `the ${pos.turn ? 'defenders' : 'attackers'} had no move left` };
+    const key = pos.hist[pos.hist.length - 1];
+    if (pos.hist.filter(h => h === key).length >= 3) return { winner: null, why: 'the same position three times' };
+    if (pos.n >= 300) return { winner: null, why: 'a very long game' };
+    return null;
+  },
+  // He looks 3 moves ahead (2 when worn out), as far as a moment's thought allows. Early on he varies among
+  // moves about as good as each other; now and then (more when tired or low) he goes with one that only looks
+  // fine, never one that loses outright, and never past a king's road to a corner he can see.
+  think(pos, strength, rng = Math.random) {
+    const { scored, depth } = tfSearch(tfState(pos), strength < .45 ? 2 : 3, TF_BUDGET);
+    const obj = m => ({ from: m & 127, to: m >> 7 });
+    for (const s of scored) {   // back to a position seen before: going round in circles; the third time, it's a draw
+      if (Math.abs(s[1]) > 5000) continue;
+      const key = tfKey(this.play(pos, obj(s[0])).b, 1 - pos.turn), seen = pos.hist.filter(h => h === key).length;
+      if (seen >= 2) s[1] = 0; else if (seen) s[1] -= 40;
+    }
+    scored.sort((x, y) => y[1] - x[1]);
+    if (scored.length === 1) return { move: obj(scored[0][0]), slip: false, ms: 900 + rng() * 700 };
+    const best = scored[0][1], top = scored.filter(s => s[1] >= best - (pos.n < 8 ? 15 : 6));
+    let pick = top[Math.floor(rng() * top.length)];
+    if (best < 5000 && rng() > .45 + .55 * strength) {
+      const near = scored.filter(s => s[1] < best - 6 && s[1] >= best - (30 + 150 * (1 - strength)) && s[1] > -5000);
+      if (near.length) pick = near[Math.floor(rng() * Math.min(3, near.length))];
+    }
+    const ms = pos.n < 6 ? 1200 + rng() * 1300 : 1600 + Math.min(scored.length, 40) * 40 + rng() * 2200;
+    return { move: obj(pick[0]), slip: pick[1] < best - 6, ms, depth };
+  },
+  moment(before, m, after) {
+    const end = this.over(after);
+    if (end) return end.winner === null ? 'draw' : 'win';
+    const s = before.turn, caps = after.last.caps.length, [had] = tfRoads(before.b, before.king), [has] = tfRoads(after.b, after.king);
+    if (s === 1 ? had > 0 : tfCanTake(before)) return 'missed_win';
+    if (caps >= 2) return 'multi';
+    if (s === 1) { if (has >= 2) return 'two_roads'; if (has) return 'road'; }
+    else {
+      if (has && had < 2) return 'missed_block';   // (two roads at once can't both be shut: no blame)
+      if (had && !has) return 'block';
+      if (tfNear(after.b, after.king) === 3 && tfNear(before.b, before.king) < 3) return 'hemmed';
+    }
+    return caps ? 'capture' : '';
+  },
+  describe(pos, his) {
+    const n = tfCount(pos.b), k = pos.king, [one] = tfRoads(pos.b, k), near = tfNear(pos.b, k);
+    const sides = ['the attackers', 'the defenders and their king'];
+    let out = `You play ${sides[his]}; the visitor plays ${sides[1 - his]}. Attackers left: ${n[0]} of 24. Defenders left: ${n[1]} of 12, besides the king. `
+      + `The king is on ${tfSq(k)}${k === TF_THRONE ? ' (the throne)' : ''}, ${tfCornerDist(k)} squares from the nearest corner`
+      + (near < 0 ? ', on the board\'s edge, where he can\'t be captured.' : `, shut in on ${near} of his four sides (all four captures him).`);
+    if (one) out += ` The king has a clear road to ${one > 1 ? 'two corners' : 'a corner'}.`;
+    if (pos.last) {
+      const L = pos.last;
+      out += ` Last move: ${L.side === his ? 'your' : 'their'} ${TF_WHAT[L.piece]} from ${tfSq(L.from)} to ${tfSq(L.to)}`
+        + (L.caps.length ? `, taking ${L.caps.length === 1 ? 'one' : L.caps.length} of ${L.side === his ? 'theirs' : 'yours'}.` : '.');
+    }
+    return out;
+  },
+  clicks: m => [m.from, m.to],
+  hint(pos, sel) {
+    if (sel.length) return 'Now where it goes: straight along its row or column.';
+    return pos.turn === 1 ? 'Your move: pick a defender, or the king.' : 'Your move: pick an attacker.';
+  },
+  steps(m, before, his) {
+    const s = before.turn, me = s === his, caps = this.play(before, m).last.caps;
+    const out = [{ at: tf3(m.from), pick: 'q' + m.from }, { at: tf3(m.to), put: true }];
+    if (caps.length) {   // what he took comes off after, to his heap on his right
+      const j0 = before.taken[s];
+      for (const c of caps) out.push({ at: tf3(c), take: 'q' + c });
+      const pile = caps.map((_, j) => { const [x, z] = tfPile(me, j0 + j); return [x, 0, z]; });
+      out.push({ at: [pile[0][0], pile[0][2]], put: true, to: pile });
+    }
+    return out;
+  },
+  cell: m => tf3(m.to),
+  panel: {
+    layout: (w, h) => { const s = Math.min(w, h) * .88, c = s / 11; return { x0: (w - s) / 2, y0: (h - s) / 2, c, r: c * .34 }; },
+    xy: (q, L) => [L.x0 + (q % 11 + .5) * L.c, L.y0 + (Math.floor(q / 11) + .5) * L.c],
+    spot(x, y, w, h) { const L = this.layout(w, h), c = Math.floor((x - L.x0) / L.c), r = Math.floor((y - L.y0) / L.c); return tfOn(r, c) ? r * 11 + c : null; },
+    pieces(pos, L) {
+      const out = [];
+      pos.b.forEach((v, q) => { if (v) { const [x, y] = this.xy(q, L); out.push({ id: q, side: tfSide(v), x, y, hollow: v !== 1, crown: v === 3, alpha: v === 3 && pos.dead ? .5 : 1 }); } });
+      return out;
+    },
+    motion: (m, prev) => ({ to: m.to, from: m.from, via: [], gone: prev ? hnefatafl.play(prev, m).last.caps : [] }),
+    pick(x, y, w, h, pos, ui) { return clickPick(hnefatafl, pos, ui.sel || [], this.spot(x, y, w, h)); },
+    draw(ctx, w, h, pos, ui) {
+      drawBoard(hnefatafl, ctx, w, h, pos, ui, (c, L) => {
+        for (const q of [...TF_CORNERS, TF_THRONE]) {   // the corners and the throne, washed and hatched
+          const x0 = L.x0 + (q % 11) * L.c, y0 = L.y0 + Math.floor(q / 11) * L.c;
+          c.fillStyle = 'rgba(122,92,48,.22)'; c.fillRect(x0, y0, L.c, L.c);
+          for (let k = 1; k <= 3; k++) inkLine(c, x0 + L.c * k / 4, y0 + 2, x0 + 2, y0 + L.c * k / 4, q * 7 + k, 1, INK.faint);
+        }
+        for (let i = 0; i <= 11; i++) {
+          const edge = i === 0 || i === 11, wd = edge ? 2.6 : 1.2, col = edge ? INK.grid : 'rgba(59,42,26,.5)';
+          inkLine(c, L.x0 + i * L.c, L.y0, L.x0 + i * L.c, L.y0 + 11 * L.c, 501 + i, wd, col);
+          inkLine(c, L.x0, L.y0 + i * L.c, L.x0 + 11 * L.c, L.y0 + i * L.c, 531 + i, wd, col);
+        }
+      });
+      // what each side has taken, along their own edge (his at the top)
+      const L = this.layout(w, h), his = ui.his ?? 1;
+      for (const s of [0, 1]) for (let j = 0; j < pos.taken[s]; j++) {
+        const y = s === his ? L.y0 * .5 : h - L.y0 * .5;
+        inkStone(ctx, L.x0 + L.r + j * L.r * 1.3, y, L.r * .55, ui.colors[1 - s], 400 + s * 40 + j, { hollow: s === 0, alpha: .75 });
+      }
+    },
+  },
+  table(THREE) {
+    const board = chalkBoard(THREE, .5, TF_Z, ({ line, ctx, P, k, r }) => {
+      const s = 5.5 * TF_Q;
+      for (let i = 0; i <= 11; i++) {
+        const e = -s + i * TF_Q, w = i % 11 ? .0032 : .0055;
+        line(e, -s + TF_Z, e, s + TF_Z, w); line(-s, e + TF_Z, s, e + TF_Z, w);
+      }
+      for (const q of [...TF_CORNERS, TF_THRONE]) {   // hatched, like the dark squares in chess
+        const [x, z] = tf3(q), h = TF_Q / 2 - .004;
+        for (let i = -2; i <= 2; i++) {
+          const o = i * h * 2 / 3, [a, b] = P(x - h + Math.max(0, o), z - h + Math.max(0, -o)), [c, d] = P(x + h - Math.max(0, -o), z + h - Math.max(0, o));
+          ctx.strokeStyle = `rgba(236,232,220,${.2 + r() * .1})`; ctx.lineWidth = .0028 * k;
+          ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+        }
+      }
+    });
+    return pieceTable(THREE, {
+      board, make: taflKit(THREE), tall: true, foot: .0125,
+      pieces(pos, his) {
+        const out = [];
+        pos.b.forEach((v, q) => {
+          if (!v) return;
+          const [x, z] = tf3(q), p = { key: 'q' + q, side: tfSide(v), kind: TF_WHAT[v], x, z };
+          if (v === 3 && pos.dead) { const [mx, mz] = tf3(pos.last.to); p.fall = [x - mx, z - mz]; }   // (away from the attacker that shut him in)
+          out.push(p);
+        });
+        for (const s of [0, 1]) for (let j = 0; j < pos.taken[s]; j++) {
+          const [x, z] = tfPile(s === his, j);
+          out.push({ key: `c${s}-${j}`, side: 1 - s, kind: s ? 'attacker' : 'defender', x, z, off: true });
+        }
+        return out;
+      },
+    });
+  },
+};
+// ---- the pieces on the stone: plain turned men, dark walnut (attackers) and pale birch (defenders); the king
+// taller, with a ring of four small knobs round a ball on top
+function taflKit(THREE) {
+  const mats = [new THREE.MeshStandardMaterial({ color: 0x3b2a20, roughness: .45 }), new THREE.MeshStandardMaterial({ color: 0xdccca6, roughness: .55 })];
+  const lathe = pts => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 18);
+  const man = lathe([[0, 0], [.0125, 0], [.0127, .0025], [.0104, .0045], [.0084, .012], [.0092, .0165], [.0078, .0215], [.0045, .0252], [0, .0262]]);
+  const king = lathe([[0, 0], [.014, 0], [.0142, .003], [.0115, .005], [.0088, .017], [.0116, .0188], [.0116, .021], [.0084, .022], [.0094, .032], [.0108, .0355], [.0086, .0385], [0, .0395]]);
+  const ball = new THREE.SphereGeometry(.0042, 12, 8), knob = new THREE.SphereGeometry(.0022, 8, 6);
+  return kind => {
+    const g = new THREE.Group(), mat = mats[kind === 'attacker' ? 0 : 1];
+    const add = (geo, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; g.add(m); };
+    if (kind !== 'king') { add(man); return g; }
+    add(king); add(ball, 0, .042, 0);
+    for (let k = 0; k < 4; k++) add(knob, Math.cos(k * Math.PI / 2) * .0098, .0372, Math.sin(k * Math.PI / 2) * .0098);
     return g;
   };
 }
@@ -1847,4 +2295,4 @@ function taliBone(ctx, x, y, s, face, color, seed) {
   ctx.restore();
 }
 
-export const GAMES = { tictactoe, morris, draughts, chess, foxgeese, tali };
+export const GAMES = { tictactoe, morris, draughts, chess, hnefatafl, foxgeese, tali };

@@ -670,6 +670,15 @@ assert games.world_says_no({**_awake, "creatures": {"current": [{"start": (_now 
                                                                 "end": (_now + __import__("datetime").timedelta(minutes=40)).isoformat()}]}}) == "being"
 assert games.world_says_no({**_awake, "needs": {"rest": 5}}) == "spent"
 assert .25 <= games.strength({**_awake, "needs": {"rest": 0}, "plan": {"mood": "sleepy"}}, "tictactoe") < games.strength(_awake, "tictactoe") <= .97
+# he learns from games: a loss teaches twice a win, at most +.08; a named visitor who keeps beating him gets a little more care (<= +.03)
+assert abs(games.practice({"played": 4, "won": 2, "lost": 2}) - .024) < 1e-9 and games.practice({"played": 90, "lost": 60}) == .08
+_row = {"played": 6, "lost": 4, "people": {"ada": {"name": "Ada", "won": 1, "lost": 3, "drew": 0, "left": 0}}}
+assert games.care(_row, "ada") == games.care(_row, "ADA") == .0225 and games.care(_row, "Bo") == 0 and games.care({"people": {"x": {"lost": 9}}}, "x") == .03
+assert games.care({"people": {"ada": {"lost": 1}}}, "Ada") == 0                     # (once is luck)
+assert games.strength(_awake, "chess", {"chess": _row}, "Ada") > games.strength(_awake, "chess", {"chess": _row}, "Bo") > games.strength(_awake, "chess")
+assert games.strength({**_awake, "needs": {"rest": 30}}, "chess", {"chess": _row}, "Ada") < games.strength(_awake, "chess")   # (rest outweighs it)
+assert "you won 1, they won 3" in games.record_text(_row, "chess", "Ada") and "nobody called Bo" in games.record_text(_row, "chess", "Bo")
+assert games.record_text(_row, "chess", "") == ""
 _said, _recorded = [], []
 def _speak(system, prompt, tokens, json_mode):
     _said.append((prompt.split("\n")[0], json_mode))
@@ -753,6 +762,7 @@ for _g, _good, _bad in (("morris", [{"to": 3}, {"from": 3, "to": 4, "take": 9}],
                         ("draughts", [{"from": 41, "path": [32], "caps": []}], [{"from": 41, "path": [], "caps": []}, {"from": 64, "path": [1], "caps": []}]),
                         ("chess", [{"from": 52, "to": 36}, {"from": 12, "to": 4, "promo": "n"}],
                          [{"from": 52, "to": 52}, {"from": 52, "to": 64}, {"from": 12, "to": 4, "promo": "k"}, {"from": 1, "to": 2, "x": 1}]),
+                        ("hnefatafl", [{"from": 3, "to": 25}], [{"from": 3, "to": 121}, {"from": 3, "to": 3}, {"from": 3, "to": 25, "caps": []}]),
                         ("foxgeese", [{"from": 17, "path": [31, 45], "caps": [24, 38]}], [{"from": 17, "path": [49], "caps": []}]),
                         ("tali", [{"a": "throw"}, {"a": "stop"}], [{"a": "roll"}, {"a": "throw", "r": [6, 6, 6, 6]}])):
     assert all(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _good), _g
@@ -763,7 +773,7 @@ assert f"export const GAMES = {{ {', '.join(games.GAMES)} }};" in _js           
 for _g, _keys in games.GAME_MOMENTS.items():
     assert set(_keys) <= set(games.MOMENTS) | {"mill", "three", "missed_mill", "capture", "multi", "crown", "open", "cornered",
                                                 "venus", "dog", "dog_big", "bank", "big", "check", "queen", "hang",
-                                                "castle", "promote", "missed_mate"}, _g
+                                                "castle", "promote", "missed_mate", "road", "two_roads", "hemmed"}, _g
 assert "TALI_FACES = [1, 3, 4, 6], TALI_WEIGHTS = [1, 4, 4, 1], TALI_GOAL = 100" in _js and games.TALI_GOAL == 100
 assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")

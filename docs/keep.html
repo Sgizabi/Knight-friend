@@ -2563,7 +2563,7 @@ const G = {
   seatedSent: false, playingSince: 0, viewOn: false, flyIn: false, offset: 0, board3d: null, heardAsk: '',
   sel: [], awaiting: null,
 };
-const GAME_LOOK = new THREE.Vector3(GAME_X, 1.0, 3.7), GAME_EYE = new THREE.Vector3(GAME_X + .6, 1.62, 6.5);   // (a visitor standing on the road)
+const GAME_LOOK = new THREE.Vector3(GAME_X, .84, 3.78), GAME_EYE = new THREE.Vector3(GAME_X + .34, 1.44, 5.2);   // (a visitor leaning on the wall from the road, over the stone)
 const GAME_SEAT_AT = new THREE.Vector3(GAME_X, 0, GAME_Z);
 const loadGames = () => G.loading ??= import(`${ASSETS || './'}games.js?v=${Date.now()}`)
   .then(m => (G.mod = m)).catch(err => { G.loading = null; console.warn('games.js', err); });
@@ -2641,7 +2641,8 @@ function gameMove(move, who) {
   const end = G.game.over(after), his = gSide('rooken');
   const n = G.moves.length;
   G.moves.push(move); G.pendingAt = performance.now();
-  gameSend({ kind: 'move', n, move, side: who, moment: G.game.moment(before, move, after), board: G.game.describe(after, his),
+  gameSend({ kind: 'move', n, move, side: who, moment: G.game.moment(before, move, after),
+             board: G.game.describe(after, his) + (end?.why ? ` The game is over: ${end.why}.` : ''),   // (how it ended, for his last line)
              end: end ? (end.winner === null ? 'draw' : gWho(end.winner)) : null });
 }
 
@@ -2663,7 +2664,7 @@ function gameReachPlan(i, t) {
   steps.forEach((s, j) => {
     const p = [s.at[0], GAME_TOP + .045, D + s.at[1]], dur = .3 + far(prev, p) * 1.1;
     legs.push({ a: prev, b: p, t0: tt, dur, lift: j ? .05 : .1 }); tt += dur;
-    const dwell = s.shake ? .9 : .16;
+    const dwell = s.shake ? .9 : s.take ? .48 : .16;   // (a piece he takes he tips over first: pieceTable)
     if (!s.shake) touch.push(tt);
     legs.push({ a: p, b: p, t0: tt, dur: dwell, press: true, shake: s.shake }); tt += dwell;
     if (s.shake) touch.push(tt);

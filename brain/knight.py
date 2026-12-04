@@ -1839,13 +1839,20 @@ class Knight:
         self.memory["questions_waiting"] = waiting[3:][-6:]   # the rest, for another wake-up
         self.read_answers(by_kind["answer"])
 
-        played = [g for g in (visits.games.parse_item(e["item"]) for e in by_kind["game"]) if g]
+        played = [dict(g, time=e["time"]) for e in by_kind["game"] if (g := visits.games.parse_item(e["item"]))]
         if played:                                       # games at the stone: kept as a tally, his to look back on
             tally = self.memory.setdefault("games", {})
             for g in played:
                 row = tally.setdefault(g["game"], {"played": 0, "won": 0, "lost": 0, "drew": 0, "left": 0})
                 row["played"] += 1
                 row[g["result"]] = row.get(g["result"], 0) + 1
+                if g["name"]:                            # and by name (his side: won = he won), the 50 latest names a game
+                    people = row.setdefault("people", {})
+                    rec = people.setdefault(g["name"].lower(), {"name": g["name"], "won": 0, "lost": 0, "drew": 0, "left": 0})
+                    rec[g["result"]] = rec.get(g["result"], 0) + 1
+                    rec["last"] = g["time"]
+                    if len(people) > 50:
+                        people.pop(min(people, key=lambda k: people[k].get("last", "")))
         if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played):
             return
         news = ["Since you last looked, people came by the gate (visitors who look in on you from "
