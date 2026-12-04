@@ -1,13 +1,17 @@
 {
   "date": "2026-12-04",
-  "tokens": 7189,
+  "tokens": 14732,
   "by_model": {
-    "qwen/qwen3.8-27b": 7189
+    "qwen/qwen3.8-27b": 14732
   },
   "runs": [
     {
       "note": "jester voice test",
       "tokens": 7189
+    },
+    {
+      "note": "jester voice test",
+      "tokens": 7543
     }
   ]
 }

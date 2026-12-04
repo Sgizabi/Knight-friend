@@ -49,14 +49,18 @@ class Gemini:
     """Just enough of llm.Brain for the minds: chat() on Gemini's OpenAI-compatible endpoint."""
 
     def __init__(self, api_key):
-        self.key, self.tokens, self.last_finish = api_key, 0, None
+        self.key, self.tokens, self.last_finish, self.last_call = api_key, 0, None, 0.0
 
     def chat(self, messages, max_tokens=1500, model=None, json_mode=False, effort="low", temperature=1.0):
         body = {"model": GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
-                "reasoning_effort": "none"}           # no hidden thinking: the whole allowance is for the line
+                "reasoning_effort": "low"}            # ("none" is refused for this model; low thinks only a little)
         if json_mode:
             body["response_format"] = {"type": "json_object"}
+        wait = 13 - (time.time() - self.last_call)    # the free tier allows only a few calls a minute
+        if wait > 0:
+            time.sleep(wait)
         for attempt in range(4):
+            self.last_call = time.time()
             req = urllib.request.Request(GEMINI_URL, data=json.dumps(body).encode("utf-8"),
                                          headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"})
             try:
@@ -69,7 +73,7 @@ class Gemini:
                     body.pop("reasoning_effort")
                     continue
                 if err.code in (429, 500, 503) and attempt < 3:
-                    time.sleep(15)
+                    time.sleep(62 if err.code == 429 else 15)
                     continue
                 raise llm.LLMError(f"Gemini HTTP {err.code}: {detail}")
             except (urllib.error.URLError, TimeoutError) as err:
