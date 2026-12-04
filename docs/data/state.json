@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-04T13:30:32+00:00",
+    "applied_until": "2026-12-04T14:00:30+00:00",
     "live_thought": {
-      "text": "Cold stone under my hands, the metal hums.",
-      "time": "2026-12-04T13:30:32+00:00"
+      "text": "Stone cold, but the ink is warm.",
+      "time": "2026-12-04T14:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-04T13:30:33+00:00",
+    "since": "2026-12-04T14:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 95.1,
+    "warmth": 69.8,
+    "inspiration": 100.0,
+    "spirit": 67.3
+  },
+  "needs_prev": {
     "rest": 96.6,
     "warmth": 72.2,
     "inspiration": 100.0,
     "spirit": 67.7
   },
-  "needs_prev": {
-    "rest": 97.0,
-    "warmth": 66.1,
-    "inspiration": 100.0,
-    "spirit": 68.1
-  },
-  "needs_at": "2026-12-04T13:30:33+00:00",
+  "needs_at": "2026-12-04T14:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2360,7 +2360,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-04T13:30:32+00:00",
+    "updated": "2026-12-04T14:00:30+00:00",
     "seen_until": "2026-12-04T12:55:42+00:00"
   },
   "gifts": [],
@@ -2446,6 +2446,12 @@
         "end": "2026-12-05T19:42:46+00:00",
         "kind": "fog",
         "intensity": 0.81
+      },
+      {
+        "start": "2026-12-05T19:42:46+00:00",
+        "end": "2026-12-05T23:14:18+00:00",
+        "kind": "fog",
+        "intensity": 1.0
       }
     ],
     "effects": {
@@ -2516,14 +2522,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-04T13:00:00+00:00",
-      "end": "2026-12-04T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "deer"
-      ]
-    },
-    {
       "start": "2026-12-04T14:00:00+00:00",
       "end": "2026-12-04T15:00:00+00:00",
       "kinds": [
@@ -2576,6 +2574,14 @@
         "hares",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-04T21:00:00+00:00",
+      "end": "2026-12-04T22:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares"
+      ]
     }
   ],
   "creatures": {
@@ -2583,5 +2589,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T13:30:33+00:00"
+  "exported": "2026-12-04T14:00:30+00:00"
 }
