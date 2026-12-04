@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-04T16:30:36+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am and keep the fire low while I watch it.",
-  "thought": "A bramble stag? That’s new. Better see what it wants."
+  "since": "2026-12-04T16:31:57+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I speak to it, asking why it came. I keep my hand on the fire.",
+  "thought": "That thing looks like a garden gone angry."
 }

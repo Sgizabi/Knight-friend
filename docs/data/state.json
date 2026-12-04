@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-04T16:30:36+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and keep the fire low while I watch it.",
-    "thought": "A bramble stag? That’s new. Better see what it wants."
+    "since": "2026-12-04T16:31:57+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I speak to it, asking why it came. I keep my hand on the fire.",
+    "thought": "That thing looks like a garden gone angry."
   },
   "needs": {
     "rest": 87.1,
     "warmth": 75.7,
-    "inspiration": 88.0,
-    "spirit": 71.7
+    "inspiration": 90.9,
+    "spirit": 74.5
   },
   "needs_prev": {
     "rest": 86.7,
@@ -96,7 +96,7 @@
     "inspiration": 88.0,
     "spirit": 72.2
   },
-  "needs_at": "2026-12-04T16:30:36+00:00",
+  "needs_at": "2026-12-04T16:31:57+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2510,8 +2510,8 @@
         "caption": "You watch, and it lets you. The great stag lowers its antlered head, brambles coiling tight around the keep's stone base. It stands perfectly still, watching the knight with heavy, dark eyes as the thorns around its feet pulse faintly with ",
         "caption_at": "2026-12-04T16:30:40+00:00",
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-04T16:30:36+00:00"
+          "choice": "speak",
+          "at": "2026-12-04T16:31:57+00:00"
         },
         "render": "thorn",
         "nature": "neutral",
@@ -2521,5 +2521,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-04T16:30:40+00:00"
+  "exported": "2026-12-04T16:31:57+00:00"
 }
