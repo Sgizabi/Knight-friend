@@ -79,34 +79,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-05T13:30:25+00:00",
+    "applied_until": "2026-12-05T14:00:26+00:00",
     "live_thought": {
       "text": "The iron glows, crows watch, stone stays cold.",
       "time": "2026-12-05T13:30:25+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-05T13:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-05T14:00:28+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "exclaim",
+    "note": "I clear the workbench, bank the fire, and check the door latch. I set the lantern guard reinforcemen",
+    "thought": "Better safe than surprised, especially with that bell."
   },
   "needs": {
+    "rest": 93.8,
+    "warmth": 69.5,
+    "inspiration": 76.6,
+    "spirit": 69.8
+  },
+  "needs_prev": {
     "rest": 95.0,
     "warmth": 68.6,
     "inspiration": 74.7,
     "spirit": 70.3
   },
-  "needs_prev": {
-    "rest": 97.0,
-    "warmth": 69.0,
-    "inspiration": 74.7,
-    "spirit": 70.8
-  },
-  "needs_at": "2026-12-05T13:30:25+00:00",
+  "needs_at": "2026-12-05T14:00:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2770,18 +2770,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-05T13:00:00+00:00",
-      "end": "2026-12-05T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "deer",
-        "cat",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2026-12-05T14:00:00+00:00",
       "end": "2026-12-05T15:00:00+00:00",
       "kinds": [
@@ -2852,6 +2840,16 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-05T21:00:00+00:00",
+      "end": "2026-12-05T22:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "cat"
+      ]
     }
   ],
   "creatures": {
@@ -2878,6 +2876,10 @@
           "manner": "brisk and sharp at a bargain, but honest",
           "they": "she"
         },
+        "chose": {
+          "choice": "prepare",
+          "at": "2026-12-05T14:00:28+00:00"
+        },
         "render": "pedlar",
         "nature": "courteous",
         "times": 0,
@@ -2891,5 +2893,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T13:30:25+00:00"
+  "exported": "2026-12-05T14:00:28+00:00"
 }
