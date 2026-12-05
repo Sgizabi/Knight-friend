@@ -32,5 +32,10 @@
         "Can I finish the east wall today?"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-05T17:30:22+00:00",
+  "live_thought": {
+    "text": "The iron glows, crows watch, fog presses on the glass.",
+    "time": "2026-12-05T17:30:22+00:00"
+  }
 }
