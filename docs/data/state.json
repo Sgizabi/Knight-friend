@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-05T02:30:24+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-05T02:30:27+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The roof boards are wobbling in the snow. I should tighten them before the night gets worse."
   },
   "needs": {
-    "rest": 71.2,
-    "warmth": 88.0,
-    "inspiration": 74.9,
-    "spirit": 78.6
+    "rest": 76.4,
+    "warmth": 87.1,
+    "inspiration": 75.9,
+    "spirit": 80.1
   },
   "needs_prev": {
     "rest": 71.2,
@@ -106,7 +106,7 @@
     "inspiration": 74.9,
     "spirit": 78.6
   },
-  "needs_at": "2026-12-05T02:30:24+00:00",
+  "needs_at": "2026-12-05T02:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2692,5 +2692,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T02:30:24+00:00"
+  "exported": "2026-12-05T02:30:27+00:00"
 }
