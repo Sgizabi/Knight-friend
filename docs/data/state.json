@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-05T04:00:29+00:00",
+    "applied_until": "2026-12-05T04:30:24+00:00",
     "live_thought": {
-      "text": "The fire flickers, stone cold, ink waits.",
-      "time": "2026-12-05T04:00:29+00:00"
+      "text": "The fire crackles, the stone stays cold, I stare at the flames.",
+      "time": "2026-12-05T04:30:24+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-05T04:00:29+00:00",
+    "since": "2026-12-05T04:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 51.4,
+    "warmth": 92.7,
+    "inspiration": 29.6,
+    "spirit": 81.8
+  },
+  "needs_prev": {
     "rest": 50.2,
     "warmth": 92.4,
     "inspiration": 29.6,
     "spirit": 82.6
   },
-  "needs_prev": {
-    "rest": 50.5,
-    "warmth": 93.0,
-    "inspiration": 29.6,
-    "spirit": 83.5
-  },
-  "needs_at": "2026-12-05T04:00:29+00:00",
+  "needs_at": "2026-12-05T04:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2630,7 +2630,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T04:00:29+00:00",
+    "updated": "2026-12-05T04:30:24+00:00",
     "seen_until": "2026-12-05T02:25:25+00:00"
   },
   "gifts": [],
@@ -2852,5 +2852,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T04:00:29+00:00"
+  "exported": "2026-12-05T04:30:25+00:00"
 }
