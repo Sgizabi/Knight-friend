@@ -30,12 +30,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 141,
-    "last_wake": "2026-12-05T17:01:35+00:00",
+    "wakeups": 142,
+    "last_wake": "2026-12-05T19:01:35+00:00",
     "nights_slept_through": 64
   },
   "plan": {
-    "start": "2026-12-05T17:01:35+00:00",
+    "start": "2026-12-05T19:01:35+00:00",
     "mood": "curious",
     "steps": [
       {
@@ -43,51 +43,56 @@
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "trim beam to correct length",
+        "note": "trim the mis‑read beam",
         "thoughts": [
-          "Need a sharper saw for this cut"
+          "One more centimeter off, guess I need a sharper file"
         ]
       },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "heat metal for next reinforcement",
+        "emote": "question",
+        "note": "heat the bellows",
         "thoughts": [
-          "Hope the bellows stay steady"
+          "The bellows sigh like an old coworker"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "question",
+        "note": "check seedlings",
+        "thoughts": [
+          "Those seedlings look greener than my mood"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "warm hands, think about next beam",
+        "emote": "question",
+        "note": "rest a bit",
         "thoughts": [
-          "Can I finish the east wall today?"
+          "Warmth is the only deadline today"
         ]
       }
-    ],
-    "applied_until": "2026-12-05T18:30:26+00:00",
-    "live_thought": {
-      "text": "Stone's warm, fog's thick, crows keep watch.",
-      "time": "2026-12-05T18:30:26+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-05T19:00:31+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-05T19:01:35+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "update inventory",
-    "thought": "The fog makes the wood look like a ghost. I need to check the stone inventory again before the evening shift."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 79.0,
+    "rest": 76.0,
     "warmth": 88.6,
-    "inspiration": 56.8,
+    "inspiration": 68.8,
     "spirit": 59.3
   },
   "needs_prev": {
@@ -96,7 +101,7 @@
     "inspiration": 56.8,
     "spirit": 59.4
   },
-  "needs_at": "2026-12-05T19:00:31+00:00",
+  "needs_at": "2026-12-05T19:01:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2616,8 +2621,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T18:30:26+00:00",
-    "seen_until": "2026-12-05T16:55:27+00:00"
+    "updated": "2026-12-05T19:01:35+00:00",
+    "seen_until": "2026-12-05T18:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2852,5 +2857,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T19:00:31+00:00"
+  "exported": "2026-12-05T19:01:35+00:00"
 }

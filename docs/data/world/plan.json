@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-05T17:01:35+00:00",
+  "start": "2026-12-05T19:01:35+00:00",
   "mood": "curious",
   "steps": [
     {
@@ -7,35 +7,40 @@
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "trim beam to correct length",
+      "note": "trim the mis‑read beam",
       "thoughts": [
-        "Need a sharper saw for this cut"
+        "One more centimeter off, guess I need a sharper file"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "heat metal for next reinforcement",
+      "emote": "question",
+      "note": "heat the bellows",
       "thoughts": [
-        "Hope the bellows stay steady"
+        "The bellows sigh like an old coworker"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "question",
+      "note": "check seedlings",
+      "thoughts": [
+        "Those seedlings look greener than my mood"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm hands, think about next beam",
+      "emote": "question",
+      "note": "rest a bit",
       "thoughts": [
-        "Can I finish the east wall today?"
+        "Warmth is the only deadline today"
       ]
     }
-  ],
-  "applied_until": "2026-12-05T18:30:26+00:00",
-  "live_thought": {
-    "text": "Stone's warm, fog's thick, crows keep watch.",
-    "time": "2026-12-05T18:30:26+00:00"
-  }
+  ]
 }
