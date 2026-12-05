@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-05T17:00:26+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-05T17:00:29+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "strengthen the east wall support before the roof collapses",
+    "thought": "The fog makes the wood look pale, and the crow kept checking the forge roof. I think I’ll reuse the glasshouse beams for the east wall before the roof boards gi"
   },
   "needs": {
-    "rest": 85.6,
-    "warmth": 82.8,
+    "rest": 86.0,
+    "warmth": 83.3,
     "inspiration": 68.8,
-    "spirit": 66.0
+    "spirit": 65.7
   },
   "needs_prev": {
     "rest": 85.6,
@@ -106,7 +106,7 @@
     "inspiration": 68.8,
     "spirit": 66.0
   },
-  "needs_at": "2026-12-05T17:00:26+00:00",
+  "needs_at": "2026-12-05T17:00:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2861,5 +2861,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T17:00:26+00:00"
+  "exported": "2026-12-05T17:00:29+00:00"
 }
