@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-05T01:01:35+00:00",
-  "mood": "content",
+  "start": "2026-12-05T02:40:47+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "warm up",
-      "thoughts": [
-        "The fire is still stubbornly steady."
-      ]
-    },
-    {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "tighten glasshouse bolts",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Do these bolts need more grease?"
+        "Need to oil the bellows",
+        "These bolts are stubborn"
       ]
     },
     {
       "place": "glasshouse",
-      "action": "gaze",
+      "action": "work",
       "minutes": 20,
-      "emote": "heart",
-      "note": "check seedlings",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "The seedlings look hopeful despite the snow."
+        "Check lattice tension",
+        "Seedlings might need a shade"
       ]
     },
     {
-      "place": "bedroll",
-      "action": "sleep",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "zzz",
-      "note": "short rest",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "A quick nap before the roof sighs."
+        "Warmth feels decent",
+        "Maybe I should count the logs"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "List the spare slats",
+        "What to do with the mouse?"
       ]
     }
-  ],
-  "applied_until": "2026-12-05T02:00:25+00:00",
-  "live_thought": {
-    "text": "The seedlings sway, barely stirring in the dim light.",
-    "time": "2026-12-05T02:00:25+00:00"
-  }
+  ]
 }

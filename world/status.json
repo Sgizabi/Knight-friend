@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-05T02:39:39+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-05T02:40:47+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I’ve been hammering all day. The fire’s still warm, but my head’s buzzing for something to finish. The glasshouse roof lattice is up, but the braces need tighte"
+  "note": "",
+  "thought": ""
 }
