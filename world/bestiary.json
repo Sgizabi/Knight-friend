@@ -68,5 +68,15 @@
       "count": 1,
       "last": "2026-12-04T16:25:00+00:00"
     }
+  },
+  "people": {
+    "pedlar-spicer": {
+      "regard": 1,
+      "worked": [
+        "I step out onto the stone, nod at Tamsin and ask what she needs from the keep."
+      ],
+      "name": "Tamsin Ferrow, the pedlar",
+      "note": "She offered salt, wool, and salve. She left a scrap of village news."
+    }
   }
 }

@@ -81,24 +81,24 @@
     ],
     "applied_until": "2026-12-05T14:00:26+00:00",
     "live_thought": {
-      "text": "The iron glows, crows watch, stone stays cold.",
-      "time": "2026-12-05T13:30:25+00:00"
+      "text": "Mule and a quick trader, seems harmless.",
+      "time": "2026-12-05T14:01:52+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-05T14:01:48+00:00",
-    "place": "roadside",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step out onto the stone, nod at Tamsin and ask what she needs from the keep.",
-    "thought": "She looks like a wandering market, could use a warm seat"
+    "awake": false,
+    "since": "2026-12-05T14:01:53+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 93.8,
     "warmth": 69.5,
-    "inspiration": 76.6,
-    "spirit": 69.8
+    "inspiration": 79.4,
+    "spirit": 74.3
   },
   "needs_prev": {
     "rest": 95.0,
@@ -106,7 +106,7 @@
     "inspiration": 74.7,
     "spirit": 70.3
   },
-  "needs_at": "2026-12-05T14:01:48+00:00",
+  "needs_at": "2026-12-05T14:01:53+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2626,7 +2626,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T13:30:25+00:00",
+    "updated": "2026-12-05T14:01:52+00:00",
     "seen_until": "2026-12-05T12:55:29+00:00"
   },
   "gifts": [],
@@ -2884,6 +2884,7 @@
         },
         "render": "pedlar",
         "nature": "courteous",
+        "met": true,
         "times": 0,
         "wares": [
           "a jar of salve for bruises",
@@ -2895,5 +2896,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T14:01:50+00:00"
+  "exported": "2026-12-05T14:01:53+00:00"
 }

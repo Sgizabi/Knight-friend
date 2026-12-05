@@ -233,7 +233,19 @@
         "at": "2026-12-05T14:01:48+00:00"
       },
       "caption": "Tamsin listens, and talks back readily. Tamsin listens to his question with a polite nod, then shifts her weight slightly while Bramble shifts a hoof in the grass. She tucks a small, folded scrap of paper into the low brickwork of the wall ",
-      "caption_at": "2026-12-05T14:01:50+00:00"
+      "caption_at": "2026-12-05T14:01:50+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-05T14:01:52+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "To see if the knight in the ruin needs anything",
+        "approach": "friendly",
+        "doing": "It pats Bramble\u2019s flank and ties the mule to a bent post. It claps dust from its boots and leans on the low stone wall.",
+        "says": "Good morning. You look cold. I have a blanket, or maybe a jar of salve if your knees ache from the cold."
+      }
     },
     {
       "id": "larva-202612070323",

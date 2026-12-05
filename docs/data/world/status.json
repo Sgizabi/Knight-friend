@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-05T14:01:48+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "question",
-  "note": "I step out onto the stone, nod at Tamsin and ask what she needs from the keep.",
-  "thought": "She looks like a wandering market, could use a warm seat"
+  "awake": false,
+  "since": "2026-12-05T14:01:53+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }
