@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-05T13:01:34+00:00",
-  "mood": "content",
+  "start": "2026-12-05T15:01:34+00:00",
+  "mood": "curious",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "These stones keep slipping out of place."
-      ]
-    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "question",
+      "note": "check bellows",
       "thoughts": [
-        "Need to check the hinge after the cold."
+        "Bellows still sighing, need tighter grip"
       ]
     },
     {
       "place": "glasshouse",
-      "action": "gaze",
+      "action": "work",
       "minutes": 20,
-      "emote": "heart",
-      "note": "",
+      "emote": "question",
+      "note": "assemble reinforcement pieces",
       "thoughts": [
-        "Seedlings look like they’re holding on."
+        "These beams fit like an old puzzle"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "question",
+      "note": "warm hands",
       "thoughts": [
-        "Fire’s still stubbornly warm."
+        "Fog outside feels like a blanket"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "update inventory list",
+      "thoughts": [
+        "Maybe I missed a slab again"
       ]
     }
-  ],
-  "applied_until": "2026-12-05T14:30:28+00:00",
-  "live_thought": {
-    "text": "The fire's low, the stone's still cold.",
-    "time": "2026-12-05T14:30:28+00:00"
-  }
+  ]
 }

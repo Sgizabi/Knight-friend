@@ -30,75 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 139,
-    "last_wake": "2026-12-05T13:01:35+00:00",
+    "wakeups": 140,
+    "last_wake": "2026-12-05T15:01:34+00:00",
     "nights_slept_through": 64
   },
   "plan": {
-    "start": "2026-12-05T13:01:34+00:00",
-    "mood": "content",
+    "start": "2026-12-05T15:01:34+00:00",
+    "mood": "curious",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "These stones keep slipping out of place."
-        ]
-      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "question",
+        "note": "check bellows",
         "thoughts": [
-          "Need to check the hinge after the cold."
+          "Bellows still sighing, need tighter grip"
         ]
       },
       {
         "place": "glasshouse",
-        "action": "gaze",
+        "action": "work",
         "minutes": 20,
-        "emote": "heart",
-        "note": "",
+        "emote": "question",
+        "note": "assemble reinforcement pieces",
         "thoughts": [
-          "Seedlings look like they’re holding on."
+          "These beams fit like an old puzzle"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "question",
+        "note": "warm hands",
         "thoughts": [
-          "Fire’s still stubbornly warm."
+          "Fog outside feels like a blanket"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "question",
+        "note": "update inventory list",
+        "thoughts": [
+          "Maybe I missed a slab again"
         ]
       }
-    ],
-    "applied_until": "2026-12-05T14:30:28+00:00",
-    "live_thought": {
-      "text": "The fire's low, the stone's still cold.",
-      "time": "2026-12-05T14:30:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-05T15:00:27+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-05T15:01:34+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "add extra support to prevent future sagging",
-    "thought": "The fire is humming, the forge tools are clean, and the glasshouse seedlings are pushing up. I could use the extra ideas before the day slips away."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 94.4,
-    "warmth": 76.6,
-    "inspiration": 79.5,
-    "spirit": 73.1
+    "rest": 88.4,
+    "warmth": 79.1,
+    "inspiration": 67.5,
+    "spirit": 67.1
   },
   "needs_prev": {
     "rest": 94.1,
@@ -106,7 +101,7 @@
     "inspiration": 79.5,
     "spirit": 73.7
   },
-  "needs_at": "2026-12-05T15:00:27+00:00",
+  "needs_at": "2026-12-05T15:01:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2626,8 +2621,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T14:30:28+00:00",
-    "seen_until": "2026-12-05T12:55:29+00:00"
+    "updated": "2026-12-05T15:01:34+00:00",
+    "seen_until": "2026-12-05T14:55:26+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2861,5 +2856,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T15:00:27+00:00"
+  "exported": "2026-12-05T15:01:35+00:00"
 }

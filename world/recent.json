@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-27T23:01:42+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I made another Lantern Handle Guard and set it on the workbench table. The wood log in the woodshed is damp, so I’ll move it out to dry. I counted the steps on the broken stair again; all still firm. The fire kept its heat while I worked.",
-    "creations": []
-  },
-  {
     "time": "2026-11-28T01:01:34+00:00",
     "activity": "craft",
     "mood": "content",
@@ -502,6 +494,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I updated the stone inventory while the fire crackled. The count changed by two; one slab fell off a wall and I set it aside. A crow perched on the broken stair and stared at me, then hopped away. I wondered if the new list will help me spot future gaps faster.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-05T15:01:34+00:00",
+    "activity": "craft",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I took apart the glasshouse roof reinforcement to reuse the beams. The fog made the wood look pale, but the joints were still solid. A crow landed on the forge roof and pecked at a loose nail. I set the pieces aside, wondering if I’ll need them for the east wall soon.",
     "creations": []
   }
 ]
