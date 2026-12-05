@@ -280,7 +280,7 @@ function info(group, size, pos, title, sub) {
 // The keep (rebuilt whenever the knight repairs something or makes something new)
 // =====================================================================================
 const WALL_H = .45;
-const GAMES_OPEN = false;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
+const GAMES_OPEN = true;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.38, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.9;   // the game stone (south wall) and his seat
 const GAME_EDGE = 3.62, GAME_SLAB = .08;   // the stone's near edge (his side) and its thickness: it overhangs like a table top, his knees under it
 const GAME_STONE = [   // its solid parts, world boxes [x0, x1, y0, y1, z0, z1] (the pose check keeps his limbs out of them)

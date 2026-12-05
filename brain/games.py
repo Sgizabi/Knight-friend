@@ -26,7 +26,7 @@ import uuid
 # The switch: the Games tab stays hidden until every game is in (keeper, 2026-12-04). Until then it shows
 # only with ?games in the home page's address (for trying it on the live app). Release: set True here,
 # and GAMES_OPEN in docs/keep.html (the stone's label).
-OPEN = False
+OPEN = True
 
 GAMES = {
     # skill: how well he plays it fresh and rested; every: a line about this often (moves) when nothing stands out;
