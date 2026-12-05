@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-05T13:00:27+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-05T13:00:31+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "update the stone inventory list",
+  "thought": "The courtyard stones are still uneven. I want to count them again and note any new gaps."
 }
