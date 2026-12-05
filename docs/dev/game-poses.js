@@ -2,7 +2,7 @@
 //   open keep.html?mock, then in the console:  await import('./dev/game-poses.js'); await poseCheck('chess', { moves: 8 })
 // It starts a practice game (docs/dev/games-mock.js, him first, your side played for you), steps the whole
 // scene forward without drawing (works in a hidden tab), and samples his body every frame he's at the stone.
-// Per pose (reach, think0/1/2 = stroking his chin / arms folded / finger tap, wait, ...) it reports, as [min, p10, p50, p90, max]:
+// Per pose (reach, think0/1/2 = stroking his chin / hand hovering over a move / finger tap, wait, ...) it reports, as [min, p10, p50, p90, max]:
 //   bend   torso pitch from upright (deg)           neck  head pitch against the torso (deg)
 //   look   angle from his visor's line to his reaching fingers (deg; on the stone only, not out of or back to his lap)
 //   elbowL/R  inner angle at each elbow (deg; 180 = locked straight, < 45 = folded tight)
@@ -13,7 +13,7 @@
 //   rise   hips up off the seat (m)
 // flagged: the share of frames breaking a limit (why: which); flaggedHeld: the same, only once a pose has been held a
 // second (not the way into it); stonePart/chestPart: which limb (and in a reach, /reach or /free arm @ which leg).
-// reachErr: per move, how close his knuckle came to the farthest of its points (m).
+// reachErr: per move, how close his fingertips' hold (gamePinch) came to the farthest of its points (m).
 // trace: 'upper/reach' or 'think2:foreR' (pose:part): the first frames that part breaks a limit, joints root-local.
 // poseHold(kind, seconds) holds one think pose in a running practice game and measures it, held.
 const LIMIT = { bend: 40, neck: 35, look: 30, elbowMin: 45, armUp: 15, chest: 0, stone: .005 };
@@ -106,8 +106,8 @@ window.poseCheck = async (game = 'chess', { moves = 10, first = 'rooken', maxSec
     if (anim !== lastAnim) { lastAnim = anim; animAt = step; }
     const { m, part, cpart } = measure();
     m.held = step - animAt;   // (frames since this pose began: < 30 is the way into it)
-    if (G.reach) {   // how near his knuckle comes to each point of the move (the point his reach aims)
-      const R = G.reach, b = G.board3d.group.worldToLocal(W(K.arms[R.side].knuckle));
+    if (G.reach) {   // how near his pinch comes to each point of the move (the point his reach aims)
+      const R = G.reach, b = G.board3d.group.worldToLocal(k.gamePinch(R.side));
       R.steps.forEach((st, j) => { best[j] = Math.min(best[j], Math.hypot(b.x - st.at[0], b.z - st.at[1])); });
     }
     if (trace && traced.length < 12 && (!tAnim || tAnim === anim) && step % 9 === 0 && (anim === 'reach' || m.held > 40)

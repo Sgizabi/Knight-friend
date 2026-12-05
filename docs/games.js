@@ -445,6 +445,7 @@ function pieceTable(THREE, { board, pieces, make, size = 1.2, tall = false, foot
   const Y = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3(), qy = new THREE.Quaternion();
   const unit = (x, z) => { const l = Math.hypot(x, z); return l > 1e-4 ? [x / l, z / l] : null; };
   const born = (p, obj) => { obj.scale.setScalar(size); return obj; };
+  const grip = (tall ? .034 : .007) * size;   // (where his fingers hold a piece: up its stem, or a disc's rim)
   // how far over a piece leans just now: knocked over (a take), rocking then falling (the end), or righting itself
   const tilt = (r, t) => {
     if (r.rightAt != null && t >= r.rightAt) return LIE * (1 - ease(Math.min(1, (t - r.rightAt) / r.rightDur)));
@@ -463,7 +464,7 @@ function pieceTable(THREE, { board, pieces, make, size = 1.2, tall = false, foot
     else r.obj.quaternion.copy(qy);
   };
   return {
-    group,
+    group, grip,
     sync(pos, t, carry, his = 1) {
       const list = pieces(pos, his), want = new Map(list.map(p => [p.key, p]));
       if (pos !== last) {
@@ -535,7 +536,7 @@ function pieceTable(THREE, { board, pieces, make, size = 1.2, tall = false, foot
         const p = want.get(r.key), h = held.indexOf(r.key);
         let at, a = null;
         if (h >= 0 && carry.hand) {
-          const inHand = [carry.hand[0], carry.hand[1] + h * .01 * size, carry.hand[2]];
+          const inHand = [carry.hand[0], Math.max(0, carry.hand[1] - grip) + h * .01 * size, carry.hand[2]];   // (pinched near its top)
           if (tall && takes.has(r.key)) {   // his fingers tip it over where it stands, then he lifts it, righting it
             r.takeAt ??= t; r.dir = [0, -1];
             const e = t - r.takeAt;
@@ -2234,7 +2235,7 @@ export const tali = {
     }));
     let lastN = null, fly = null, hand = null;
     return {
-      group: g,
+      group: g, grip: .012,
       sync(pos, t, carry, his = 1) {
         const last = pos.last, n = last?.r ? last.n : -1, lie = tlLand(n);
         if (carry?.hand) hand = carry.hand.slice();
@@ -2247,7 +2248,7 @@ export const tali = {
         bones.forEach((o, k) => {
           const to = lie[k];
           if (carry && carry.k >= 1 && carry.hand) {        // gathered in his hand (and shaken)
-            o.b.position.set(carry.hand[0] + (k % 2 - .5) * .016, carry.hand[1] - .02 + (k >> 1) * .012, carry.hand[2] + ((k >> 1) - .5) * .012);
+            o.b.position.set(carry.hand[0] + (k % 2 - .5) * .016, carry.hand[1] - .006 + (k >> 1) * .012, carry.hand[2] + ((k >> 1) - .5) * .012);
             o.b.rotation.set(t * .01 + k, t * .007 * (k + 1), 0);
             return;
           }
@@ -2614,7 +2615,7 @@ export const hundreds = {
     };
     let lastN = null, hand = null, tPrev = null;
     return {
-      group: g,
+      group: g, grip: .012,
       sync(pos, t, carry, his = 1) {
         const dt = tPrev === null ? 0 : Math.min(.1, (t - tPrev) / 1000); tPrev = t;
         if (carry?.hand) hand = carry.hand.slice();
@@ -2638,7 +2639,7 @@ export const hundreds = {
           if (held && carry?.hand) {                  // in his hand (and shaken)
             const n = id;
             o.fly = null; o.at = null; o.goal = null;
-            o.m.position.set(carry.hand[0] + ((n % 3) - 1) * .012, carry.hand[1] - .018 + (n > 2 ? .01 : 0), carry.hand[2] + ((n % 2) - .5) * .012);
+            o.m.position.set(carry.hand[0] + ((n % 3) - 1) * .012, carry.hand[1] - .006 + (n > 2 ? .012 : 0), carry.hand[2] + ((n % 2) - .5) * .012);
             o.m.rotation.set(t * .009 + id, t * .006 * (id + 1), id);
             return;
           }

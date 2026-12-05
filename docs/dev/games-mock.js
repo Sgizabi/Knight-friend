@@ -50,7 +50,7 @@ window.reachLog = async () => {
   for (let i = 0; i < 6000 && !G.reach; i++) await new Promise(r => setTimeout(r, 50));
   const R = G.reach, best = R.steps.map(() => 9);
   while (G.reach === R) {
-    const v = K.root.position.clone(); K.arms[R.side].knuckle.getWorldPosition(v);
+    const v = window.__keep.gamePinch(R.side);
     const b = G.board3d.group.worldToLocal(v);
     R.steps.forEach((s, j) => { best[j] = Math.min(best[j], Math.hypot(b.x - s.at[0], b.z - s.at[1])); });
     await new Promise(r => setTimeout(r, 25));

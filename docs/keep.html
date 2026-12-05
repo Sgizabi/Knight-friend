@@ -2577,7 +2577,7 @@ const G = {
   seatedSent: false, playingSince: 0, viewOn: false, flyIn: false, offset: 0, board3d: null, heardAsk: '',
   sel: [], awaiting: null,
 };
-const GAME_LOOK = new THREE.Vector3(GAME_X, .84, 3.71), GAME_EYE = new THREE.Vector3(GAME_X + .34, 1.44, 5.2);   // (a visitor leaning on the wall from the road, over the stone)
+const GAME_LOOK = new THREE.Vector3(GAME_X, .84, 3.71), GAME_EYE = new THREE.Vector3(GAME_X + .4, 1.52, 5.5);   // (a visitor leaning on the wall from the road, over the stone)
 const GAME_SEAT_AT = new THREE.Vector3(GAME_X, 0, GAME_Z);
 const loadGames = () => G.loading ??= import(`${ASSETS || './'}games.js?v=${Date.now()}`)
   .then(m => (G.mod = m)).catch(err => { G.loading = null; console.warn('games.js', err); });
@@ -2674,10 +2674,13 @@ function gameReachPlan(i, t) {
   const side = G.game.hand?.(steps) ?? (steps.reduce((a, s) => a + s.at[0], 0) / steps.length > .06 ? 'L' : 'R');   // (things on his left: the left hand)
   const rest = gameLap(side === 'R' ? -1 : 1), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   const legs = [], touch = [], s = side === 'R' ? -1 : 1, by = [s * .27, GAME_TOP + .08, GAME_EDGE - GAME_Z - .04];   // (by: up beside his belly, over the edge)
-  legs.push({ a: rest, b: by, t0: 0, dur: .32, lift: .02 });
-  let tt = .32, prev = by;
+  const h = gHovering(t) && G.hover.side === side && G.hover.leg > 0 && G.hover.leg < G.hover.legs.length - 2 ? G.hover : null;   // (his hand already over the stone, weighing: it goes on from there)
+  if (h) legs.push({ a: h.last.slice(), b: h.last.slice(), t0: 0, dur: .32, press: true, high: true });
+  else legs.push({ a: rest, b: by, t0: 0, dur: .32, lift: .02 });
+  G.hover = null;
+  let tt = .32, prev = h ? h.last : by;
   steps.forEach((s, j) => {
-    const p = [s.at[0], GAME_TOP + .045, D + s.at[1]], dur = .3 + far(prev, p) * 1.1;
+    const p = [s.at[0], GAME_TOP + gGrip() + .008, D + s.at[1]], dur = .3 + far(prev, p) * 1.1;
     legs.push({ a: prev, b: p, t0: tt, dur, lift: j ? .05 : .06 }); tt += dur;
     const dwell = s.shake ? .9 : s.take ? .48 : s.dwell ?? .16;   // (a piece he takes he tips over first: pieceTable)
     if (!s.shake) touch.push(tt);
@@ -2689,11 +2692,17 @@ function gameReachPlan(i, t) {
   legs.push({ a: prev, b: by, t0: tt, dur: back, lift: .06 }, { a: by, b: rest, t0: tt + back, dur: .3, lift: .02 });
   return { i, move, steps, legs, touch, total: tt + back + .3, t0: t, side, k: 0 };
 }
-function gameHand() {   // what he holds sits under his fingers (board-local)
-  K.arms[G.reach.side].knuckle.getWorldPosition(_gv);
-  const v = G.board3d.group.worldToLocal(_gv.clone());
-  return [v.x, Math.max(.012, v.y - .038), v.z];
+function gameHand() {   // what he holds is pinched between his fingertips and thumb (board-local; each game hangs it from there)
+  const v = G.board3d.group.worldToLocal(gamePinch(G.reach.side));
+  return [v.x, v.y, v.z];
 }
+// The point his hand holds a small thing at: just inside the ends of his fingers, on the palm's side (world;
+// the thumb sits back by the wrist, so a point between it and the fingertips would hang the thing under his palm)
+function gamePinch(side, out = new THREE.Vector3()) {
+  const A = K.arms[side]; A.tip.updateMatrixWorld(true);
+  return A.tip.localToWorld(out.set(-A.side * .02, -.032, 0));
+}
+const gGrip = () => G.board3d?.grip ?? .012;   // (how high over the stone his fingers pinch what this game's made of)
 
 function gameFrame(t) {
   if (G.board3d && !G.table && !G.goal && pos.distanceTo(GAME_SEAT_AT) > 1.5) { scene.remove(G.board3d.group); G.board3d = null; }   // he's gone: the stone is wiped
@@ -2784,6 +2793,7 @@ function gameLook(p, hipsY, bend, yaw) {
 // folded to a hand on the stone), goes by a point up beside his belly first (as his reach does), not through the edge
 function gamePose(spot, t) {
   const p = gamePoseAt(spot, t);
+  if (gHovering(t)) { G.route = { L: { high: false, at: gameLap(1), t0: -9 }, R: { high: false, at: gameLap(-1), t0: -9 } }; return p; }   // (it ends in his lap)
   if (G.anim === 'reach' || !p.ik) { G.route = null; return p; }
   const route = G.route ??= {}, edge = GAME_EDGE - GAME_Z;
   for (const side of ['L', 'R']) {
@@ -2796,6 +2806,88 @@ function gamePose(spot, t) {
   }
   return p;
 }
+// A plan's hand at el seconds in: along its legs (eased, lifted on the way), pressed at a point, shaken, or
+// hovering (a slight drift, undecided)
+const gEase = x => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+function gameLegAt(r, el) {
+  const leg = r.legs.find(l => el < l.t0 + l.dur) || r.legs.at(-1), k = r.legs.indexOf(leg);
+  const u = THREE.MathUtils.clamp((el - leg.t0) / leg.dur, 0, 1);
+  let hand;
+  if (leg.shake) {          // the bones cupped and shaken, just above the stone
+    const up = Math.sin(Math.min(1, u * 4) * PI / 2) * (u > .85 ? (1 - u) / .15 : 1);
+    hand = [leg.a[0] + Math.sin(el * 24) * .022 * up, leg.a[1] + .07 * up + Math.abs(Math.sin(el * 12)) * .02 * up, leg.a[2] - .02 * up];
+  } else if (leg.drift) {   // held over it, not quite still: a small slow wander, a dip as if about to take it, a lift
+    const q = leg.seed + el * 1.7, e = Math.sin(u * PI);
+    hand = [leg.a[0] + Math.sin(q) * .009 * e, leg.a[1] - leg.dip * Math.sin(Math.min(1, u * 1.6) * PI) , leg.a[2] + Math.sin(q * .8 + 1) * .007 * e];
+  } else if (leg.press) { hand = leg.a.slice(); hand[1] -= .008 * Math.sin(u * PI); }
+  else { const e = gEase(u); hand = leg.a.map((v, i) => v + (leg.b[i] - v) * e); hand[1] += Math.sin(u * PI) * leg.lift; }
+  return { hand, leg, k };
+}
+// Hovering while he thinks: his hand goes out toward a piece (or square, or die) he's weighing - one of his moves,
+// picked at random, so it doesn't give his real move away - stops a few centimetres above it, hesitates, sometimes
+// drifts on to where it would go or to another, then comes back to his lap. Root-local legs, like a reach's.
+const gHovering = t => !!G.hover && G.hover.think === G.thinkFrom && G.anim === 'think' && G.hover.legs.length > 0 && t - G.hover.t0 < G.hover.total;
+function gameHoverPlan(t, win) {
+  const plan = { think: G.thinkFrom, win, t0: t, legs: [], total: 0, side: 'R', last: null };
+  const his = gSide('rooken'), D = GAME_BOARD_Z - GAME_Z, y = GAME_TOP + gGrip() + .06;
+  let moves = [];
+  try { moves = G.game.legal(G.pos) || []; } catch (e) { moves = []; }
+  if (!moves.length) return plan;
+  const pts = m => { try { return G.game.steps ? G.game.steps(m, G.pos, his).map(s => s.at) : [G.game.cell(m, his)]; } catch (e) { return []; } };
+  const any = () => moves[Math.floor(Math.random() * moves.length)];
+  const m1 = any(), p1 = pts(m1); if (!p1.length) return plan;
+  const a = p1[0];
+  let b = null;
+  if (Math.random() < .55) {   // on to a second thought: where that piece would go, or another move altogether
+    const m2 = Math.random() < .5 ? m1 : any(), p2 = pts(m2);
+    b = m2 === m1 ? p2.at(-1) : p2[0];
+    if (!b || Math.hypot(b[0] - a[0], b[1] - a[1]) < .035) b = null;
+  }
+  const side = plan.side = ((b ? (a[0] + b[0]) / 2 : a[0]) > .02 ? 'L' : 'R'), s = side === 'R' ? -1 : 1;
+  const rest = gameLap(s), by = [s * .27, GAME_TOP + .08, GAME_EDGE - GAME_Z - .04];
+  const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  const P = q => [q[0], y, D + q[1]], A = P(a), B = b && P(b);
+  const legs = plan.legs; let tt = 0;
+  const go = (p, q, dur, lift) => { legs.push({ a: p, b: q, t0: tt, dur, lift }); tt += dur; };
+  const wait = (p, dur) => { legs.push({ a: p, b: p, t0: tt, dur, drift: true, dip: .012 + Math.random() * .012, seed: Math.random() * 9 }); tt += dur; };
+  go(rest, by, .4, .02);
+  go(by, A, .45 + far(by, A) * 1.2, .03);
+  wait(A, .75 + Math.random() * .4);
+  let end = A;
+  if (B) { go(A, B, .4 + far(A, B) * 1.3, .015); wait(B, .55 + Math.random() * .3); end = B; }
+  go(end, by, .4 + far(end, by) * 1, .03);
+  go(by, rest, .38, .02);
+  plan.total = tt; plan.last = rest;
+  return plan;
+}
+// His arm to a root-local point (hand) for a plan (a reach, a hover): the arm's reach places the wrist, so it's
+// steered until the point he holds things at - just inside his fingertips - arrives (w: 0 toward his lap,
+// where the wrist itself rests, 1 over the stone). He leans in only as far as the point needs (a far square: the
+// shoulder comes over the stone), turns the reaching shoulder forward a little, bends the hand down at the wrist
+// (down) and looks at gaze. The other hand stays in his lap.
+function gameArmTo(r, side, hand, t, w, down, gaze, base, hipsY, lap) {
+  const at = gameRootLocal(K.arms[side].hand.getWorldPosition(_gv)).lerp(gameRootLocal(gamePinch(side)), THREE.MathUtils.clamp(w, 0, 1));
+  r.fix ??= [0, .1, -.07];
+  const gain = 1 - Math.exp(-Math.max(0, t - (r.fixT ?? t)) * 12); r.fixT = t;   // (by time, not by frame: a slow page still gets there)
+  for (let i = 0; i < 3; i++) r.fix[i] = THREE.MathUtils.clamp(r.fix[i] + (hand[i] - at[['x', 'y', 'z'][i]]) * gain, -.25, .25);
+  const wrist = hand.map((v, i) => v + r.fix[i]);
+  const s = side === 'R' ? -1 : 1, other = side === 'R' ? 'L' : 'R';
+  const want = gameLean(hand, s, hipsY, .5), b = THREE.MathUtils.clamp(want, .15, .45);   // (past ~26 deg his chest would meet the stone's edge:)
+  const ext = THREE.MathUtils.clamp((Math.hypot(hand[0] - s * .245, hand[2]) - .3) / .3, 0, 1);
+  const yaw = THREE.MathUtils.clamp(Math.atan2(hand[0], Math.max(.2, hand[2])) * .3 - s * .1 * ext, -.35, .35);
+  const sh = [s * .245, hipsY + .04 + .41 * Math.cos(b), .41 * Math.sin(b)];
+  const rise = Math.max(THREE.MathUtils.clamp((want - .36) * .35, 0, .06),   // (he comes up off the bucket a touch instead, over it)
+                        THREE.MathUtils.clamp((Math.hypot(hand[0] - sh[0], hand[1] - sh[1], hand[2] - sh[2]) - .6) * .8, 0, .05));
+  // over the stone the hand bends down at the wrist: the fingers point down to the piece along the forearm's way,
+  // and the forearm rides above the stone instead of lying on it
+  const A = K.arms[side], fa = gameRootLocal(A.hand.getWorldPosition(new THREE.Vector3())).sub(gameRootLocal(A.elbow.getWorldPosition(_gv)));
+  const fh = Math.hypot(fa.x, fa.z) || 1;
+  const flex = down ? [fa.x / fh * .57, -.82, fa.z / fh * .57] : null;   // (55 deg down)
+  return { ...base, hipsY: hipsY + rise, wrists: flex ? { [side]: flex } : null,
+           joints: { ...base.joints, torso: [b, yaw, 0], head: gameLook(gaze, hipsY + rise, b, yaw) },
+           poles: { [other]: GAME_POLES[other], [side]: gamePole(side, wrist) },
+           ik: { [other]: lap[other], [side]: wrist } };
+}
 function gamePoseAt(spot, t) {
   const seat = spot.seat ?? GAME_SEAT, D = GAME_BOARD_Z - GAME_Z, top = GAME_TOP, edge = GAME_EDGE - GAME_Z, hipsY = seat + .06;
   const cam = gameRootLocal(camera.position);
@@ -2806,8 +2898,9 @@ function gamePoseAt(spot, t) {
   const base = { hipsY, grip: .6, fullIk: true, poles: GAME_POLES, joints: { torso: [.3, 0, 0], head: gameLook(mid, hipsY, .3, 0), ...sitLegs(seat) }, ik: { ...lap } };   // (over a board a man leans in a little: the neck alone would fold)
   const since = t - (G.animT0 || 0);
   switch (G.anim) {
-    case 'think': {   // sitting over his move: chin on his fist, then sitting back with his arms folded, then a finger tapping the stone
-      const kind = Math.floor((t - G.thinkFrom) / 2.7 + (G.tableId ? G.tableId.charCodeAt(0) : 0)) % 3;
+    case 'think': {   // sitting over his move: stroking his chin, then a hand out over the stone weighing a move, then a finger tapping the stone
+      const win = Math.floor((t - G.thinkFrom) / 2.7 + (G.tableId ? G.tableId.charCodeAt(0) : 0));
+      const kind = gHovering(t) ? 1 : win % 3;   // (a hover runs its course)
       G.thinkKind = kind;   // (for the pose check)
       if (kind === 0) {   // stroking the chin of his helm with his left hand (no weight on it, so no elbow to prop: his arm is too
                           // short to set that elbow on the stone clear of the board), the right hand in his lap
@@ -2817,10 +2910,18 @@ function gamePoseAt(spot, t) {
         return { ...base, grip: .75, joints: { ...base.joints, torso: [b, yaw, 0], head: [Math.min(look[0], .5), look[1] * .5, -.1] },
                  poles: { ...GAME_POLES, L: CHIN.pole }, ik: { R: lap.R, L: [chin.x, chin.y, chin.z] } };
       }
-      if (kind === 1) {   // sitting back, arms folded (the left forearm over the right), looking the board over
-        const b = .02;
-        return { ...base, grip: .9, joints: { ...base.joints, torso: [b, 0, 0], head: gameLook(roam(.18, 3), hipsY, b, 0) },
-                 poles: { L: [1, -.45, .15], R: [-1, -.45, .15] }, ik: { L: [-.12, hipsY + .38, .27], R: [.12, hipsY + .29, .25] } };
+      if (kind === 1) {   // a hand out over the stone toward something he's weighing, stopped short above it; a pause; maybe on to another; back
+        if (!gHovering(t) && (!G.hover || G.hover.think !== G.thinkFrom || G.hover.win !== win)) G.hover = gameHoverPlan(t, win);
+        const h = G.hover;
+        if (!h.legs.length || t - h.t0 >= h.total) {   // (done: sitting back, his hands in his lap, still looking it over)
+          const b = .22;
+          return { ...base, joints: { ...base.joints, torso: [b, 0, 0], head: gameLook(roam(.2, 3), hipsY, b, 0) } };
+        }
+        const { hand, leg, k } = gameLegAt(h, t - h.t0);
+        h.last = hand; h.leg = k;
+        const w = leg.high ? 1 : k === 0 ? gEase((t - h.t0 - leg.t0) / leg.dur) : k === h.legs.length - 1 ? 1 - gEase((t - h.t0 - leg.t0) / leg.dur) : 1;
+        const gaze = k >= h.legs.length - 2 ? mid : k === 0 ? h.legs[1].b : leg.b;
+        return gameArmTo(h, h.side, hand, t, w, k > 0 && k < h.legs.length - 2, gaze, { ...base, grip: .55, ikRate: 14 }, hipsY, lap);
       }
       const tap = Math.max(0, Math.sin(t * 8.5)) * .16, b = .3, yaw = -.06;   // the left hand on the stone's free near corner, the elbow by his side, fingers drumming
       return { ...base, grip: .9, joints: { ...base.joints, torso: [b, yaw, 0], head: gameLook(roam(.28, 5), hipsY, b, yaw) },
@@ -2828,40 +2929,12 @@ function gamePoseAt(spot, t) {
                poles: { ...GAME_POLES, L: TAP.pole }, ik: { L: [TAP.at[0], top + TAP.at[1], edge + TAP.at[2]], R: lap.R } };
     }
     case 'reach': {   // out over the stone through the move's points (gameReachPlan), and back to his lap
-      const r = G.reach, el = t - r.t0, ease = x => x * x * (3 - 2 * x);
-      const leg = r.legs.find(l => el < l.t0 + l.dur) || r.legs.at(-1); r.leg = r.legs.indexOf(leg);
+      const r = G.reach, el = t - r.t0;
+      const { hand, leg, k } = gameLegAt(r, el); r.leg = k;
       const u = THREE.MathUtils.clamp((el - leg.t0) / leg.dur, 0, 1);
-      let hand;
-      if (leg.shake) {          // the bones cupped and shaken, just above the stone
-        const up = Math.sin(Math.min(1, u * 4) * PI / 2) * (u > .85 ? (1 - u) / .15 : 1);
-        hand = [leg.a[0] + Math.sin(el * 24) * .022 * up, leg.a[1] + .07 * up + Math.abs(Math.sin(el * 12)) * .02 * up, leg.a[2] - .02 * up];
-      } else if (leg.press) { hand = leg.a.slice(); hand[1] -= .012 * Math.sin(u * PI); }
-      else { const e = ease(u); hand = leg.a.map((v, i) => v + (leg.b[i] - v) * e); hand[1] += Math.sin(u * PI) * leg.lift; }
-      // (hand: where his fingers should be. The arm's reach places the wrist, so steer it until the fingers arrive)
-      K.arms[r.side].knuckle.getWorldPosition(_gv); const kn = gameRootLocal(_gv);
-      r.fix ??= [0, .06, -.05];
-      const gain = 1 - Math.exp(-Math.max(0, t - (r.fixT ?? t)) * 12); r.fixT = t;   // (by time, not by frame: a slow page still gets there)
-      for (let i = 0; i < 3; i++) r.fix[i] = THREE.MathUtils.clamp(r.fix[i] + (hand[i] - kn[['x', 'y', 'z'][i]]) * gain, -.2, .2);
-      const wrist = hand.map((v, i) => v + r.fix[i]);
-      // he leans in only as far as the point needs (a far square: the shoulder comes over the stone), turns the
-      // reaching shoulder forward a little, and looks where his hand is going (on the way back, at the board)
-      const s = r.side === 'R' ? -1 : 1, other = r.side === 'R' ? 'L' : 'R';
-      const want = gameLean(hand, s, hipsY, .5), b = THREE.MathUtils.clamp(want, .15, .45);   // (past ~26 deg his chest would meet the stone's edge:)
-      const ext = THREE.MathUtils.clamp((Math.hypot(hand[0] - s * .245, hand[2]) - .3) / .3, 0, 1);
-      const yaw = THREE.MathUtils.clamp(Math.atan2(hand[0], Math.max(.2, hand[2])) * .3 - s * .1 * ext, -.35, .35);
-      const sh = [s * .245, hipsY + .04 + .41 * Math.cos(b), .41 * Math.sin(b)];
-      const rise = Math.max(THREE.MathUtils.clamp((want - .36) * .35, 0, .06),   // (he comes up off the bucket a touch instead, over it)
-                            THREE.MathUtils.clamp((Math.hypot(hand[0] - sh[0], hand[1] - sh[1], hand[2] - sh[2]) - .6) * .8, 0, .05));
-      // over the stone the hand bends down at the wrist: the fingers point down to the piece along the forearm's way,
-      // and the forearm rides above the stone instead of lying on it
-      const A = K.arms[r.side], fa = gameRootLocal(A.hand.getWorldPosition(new THREE.Vector3())).sub(gameRootLocal(A.elbow.getWorldPosition(_gv)));
-      const fh = Math.hypot(fa.x, fa.z) || 1, down = r.leg > 0 && r.leg < r.legs.length - 2;
-      const flex = down ? [fa.x / fh * .57, -.82, fa.z / fh * .57] : null;   // (55 deg down)
+      const w = leg.high ? 1 : k === 0 ? gEase(u) : k === r.legs.length - 1 ? 1 - gEase(u) : 1;   // (in his lap it's the wrist that rests; out over the stone, his fingers' pinch goes to the point)
       const gaze = r.leg >= r.legs.length - 2 ? mid : r.leg === 0 ? r.legs[1].b : leg.press || leg.shake ? leg.a : leg.b;
-      return { ...base, hipsY: hipsY + rise, grip: .95, ikRate: 22, wrists: flex ? { [r.side]: flex } : null,
-               joints: { ...base.joints, torso: [b, yaw, 0], head: gameLook(gaze, hipsY + rise, b, yaw) },
-               poles: { [other]: GAME_POLES[other], [r.side]: gamePole(r.side, wrist) },
-               ik: { [other]: lap[other], [r.side]: wrist } };
+      return gameArmTo(r, r.side, hand, t, w, (r.leg > 0 || leg.high) && r.leg < r.legs.length - 2, gaze, { ...base, grip: leg.shake || k >= r.legs.length - 2 ? .95 : .5, ikRate: 22 }, hipsY, lap);   // (fingers open and pointing down to pick a thing up; closed round the bones he shakes)
     }
     case 'pleased': {   // he won: sits back, a nod or two, an open hand toward you over the stone: good game
       const nod = since < 1.6 ? Math.sin(since * 7) * .12 * (1 - since / 1.6) : 0;
@@ -3952,7 +4025,7 @@ window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { re
     camera.position.set(...p); camera.lookAt(...at);
     const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); lookYaw = e.y; lookPitch = e.x; flyVel.set(0, 0, 0);
   },
-  updateSky, visitorArrived, gameUpdate, G, gameStone: GAME_STONE, CHIN, TAP,   // (G: the game stone's state, for testing; gameStone: its solid parts, for docs/dev/game-poses.js)
+  updateSky, visitorArrived, gameUpdate, G, gameStone: GAME_STONE, CHIN, TAP, gamePinch,   // (G: the game stone's state, for testing; gameStone: its solid parts, for docs/dev/game-poses.js)
   setCreatures(list, traces = [], helpers) { state = { ...(state || {}), creatures: { seeing: 4, current: list, traces, ...(helpers ? { helpers } : {}) } }; return showBeings().then(() => beings.size); },   // testing
   whoHelped, beingCaption, beingRoot: id => beings.get(id)?.root, get card() { return $('card').innerText; }, get caption() { return $('caption').innerText; },   // testing
   get tracesHere() { return [...traceMarks.keys()]; },
