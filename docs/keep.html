@@ -2657,14 +2657,14 @@ function gameReveal(i) {   // a move appears on the stone and the parchment
 function gameReachPlan(i, t) {
   const move = G.moves[i], his = gSide('rooken'), D = GAME_BOARD_Z - GAME_Z;
   const steps = G.game.steps ? G.game.steps(move, G.pos, his) : [{ at: G.game.cell(move, his) }];
-  const side = steps.reduce((a, s) => a + s.at[0], 0) / steps.length > .06 ? 'L' : 'R';   // (things on his left: the left hand)
+  const side = G.game.hand?.(steps) ?? (steps.reduce((a, s) => a + s.at[0], 0) / steps.length > .06 ? 'L' : 'R');   // (things on his left: the left hand)
   const rest = [side === 'R' ? -.17 : .17, GAME_SEAT + .2, .4], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
   const legs = [], touch = [];
   let tt = 0, prev = rest;
   steps.forEach((s, j) => {
     const p = [s.at[0], GAME_TOP + .045, D + s.at[1]], dur = .3 + far(prev, p) * 1.1;
     legs.push({ a: prev, b: p, t0: tt, dur, lift: j ? .05 : .1 }); tt += dur;
-    const dwell = s.shake ? .9 : s.take ? .48 : .16;   // (a piece he takes he tips over first: pieceTable)
+    const dwell = s.shake ? .9 : s.take ? .48 : s.dwell ?? .16;   // (a piece he takes he tips over first: pieceTable)
     if (!s.shake) touch.push(tt);
     legs.push({ a: p, b: p, t0: tt, dur: dwell, press: true, shake: s.shake }); tt += dwell;
     if (s.shake) touch.push(tt);
@@ -2762,10 +2762,11 @@ function gamePose(spot, t) {
       const gain = 1 - Math.exp(-Math.max(0, t - (r.fixT ?? t)) * 12); r.fixT = t;   // (by time, not by frame: a slow page still gets there)
       for (let i = 0; i < 3; i++) r.fix[i] = THREE.MathUtils.clamp(r.fix[i] + (hand[i] - kn[['x', 'y', 'z'][i]]) * gain, -.2, .2);
       const wrist = hand.map((v, i) => v + r.fix[i]);
-      const reachZ = Math.hypot(hand[2], hand[0] * .7), bend = THREE.MathUtils.clamp((reachZ - .4) * 2.6, .3, 1.05);
+      const P = G.game.reachPose || {};   // (a game of small things near him can ask for a lighter lean: hundreds)
+      const reachZ = Math.hypot(hand[2], hand[0] * .7), bend = THREE.MathUtils.clamp((reachZ - .4) * 2.6 * (P.lean ?? 1), P.min ?? .3, 1.05);
       const rise = THREE.MathUtils.clamp((reachZ - .72) * .9, 0, .14), other = r.side === 'R' ? 'L' : 'R';
       return { ...base, hipsY: base.hipsY + rise, grip: .95, ikRate: 22,
-               joints: { ...base.joints, torso: [bend, -hand[0] * .8, 0], head: [.75, -hand[0] * 1.2, 0] },
+               joints: { ...base.joints, torso: [bend, -hand[0] * .8, 0], head: [P.head ?? .75, -hand[0] * 1.2, 0] },
                ik: { [other]: [r.side === 'R' ? .2 : -.2, top + .05, D - .3], [r.side]: wrist } };
     }
     case 'pleased': {   // he won: sits back, a nod or two, an open hand toward you: good game
@@ -2828,7 +2829,7 @@ function gamePanelText() {
     s = tb.result === 'left' ? 'The game was left unfinished.' : !end ? 'Over.' : end.winner === null ? (end.why ? `A draw: ${end.why}.` : 'A draw.')
       : (end.why ? end.why[0].toUpperCase() + end.why.slice(1) + '! ' : '') + (gWho(end.winner) === 'rooken' ? 'He wins.' : mine ? 'You win!' : `${tb.name || 'The visitor'} wins.`);
   } else if (!seated) s = 'He’s coming over to the stone…';
-  else if (gAwaiting()) s = 'The bones are in the air…';
+  else if (gAwaiting()) s = G.game.air || 'The dice are in the air…';
   else if (G.reach) s = 'He makes his move…';
   else if (gTurn() === 'rooken') s = 'He’s thinking…';
   else s = !mine ? `${tb.name || 'The visitor'} to move.` : G.game.hint ? G.game.hint(G.pos, G.sel) : `Your move: chalk an ${yourMark}.`;

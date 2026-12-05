@@ -341,7 +341,7 @@ export default function (component) {
   window.__gameBridge = { v: ((before && before.v) || 0) + 1, data, send: m => setTriggerValue('act', Object.assign({}, m, { at: Date.now() + Math.random() })) };
 }
 """
-SOON = "hnefatafl, and hundreds (a second dice game)"
+SOON = "quoits, skittles, kubb, liar's dice, and twenty questions"
 
 
 @st.cache_resource(show_spinner=False)

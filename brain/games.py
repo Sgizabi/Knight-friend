@@ -40,6 +40,7 @@ GAMES = {
     "hnefatafl": {"name": "hnefatafl", "skill": .66, "every": 9, "max_moves": 300, "sides": ("attackers", "defenders, with the king")},
     "foxgeese": {"name": "fox and geese", "skill": .7, "every": 7, "max_moves": 300, "sides": ("geese", "fox")},
     "tali": {"name": "tali (knucklebones)", "skill": .8, "every": 6, "max_moves": 400},
+    "hundreds": {"name": "hundreds", "skill": .78, "every": 6, "max_moves": 400},
 }
 RULES = {   # the rules card on the Games tab (the board over the keep has the same, from docs/games.js)
     "tictactoe": "**Goal:** three of your marks in a row: across, down or corner to corner.\n\n"
@@ -117,6 +118,20 @@ RULES = {   # the rules card on the Games tab (the board over the keep has the s
             "- Venus, all four sides different (1, 3, 4 and 6), beats the dog and doubles the turn's points.\n\n"
             "*The bones and the named throws, Venus and the dog, are Roman; the scoring is a simple house game "
             "on top. The longer you throw, the likelier the dog comes.*",
+    "hundreds": "**Goal:** bank 3000 points first, then hold on to the lead.\n\n"
+                "- A coin decides who throws first.\n"
+                "- On your turn, throw all six dice. From each throw, set aside at least one die that scores. Then "
+                "throw the rest again, or stop and bank the turn's points.\n"
+                "- What scores (only dice from the same throw count together): a 1 is 100, a 5 is 50. Three of a "
+                "kind is 100 times the number (three 1s: 1000). Each die past three doubles it (four 4s: 800). "
+                "1-2-3-4-5-6 in one throw: 1500. Three pairs: 750.\n"
+                "- A throw with nothing in it that scores is a bust: the turn's points are lost and the turn passes.\n"
+                "- Set aside all six, every one scoring, and you throw all six again, the points still riding.\n"
+                "- Bank 3000 or more and the other player gets one last turn to beat your score. Then the higher "
+                "score wins.\n\n"
+                "*An old tavern game with many names and many house rules; these are the stone's. The fewer dice you "
+                "throw, the likelier a bust: with one die, two times in three. To play: click the dice you set aside, "
+                "then Throw or Bank.*",
 }
 MOMENTS = {   # what a move meant (the same keys as docs/games.js), told from his side: (his move, theirs)
     "fork": ("You made two threats at once: they can only block one.",
@@ -190,6 +205,21 @@ GAME_MOMENTS = {   # moments that read differently in a game (the same keys as t
         "big": ("You've piled up a lot of points this turn and threw again.",
                 "{who} has piled up a lot of points this turn and keeps throwing."),
     },
+    "hundreds": {
+        "bust": ("Nothing in your own throw scored (a bust), so you lost your turn's points.",
+                 "Nothing in {who}'s throw scored (a bust), so they lost their turn's points."),
+        "bust_big": ("Nothing in your own throw scored (a bust), so you lost the big pile of points you'd built this turn.",
+                     "Nothing in {who}'s throw scored (a bust), so they lost the big pile of points they'd built this turn."),
+        "sweep": ("Every die you set aside scored, so you threw all six again with your points still riding.",
+                  "Every die {who} set aside scored, so they threw all six again with their points still riding."),
+        "great": ("Your own throw came up big: a thousand points or more in it.",
+                  "{who}'s throw came up big: a thousand points or more in it."),
+        "bank": ("You stopped and banked a good pile of points.", "{who} stopped and banked a good pile of points."),
+        "reach": ("You banked past 3000: {who} gets one last turn to beat your score.",
+                  "{who} banked past 3000: you get one last turn to beat their score."),
+        "big": ("You've piled up over a thousand points this turn and threw again.",
+                "{who} has piled up over a thousand points this turn and keeps throwing."),
+    },
 }
 
 
@@ -198,7 +228,7 @@ def moment_text(game, key):
 
 
 LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
-        "cornered", "venus", "dog_big", "queen", "hang", "promote", "missed_mate", "road", "two_roads", "hemmed"}   # always worth a line (if he wants one)
+        "cornered", "venus", "dog_big", "bust_big", "sweep", "great", "reach", "queen", "hang", "promote", "missed_mate", "road", "two_roads", "hemmed"}   # always worth a line (if he wants one)
 GAMES_BUDGET = {"main": 25000, "check": 25000}   # tokens a day for game talk, per model
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
 CHOICE_TOKENS = 900
@@ -295,7 +325,7 @@ def tali_state(moves):
         else:
             pts = (pts + total) * 2 if kind == "venus" else pts + total
     winner = next((i for i in (0, 1) if score[i] >= TALI_GOAL), None)
-    return {"score": score, "pts": pts, "turn": turn, "last": last, "winner": winner}
+    return {"score": score, "pts": pts, "turn": turn, "last": last, "winner": winner, "over": winner is not None}
 
 
 def tali_moment(before, move, after):
@@ -316,6 +346,112 @@ def tali_board(state, his):
     return (f"Scores (first to {TALI_GOAL}): you {state['score'][his]}, the visitor {state['score'][1 - his]}. "
             + (f"Last throw: {faces}. " if faces else "")
             + f"{'Your' if state['turn'] == his else 'Their'} turn, {state['pts']} points riding on it.")
+
+
+# ---------------------------------------------------------------- hundreds: rolled here too
+HD_GOAL = 3000
+
+
+def hd_score(faces):
+    """What these dice score together (the same as hdScore in docs/games.js): 0 unless every one counts."""
+    c = [0] * 7
+    for f in faces:
+        c[f] += 1
+    s, every = 0, True
+    for f in range(1, 7):
+        if c[f] >= 3:
+            s += (1000 if f == 1 else f * 100) * 2 ** (c[f] - 3)
+        elif f == 1:
+            s += c[f] * 100
+        elif f == 5:
+            s += c[f] * 50
+        elif c[f]:
+            every = False
+    if len(faces) == 6:
+        if all(n == 1 for n in c[1:]):
+            return 1500
+        if all(n % 2 == 0 for n in c):
+            return max(s if every else 0, 750)
+    return s if every else 0
+
+
+def hd_best(faces):
+    return max((hd_score([f for i, f in enumerate(faces) if m >> i & 1]) for m in range(1, 1 << len(faces))), default=0)
+
+
+def hundreds_roll(n):
+    return [_dice.randint(1, 6) for _ in range(n)]
+
+
+def hundreds_state(moves):
+    """The same reckoning as hundreds.play in docs/games.js: scores, the turn's points, whose turn, the dice
+    of the last throw still in play (None at the start of a turn), who got to the goal first (chase: the
+    other side has one last turn), and whether it's over."""
+    score, pts, turn, dice, last, chase, done = [0, 0], 0, 0, None, None, None, False
+    for m in moves:
+        kept = [dice[i] for i in m["keep"]] if dice else []
+        pts += hd_score(kept)
+        if m["a"] == "stop":
+            score[turn] += pts
+            done = chase is not None
+            reached = not done and score[turn] >= HD_GOAL
+            chase = turn if reached else chase
+            last = {"stop": True, "banked": pts, "reached": reached}
+            pts, turn, dice = 0, 1 - turn, None
+            continue
+        best = hd_best(m["r"])
+        last = {"r": m["r"], "best": best, "sweep": bool(dice) and len(kept) == len(dice), "lost": 0 if best else pts}
+        if best:
+            dice = m["r"]
+        else:
+            done = chase is not None
+            pts, turn, dice = 0, 1 - turn, None
+    winner = (0 if score[0] > score[1] else 1 if score[1] > score[0] else None) if done else None
+    return {"score": score, "pts": pts, "turn": turn, "dice": dice, "last": last, "chase": chase,
+            "over": done, "winner": winner}
+
+
+def hundreds_keep_ok(state, move):
+    """Set aside nothing at the start of a turn; after a throw, at least one die of it, all of them scoring."""
+    keep, dice = move["keep"], state["dice"]
+    if dice is None:
+        return move["a"] == "throw" and not keep
+    return bool(keep) and keep[-1] < len(dice) and hd_score([dice[i] for i in keep]) > 0
+
+
+def hundreds_moment(before, move, after):
+    if after["over"]:
+        return "win"
+    last = after["last"]
+    if move["a"] == "stop":
+        return "reach" if last["reached"] else "bank" if last["banked"] >= 500 else ""
+    if not last["best"]:
+        return "bust_big" if last["lost"] >= 400 else "bust"
+    if last["best"] >= 1000:
+        return "great"
+    if last["sweep"]:
+        return "sweep"
+    return "big" if after["pts"] >= 1000 > before["pts"] else ""
+
+
+def hundreds_board(state, his):
+    last, bits = state["last"] or {}, []
+    mover = state["turn"] if last.get("r") and last["best"] else 1 - state["turn"]   # (a bust or a bank passes the turn)
+    whose = "Your own" if mover == his else "Their"
+    if last.get("r"):
+        bits.append(f"{whose} last throw: {', '.join(map(str, last['r']))}"
+                    + (f" (worth up to {last['best']} if the best dice are set aside). " if last["best"] else
+                       ": nothing in it scored, a bust. "))
+    elif last.get("stop"):
+        bits.append(f"{'You' if mover == his else 'They'} just banked {last['banked']} points. ")
+    chase = state["chase"]
+    if chase is not None and not state["over"]:
+        bits.append(f"{'You' if chase == his else 'They'} got to {HD_GOAL} first, so {'they get' if chase == his else 'you get'} "
+                    f"one last turn to beat {state['score'][chase]}. ")
+    return (f"Scores (to {HD_GOAL}): you {state['score'][his]}, the visitor {state['score'][1 - his]}. "
+            + "".join(bits)
+            + f"{'Your' if state['turn'] == his else 'Their'} turn, {state['pts']} points riding on it"
+            + (f", {len(state['dice'])} dice in play." if state["dice"] else "."))
 
 
 NO_LINES = {   # (shown by the page, not said by him: he never hears the ask)
@@ -475,6 +611,26 @@ def clean_line(text):
     return text
 
 
+def _tali_throw(before, move):
+    if move["a"] == "stop":
+        return {"a": "stop"} if before["pts"] > 0 else None
+    return {"a": "throw", "r": tali_roll()}
+
+
+def _hundreds_throw(before, move):
+    if not hundreds_keep_ok(before, move):
+        return None
+    if move["a"] == "stop":
+        return {"a": "stop", "keep": move["keep"]}
+    left = len(before["dice"]) - len(move["keep"]) if before["dice"] else 6
+    return {"a": "throw", "keep": move["keep"], "r": hundreds_roll(left or 6)}
+
+
+# the dice games: reckoned on the server, which rolls every throw: (state, the move as rolled or None, moment, board)
+DICE_GAMES = {"tali": (tali_state, _tali_throw, tali_moment, tali_board),
+              "hundreds": (hundreds_state, _hundreds_throw, hundreds_moment, hundreds_board)}
+
+
 class Table:
     """The one game stone. Every method is safe to call from any viewer's thread."""
 
@@ -569,19 +725,20 @@ class Table:
             t = self.t
             if not t or t["sid"] != sid or t["status"] != "playing" or n != len(t["moves"]):
                 return False
-            tali = t["game"] == "tali"
-            before = tali_state(t["moves"]) if tali else None
-            turn = ("visitor", "rooken")[((before["turn"] if tali else n) + (t["first"] == "rooken")) % 2]
+            dice = DICE_GAMES.get(t["game"])
+            before = dice[0](t["moves"]) if dice else None
+            turn = ("visitor", "rooken")[((before["turn"] if dice else n) + (t["first"] == "rooken")) % 2]
             if side != turn or not self._valid(t, move) or len(t["moves"]) >= 400:
                 return False
-            if tali:   # the throw is rolled here (no screen can choose it); what it meant is reckoned here too
-                if move["a"] == "stop" and before["pts"] <= 0:
+            if dice:   # the throw is rolled here (no screen can choose it); what it meant is reckoned here too
+                move = dice[1](before, move)
+                if move is None:
                     return False
-                move = {"a": "throw", "r": tali_roll()} if move["a"] == "throw" else {"a": "stop"}
-                after = tali_state(t["moves"] + [move])
+                after = dice[0](t["moves"] + [move])
                 his = 0 if t["first"] == "rooken" else 1
-                moment, board = tali_moment(before, move, after), tali_board(after, his)
-                end = None if after["winner"] is None else ("rooken" if after["winner"] == his else "visitor")
+                moment, board = dice[2](before, move, after), dice[3](after, his)
+                end = (None if not after["over"] else "draw" if after["winner"] is None
+                       else "rooken" if after["winner"] == his else "visitor")
             now = self.clock()
             t["moves"].append(move)
             t["seen"] = now
@@ -681,6 +838,10 @@ class Table:
                     and move["from"] != move["to"])
         if game == "tali":
             return move in ({"a": "throw"}, {"a": "stop"})
+        if game == "hundreds":
+            keep = move.get("keep")
+            return (set(move) == {"a", "keep"} and move["a"] in ("throw", "stop") and isinstance(keep, list)
+                    and len(keep) <= 6 and all(sq(i, 6) for i in keep) and keep == sorted(set(keep)))
         return False
 
     def _finish(self):

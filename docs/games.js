@@ -2097,7 +2097,7 @@ function tlLand(n) {   // where the four bones come to rest after throw n, and h
 }
 
 export const tali = {
-  id: 'tali', name: 'Tali (knucklebones)', marks: null,
+  id: 'tali', name: 'Tali (knucklebones)', marks: null, air: 'The bones are in the air…',
   rules: {
     goal: `Be the first to bank ${TALI_GOAL} points.`,
     how: ['A coin decides who throws first.',
@@ -2295,4 +2295,360 @@ function taliBone(ctx, x, y, s, face, color, seed) {
   ctx.restore();
 }
 
-export const GAMES = { tictactoe, morris, draughts, chess, hnefatafl, foxgeese, tali };
+// ------------------------------------------------------------------ hundreds
+// Six dice. A turn is a run of throws: from each throw set aside at least one die that scores (only dice of
+// the same throw count together), then throw the rest again or stop and bank the turn's points. A throw with
+// nothing in it that scores is a bust: the turn's points are lost and the turn passes. Set aside all six,
+// every one scoring, and all six are thrown again with the points still riding. Bank HD_GOAL or more and the
+// other side has one last turn to beat it; then the higher score wins (level: a draw).
+// Like tali, the throws are rolled by the server (brain/games.py): { a: 'throw', keep: [which dice of the last
+// throw go aside] } goes up and comes back with r (the faces of the dice thrown); { a: 'stop', keep } banks.
+export const HD_GOAL = 3000;
+const HD_ALL = [0, 1, 2, 3, 4, 5];
+// what these dice score together: 0 unless every one of them counts
+export function hdScore(faces) {
+  const c = [0, 0, 0, 0, 0, 0, 0];
+  for (const f of faces) c[f]++;
+  let s = 0, all = true;
+  for (let f = 1; f <= 6; f++) {
+    if (c[f] >= 3) s += (f === 1 ? 1000 : f * 100) * 2 ** (c[f] - 3);   // three of a kind; each one more doubles it
+    else if (f === 1) s += c[f] * 100;
+    else if (f === 5) s += c[f] * 50;
+    else if (c[f]) all = false;
+  }
+  if (faces.length === 6) {
+    if (c.every((n, f) => !f || n === 1)) return 1500;                    // 1-2-3-4-5-6
+    if (c.every(n => n % 2 === 0)) return Math.max(all ? s : 0, 750);      // three pairs
+  }
+  return all ? s : 0;
+}
+// the ways to set dice aside from a throw: one per different handful, [{ keep: [indices], s, left }]
+export function hdKeeps(faces) {
+  const out = [], seen = new Set();
+  for (let m = 1; m < 1 << faces.length; m++) {
+    const keep = faces.map((_, i) => i).filter(i => m >> i & 1), got = keep.map(i => faces[i]);
+    const key = [...got].sort().join(''), s = hdScore(got);
+    if (!s || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ keep, s, left: faces.length - keep.length || 6 });
+  }
+  return out;
+}
+export const hdBest = faces => hdKeeps(faces).reduce((a, o) => Math.max(a, o.s), 0);
+const hdSays = f => f.join(' · ');
+const HD_LAND = (n, of) => {   // where the dice of throw n come to rest
+  const r = rngOf(n * 4111 + of * 37 + 7);
+  const per = Math.ceil(of / 2), rows = of > 3 ? 2 : 1;   // a loose scatter, two rows of up to three: all of it in easy reach
+  return Array.from({ length: of }, (_, i) => {
+    const row = rows > 1 && i >= per ? 1 : 0, n = row ? of - per : rows > 1 ? per : of, c = row ? i - per : i;
+    return { x: (c - (n - 1) / 2) * .056 + (row ? .018 : -.01) + (r() - .5) * .014, z: -.004 + row * .048 + (r() - .5) * .016, yaw: r() * Math.PI * 2 };
+  });
+};
+const HD_DIE = .02;
+// Everything he touches stays in easy reach in front of him (whichever hand is nearer does it): his row of dice
+// set aside straight before him, his score chalked to his right, and at the start of his turn the visitor pushes
+// all six over to a heap before him.
+const hdAside = (j, me) => [(j - 2.5) * .027, me ? -.085 : .125];   // the turn's dice set aside, each side's row
+const hdChalk = me => [-.18, me ? -.145 : .265];                      // where each side's score is chalked
+const hdHeap = (j, me) => [(me ? 0 : .2) + ((j % 3) - 1) * .026, (me ? -.03 : .14) + (Math.floor(j / 3) - .5) * .026];   // six dice waiting for the next thrower
+function hdAt(d, his) {   // where a die is on the stone: [x, z, yaw]
+  if (d.at === 'aside') { const [x, z] = hdAside(d.j, d.side === his); return [x, z, .1 * (d.j % 2) - .05]; }
+  if (d.at === 'throw') { const l = HD_LAND(d.n, d.of)[d.j]; return [l.x, l.z, l.yaw]; }
+  const [x, z] = hdHeap(d.j, d.side === his); return [x, z, .3 * d.j];
+}
+const hdHand = (table, to) => table.map((d, j) => ({ f: d.f, at: 'heap', j, side: to }));   // the turn passes: the dice go over
+// the stopping points: about where one more throw stops paying, by how many dice are left to throw (with one
+// die, two throws in three are busts; with six, one in forty). Behind or near the end, he throws on longer.
+const HD_BUST = [0, .667, .444, .278, .157, .077, .023];
+const HD_ON = [0, 200, 133, 111, 110, 154, 1e9];   // (what throwing on is worth, about: stop at HD_ON / HD_BUST)
+
+export const hundreds = {
+  id: 'hundreds', name: 'Hundreds', marks: null, air: 'The dice are in the air…',
+  reachPose: { lean: .6, min: .12, head: .4 },   // (small dice close to him: he leans in a little and looks down, no more)
+  rules: {
+    goal: `Bank ${HD_GOAL} points first, then hold on to the lead.`,
+    how: ['A coin decides who throws first.',
+          'On your turn, throw all six dice. From each throw, set aside at least one die that scores. Then throw the rest again, or stop and bank the turn’s points.',
+          'What scores (only dice from the same throw count together): a 1 is 100, a 5 is 50. Three of a kind is 100 times the number (three 1s: 1000). Each die past three doubles it (four 4s: 800). 1-2-3-4-5-6 in one throw: 1500. Three pairs: 750.',
+          'A throw with nothing in it that scores is a bust: the turn’s points are lost and the turn passes.',
+          'Set aside all six, every one scoring, and you throw all six again, the points still riding.',
+          `Bank ${HD_GOAL} or more and the other player gets one last turn to beat your score. Then the higher score wins.`],
+    tip: 'An old tavern game with many names and many house rules; these are the stone’s. The fewer dice you throw, the likelier a bust: with one die, two times in three. To play: click the dice you set aside, then Throw or Bank.',
+  },
+  start: () => ({ score: [0, 0], pts: 0, turn: 0, n: 0, dice: null, sets: [], last: null, chase: null, done: false,
+                  table: HD_ALL.map(j => ({ f: [5, 2, 1, 6, 3, 4][j], at: 'heap', j, side: 0 })) }),
+  rolled: m => m.a === 'throw',
+  legal(pos) {
+    if (this.over(pos)) return [];
+    if (!pos.dice) return [{ a: 'throw', keep: [] }];
+    return hdKeeps(pos.dice.map(d => d.f)).flatMap(o => [{ a: 'throw', keep: o.keep }, { a: 'stop', keep: o.keep }]);
+  },
+  play(pos, m) {
+    const s = pos.turn, score = pos.score.slice(), table = pos.table.map(d => ({ ...d }));
+    const kept = pos.dice ? m.keep.map(i => pos.dice[i]) : [], ks = hdScore(kept.map(d => d.f));
+    const pts = pos.pts + ks, sets = kept.length ? [...pos.sets, { faces: kept.map(d => d.f), s: ks }] : pos.sets;
+    let j = table.filter(d => d.at === 'aside' && d.side === s).length;
+    for (const d of kept) table[d.id] = { f: d.f, at: 'aside', j: j++, side: s };
+    const ends = pos.chase !== null;   // (this was the last turn, to beat the one who got there first)
+    if (m.a === 'stop') {
+      score[s] += pts;
+      const chase = pos.chase ?? (score[s] >= HD_GOAL ? s : null);
+      return { score, pts: 0, turn: 1 - s, n: pos.n + 1, dice: null, sets: [], table: hdHand(table, 1 - s), chase, done: ends,
+               last: { stop: true, banked: pts, side: s, sets, reached: !ends && chase === s } };
+    }
+    let ids = pos.dice ? pos.dice.filter((_, i) => !m.keep.includes(i)).map(d => d.id) : HD_ALL;
+    const sweep = !ids.length;
+    if (sweep) ids = HD_ALL;
+    const dice = m.r.map((f, k) => ({ f, id: ids[k] }));
+    for (const [k, d] of dice.entries()) table[d.id] = { f: d.f, at: 'throw', j: k, of: dice.length, n: pos.n };
+    const best = hdBest(m.r), last = { r: m.r, best, side: s, n: pos.n, sweep, lost: best ? 0 : pts, sets };
+    if (!best) return { score, pts: 0, turn: 1 - s, n: pos.n + 1, dice: null, sets: [], table: hdHand(table, 1 - s), last, chase: pos.chase, done: ends };
+    return { score, pts, turn: s, n: pos.n + 1, dice, sets, table, last, chase: pos.chase, done: false };
+  },
+  over(pos) { if (!pos.done) return null; const [a, b] = pos.score; return { winner: a > b ? 0 : b > a ? 1 : null }; },
+  // Which dice to set aside, and whether to throw on: each way of setting aside is worth its points, plus
+  // about what throwing on with the dice left is worth, less the turn's points times the chance of a bust.
+  // Tired or low, he's rasher or more timid than he means to be, and now and then sets aside a lesser handful.
+  think(pos, strength, rng = Math.random) {
+    const s = pos.turn, mine = pos.score[s], theirs = pos.score[1 - s];
+    if (!pos.dice) return { move: { a: 'throw', keep: [] }, ms: 900 + rng() * 900, slip: false };
+    const opts = hdKeeps(pos.dice.map(d => d.f)), most = opts.reduce((a, o) => o.s > a.s ? o : a);
+    if (pos.chase !== null) {   // the last turn: past their score, bank; short of it, banking is no use, so throw on
+      if (mine + pos.pts + most.s > theirs) return { move: { a: 'stop', keep: most.keep }, ms: 900 + rng() * 600, slip: false };
+      const on = opts.map(o => ({ o, v: (1 - HD_BUST[o.left]) * (1 + o.s / 1000) })).sort((a, b) => b.v - a.v)[0].o;
+      return { move: { a: 'throw', keep: on.keep }, ms: 1300 + rng() * 1500, slip: false };
+    }
+    if (mine + pos.pts + most.s >= HD_GOAL) return { move: { a: 'stop', keep: most.keep }, ms: 900 + rng() * 600, slip: false };
+    const urge = (theirs >= HD_GOAL - 350 ? 3 : theirs - mine > 600 ? 1.35 : mine - theirs > 600 ? .8 : 1)
+               * (1 + (1 - strength) * (rng() * 1.3 - .55));
+    const go = opts.map(o => ({ o, v: (1 - HD_BUST[o.left]) * (pos.pts + o.s) + HD_ON[o.left] * urge })).sort((a, b) => b.v - a.v);
+    let pick = go[0], slip = false;
+    if (go.length > 1 && rng() > .5 + .5 * strength && go[1].v > go[0].v * .8) { pick = go[1]; slip = true; }
+    const bank = pos.pts + most.s, on = pick.v > bank;
+    const close = Math.abs(pick.v - bank) < bank * .12;
+    return { move: on ? { a: 'throw', keep: pick.o.keep } : { a: 'stop', keep: most.keep }, slip,
+             ms: 1100 + rng() * 1300 + Math.min(opts.length, 8) * 120 + (close ? 1000 : 0) };
+  },
+  moment: () => '',   // (the server knows the throw before anyone; it says what a throw meant)
+  describe(pos, his) {
+    return `Scores (to ${HD_GOAL}): you ${pos.score[his]}, the visitor ${pos.score[1 - his]}. `
+      + (pos.chase !== null && !pos.done ? `${pos.chase === his ? 'You' : 'They'} got there first: ${pos.chase === his ? 'they have' : 'you have'} one last turn to beat it. ` : '')
+      + `${pos.turn === his ? 'Your' : 'Their'} turn, ${pos.pts} points riding on it.`;
+  },
+  hint(pos, sel = []) {
+    if (!pos.dice) return pos.chase !== null ? `Your last turn: beat ${pos.score[pos.chase]}. Throw all six dice.` : 'Your turn: throw all six dice.';
+    if (!sel.length) return 'Click the dice that score to set them aside: 1s, 5s, three of a kind…';
+    const s = hdScore(sel.map(i => pos.dice[i].f)), left = pos.dice.length - sel.length || 6;
+    return s ? `Set aside ${s}: throw ${left === 6 ? 'all six' : `the other ${left}`} again, or bank ${pos.pts + s}.`
+             : 'Those don’t all score together. Click a die again to put it back.';
+  },
+  // his hand: the dice he sets aside picked up one by one and set down together in his row, then the dice to
+  // throw gathered up (a heap at a time) and shaken; to bank, he chalks his new score instead
+  steps(m, before, his) {
+    const me = before.turn === his, out = [], kept = before.dice ? m.keep.map(i => before.dice[i]) : [];
+    const sweep = m.a === 'throw' && before.dice && kept.length === before.dice.length;
+    const mid = ids => ids.map(id => hdAt(before.table[id], his)).reduce((a, p) => [a[0] + p[0] / ids.length, a[1] + p[1] / ids.length], [0, 0]);
+    if (kept.length && !sweep) {
+      let j = before.table.filter(d => d.at === 'aside' && d.side === before.turn).length;
+      for (const d of kept) out.push({ at: hdAt(before.table[d.id], his).slice(0, 2), grab: [d.id], dwell: .22 });
+      const drop = {}; for (const d of kept) drop[d.id] = hdAside(j++, me);
+      const xs = Object.values(drop);
+      out.push({ at: [xs.reduce((a, p) => a + p[0], 0) / xs.length, xs[0][1]], drop, dwell: .22 });
+    }
+    if (m.a === 'stop') { const [x, z] = hdChalk(me); out.push({ at: [x + .02, z], dwell: .5 }); return out; }
+    const ids = sweep || !before.dice ? HD_ALL : before.dice.filter((_, i) => !m.keep.includes(i)).map(d => d.id);
+    for (const at of ['heap', 'throw', 'aside']) {
+      const heap = ids.filter(id => before.table[id].at === at && !(sweep && kept.some(d => d.id === id)));
+      if (heap.length) out.push({ at: mid(heap), grab: heap, dwell: .22 });
+    }
+    if (sweep) out.push({ at: mid(kept.map(d => d.id)), grab: kept.map(d => d.id), dwell: .22 });
+    out.push({ at: [0, -.04], shake: true });
+    return out;
+  },
+  hand(steps) {   // the hand on the side of what he picks up and chalks (the row and the heap are straight before him)
+    const g = steps.filter(st => !st.shake && !st.drop);
+    return g.length && g.reduce((a, st) => a + st.at[0], 0) / g.length > .02 ? 'L' : 'R';
+  },
+  cell: () => [0, 0],
+  panel: {
+    layout: (w, h) => ({ dice: HD_ALL.map(i => [w * (.135 + i * .146), h * .31]), d: w * .052,
+                         btn: [[w * .1, h * .7, w * .38, h * .1], [w * .52, h * .7, w * .38, h * .1]] }),
+    spot(x, y, w, h, pos) {
+      const L = this.layout(w, h);
+      if (pos.dice) for (let i = 0; i < pos.dice.length; i++) { const [cx, cy] = L.dice[i]; if (Math.abs(x - cx) < L.d * 1.25 && Math.abs(y - cy) < L.d * 1.4) return 'd' + i; }
+      for (let i = 0; i < 2; i++) { const [bx, by, bw, bh] = L.btn[i]; if (x >= bx && x <= bx + bw && y >= by && y <= by + bh) return i ? 'stop' : 'throw'; }
+      return null;
+    },
+    pick(x, y, w, h, pos, ui = {}) {
+      const id = this.spot(x, y, w, h, pos), sel = ui.sel || [];
+      if (!id) return { sel };
+      if (id[0] === 'd') { const i = +id.slice(1); return { sel: sel.includes(i) ? sel.filter(v => v !== i) : [...sel, i].sort((a, b) => a - b) }; }
+      if (!pos.dice) return id === 'throw' ? { move: { a: 'throw', keep: [] } } : { sel };
+      if (!sel.length || !hdScore(sel.map(i => pos.dice[i].f))) return { sel };
+      return { move: { a: id === 'stop' ? 'stop' : 'throw', keep: sel.slice() } };
+    },
+    draw(ctx, w, h, pos, ui) {
+      const L = this.layout(w, h), his = ui.his ?? 1, font = n => `${n}px VT323, monospace`, sel = ui.sel || [];
+      ctx.clearRect(0, 0, w, h);
+      ctx.textBaseline = 'middle';
+      for (const [side, y] of [[his, h * .09], [1 - his, h * .93]]) {   // the scores: his at the top, the visitor's at the bottom
+        const color = ui.colors[side];
+        ctx.fillStyle = color; ctx.font = font(32); ctx.textAlign = 'left';
+        ctx.fillText(side === his ? 'Rooken' : ui.you || 'You', w * .05, y);
+        ctx.textAlign = 'right'; ctx.fillText(`${pos.score[side]}`, w * .95, y);
+        const bar = Math.min(1, pos.score[side] / HD_GOAL);   // how far along to the goal
+        inkLine(ctx, w * .3, y + 2, w * .78, y + 2, 600 + side, 1.2, INK.faint);
+        if (bar > 0) inkLine(ctx, w * .3, y + 2, w * (.3 + .48 * bar), y + 2, 610 + side, 3, color);
+        if (pos.turn === side && !hundreds.over(pos)) inkLine(ctx, w * .04, y + 19, w * .22, y + 19, 400 + side, 2, color);   // whose turn
+      }
+      if (pos.chase !== null && !pos.done) {
+        ctx.fillStyle = ui.colors[1 - pos.chase]; ctx.font = font(25); ctx.textAlign = 'center';
+        ctx.fillText(`${1 - pos.chase === his ? 'Rooken’s' : ui.you === 'You' ? 'Your' : `${ui.you}’s`} last turn: beat ${pos.score[pos.chase]}`, w / 2, h * .185);
+      }
+      const last = pos.last, p = ui.grow ? ease(ui.grow.p) : 1, thrower = pos.dice ? pos.turn : last?.side;
+      const faces = pos.dice ? pos.dice.map(d => d.f) : last?.r || null;
+      if (faces) {
+        const color = ui.colors[thrower ?? 0], bust = !pos.dice && last?.r;
+        ctx.save(); ctx.globalAlpha = p;
+        faces.forEach((f, i) => {
+          const [cx, cy] = L.dice[i], on = sel.includes(i), hov = ui.hover === 'd' + i && ui.mine;
+          if (hov && !on) { ctx.fillStyle = 'rgba(122,92,48,.14)'; ctx.fillRect(cx - L.d * 1.25, cy - L.d * 1.35, L.d * 2.5, L.d * 2.7); }
+          inkDie(ctx, cx, cy - (on ? L.d * .35 : 0) - (1 - p) * 14, L.d, f, color, (last?.n ?? 0) * 6 + i, { faint: bust, mark: on });
+        });
+        ctx.restore();
+      } else { ctx.textAlign = 'center'; ctx.fillStyle = INK.grid; ctx.font = font(27); ctx.fillText('Six dice, waiting', w / 2, L.dice[0][1]); }
+      ctx.textAlign = 'center'; ctx.font = font(30);
+      if (last) {
+        const who = last.side === his ? 'Rooken' : ui.you === 'You' ? 'You' : ui.you, color = ui.colors[last.side];
+        ctx.fillStyle = color;
+        const said = last.stop ? `${who} bank${who === 'You' ? '' : 's'} ${last.banked}`
+          : !last.best ? `Bust! ${last.lost ? `${last.lost} lost` : 'Nothing scores'}`
+          : pos.dice && sel.length ? (hdScore(sel.map(i => pos.dice[i].f)) ? `Set aside: ${hdScore(sel.map(i => pos.dice[i].f))}` : 'Those don’t all score')
+          : `${last.sweep ? 'All six again! ' : ''}Worth up to ${last.best}`;
+        ctx.fillText(said, w / 2, h * .46);
+      }
+      ctx.fillStyle = INK.grid; ctx.font = font(26);
+      const sets = pos.dice ? pos.sets : [];
+      if (pos.dice) ctx.fillText(`This turn: ${pos.pts}` + (sets.length ? `  (${sets.map(t => `${hdSays(t.faces)} = ${t.s}`).join(', ')})` : ''), w / 2, h * .56, w * .94);
+      if (ui.mine) {   // two inked buttons on the parchment
+        const s = pos.dice && sel.length ? hdScore(sel.map(i => pos.dice[i].f)) : 0, left = pos.dice ? pos.dice.length - sel.length || 6 : 6;
+        const labels = [!pos.dice ? 'Throw all six' : s ? `Throw ${left === 6 ? 'all six' : left} again` : 'Throw',
+                        pos.dice ? (s ? `Bank ${pos.pts + s}` : 'Bank') : ''];
+        labels.forEach((label, i) => {
+          if (!label) return;
+          const [bx, by, bw, bh] = L.btn[i], id = i ? 'stop' : 'throw', live = !pos.dice ? !i : !!s;
+          ctx.save(); ctx.globalAlpha = live ? 1 : .35;
+          if (ui.hover === id && live) { ctx.fillStyle = 'rgba(122,92,48,.16)'; ctx.fillRect(bx, by, bw, bh); }
+          inkLine(ctx, bx, by, bx + bw, by, 501 + i, 2.2); inkLine(ctx, bx + bw, by, bx + bw, by + bh, 503 + i, 2.2);
+          inkLine(ctx, bx + bw, by + bh, bx, by + bh, 505 + i, 2.2); inkLine(ctx, bx, by + bh, bx, by, 507 + i, 2.2);
+          ctx.fillStyle = INK.grid; ctx.font = font(28); ctx.fillText(label, bx + bw / 2, by + bh / 2);
+          ctx.restore();
+        });
+      }
+    },
+  },
+  table(THREE) {
+    const g = new THREE.Group(), s = HD_DIE;
+    // bone dice with drilled pips: one face texture per number; faces placed as a real die (opposite sides add to 7)
+    const faceTex = f => {
+      const cv = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), c = cv.getContext('2d');
+      c.fillStyle = '#e8dcc0'; c.fillRect(0, 0, 64, 64);
+      c.fillStyle = 'rgba(120,96,60,.12)'; for (let i = 0; i < 40; i++) c.fillRect((i * 37) % 64, (i * 53) % 64, 2, 1);
+      c.fillStyle = '#2a2018';
+      for (const [x, y] of PIP_AT[f]) { c.beginPath(); c.arc(32 + x * 19, 32 + y * 19, 6, 0, Math.PI * 2); c.fill(); }
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+    };
+    const ORDER = [2, 5, 1, 6, 3, 4];   // BoxGeometry's faces: +x, -x, +y, -y, +z, -z
+    const mats = ORDER.map(f => new THREE.MeshStandardMaterial({ map: faceTex(f), roughness: .7 }));
+    const geo = new THREE.BoxGeometry(s, s, s);
+    const UP = { 1: [0, 0], 6: [Math.PI, 0], 2: [0, Math.PI / 2], 5: [0, -Math.PI / 2], 3: [-Math.PI / 2, 0], 4: [Math.PI / 2, 0] };   // [x, z] turns bringing a face up
+    const dice = HD_ALL.map(() => {
+      const m = new THREE.Mesh(geo, mats); m.castShadow = true; m.rotation.order = 'YXZ'; g.add(m);
+      return { m, at: null, fly: null };
+    });
+    const chalk = [0, 1].map(() => {   // each side's score, chalked on the stone
+      const cv = Object.assign(document.createElement('canvas'), { width: 256, height: 64 }), c = cv.getContext('2d');
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(.1, .025), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 1, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.position.y = .0012; g.add(m);
+      return { m, c, tex, v: null };
+    });
+    const write = (o, v) => {
+      if (o.v === v) return;
+      o.v = v; const c = o.c, r = rngOf(v * 7 + 3);
+      c.clearRect(0, 0, 256, 64);
+      c.font = 'bold 50px "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (let k = 0; k < 3; k++) { c.fillStyle = `rgba(236,232,220,${.35 + r() * .2})`; c.fillText(String(v), 128 + (r() - .5) * 3, 34 + (r() - .5) * 3); }
+      c.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(0,0,0,${.3 + r() * .5})`; c.fillRect(r() * 256, r() * 64, 1 + r() * 2, 1 + r() * 2); }
+      c.globalCompositeOperation = 'source-over';
+      o.tex.needsUpdate = true;
+    };
+    let lastN = null, hand = null, tPrev = null;
+    return {
+      group: g,
+      sync(pos, t, carry, his = 1) {
+        const dt = tPrev === null ? 0 : Math.min(.1, (t - tPrev) / 1000); tPrev = t;
+        if (carry?.hand) hand = carry.hand.slice();
+        for (const side of [0, 1]) { const [x, z] = hdChalk(side === his); chalk[side].m.position.set(x, .0012, z); write(chalk[side], pos.score[side]); }
+        const n = pos.last?.r ? pos.last.n : -1;
+        if (n !== lastN) {          // a new throw: those dice fly in, from his hand or from over the wall
+          const first = lastN === null; lastN = n;
+          if (!first && n >= 0) {
+            const from = pos.last.side === his && hand ? hand : [0, .05, .45];
+            pos.table.forEach((d, id) => { if (d.at === 'throw' && d.n === n) dice[id].fly = { t0: t + d.j * 45, from }; });
+          }
+        }
+        const steps = carry?.steps || [], k = carry?.k || 0;
+        pos.table.forEach((d, id) => {
+          const o = dice[id], [x, z, yaw] = hdAt(d, his), [rx, rz] = UP[d.f];
+          let to = [x, s / 2, z], held = false;
+          for (let j = 0; j < k && j < steps.length; j++) {   // what his hand has done with it so far this move
+            if (steps[j].grab?.includes(id)) held = true;
+            else if (steps[j].drop?.[id]) { held = false; to = [steps[j].drop[id][0], s / 2, steps[j].drop[id][1]]; o.at = to.slice(); }
+          }
+          if (held && carry?.hand) {                  // in his hand (and shaken)
+            const n = id;
+            o.fly = null; o.at = null; o.goal = null;
+            o.m.position.set(carry.hand[0] + ((n % 3) - 1) * .012, carry.hand[1] - .018 + (n > 2 ? .01 : 0), carry.hand[2] + ((n % 2) - .5) * .012);
+            o.m.rotation.set(t * .009 + id, t * .006 * (id + 1), id);
+            return;
+          }
+          if (o.fly) {
+            const u = Math.min(1, Math.max(0, (t - o.fly.t0) / 640)), e = 1 - (1 - u) ** 2;
+            const bounce = u < .72 ? Math.sin(u / .72 * Math.PI) * .085 : Math.sin((u - .72) / .28 * Math.PI) * .014;
+            const f = o.fly.from, spin = (1 - e) * (8 + id);
+            o.m.position.set(f[0] + (to[0] - f[0]) * e, s / 2 + Math.max(0, (f[1] - .02) * (1 - e)) + bounce, f[2] + (to[2] - f[2]) * e);
+            o.m.rotation.set(rx + spin * 1.3, yaw + spin, rz + spin * .7);
+            if (u >= 1) { o.fly = null; o.at = to.slice(); }
+            return;
+          }
+          if (!o.at) { o.at = to.slice(); o.goal = d.at; }
+          if (o.goal !== d.at) { o.goal = d.at; o.hold = d.at === 'heap' ? t + 900 : 0; }   // (the turn passed: the dice go over once it's been seen)
+          if (t < (o.hold || 0)) { o.m.position.set(...o.at); return; }
+          const a = 1 - Math.exp(-dt * 9);            // a die moved by hand slides over to its new place
+          for (let i = 0; i < 3; i++) o.at[i] += (to[i] - o.at[i]) * a;
+          o.m.position.set(...o.at); o.m.rotation.set(rx, yaw, rz);
+        });
+      },
+    };
+  },
+};
+const PIP_AT = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+                 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+// a die on the parchment: an inked square with its pips (mark: picked to set aside; faint: a bust)
+function inkDie(ctx, x, y, s, face, color, seed, o = {}) {
+  const r = rngOf(seed * 17 + 5), tilt = (r() - .5) * .24;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  ctx.globalAlpha *= o.faint ? .45 : 1;
+  ctx.fillStyle = o.mark ? 'rgba(250,236,196,.98)' : 'rgba(240,228,200,.9)';
+  ctx.fillRect(-s, -s, s * 2, s * 2);
+  inkLine(ctx, -s, -s, s, -s, seed, 2.4, color); inkLine(ctx, s, -s, s, s, seed + 1, 2.4, color);
+  inkLine(ctx, s, s, -s, s, seed + 2, 2.4, color); inkLine(ctx, -s, s, -s, -s, seed + 3, 2.4, color);
+  ctx.fillStyle = color;
+  for (const [px, py] of PIP_AT[face]) { ctx.beginPath(); ctx.arc(px * s * .52, py * s * .52, s * .15, 0, Math.PI * 2); ctx.fill(); }
+  if (o.mark) inkRing(ctx, 0, 0, s * 1.55, seed + 9, 2.2, color);
+  ctx.restore();
+}
+
+export const GAMES = { tictactoe, morris, draughts, chess, hnefatafl, foxgeese, tali, hundreds };

@@ -1,7 +1,7 @@
 // A stand-in for the home page's game stone (brain/games.py), for trying a game on the keep page alone:
 //   open keep.html, then in the console:  await import('./dev/games-mock.js'); mock('draughts', 'rooken')
 // mock(game, first = 'visitor' | 'rooken', auto = true): a table with you as the player; with auto, the
-// visitor's moves are made for you (his engine at strength .6). Tali throws are rolled here, as the server would.
+// visitor's moves are made for you (his engine at strength .6). Tali and hundreds throws are rolled here, as the server would.
 // mockLog: every move taken ([side, moment, move]). reachLog(): where his hand was at each touch of his next move.
 window.mockLog = [];
 window.mock = (game, first = 'visitor', auto = true) => {
@@ -18,6 +18,10 @@ window.mock = (game, first = 'visitor', auto = true) => {
       if (msg.n !== T.moves.length || T.status !== 'playing') return;
       let m = msg.move;
       if (game === 'tali' && m.a === 'throw') m = { a: 'throw', r: [0, 0, 0, 0].map(() => faces[Math.floor(Math.random() * 10)]) };
+      if (game === 'hundreds' && m.a === 'throw') {
+        const before = G.mod.replay(G.mod.GAMES.hundreds, T.moves), left = before.dice ? before.dice.length - m.keep.length || 6 : 6;
+        m = { a: 'throw', keep: m.keep, r: Array.from({ length: left }, () => 1 + Math.floor(Math.random() * 6)) };
+      }
       T.moves.push(m);
       const gm = G.mod.GAMES[game], end = gm.over(G.mod.replay(gm, T.moves));
       if (end) { T.status = 'over'; T.result = end.winner === null ? 'drew' : (end.winner === 0) === (first === 'rooken') ? 'won' : 'lost'; }

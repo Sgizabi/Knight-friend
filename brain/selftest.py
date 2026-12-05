@@ -757,6 +757,39 @@ assert _tb4.move("me", 0, {"a": "throw"}, _t4["first"])
 _r = _tb4.view("me")["table"]["moves"][0]["r"]
 _next = _t4["first"] if games.tali_kind(_r) != "dog" else ("visitor" if _t4["first"] == "rooken" else "rooken")
 assert len(_r) == 4 and _tb4.move("me", 1, {"a": "throw"}, _next)                   # the same thrower again, unless the dog came
+# hundreds: rolled here too; scoring as on the stone; a screen can't choose its throw or set aside dice that don't score
+assert [games.hd_score(f) for f in ([1], [5, 5], [2, 2, 2], [1, 1, 1, 1], [4, 4, 4, 4, 4], [1, 2, 3, 4, 5, 6], [2, 2, 3, 3, 6, 6],
+                                     [2, 2, 2, 2, 3, 3], [1, 1, 1, 1, 5, 5], [2], [1, 2], [6] * 6)] ==     [100, 100, 200, 2000, 1600, 1500, 750, 750, 2100, 0, 0, 4800]
+assert games.hd_best([2, 3, 4, 6, 6, 2]) == 0 and games.hd_best([1, 1, 1, 5, 2, 3]) == 1050
+_hs = games.hundreds_state([{"a": "throw", "keep": [], "r": [1, 1, 1, 2, 3, 4]}, {"a": "throw", "keep": [0, 1, 2], "r": [5, 2, 2]},
+                            {"a": "stop", "keep": [0]}, {"a": "throw", "keep": [], "r": [1, 2, 3, 4, 6, 6]},
+                            {"a": "throw", "keep": [0], "r": [2, 3, 4, 6, 6]}])
+assert _hs["score"] == [1050, 0] and _hs["turn"] == 0 and _hs["pts"] == 0 and _hs["last"]["lost"] == 100, _hs   # (the bust)
+_six1 = [{"a": "throw", "keep": [], "r": [1] * 6}, {"a": "stop", "keep": [0, 1, 2, 3, 4, 5]}]    # (8000: past the goal at once)
+_hs = games.hundreds_state(_six1 + [{"a": "throw", "keep": [], "r": [2, 3, 4, 6, 6, 2]}])
+assert _hs["over"] and _hs["winner"] == 0 and games.hundreds_moment(games.hundreds_state(_six1[:1]), _six1[1], games.hundreds_state(_six1)) == "reach"
+assert not games.hundreds_state(_six1)["over"]                                                   # (the other side's last turn first)
+_tb6 = games.Table(speak=lambda *a: '{"play": true, "line": ""}', clock=lambda: _clock[0])
+assert _tb6.invite("me", "", "hundreds", _awake, {})[0]
+for _ in range(50):
+    if _tb6.view("me")["table"]["status"] == "playing":
+        break
+    _time.sleep(.02)
+_t6 = _tb6.view("me")["table"]
+assert not _tb6.move("me", 0, {"a": "stop", "keep": []}, _t6["first"])                        # nothing to bank yet
+assert not _tb6.move("me", 0, {"a": "throw", "keep": [0]}, _t6["first"])                      # nothing to set aside yet
+assert not _tb6.move("me", 0, {"a": "throw", "keep": [], "r": [1] * 6}, _t6["first"])         # no screen picks its own throw
+assert _tb6.move("me", 0, {"a": "throw", "keep": []}, _t6["first"])
+_r6 = _tb6.view("me")["table"]["moves"][0]["r"]
+assert len(_r6) == 6 and all(1 <= f <= 6 for f in _r6)
+if games.hd_best(_r6):
+    _junk = [i for i, f in enumerate(_r6) if not games.hd_score([f])]
+    assert not _junk or not _tb6.move("me", 1, {"a": "throw", "keep": _junk[:1]}, _t6["first"])   # a die that doesn't score
+    _good = next(i for i, f in enumerate(_r6) if games.hd_score([f]) or games.hd_score([g for g in _r6 if g == f]))
+    _keep = [i for i, f in enumerate(_r6) if f == _r6[_good]] if not games.hd_score([_r6[_good]]) else [_good]
+    if games.hd_score([_r6[i] for i in _keep]):
+        assert _tb6.move("me", 1, {"a": "throw", "keep": _keep}, _t6["first"])
+        assert len(_tb6.view("me")["table"]["moves"][1]["r"]) == (6 - len(_keep) or 6)
 _tb5 = games.Table(clock=lambda: _clock[0])
 for _g, _good, _bad in (("morris", [{"to": 3}, {"from": 3, "to": 4, "take": 9}], [{"to": 24}, {"to": 3, "x": 1}, 5]),
                         ("draughts", [{"from": 41, "path": [32], "caps": []}], [{"from": 41, "path": [], "caps": []}, {"from": 64, "path": [1], "caps": []}]),
@@ -764,7 +797,10 @@ for _g, _good, _bad in (("morris", [{"to": 3}, {"from": 3, "to": 4, "take": 9}],
                          [{"from": 52, "to": 52}, {"from": 52, "to": 64}, {"from": 12, "to": 4, "promo": "k"}, {"from": 1, "to": 2, "x": 1}]),
                         ("hnefatafl", [{"from": 3, "to": 25}], [{"from": 3, "to": 121}, {"from": 3, "to": 3}, {"from": 3, "to": 25, "caps": []}]),
                         ("foxgeese", [{"from": 17, "path": [31, 45], "caps": [24, 38]}], [{"from": 17, "path": [49], "caps": []}]),
-                        ("tali", [{"a": "throw"}, {"a": "stop"}], [{"a": "roll"}, {"a": "throw", "r": [6, 6, 6, 6]}])):
+                        ("tali", [{"a": "throw"}, {"a": "stop"}], [{"a": "roll"}, {"a": "throw", "r": [6, 6, 6, 6]}]),
+                        ("hundreds", [{"a": "throw", "keep": []}, {"a": "stop", "keep": [0, 4]}],
+                         [{"a": "throw"}, {"a": "throw", "keep": [6]}, {"a": "stop", "keep": [2, 1]}, {"a": "stop", "keep": [1, 1]},
+                          {"a": "throw", "keep": [], "r": [1]}])):
     assert all(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _good), _g
     assert not any(_tb5._valid({"game": _g, "moves": []}, _m) for _m in _bad), _g
     assert _g in games.RULES and games.parse_item(f"{_g}:won:-:12")
@@ -773,8 +809,10 @@ assert f"export const GAMES = {{ {', '.join(games.GAMES)} }};" in _js           
 for _g, _keys in games.GAME_MOMENTS.items():
     assert set(_keys) <= set(games.MOMENTS) | {"mill", "three", "missed_mill", "capture", "multi", "crown", "open", "cornered",
                                                 "venus", "dog", "dog_big", "bank", "big", "check", "queen", "hang",
-                                                "castle", "promote", "missed_mate", "road", "two_roads", "hemmed"}, _g
+                                                "castle", "promote", "missed_mate", "road", "two_roads", "hemmed",
+                                                "bust", "bust_big", "sweep", "great", "reach"}, _g
 assert "TALI_FACES = [1, 3, 4, 6], TALI_WEIGHTS = [1, 4, 4, 1], TALI_GOAL = 100" in _js and games.TALI_GOAL == 100
+assert f"export const HD_GOAL = {games.HD_GOAL};" in _js
 assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 print("all checks passed")
