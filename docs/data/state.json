@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-05T14:00:26+00:00",
+    "applied_until": "2026-12-05T14:30:28+00:00",
     "live_thought": {
-      "text": "Mule and a quick trader, seems harmless.",
-      "time": "2026-12-05T14:01:52+00:00"
+      "text": "The fire's low, the stone's still cold.",
+      "time": "2026-12-05T14:30:28+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-05T14:01:53+00:00",
+    "since": "2026-12-05T14:30:28+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.1,
+    "warmth": 75.8,
+    "inspiration": 79.5,
+    "spirit": 73.7
+  },
+  "needs_prev": {
     "rest": 93.8,
     "warmth": 69.5,
     "inspiration": 79.4,
     "spirit": 74.3
   },
-  "needs_prev": {
-    "rest": 95.0,
-    "warmth": 68.6,
-    "inspiration": 74.7,
-    "spirit": 70.3
-  },
-  "needs_at": "2026-12-05T14:01:53+00:00",
+  "needs_at": "2026-12-05T14:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2626,7 +2626,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T14:01:52+00:00",
+    "updated": "2026-12-05T14:30:28+00:00",
     "seen_until": "2026-12-05T12:55:29+00:00"
   },
   "gifts": [],
@@ -2896,5 +2896,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T14:01:53+00:00"
+  "exported": "2026-12-05T14:30:28+00:00"
 }
