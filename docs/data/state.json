@@ -78,11 +78,16 @@
           "Warmth is the only deadline today"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-05T19:30:31+00:00",
+    "live_thought": {
+      "text": "The bellows roar, fog presses, crows stare, iron glows.",
+      "time": "2026-12-05T19:30:31+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-05T19:01:35+00:00",
+    "since": "2026-12-05T19:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 74.0,
+    "warmth": 87.5,
+    "inspiration": 68.8,
+    "spirit": 59.2
+  },
+  "needs_prev": {
     "rest": 76.0,
     "warmth": 88.6,
     "inspiration": 68.8,
     "spirit": 59.3
   },
-  "needs_prev": {
-    "rest": 78.3,
-    "warmth": 88.2,
-    "inspiration": 56.8,
-    "spirit": 59.4
-  },
-  "needs_at": "2026-12-05T19:01:35+00:00",
+  "needs_at": "2026-12-05T19:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2621,7 +2626,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T19:01:35+00:00",
+    "updated": "2026-12-05T19:30:31+00:00",
     "seen_until": "2026-12-05T18:55:30+00:00"
   },
   "gifts": [],
@@ -2857,5 +2862,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T19:01:35+00:00"
+  "exported": "2026-12-05T19:30:31+00:00"
 }
