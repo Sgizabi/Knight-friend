@@ -2866,8 +2866,8 @@
           "age": "",
           "kind": "spicer"
         },
-        "caption": "You do what you can before they reach the keep. Tamsin stands by the road, her mule Bramble chewing calmly on the grass, and waits for the sound of the fire to settle. She leans against the low wall to watch the courtyard with a polite, pat",
-        "caption_at": "2026-12-05T14:00:31+00:00",
+        "caption": "Tamsin listens, and talks back readily. Tamsin listens to his question with a polite nod, then shifts her weight slightly while Bramble shifts a hoof in the grass. She tucks a small, folded scrap of paper into the low brickwork of the wall ",
+        "caption_at": "2026-12-05T14:01:50+00:00",
         "person": {
           "id": "pedlar-spicer",
           "kind": "pedlar",
@@ -2895,5 +2895,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T14:01:48+00:00"
+  "exported": "2026-12-05T14:01:50+00:00"
 }
