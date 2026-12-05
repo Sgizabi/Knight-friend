@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-28T15:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I counted the stones on the broken stair again. Reached the fourteenth row and saw a new hairline crack near the edge. Marked it with chalk. The fire was steady while I knelt.",
-    "creations": []
-  },
-  {
     "time": "2026-11-28T17:01:37+00:00",
     "activity": "craft",
     "mood": "content",
@@ -502,6 +493,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I sorted the fresh glass shards I found and slipped them into a small box. The fire crackled while I worked, and a pigeon hopped onto the sill, watching the box. I noted the shards feel sharper than the ones I already have.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-05T23:01:32+00:00",
+    "activity": "quiet-sketch",
+    "label": "Quiet Sketch",
+    "mood": "amused",
+    "emote": "spark",
+    "text": "I traced a few new stone angles on the sketchpad. The fog pressed against the glass, making the lines look blurry. A stray cat slipped onto the sill and stared at my hand. I laughed at how the cat seemed more interested in my drawing than the fire.",
     "creations": []
   }
 ]

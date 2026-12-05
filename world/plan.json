@@ -1,61 +1,36 @@
 {
-  "start": "2026-12-05T21:01:32+00:00",
-  "mood": "content",
+  "start": "2026-12-05T23:01:32+00:00",
+  "mood": "amused",
   "steps": [
     {
       "place": "workbench",
-      "action": "work",
+      "action": "draw",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to trim that beam a bit more"
+        "The wood grain is stubborn today"
       ]
     },
     {
       "place": "forge",
-      "action": "stand",
+      "action": "work",
       "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Hope the bellows stay warm"
+        "Need to tighten the bellows again"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "cloud",
-      "note": "",
-      "thoughts": [
-        "Seedlings look greener in this fog"
-      ]
-    },
-    {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Fire is finally cooperative"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Will add these shards to the inventory"
+        "Fog makes the night feel colder than it is"
       ]
     }
-  ],
-  "applied_until": "2026-12-05T22:30:24+00:00",
-  "live_thought": {
-    "text": "Fog clings to the glass, the fire hums low.",
-    "time": "2026-12-05T22:30:24+00:00"
-  }
+  ]
 }

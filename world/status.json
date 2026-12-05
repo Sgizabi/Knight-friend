@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-05T23:00:29+00:00",
-  "place": "workbench",
-  "action": "draw",
+  "awake": false,
+  "since": "2026-12-05T23:01:34+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "draw simple shapes of stone patterns",
-  "thought": "The fog makes the stones look like pale ghosts. I could sketch their outlines."
+  "note": "",
+  "thought": ""
 }
