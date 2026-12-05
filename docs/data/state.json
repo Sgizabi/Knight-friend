@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-05T21:00:25+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-05T21:00:28+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "update inventory and note any new shifts",
+    "thought": "The fog makes the wood look like a ghost, but the stones are still solid enough to count."
   },
   "needs": {
-    "rest": 73.7,
-    "warmth": 90.1,
+    "rest": 74.5,
+    "warmth": 90.4,
     "inspiration": 71.2,
-    "spirit": 59.0
+    "spirit": 58.9
   },
   "needs_prev": {
     "rest": 73.7,
@@ -106,7 +106,7 @@
     "inspiration": 71.2,
     "spirit": 59.0
   },
-  "needs_at": "2026-12-05T21:00:25+00:00",
+  "needs_at": "2026-12-05T21:00:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2863,5 +2863,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T21:00:25+00:00"
+  "exported": "2026-12-05T21:00:28+00:00"
 }
