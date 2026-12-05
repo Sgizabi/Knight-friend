@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.911,
-    "craft": 24.911
+    "repair": 24.915,
+    "craft": 24.915
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 61,
-      "strength": 13.579,
-      "last": "2026-12-04T21:00:34+00:00"
+      "times": 62,
+      "strength": 13.996,
+      "last": "2026-12-05T13:00:33+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 3,
-      "strength": 1.158,
+      "strength": 1.112,
       "last": "2026-12-04T23:00:36+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "thoughtful",
       "invented": "2026-12-01T15:00:46+00:00",
       "times": 1,
-      "strength": 0.281,
+      "strength": 0.27,
       "last": "2026-12-01T15:00:51+00:00"
     }
   ],
@@ -82,14 +82,14 @@
     "Stone is still cold, fire's a bit low, need to tend it."
   ],
   "last_glance": "2026-12-05T12:43:33+00:00",
-  "visits_seen_until": "2026-12-05T02:25:25+00:00",
+  "visits_seen_until": "2026-12-05T12:55:29+00:00",
   "visits_today": {
     "date": "20261204",
     "gift_each": {},
     "game": 2
   },
   "questions_waiting": [],
-  "questions_date": "20261204",
+  "questions_date": "20261205",
   "beings_since": [],
   "last_encounter": "2026-12-04T16:33:20+00:00",
   "games": {
