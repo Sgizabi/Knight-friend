@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-05T21:00:28+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-05T21:01:32+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "update inventory and note any new shifts",
-  "thought": "The fog makes the wood look like a ghost, but the stones are still solid enough to count."
+  "note": "",
+  "thought": ""
 }
