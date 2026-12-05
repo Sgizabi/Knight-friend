@@ -1,7 +1,7 @@
 {
   "start": "2026-12-05T11:00:30+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-05T11:00:30+00:00",
+  "applied_until": "2026-12-05T12:00:25+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -10,5 +10,9 @@
       "emote": "zzz",
       "note": "asleep for the night"
     }
-  ]
+  ],
+  "live_thought": {
+    "text": "The cold stone presses against my back, fire humming nearby.",
+    "time": "2026-12-05T12:00:25+00:00"
+  }
 }
