@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-05T02:36:35+00:00",
+    "since": "2026-12-05T02:39:39+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "strengthen the roof so it holds through the night and give the fire a steadier shelter",
-    "thought": "I’ve been on craft all day. The wood’s getting tight and the fire’s humming. I want to finish something useful before the night gets colder."
+    "note": "continue",
+    "thought": "I’ve been hammering all day. The fire’s still warm, but my head’s buzzing for something to finish. The glasshouse roof lattice is up, but the braces need tighte"
   },
   "needs": {
-    "rest": 64.4,
-    "warmth": 89.7,
-    "inspiration": 51.9,
-    "spirit": 87.3
+    "rest": 58.4,
+    "warmth": 90.8,
+    "inspiration": 39.9,
+    "spirit": 81.3
   },
   "needs_prev": {
     "rest": 71.2,
@@ -106,7 +106,7 @@
     "inspiration": 74.9,
     "spirit": 78.6
   },
-  "needs_at": "2026-12-05T02:36:35+00:00",
+  "needs_at": "2026-12-05T02:39:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2825,5 +2825,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T02:36:35+00:00"
+  "exported": "2026-12-05T02:39:39+00:00"
 }
