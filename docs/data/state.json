@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-05T11:00:30+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-05T12:00:25+00:00",
+    "applied_until": "2026-12-05T12:43:33+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "The cold stone presses against my back, fire humming nearby.",
-      "time": "2026-12-05T12:00:25+00:00"
+      "text": "Stone is still cold, fire's a bit low, need to tend it.",
+      "time": "2026-12-05T12:43:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-05T12:00:26+00:00",
+    "since": "2026-12-05T12:43:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 69.8,
+    "inspiration": 62.8,
+    "spirit": 71.1
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 72.0,
     "inspiration": 59.7,
     "spirit": 71.8
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 75.0,
-    "inspiration": 55.4,
-    "spirit": 72.9
-  },
-  "needs_at": "2026-12-05T12:00:26+00:00",
+  "needs_at": "2026-12-05T12:43:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2593,7 +2593,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-05T12:00:25+00:00",
+    "updated": "2026-12-05T12:43:33+00:00",
     "seen_until": "2026-12-05T02:25:25+00:00"
   },
   "gifts": [],
@@ -2608,12 +2608,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-04T06:31:55+00:00",
-        "end": "2026-12-04T10:14:10+00:00",
-        "kind": "snow",
-        "intensity": 0.57
-      },
       {
         "start": "2026-12-04T10:14:10+00:00",
         "end": "2026-12-04T13:24:55+00:00",
@@ -2830,9 +2824,41 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "pedlar-202612051403",
+        "kind": "pedlar",
+        "start": "2026-12-05T14:03:00+00:00",
+        "end": "2026-12-05T14:48:00+00:00",
+        "variant": {
+          "size": 1.04,
+          "hue": 0.054,
+          "mark": "",
+          "age": "",
+          "kind": "spicer"
+        },
+        "person": {
+          "id": "pedlar-spicer",
+          "kind": "pedlar",
+          "form": "spicer",
+          "name": "Tamsin Ferrow",
+          "who": "a pedlar of cloth, candles and sweet things",
+          "mule": "Bramble",
+          "manner": "brisk and sharp at a bargain, but honest",
+          "they": "she"
+        },
+        "render": "pedlar",
+        "nature": "courteous",
+        "times": 0,
+        "wares": [
+          "a jar of salve for bruises",
+          "a twist of salt",
+          "a thick wool blanket"
+        ]
+      }
+    ],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T12:00:26+00:00"
+  "exported": "2026-12-05T12:43:33+00:00"
 }
