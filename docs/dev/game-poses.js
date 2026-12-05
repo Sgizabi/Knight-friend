@@ -2,7 +2,7 @@
 //   open keep.html?mock, then in the console:  await import('./dev/game-poses.js'); await poseCheck('chess', { moves: 8 })
 // It starts a practice game (docs/dev/games-mock.js, him first, your side played for you), steps the whole
 // scene forward without drawing (works in a hidden tab), and samples his body every frame he's at the stone.
-// Per pose (reach, think0/1/2 = stroking his chin / hand hovering over a move / finger tap, wait, ...) it reports, as [min, p10, p50, p90, max]:
+// Per pose (reach, think0/2 = stroking his chin / finger tap, wait, ...) it reports, as [min, p10, p50, p90, max]:
 //   bend   torso pitch from upright (deg)           neck  head pitch against the torso (deg)
 //   look   angle from his visor's line to his reaching fingers (deg; on the stone only, not out of or back to his lap)
 //   elbowL/R  inner angle at each elbow (deg; 180 = locked straight, < 45 = folded tight)
@@ -141,7 +141,7 @@ window.poseCheck = async (game = 'chess', { moves = 10, first = 'rooken', maxSec
 };
 
 // poseHold(kind, seconds): while he's thinking over a move (a practice game running: mock(game, 'rooken')), keep him
-// in one think pose (0 stroking his chin, 1 arms folded, 2 finger tap) for a while, then measure it as poseCheck does,
+// in one think pose (0 stroking his chin, 2 finger tap) for a while, then measure it as poseCheck does,
 // with his arms' points root-local.
 window.poseHold = async (kind = 0, seconds = 3) => {
   const { k, G, K, L, measure, bad } = poseTools();
@@ -150,7 +150,7 @@ window.poseHold = async (kind = 0, seconds = 3) => {
   for (let i = 0; i < seconds * 30; i++) {
     if (G.think) G.think.until += 1 / 30;
     G.thinkFrom += 1 / 30;
-    if (G.thinkKind !== undefined && G.thinkKind !== kind) G.thinkFrom -= 2.7 * ((kind - G.thinkKind + 3) % 3);
+    if (G.thinkKind !== undefined && G.thinkKind !== kind) G.thinkFrom -= 2.7;   // (the two poses take turns)
     k.play(1 / 30);
   }
   const { m, part, cpart } = measure(), out = { kind: G.thinkKind, ok: !bad(m), part, cpart };
