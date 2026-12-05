@@ -245,7 +245,8 @@
         "approach": "friendly",
         "doing": "It pats Bramble\u2019s flank and ties the mule to a bent post. It claps dust from its boots and leans on the low stone wall.",
         "says": "Good morning. You look cold. I have a blanket, or maybe a jar of salve if your knees ache from the cold."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "larva-202612070323",
@@ -340,7 +341,9 @@
       "who": "a pedlar of cloth, candles and sweet things",
       "mule": "Bramble",
       "manner": "brisk and sharp at a bargain, but honest",
-      "they": "she"
+      "they": "she",
+      "visits": 1,
+      "last": "2026-12-05T14:03:00+00:00"
     },
     "knight-2026-12-06-755": {
       "id": "knight-2026-12-06-755",

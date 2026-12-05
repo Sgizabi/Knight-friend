@@ -86,12 +86,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-05T14:30:28+00:00",
+    "awake": true,
+    "since": "2026-12-05T15:00:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -101,12 +101,12 @@
     "spirit": 73.7
   },
   "needs_prev": {
-    "rest": 93.8,
-    "warmth": 69.5,
-    "inspiration": 79.4,
-    "spirit": 74.3
+    "rest": 94.1,
+    "warmth": 75.8,
+    "inspiration": 79.5,
+    "spirit": 73.7
   },
-  "needs_at": "2026-12-05T14:30:28+00:00",
+  "needs_at": "2026-12-05T15:00:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2700,6 +2700,12 @@
         "end": "2026-12-06T20:36:06+00:00",
         "kind": "cloudy",
         "intensity": 0.75
+      },
+      {
+        "start": "2026-12-06T20:36:06+00:00",
+        "end": "2026-12-07T02:33:43+00:00",
+        "kind": "cloudy",
+        "intensity": 0.53
       }
     ],
     "effects": {
@@ -2770,19 +2776,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-05T14:00:00+00:00",
-      "end": "2026-12-05T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-05T15:00:00+00:00",
       "end": "2026-12-05T16:00:00+00:00",
       "kinds": [
@@ -2850,51 +2843,23 @@
         "hares",
         "cat"
       ]
+    },
+    {
+      "start": "2026-12-05T22:00:00+00:00",
+      "end": "2026-12-05T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "pedlar-202612051403",
-        "kind": "pedlar",
-        "start": "2026-12-05T14:03:00+00:00",
-        "end": "2026-12-05T14:48:00+00:00",
-        "variant": {
-          "size": 1.04,
-          "hue": 0.054,
-          "mark": "",
-          "age": "",
-          "kind": "spicer"
-        },
-        "caption": "Tamsin listens, and talks back readily. Tamsin listens to his question with a polite nod, then shifts her weight slightly while Bramble shifts a hoof in the grass. She tucks a small, folded scrap of paper into the low brickwork of the wall ",
-        "caption_at": "2026-12-05T14:01:50+00:00",
-        "person": {
-          "id": "pedlar-spicer",
-          "kind": "pedlar",
-          "form": "spicer",
-          "name": "Tamsin Ferrow",
-          "who": "a pedlar of cloth, candles and sweet things",
-          "mule": "Bramble",
-          "manner": "brisk and sharp at a bargain, but honest",
-          "they": "she"
-        },
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-05T14:01:48+00:00"
-        },
-        "render": "pedlar",
-        "nature": "courteous",
-        "met": true,
-        "times": 0,
-        "wares": [
-          "a jar of salve for bruises",
-          "a twist of salt",
-          "a thick wool blanket"
-        ]
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-05T14:30:28+00:00"
+  "exported": "2026-12-05T15:00:24+00:00"
 }
