@@ -2364,7 +2364,6 @@ const HD_ON = [0, 200, 133, 111, 110, 154, 1e9];   // (what throwing on is worth
 
 export const hundreds = {
   id: 'hundreds', name: 'Hundreds', marks: null, air: 'The dice are in the air…',
-  reachPose: { lean: .6, min: .12, head: .4 },   // (small dice close to him: he leans in a little and looks down, no more)
   rules: {
     goal: `Bank ${HD_GOAL} points first, then hold on to the lead.`,
     how: ['A coin decides who throws first.',
