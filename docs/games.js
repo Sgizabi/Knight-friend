@@ -2394,7 +2394,7 @@ export const hundreds = {
       score[s] += pts;
       const chase = pos.chase ?? (score[s] >= HD_GOAL ? s : null);
       return { score, pts: 0, turn: 1 - s, n: pos.n + 1, dice: null, sets: [], table: hdHand(table, 1 - s), chase, done: ends,
-               last: { stop: true, banked: pts, side: s, sets, reached: !ends && chase === s } };
+               last: { stop: true, banked: pts, side: s, sets, reached: !ends && chase === s, from: pos.dice.map(d => d.f), kept: m.keep } };
     }
     let ids = pos.dice ? pos.dice.filter((_, i) => !m.keep.includes(i)).map(d => d.id) : HD_ALL;
     const sweep = !ids.length;
@@ -2471,7 +2471,7 @@ export const hundreds = {
   },
   cell: () => [0, 0],
   panel: {
-    layout: (w, h) => ({ dice: HD_ALL.map(i => [w * (.135 + i * .146), h * .31]), d: w * .052,
+    layout: (w, h) => ({ dice: HD_ALL.map(i => [w * (.135 + i * .146), h * .29]), d: w * .052,
                          btn: [[w * .1, h * .7, w * .38, h * .1], [w * .52, h * .7, w * .38, h * .1]] }),
     spot(x, y, w, h, pos) {
       const L = this.layout(w, h);
@@ -2506,30 +2506,59 @@ export const hundreds = {
         ctx.fillText(`${1 - pos.chase === his ? 'Rooken’s' : ui.you === 'You' ? 'Your' : `${ui.you}’s`} last turn: beat ${pos.score[pos.chase]}`, w / 2, h * .185);
       }
       const last = pos.last, p = ui.grow ? ease(ui.grow.p) : 1, thrower = pos.dice ? pos.turn : last?.side;
-      const faces = pos.dice ? pos.dice.map(d => d.f) : last?.r || null;
+      // his choice as he makes it: each die he means to set aside is ringed as his fingers reach it
+      let picked = [];
+      if (pos.dice && ui.reach?.move?.keep?.length) {
+        const got = new Set(ui.reach.steps.slice(0, ui.reach.k).flatMap(st => st.grab || []));
+        picked = ui.reach.move.keep.filter(i => got.has(pos.dice[i].id));
+      }
+      // after a bank the throw it came from stays, with the dice set aside from it ringed; after a bust, faint
+      const faces = pos.dice ? pos.dice.map(d => d.f) : last?.r || last?.from || null;
+      const ringed = pos.dice ? (picked.length ? picked : sel) : last?.stop ? last.kept || [] : [];
       if (faces) {
         const color = ui.colors[thrower ?? 0], bust = !pos.dice && last?.r;
         ctx.save(); ctx.globalAlpha = p;
         faces.forEach((f, i) => {
-          const [cx, cy] = L.dice[i], on = sel.includes(i), hov = ui.hover === 'd' + i && ui.mine;
+          const [cx, cy] = L.dice[i], on = ringed.includes(i), hov = ui.hover === 'd' + i && ui.mine;
           if (hov && !on) { ctx.fillStyle = 'rgba(122,92,48,.14)'; ctx.fillRect(cx - L.d * 1.25, cy - L.d * 1.35, L.d * 2.5, L.d * 2.7); }
-          inkDie(ctx, cx, cy - (on ? L.d * .35 : 0) - (1 - p) * 14, L.d, f, color, (last?.n ?? 0) * 6 + i, { faint: bust, mark: on });
+          inkDie(ctx, cx, cy - (on ? L.d * .35 : 0) - (1 - p) * 14, L.d, f, color, (last?.n ?? 0) * 6 + i, { faint: bust || (last?.stop && !on), mark: on });
         });
         ctx.restore();
       } else { ctx.textAlign = 'center'; ctx.fillStyle = INK.grid; ctx.font = font(27); ctx.fillText('Six dice, waiting', w / 2, L.dice[0][1]); }
       ctx.textAlign = 'center'; ctx.font = font(30);
       if (last) {
         const who = last.side === his ? 'Rooken' : ui.you === 'You' ? 'You' : ui.you, color = ui.colors[last.side];
-        ctx.fillStyle = color;
+        const chosen = picked.length ? picked : sel, cs = pos.dice && chosen.length ? hdScore(chosen.map(i => pos.dice[i].f)) : 0;
+        ctx.fillStyle = picked.length ? ui.colors[pos.turn] : color;
         const said = last.stop ? `${who} bank${who === 'You' ? '' : 's'} ${last.banked}`
           : !last.best ? `Bust! ${last.lost ? `${last.lost} lost` : 'Nothing scores'}`
-          : pos.dice && sel.length ? (hdScore(sel.map(i => pos.dice[i].f)) ? `Set aside: ${hdScore(sel.map(i => pos.dice[i].f))}` : 'Those don’t all score')
+          : picked.length ? `${pos.turn === his ? 'Rooken sets' : 'Sets'} aside ${cs}`
+          : pos.dice && sel.length ? (cs ? `Set aside: ${cs}` : 'Those don’t all score')
           : `${last.sweep ? 'All six again! ' : ''}Worth up to ${last.best}`;
-        ctx.fillText(said, w / 2, h * .46);
+        ctx.fillText(said, w / 2, h * .425);
       }
-      ctx.fillStyle = INK.grid; ctx.font = font(26);
-      const sets = pos.dice ? pos.sets : [];
-      if (pos.dice) ctx.fillText(`This turn: ${pos.pts}` + (sets.length ? `  (${sets.map(t => `${hdSays(t.faces)} = ${t.s}`).join(', ')})` : ''), w / 2, h * .56, w * .94);
+      // the turn's dice set aside so far, a handful at a time with what each scored (after a bank: what was
+      // banked; after a bust: what was lost, faint)
+      const sets = pos.dice ? pos.sets : last?.stop || (last?.r && !last.best) ? last.sets || [] : [];
+      if (sets.length) {
+        const sd = w * .024, step = sd * 2.3, gap = w * .035, color = ui.colors[pos.dice ? pos.turn : last.side], lost = !pos.dice && !last.stop;
+        ctx.font = font(25);
+        const lab = t => `${t.s}`, widths = sets.map(t => t.faces.length * step + w * .008 + ctx.measureText(lab(t)).width);
+        const total = widths.reduce((a, b) => a + b, 0) + gap * (sets.length - 1), k = Math.min(1, w * .94 / total);
+        let x = w / 2 - total * k / 2;
+        ctx.save(); ctx.globalAlpha = lost ? .45 : 1;
+        sets.forEach((t, g) => {
+          t.faces.forEach((f, i) => inkDie(ctx, x + (i * step + sd) * k, h * .515, sd * k, f, color, 900 + g * 7 + i));
+          ctx.fillStyle = color; ctx.textAlign = 'left';
+          ctx.fillText(lab(t), x + (t.faces.length * step + w * .008) * k, h * .515);
+          x += (widths[g] + gap) * k;
+        });
+        ctx.restore();
+      }
+      ctx.fillStyle = INK.grid; ctx.font = font(26); ctx.textAlign = 'center';
+      if (pos.dice) ctx.fillText(`This turn: ${pos.pts}`, w / 2, h * .6);
+      else if (last?.stop && last.sets?.length) ctx.fillText(`Banked: ${last.banked}`, w / 2, h * .6);
+      else if (last?.r && !last.best && last.sets?.length) ctx.fillText(`Lost: ${last.lost}`, w / 2, h * .6);
       if (ui.mine) {   // two inked buttons on the parchment
         const s = pos.dice && sel.length ? hdScore(sel.map(i => pos.dice[i].f)) : 0, left = pos.dice ? pos.dice.length - sel.length || 6 : 6;
         const labels = [!pos.dice ? 'Throw all six' : s ? `Throw ${left === 6 ? 'all six' : left} again` : 'Throw',

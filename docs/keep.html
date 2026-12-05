@@ -2695,7 +2695,8 @@ function gameFrame(t) {
   }
   if (G.reach) {
     const el = t - G.reach.t0;
-    G.reach.k = G.reach.touch.filter(x => el >= x).length;
+    const k = G.reach.touch.filter(x => el >= x).length;
+    if (k !== G.reach.k) { G.reach.k = k; G.dirty = true; }   // (the parchment can show each touch: hundreds rings the dice he picks up)
     if (G.reach.k >= G.reach.steps.length && G.shown === G.reach.i) gameReveal(G.reach.i);
     if (el >= G.reach.total) G.reach = null;
   }
@@ -2849,7 +2850,8 @@ function gamePanelDraw() {
   if (G.grow) { const p = Math.min(1, (now - G.grow.t0) / (G.game.panel.spot ? 520 : 420)); grow = { cell: G.grow.cell, p }; if (p >= 1) G.grow = null; }
   const strike = G.strike ? Math.min(1, (now - G.strike) / 700) : null, mine = gMyTurn();
   G.game.panel.draw(ctx, cv.width, cv.height, G.pos, { colors, hover: mine ? G.hover : null, grow, strike, mine, sel: mine ? G.sel : [],
-    his: gSide('rooken'), prev: grow ? G.grow?.prev ?? null : null, you: G.me === 'player' ? 'You' : G.table?.name || 'Visitor' });
+    his: gSide('rooken'), prev: grow ? G.grow?.prev ?? null : null, you: G.me === 'player' ? 'You' : G.table?.name || 'Visitor',
+    reach: G.reach && G.shown === G.reach.i ? { move: G.reach.move, steps: G.reach.steps, k: G.reach.k } : null });
 }
 function gameOffset() {   // with the board over the right of the view, frame him in the space that's left
   $('gamePanel').style.top = innerWidth > 620 ? Math.round($('top').getBoundingClientRect().bottom + 8) + 'px' : '';   // (under the buttons, however many rows they take)
@@ -3820,6 +3822,7 @@ refresh(); setInterval(refresh, 60000);
 refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at most, well within GitHub's limit
 resize();
 requestAnimationFrame(tick);
+if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);   // (a practice stone for trying the games: docs/dev/games-mock.js)
 window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back

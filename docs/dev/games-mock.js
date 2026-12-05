@@ -3,6 +3,7 @@
 // mock(game, first = 'visitor' | 'rooken', auto = true): a table with you as the player; with auto, the
 // visitor's moves are made for you (his engine at strength .6). Tali and hundreds throws are rolled here, as the server would.
 // mockLog: every move taken ([side, moment, move]). reachLog(): where his hand was at each touch of his next move.
+// Or open keep.html?mock for a small picker in the corner: any game, who goes first, and whether your side plays itself.
 window.mockLog = [];
 window.mock = (game, first = 'visitor', auto = true) => {
   const k = window.__keep, G = k.G;
@@ -57,3 +58,31 @@ window.reachLog = async () => {
   R.steps.forEach((s, j) => out.push({ at: s.at.map(x => +x.toFixed(3)), closest: +best[j].toFixed(3) }));
   return out;
 };
+
+// ---- the picker (keep.html?mock): try any game on this screen alone. Nothing here reaches the home page's
+// stone or his allowance: no lines from him, and nothing goes to his memory.
+(function picker() {
+  if (document.getElementById('mockPick')) return;
+  const games = [['tictactoe', 'Tic-tac-toe'], ['morris', "Nine men's morris"], ['draughts', 'Draughts'], ['chess', 'Chess'],
+                 ['hnefatafl', 'Hnefatafl'], ['foxgeese', 'Fox and geese'], ['tali', 'Tali'], ['hundreds', 'Hundreds']];
+  const box = document.createElement('div');
+  box.id = 'mockPick';
+  box.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;padding:8px 10px;background:rgba(20,16,12,.88);color:#e8dcc0;'
+    + 'border:1px solid #6b5536;border-radius:6px;font:15px VT323,monospace;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:min(94vw,560px)';
+  const sel = (opts, title) => { const e = document.createElement('select'); e.title = title; e.style.font = 'inherit';
+    for (const [v, t] of opts) e.append(new Option(t, v)); return e; };
+  const game = sel(games, 'Which game'), first = sel([['visitor', 'You go first'], ['rooken', 'He goes first']], 'Who goes first');
+  game.value = 'hundreds';
+  const auto = Object.assign(document.createElement('input'), { type: 'checkbox', title: 'Your moves are made for you' });
+  const autoL = document.createElement('label'); autoL.append(auto, ' Play my side for me'); autoL.style.cursor = 'pointer';
+  const btn = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.style.font = 'inherit'; b.onclick = f; return b; };
+  const start = btn('Start', () => {
+    if (!window.__keep?.G) return;
+    [...document.querySelectorAll('button')].find(b => b.textContent === 'Keep watching')?.click();   // (the jester's card, if it's up)
+    mock(game.value, first.value, auto.checked);
+  });
+  const end = btn('End', () => { clearInterval(window.mockAuto); window.__keep?.gameUpdate?.({ table: null, me: 'free' }); });
+  const tag = document.createElement('span'); tag.textContent = 'Practice stone (this screen only)'; tag.style.cssText = 'opacity:.7;width:100%';
+  box.append(tag, game, first, autoL, start, end);
+  document.body.appendChild(box);
+})();
