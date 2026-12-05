@@ -52,5 +52,10 @@
         "Will add these shards to the inventory"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-05T21:30:21+00:00",
+  "live_thought": {
+    "text": "The iron glows, fog presses, crows watch.",
+    "time": "2026-12-05T21:30:21+00:00"
+  }
 }
