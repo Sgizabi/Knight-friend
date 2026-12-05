@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-04T23:01:36+00:00",
+  "start": "2026-12-05T01:01:35+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,9 +7,9 @@
       "action": "sit",
       "minutes": 20,
       "emote": "dots",
-      "note": "",
+      "note": "warm up",
       "thoughts": [
-        "The heat feels steady despite the snow."
+        "The fire is still stubbornly steady."
       ]
     },
     {
@@ -17,9 +17,19 @@
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "tighten glasshouse bolts",
       "thoughts": [
-        "Need to check the hinge bolts again."
+        "Do these bolts need more grease?"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "check seedlings",
+      "thoughts": [
+        "The seedlings look hopeful despite the snow."
       ]
     },
     {
@@ -27,15 +37,10 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "",
+      "note": "short rest",
       "thoughts": [
-        "Hope the roof boards hold through the night."
+        "A quick nap before the roof sighs."
       ]
     }
-  ],
-  "applied_until": "2026-12-05T00:30:24+00:00",
-  "live_thought": {
-    "text": "The fire crackles, the stone stays cold, ink waits.",
-    "time": "2026-12-05T00:30:24+00:00"
-  }
+  ]
 }
