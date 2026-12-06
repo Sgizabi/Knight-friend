@@ -4664,6 +4664,7 @@ const BEASTS = {
       }
       const [tx, tz, pick, side, CAM] = best || [-36, 8, -1, 1, [-32, 19]];
       const RT = route(tx, tz, side), { HIDE, SIDE, OUT, OUTB } = RT, [ux, uz] = RT.u, [px, pz] = RT.p;
+      root.userData.stranger = { tree: [tx, tz] };   // (for the jester, who knows what it is: where its tree is, and its body once made)
       const PEER = Math.atan2(ux, uz), LS = Math.sign(-px * Math.cos(PEER) + pz * Math.sin(PEER)) || 1;   // it faces the keep, and leans out round the trunk to the side
       const PK = RT.at(.2, .9);
       this.view = [[CAM[0], gy(...CAM) + 2.4, CAM[1]], [PK[0], gy(...PK) + 3.4, PK[1]]];
@@ -4694,7 +4695,7 @@ const BEASTS = {
         sm(parent, new T.SphereGeometry(r0, seg, Math.max(6, seg >> 1)), mat, a); return m;
       };
       // very tall and thin, arms that reach its knees, long fingers
-      const g = G(root), LEG = 2.8 * k;
+      const g = G(root), LEG = 2.8 * k; root.userData.stranger.body = g;
       const R = rig();
       const hips = R.add('pelvis', G(g, [0, LEG, 0]), 9);
       sm(hips, new T.SphereGeometry(.15 * k, 16, 12), skin, [0, .02 * k, 0], { scale: [1.15, .7, .7] });
@@ -6599,7 +6600,7 @@ const BEASTS = {
         return L; };
       // its words, inked by hand on a scrap of parchment: each letter set down a little crooked, the ink a little uneven, written
       // out quickly letter by letter as you watch
-      const say = (text, secs = 4.5) => {
+      const say = (text, secs = 4.5, force = false) => { if (st.quietOn && !force) return;   // (quiet: no words at all, but for the one whisper)
         const eerie = st.mood > .5, dpr = Math.min(2, devicePixelRatio || 1), fs = phone ? 18 : 21, maxW = phone ? 200 : 236, c = ink.getContext('2d');
         c.font = `italic 600 ${fs}px 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif`;
         const words = text.split(' '), rows = []; let row = '';
@@ -6637,17 +6638,18 @@ const BEASTS = {
       const camFwd = () => { A.camera.getWorldDirection(tmp2); tmp2.y = 0; return tmp2.normalize(); };
       const st = { x: HOME[0], z: HOME[1], yaw: 0, ph: 0, act: null, mood: mood0 === 'hostile' ? 1 : 0, want: mood0 === 'hostile' ? 1 : 0, cheeky: mood0 === 'cheeky',
                    target: null, next: 2, auto: LIVE ? 40 + Math.random() * 60 : 9, rest: LIVE ? 25 : 30, home: [...HOME], clicks: [], bored: -99, watched: 0, still: 0, camP: V(), camQ: new T.Quaternion(), duckAt: -99,
-                   away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1, last: '', flash: null };
+                   away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1, last: '', flash: null,
+                   quietOn: false, q: 0, qT0: 0, qNext: 0, cup: null, cupW: 0, calmUntil: 0, hushed: false, shhAt: -99 };   // (the quiet: see 'the quiet' below)
       root.userData.hint = 'outside the south wall';
       root.userData.trigger = name => { st.trig = name; };   // (the preview's Trigger menu)
-      root.userData.jest = { st, J, ACTS: null, quiet(v = true) { st.noAuto = v; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
+      root.userData.jest = { st, J, cap, ACTS: null, quiet(v = true) { st.noAuto = v; }, get HPw() { return HPw; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
       // the tab title while you're away (keep.html tabAway): leave his page for another tab and its title and icon are his
       // ("Peekaboo!"); come back and they're put back, and he gives you a curious tilt. Once a visit; not while he's hostile;
       // and never once he has left the keep (the listener takes itself away).
       const AWAY_TEXT = ['Peekaboo!', 'Come back! ✶', 'He’s waiting…'];
       let awayOn = false;
       const onVis = () => { if (!root.parent) { document.removeEventListener('visibilitychange', onVis); return; }
-        if (document.hidden) { if (!awayOn && A.page?.allowed && st.mood < .5 && mayDo('away') && (!LIVE || st.watched > 10) && A.page.away(AWAY_TEXT[Math.floor(Math.random() * AWAY_TEXT.length)])) { awayOn = true; spend('away'); } }
+        if (document.hidden) { if (!awayOn && A.page?.allowed && st.mood < .5 && !st.quietOn && mayDo('away') && (!LIVE || st.watched > 10) && A.page.away(AWAY_TEXT[Math.floor(Math.random() * AWAY_TEXT.length)])) { awayOn = true; spend('away'); } }
         else if (awayOn) { awayOn = false; A.page.back(); if (!st.act && st.mood < .5) st.trig = 'tilt'; } };
       document.addEventListener('visibilitychange', onVis);
       // ---- posing. Its joints move quickly and settle cleanly into each pose (no springy overshoot: that is the stranger's), and
@@ -7385,6 +7387,46 @@ const BEASTS = {
             if (m === 2 && (u % 6.5) < 2.4) { arm(1, -2.9, .35, -.5); arm(-1, -2.9, .35, -.5); W('chest', -.2); hp[1] = hp[-1] = 'spread'; look = 'sky'; return; }       // a stretch
             fold(1); W('chest', -.06);
             look = m === 4 ? 'knight' : 'cam'; W('head', R.J.head.want[0], R.J.head.want[1], m === 1 ? .32 : .14); } },
+        // THE QUIET (see 'the quiet' below): a shush when clicked; once a visit the shush to you and a small point at the 'tree';
+        // and the release when the stranger has gone
+        shh: { dur: 2.4, kind: 'quiet', pose(a, at) { look = at < 1.9 ? 'cam' : 'str';
+            if (!a.K) { const s0 = handKey(1, 0, J.chest, 'tip'), lp = lipsKey(.5); a.K = [s0, { t: .24, ...UPK }, lp, { ...lp, t: 1.6 }, { t: 1.9, ...UPK }, { ...s0, t: 2.35 }]; }   // (up in front of its chest, not through it)
+            a.K[2].p = a.K[3].p = lipsKey(0).p;   // (the lips as they are now: its head turns as the finger comes up)
+            const q = keyPath(a.K, at); hand(1, 'chest', q.p, { by: 'tip', palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); hp[1] = at > .15 && at < 2.1 ? 'point' : 'relaxed'; } },
+        hush: { dur: 6.4, kind: 'quiet', begin(a) { a.holds = [[.6, 2.5], [3.3, 4.6]]; },
+          pose(a, at, t) { const S = stranger(t); if (!S) { a.dur = Math.min(a.dur, at + .5); a.gone = 1; }
+            if (S) { const ys = yawTo(strAt(S)), yc = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); a.yaw ??= Math.atan2(Math.sin(ys) + Math.sin(yc) * .45, Math.cos(ys) + Math.cos(yc) * .45); }   // (turned a little toward you, still to the trees)
+            wantYaw = a.yaw ?? wantYaw;
+            look = at < .35 ? 'str' : at < 2.7 ? 'cam' : at < 4.0 ? 'str' : at < 4.6 ? 'cam' : 'str';
+            if (!a.K) { const s0 = handKey(1, 0, J.chest, 'tip'), lp = lipsKey(.55);
+              // a small point at the 'tree': low, from the shoulder, toward it (worked out in its chest's frame now: it doesn't turn while it points)
+              J.chest.updateWorldMatrix(true, false); const d = J.chest.worldToLocal(S ? strAt(S).clone() : V(0, 0, 9)); d.y = 0; d.normalize(); if (d.z < .35) { d.z = .35; d.normalize(); } if (d.x < -.25) { d.x = -.25; d.normalize(); }   // (its left hand: never across its chest)
+              const tip = [.17 + d.x * .36, .34, .13 + d.z * .36], pt = { p: tip, palm: [d.z * -.2, -1, 0], fingers: [d.x, -.04, d.z], pole: [.85, -.5, -.1] };
+              a.K = [s0, { t: .3, ...UPK }, lp, { ...lp, t: 2.45 }, { t: 2.95, ...lerpKey(lp, pt, .45), stop: false }, { t: 3.3, ...pt, stop: true }, { t: 4.55, ...pt, stop: true }, { ...s0, t: 5.4 }]; }
+            if (a.gone) { a.K = null; return; }
+            a.K[2].p = a.K[3].p = lipsKey(0).p;
+            const q = keyPath(a.K, at); hand(1, 'chest', q.p, { by: 'tip', palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); hp[1] = at > .2 && at < 5 ? 'point' : 'relaxed';
+            if (!a.said && at > 1.0) { a.said = 1; say('shh…', 2.2, true); } } },
+        release: { dur: 7.4, kind: 'quiet', begin(a) { a.hos = st.mood > .5; a.held = st.cupW > .5; if (a.hos) a.dur = 3.6; },
+          pose(a, at, t, dt) { const o = a.hos ? -1.4 : 0, u = at - o;   // (hostile: no bell to let go of, no line; just the breath)
+            // the bell let go: the cupping hand opens away from its chest and goes on down to its side, in one move
+            if (!a.hos && a.held && at < 1.35) { a.RK ??= [handKey(-1, 0, J.chest, 'palm'), { t: .55, p: [.22, .2, .32], palm: [-.35, -.75, .3], fingers: [.45, .25, .85], pole: [.9, -.6, .1] }, { t: 1.35, ...SIDE_PALM }];
+              const q = keyPath(a.RK, at); hand(-1, 'chest', q.p, { by: 'palm', palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); hp[-1] = at < .3 ? 'cup' : 'open';
+              st.cupW = 1 - smooth(.22, .4, at); }
+            else st.cupW = 0;
+            if (!a.hos && !a.jing && at > .4) { a.jing = 1; st.jingle = t; cap.bell.getWorldPosition(tmp); glow2(tmp, 3, '#fff0b0', .5, .7); }   // (one jingle, in the silence)
+            if (u < 1.5) { look = 'str'; return; }                                                                             // (listening: has it really gone?)
+            const inh = smooth(1.5, 2.1, u), exh = smooth(2.1, 3.4, u), k = inh - exh * 1.25;                                  // the long breath: in, shoulders up; then all the way out, sagging
+            if (u < 3.6 || a.hos) { shU[1] = shU[-1] = .05 * k; J.chest.scale.set(1, 1 + .03 * k, 1); W('chest', .13 + .17 * exh * (1 - smooth(3.4, 4.0, u)), 0, 0); HPw.y -= .02 * exh;
+              for (const sx of [1, -1]) hand(sx, 'chest', [HAND_SIDE.p[0], HAND_SIDE.p[1] - .025 * exh, HAND_SIDE.p[2] - .015 * exh], { palm: HAND_SIDE.palm, fingers: HAND_SIDE.fingers, pole: HAND_SIDE.pole, rate: 10 });
+              hp[1] = hp[-1] = 'relaxed'; look = exh > .4 ? 'down' : 'str'; return; }
+            wantYaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); look = 'cam';                      // then, to you: '…anyway!'
+            { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .06 && Math.abs(e0) <= .45) { st.ph += dt * 11; FEET.walk(st.ph, 0, [0, 0], .05); } }   // (it steps round to you all the way: its feet don't slide)
+            if (!a.said && u > 3.8) { a.said = 1; say('…anyway!', 3.2); }
+            const SP = { p: [.33, .04, .26], palm: [.2, 1, -.05], fingers: [.5, .08, 1], pole: [.2, -1, -.3] };   // (a small spread of the hands, palms up: on with the show)
+            a.SK ??= [1, -1].map(sx => [handKey(sx, 3.6), { t: 4.25, ...SP }, { t: 5.9, ...SP, stop: true }, { t: 6.9, ...HAND_SIDE }]);
+            [1, -1].forEach((sx, i) => { const q = keyPath(a.SK[i], u); hand(sx, 'chest', q.p, { palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); }); hp[1] = hp[-1] = u > 3.9 && u < 6.4 ? 'open' : 'relaxed'; },
+          end(t) { st.cup = null; st.cupK = null; st.cupW = 0; st.calmUntil = t + (LIVE ? 180 : 30); } },
         // ACTING (its face never changes, so its head and hands do the talking)
         // head tilts: one way, held; the other, held
         tilt: { dur: 2.6, kind: 'act', pose(a, at) { const b = beat(at, [0, .15, 1.0, 1.9]); W('head', -.05, 0, [0, .38, -.32, 0][b]); W('neck', 0, 0, [0, .1, -.08, 0][b]); if (b === 1 || b === 2) onHip(1); } },
@@ -8028,10 +8070,10 @@ const BEASTS = {
       // flung up and out. (Its feet are the foot system's: planted, then carried on the arc asked for here: up, then out.)
       const STRIDE = .72, TAU_ = Math.PI * 2, STRUT = { pk: .7, a0: .04, a1: .86, pmax: .95 };
       const strideOf = ph => { const z = (ph - Math.PI / 2) / Math.PI, k = Math.floor(z); return { k, s: z - k, prance: nz(k * 1.73 + 11) > .8 }; };
-      const strutLift = (ph, amp) => { const S = strideOf(ph); return (S.prance ? .27 : .15) * amp * (1 - st.mood) + .03; };
+      const strutLift = (ph, amp) => { const S = strideOf(ph); return (S.prance ? .27 : .15) * amp * (1 - Math.max(st.mood, st.q)) + .03 * (1 - .4 * st.q); };
       const kf = (K, u) => { for (let i = 1; i < K.length; i++) if (u <= K[i][0]) { const [u0, a0] = K[i - 1], [u1, a1] = K[i]; return a0 + (a1 - a0) * smooth(0, 1, (u - u0) / (u1 - u0)); } return K[K.length - 1][1]; };
       const walkPose = (ph, amp) => {
-        const S = strideOf(ph), ch = st.cheeky, a2 = amp * amp * (1 - st.mood);   // (small steps, turning round on the spot: barely a strut)
+        const S = strideOf(ph), ch = st.cheeky, a2 = amp * amp * (1 - Math.max(st.mood, st.q));   // (small steps, turning round on the spot: barely a strut)
         const fx = ch ? { bob: .6, sway: 1.5, arm: .75, knee: .85, lean: 1.5 } : { bob: 1, sway: .8, arm: 1, knee: 1, lean: 1 };
         const pr = S.prance ? Math.sin(Math.PI * S.s) * a2 : 0, up = S.k & 1 ? 1.3 : .75, s0 = Math.sin(ph), sway = -Math.cos(ph);   // (sway +1: its left foot (+x) bears the weight)
         const bob = (.034 * Math.sin(TAU_ * (S.s - .35)) * up * fx.bob + pr * .02) * a2 + Math.abs(s0) * .03 * amp * (1 - a2);
@@ -8065,7 +8107,8 @@ const BEASTS = {
       const LOCK = ['vlog', 'shy', 'poke', 'spin', 'flip', 'juggle', 'bow', 'jingle', 'flower', 'maskoff', 'marionette', 'backflip', 'tilt', 'peek', 'whome', 'shrug', 'aside', 'duck', 'bored', 'lounge'];
       const start = (name, t) => {
         if (name === 'turn') { st.want = st.want > .5 ? 0 : 1; return true; }
-        if (name === 'trick') name = st.mood > .5 ? 'stare' : (L => L[Math.floor(Math.random() * L.length)])(TRICKS[st.cheeky ? 'cheeky' : 'friendly']);
+        if (st.quietOn && !QUIET_OK.includes(name)) return false;   // (near the stranger: nothing else at all)
+        if (name === 'trick') name = st.mood > .5 ? 'stare' : (L => L[Math.floor(Math.random() * L.length)])(t < st.calmUntil ? SMALL : TRICKS[st.cheeky ? 'cheeky' : 'friendly']);
         const def = ACTS[name]; if (!def) return false;
         const prev = st.act; st.target = null;
         const a = { name, t0: t, dur: def.dur };
@@ -8073,13 +8116,65 @@ const BEASTS = {
         if (LOCK.includes(name) && a.yaw == null) a.yaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z);   // (it faces you as it begins, and keeps that facing through the act)
         st.act = a; st.crouch = false; st.last = name; if (def.cap) spend(name); return true;
       };
+      // ---- the quiet (the keeper's rule). The one thing it never jokes about is the tall thing at the forest edge: for as long
+      // as the stranger is at the keep (even hidden behind its tree) there are no words, no tricks, no gags, nothing with the
+      // page. It cups its cap bell against its chest so it can't ring, keeps its body turned toward the trees, and edges along
+      // the outside of the wall in short careful stretches, away from the forest and toward Rooken's side, never toward the
+      // trees. Its mask stays on (a frozen grin on a frightened body). Once a visit it looks at you, finger to its lips, and
+      // gives a small point at the 'tree'; clicked, it only shushes you. When the stranger has gone: it lets go of the bell
+      // (one jingle in the silence), a long breath out, then '…anyway!'; for a few minutes after, only small tricks.
+      // Hostile, it is just as afraid (the red mask stays; its bells are dead already, so nothing to cup, no jingle, no line).
+      const QUIET_OK = ['shh', 'hush', 'release', 'unmask', 'remask'], SMALL = ['peek', 'tilt', 'shrug'];
+      const QWAIT = ['shy', 'takeover', 'hide', 'flip', 'backflip', 'cartwheel', 'handstand', 'bow', 'maskoff', 'unmask', 'remask'];   // (finished first: they can't be cut off cleanly)
+      let strSeen = null, strLook = -99; const strP = V(), cupP = V(), colH = V(), colC = V(), COLS = [{ c: colH, r: 0 }, ...[0, 1, 2].map(() => ({ c: V(), r: 0 }))], COL_Y = [[.42, .13], [.26, .15], [.08, .14]];
+      const stranger = t => { if (t - strLook > .5 || t < strLook) { strLook = t; strSeen = null; for (const o of A.scene.children) if (o.userData.kind === 'stranger' && o.userData.stranger?.body) { strSeen = o.userData.stranger; break; } } return strSeen; };
+      const strAt = S => S.body.getWorldPosition(strP).add(tmp4.set(0, 3.2, 0));   // (where it looks: about the height of the thing's head)
+      const yawTo = p => Math.atan2(p.x - st.x, p.z - st.z);
+      const quietStep = () => {   // the next short stretch along the outside of the wall: east, toward Rooken if he is east of it, never back toward the trees
+        const K = knight(), want = Math.max(st.x, Math.min(-2.5, Math.max(-12, K ? K.root.position.x + .8 : -4.5)));
+        if (want - st.x < .35) return null;
+        const x = st.x + Math.min(1.1 + Math.random() * .5, want - st.x), z = Math.max(5.9, Math.min(6.8, st.z));
+        return ok(x, z) && clearPath(st.x, st.z, x, z) ? [x, z, .42] : null; };
+      const quietIn = t => { st.quietOn = true; st.qT0 = t; st.target = null; st.qNext = t + 2 + Math.random() * 2; st.cup = null; st.cupK = null;
+        const a = st.act; if (!a) return; const at = t - a.t0, u = a.arr != null ? at - a.arr : -1;
+        if (a.name === 'lounge') { a.len = Math.min(a.len, at); a.dur = a.len + 2.3; }                                   // (it gets up from the grass)
+        else if (a.name === 'wallsit' && u > 1.2) { a.len = Math.min(a.len, u - 1.2); a.dur = a.arr + a.len + 3.2; }     // (it hops down off the wall)
+        else if (a.name === 'lean' && u > 1.3) { a.len = Math.min(a.len, u - 1.3); a.dur = a.arr + a.len + 2; }           // (it steps away from the wall)
+        else if (!QUIET_OK.includes(a.name)) a.dur = -1; };                                                              // (cut short: its arms ease down)
+      // the hand that keeps the bell quiet: up over its right shoulder to catch the bell, and on down to hold it to its chest (one move)
+      const CUP_AT = [.1, .29, .2], CUP = { p: CUP_AT, palm: [-.3, -.15, -1], fingers: [.45, .89, 0], pole: [.9, -.75, .15] };
+      const SIDE_PALM = { p: [.212, -.102, .123], palm: HAND_SIDE.palm, fingers: HAND_SIDE.fingers, pole: HAND_SIDE.pole };   // (HAND_SIDE, by its palm)
+      const cupPose = t => { const u = t - st.cup;
+        st.cupK ??= [handKey(-1, 0, J.chest, 'palm'), { t: .55, p: [.15, .56, -.07], palm: [-.3, .2, -.95], fingers: [.1, .95, -.2], pole: [.95, -.1, -.3] }, { t: 1.3, ...CUP, stop: true }];
+        const q = keyPath(st.cupK, u); hand(-1, 'chest', q.p, { by: 'palm', palm: q.palm, fingers: q.fingers, pole: q.pole, snap: true }); hp[-1] = u < .45 ? 'open' : 'cup';
+        st.cupW = smooth(.45, .62, u); };
+      // a key between two (for a key a move passes through on its way)
+      const lerpKey = (A_, B_, u) => ({ p: A_.p.map((x, i) => x + (B_.p[i] - x) * u), ...oriAt(A_, B_, u), pole: nrmA(A_.pole, B_.pole, u) });
+      const UPK = { p: [.24, .3, .3], palm: [-.9, .15, .4], fingers: [-.15, .95, .25], pole: [.75, -.55, .3] };   // (a fingertip up in front of its chest, on the way to its lips)
+      // a fingertip on its lips (where they are now), as a key in its chest's frame, written for its left hand
+      const lipsKey = t => { head.updateWorldMatrix(true, false); J.chest.updateWorldMatrix(true, false); const w = head.localToWorld(V(-.01, .045, .168)), p = J.chest.worldToLocal(w);
+        return { t, p: [p.x, p.y, p.z], palm: [-.95, .1, .25], fingers: [-.45, .85, .05], pole: [.7, -.5, .5], stop: true }; };
+      // the bell, in the cupped right glove (just in front of the palm)
+      const bellIn = () => { const h = arms.find(a_ => a_.sx === -1).gl.h; h.updateMatrixWorld(true); return h.localToWorld(cupP.set(.07, -.07, .01)); };
+      // the slow, tense stance: knees a little bent, hunched, shoulders drawn up, breathing held short; its body to the trees
+      const Q_SIDE = { p: [.225, -.03, .15], palm: [-.95, 0, .25], fingers: [0, -1, .12], pole: [.85, -.5, .15] };   // (its free hand: by its side, a little forward, ready)
+      const qStand = (t, hos) => { const br = Math.sin(t * 1.2);
+        HPw.set(0, H - .045 + br * .003, -.012);
+        for (const L_ of legs) leg(L_.sx, -.2, .36, -.13, 0, L_.sx * .075);
+        W('hips', 0, 0, 0); W('chest', .13, 0, 0); shU[1] = shU[-1] = .022; sink = .012;
+        for (const sx of st.cup == null || st.act?.name === 'release' ? [1, -1] : [1]) { hand(sx, 'chest', Q_SIDE.p, { palm: Q_SIDE.palm, fingers: Q_SIDE.fingers, pole: Q_SIDE.pole, rate: 9 }); hp[sx] = 'relaxed'; }
+        look = 'str'; J.chest.scale.set(1, 1 + (hos > .5 ? 0 : br * .005), 1); };
       // ---- each frame
       return (t, dt = 1 / 60) => {
         dt = Math.min(dt, .1);
+        { const S = stranger(t), a0 = st.act, left = a0 ? a0.dur - (t - a0.t0) : 0;   // the quiet begins (an act that can't be cut, or nearly done, is finished first) and ends
+          if (S && !st.quietOn && (!a0 || !(QWAIT.includes(a0.name) || left < 4))) quietIn(t);
+          else if (!S && st.quietOn && !['hush', 'release'].includes(a0?.name)) { st.quietOn = false; st.act = null; start('release', t); } }
         const cam = A.camera.position;
         if (st.clicked) { st.clicked = false; st.clicks = st.clicks.filter(x => t - x < 8); st.clicks.push(t);
           const busy = st.act && !['aside', 'stare', 'wallsit', 'lounge', 'lean'].includes(st.act.name);
-          if (t < st.bored) {} else if (st.clicks.length > 4) { start('bored', t); st.bored = t + 9; st.clicks = []; } else if (!busy) start('trick', t); }
+          if (st.quietOn) { if (!st.act && t - st.shhAt > 4.5 && start('shh', t)) st.shhAt = t; }   // (quiet: a finger to its lips, and back to watching the trees)
+          else if (t < st.bored) {} else if (st.clicks.length > 4) { start('bored', t); st.bored = t + 9; st.clicks = []; } else if (!busy) start('trick', t); }
         if (st.trig) { start(st.trig, t); st.trig = null; }
         // turning hostile: the bells go silent first, then it turns its grin aside and palms it away; under it, the
         // face with no mouth, and stars through its eyes. Turning back, the grin comes out of its hand and goes on again.
@@ -8095,24 +8190,32 @@ const BEASTS = {
         st.gaze = seen && dist < 9 ? (st.gaze || 0) + dt : 0;   // (looked at, close, without a break: past 40 s he goes camera shy)
         // ---- what it does by itself
         let a = st.act, at = a ? t - a.t0 : 0;
-        if (a && at > a.dur) { if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; }
+        if (a && at > a.dur) { ACTS[a.name]?.end?.(t); if (a.name === 'comeback') st.home = [st.x, st.z]; if (a.name === 'hide') { if (!a.left) pop([...HOME]); st.home = [...HOME]; }
           st.armEase = t;   // (its arms come down from the act's last pose at an easy pace, not sprung down)
           if (a.name === 'cheese') gag.hideAll(); if (ACTS[a.name]?.kind === 'rest') { st.rest = t + (LIVE ? 60 + Math.random() * 60 : 25); if (st.z < 6.1 && !st.target) st.target = [st.x, 6.35, 1.1]; } st.act = a = null; }   // (after a rest by the wall: away from it again)
-        if (!a && hos < .5 && !st.noAuto) {
+        const calmNow = t < st.calmUntil;
+        if (!a && hos < .5 && !st.noAuto && !st.quietOn) {
           const go = n => start(n, t) && (a = st.act, at = 0, true);
           if (st.away > 25 && !st.still && st.comebacks.filter(x => t - x < 180).length < 3) go('comeback');
-          else if (st.away > 25 && st.comebacks.filter(x => t - x < 180).length >= 3 && st.still < 1 && mayDo('sulk')) { if (go('sulk')) { spend('sulk'); st.comebacks = []; } }
-          else if (st.gaze > 40 && mayDo('shy') && A.shy?.allowed) { if (go('shy')) st.gaze = 0; }
-          else if (seen && st.still > 6 && dist < 22 && dist > 3 && mayDo('cheese') && (!LIVE || st.watched > 20)) go('cheese');
+          else if (st.away > 25 && st.comebacks.filter(x => t - x < 180).length >= 3 && st.still < 1 && !calmNow && mayDo('sulk')) { if (go('sulk')) { spend('sulk'); st.comebacks = []; } }
+          else if (st.gaze > 40 && !calmNow && mayDo('shy') && A.shy?.allowed) { if (go('shy')) st.gaze = 0; }
+          else if (seen && st.still > 6 && dist < 22 && dist > 3 && !calmNow && mayDo('cheese') && (!LIVE || st.watched > 20)) go('cheese');
           else if (!phone && performance.now() - ptr.at < 1500 && t - st.duckAt > 7 && hit() < .28) { if (go('duck')) st.duckAt = t; }
-          else if (t > st.auto && !st.target) { const pool = [...SHOWS, ...(Math.random() < .25 ? GAGS : [])].filter(n => n !== st.last && mayDo(n)); for (let k = 0; k < 4 && !go(pool[Math.floor(Math.random() * pool.length)]); k++);
+          else if (t > st.auto && !st.target) { const pool = (calmNow ? SMALL : [...SHOWS, ...(Math.random() < .25 ? GAGS : [])]).filter(n => n !== st.last && mayDo(n)); for (let k = 0; k < 4 && !go(pool[Math.floor(Math.random() * pool.length)]); k++);
             st.auto = t + (LIVE ? 150 + Math.random() * 150 : 18 + Math.random() * 10); }
           else if (t > st.rest && !st.target) { go(RESTS[Math.floor(Math.random() * 3)]); st.rest = t + (LIVE ? 60 : 25); }
           else if (t > st.next && !st.target) { for (let k = 0; k < 6; k++) { const an = Math.random() * 6.283, r = .6 + Math.random() * 1.6, x = st.home[0] + Math.cos(an) * r, z = st.home[1] + Math.sin(an) * r;
               if (ok(x, z) && clearPath(st.x, st.z, x, z)) { st.target = [x, z, 1.1]; break; } } st.next = t + 3 + Math.random() * 6; }
         }
+        if (!a && st.quietOn && !st.noAuto) {   // quiet: once a visit the shush to you, else short careful stretches along the wall
+          const go = n => start(n, t) && (a = st.act, at = 0, true), sa = hos > .5 || (st.cup != null && t - st.cup > 1.6);
+          let off = Math.abs(Math.atan2(Math.sin(Math.atan2(cam.x - st.x, cam.z - st.z) - st.yaw), Math.cos(Math.atan2(cam.x - st.x, cam.z - st.z) - st.yaw)));
+          if (!st.hushed && sa && !st.target && seen && dist < 30 && off < 2 && st.q > .95 && t - st.qT0 > (LIVE ? 20 + nz(st.qT0) * 30 : 6) && go('hush')) st.hushed = true;
+          else if (!st.target && t > st.qNext) { st.target = quietStep(); st.qNext = t + (st.target ? Math.hypot(st.target[0] - st.x, st.target[1] - st.z) / .42 : 0) + 4 + Math.random() * 5; }
+        }
+        st.q += ((st.quietOn || (st.act?.name === 'release' && t - st.act.t0 < (hos > .5 ? 2 : 3.4)) ? 1 : 0) - st.q) * Math.min(1, dt * 1.6);
         if (VLOG.on && st.act?.name !== 'vlog') vlogStop();   // (the vlog cut short by anything at all: the view is handed back, his place put away)
-        if (hos > .5 && st.target && !a) st.target = null;                                 // the hush before it turns: everything stops
+        if (hos > .5 && st.target && !a && !st.quietOn) st.target = null;                                 // the hush before it turns: everything stops
         // ---- moving
         if (st.gone > 0) { st.gone -= dt; if (st.gone <= 0 && st.popTo) { [st.x, st.z] = st.popTo; st.popTo = null; conf.burst(V(st.x, gy(st.x, st.z) + 1, st.z), 46, CONF, 2.4, 1.8); } }
         g.visible = st.gone <= 0; cap.hide(g.visible); ribbons.hide(g.visible);
@@ -8120,16 +8223,20 @@ const BEASTS = {
         if (st.target && st.gone <= 0) { const dx = st.target[0] - st.x, dz = st.target[1] - st.z, d = Math.hypot(dx, dz);
           if (d < .04) st.target = null; else { st.headYaw = Math.atan2(dx, dz); st.dir = [dx / d, dz / d]; const te = Math.atan2(Math.sin(st.headYaw - st.yaw), Math.cos(st.headYaw - st.yaw));
             // (facing well away from where it is going, it turns to face the way first, stepping round, then sets off)
-            if (!st.wasWalking && Math.abs(te) > .6 && d > .3 && (st.turnT = (st.turnT || 0) + dt) < 1.2) st.turnTo = true;   // (never for long: an act holding its facing can't keep it from going)
+            if (!st.quietOn && !st.wasWalking && Math.abs(te) > .6 && d > .3 && (st.turnT = (st.turnT || 0) + dt) < 1.2) st.turnTo = true;   // (never for long: an act holding its facing can't keep it from going)
             // (it gets going over its first stride, and slows into its last)
             else { st.turnTo = false; const v = Math.min(st.target[2], .4 + d * 2.5, Math.max(.3, (st.spd || 0) + dt * 2)), s = Math.min(d, v * dt); st.spd = v; st.x += dx / d * s; st.z += dz / d * s; walking = true; speed = v; } } }
         if (!st.target) st.turnTo = false; if (!walking) st.spd = 0; if (walking || !st.target) st.turnT = 0; st.wasWalking = walking;
-        wantYaw = walking || st.turnTo ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);
+        wantYaw = st.quietOn && stranger(t) ? yawTo(strAt(stranger(t))) : walking || st.turnTo ? st.headYaw : Math.atan2(cam.x - st.x, cam.z - st.z);   // (quiet: it never turns its back on the trees; it backs away)
         // ---- the base pose, then the act on top
         aim[1] = aim[-1] = null; LIMB.begin(); FEET.begin(); tossAt = null; look = 'cam'; hp = { 1: 'relaxed', '-1': 'relaxed' }; twist = { 1: 0, '-1': 0 }; W('neck'); W('head'); swing = .07 + speed * .1; marWant = 0; maskTilt = st.cheeky ? .2 : 0; flip = 0; open = 0; gOpen = 0; gShow = st.grin; frozen = false; droop = { 1: 0, '-1': 0 }; shrugK = 0; hipsSnap = false; ownFeet = false; shU = { 1: 0, '-1': 0 }; sink = 0;
         pv.rotation.set(0, 0, 0); pv.position.set(0, H, 0); st.crouch = false;
-        st.nod = 0; st.walkT = walking ? (st.walkT || 0) + dt : 0; if (walking) { const am = Math.min(1, speed / .9); st.ph += speed * dt / STRIDE * Math.PI; walkPose(st.ph, am); FEET.walk(st.ph, STRIDE, st.dir, strutLift(st.ph, am), STRUT); } else stand(t, hos);
+        st.nod = 0; st.walkT = walking ? (st.walkT || 0) + dt : 0; const strd = STRIDE * (1 - .3 * st.q); if (walking) { const am = Math.min(1, speed / .9), back = st.quietOn && Math.cos(st.headYaw - st.yaw) < 0; st.ph += speed * dt / strd * Math.PI; walkPose(back ? -st.ph : st.ph, am); FEET.walk(st.ph, strd, st.dir, strutLift(st.ph, am), STRUT);
+          if (st.quietOn) { look = 'str'; hand(1, 'chest', Q_SIDE.p, { palm: Q_SIDE.palm, fingers: Q_SIDE.fingers, pole: Q_SIDE.pole, rate: 9 }); hp[1] = 'relaxed'; if (hos > .5) { hand(-1, 'chest', Q_SIDE.p, { palm: Q_SIDE.palm, fingers: Q_SIDE.fingers, pole: Q_SIDE.pole, rate: 9 }); hp[-1] = 'relaxed'; } } }   // (quiet: its hands kept close, not swinging)
+        else if (st.q > .5 && (st.quietOn || a?.name === 'release')) qStand(t, hos); else stand(t, hos);
         if (!walking && !a && hos < .5) { let e0 = wantYaw - st.yaw; e0 = Math.atan2(Math.sin(e0), Math.cos(e0)); if (Math.abs(e0) > .45) { st.ph += dt * 11; walkPose(st.ph, .4); FEET.walk(st.ph, 0, [0, 0], .05); } }   // (far round: it steps round to face you)
+        if (st.quietOn && hos < .5 && st.cup == null && !a) st.cup = t;   // (its hand goes to the bell once nothing else has its hands)
+        if (st.cup != null && (!a || a.name === 'shh' || a.name === 'hush')) cupPose(t); else if (a?.name !== 'release') st.cupW = 0;
         const bx = st.x, bz = st.z;
         if (a) { ACTS[a.name].pose(a, at, t, dt); if (a.yaw != null && !frozen) wantYaw = a.yaw;
           // far round in the middle of an act: its feet step it round (the act keeps the rest of the body)
@@ -8151,6 +8258,7 @@ const BEASTS = {
           if (look === 'cam') { if (!phone && performance.now() - ptr.at < 2500 && hos < .5) { rc.setFromCamera(ptr, A.camera); lookW(tmp.copy(rc.ray.origin).addScaledVector(rc.ray.direction, 1.2), 1); }   // (your pointer, as if on the glass in front of you)
             else { lookW(cam, hos > .5 ? 1 : .9); if (hos < .5) W('head', R.J.head.want[0], R.J.head.want[1], R.J.head.want[2] || Math.sin(t * .7) * .12 + (st.cheeky ? .1 : 0)); } }
           else if (look === 'knight') { const K = knight(); if (K) lookW(K.root.getWorldPosition(tmp2).add(V(0, 1.4, 0)), .85); }
+          else if (look === 'str') { const S = stranger(t); if (S) lookW(strAt(S), .85); }
           else if (look === 'down') { W('neck', .5, 0, 0); W('head', .3, 0, 0); }
           else if (look === 'peek') { W('neck', .2, 0, 0); W('head', -.55, 0, .15); }
           else if (look === 'away') { W('neck', -.05, .9, 0); W('head', -.18, .5, .12); }
@@ -8163,7 +8271,7 @@ const BEASTS = {
           if (walking && st.nod) W('head', R.J.head.want[0] + st.nod, R.J.head.want[1], R.J.head.want[2]);
         }
         // turning (slow when hostile; a jerk round when frozen is not allowed: it holds); the body sits on the ground where it stands
-        if (!frozen) { let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); const turn = e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : 5.5)); st.yaw += Math.max(-dt * (walking ? 6.5 : 4.5), Math.min(dt * (walking ? 6.5 : 4.5), turn)); }   // (standing, never faster than its feet can step it round)
+        if (!frozen) { let e = wantYaw - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); const turn = e * Math.min(1, dt * (walking ? 7 : hos > .5 ? .7 : st.q > .5 ? 2.2 : 5.5)); st.yaw += Math.max(-dt * (walking ? 6.5 : 4.5), Math.min(dt * (walking ? 6.5 : 4.5), turn)); }   // (standing, never faster than its feet can step it round)
         g.position.set(st.x, landY(st.x, st.z), st.z); g.rotation.y = st.yaw;
         // the hips spring to where they want to be (or are put there exactly, mid-flip)
         if (!frozen) { if (hipsSnap) { HP.copy(HPw); HPv.set(0, 0, 0); } else { const w = 24, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
@@ -8190,7 +8298,7 @@ const BEASTS = {
         const idling = !a && !walking && hos < .5;
         if (idling && st.idleKind === 'drum') arms[0].gl.fingers.forEach((f, i) => { const c = .3 - Math.max(0, Math.sin(t * 11 - i * 1.25)) * .38; f.a.rotation.z = -c * 1.5; f.b.rotation.z = -c * 1.2; });   // fingers drumming on its arm, one after another (lifted, tapped down)
         // the bells swing with every move; when it turns hostile they stop dead, mid-swing
-        if (hush < .5) { const amp = frozen ? .02 : swing; bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
+        if (hush < .5) { const jg = st.jingle != null ? Math.exp(-(t - st.jingle) * 1.6) * Math.min(1, (t - st.jingle) * 12) : 0, amp = (frozen ? .02 : swing) * (1 - .95 * st.q) + .5 * jg; bells.forEach((b, i) => { const w = 8 + (i % 5) * 1.3; b.rotation.x = Math.sin(t * w + i) * amp + Math.sin(t * 1.7 + i) * .04; b.rotation.z = Math.cos(t * w * .8 + i * 2) * amp * .7; }); }
         // the shoulders: drawn up toward the ears (a shrug, a hunch) or let down, and the neck sinking between them: the
         // joints themselves move (eased, no overshoot), and the arms are solved from where the shoulders now are
         if (!frozen) { const w = 16, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
@@ -8199,7 +8307,8 @@ const BEASTS = {
         { const ke = st.armEase != null && !st.act ? smooth(0, 1.8, t - st.armEase) ** 2 : 1; for (const sx of [1, -1]) { R.rate('sh' + sx, 18 * (.3 + .7 * ke)); R.rate('el' + sx, 20 * (.3 + .7 * ke)); } LIMB.pace = .3 + .7 * ke; }
         if (!frozen) { LIMB.prep(dt, hipsSnap || Math.abs(pv.rotation.x) + Math.abs(pv.rotation.z) > .3); R.step(dt); FEET.solve(dt, { exact: hipsSnap }); LIMB.solve(dt); for (const x of arms) x.gl.wrist(x.hand.quaternion);
           if (tossAt != null) TOSS.place(tossAt); }   // (the things in its hands, on the hands as solved; the things in the air on their arcs)
-        cap.step(dt, hush, (A.wind?.s || 0) * 2); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
+        head.getWorldPosition(colH); colH.y += .02 * J.SC; COLS[0].r = .17 * J.SC; for (let i = 1; i < COLS.length; i++) { J.chest.localToWorld(COLS[i].c.set(0, COL_Y[i - 1][0], 0)); COLS[i].r = COL_Y[i - 1][1] * J.SC; }   // (the rope round its head, neck and chest, not through)
+        cap.step(dt, Math.max(hush, st.q * .7), (A.wind?.s || 0) * 2, st.cupW > 0 ? { p: bellIn(), w: st.cupW } : null, st.cupW > 0 ? COLS : null); ribbons.step(dt, (A.wind?.s || 0) * (1 - hush));
         conf.tick(dt); sparks.tick(dt); gag.tick(dt);
         // its words, over its head on your screen; the flash
         const sv = st.say && performance.now() < st.say.until && g.visible; let shown = false;
@@ -12468,8 +12577,8 @@ function capRope(root, crown, n, len, mat, bellM, slit) {
   const A0 = V(0, .02, 0), A1 = V(0, .14, -.11);
   let init = false;
   return {
-    bellPv, bell,
-    step(dt, still = 0, wind = 0) {
+    bellPv, bell, pts,   // (pts: for testing, the rope's points)
+    step(dt, still = 0, wind = 0, hold = null, cols = null) {   // hold: {p, w} its bell held there (w 0..1); cols: [{c, r}] spheres the rope stays out of
       crown.updateMatrixWorld(true);
       const a0 = crown.localToWorld(tmp.copy(A0)), a1 = crown.localToWorld(tmp2.copy(A1)), L = len * crown.getWorldScale(V()).y;
       if (init && a1.distanceTo(pts[1].p) > .8) init = false;   // (it popped somewhere else: start the rope again there)
@@ -12480,9 +12589,12 @@ function capRope(root, crown, n, len, mat, bellM, slit) {
         const damp = 1 - (.03 + still * .2);
         for (let i = 2; i < pts.length; i++) { const P_ = pts[i], vx = (P_.p.x - P_.q.x) * damp, vy = (P_.p.y - P_.q.y) * damp, vz = (P_.p.z - P_.q.z) * damp;
           P_.q.copy(P_.p); P_.p.x += vx + (wind * (1 - still) * 9 + bk.x * 1.4) * h * h; P_.p.y += vy - 9.8 * h * h; P_.p.z += vz + bk.z * 1.4 * h * h; }   // (a little pull behind the head: it falls behind, and can't balance standing straight up)
-        for (let k = 0; k < 4; k++) for (let i = 1; i < pts.length - 1; i++) {
-          const a = pts[i].p, b = pts[i + 1].p, d = tmp.subVectors(b, a), l = d.length() || 1e-4, e = (l - L) / l;
-          if (i === 1) b.addScaledVector(d, -e); else { a.addScaledVector(d, e * .5); b.addScaledVector(d, -e * .5); }
+        const last = pts.length - 1, held = hold && hold.w > .999;
+        if (hold && hold.w > 0) { pts[last].p.lerp(hold.p, hold.w); pts[last].q.lerp(hold.p, hold.w); }
+        for (let k = 0; k < 4; k++) for (let i = 1; i < last; i++) {
+          const a = pts[i].p, b = pts[i + 1].p, d = tmp.subVectors(b, a), l = d.length() || 1e-4, e = (l - L) / l, ma = i === 1 ? 0 : 1, mb = held && i + 1 === last ? 0 : 1;
+          if (ma + mb) { a.addScaledVector(d, e * ma / (ma + mb)); b.addScaledVector(d, -e * mb / (ma + mb)); }
+          if (cols) for (const c of cols) for (const q of [a, b]) { if (q === pts[1].p || (held && q === pts[last].p)) continue; const o = tmp2.subVectors(q, c.c), ol = o.length(); if (ol < c.r) q.addScaledVector(o, (c.r - ol) / (ol || 1e-4)); }
         }
         for (let i = 2; i < pts.length; i++) { const p = pts[i].p, fl = gy(p.x, p.z) + .03; if (p.y < fl) p.y = fl; }
       }
@@ -12735,7 +12847,7 @@ export function spawn(key, api, appearance = {}) {
   T = api.THREE; A = api; A.mat = api.mat;
   const def = BEASTS[key];
   if (!def) return null;
-  const root = new T.Group(); root.userData.appearance = appearance; root.userData.alive = true;
+  const root = new T.Group(); root.userData.appearance = appearance; root.userData.alive = true; root.userData.kind = key;   // (kind: so beings can tell who else is here)
   A.scene.add(root);
   const tick = withCloth(root, def.build(root));
   A.onTick.push(tick);
@@ -12790,6 +12902,9 @@ export function start(key, api) {
       return Promise.all([A1.decode(), B1.decode()]).then(() => { const w = A1.width, h = A1.height; cv.width = w * 2 + 8; cv.height = h; const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, h); c.drawImage(A1, 0, 0); c.drawImage(B1, w + 8, 0);
         c.font = 'bold ' + Math.round(h / 22) + 'px sans-serif'; c.fillStyle = '#fff'; c.shadowColor = '#000'; c.shadowBlur = 6; c.fillText(la, 14, h / 16); c.fillText(lb, w + 22, h / 16);
         const img = document.getElementById('snapimg'); img.src = cv.toDataURL('image/jpeg', .85); img.style.display = ''; return 'paired'; }); } };
-  const hour = new URLSearchParams(location.search).get('hour');
+  const hour = new URLSearchParams(location.search).get('hour'), also = new URLSearchParams(location.search).get('with');
   show(BEASTS[key] ? key : ORDER[0], hour != null && hour !== '' ? +hour : undefined);
+  // &with=stranger: a second being at the keep at the same time, as the live keep would have them (the jester's quiet);
+  // __preview.unwith() takes it away again, __preview.rewith() brings it back
+  if (also && BEASTS[also] && also !== key) { const P = window.__preview; P.rewith = () => { P.with ??= spawn(also, api); return 'with ' + also; }; P.unwith = () => { P.with?.remove(); P.with = null; return 'gone'; }; P.rewith(); }
 }

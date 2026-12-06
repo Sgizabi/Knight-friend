@@ -455,6 +455,35 @@ Still not released (not in `creatures.RELEASED`): nothing changes for the real k
   beings model instead, silently. Why Gemini: across 20 lines it broke no rule (qwen broke 2: an outcome contradicted,
   the stars mentioned too early), and its lines are shorter. Watch for: it repeats favourite lines between runs.
 
+### The quiet, on the page (2026-12-06; keeper confirmed §5b G of the director plan)
+The page now keeps the quiet rule too, so the keep and his diary agree. Preview: `keep.html?demo&creature=jester&kind=friendly&with=stranger`
+(`__preview.unwith()` sends the Stranger away, `__preview.rewith()` brings it back; `kind=hostile` for the hostile one).
+- **When:** for the whole time the Stranger is at the keep, hidden behind its tree or not (beings now carry
+  `root.userData.kind`; the Stranger shares `root.userData.stranger = { tree, body }`). The brain always pairs the two
+  when they overlap, so his mind gets `minds.QUIET` at the same times.
+- **Arriving mid-act:** short acts, and those that can't be cut cleanly (flips, handstand, cartwheel, bow, mask off,
+  camera shy, TAKEOVER, hide), finish first; rests end through their own exits (he hops off the wall, gets up from the
+  grass); anything else is cut and his arms ease down.
+- **Nothing of his own:** no words (`say` refuses all but the one whisper), no shows, gags, rests, vlog, camera shy,
+  TAKEOVER, tab title or page pokes. `start()` refuses everything but `shh`, `hush`, `release` (and the mask turning).
+- **His body:** a tense stance (knees a little bent, hunched, shoulders up, short breaths), turned to the trees. His
+  right hand goes up over his shoulder, catches the cap bell and holds it to his chest (one key path, 1.3 s); the rope
+  then drapes over his right shoulder (`capRope.step` takes a hold point and spheres for head, neck and chest it stays
+  out of). All bells still. Every 4-9 s he backs away a short stretch along the outside of the south wall, east, toward
+  Rooken if Rooken is east of him, never toward the trees; facing the trees while he backs off (walkPose run backward,
+  small flat steps at .42 m/s, free hand close, not swinging). Mask stays on.
+- **To you, once a visit** (`hush`, 20-50 s in, only while you're watching): turned a little toward you, finger to his
+  lips, a whispered "shh…", then a small point at the 'tree' with his left hand (never across his chest), a glance
+  back at you. **Clicked:** `shh` only, a finger to his lips (at most every 4.5 s).
+- **Hostile:** the same fear; the red mask stays; nothing to cup (the bells are dead), no jingle, no line.
+- **The release** (`release`, when the Stranger has gone): he lets go of the bell (one jingle in the silence),
+  listens, a long breath in and all the way out (sagging), then turns to you: "…anyway!" with a small spread of the
+  hands. For 3 minutes after (30 s in the preview) only small tricks (peek, tilt, shrug), no camera shy, cheese or sulk.
+- **Numbers (jester-review):** shh, hush, release, the backing walk, friendly and hostile: no clipping past 5 mm except
+  the fingertip at his lips pressing the soft ruff 5-15 mm; no planted-foot slides past 11 mm; no stepping, no pops;
+  held stance clear; bell sits in front of the right palm (5 cm, its own radius). Left as is: the point's wrist misses
+  its aim by ~3 cm (his arm can't quite reach it; it still reads as a point).
+
 ## 12. Honest limits
 
 These are the places where a ceiling might be real. Each is listed with what it would take to raise it.
