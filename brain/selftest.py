@@ -623,7 +623,7 @@ _ka = creatures._appearance("kite3", _d0, _t0, _rnd.Random(3), _kt)
 assert _ka.get("arrival") in (None, "silk") and "silk" in creatures.LEFT_AFTER and creatures.TRACE_DAYS["silk"] == 2
 # knights on the road: released; for a bout he goes out over the wall (the page's 'bout' spot), and how it went reaches the page
 assert "knight" in creatures.RELEASED and _kn.PEOPLE_POSE["spar"][:2] == ("bout", "spar")
-assert '"bout", "chose") if k in a' in open(creatures.__file__, encoding="utf-8").read()
+assert '"bout", "chose", "where") if k in a' in open(creatures.__file__, encoding="utf-8").read()   # (and where he met it: out on the land, the page shows it there)
 # the horror pass: what he chose reaches the page as he chooses it (so his body acts it out); the page
 # also learns when his meeting is over, and how often a being has come before (some show themselves more)
 _src = open(creatures.__file__, encoding="utf-8").read()
@@ -818,6 +818,9 @@ assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(_
 # outside the walls (outdoors.py): the log pile, felling, the catch book, the risk, who meets him out there
 import outdoors  # noqa: E402
 import knight as _kn  # noqa: E402
+_kh = (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8")
+assert outdoors.OPEN == ("const OUTDOORS_OPEN = true;" in _kh)   # (the two switches go together, like the games)
+assert "const FELL_AT = .3" in _kh and all(f"{k}:" in _kh for k in outdoors.FISH)   # (the page draws every fish in the lake)
 assert set(outdoors.ACTIVITIES) <= set(_kn.ACTIVITIES) and all(a in _kn.WHERE for a in _kn.ACTIVITIES)
 assert {_kn.WHERE[a][0] for a in outdoors.ACTIVITIES} == outdoors.OUT == set(outdoors.RATES)
 assert (outdoors.MEET_FOREST | outdoors.MEET_LAKE | outdoors.SKY) <= set(creatures.KINDS)

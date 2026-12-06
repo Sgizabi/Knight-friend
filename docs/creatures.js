@@ -12740,7 +12740,7 @@ export function spawn(key, api, appearance = {}) {
   const tick = withCloth(root, def.build(root));
   A.onTick.push(tick);
   return {
-    tick, root,
+    tick, root, anchor: def.view?.[1],   // (anchor: about where it stands at the keep, for the page to move it when it meets him out on the land)
     remove() {
       def.exit?.();
       const i = A.onTick.indexOf(tick); if (i >= 0) A.onTick.splice(i, 1);

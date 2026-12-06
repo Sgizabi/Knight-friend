@@ -242,7 +242,7 @@ def fell(keep, rng=None, now=None):
     kept_timber = min(timber, t_room)
     w["timber"] += kept_timber
     slot = _tree_slot(w)
-    w["felled"].append({"tree": slot, "kind": tree, "at": _iso(now)})
+    w["felled"].append({"tree": slot, "kind": tree, "at": _iso(now), "logs": stacked, "timber": kept_timber})   # (the page shows them come home)
     return {"tree": tree, "slot": slot, "logs": stacked, "left": logs - stacked, "timber": kept_timber,
             "pile": round(w["logs"]), "days": round(days_of_fire(keep, now), 1)}
 
@@ -486,8 +486,10 @@ def export(keep, world: Path, now=None):
     return {
         "wood": {"logs": round(w["logs"], 2), "at": w["at"], "burn_per_hour": burn_rate(now), "most": pile_most(keep),
                  "good": GOOD_PILE, "timber": w["timber"],
-                 "felled": [{"tree": f["tree"], "kind": f.get("kind", "pine"), "stage": stage(f, now), "at": f["at"]}
-                            for f in w["felled"]]},
+                 # the fire's warmth from the pile (fire_factor), so the page can follow it as the pile burns down
+                 "fire": {"empty": FIRE_EMPTY, "full": FIRE_FULL, "most": FIRE_DAMP if has_shed(keep) and not shed_works(keep) else FIRE_FULL},
+                 "felled": [{"tree": f["tree"], "kind": f.get("kind", "pine"), "stage": stage(f, now), "at": f["at"],
+                             "logs": f.get("logs", 0), "timber": f.get("timber", 0)} for f in w["felled"]]},
         "fish": fresh_fish(keep, now),
         "catches": {"evenings": book["evenings"], "blank": book["blank"], "total": book["total"],
                     "kinds": book["kinds"], "recent": book["recent"][-10:],

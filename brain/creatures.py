@@ -864,7 +864,7 @@ def export(world: Path, now=None):
             continue
         both_here = bool(a.get("with") in here_ids)   # a stance is only shown while both of them are here
         item = {**{k: a[k] for k in ("id", "kind", "start", "end", "variant", "arrival", "chain", "last", "with",
-                                     "with_met", "prevails", "caption", "caption_at", "regard", "person", "bout", "chose") if k in a},
+                                     "with_met", "prevails", "caption", "caption_at", "regard", "person", "bout", "chose", "where") if k in a},
                 "render": KINDS[a["kind"]].get("render", a["kind"]), "nature": nature_of(a)}
         if a.get("met"):                           # (his meeting with it is over: the page stops acting out a choice in progress)
             item["met"] = True

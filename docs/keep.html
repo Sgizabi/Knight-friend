@@ -86,6 +86,20 @@
     #gamePanel { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:62%; padding:6px 10px; }
     #gpBoard { width:min(62vw, 230px); align-self:center; }
   }
+  /* the catch book (outside the walls): parchment, like the game stone's board */
+  #bookPanel { position:fixed; right:12px; top:52px; width:clamp(240px, 30vw, 330px); max-height:calc(100% - 64px); overflow:auto; display:none;
+               padding:8px 14px 10px; z-index:7; color:#3b2a1a; border-radius:6px; font-size:18px; line-height:1.2;
+               background:radial-gradient(ellipse at 50% 40%, #f3e7cb 55%, #e2cfa6 100%); border:1px solid #9c8358;
+               box-shadow:0 6px 22px rgba(0,0,0,.55), inset 0 0 26px rgba(120,86,40,.28); }
+  #bookPanel.on { display:block; }
+  #bookPanel b { font-weight:normal; font-size:24px; }
+  #bookPanel p { margin:4px 0; } #bookPanel table { width:100%; border-collapse:collapse; }
+  #bookPanel td { padding:0 4px 0 0; } #bookPanel td:nth-child(2) { text-align:right; padding-right:10px; }
+  #bookPanel .bk-sum { color:#6b5434; } #bookPanel .bk-head { margin-top:8px; border-top:1px dashed #9c8358; padding-top:4px; color:#6b5434; }
+  #bookPanel .bk-about td { font-size:15px; font-style:italic; color:#6b5434; padding-bottom:3px; }
+  #bookPanel .bk-recent { font-size:16px; }
+  #bookClose { float:right; font:inherit; font-size:17px; color:#3b2a1a; background:rgba(255,248,230,.55); border:1px solid #9c8358; border-radius:99px; padding:0 10px; cursor:pointer; }
+  @media (max-width:620px) { #bookPanel { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:60%; } }
   #toast { position:fixed; top:52px; right:10px; color:var(--ember); font-size:17px; opacity:0; transition:opacity .4s; pointer-events:none; }
   @media (max-width: 560px) {
     #who { transform:scale(.85); transform-origin:top left; }
@@ -111,6 +125,7 @@
     <option value="auto">Auto</option><option value="high">High</option>
     <option value="medium">Medium</option><option value="low">Low</option>
   </select>
+  <button id="bookbtn" title="His catch book, and the woodpile" style="display:none">📖</button>
   <button id="logbtn" title="Toss a log on the fire (only on your screen: Rooken doesn't see it)">🪵</button>
   <button id="helpbtn" title="Controls">?</button>
 </div>
@@ -130,6 +145,7 @@
   <div class="gp-btns"><button id="gpRules">Rules</button><button id="gpAgain">Ask for another game</button><button id="gpLeave"></button></div>
   <div id="gpRulesText"></div>
 </div>
+<div id="bookPanel" aria-live="polite"><button id="bookClose">close</button><b id="bookTitle"></b><div id="bookBody"></div></div>
 <div id="gameChip" class="panel" role="button" tabindex="0"></div>
 <div id="caption" class="panel"></div>
 <script id="knight-data" type="application/json">__DATA__</script>
@@ -151,6 +167,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 // =====================================================================================
 const params = new URLSearchParams(location.search);
 const DEMO = params.has('demo');
+const OUT_DEMO = DEMO && params.has('outdoors');   // (a preview of him outside the walls: ?demo&outdoors=fell|fish&at=0.3)
 const CREATURE = DEMO ? params.get('creature') : null;   // a preview of a creature that might one day visit (creatures.js)
 let skyHour = DEMO && params.has('hour') ? +params.get('hour') : null;   // previews: a fixed time of day
 let fireDim = 1;   // previews: something eating the light
@@ -280,6 +297,8 @@ function info(group, size, pos, title, sub) {
 // The keep (rebuilt whenever the knight repairs something or makes something new)
 // =====================================================================================
 const WALL_H = .45;
+const OUTDOORS_OPEN = false;   // outside the walls (with outdoors.OPEN in brain/outdoors.py): the west gate, felling and fishing, the log pile, the catch book
+const outOn = () => (OUTDOORS_OPEN || params.has('outdoors')) && !!state?.outside;
 const GAMES_OPEN = true;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.38, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.9;   // the game stone (south wall) and his seat
 const GAME_EDGE = 3.62, GAME_SLAB = .08;   // the stone's near edge (his side) and its thickness: it overhangs like a table top, his knees under it
@@ -357,7 +376,14 @@ function buildWorld(st) {
   if (wallP < 1) rubble(4.4, 2.9, 1.2, Math.round(16 * (1 - wallP)), 41);
   wallRun('x', 4.3, -5.6, 5.6, c => 1 + Math.floor(hash(c, 9, 4) * 3), null, 53);
   // courtyard: low outer walls, a dead tree, an old well
-  wallRun('z', -17.2, -4.3, 4.3, c => 2 + Math.floor(hash(c, 2, 8) * 2), null, 61);
+  if (outOn()) {   // with a gate where the road comes to it (outside the walls), two stone posts either side
+    wallRun('z', -17.2, -4.3, -.8, c => 2 + Math.floor(hash(c, 2, 8) * 2), null, 61);
+    wallRun('z', -17.2, .8, 4.3, c => 2 + Math.floor(hash(c + 9, 2, 8) * 2), null, 62);
+    for (const z of [-.95, .95]) slab(box(.72, 1.5, .4), M.stoneD, [-17.2, .75, z], { jitter: .04, seed: z > 0 ? 3 : 4 });
+    for (const z of [-.95, .95]) slab(box(.8, .14, .48), M.stone, [-17.2, 1.55, z], { jitter: .03, seed: z > 0 ? 5 : 6 });
+    info(g, [.8, 1.6, 2.4], [-17.2, .8, 0], 'The west gate', 'where the old road meets the keep: his way out to the forest edge and the lake');
+  } else wallRun('z', -17.2, -4.3, 4.3, c => 2 + Math.floor(hash(c, 2, 8) * 2), null, 61);
+  gate.g.visible = outOn();
   wallRun('x', -4.3, -17.2, -5.6, c => 2 + Math.floor(hash(c, 4, 8) * 2), null, 67);
   wallRun('x', 4.3, -17.2, -5.6, (c, a) => Math.abs(a - GAME_X) < .75 ? 1 : 1 + Math.floor(hash(c, 6, 8) * 2), null, 71);
   // the game stone: a flat capstone on a low stretch of the south wall, where he plays visitors over the
@@ -598,9 +624,10 @@ function buildLand() {
   const crown2 = facet(new THREE.ConeGeometry(.7, 2.0, 6), .06, 6); crown2.translate(0, 3.9, 0);
   const crownMat = swayMat(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true }), .028);
   const place = (d, k) => { const [x, z, s, a] = spots[k]; d.position.set(x, landHeight(x, z) - .1, z); d.rotation.set(0, a, 0); d.scale.set(s, s * (.9 + spots[k][4] * .4), s); return true; };
-  instanced(trunkGeo, swayMat(M.woodD.clone(), .028), spots.length, place);   // (trunk and crowns bend as one)
+  treeInst = { meshes: [instanced(trunkGeo, swayMat(M.woodD.clone(), .028), spots.length, place)], place };   // (trunk and crowns bend as one)
+  Object.assign(TREE_GEO, { trunk: trunkGeo, crown: crownGeo, crown2 });   // (outside the walls: the tree he fells is drawn on its own)
   for (const g of [crownGeo, crown2]) {
-    const m = instanced(g, crownMat, spots.length, place);
+    const m = instanced(g, crownMat, spots.length, place); treeInst.meshes.push(m);
     spots.forEach(([, , , , v], k) => m.setColorAt(k, new THREE.Color().setHSL(.27 + v * .06, .32 + v * .1, .16 + v * .07)));
     m.instanceColor.needsUpdate = true;
   }
@@ -979,6 +1006,7 @@ const yardGlow = new THREE.PointLight('#ff7a30', 0, 5, 2); scene.add(yardGlow); 
 const buildingZones = [], yardSpots = [];
 function buildYard(g, st) {
   for (const k of yardSpots) delete SPOTS[k];
+  shed.pile = null;
   yardSpots.length = 0; buildingZones.length = 0; yardGlowBase = 0;
   // somewhere to stand at every plot, even before a building is begun on it
   PLOTS.forEach((_, i) => {
@@ -1072,7 +1100,7 @@ function buildPlot(g, b) {
       if (sideGaps.length) for (const sx of [-1, 1]) for (const sz of [-1, 1])
         F.put(box(.04, .5, .26), mat(S.accent), [sx * (W / 2 + .03), 1.25, sz * .4], { jitter: .005 });
     }
-    furnish(F, b, S, W, D, H, th, roofTop);
+    furnishGroup = g; furnish(F, b, S, W, D, H, th, roofTop);
     const [x0, , z0] = F.at([-W / 2 + th, 0, -D / 2 + th]), [x1, , z1] = F.at([W / 2 - th, 0, D / 2 - th]);
     const zone = { box: { x0: Math.min(x0, x1), x1: Math.max(x0, x1), z0: Math.min(z0, z1), z1: Math.max(z0, z1) },
                    front: new THREE.Vector3(...F.at([0, 0, D / 2 + .75])), roof, b };
@@ -1091,9 +1119,15 @@ function buildPlot(g, b) {
 }
 // what's inside: the catalogue's own fittings, or for its own buildings, a few things for
 // what it means to do there, a bench, and the feature it chose
+let furnishGroup = null;
 function furnish(F, b, S, W, D, H, th, roofTop) {
   const back = -D / 2 + th, k = b.key;
-  if (k === 'woodshed') {
+  if (k === 'woodshed' && outOn()) {   // outside the walls: the pile, the timber and the axe change as you watch (furnishShed)
+    furnishShed(F, W, back, furnishGroup);
+    F.put(cyl(.22, .25, .45, 9), M.woodD, [.75, .22, .25], { jitter: .02 });
+    F.put(cyl(.2, .22, .4, 9), M.wood, [-.75, .2, .35], { jitter: .02 });                 // a stump to sit on
+    S.seat = [-.75, .35, 0]; S.inside = [.35, .3]; S.face = [.4, -.05];
+  } else if (k === 'woodshed') {
     for (let layer = 0; layer < 4; layer++) for (let x = -W / 2 + .3; x < W / 2 - .2; x += .19)
       F.put(cyl(.085, .085, .5, 7), (Math.round(x * 10) + layer) % 3 ? M.wood : M.woodD, [x + (layer % 2) * .09, .09 + layer * .16, back + .32], { rot: [Math.PI / 2, 0, 0], jitter: .01 });
     F.put(cyl(.22, .25, .45, 9), M.woodD, [.75, .22, .25], { jitter: .02 });
@@ -1658,19 +1692,23 @@ const SPOTS = {
 const DOOR_IN = new THREE.Vector3(-4.4, 0, 1.0), DOOR_OUT = new THREE.Vector3(-6.0, 0, 1.0);
 const STAIR_LOW = new THREE.Vector3(4.35, 0, 2.95), STAIR_HIGH = new THREE.Vector3(4.35, 0, -1.4);
 const ROADSIDE_VIA = new THREE.Vector3(-9.95, 0, 1.3);
+const GATE_IN = new THREE.Vector3(-16.3, 0, .1), GATE_OUT = new THREE.Vector3(-18.2, 0, .05);   // (outside the walls: through the west gate)
+const far = p => p.x < -17.7 || p.x > 6.6 || p.z > 6.6 || p.z < -5.7;   // out on the land, away from the keep
 // Out over the south wall, where it is lowest (one stone high, by the well): up onto the stone and down the other side
 const CROSS_X = -8.8, CROSS_IN = new THREE.Vector3(CROSS_X, 0, 3.55), CROSS_OUT = new THREE.Vector3(CROSS_X, 0, 5.05);
-const outside = p => p.z > 4.3;
+const outside = p => p.z > 4.3 && !far(p);   // (just over the south wall, by the road)
 function groundAt(x, z) {
   if (x > 3.85 && x < 4.85 && z <= 2.6 && z >= -1.3) return (2.6 - z) / 3.9 * 2.8;
   if (x > 3.7 && z < -1.3) return 2.8;
   if (Math.abs(x - CROSS_X) < .4 && z > 3.8 && z < 4.8) return WALL_H * smoothstep(3.8, 4.02, z) * (1 - smoothstep(4.58, 4.8, z));   // stepping over the low stretch of wall
-  return 0;
+  const beyond = Math.max(-17.7 - x, x - 6.4, Math.abs(z) - 5.4);   // out on the land: on the ground as it is drawn (eased in from the keep's level)
+  return beyond > 0 ? meshHeight(x, z) * Math.min(1, beyond / 1.2) : 0;
 }
-const region = (x, z) => x < -5.2 ? 'yard' : (groundAt(x, z) > 2 ? 'tower' : 'hall');
+const region = (x, z) => far({ x, z }) ? 'out' : x < -5.2 ? 'yard' : (groundAt(x, z) > 2 ? 'tower' : 'hall');
 const zoneAt = (x, z, pad = 0) => buildingZones.find(zn => x >= zn.box.x0 - pad && x <= zn.box.x1 + pad && z >= zn.box.z0 - pad && z <= zn.box.z1 + pad);
 function route(from, to) {
   const a = region(from.x, from.z), b = region(to.x, to.z), path = [];
+  if (a === 'out' || b === 'out') return routeOut(from, to, a, b);   // out through the west gate
   const za = zoneAt(from.x, from.z, .1), zb = zoneAt(to.x, to.z, .1);
   if (za && za !== zb) path.push(za.front);                   // out through its own door first
   if (a === 'tower' && b !== 'tower') path.push(STAIR_HIGH, STAIR_LOW);
@@ -1911,7 +1949,7 @@ const DEMO_MOODS = ['proud', 'curious', 'content', 'delighted', 'frustrated', 'r
 function current(now) {
   if (window.__force) return window.__force;   // for testing poses and paths
   if (G.goal) return G.goal;                     // at the game stone with a visitor (docs/games.js)
-  if (DEMO) {
+  if (DEMO && !OUT_DEMO) {
     const step = Math.floor(now / 1000 / 16);
     const [place, action, emote, note] = DEMO_STEPS[step % DEMO_STEPS.length];
     if (state?.plan) state.plan.mood = DEMO_MOODS[step % DEMO_MOODS.length];   // preview each mood's body language
@@ -1929,6 +1967,33 @@ function current(now) {
   return { place: 'bedroll', action: 'sleep', emote: 'zzz', note: 'fast asleep until it stirs again' };
 }
 
+// ?demo&outdoors=fell|fish&at=0.3: a trip out of the walls, that far through its time out there (more than 1: after it)
+let demoTripCache = null;
+function demoTrip() {
+  if (demoTripCache) return demoTripCache;
+  const fish = params.get('outdoors') === 'fish', at = +(params.get('at') ?? .05), now = Date.now(), iso = t => new Date(t).toISOString();
+  const steps = fish ? [{ place: 'lake', action: 'sit', minutes: 90, emote: 'dots', note: 'fishing at the lake', thoughts: ['Nothing yet. That is also fishing.'] },
+                        { place: 'fire', action: 'sit', minutes: 60, emote: 'dots', note: 'warming up by the fire' }]
+                     : [{ place: 'forest', action: 'work', minutes: 80, emote: 'dots', note: 'felling a tree at the forest edge', thoughts: ['Mind your feet. Mind the top.'] },
+                        { place: 'woodshed', action: 'work', minutes: 20, emote: 'dots', note: 'stacking the logs' },
+                        { place: 'fire', action: 'sit', minutes: 60, emote: 'dots', note: 'resting by the fire' }];
+  const start = now - at * steps[0].minutes * 60000, tonight = [{ kind: 'perch', cm: 24 }, { kind: 'pike', cm: 61 }, { kind: 'glassfin', cm: 13 }];
+  const older = [{ kind: 'roach', cm: 19, time: iso(now - 3 * DAY) }, { kind: 'perch', cm: 31, time: iso(now - 3 * DAY) }, { kind: 'bream', cm: 38, time: iso(now - 6 * DAY) }];
+  return demoTripCache = {
+    plan: { mood: 'content', start: iso(start), steps },
+    outside: {
+      wood: { logs: 34, at: iso(now - 2 * 3600e3), burn_per_hour: .33, most: 60, good: 8, timber: 4, fire: { empty: .85, full: 1.15, most: 1.15 },
+              felled: [...(fish ? [] : [{ tree: 0, kind: 'spruce', stage: 'stump', at: iso(start), logs: 17, timber: 2 }]),
+                       { tree: 1, kind: 'pine', stage: 'stump', at: iso(now - 9 * DAY), logs: 15, timber: 1 }, { tree: 2, kind: 'fir', stage: 'stump', at: iso(now - 25 * DAY), logs: 18, timber: 3 },
+                       { tree: 3, kind: 'pine', stage: 'sapling', at: iso(now - 70 * DAY), logs: 16, timber: 2 }, { tree: 4, kind: 'spruce', stage: 'sapling', at: iso(now - 140 * DAY), logs: 14, timber: 1 }] },
+      fish: fish ? [{ kind: 'pike', cm: 61, caught: iso(start) }, { kind: 'glassfin', cm: 13, caught: iso(start) }] : [{ kind: 'perch', cm: 31, caught: iso(now - DAY) }],
+      catches: { evenings: 23, blank: 5, total: 41, kinds: { perch: { count: 14, best: 31 }, roach: { count: 12, best: 27 }, bream: { count: 6, best: 44 }, tench: { count: 3, best: 39 },
+                 pike: { count: 2, best: 74 }, eel: { count: 2, best: 66 }, char: { count: 1, best: 33 }, glassfin: { count: 1, best: 13 } },
+                 recent: [...older, ...(fish ? tonight.map(f => ({ ...f, time: iso(start) })) : [])],
+                 about: { glassfin: 'a small fish as clear as glass: you can see its heart beating' } },
+    },
+  };
+}
 function demoState() {
   const svg = (bg, fg, shape) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360"><rect width="480" height="360" fill="${bg}"/>${shape(fg)}</svg>`;
   Object.assign(svgCache, {
@@ -1964,18 +2029,20 @@ function demoState() {
               { key: 'own', name: 'The Map Room', about: 'where the maps of the hills get drawn', place: 'map-room', plot: 1, done: 4, needed: 4, kind: 'thoughtful', finished: 'x',
                 look: { walls: params.get('walls') || 'timber', roof: params.get('roof') || 'gable', size: params.get('size') || 'medium',
                         accent: params.get('accent') || 'sea blue', feature: params.get('feature') || 'lantern' } },
-              { key: params.get('third') || 'bathhouse', name: 'the bathhouse', about: 'a timber hut with a wooden tub and a stove', place: params.get('third') || 'bathhouse', plot: 2, done: 4, needed: 4, finished: 'x' },
+              { key: params.get('third') || (OUT_DEMO ? 'woodshed' : 'bathhouse'), name: OUT_DEMO ? 'the woodshed' : 'the bathhouse', about: OUT_DEMO ? 'an open-fronted timber lean-to for drying logs, with a chopping block' : 'a timber hut with a wooden tub and a stove',
+                place: params.get('third') || (OUT_DEMO ? 'woodshed' : 'bathhouse'), plot: 2, done: 4, needed: 4, finished: 'x' },
               { key: 'glasshouse', name: 'the glasshouse', about: 'salvaged panes over a potting bench', place: 'glasshouse', plot: 3,
                 done: +(params.get('stage') ?? 2), needed: 4, finished: params.get('stage') === '4' ? 'x' : null }] },
     places: ['fire', 'window', 'bookshelf', 'desk', 'easel', 'workbench', 'bedroll', 'courtyard', 'tower'],
     gallery: [1, 2, 3, 4].map(i => ({ file: `demo/${i}.svg`, title: ['A lighthouse at night', 'The eye of the hearth', 'Two mountains', 'Two moons'][i - 1], time: '' })),
     projects: [{ slug: 'a', title: 'The Lighthouse Ledger', status: 'in progress' }, { slug: 'b', title: 'A Bestiary of the Keep', status: 'finished' }],
     writings: [{ title: 'Ode to a Candle', form: 'poem' }, { title: 'Complaint about the Rain', form: 'letter' }],
-    plan: { mood: 'curious' },
+    plan: OUT_DEMO ? demoTrip().plan : { mood: 'curious' },
+    ...(OUT_DEMO ? { outside: demoTrip().outside } : {}),
     visits: { candles_tonight: +(params.get('candles') ?? 6), knocks_today: 4 },
     // ?demo&appear=glassbeak: a being at the keep, the way the live keep would show one
     ...(params.has('appear') ? { creatures: { seeing: 4, current: [{ id: 'demo', kind: params.get('appear'), render: params.get('appear'),
-      start: new Date(Date.now() - 60000).toISOString(), end: new Date(Date.now() + 3600000).toISOString() }] } } : {}),
+      start: new Date(Date.now() - 60000).toISOString(), end: new Date(Date.now() + 3600000).toISOString(), ...(params.get('where') ? { where: params.get('where') } : {}) }] } } : {}),
     gifts: ['pebble', 'book:sea', 'feather', 'pebble', 'oak', 'book:birds', 'candle', 'book:stars', 'pebble', 'feather'],
   };
 }
@@ -2035,7 +2102,11 @@ function liveNeeds(now) {
     if (mins <= 0) continue;
     let r;
     if (s.action === 'sleep') r = { ...m.rates.sleep };
-    else if (s.place === 'fire') r = { ...m.rates.fire };
+    else if (m.outside_rates?.[s.place]) r = { ...m.outside_rates[s.place] };   // out at the forest edge or the lake
+    else if (s.place === 'fire') {
+      r = { ...m.rates.fire };
+      if (state?.outside?.wood?.fire && r.warmth > 0) r.warmth *= fireFactorAt((Math.max(ts, from) + Math.min(t1, now)) / 2) / fireFactorAt(Date.parse(state.exported || '') || now);   // as warm as the log pile lets it be, then
+    }
     else if (inside[s.place]) r = { ...inside[s.place] };
     else r = { ...m.rates[mended('roof') ? 'away_roofed' : 'away'] };
     const w = wx && weatherAt(ts);   // the weather when this step began (as the knight's own reckoning)
@@ -2076,7 +2147,7 @@ function applyState(next, fetched = false) {
     if (loading) { loading = false; goalKey = ''; snapCamera = true; }
     return;
   }
-  const key = JSON.stringify([next?.keep, next?.gallery, next?.projects, next?.writings, next?.gifts]);
+  const key = JSON.stringify([next?.keep, next?.gallery, next?.projects, next?.writings, next?.gifts, !!next?.outside]);
   if (loading && fetched) { loading = false; goalKey = ''; snapCamera = true; }
   state = next;
   showState();
@@ -2084,7 +2155,9 @@ function applyState(next, fetched = false) {
     worldKey = key; buildWorld(state);
     if (windowCandles.userData.info) clickables.push(windowCandles.userData.info);   // the rebuild cleared these
     if (doorstep.userData.info) clickables.push(doorstep.userData.info);
+    clickables.push(...outClicks);
   }
+  lastOutSync = 0;   // (outside the walls: the pile, stumps and net from the new state)
   showDoorstep();   // gifts it brought in at its last wake-up are no longer waiting outside
   showCandles();
   updateSky();      // the weather may have changed with the new state
@@ -2098,6 +2171,7 @@ let camMode = 'follow', flyTo = null;
 const keys = new Set(), hipsWorld = new THREE.Vector3(), fwd = new THREE.Vector3(), right = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 // The camera must stay where it can see: inside the hall (open to the south), or inside the courtyard.
 function camBounds(x, z) {
+  if (far({ x, z })) return { x0: x - 9, x1: x + 9, z0: z - 9, z1: z + 9 };   // out on the land with him
   return x < -5.2 ? { x0: -16.8, x1: -5.8, z0: -3.9, z1: 3.9 } : { x0: -4.6, x1: 4.6, z0: -3.7, z1: 9 };
 }
 function inside(b, x, z) { return x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1; }
@@ -2209,7 +2283,7 @@ function updateCamera(dt) {
     const b = camBounds(hipsWorld.x, hipsWorld.z);
     camera.position.x = THREE.MathUtils.clamp(camera.position.x, b.x0, b.x1);
     camera.position.z = THREE.MathUtils.clamp(camera.position.z, b.z0, b.z1);
-    camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + .4);
+    camera.position.y = Math.max(camera.position.y, groundAt(camera.position.x, camera.position.z) + .4, far(hipsWorld) ? landHeight(camera.position.x, camera.position.z) + .5 : -9);
   } else {
     camera.rotation.set(lookPitch, lookYaw, 0, 'YXZ');
     camera.getWorldDirection(fwd);                        // all three directions: fly where you look
@@ -3025,6 +3099,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const k = 1 - Math.exp(-dt * 7);
   const goal = current(now);
   gameFrame(t);
+  const trip = outsideFrame(goal, now, t, stepDt ?? Math.min(dt, .1));   // (outside the walls: the trip under way, if one is)
   const spot0 = SPOTS[goal.place] || SPOTS.fire;
   const spot = (goal.action === 'sit' || goal.action === 'read') && spot0.sit ? { ...spot0.sit, label: spot0.label } : spot0;
   const target = new THREE.Vector3(spot.p[0], 0, spot.p[1]);
@@ -3037,7 +3112,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     if (!goalKey) { pos.copy(target); yaw = spot.yaw; lie = goal.action === 'sleep' ? 1 : 0; path = []; }   // first frame: just be there
     else path = route(pos, target);
     goalKey = key;
-  }
+  } else if (OUT_GEAR[goal.place] && !path.length && pos.distanceTo(target) > .3) path = [target.clone()];   // (out there: on to the next place along the tree)
   updateBout(t, now, goal, !path.length && pos.distanceTo(target) < .05);
   // walk the path, or settle into the pose. In a reflective mood it strolls, hands behind its back
   // (unless it's off to work, which it does with purpose).
@@ -3069,6 +3144,8 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     pose = poseFor(goal.action, spot, t, phase);
     if (!((t < reactUntil || t < hearUntil || t < trackUntil) && lie < .3)) yaw += Math.atan2(Math.sin(spot.yaw - yaw), Math.cos(spot.yaw - yaw)) * Math.min(1, dt * 4);
   }
+  pose = outsidePose(pose, goal, trip, spot, t, now, moving);
+  lastOutPose = pose;   // out there: the axe, the rod, the logs he carries
   // say hello: standing, it turns to face you; seated, it just looks up. Either way it waves.
   const seated = (pose.hipsY ?? .95) < .8;
   const awayAngle = () => {   // where you are, relative to where it faces
@@ -3141,7 +3218,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   K.J.hips.position.y += (pose.hipsY - K.J.hips.position.y) * k;
   for (const name of JOINTS) {
     if (pose.fullIk && pose.ik?.[name.slice(-1)] && /^(sh|el)/.test(name)) continue;   // (a bout: the arm goes all the way to where it reaches, not halfway)
-    K.J[name].quaternion.slerp(toQ(pose.joints[name] || [0, 0, 0]), k);
+    K.J[name].quaternion.slerp(toQ(pose.joints[name] || [0, 0, 0]), pose.jointRate ? 1 - Math.exp(-dt * pose.jointRate) : k);   // (jointRate: a body that keeps up, swinging an axe)
   }
   if (pose.ik) {
     K.root.updateMatrixWorld(true);
@@ -3150,6 +3227,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
       K.J['sh' + side].quaternion.slerp(qa, ka); K.J['el' + side].quaternion.slerp(qb, ka);
     }
   }
+  outsideAfterIk(pose, pose.ikRate ? 1 - Math.exp(-dt * pose.ikRate) : k, t, trip);
   const grip = pose.grip ?? .35;
   for (const arm of Object.values(K.arms)) {
     const c = -arm.side * grip;
@@ -3194,7 +3272,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   }
   // fire (it flares when the knight is truly awake and thinking, or when a log lands)
   const logFlare = t < logFlareUntil ? 1 + .65 * ((logFlareUntil - t) / 3.5) : 1;
-  const flare = Math.max(goal.awake ? 1.35 : 1, logFlare), warm = hearthDone ? 1.15 : 1;
+  const flare = Math.max(goal.awake ? 1.35 : 1, logFlare) * fireWood, warm = hearthDone ? 1.15 : 1;   // (fireWood: lower when the log pile is out)
   fireLight.intensity = (32 + Math.sin(t * 9) * 3 + Math.sin(t * 23) * 2 + Math.sin(t * 4.1) * 2) * flare * warm * fireDim;
   for (const f of flames) {
     const s = (.8 + Math.sin(t * f.userData.speed + f.userData.phase) * .2 + Math.random() * .06) * flare;
@@ -3267,7 +3345,12 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     return at > 0 && Date.now() - at > 12 * 3600e3;
   }
   const first = (state?.identity?.name || 'The knight').split(' ')[0];
+  const tree = trip?.fell?.kind || 'tree', fr = trip?.frame;
   const doing = moving && goal.action !== 'pace' ? `walking ${(spot.label || '').replace(/^\w+ the /, 'to the ')}`
+              : trip?.kind === 'fell' && goal.place === 'forest' ? (trip.u < FELL_AT ? `felling a ${tree} at the forest edge` : fr && fr.since < FALL_SEC + 4 ? `watching the ${tree} come down` :
+                  trip.u < LIMB_END ? `lopping the branches off the ${tree}` : trip.u < BUCK_END ? `cutting the ${tree} into logs` : 'looking over the logs at the forest edge')
+              : trip?.kind === 'stack' && goal.place === 'woodshed' ? 'stacking the logs in the woodshed'
+              : trip?.kind === 'fish' && goal.place === 'lake' ? (fr?.fish && fr.s > 2.6 && fr.s < 19 ? `landing a ${fr.fish.kind}` : 'fishing at the lake')
               : goal.place.startsWith('repair:') ? spot.label : `${DOING[goal.action] || goal.action} ${spot.label || ''}`;
   const beingLine = beingCaption(now);
   const caption = (state?.identity?.name || DEMO ? `${first} is ${doing.trim()}.${goal.note ? `<em>${esc(goal.note)}</em>` : ''}`
@@ -3284,6 +3367,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     const show = !(zoneAt(pos.x, pos.z) === zn || zoneAt(camera.position.x, camera.position.z, .2) === zn);
     if (zn.roof.visible !== show) { zn.roof.visible = show; shadowsDirty = true; }
   }
+  gateTick(dt);
   yardGlow.intensity = yardGlowBase * (.85 + .1 * Math.sin(t * 7.3) + .05 * Math.sin(t * 17.1));
 
   updateCamera(dt);
@@ -3926,6 +4010,694 @@ async function refresh() {
     if (r.ok) applyState(await r.json(), true);
   } catch { /* the knight is between pages; try again later */ }
 }
+// =====================================================================================
+// Outside the walls (brain/outdoors.py): out of the west gate to fell a tree at the forest edge
+// by day, or down the road to fish at the lake in the evening. The log pile in the woodshed burns
+// down as you watch, the fire is warmer with a good pile, felled trees leave stumps that grow back,
+// and his catch book is on the page (📖). All of it from state.outside, which the brain sends only
+// while its switch is on (OUTDOORS_OPEN here goes with it). Scripted from the plan, like the rest:
+// the same for every viewer, whenever they come.
+// Previews: ?demo&outdoors=fell|fish&at=0.3 (how far into the trip: 0..1, more than 1 for after it;
+// &hour=19 for the evening), &appear=bellcrab&where=lake (a being meeting him out there).
+// =====================================================================================
+const OUT_GEAR = { forest: 'fell', lake: 'fish' };
+// the ways out from the gate (the forest along the old road west, clear of the barrow's stones;
+// the lake round the courtyard's corner and east along the road)
+const OUT_WAY = { forest: [[-20.4, 2.4], [-27.5, 2.8]], lake: [[-18.7, 3.4], [-17.9, 5.8], [-12, 7.8], [-3, 8.8], [10, 9.0], [14.6, 11.8]] };
+const LAKE_DIR = Math.atan2(-23, -27);   // from the lake's middle toward the keep: he sits on the shore that faces home
+const LAKE_SEAT = [LAKE[0] + Math.cos(LAKE_DIR) * 11.9, LAKE[1] + Math.sin(LAKE_DIR) * 11.9 * .8];
+const LAKE_YAW = Math.atan2(LAKE[0] - LAKE_SEAT[0], LAKE[1] - LAKE_SEAT[1]);
+SPOTS.lake = { p: LAKE_SEAT, yaw: LAKE_YAW, label: 'on the lake shore' };
+SPOTS.forest = { p: [-29, 3], yaw: -PI / 2, label: 'at the forest edge' };
+const lakeAt = (lx, lz) => [LAKE_SEAT[0] + Math.cos(LAKE_YAW) * lx + Math.sin(LAKE_YAW) * lz, LAKE_SEAT[1] - Math.sin(LAKE_YAW) * lx + Math.cos(LAKE_YAW) * lz];   // his own frame at the shore (x: his left, z: ahead)
+const wayOf = p => p.x < -19 ? 'forest' : 'lake';
+let forestVia = null;   // (the road point he leaves the road at, for the tree he is working on)
+const outWay = w => [...OUT_WAY[w], ...(w === 'forest' && forestVia ? [forestVia] : [])].map(([x, z]) => new THREE.Vector3(x, 0, z));
+function routeOut(from, to, a, b) {
+  const path = [];
+  const back = p => {   // from out there back to the gate, along the way he is on
+    const w = outWay(wayOf(p));
+    let i = 0; w.forEach((q, k) => { if (q.distanceTo(p) < w[i].distanceTo(p)) i = k; });
+    return w.slice(0, i + 1).reverse();
+  };
+  if (a === 'out' && b === 'out') {
+    if (wayOf(from) === wayOf(to)) return [to.clone()];   // about the same place
+    path.push(...back(from), GATE_OUT);
+  } else if (a === 'out') {
+    path.push(...back(from), GATE_OUT, GATE_IN, ...route(GATE_IN, to));
+    return path;
+  } else path.push(...route(from, GATE_IN), GATE_OUT);
+  path.push(...outWay(wayOf(to)), to.clone());
+  return path;
+}
+// The land as it is drawn (its 2 m grid of flat triangles), so his feet are on it, not in it
+function meshHeight(x, z) {
+  const fx = (x + 140) / 2, fz = (z + 140) / 2, ix = Math.floor(fx), iz = Math.floor(fz), u = fx - ix, v = fz - iz;
+  const H = (i, j) => landHeight(-140 + i * 2, -140 + j * 2);
+  if (u + v <= 1) { const ha = H(ix, iz); return ha + (H(ix + 1, iz) - ha) * u + (H(ix, iz + 1) - ha) * v; }
+  const hc = H(ix + 1, iz + 1); return hc + (H(ix, iz + 1) - hc) * (1 - u) + (H(ix + 1, iz) - hc) * (1 - v);
+}
+
+// --- the plan: which trip is under way, and how far into it --------------------------------------
+function planStep(now) {   // the step of his plan playing now, when it began and ends, and the one before
+  const st = state?.status || {};
+  if (st.awake && now - Date.parse(st.since) < 50 * 60000) return null;
+  const plan = state?.plan || {}; let t0 = Date.parse(plan.start || 0), prev = null, prevT0 = 0;
+  for (const s of plan.steps || []) {
+    const t1 = t0 + (s.minutes || 20) * 60000;
+    if (now < t1) return now >= t0 ? { s, t0, t1, prev, prevT0 } : null;
+    prev = s; prevT0 = t0; t0 = t1;
+  }
+  return null;
+}
+const DAY = 86400e3;
+function fellOf(t0) {   // the tree felled for the trip that began at t0 (the brain notes it as he sets out)
+  let best = null;
+  for (const f of state?.outside?.wood?.felled || []) {
+    const d = Math.abs(Date.parse(f.at) - t0);
+    if (d < 3 * 3600e3 && (!best || d < Math.abs(Date.parse(best.at) - t0))) best = f;
+  }
+  return best;
+}
+function catchesOf(t0) {   // the evening's catch (each fish is in the book with the evening's time) and what he kept
+  const recent = state?.outside?.catches?.recent || [];
+  let when = null;
+  for (const c of recent) { const d = Math.abs(Date.parse(c.time) - t0); if (d < 3 * 3600e3 && (when === null || d < Math.abs(when - t0))) when = Date.parse(c.time); }
+  if (when === null) return [];
+  const kept = (state?.outside?.fish || []).filter(f => Math.abs(Date.parse(f.caught) - when) < 60000);
+  return recent.filter(c => Date.parse(c.time) === when).map(c => {
+    const i = kept.findIndex(k => k.kind === c.kind && k.cm === c.cm);
+    return { ...c, kept: i >= 0 ? !!kept.splice(i, 1) : false };
+  });
+}
+function tripNow(now) {
+  if (!outOn()) return null;
+  const p = planStep(now); if (!p) return null;
+  const u = (now - p.t0) / (p.t1 - p.t0);
+  if (p.s.place === 'forest') return { kind: 'fell', u, t0: p.t0, t1: p.t1, fell: fellOf(p.t0) };
+  if (p.s.place === 'lake') return { kind: 'fish', u, t0: p.t0, t1: p.t1, catches: catchesOf(p.t0) };
+  if (p.prev?.place === 'forest' && p.s.place === 'woodshed') return { kind: 'stack', u, t0: p.t0, t1: p.t1, fell: fellOf(p.prevT0) };
+  if (OUT_GEAR[p.prev?.place] && now - p.t0 < 4 * 60000) return { kind: 'home', from: p.prev.place, fell: fellOf(p.prevT0) };   // on his way back
+  return null;
+}
+
+// --- the log pile: it burns down in a straight line from the brain's last count -----------------
+function pileAt(t) {
+  const w = state?.outside?.wood; if (!w) return 0;
+  return Math.max(0, w.logs - (w.burn_per_hour || .25) * Math.max(0, (t - Date.parse(w.at)) / 3600e3));
+}
+function fireFactorAt(t) {   // brain/outdoors.fire_factor
+  const w = state?.outside?.wood, f = w?.fire; if (!f) return 1;
+  return Math.min(f.most ?? f.full, f.empty + (f.full - f.empty) * Math.min(1, pileAt(t) / (w.good || 8)));
+}
+let fireWood = 1;   // how well fed the fire looks (lower on twigs and scraps)
+
+// --- the forest edge: the trees he fells, nearest the gate first -----------------------------------
+// Each falls toward the open meadow (never into the forest behind it), he works from its side.
+const FELL_AT = .3, LIMB_END = .48, BUCK_END = .94, FALL_SEC = 4.5;   // (fractions of the 80 minutes out there)
+let fellSlots = null, treeInst = null;
+function fellTrees() {
+  if (fellSlots) return fellSlots;
+  const t0 = performance.now();
+  const bunt = new Set(buntTrees()), out = [], g0 = [GATE_OUT.x, GATE_OUT.z];
+  const forest = landTrees.slice(0, 330).map((t, i) => ({ t, i })).filter(({ t }) => !bunt.has(t))
+    .sort((a, b) => Math.hypot(a.t[0] - g0[0], a.t[1] - g0[1]) - Math.hypot(b.t[0] - g0[0], b.t[1] - g0[1]));
+  const grid = new Map(), cell = (x, z) => `${Math.floor(x / 2)},${Math.floor(z / 2)}`;   // (the trees by 2 m squares, to look only nearby)
+  landTrees.forEach((o, j) => { const c = cell(o[0], o[1]); if (!grid.has(c)) grid.set(c, []); grid.get(c).push(j); });
+  const rocks = landRocks.filter(([rx]) => rx < -15);
+  const clear = (x, z, r, skip) => {
+    for (let gx = Math.floor(x / 2) - 1; gx <= Math.floor(x / 2) + 1; gx++) for (let gz = Math.floor(z / 2) - 1; gz <= Math.floor(z / 2) + 1; gz++)
+      for (const j of grid.get(`${gx},${gz}`) || []) if (j !== skip && Math.hypot(landTrees[j][0] - x, landTrees[j][1] - z) < r) return false;
+    return !rocks.some(([rx, rz, rr]) => Math.hypot(rx - x, rz - z) < rr + r * .6);
+  };
+  const roadZ = x => { for (let k = 0; k < ROAD.length - 1; k++) { const [x0, z0] = ROAD[k], [x1, z1] = ROAD[k + 1]; if (x >= x0 && x <= x1) return z0 + (z1 - z0) * (x - x0) / (x1 - x0); } return 1; };
+  const clearLine = (ax, az, bx, bz, skip) => { const n = Math.ceil(Math.hypot(bx - ax, bz - az) / .5); for (let k = 0; k <= n; k++) if (!clear(ax + (bx - ax) * k / n, az + (bz - az) * k / n, .7, skip)) return false; return true; };
+  for (const { t: [x, z, s, turn, v], i } of forest) {
+    if (out.length >= 72) break;   // (a tree comes down every few days and takes five months to grow back: some fifty are down at a time)
+    const h = 4.9 * s * (.9 + v * .4), home = Math.atan2(g0[0] - x, g0[1] - z);
+    let pick = null;
+    for (const d of [0, .35, -.35, .7, -.7, 1.05, -1.05]) {
+      const a = home + d, dx = Math.sin(a), dz = Math.cos(a);
+      let ok = true;
+      for (let k = 1; k <= Math.ceil(h + .6) && ok; k++) ok = clear(x + dx * k, z + dz * k, 1.25, i);
+      if (!ok) continue;
+      for (const side of [1, -1]) {   // he stands to one side of where it will fall, and can walk there from the road
+        const sx = x + dz * side * .95, sz = z - dx * side * .95, via = [Math.max(-68, sx), roadZ(Math.max(-68, sx))];
+        if (clear(sx, sz, .75, i) && clearLine(via[0], via[1], sx, sz, i)) { pick = { a, side, via }; break; }
+      }
+      if (pick) break;
+    }
+    if (!pick) continue;
+    out.push({ i, x, z, s, v, turn, h, fall: pick.a, side: pick.side, via: pick.via });
+  }
+  fellTrees.ms = performance.now() - t0;
+  return fellSlots = out;
+}
+const slotTree = n => { const L = fellTrees(); return L.length ? L[n % L.length] : null; };
+// where he works on a tree: beside it, along its length (fraction of its height) once it is down
+function treeWork(T, along, off = .95) {   // (off: how far out to the side)
+  const dx = Math.sin(T.fall), dz = Math.cos(T.fall), px = dz * T.side, pz = -dx * T.side;
+  const bx = T.x + dx * T.h * along, bz = T.z + dz * T.h * along;
+  return { p: [bx + px * off, bz + pz * off], yaw: Math.atan2(-px, -pz) };
+}
+const stackAt = T => treeWork(T, .8 / T.h, 2.1).p;   // the logs he cuts: stacked on the meadow beside the trunk, out past where he works
+const TREE_GEO = {};
+const treeMat = v => new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.27 + v * .06, .32 + v * .1, .16 + v * .07), roughness: .95, flatShading: true });
+function treeModel(T, size = 1) {   // one of the forest's trees, as buildLand draws them (its foot at 0)
+  const g = new THREE.Group(), inner = new THREE.Group(), s = T.s * size;
+  inner.rotation.y = T.turn; inner.scale.set(s, s * (.9 + T.v * .4), s); g.add(inner);
+  const m = treeMat(T.v), parts = [new THREE.Mesh(TREE_GEO.trunk, M.woodD), new THREE.Mesh(TREE_GEO.crown, m), new THREE.Mesh(TREE_GEO.crown2, m)];
+  for (const p of parts) { p.castShadow = true; inner.add(p); }
+  return { g, inner, parts };
+}
+function hideTree(i, hide) {   // a tree of the forest taken out of (or put back in) the instanced forest
+  if (!treeInst) return;
+  const d = new THREE.Object3D();
+  if (hide) d.scale.setScalar(0); else treeInst.place(d, i);
+  d.updateMatrix();
+  for (const m of treeInst.meshes) { m.setMatrixAt(i, d.matrix); m.instanceMatrix.needsUpdate = true; }
+}
+const outGroup = new THREE.Group(); scene.add(outGroup);
+const outClicks = [];   // (their info boxes, put back after the keep is rebuilt)
+const felledShown = new Map();   // slot -> { key, g }
+const hiddenTrees = new Set();
+const woodM = { fresh: mat('#cfae7c', 0, .9), old: mat('#8e8068', 0, 1), moss: mat('#4f6a33', 0, 1), bark: M.woodD, needles: mat('#2f4a2a', 0, 1) };
+function stumpModel(T, age) {   // the stump, its top fresh-cut and paling grey with the weeks; the brush beside it
+  const g = new THREE.Group(), r = .2 * T.s;
+  part(g, cyl(r * .92, r * 1.05, .34, 8), woodM.bark, [0, .1, 0], { jitter: .02 });
+  part(g, cyl(r * .86, r * .86, .02, 8), age < 12 ? woodM.fresh : woodM.old, [0, .28, 0], { jitter: .004, cast: false });
+  if (age > 18) part(g, ico(.09, 0), woodM.moss, [r * .7, .2, 0], { scale: [1, .5, 1], cast: false });
+  const dx = Math.sin(T.fall), dz = Math.cos(T.fall), rr = rand(T.i + 7);
+  if (age < 30) for (let k = 0; k < 6; k++) {   // the lopped branches, left in a heap
+    const a = T.h * (.45 + rr() * .4), w = (rr() - .5) * 1.1;
+    part(g, new THREE.ConeGeometry(.35 + rr() * .25, 1.1 + rr() * .6, 5), woodM.needles,
+      [dx * a + dz * w, .12, dz * a - dx * w], { rot: [PI / 2 - .2, T.fall + (rr() - .5) * 1.2, 0], scale: [1, 1, .45], jitter: .06, cast: false });
+  }
+  return g;
+}
+let fallen = null;   // the tree coming down on this trip: { slot, T, pivot, model, trunk, crowns, stack }
+function buildFallen(T, slot) {
+  const pivot = new THREE.Group(); pivot.position.set(T.x, meshHeight(T.x, T.z) - .1, T.z); pivot.rotation.y = T.fall;
+  const tilt = new THREE.Group(); pivot.add(tilt);
+  const model = treeModel(T); tilt.add(model.g);
+  const H = T.h * .88;   // the trunk runs on up inside the crown: once lopped, this is what lies there
+  const trunkGeo = new THREE.CylinderGeometry(.06 * T.s, .2 * T.s, 1, 7); trunkGeo.translate(0, .5, 0);
+  const trunk = new THREE.Mesh(facet(trunkGeo, .01, 3), M.woodD); trunk.scale.y = H; trunk.castShadow = true; tilt.add(trunk);
+  const cut = new THREE.Mesh(new THREE.CircleGeometry(.1 * T.s, 7), woodM.fresh); cut.rotation.x = -PI / 2; trunk.add(cut); cut.visible = false;
+  const stack = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), M.wood, 24); stack.count = 0; stack.castShadow = true;
+  const [sx, sz] = stackAt(T);
+  const d = new THREE.Object3D();
+  for (let k = 0; k < 24; k++) {   // side by side, along the trunk's line
+    const layer = Math.floor(k / 6), c = k % 6;
+    const along = (c - 2.5) * .18 + (layer % 2) * .09, x = sx + Math.cos(T.fall) * T.side * along, z = sz - Math.sin(T.fall) * T.side * along;
+    d.position.set(x, meshHeight(x, z) + .085 + layer * .16, z); d.rotation.set(PI / 2, T.fall, 0, 'YXZ'); d.updateMatrix(); stack.setMatrixAt(k, d.matrix);
+  }
+  outGroup.add(pivot, stack);
+  return { slot, T, pivot, tilt, model, trunk, cut, H, stack };
+}
+function dropFallen() { if (!fallen) return; outGroup.remove(fallen.pivot, fallen.stack); fallen = null; }
+const ease3 = x => x * x * x;
+// the felled tree at this moment of the trip
+function fallenFrame(trip, now) {
+  const f = trip.fell, T = f && slotTree(f.tree);
+  if (!T) { dropFallen(); return null; }
+  if (!fallen || fallen.slot !== f.tree) { dropFallen(); fallen = buildFallen(T, f.tree); }
+  const dur = trip.t1 - trip.t0, since = (now - (trip.t0 + FELL_AT * dur)) / 1000, u = trip.u;
+  let a = 0;
+  if (since > 0) {   // it creaks over slowly, then all at once; a small bounce as it lands
+    const x = Math.min(1, since / FALL_SEC);
+    a = PI / 2 * ease3(x) - (x >= 1 ? Math.max(0, Math.sin(Math.min(1, (since - FALL_SEC) / .5) * PI) * .05) : 0);
+  }
+  fallen.tilt.rotation.x = a;
+  fallen.tilt.position.y = Math.sin(a) * .16 * T.s;   // lying, it rests on the ground (not half in it),
+  fallen.tilt.position.z = Math.sin(a) ** 4 * .55;     // having slid forward off its stump as it landed
+  // lopping (the crowns go in three goes), then cut into logs from the top down
+  const lop = THREE.MathUtils.clamp((u - FELL_AT - .02) / (LIMB_END - FELL_AT - .02), 0, 1), steps = Math.floor(lop * 3.999);
+  fallen.model.parts[2].visible = steps < 1; fallen.model.parts[1].visible = steps < 3;
+  fallen.model.parts[1].scale.setScalar(steps < 2 ? 1 : .55);
+  fallen.model.parts[0].visible = steps < 3;
+  const logs = f.logs || 16, buck = THREE.MathUtils.clamp((u - LIMB_END) / (BUCK_END - LIMB_END), 0, 1), cut = Math.floor(buck * logs + 1e-6);
+  const left = 1 - cut / logs * .9;
+  fallen.trunk.scale.y = fallen.H * left;
+  fallen.cut.visible = cut > 0; fallen.cut.position.y = 1; fallen.cut.scale.set(1 / Math.max(.2, fallen.H * left), 1, 1);
+  fallen.stack.count = trip.kind === 'fell' ? Math.min(24, cut) : 0;
+  fallen.stack.instanceMatrix.needsUpdate = true;
+  fallen.pivot.visible = trip.kind === 'fell';
+  return { T, since, steps, cut, left, logs };
+}
+// the stumps and saplings: from the brain's record of what he felled (a tree on its way down shows as itself)
+function syncForest(now, trip) {
+  if (!outOn() && !hiddenTrees.size && !felledShown.size) return;   // (switched off: nothing to do)
+  const w = state?.outside?.wood, want = new Map();
+  if (w && outOn()) for (const f of w.felled || []) {
+    const T = slotTree(f.tree); if (!T) continue;
+    const age = (now - Date.parse(f.at)) / DAY;
+    const busy = trip && (trip.kind === 'fell') && trip.fell === f && trip.u < FELL_AT + .002;   // (still standing: the trip's own tree draws it)
+    want.set(f.tree, { T, age, busy, key: busy ? 'busy' : age < 30 ? `stump${age < 12 ? 0 : age < 18 ? 1 : 2}` : `sapling${Math.round(Math.min(1, (age - 30) / 120) * 20)}` });
+  }
+  const T0 = fellTrees();
+  for (const T of T0) {   // the instanced forest: a tree felled or felling is drawn here instead
+    const out = [...want.values()].some(x => x.T === T) || (trip?.fell && slotTree(trip.fell.tree) === T && trip.kind === 'fell');
+    if (out !== hiddenTrees.has(T.i)) { hideTree(T.i, out); out ? hiddenTrees.add(T.i) : hiddenTrees.delete(T.i); }
+  }
+  for (const [slot, sh] of felledShown) if (want.get(slot)?.key !== sh.key) { outGroup.remove(sh.g); felledShown.delete(slot); }
+  for (const [slot, x] of want) {
+    if (felledShown.has(slot)) continue;
+    const g = new THREE.Group(); g.position.set(x.T.x, meshHeight(x.T.x, x.T.z) - .05, x.T.z);
+    if (!x.busy) {
+      g.add(stumpModel(x.T, x.age));
+      if (x.age >= 30) {   // a sapling up beside the old stump, a little taller each week
+        const grow = Math.min(1, (x.age - 30) / 120), sap = treeModel(x.T, .12 + .5 * grow);
+        sap.g.position.set(.38, 0, .22); g.add(sap.g);
+      }
+    }
+    outGroup.add(g); felledShown.set(slot, { key: x.key, g });
+  }
+}
+
+// --- the lake: rod, line, bobber, the evening's catch, the keep-net, a lantern after dusk ---------
+const FISH_LOOK = {   // body colour, belly, fins; long: how slender
+  perch: ['#5d6b3a', '#d9cf9a', '#d66a2c', 1, 'bars'], roach: ['#8f9aa4', '#e8ecef', '#c2452e', 1], bream: ['#8c7a4e', '#cdb98a', '#6b5a3a', .8],
+  tench: ['#5a5e2c', '#b59b4a', '#4a4a26', 1], pike: ['#4f6233', '#d8d2a0', '#7a7a3a', 1.6, 'spots'], eel: ['#3b3a2a', '#8a8462', '#3b3a2a', 3.2],
+  char: ['#4c5a62', '#e0763a', '#e8e0d0', 1.1], glassfin: ['#cfe8ee', '#e9f6f8', '#ffffff', 1],
+};
+function fishModel(kind, cm) {   // its length in metres from the catch book (nose along +z)
+  const [body, belly, fin, long, mark] = FISH_LOOK[kind] || FISH_LOOK.roach, L = cm / 100, g = new THREE.Group();
+  const glass = kind === 'glassfin';
+  const bm = glass ? new THREE.MeshStandardMaterial({ color: body, transparent: true, opacity: .35, roughness: .1, metalness: .2 }) : mat(body, .25, .5);
+  const b = part(g, new THREE.SphereGeometry(.5, 9, 6), bm, [0, 0, 0], { scale: [L * .16 / long, L * (kind === 'bream' ? .42 : .26) / long, L * .8], jitter: 0 });
+  b.castShadow = false;
+  if (!glass) part(g, new THREE.SphereGeometry(.5, 8, 5), mat(belly, .2, .5), [0, -L * .05 / long, 0], { scale: [L * .14 / long, L * .15 / long, L * .66], jitter: 0, cast: false });
+  part(g, new THREE.ConeGeometry(L * .12, L * .22, 4), glass ? bm : mat(fin), [0, 0, -L * .46], { rot: [-PI / 2, 0, 0], scale: [.25, 1, 1], jitter: 0, cast: false });
+  part(g, new THREE.ConeGeometry(L * .07, L * .2, 3), glass ? bm : mat(fin), [0, L * .13 / long, 0], { rot: [0, 0, 0], scale: [.2, 1, 1.6], jitter: 0, cast: false });
+  if (mark === 'bars') for (let k = 0; k < 4; k++) part(g, box(L * .165 / long, L * .2 / long, L * .04), mat('#2f3a1c'), [0, L * .02, L * (.2 - k * .13)], { jitter: 0, cast: false });
+  if (glass) { const heart = part(g, new THREE.SphereGeometry(L * .05, 6, 4), mat('#d6334a', 0, .5, { emissive: '#7a1020', emissiveIntensity: .6 }), [0, 0, L * .12], { jitter: 0, cast: false }); g.userData.heart = heart; }
+  return g;
+}
+const lakeKit = (() => {   // what he sets up on the bank: the keep-net (in the water while it holds fish), the lantern
+  const g = new THREE.Group(); outGroup.add(g);
+  const [nx, nz] = lakeAt(.75, 1.75), net = new THREE.Group(); net.position.set(nx, LAKE_LEVEL, nz); g.add(net);
+  part(net, new THREE.TorusGeometry(.28, .015, 4, 14), M.woodD, [0, .02, 0], { rot: [PI / 2, 0, 0], jitter: 0 });
+  const mesh = new THREE.MeshStandardMaterial({ color: '#2a2e2a', transparent: true, opacity: .45, roughness: 1, wireframe: true });
+  part(net, new THREE.CylinderGeometry(.28, .16, .8, 10, 4, true), mesh, [0, -.38, 0], { jitter: 0, cast: false });
+  const [sx, sz] = lakeAt(.55, 1.05); part(g, cyl(.02, .02, 1.1, 5), M.woodD, [sx, meshHeight(sx, sz) + .3, sz], { rot: [.5 * Math.cos(LAKE_YAW), 0, -.5 * Math.sin(LAKE_YAW)] });   // its stake on the bank
+  const inNet = [];   // the fish he kept, just under the surface
+  const lantern = new THREE.Group(); scene.add(lantern);
+  part(lantern, box(.13, .02, .13), M.iron, [0, .01, 0]); part(lantern, box(.11, .16, .11), mat('#ffd890', 0, .3, { emissive: '#ffb050', emissiveIntensity: 1.6, transparent: true, opacity: .85 }), [0, .1, 0], { cast: false });
+  part(lantern, new THREE.ConeGeometry(.09, .07, 4), M.iron, [0, .21, 0], { rot: [0, PI / 4, 0] }); part(lantern, new THREE.TorusGeometry(.04, .006, 3, 8), M.iron, [0, .27, 0]);
+  const light = new THREE.PointLight('#ffb060', 0, 9, 2); light.position.y = .15; lantern.add(light);
+  lantern.visible = false;
+  const info0 = info(outGroup, [.8, .5, .8], [nx, LAKE_LEVEL + .1, nz], 'The keep-net', ''); outClicks.push(info0);
+  return { g, net, inNet, lantern, light, info: info0 };
+})();
+function dark() { const h = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60); return h < 7 || h >= 17; }   // (as updateSky)
+const rodBits = (() => {   // the line and bobber (world space), a fish on the line, splash rings
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 12 }, () => new THREE.Vector3())), new THREE.LineBasicMaterial({ color: '#d8d4c8', transparent: true, opacity: .7 }));
+  line.frustumCulled = false; line.visible = false; scene.add(line);
+  const bob = new THREE.Group(); part(bob, new THREE.SphereGeometry(.045, 8, 5), mat('#d23a2a', 0, .5), [0, 0, 0], { jitter: 0, cast: false });
+  part(bob, new THREE.SphereGeometry(.035, 8, 5), mat('#f2eee0', 0, .5), [0, -.03, 0], { jitter: 0, cast: false }); part(bob, cyl(.006, .006, .09, 4), mat('#f2eee0'), [0, .07, 0], { jitter: 0, cast: false });
+  bob.visible = false; scene.add(bob);
+  const rings = Array.from({ length: 3 }, () => { const r = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 20), new THREE.MeshBasicMaterial({ color: '#dfe8ec', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); r.rotation.x = -PI / 2; r.visible = false; scene.add(r); return { r, t0: -9 }; });
+  return { line, bob, rings, fish: null, fishKey: '' };
+})();
+function splash(x, z, t, big = 1) { const s = rodBits.rings.reduce((a, b) => (a.t0 < b.t0 ? a : b)); s.t0 = t; s.big = big; s.r.position.set(x, LAKE_LEVEL + .01, z); }
+const CATCH_SEC = 22;   // one fish, from the bite to back in the water (or the net)
+// where he is in the evening: waiting, or on which fish and how far through it
+function fishFrame(trip, now) {
+  const dur = trip.t1 - trip.t0, list = trip.catches || [];
+  for (let k = 0; k < list.length; k++) {
+    const at = trip.t0 + dur * (k + 1) / (list.length + 1) * .92, s = (now - at) / 1000;
+    if (s >= 0 && s < CATCH_SEC) return { fish: list[k], k, s };
+  }
+  return { fish: null, s: -1 };
+}
+function keptSoFar(trip, now) {   // the fish in the net: those kept on earlier evenings, and tonight's once landed
+  const fish = state?.outside?.fish || [];
+  if (trip?.kind !== 'fish') return fish;
+  const dur = trip.t1 - trip.t0, list = trip.catches || [];
+  const notYet = list.filter((c, k) => c.kept && now < trip.t0 + dur * (k + 1) / (list.length + 1) * .92 + (CATCH_SEC - 3) * 1000);
+  return fish.filter(f => !notYet.some(c => c.kind === f.kind && c.cm === f.cm));
+}
+function syncNet(trip, now) {
+  const fish = outOn() ? keptSoFar(trip, now) : [];
+  lakeKit.g.visible = fish.length > 0 || trip?.kind === 'fish';
+  const key = fish.map(f => f.kind + f.cm).join(',');
+  if (lakeKit.net.userData.key !== key) {
+    lakeKit.net.userData.key = key;
+    for (const m of lakeKit.inNet) lakeKit.net.remove(m); lakeKit.inNet.length = 0;
+    fish.forEach((f, k) => { const m = fishModel(f.kind, f.cm); m.scale.setScalar(.8); m.position.set((k - .5) * .14, -.25 - k * .12, 0); m.rotation.y = k * 2; lakeKit.net.add(m); lakeKit.inNet.push(m); });
+    lakeKit.info.userData.info.sub = fish.length ? `in the water by the bank: ${fish.map(f => `a ${f.kind} (${f.cm} cm)`).join(' and ')}, kept a day or two to give away` : 'empty';
+  }
+}
+
+// --- his gear: the axe, a bundle of logs, the rod, the lantern -------------------------------------
+const GEAR = (() => {
+  const axe = new THREE.Group();   // handle along +y from its butt
+  part(axe, cyl(.016, .02, .8, 5), M.wood, [0, .4, 0]);
+  part(axe, box(.03, .1, .16), M.iron, [0, .74, .07]); part(axe, box(.02, .13, .03), M.steelL, [0, .74, .16]);
+  axe.visible = false; K.root.add(axe);
+  const axeHip = axe.clone(); axeHip.position.set(-.2, -.05, -.05); axeHip.rotation.set(PI + .15, 0, -.25); K.J.hips.add(axeHip); axeHip.visible = false;   // (hung from his belt, head down)
+  const rod = new THREE.Group();   // along +y from its butt
+  part(rod, cyl(.016, .006, 2.8, 5), M.woodD, [0, 1.4, 0], { jitter: 0 }); part(rod, cyl(.03, .03, .06, 6), M.iron, [0, .45, .02], { rot: [PI / 2, 0, 0] });
+  rod.visible = false; K.root.add(rod);
+  const rodBack = new THREE.Group(); part(rodBack, cyl(.014, .006, 1.5, 5), M.woodD, [0, 0, 0]); part(rodBack, cyl(.014, .006, 1.5, 5), M.woodD, [.03, -.05, 0]);   // (in two halves, across his back)
+  rodBack.position.set(0, .25, -.2); rodBack.rotation.set(0, 0, .75); K.J.torso.add(rodBack); rodBack.visible = false;
+  const bundle = new THREE.Group();   // logs on his right shoulder
+  for (const [x, y] of [[-.06, 0], [.06, 0], [0, .1], [-.12, .1], [.12, .1]]) part(bundle, cyl(.07, .07, .5, 6), (x * 100 + y * 10) % 2 ? M.wood : M.woodD, [x, y, 0], { rot: [PI / 2, 0, 0], jitter: .008 });
+  bundle.position.set(-.24, .55, 0); bundle.rotation.set(0, 0, -.15); K.J.torso.add(bundle); bundle.visible = false;
+  const log = new THREE.Group(); part(log, cyl(.085, .085, .5, 7), M.wood, [0, 0, 0], { rot: [0, 0, PI / 2], jitter: .01 }); log.visible = false; K.root.add(log);   // one in his hands, in the woodshed
+  for (const o of [axe, rod, bundle, log]) o.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  return { axe, axeHip, rod, rodBack, bundle, log };
+})();
+const chips = (() => {   // wood chips off each stroke of the axe
+  const m = new THREE.InstancedMesh(box(.04, .012, .025), woodM.fresh, 30); m.count = 30; m.frustumCulled = false;
+  const live = Array.from({ length: 30 }, () => ({ t: 9, p: new THREE.Vector3(), v: new THREE.Vector3(), r: 0 }));
+  scene.add(m); return { m, live, next: 0 };
+})();
+function chipBurst(at, n = 5) { for (let k = 0; k < n; k++) { const c = chips.live[chips.next++ % 30]; c.t = 0; c.p.copy(at); c.v.set((Math.random() - .5) * 2.2, 1 + Math.random() * 1.6, (Math.random() - .5) * 2.2); c.r = Math.random() * 6; } }
+function chipsTick(dt) {
+  const d = new THREE.Object3D();
+  chips.live.forEach((c, k) => {
+    if (c.t < 1.4) { c.t += dt; c.v.y -= 9 * dt; c.p.addScaledVector(c.v, dt); const fl = meshHeight(c.p.x, c.p.z) + .01; if (c.p.y < fl) { c.p.y = fl; c.v.set(0, 0, 0); } }
+    d.position.copy(c.p); d.rotation.set(c.r, c.r * 2, 0); d.scale.setScalar(c.t < 1.4 ? 1 : 0); d.updateMatrix(); chips.m.setMatrixAt(k, d.matrix);
+  });
+  chips.m.instanceMatrix.needsUpdate = true;
+}
+const _ov = new THREE.Vector3(), _ow = new THREE.Vector3();
+// The swing of the axe, two-handed: his left hand at the end of the handle, his right sliding down
+// it as the blow lands. Each swing is three keys (wound up, halfway, in the wood), in his own frame:
+// B the handle's end (his left hand), d along the handle to the head, r where his right hand is
+// along it, and his body (bend, twist), hips and knees. One stroke every 2.2 s: a slow wind-up, a
+// breath at the top, a fast blow (the body leading), the blade held in the wood, a tug to free it.
+const SWINGS = {
+  // felling: a standing tree to his front left, a level blow into its foot from over his right shoulder
+  fell: [{ B: [-.25, 1.3, .15], d: [-.35, .55, -.75], r: .3, torso: [.1, -.6], hips: .88, kn: .2 },
+         { B: [-.12, 1.08, .3], d: [-.75, .12, .45], r: .22, torso: [.18, -.1], hips: .86, kn: .25 },
+         { B: [.05, .9, .3], d: [.62, -.62, .49], r: .12, torso: [.25, .5], hips: .84, kn: .32 }],
+  // the trunk on the ground in front of him: straight over his head and down into it
+  buck: [{ B: [-.05, 1.55, .15], d: [0, .45, -.9], r: .3, torso: [-.08, -.12], hips: .92, kn: .08 },
+         { B: [-.02, 1.35, .28], d: [0, .75, .65], r: .22, torso: [.2, -.05], hips: .88, kn: .15 },
+         { B: [0, .8, .3], d: [0, -.633, .774], r: .12, torso: [.5, 0], hips: .8, kn: .4 }],
+};
+const _sq = new THREE.Quaternion(), _sq2 = new THREE.Quaternion();
+function swingAt(keys, s) {   // s: 0 wound up, 1 halfway, 2 in the wood
+  const i = Math.min(1, Math.floor(s)), f = s - i, a = keys[i], b = keys[i + 1];
+  const da = new THREE.Vector3(...a.d).normalize(), db = new THREE.Vector3(...b.d).normalize();
+  _sq.setFromUnitVectors(da, db); _sq2.identity().slerp(_sq, f);
+  const L = (x, y) => x + (y - x) * f;
+  return { B: new THREE.Vector3(...a.B).lerp(new THREE.Vector3(...b.B), f), d: da.applyQuaternion(_sq2).normalize(), r: L(a.r, b.r),
+           torso: [L(a.torso[0], b.torso[0]), L(a.torso[1], b.torso[1])], hips: L(a.hips, b.hips), kn: L(a.kn, b.kn) };
+}
+const smooth01 = x => x * x * (3 - 2 * x);
+function chopAt(t, kind) {
+  const ph = (t % 2.2) / 2.2;
+  let s, tug = 0;
+  if (ph < .45) s = 2 - 2 * smooth01(ph / .45);                 // winding up, slowly
+  else if (ph < .53) s = 0;                                       // a breath at the top
+  else if (ph < .64) s = 2 * ((ph - .53) / .11) ** 2;             // the blow: faster and faster
+  else { s = 2; tug = ph > .82 ? Math.sin((ph - .82) / .18 * PI) : 0; }   // in the wood; a tug to free it
+  const w = swingAt(SWINGS[kind], s);
+  if (tug) w.B.addScaledVector(w.d, -.06 * tug).y += .03 * tug;
+  return { ...w, ph };
+}
+let lastChopPh = 0, lastOutPose = null;
+// his body out there, and what he carries (pose: what poseFor gave; this adds to it or replaces it)
+function outsidePose(pose, goal, trip, spot, t, now, moving) {
+  const gear = { axe: null, rod: null, lantern: null, bundle: false, log: false, strike: false };
+  const out = trip ? outsidePoseFor(pose, gear, goal, trip, spot, t, moving) : pose;
+  return { ...out, gear };
+}
+function outsidePoseFor(pose, gear, goal, trip, spot, t, moving) {
+  const lit = dark();
+  if (trip.kind === 'home' || moving) {   // walking out or home: the axe on his belt, the rod across his back (a lantern in hand after dusk), logs on his shoulder
+    const from = trip.kind === 'home' ? trip.from : goal.place === 'woodshed' ? 'forest' : goal.place;
+    if (from === 'forest') { gear.axe = 'hip'; if (trip.kind !== 'fell') gear.bundle = true; }
+    if (from === 'lake') { gear.rod = 'back'; if (lit) gear.lantern = 'hand'; }
+    if (!moving) return pose;
+    if (gear.bundle) pose = { ...pose, ik: { ...(pose.ik || {}), R: [-.2, 1.6, .1] }, poles: { R: [-1, -.3, .2] } };
+    return pose;
+  }
+  if (trip.kind === 'fell' && goal.place === 'forest') {
+    const fr = trip.frame; if (!fr) return pose;
+    if (trip.u >= BUCK_END) { gear.axe = 'hip'; return poseFor('muse', spot, t, 0); }   // done: a look at the stack
+    if (fr.since > -1 && fr.since < FALL_SEC + 4) {   // stepped back, watching it come down
+      gear.axe = 'hip';
+      const g = poseFor('gaze', spot, t, 0), x = THREE.MathUtils.clamp(fr.since / FALL_SEC, 0, 1);
+      return { ...g, joints: { ...g.joints, head: [-.45 + .7 * x * x, 0, 0] } };   // eyes on its top, all the way down
+    }
+    const kind = trip.u < FELL_AT ? 'fell' : 'buck', c = chopAt(t, kind);
+    gear.axe = 'hands'; gear.swing = c; gear.strike = lastChopPh < .64 && c.ph >= .64; lastChopPh = c.ph;
+    // where his hands go: on the handle (the wrist a little back from the grip, toward his shoulder)
+    const at = (frac, sx) => { const g = c.B.clone().addScaledVector(c.d, frac), sh = new THREE.Vector3(sx, 1.3, 0); return g.addScaledVector(sh.sub(g).normalize(), .07).toArray(); };
+    const legs = kind === 'fell' ? { thL: [-.12, 0, .16], thR: [.18, 0, -.16] } : { thL: [-.2, 0, .1], thR: [-.05, 0, -.1] };
+    return { hipsY: c.hips, grip: 1.35, joints: { torso: [c.torso[0], c.torso[1], 0], head: [.25 + c.torso[0] * .4, -c.torso[1] * .5 + (kind === 'fell' ? .55 : 0), 0],
+             ...legs, knL: [c.kn, 0, 0], knR: [c.kn * .8, 0, 0], anL: [-c.kn * .4, 0, 0], anR: [-c.kn * .3, 0, 0] },
+             ik: { L: at(.05, .22), R: at(c.r, -.22) }, poles: { L: [1, -.6, -.2], R: [-1, -.6, -.2] }, ikRate: 40, jointRate: 24 };   // (arms and body together: a stroke is quick)
+  }
+  if (trip.kind === 'stack' && goal.place === 'woodshed' && trip.u < .97) {   // carrying the logs he brought, one by one, onto the pile
+    const ph = (t % 3.6) / 3.6, up = ph < .3 ? 0 : ph < .55 ? (ph - .3) / .25 : ph < .8 ? 1 : 1 - (ph - .8) / .2;
+    gear.log = ph > .1 && ph < .8;
+    const y = .42 + up * .55, z = .42 + up * .05;
+    return { hipsY: .93 - (1 - up) * .2, grip: 1.1, joints: { torso: [.85 - up * .7, (up - .5) * .3, 0], head: [.3, 0, 0], thL: [-.4 * (1 - up), 0, .06], thR: [-.4 * (1 - up), 0, -.06], knL: [.7 * (1 - up), 0, 0], knR: [.7 * (1 - up), 0, 0] },
+             ik: { L: [.2, y, z], R: [-.2, y, z] }, logAt: [0, y - .04, z + .06] };
+  }
+  if (trip.kind === 'fish' && goal.place === 'lake') {   // on the bank with his rod
+    gear.rod = 'hands'; gear.lantern = lit ? 'ground' : null;
+    const fr = trip.frame, s = fr.s;
+    let lift = 0;   // 0: waiting, 1: the strike and playing it, 2: lifting it out
+    if (fr.fish) lift = s < 2.6 ? 0 : s < 10 ? 1 : s < 16 ? 2 : 0;
+    const dir = lift === 1 ? [.05, 1.15 + Math.sin(t * 9) * .12, 1] : lift === 2 ? [-.3, 1.7, .55] : [.06, .5, 1];
+    gear.rodDir = new THREE.Vector3(...dir).normalize();
+    return { hipsY: .2, grip: 1.25, joints: { torso: [lift ? .1 : .22, lift === 2 ? -.2 : 0, 0], head: [lift === 2 ? -.1 : .12 + Math.sin(t * .4) * .03, lift === 2 ? -.25 : 0, 0],
+             thL: [-1.8, 0, .2], thR: [-1.8, 0, -.2], knL: [1.55, 0, 0], knR: [1.55, 0, 0], anL: [.2, 0, 0], anR: [.2, 0, 0] },
+             ik: { R: lift === 2 ? [-.16, .85, .32] : lift === 1 ? [-.1, .72, .36] : [-.1, .6, .36] }, poles: { R: [-1, -.5, -.2] } };
+  }
+  return pose;
+}
+// after his arms are set: the axe and rod go where his hands are, his other hand on them too
+function outsideAfterIk(pose, k, t, trip) {
+  const g = pose.gear || {};
+  GEAR.axeHip.visible = g.axe === 'hip';
+  GEAR.rodBack.visible = g.rod === 'back';
+  GEAR.bundle.visible = !!g.bundle;
+  shedAxeShown(!g.axe && !(trip && (trip.kind === 'fell' || (trip.kind === 'home' && trip.from === 'forest'))));
+  const hold = (obj, dir, below) => {   // obj's +y along dir, its butt `below` metres back from his right hand's grip
+    K.root.updateMatrixWorld(true);
+    K.arms.R.hand.localToWorld(_ov.set(0, -.07, 0)); K.root.worldToLocal(_ov);
+    obj.position.copy(_ov).addScaledVector(dir, -below);
+    obj.quaternion.setFromUnitVectors(UP, dir);
+    return _ov;
+  };
+  GEAR.axe.visible = g.axe === 'hands';
+  if (GEAR.axe.visible) {
+    GEAR.axe.position.copy(g.swing.B).addScaledVector(g.swing.d, -.04);   // (both hands on it: where the swing puts the handle)
+    GEAR.axe.quaternion.setFromUnitVectors(UP, g.swing.d);
+    if (g.strike) { GEAR.axe.updateMatrixWorld(true); chipBurst(GEAR.axe.localToWorld(_ow.set(0, .74, .14)), trip?.u < FELL_AT ? 6 : 4); }
+  }
+  GEAR.rod.visible = g.rod === 'hands';
+  const fishing = GEAR.rod.visible;
+  rodBits.line.visible = rodBits.bob.visible = fishing;
+  if (fishing) {
+    const grip = hold(GEAR.rod, g.rodDir, .3);
+    const [qa, qb] = reach(K.arms.L, grip.clone().addScaledVector(g.rodDir, .3), K, [1, -.5, -.2]);
+    K.J.shL.quaternion.slerp(qa, k); K.J.elL.quaternion.slerp(qb, k);
+    GEAR.rod.updateMatrixWorld(true);
+    const tip = GEAR.rod.localToWorld(new THREE.Vector3(0, 2.8, 0));
+    fishLine(tip, trip, t);
+  } else if (rodBits.fish) rodBits.fish.visible = false;
+  GEAR.log.visible = !!g.log && !!pose.logAt;
+  if (GEAR.log.visible) GEAR.log.position.set(...pose.logAt);
+  // the lantern: in his hand on the way, set down beside him on the bank
+  const lan = lakeKit.lantern;
+  lan.visible = !!g.lantern;
+  lakeKit.light.intensity = lan.visible ? 2.6 * (1 + Math.sin(t * 11) * .04) : 0;
+  if (g.lantern === 'hand') { K.arms.L.hand.localToWorld(lan.position.set(0, -.08, 0)); lan.position.y -= .3; lan.rotation.set(0, 0, 0); }
+  else if (g.lantern === 'ground') { const [x, z] = lakeAt(.6, .2); lan.position.set(x, meshHeight(x, z), z); }
+}
+function fishLine(tip, trip, t) {
+  const fr = trip.frame, s = fr.s, f = fr.fish, b = rodBits;
+  const [x0, z0] = lakeAt(.15, 4.6), [xn, zn] = lakeAt(.1, 1.6);
+  const bob = new THREE.Vector3(x0, LAKE_LEVEL + .03 + Math.sin(t * 1.7) * .012, z0);
+  let end = bob, under = false;
+  if (f) {
+    const key = f.kind + f.cm + fr.k;
+    if (b.fishKey !== key) { if (b.fish) scene.remove(b.fish); b.fish = fishModel(f.kind, f.cm); scene.add(b.fish); b.fishKey = key; }
+    b.fish.visible = false;
+    if (s < 2.6) { bob.y -= (Math.sin(s * 7) > .3 ? .05 : 0) + (s > 1.8 ? .06 : 0); if (s > 1.8 && s < 1.9) splash(bob.x, bob.z, t, .5); }   // a bite: it dips, and goes under
+    else if (s < 10) {   // playing it in toward the bank, splashing
+      const u = (s - 2.6) / 7.4; end = new THREE.Vector3().lerpVectors(bob, new THREE.Vector3(xn, LAKE_LEVEL, zn), u * u); end.y = LAKE_LEVEL - .02; under = true;
+      if (Math.floor(s * 1.3) !== Math.floor((s - .05) * 1.3)) splash(end.x, end.z, t, .7);
+    } else if (s < 16) {   // out, dangling and kicking
+      end = tip.clone(); end.y -= .75;
+      b.fish.visible = true; b.fish.position.copy(end).add(new THREE.Vector3(0, -.03 - f.cm / 200, 0));
+      b.fish.rotation.set(-PI / 2 + Math.sin(t * 13) * .25, t * .7, Math.sin(t * 9) * .3);
+    } else if (s < 19) {   // into the net, or back into the lake
+      const [kx, kz] = f.kept ? lakeAt(.75, 1.75) : lakeAt(-.6, 1.9), u = (s - 16) / 3;
+      end = tip.clone(); end.y -= .75;
+      if (u < .7) { b.fish.visible = true; b.fish.position.lerpVectors(end, new THREE.Vector3(kx, LAKE_LEVEL + .05, kz), u / .7); b.fish.rotation.set(-PI / 2, 0, 0); }
+      if (s > 16 + 2.1 && s < 16 + 2.16) splash(kx, kz, t, f.kept ? .5 : 1);
+    }
+    if (b.fish.userData.heart) b.fish.userData.heart.scale.setScalar(1 + Math.max(0, Math.sin(t * 8)) * .35);   // the glassfin's heart, beating
+  } else if (b.fish) b.fish.visible = false;
+  b.bob.visible = !under && !(f && s >= 10);
+  b.bob.position.copy(bob);
+  const pts = b.line.geometry.attributes.position, n = pts.count;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), sag = (f && s >= 2.6 && s < 10) ? .02 : .35;
+    pts.setXYZ(i, tip.x + (end.x - tip.x) * u, tip.y + (end.y - tip.y) * u - Math.sin(u * PI) * sag * Math.min(1, tip.distanceTo(end) / 3), tip.z + (end.z - tip.z) * u);
+  }
+  pts.needsUpdate = true;
+}
+function ringsTick(t) {
+  for (const s of rodBits.rings) {
+    const a = t - s.t0; s.r.visible = a >= 0 && a < 1.6;
+    if (s.r.visible) { s.r.scale.setScalar((.08 + a * .35) * (s.big || 1)); s.r.material.opacity = .55 * (1 - a / 1.6); }
+  }
+}
+
+// --- the woodshed: the pile he burns, the heap he brought, the timber, the axe on its block ------
+const shed = { pile: null, heap: null, timber: null, axe: null, info: null };
+function shedAxeShown(v) { if (shed.axe && shed.axe.visible !== v) { shed.axe.visible = v; shadowsDirty = true; } }
+function furnishShed(F, W, back, g) {   // (from furnish, when the outdoors is open: these change as you watch)
+  const qT = new THREE.Quaternion().setFromAxisAngle(Y_AXIS, F.turn), d = new THREE.Object3D();
+  const put = (mesh, k, pos, rot) => { d.position.set(...F.at(pos)); d.quaternion.copy(qT).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot))); d.updateMatrix(); mesh.setMatrixAt(k, d.matrix); };
+  const slots = [];
+  for (let layer = 0; layer < 5; layer++) for (let x = -W / 2 + .3; x < W / 2 - .2; x += .19) slots.push([x + (layer % 2) * .09, .09 + layer * .16, back + .32, (Math.round(x * 10) + layer) % 3 ? 0 : 1]);
+  const kinds = [slots.filter(s => !s[3]), slots.filter(s => s[3])];
+  shed.pile = kinds.map((list, j) => {
+    const m = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), j ? M.woodD : M.wood, list.length);
+    list.forEach((s, k) => put(m, k, s, [PI / 2, 0, 0])); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+  });
+  shed.order = slots.map(s => s[3]);   // which of the two meshes each place in the stacking order is
+  shed.heap = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), M.wood, 20); shed.heap.castShadow = true;
+  for (let k = 0; k < 20; k++) put(shed.heap, k, [.05 + (k % 5) * .17 - .3 + (Math.floor(k / 5) % 2) * .08, .085 + Math.floor(k / 5) * .14, .55 + hash(k, 2, 9) * .1], [PI / 2, hash(k, 1, 1) * .5, 0]);
+  shed.heap.count = 0; g.add(shed.heap);
+  shed.timber = new THREE.InstancedMesh(box(.07, 1.9, .07), M.wood, 12); shed.timber.castShadow = true;
+  for (let k = 0; k < 12; k++) put(shed.timber, k, [-W / 2 + .3, .92, -.15 + k * .07], [0, 0, -.17 + hash(k, 3, 3) * .04]);
+  shed.timber.count = 0; g.add(shed.timber);
+  shed.axe = new THREE.Group();   // on the chopping block, until he takes it out
+  part(shed.axe, box(.035, .035, .6), M.wood, [0, 0, 0]); part(shed.axe, box(.12, .14, .03), M.iron, [-.03, -.11, -.22]);
+  shed.axe.position.set(...F.at([.75, .58, .3])); shed.axe.quaternion.copy(qT).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.9, .4, 0)));
+  g.add(shed.axe);
+  shed.info = info(g, [W - .3, .9, .7], F.at([0, .45, back + .32]), 'The log pile', '');
+  shed.key = '';
+}
+function syncShed(now, trip) {
+  if (!shed.pile) return;
+  const w = state?.outside?.wood;
+  let pending = 0;   // logs from the tree he felled that are not on the pile yet
+  if (trip?.fell && (trip.kind === 'fell' || trip.kind === 'stack' || trip.kind === 'home')) {
+    const n = trip.fell.logs || 0;
+    pending = trip.kind === 'stack' ? n * (1 - THREE.MathUtils.clamp((trip.u - .06) / .9, 0, 1)) : trip.kind === 'fell' ? n : 0;
+  }
+  const logs = Math.max(0, pileAt(now) - pending), shown = Math.min(shed.order.length, Math.floor(logs + .0001));
+  const heap = trip?.kind === 'stack' ? Math.min(20, Math.ceil(pending)) : 0, timber = Math.max(0, (w?.timber || 0) - (trip?.kind === 'fell' ? trip.fell?.timber || 0 : 0));
+  const key = `${shown}|${heap}|${timber}`;
+  shed.logs = logs; shed.timberN = timber;
+  if (key === shed.key) return;
+  shed.key = key;
+  let a = 0, b = 0; for (let k = 0; k < shown; k++) shed.order[k] ? b++ : a++;
+  shed.pile[0].count = a; shed.pile[1].count = b; shed.heap.count = heap; shed.timber.count = Math.min(12, timber);
+  const days = logs / ((w?.burn_per_hour || .25) * 24);
+  shed.info.userData.info.sub = logs < 1 ? 'empty: the fire is down to twigs and scraps' :
+    `${Math.floor(logs)} logs, about ${days < 1 ? 'less than a day' : Math.round(days) + (Math.round(days) === 1 ? ' day' : ' days')} of fire; it burns down day and night` +
+    (timber ? ` · ${timber} length${timber === 1 ? '' : 's'} of good timber for the workbench` : '');
+  shadowsDirty = true;
+}
+
+// --- each frame (and the slower things every two seconds) ---------------------------------------
+let lastOutSync = 0, lastTrip = null;
+function outsideFrame(goal, now, t, dt) {
+  const trip = tripNow(now);
+  if (trip?.kind === 'fell') trip.frame = fallenFrame(trip, now);
+  else dropFallen();
+  if (trip?.kind === 'fish') trip.frame = fishFrame(trip, now);
+  if (trip?.kind === 'fell') {   // where he stands: at the tree, then along it as he lops and cuts it up
+    const T = trip.frame?.T;
+    if (T) {
+      const fr = trip.frame, along = trip.u < FELL_AT ? 0 : trip.u < LIMB_END ? .3 + .15 * Math.floor((trip.u - FELL_AT) / (LIMB_END - FELL_AT) * 4) :
+        trip.u < BUCK_END ? Math.max(.15, .88 * fr.left - .12) : .8 / T.h;
+      const wk = treeWork(T, along, trip.u >= BUCK_END ? 1.35 : .95);
+      if (trip.u < FELL_AT) wk.yaw -= PI / 4;   // felling: side-on, the tree at his front left, for a level swing
+      if (trip.u >= BUCK_END) wk.yaw += PI;   // done: turned to the stack
+      if (fr.since > -1 && fr.since < FALL_SEC + 4) {   // stepped back behind it, watching it go
+        const w0 = treeWork(T, 0); wk.p = [w0.p[0] - Math.sin(T.fall) * 1.6, w0.p[1] - Math.cos(T.fall) * 1.6]; wk.yaw = T.fall;
+      }
+      SPOTS.forest.p = wk.p; SPOTS.forest.yaw = wk.yaw; forestVia = T.via;
+    }
+  } else if (goal.place === 'forest') {   // (no record of the tree: by the edge)
+    const T = slotTree(0); if (T) { const wk = treeWork(T, 0); SPOTS.forest.p = wk.p; SPOTS.forest.yaw = wk.yaw; forestVia = T.via; }
+  } else if (trip?.kind === 'stack' || trip?.kind === 'home') forestVia = trip.fell && slotTree(trip.fell.tree)?.via || forestVia;   // (the way back out of the trees)
+  fireWood = outOn() ? .72 + .28 * Math.min(1, pileAt(now) / (state.outside.wood.good || 8)) : 1;
+  if (now - lastOutSync > 2000 || trip?.kind !== lastTrip) {
+    lastOutSync = now; lastTrip = trip?.kind;
+    syncForest(now, trip); syncShed(now, trip); syncNet(trip, now);
+    $('bookbtn').style.display = outOn() ? '' : 'none';
+    if (bookOpen) bookDraw();
+  }
+  chipsTick(dt); ringsTick(t);
+  return trip;
+}
+
+// --- the catch book (📖) -------------------------------------------------------------------------
+let bookOpen = false;
+const FISH_NAMES = { perch: 'Perch', roach: 'Roach', bream: 'Bream', tench: 'Tench', pike: 'Pike', eel: 'Eel', char: 'Char', glassfin: 'Glassfin' };
+function bookDraw() {
+  const o = state?.outside, c = o?.catches; if (!o) return;
+  const first = (state?.identity?.name || 'Rooken').split(' ')[0];
+  const kinds = Object.entries(c?.kinds || {}).sort((a, b) => b[1].count - a[1].count);
+  const day = s => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const recent = (c?.recent || []).slice().sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+  const logs = shed.logs ?? pileAt(Date.now()), days = logs / ((o.wood.burn_per_hour || .25) * 24), timber = shed.timberN ?? o.wood.timber;   // (as the woodshed shows them: logs still out at the forest are not on the pile yet)
+  $('bookBody').innerHTML =
+    `<p class="bk-sum">${c?.evenings || 0} evening${c?.evenings === 1 ? '' : 's'} at the lake · ${c?.total || 0} fish · ${c?.blank || 0} with nothing</p>` +
+    (kinds.length ? `<table>${kinds.map(([k, v]) => `<tr><td>${esc(FISH_NAMES[k] || k)}</td><td>${v.count}</td><td>best ${v.best} cm</td></tr>` +
+      (c.about?.[k] ? `<tr class="bk-about"><td colspan="3">${esc(c.about[k])}</td></tr>` : '')).join('')}</table>` : '<p>Nothing caught yet.</p>') +
+    (recent.length ? `<p class="bk-head">Lately</p><p class="bk-recent">${recent.slice(0, 10).map(f => `${day(f.time)}: ${esc(f.kind)} ${f.cm} cm`).join('<br>')}</p>` : '') +
+    ((o.fish || []).length ? `<p class="bk-head">In the keep-net</p><p>${o.fish.map(f => `a ${esc(f.kind)} (${f.cm} cm)`).join(', ')}, to give away</p>` : '') +
+    `<p class="bk-head">The woodshed</p><p>${logs < 1 ? 'Empty: the fire is down to twigs and scraps.' : `${Math.floor(logs)} logs, about ${days < 1 ? 'less than a day' : Math.round(days) + ' days'} of fire.`}` +
+    `${timber ? ` ${timber} length${timber === 1 ? '' : 's'} of timber for the workbench.` : ''}` +
+    `${(o.wood.felled || []).length ? ` ${o.wood.felled.length} tree${o.wood.felled.length === 1 ? '' : 's'} felled at the forest edge (they grow back).` : ''}</p>`;
+  $('bookTitle').textContent = `${first}'s catch book`;
+}
+$('bookbtn').onclick = () => { bookOpen = !bookOpen; $('bookPanel').classList.toggle('on', bookOpen); $('bookbtn').classList.toggle('on', bookOpen); if (bookOpen) bookDraw(); };
+$('bookClose').onclick = () => $('bookbtn').onclick();
+
+// --- the gate in the west wall, where the road comes to the keep -----------------------------------
+const gate = (() => {   // its leaf: planks on two rails and a brace, hung from the north post, swinging out
+  const g = new THREE.Group(); g.position.set(-17.2, 0, -.8); g.visible = false; scene.add(g);
+  for (let k = 0; k < 5; k++) part(g, box(.05, 1.15, .29), k % 2 ? M.wood : M.woodD, [0, .62, .17 + k * .3], { jitter: .01 });
+  for (const y of [.3, .95]) part(g, box(.07, .09, 1.5), M.woodD, [-.04, y, .78]);
+  part(g, box(.06, .08, 1.2), M.woodD, [-.05, .62, .78], { rot: [Math.atan2(.65, 1.4), 0, 0] });
+  for (const y of [.3, .95]) part(g, box(.08, .04, .2), M.iron, [-.06, y, .08]);
+  return { g, open: 0 };
+})();
+function gateTick(dt) {
+  if (!gate.g.visible) return;
+  const near = Math.hypot(pos.x + 17.2, pos.z) < 2.6 || path.some(p => Math.abs(p.x - GATE_OUT.x) < .01 && path.indexOf(p) < 2);
+  gate.open += ((near ? 1 : 0) - gate.open) * Math.min(1, dt * (near ? 2.5 : 1.2));
+  gate.g.rotation.y = -gate.open * 1.55;
+}
+
+// --- beings that meet him out there --------------------------------------------------------------
+// A being that comes upon him at the forest edge or the lake (appearance.where, brain/outdoors.where_met)
+// is shown there: its whole self moved from its own place by the keep to a little way off from him.
+// Two stay put, as their places are already by him: the barrow's knight at its mound, and the lantern
+// folk on the old road (which runs by the forest edge and above the lake). The warden walks the wall
+// top at the keep: out here, on the ground.
+const MEET_STAY = new Set(['barrow', 'lanternheads']), MEET_LIFT = { warden: -1.15 };
+function meetOffset(b, a) {
+  const anchor = b.anchor; if (!anchor) return null;
+  let tx, tz;
+  if (a.where === 'lake') [tx, tz] = lakeAt(-5.5, 1.5);
+  else {   // across the felled trunk from him, toward its top (where the trees are cleared)
+    const T = slotTree((fellOf(Date.parse(state?.plan?.start || 0))?.tree) ?? 0); if (!T) return null;
+    const dx = Math.sin(T.fall), dz = Math.cos(T.fall), along = T.h * .75, off = -1.6 * T.side;
+    tx = T.x + dx * along + dz * off; tz = T.z + dz * along - dx * off;
+  }
+  return new THREE.Vector3(tx - anchor[0], meshHeight(tx, tz) + .05 + (MEET_LIFT[a.kind] || 0), tz - anchor[2]);
+}
+
 scene.add(buildLand());
 addWeather();
 updateSky(); setInterval(updateSky, 60000); teaseInit();
@@ -3938,7 +4710,8 @@ refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at m
 resize();
 requestAnimationFrame(tick);
 if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);   // (a practice stone for trying the games: docs/dev/games-mock.js)
-window.__keep = { K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
+window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
+  K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back
     if (!creatureMod) creatureMod = await loadCreatures(); const p = { id: 'test-' + seed, seed, t0: Date.now() - ago * 1000 };
@@ -4006,13 +4779,17 @@ async function showBeings() {
   if ((list.length || state?.creatures?.traces?.length) && !creatureMod) creatureMod = await loadCreatures().catch(() => null);   // fetched ahead, while it's still on its way
   if (!creatureMod) return;
   const here = list.filter(a => Date.parse(a.start) <= now && now < Date.parse(a.end));
-  for (const [id, b] of beings) if (!here.some(a => a.id === id)) { b?.remove(); beings.delete(id); }
+  for (const [id, b] of beings) if (!here.some(a => a.id === id && (a.where || '') === (b?.where || ''))) { b?.remove(); beings.delete(id); }   // (gone, or met him out there since)
   // and what arrivals left behind: a crater from something that fell, scorched rings where a craft stood
   const traces = state?.creatures?.traces || [];
   for (const [id, m] of traceMarks) if (!traces.some(tr => tr.id === id)) { m?.remove(); traceMarks.delete(id); }
   for (const tr of traces) if (!traceMarks.has(tr.id) && creatureMod.spawnTrace) traceMarks.set(tr.id, creatureMod.spawnTrace(tr, creatureApi()));
   for (const a of here) if (!beings.has(a.id)) {
     const b = creatureMod.spawn(a.render || a.kind, creatureApi(), { ...a, seeing: state?.creatures?.seeing ?? 0 });   // (it shows what he can see)
+    if (b && (a.where === 'forest' || a.where === 'lake') && !MEET_STAY.has(a.kind)) {   // it came upon him out there (outside the walls)
+      const off = meetOffset(b, a); if (off) b.root.position.copy(off);
+    }
+    if (b) b.where = a.where || '';
     beings.set(a.id, b);
     if (b?.root && now - Date.parse(a.start) < 3 * 60000) setTimeout(() => noticeBeing(b, a, 6), 1200);   // it has just come
   }
