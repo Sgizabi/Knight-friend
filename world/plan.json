@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-06T11:00:28+00:00",
+  "start": "2026-12-06T13:02:43+00:00",
   "mood": "content",
-  "applied_until": "2026-12-06T12:30:23+00:00",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "The timber feels heavier than I thought."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Rabbit looks like it’s scouting for firewood."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Bellows need a tighter grip today."
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Crackling is oddly soothing this grey morning."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "The stone feels steady under my back.",
-    "time": "2026-12-06T12:30:23+00:00"
-  }
+  ]
 }

@@ -35,42 +35,70 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 146,
-    "last_wake": "2026-12-06T11:00:28+00:00",
+    "wakeups": 147,
+    "last_wake": "2026-12-06T13:02:44+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T11:00:28+00:00",
+    "start": "2026-12-06T13:02:43+00:00",
     "mood": "content",
-    "applied_until": "2026-12-06T12:30:23+00:00",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "The timber feels heavier than I thought."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Rabbit looks like it’s scouting for firewood."
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Bellows need a tighter grip today."
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Crackling is oddly soothing this grey morning."
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "The stone feels steady under my back.",
-      "time": "2026-12-06T12:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T13:00:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-06T13:02:44+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "add a sturdy timber brace to the east wall to improve stability and reduce my fear of collapse",
-    "thought": "The fire is humming louder today, like a coworker ready for a new job."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
-    "warmth": 67.1,
-    "inspiration": 88.9,
-    "spirit": 79.4
+    "rest": 94.0,
+    "warmth": 70.6,
+    "inspiration": 76.9,
+    "spirit": 83.5
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +106,7 @@
     "inspiration": 88.3,
     "spirit": 67.5
   },
-  "needs_at": "2026-12-06T13:00:37+00:00",
+  "needs_at": "2026-12-06T13:02:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -176,109 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A simple metal brace to keep a lantern from tipping over on the table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              -0.05,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.05,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.06
-            ],
-            "pos": [
-              -0.05,
-              0.07,
-              0.0
-            ],
-            "rot": [
-              1.5708,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.06
-            ],
-            "pos": [
-              0.05,
-              0.07,
-              0.0
-            ],
-            "rot": [
-              1.5708,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.005,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          }
-        ],
-        "made": "2026-12-02T23:00:36+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A small metal bracket to keep the lantern from tipping.",
@@ -2563,6 +2488,71 @@
           }
         ],
         "made": "2026-12-06T02:39:37+00:00"
+      },
+      {
+        "name": "East Wall Brace",
+        "about": "Simple timber brace made from offcut planks",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              1.0,
+              0.05
+            ],
+            "pos": [
+              -0.55,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              1.0,
+              0.05
+            ],
+            "pos": [
+              0.55,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              1.2,
+              0.1,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.95,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          }
+        ],
+        "made": "2026-12-06T13:00:39+00:00"
       }
     ],
     "buildings": [
@@ -2666,8 +2656,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T12:30:23+00:00",
-    "seen_until": "2026-12-06T02:25:24+00:00"
+    "updated": "2026-12-06T13:02:44+00:00",
+    "seen_until": "2026-12-06T12:55:35+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2940,5 +2930,5 @@
       }
     }
   },
-  "exported": "2026-12-06T13:00:37+00:00"
+  "exported": "2026-12-06T13:02:44+00:00"
 }

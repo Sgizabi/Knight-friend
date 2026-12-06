@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-28T21:01:35+00:00",
-    "activity": "quiet-sketch",
-    "label": "Quiet Sketch",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I sat by the fire and drew a few simple stone shapes on scrap paper. The lines felt oddly satisfying compared to tightening bolts. I realized I was humming the same tune while sketching, so I stopped and counted the beats. I put the sketch on the bookshelf next to the broken window. It looks like a tiny map of the stair steps.",
-    "creations": []
-  },
-  {
     "time": "2026-11-28T23:01:38+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +493,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I fitted the new roof slats into the glasshouse frame and tightened the bolts. The wood fit tighter than I expected, so I added a couple of extra nails. While I was hammering, a mouse darted across the floor and disappeared behind the forge. I counted the stones I set aside earlier; the medium pieces are more useful than the tiny shards. The fire kept its low hiss, but the heat felt a bit stronger after I cleared some ash. I noticed a thin crack in one of the glass panes I hadn’t seen before and marked it for later. The night sky looks heavy, but the keep holds steady.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-06T13:02:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "music",
+    "text": "I tightened the new east‑wall brace again, making sure the mortared joints settled. The wind slipped through a tiny gap, so I brushed the seal with my thumb. A rabbit hopped past the woodshed, ears twitching. The fire kept its steady pop while I worked.",
     "creations": []
   }
 ]

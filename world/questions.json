@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261204",
-      "items": [
-        {
-          "id": "t20261204-0",
-          "text": "Counting stones still feels like coffee time?"
-        },
-        {
-          "id": "t20261204-1",
-          "text": "Did the owl judge your new hinge?"
-        },
-        {
-          "id": "t20261204-2",
-          "text": "Why keep so many glass shards on the wall?"
-        },
-        {
-          "id": "t20261204-3",
-          "text": "Did the ice chip surprise the fire?"
-        },
-        {
-          "id": "t20261204-4",
-          "text": "Is the bathhouse warm enough for a nap?"
-        },
-        {
-          "id": "t20261204-5",
-          "text": "Do you ever miss the sound of a broken stair?"
-        }
-      ]
-    },
-    {
       "date": "20261205",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261205-5",
           "text": "Got any plans for the next courtyard project?"
+        }
+      ]
+    },
+    {
+      "date": "20261206",
+      "items": [
+        {
+          "id": "t20261206-0",
+          "text": "Did the sparrow enjoy the seed you left?"
+        },
+        {
+          "id": "t20261206-1",
+          "text": "Why do you keep counting those extra slabs?"
+        },
+        {
+          "id": "t20261206-2",
+          "text": "Is the east wall feeling sturdier now?"
+        },
+        {
+          "id": "t20261206-3",
+          "text": "Did the cat judge your sketching skills?"
+        },
+        {
+          "id": "t20261206-4",
+          "text": "How's the bathhouse after the final verification?"
+        },
+        {
+          "id": "t20261206-5",
+          "text": "Do you ever miss the sound of rain on the roof?"
         }
       ]
     }

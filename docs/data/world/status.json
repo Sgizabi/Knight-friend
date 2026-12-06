@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-06T13:00:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-06T13:02:44+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "add a sturdy timber brace to the east wall to improve stability and reduce my fear of collapse",
-  "thought": "The fire is humming louder today, like a coworker ready for a new job."
+  "note": "",
+  "thought": ""
 }
