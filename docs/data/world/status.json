@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-06T17:30:25+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "question",
-  "note": "I step out of the forge, wipe my hands, and ask him why he wants a bout.",
-  "thought": "A fresh blade to test, but I’ll ask first"
+  "since": "2026-12-06T17:31:45+00:00",
+  "place": "bout",
+  "action": "spar",
+  "emote": "exclaim",
+  "note": "I step forward, hand him my blunt sword, and invite him to test.",
+  "thought": "He wants a practice bout, why not?"
 }

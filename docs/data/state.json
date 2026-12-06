@@ -88,12 +88,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-06T17:30:25+00:00",
-    "place": "roadside",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step out of the forge, wipe my hands, and ask him why he wants a bout.",
-    "thought": "A fresh blade to test, but I’ll ask first"
+    "since": "2026-12-06T17:31:45+00:00",
+    "place": "bout",
+    "action": "spar",
+    "emote": "exclaim",
+    "note": "I step forward, hand him my blunt sword, and invite him to test.",
+    "thought": "He wants a practice bout, why not?"
   },
   "needs": {
     "rest": 77.1,
@@ -107,7 +107,7 @@
     "inspiration": 75.4,
     "spirit": 80.8
   },
-  "needs_at": "2026-12-06T17:30:25+00:00",
+  "needs_at": "2026-12-06T17:31:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2985,8 +2985,8 @@
           "skill": 0.47
         },
         "chose": {
-          "choice": "speak",
-          "at": "2026-12-06T17:30:25+00:00"
+          "choice": "spar",
+          "at": "2026-12-06T17:31:45+00:00"
         },
         "where": "keep",
         "render": "knight",
@@ -3024,5 +3024,5 @@
       }
     }
   },
-  "exported": "2026-12-06T17:30:28+00:00"
+  "exported": "2026-12-06T17:31:45+00:00"
 }
