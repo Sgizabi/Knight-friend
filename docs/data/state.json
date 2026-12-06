@@ -87,11 +87,16 @@
           "Dream of a sturdier roof"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-06T15:30:24+00:00",
+    "live_thought": {
+      "text": "The woodshed smells of damp pine, a quiet place to think.",
+      "time": "2026-12-06T15:30:24+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T15:01:42+00:00",
+    "since": "2026-12-06T15:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.4,
+    "warmth": 79.9,
+    "inspiration": 64.9,
+    "spirit": 83.3
+  },
+  "needs_prev": {
     "rest": 85.1,
     "warmth": 79.1,
     "inspiration": 64.9,
     "spirit": 84.2
   },
-  "needs_prev": {
-    "rest": 90.8,
-    "warmth": 75.8,
-    "inspiration": 76.9,
-    "spirit": 81.1
-  },
-  "needs_at": "2026-12-06T15:01:43+00:00",
+  "needs_at": "2026-12-06T15:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +173,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2717,7 +2722,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T15:01:42+00:00",
+    "updated": "2026-12-06T15:30:24+00:00",
     "seen_until": "2026-12-06T14:55:32+00:00"
   },
   "gifts": [],
@@ -2956,7 +2961,40 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "knight-202612061726",
+        "kind": "knight",
+        "start": "2026-12-06T17:26:00+00:00",
+        "end": "2026-12-06T18:14:00+00:00",
+        "variant": {
+          "size": 0.97,
+          "hue": -0.024,
+          "mark": "",
+          "age": ""
+        },
+        "person": {
+          "id": "knight-2026-12-06-755",
+          "kind": "knight",
+          "name": "Sir Wystan of Harrowmere",
+          "they": "he",
+          "age": "",
+          "manner": "boastful",
+          "arms": {
+            "field": "blue",
+            "div": "bend",
+            "second": "gold",
+            "charge": "lozenge",
+            "on": "purple"
+          },
+          "horse": "grey",
+          "skill": 0.47
+        },
+        "render": "knight",
+        "nature": "courteous",
+        "times": 0
+      }
+    ],
     "seeing": 1,
     "traces": []
   },
@@ -2987,5 +3025,5 @@
       }
     }
   },
-  "exported": "2026-12-06T15:01:43+00:00"
+  "exported": "2026-12-06T15:30:25+00:00"
 }
