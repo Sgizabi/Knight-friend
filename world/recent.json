@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-29T13:01:37+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I fitted the new Lantern Guard onto the table. The clamp holds firm, no wobble. The metal clicks sounded louder than the rain. I set it down and noted the fit.",
-    "creations": []
-  },
-  {
     "time": "2026-11-29T15:01:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I sorted the stones by size again, this time separating the flat ones from the jagged bits. The fire kept its steady pop while I worked. A moth fluttered near the window and landed on a slab before taking off. I noted the pile is enough for the next patch, but the corner still needs a tighter fit.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-06T21:01:37+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "music",
+    "text": "I nailed the Mini Shelf to the broken bookshelf today. The wood was warped, so I sanded a side before the nails went in. A jay perched on the sill and stared while I worked. The shelf holds a few glass shards now; they clink when I move it.",
     "creations": []
   }
 ]

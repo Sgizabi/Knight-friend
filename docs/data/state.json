@@ -35,34 +35,32 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 150,
-    "last_wake": "2026-12-06T19:01:34+00:00",
+    "wakeups": 151,
+    "last_wake": "2026-12-06T21:01:37+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T19:01:34+00:00",
+    "start": "2026-12-06T21:01:37+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "These stones feel heavier than yesterday",
-          "Hope the mortar sets before rain"
+          "These nails bite more than I expected"
         ]
       },
       {
         "place": "forge",
         "action": "stand",
         "minutes": 20,
-        "emote": "question",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Should I sharpen the hammer?",
-          "The bellows sighs like a tired coworker"
+          "Better check the bellows pressure"
         ]
       },
       {
@@ -72,31 +70,35 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Seedlings look greener today",
-          "Maybe I can add another support"
+          "Seedlings look greener under the overcast"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Warmth feels like a coworker taking a coffee break"
         ]
       }
-    ],
-    "applied_until": "2026-12-06T20:30:25+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stones warm, crows keep watch.",
-      "time": "2026-12-06T20:30:25+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T21:00:31+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-06T21:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "start",
-    "thought": "The fire is humming, the stones feel steady, I have ideas for a new little shelf."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 68.3,
-    "warmth": 82.4,
-    "inspiration": 86.2,
-    "spirit": 78.4
+    "rest": 62.3,
+    "warmth": 84.2,
+    "inspiration": 74.2,
+    "spirit": 82.7
   },
   "needs_prev": {
     "rest": 67.3,
@@ -104,7 +106,7 @@
     "inspiration": 86.2,
     "spirit": 79.1
   },
-  "needs_at": "2026-12-06T21:00:31+00:00",
+  "needs_at": "2026-12-06T21:01:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -202,146 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A simple metal bracket to keep lanterns from swinging",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.15,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.1,
-              0.02
-            ],
-            "pos": [
-              -0.07,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.1,
-              0.02
-            ],
-            "pos": [
-              0.07,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.12
-            ],
-            "pos": [
-              -0.07,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.12
-            ],
-            "pos": [
-              0.07,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.01,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.66,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "torus",
-            "size": [
-              0.015,
-              0.005
-            ],
-            "pos": [
-              0.0,
-              0.68,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          }
-        ],
-        "made": "2026-12-03T13:30:36+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A small metal bracket to keep lanterns from swinging",
@@ -2608,6 +2470,109 @@
           }
         ],
         "made": "2026-12-06T15:00:38+00:00"
+      },
+      {
+        "name": "Mini Shelf",
+        "about": "A small wooden shelf for the broken bookshelf, built from scraps.",
+        "placement": "shelf",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0522d"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.6,
+              0.2
+            ],
+            "pos": [
+              -0.19,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0522d"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.6,
+              0.2
+            ],
+            "pos": [
+              0.19,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0522d"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              -0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b4513"
+          }
+        ],
+        "made": "2026-12-06T21:00:35+00:00"
       }
     ],
     "buildings": [
@@ -2711,8 +2676,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T20:30:25+00:00",
-    "seen_until": "2026-12-06T18:55:30+00:00"
+    "updated": "2026-12-06T21:01:37+00:00",
+    "seen_until": "2026-12-06T20:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2971,5 +2936,5 @@
       }
     }
   },
-  "exported": "2026-12-06T21:00:31+00:00"
+  "exported": "2026-12-06T21:01:38+00:00"
 }
