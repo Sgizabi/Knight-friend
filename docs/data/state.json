@@ -36,13 +36,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 146,
-    "last_wake": "2026-12-06T02:40:40+00:00",
-    "nights_slept_through": 64
+    "last_wake": "2026-12-06T05:00:27+00:00",
+    "nights_slept_through": 65
   },
   "plan": {
-    "start": "2026-12-06T05:00:27+00:00",
+    "start": "2026-12-06T07:00:24+00:00",
     "mood": "content",
-    "applied_until": "2026-12-06T05:00:27+00:00",
+    "applied_until": "2026-12-06T07:00:24+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -55,7 +55,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T05:00:28+00:00",
+    "since": "2026-12-06T07:00:24+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -63,18 +63,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 82.5,
+    "warmth": 85.1,
+    "inspiration": 77.4,
+    "spirit": 72.5
+  },
+  "needs_prev": {
     "rest": 40.5,
     "warmth": 91.1,
     "inspiration": 71.2,
     "spirit": 74.8
   },
-  "needs_prev": {
-    "rest": 39.3,
-    "warmth": 90.8,
-    "inspiration": 71.2,
-    "spirit": 75.4
-  },
-  "needs_at": "2026-12-06T05:00:28+00:00",
+  "needs_at": "2026-12-06T07:00:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -130,7 +130,18 @@
     "hearth_warmth": 1.4,
     "saturate_above": 60.0,
     "saturate_min": 0.25,
-    "window_inspiration": 1.2
+    "window_inspiration": 1.2,
+    "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
+      "lake": {
+        "rest": 0.05,
+        "warmth": -0.11,
+        "spirit": 0.03
+      }
+    }
   },
   "keep": {
     "repairs": {
@@ -2651,7 +2662,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T05:00:27+00:00",
+    "updated": "2026-12-06T07:00:24+00:00",
     "seen_until": "2026-12-06T02:25:24+00:00"
   },
   "gifts": [],
@@ -2725,6 +2736,12 @@
         "end": "2026-12-07T12:14:20+00:00",
         "kind": "cloudy",
         "intensity": 0.41
+      },
+      {
+        "start": "2026-12-07T12:14:20+00:00",
+        "end": "2026-12-07T16:48:39+00:00",
+        "kind": "cloudy",
+        "intensity": 0.92
       }
     ],
     "effects": {
@@ -2795,19 +2812,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-06T05:00:00+00:00",
-      "end": "2026-12-06T06:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
-      "start": "2026-12-06T06:00:00+00:00",
-      "end": "2026-12-06T07:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-06T07:00:00+00:00",
       "end": "2026-12-06T08:00:00+00:00",
       "kinds": [
@@ -2861,6 +2865,31 @@
         "herd",
         "flock"
       ]
+    },
+    {
+      "start": "2026-12-06T13:00:00+00:00",
+      "end": "2026-12-06T14:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock"
+      ]
+    },
+    {
+      "start": "2026-12-06T14:00:00+00:00",
+      "end": "2026-12-06T15:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2868,5 +2897,32 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-06T05:00:28+00:00"
+  "outside": {
+    "wood": {
+      "logs": 30.0,
+      "at": "2026-12-06T07:00:24+00:00",
+      "burn_per_hour": 0.33,
+      "most": 60,
+      "good": 8,
+      "timber": 0,
+      "fire": {
+        "empty": 0.85,
+        "full": 1.15,
+        "most": 1.15
+      },
+      "felled": []
+    },
+    "fish": [],
+    "catches": {
+      "evenings": 0,
+      "blank": 0,
+      "total": 0,
+      "kinds": {},
+      "recent": [],
+      "about": {
+        "glassfin": "a small fish as clear as glass: you can see its heart beating"
+      }
+    }
+  },
+  "exported": "2026-12-06T07:00:24+00:00"
 }
