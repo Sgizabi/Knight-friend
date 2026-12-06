@@ -297,7 +297,7 @@ function info(group, size, pos, title, sub) {
 // The keep (rebuilt whenever the knight repairs something or makes something new)
 // =====================================================================================
 const WALL_H = .45;
-const OUTDOORS_OPEN = false;   // outside the walls (with outdoors.OPEN in brain/outdoors.py): the west gate, felling and fishing, the log pile, the catch book
+const OUTDOORS_OPEN = true;   // outside the walls (with outdoors.OPEN in brain/outdoors.py): the west gate, felling and fishing, the log pile, the catch book
 const outOn = () => (OUTDOORS_OPEN || params.has('outdoors')) && !!state?.outside;
 const GAMES_OPEN = true;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.38, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.9;   // the game stone (south wall) and his seat
@@ -2184,6 +2184,16 @@ function blocked(from, to) {    // how far along from→to the first solid thing
   const hit = sight.intersectObjects(solids, false)[0];
   return hit ? hit.distance : null;
 }
+function trunkInWay(a, b) {   // out on the land: a tree trunk between him and the camera (the forest isn't in `solids`)
+  if (!far(a)) return false;
+  const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1;
+  for (const [x, z, sz] of landTrees) {
+    if (Math.abs(x - a.x) > 5 || Math.abs(z - a.z) > 5) continue;
+    const u = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2));
+    if (Math.hypot(a.x + dx * u - x, a.z + dz * u - z) < .2 * sz + .25) return true;
+  }
+  return false;
+}
 function goodView() {
   K.J.hips.getWorldPosition(hipsWorld);
   const b = camBounds(hipsWorld.x, hipsWorld.z), eye = hipsWorld.clone(); eye.y += .4;
@@ -2198,7 +2208,7 @@ function goodView() {
     for (const turn of [.55, -.55, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, PI]) {
       const a = yaw + turn, off = new THREE.Vector3(Math.sin(a) * dist, .95, Math.cos(a) * dist);
       const at = hipsWorld.clone().add(off);
-      if (inside(b, at.x, at.z) && blocked(eye, at) === null) return off;
+      if (inside(b, at.x, at.z) && blocked(eye, at) === null && !trunkInWay(eye, at)) return off;
     }
   }
   return new THREE.Vector3(0, 1.6, 2.5);

@@ -35,7 +35,7 @@ from pathlib import Path
 
 import weather
 
-OPEN = False
+OPEN = True
 
 
 def is_open():
