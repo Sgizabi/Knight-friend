@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-06T17:30:23+00:00",
+    "applied_until": "2026-12-06T18:00:30+00:00",
     "live_thought": {
-      "text": "A brief spar, a polite rider.",
-      "time": "2026-12-06T17:31:50+00:00"
+      "text": "Glass panes frame the gray sky, the stones feel steady under my boots.",
+      "time": "2026-12-06T18:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T17:31:51+00:00",
+    "since": "2026-12-06T18:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 69.9,
+    "warmth": 76.2,
+    "inspiration": 78.5,
+    "spirit": 83.2
+  },
+  "needs_prev": {
     "rest": 71.1,
     "warmth": 75.6,
     "inspiration": 77.6,
     "spirit": 84.0
   },
-  "needs_prev": {
-    "rest": 79.1,
-    "warmth": 76.3,
-    "inspiration": 75.4,
-    "spirit": 80.8
-  },
-  "needs_at": "2026-12-06T17:31:51+00:00",
+  "needs_at": "2026-12-06T18:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2718,7 +2718,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T17:31:50+00:00",
+    "updated": "2026-12-06T18:00:30+00:00",
     "seen_until": "2026-12-06T16:55:32+00:00"
   },
   "gifts": [],
@@ -2868,15 +2868,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-06T17:00:00+00:00",
-      "end": "2026-12-06T18:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-06T18:00:00+00:00",
       "end": "2026-12-06T19:00:00+00:00",
       "kinds": [
@@ -2953,6 +2944,17 @@
         "owl",
         "fox",
         "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-07T01:00:00+00:00",
+      "end": "2026-12-07T02:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "owl",
+        "cat",
+        "herd"
       ]
     }
   ],
@@ -3033,5 +3035,5 @@
       }
     }
   },
-  "exported": "2026-12-06T17:31:51+00:00"
+  "exported": "2026-12-06T18:00:30+00:00"
 }
