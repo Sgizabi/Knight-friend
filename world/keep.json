@@ -8343,6 +8343,109 @@
         }
       ],
       "made": "2026-12-06T01:00:33+00:00"
+    },
+    {
+      "name": "Glasshouse Roof Reinforcement",
+      "about": "A set of wooden slats to brace the broken glasshouse roof",
+      "placement": "wall",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            -0.4,
+            0.6,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            -0.2,
+            0.6,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            0.2,
+            0.6,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            0.4,
+            0.6,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        }
+      ],
+      "made": "2026-12-06T02:30:28+00:00"
     }
   ],
   "buildings": [

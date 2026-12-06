@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-06T02:30:25+00:00",
-    "place": "workbench",
-    "action": "work",
+    "since": "2026-12-06T02:33:28+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "strengthen the glasshouse to protect seedlings and boost inspiration",
-    "thought": "The fire is humming, the wind whistles through the roof gap, and the east wall brace is holding steady. I could tighten the seals or start a new piece for the g"
+    "note": "count and record stone sizes for future repairs",
+    "thought": "The roof still leaks a bit, but the fire is steady. I could use the quiet to note the stones before they shift again."
   },
   "needs": {
-    "rest": 55.7,
-    "warmth": 85.8,
-    "inspiration": 75.9,
-    "spirit": 65.2
+    "rest": 49.7,
+    "warmth": 87.3,
+    "inspiration": 63.9,
+    "spirit": 72.2
   },
   "needs_prev": {
     "rest": 56.1,
@@ -111,7 +111,7 @@
     "inspiration": 75.8,
     "spirit": 65.5
   },
-  "needs_at": "2026-12-06T02:30:25+00:00",
+  "needs_at": "2026-12-06T02:33:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -198,90 +198,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A simple bracket to keep a lantern from rolling off the table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.04
-            ],
-            "pos": [
-              -0.045,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.04
-            ],
-            "pos": [
-              0.045,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.06,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.025
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-02T15:00:40+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A small metal brace to keep a lantern from tipping",
@@ -2509,6 +2425,109 @@
           }
         ],
         "made": "2026-12-06T01:00:33+00:00"
+      },
+      {
+        "name": "Glasshouse Roof Reinforcement",
+        "about": "A set of wooden slats to brace the broken glasshouse roof",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              -0.4,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              -0.2,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              0.2,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              0.4,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          }
+        ],
+        "made": "2026-12-06T02:30:28+00:00"
       }
     ],
     "buildings": [
@@ -2823,5 +2842,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-06T02:30:25+00:00"
+  "exported": "2026-12-06T02:33:28+00:00"
 }
