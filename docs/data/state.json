@@ -73,11 +73,16 @@
           "Evening chill is stubborn."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-06T23:30:24+00:00",
+    "live_thought": {
+      "text": "Hot iron, crows watching, stone steady",
+      "time": "2026-12-06T23:30:24+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T23:02:41+00:00",
+    "since": "2026-12-06T23:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +90,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 54.6,
+    "warmth": 88.3,
+    "inspiration": 65.7,
+    "spirit": 82.8
+  },
+  "needs_prev": {
     "rest": 56.2,
     "warmth": 88.5,
     "inspiration": 64.2,
     "spirit": 83.6
   },
-  "needs_prev": {
-    "rest": 61.0,
-    "warmth": 86.8,
-    "inspiration": 76.2,
-    "spirit": 80.3
-  },
-  "needs_at": "2026-12-06T23:02:41+00:00",
+  "needs_at": "2026-12-06T23:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -154,14 +159,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2647,7 +2652,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T23:02:41+00:00",
+    "updated": "2026-12-06T23:30:24+00:00",
     "seen_until": "2026-12-06T22:55:30+00:00"
   },
   "gifts": [],
@@ -2901,5 +2906,5 @@
       }
     }
   },
-  "exported": "2026-12-06T23:02:41+00:00"
+  "exported": "2026-12-06T23:30:24+00:00"
 }
