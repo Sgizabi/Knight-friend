@@ -4394,9 +4394,9 @@ const SWINGS = {
   fell: [{ B: [-.25, 1.3, .15], d: [-.35, .55, -.75], r: .3, torso: [.1, -.6], hips: .88, kn: .2 },
          { B: [-.12, 1.08, .3], d: [-.75, .12, .45], r: .22, torso: [.18, -.1], hips: .86, kn: .25 },
          { B: [.05, .9, .3], d: [.62, -.62, .49], r: .12, torso: [.25, .5], hips: .84, kn: .32 }],
-  // the trunk on the ground in front of him: straight over his head and down into it
-  buck: [{ B: [-.05, 1.55, .15], d: [0, .45, -.9], r: .3, torso: [-.08, -.12], hips: .92, kn: .08 },
-         { B: [-.02, 1.35, .28], d: [0, .75, .65], r: .22, torso: [.2, -.05], hips: .88, kn: .15 },
+  // the trunk on the ground in front of him: up over his right shoulder (clear of his head) and down into it
+  buck: [{ B: [-.2, 1.72, .22], d: [-.22, .5, -.85], r: .3, torso: [-.08, -.15], hips: .92, kn: .08 },
+         { B: [-.2, 1.5, .38], d: [-.25, .82, .5], r: .22, torso: [.2, -.06], hips: .88, kn: .15 },
          { B: [0, .8, .3], d: [0, -.633, .774], r: .12, torso: [.5, 0], hips: .8, kn: .4 }],
 };
 const _sq = new THREE.Quaternion(), _sq2 = new THREE.Quaternion();
@@ -4447,12 +4447,13 @@ function outsidePoseFor(pose, gear, goal, trip, spot, t, moving) {
     }
     const kind = trip.u < FELL_AT ? 'fell' : 'buck', c = chopAt(t, kind);
     gear.axe = 'hands'; gear.swing = c; gear.strike = lastChopPh < .64 && c.ph >= .64; lastChopPh = c.ph;
-    // where his hands go: on the handle (the wrist a little back from the grip, toward his shoulder)
-    const at = (frac, sx) => { const g = c.B.clone().addScaledVector(c.d, frac), sh = new THREE.Vector3(sx, 1.3, 0); return g.addScaledVector(sh.sub(g).normalize(), .07).toArray(); };
+    // where his hands go: on the handle (afterIk then moves each wrist so the grip in his fist lands there)
+    const at = frac => c.B.clone().addScaledVector(c.d, frac).toArray();
+    c.grips = { L: at(.05), R: at(c.r) };
     const legs = kind === 'fell' ? { thL: [-.12, 0, .16], thR: [.18, 0, -.16] } : { thL: [-.2, 0, .1], thR: [-.05, 0, -.1] };
     return { hipsY: c.hips, grip: 1.35, joints: { torso: [c.torso[0], c.torso[1], 0], head: [.25 + c.torso[0] * .4, -c.torso[1] * .5 + (kind === 'fell' ? .55 : 0), 0],
              ...legs, knL: [c.kn, 0, 0], knR: [c.kn * .8, 0, 0], anL: [-c.kn * .4, 0, 0], anR: [-c.kn * .3, 0, 0] },
-             ik: { L: at(.05, .22), R: at(c.r, -.22) }, poles: { L: [1, -.6, -.2], R: [-1, -.6, -.2] }, ikRate: 40, jointRate: 24 };   // (arms and body together: a stroke is quick)
+             ik: { ...c.grips }, fullIk: true, poles: { L: [1, -.6, -.2], R: [-1, -.6, -.2] }, ikRate: 40, jointRate: 24 };   // (arms and body together: a stroke is quick)
   }
   if (trip.kind === 'stack' && goal.place === 'woodshed' && trip.u < .97) {   // carrying the logs he brought, one by one, onto the pile
     const ph = (t % 3.6) / 3.6, up = ph < .3 ? 0 : ph < .55 ? (ph - .3) / .25 : ph < .8 ? 1 : 1 - (ph - .8) / .2;
@@ -4492,6 +4493,12 @@ function outsideAfterIk(pose, k, t, trip) {
   if (GEAR.axe.visible) {
     GEAR.axe.position.copy(g.swing.B).addScaledVector(g.swing.d, -.04);   // (both hands on it: where the swing puts the handle)
     GEAR.axe.quaternion.setFromUnitVectors(UP, g.swing.d);
+    K.root.updateMatrixWorld(true);
+    for (const side of ['L', 'R']) {   // the wrist where the grip in his fist (a hand's length on) closes on the handle, not the wrist itself
+      const arm = K.arms[side], wr = K.root.worldToLocal(arm.hand.getWorldPosition(_ow)).clone(), gr = K.root.worldToLocal(arm.hand.localToWorld(_ow.set(0, -.07, 0)));
+      const [qa, qb] = reach(arm, new THREE.Vector3(...g.swing.grips[side]).sub(gr.sub(wr)), K, side === 'L' ? [1, -.6, -.2] : [-1, -.6, -.2]);
+      K.J['sh' + side].quaternion.slerp(qa, k); K.J['el' + side].quaternion.slerp(qb, k);
+    }
     if (g.strike) { GEAR.axe.updateMatrixWorld(true); chipBurst(GEAR.axe.localToWorld(_ow.set(0, .74, .14)), trip?.u < FELL_AT ? 6 : 4); }
   }
   GEAR.rod.visible = g.rod === 'hands';
