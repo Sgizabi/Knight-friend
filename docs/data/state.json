@@ -42,7 +42,7 @@
   "plan": {
     "start": "2026-12-06T11:00:28+00:00",
     "mood": "content",
-    "applied_until": "2026-12-06T12:00:31+00:00",
+    "applied_until": "2026-12-06T12:30:23+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -53,13 +53,13 @@
       }
     ],
     "live_thought": {
-      "text": "Stone cold, but the fire's warmth holds.",
-      "time": "2026-12-06T12:00:31+00:00"
+      "text": "The stone feels steady under my back.",
+      "time": "2026-12-06T12:30:23+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T12:00:32+00:00",
+    "since": "2026-12-06T12:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -68,17 +68,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 68.6,
+    "inspiration": 88.3,
+    "spirit": 67.5
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 70.1,
     "inspiration": 87.6,
     "spirit": 67.9
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 73.1,
-    "inspiration": 86.1,
-    "spirit": 68.7
-  },
-  "needs_at": "2026-12-06T12:00:32+00:00",
+  "needs_at": "2026-12-06T12:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2666,7 +2666,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T12:00:31+00:00",
+    "updated": "2026-12-06T12:30:23+00:00",
     "seen_until": "2026-12-06T02:25:24+00:00"
   },
   "gifts": [],
@@ -2681,12 +2681,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-05T01:28:12+00:00",
-        "end": "2026-12-05T10:01:42+00:00",
-        "kind": "cloudy",
-        "intensity": 0.74
-      },
       {
         "start": "2026-12-05T10:01:42+00:00",
         "end": "2026-12-05T14:16:44+00:00",
@@ -2945,5 +2939,5 @@
       }
     }
   },
-  "exported": "2026-12-06T12:00:32+00:00"
+  "exported": "2026-12-06T12:30:24+00:00"
 }
