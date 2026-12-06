@@ -58,12 +58,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-06T12:30:24+00:00",
+    "awake": true,
+    "since": "2026-12-06T13:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -74,11 +74,11 @@
   },
   "needs_prev": {
     "rest": 100.0,
-    "warmth": 70.1,
-    "inspiration": 87.6,
-    "spirit": 67.9
+    "warmth": 68.6,
+    "inspiration": 88.3,
+    "spirit": 67.5
   },
-  "needs_at": "2026-12-06T12:30:24+00:00",
+  "needs_at": "2026-12-06T13:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2816,17 +2816,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-06T12:00:00+00:00",
-      "end": "2026-12-06T13:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "deer",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2026-12-06T13:00:00+00:00",
       "end": "2026-12-06T14:00:00+00:00",
       "kinds": [
@@ -2905,6 +2894,18 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-06T20:00:00+00:00",
+      "end": "2026-12-06T21:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2939,5 +2940,5 @@
       }
     }
   },
-  "exported": "2026-12-06T12:30:24+00:00"
+  "exported": "2026-12-06T13:00:34+00:00"
 }
