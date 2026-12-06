@@ -82,18 +82,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-06T01:00:25+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-06T01:00:30+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "strengthen the wall before the roof gap widens",
+    "thought": "The fire's crackle feels like a coworker nudging me to finish the east wall work."
   },
   "needs": {
-    "rest": 64.6,
-    "warmth": 88.0,
+    "rest": 65.7,
+    "warmth": 88.4,
     "inspiration": 87.0,
-    "spirit": 58.2
+    "spirit": 58.1
   },
   "needs_prev": {
     "rest": 64.6,
@@ -101,7 +101,7 @@
     "inspiration": 87.0,
     "spirit": 58.2
   },
-  "needs_at": "2026-12-06T01:00:25+00:00",
+  "needs_at": "2026-12-06T01:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2832,5 +2832,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-06T01:00:25+00:00"
+  "exported": "2026-12-06T01:00:30+00:00"
 }
