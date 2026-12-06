@@ -204,7 +204,7 @@ assert not any(creatures._appearance("jester", _t0.date(), _t0, _rj, _jh)["natur
 _jx = next(x for x in _jv if x["nature"] == "hostile")
 assert creatures.counts_as_danger(_jx) and not any(creatures.counts_as_danger(x) for x in _jv if x["nature"] != "hostile")
 assert not creatures.hostile_allowed({"appearances": [_jx]}, _parse_t := creatures._parse(_jx["start"]) + _dt.timedelta(days=1))
-assert "jester" not in creatures.RELEASED                                  # preview only until the keeper releases him
+assert "jester" in creatures.RELEASED                                      # released by the keeper 2026-12-06
 assert creatures.stance("jester", "stranger", {}, _rj) == "avoid"         # the one thing he doesn't joke about
 assert all(creatures.stance("jester", _k, {}, _rj) not in ("chase off", "team up", "rival", "squabble")
            for _k in creatures.KINDS for _i in range(3))

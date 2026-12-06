@@ -194,7 +194,8 @@ RELEASED = {"fog", "axolotl", "bellcrab", "glassbeak", "ashwolves", "dragon", "l
             "tidekin1", "tidekin2", "tidekin3", "tidekin4",                                         # the peoples: the Tidekin
             "burrow1", "burrow2", "burrow3", "burrow4",                                             #   the Burrowfolk
             "kite1", "kite2", "kite3", "kite4",                                                     #   the Kitemakers
-            "traveller", "pedlar", "knight"}                                                         # people on the road
+            "traveller", "pedlar", "knight",                                                         # people on the road
+            "jester"}                                                                                # the showpiece (keeper released him 2026-12-06)
 
 
 def nature_of(a):
