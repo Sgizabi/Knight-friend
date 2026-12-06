@@ -2965,8 +2965,8 @@
           "mark": "",
           "age": ""
         },
-        "caption": "You talk a little; Sir Wystan answers politely, no more. Sir Wystan tilts his head and smiles beneath the helm, lifting it to reveal a calm face. He places the round steel against the low stone wall by the road. Sir Wystan says: \"My arm has",
-        "caption_at": "2026-12-06T17:30:28+00:00",
+        "caption": "You win the bout: a clean touch they can't argue with. Sir Wystan laughs, taps the flat of his own sword to the grass, and bows in a genuflexion. Sir Wystan says: \"Well struck, friend. Your arm is steady. I shall ride on now.\" They laugh an",
+        "caption_at": "2026-12-06T17:31:48+00:00",
         "person": {
           "id": "knight-2026-12-06-755",
           "kind": "knight",
@@ -2983,6 +2983,10 @@
           },
           "horse": "grey",
           "skill": 0.47
+        },
+        "bout": {
+          "result": "good",
+          "at": "2026-12-06T17:31:48+00:00"
         },
         "chose": {
           "choice": "spar",
@@ -3024,5 +3028,5 @@
       }
     }
   },
-  "exported": "2026-12-06T17:31:45+00:00"
+  "exported": "2026-12-06T17:31:48+00:00"
 }
