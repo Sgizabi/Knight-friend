@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-06T15:00:30+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-06T15:00:34+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "tighten the joints and check the seal",
+  "thought": "The fire's steady pop feels like a coworker reminding me there's still work to do"
 }
