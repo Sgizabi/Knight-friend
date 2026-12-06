@@ -23,6 +23,11 @@ import people
 
 FLOOR = 25                  # a being can push a need no lower than this
 INJURIES_MOST = 2           # injuries at once
+# Out at the forest edge or the lake (outdoors.py): nothing to fall back on, so it goes worse for him
+OUT_BAD = .1                # added to the chance it goes badly
+OUT_DRIVE = .75             # driving it off works this much as well (no gate to slam, no fire to wave)
+OUT_HURT_DANGER = 1         # lesser beings can hurt him too out there (at the keep: danger 2 and up)
+OUT_DROP = .5               # a bad turn that doesn't hurt him: getting away, he may leave the day's work behind
 SEVERITY_MOST = 3           # their total severity
 DAMAGE_PER_WEEK = 1         # damaging visits in seven days (and so never more than one building at a time)
 LOSSES_PER_WEEK = 1         # things taken in seven days
@@ -614,6 +619,11 @@ def resolve(a, choice, how, ctx, rng=None):
     if helpers:                                    # visitors outside the walls, helping drive it off
         good += HELP_GOOD * helpers
         bad *= 1 - HELP_BAD * helpers
+    away = ctx.get("where") in ("forest", "lake")   # out there: no walls, gate or fire to fall back on
+    if away:
+        bad += OUT_BAD
+        if choice == "drive_off":
+            good *= OUT_DRIVE
     needs = ctx["needs"]
     if a.get("stance") in DISTRACTED:              # he can use their squabble
         good += .12
@@ -638,7 +648,7 @@ def resolve(a, choice, how, ctx, rng=None):
            "used": used[0] if used else None, "used_why": used[2] if used else "",
            "sky": ctx.get("sky", ""), "strength": round(strength, 2),
            "injury": None, "damage": None, "loss": None, "gift": None, "returned": None, "regard": 0,
-           "tell": None, "turned_back": False}
+           "tell": None, "turned_back": False, "dropped": None}
     n = people.short(a.get("person")) if is_person(a) else ""   # (a person is spoken of by name)
     said = (PEOPLE_SAYS[(choice, result)].format(n=n) if n else WEAKNESS_SAYS if weak and result == "good" else SAYS[(choice, result)])
     react = beings.REACTS.get(kind, ("", ""))[0 if result == "good" else 1]
@@ -678,11 +688,11 @@ def resolve(a, choice, how, ctx, rng=None):
         danger = c.get("danger", 0)
         out["effects"] = {"spirit": -8, "rest": -3} if danger else {"spirit": -4}
         week = ctx.get("week", [])
-        away = ctx.get("where") in ("forest", "lake")     # out there, far from the walls: it can't harm the keep or take
+        # out there, far from the walls: it can't harm the keep or take what's in it; only him
         can_damage = not away and sum(1 for e in week if e.get("damage")) < DAMAGE_PER_WEEK   # what's in it; only him
         can_take = not away and sum(1 for e in week if e.get("loss")) < LOSSES_PER_WEEK
         body = ctx["body"]
-        can_hurt = danger >= 2 and len(body["injuries"]) < INJURIES_MOST and severity(body) < SEVERITY_MOST
+        can_hurt = danger >= (OUT_HURT_DANGER if away else 2) and len(body["injuries"]) < INJURIES_MOST and severity(body) < SEVERITY_MOST
         harms = []
         if can_hurt and c.get("hurts") and choice not in ("hide", "prepare") and                 (choice in ("drive_off", "approach") or nature == "hostile"):
             harms.append("injury")
@@ -708,6 +718,10 @@ def resolve(a, choice, how, ctx, rng=None):
                 obj = _takeable(ctx["keep"], rng)
                 out["loss"] = {"name": obj["name"], "by": kind}
                 text.append(f"It makes off with {obj['name']}.")
+        if away and not out["injury"] and danger >= 1 and rng.random() < OUT_DROP:   # getting away, he leaves the day's work
+            out["dropped"] = ctx["where"]
+            text.append("You get away, but " + ("the logs stay where they lie at the forest edge." if ctx["where"] == "forest"
+                                                 else "the keep-net, and the fish in it, stay on the bank."))
         if choice == "drive_off" and nature not in ("hostile", "nuisance"):
             out["regard"] = -1
         if choice in ("offer", "speak", "approach") and nature in ("proud", "courteous"):
@@ -719,7 +733,7 @@ def resolve(a, choice, how, ctx, rng=None):
                 text.append(f"What {n or 'it'} seems to want: {a['drive']}.")   # watching shows what it came for
     # It goes when he drives it off or finds what keeps it back, when it passes him by, or when it
     # has done its harm; otherwise it answers and he decides again (2 or 3 decisions, usually).
-    harmed = bool(out["injury"] or out["damage"] or out["loss"])
+    harmed = bool(out["injury"] or out["damage"] or out["loss"] or out["dropped"])
     decisive = (result == "good" and (choice in ("drive_off", "hide", "leave") or weak)) or (result == "bad" and harmed)
     step = ctx.get("step", 1)
     out["ends"] = decisive or (step >= 2 and result != "neutral") or step >= STEPS_MOST
@@ -790,6 +804,14 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
         if obj:
             keep["objects"].remove(obj)
             keep.setdefault("lost", []).append({**obj, "by": out["loss"]["by"], "lost": _iso(now)})
+    if out.get("dropped") == "forest":            # the logs from this trip stay at the forest edge (the pile loses them)
+        w = keep.get("wood") or {}
+        f = next((x for x in reversed(w.get("felled") or []) if x.get("logs")), None)
+        if f:
+            w["logs"] = round(max(0.0, w["logs"] - f["logs"]), 2)
+            f["left"], f["logs"] = f["logs"], 0
+    elif out.get("dropped") == "lake":            # the keep-net stays on the bank: the fish kept to give are gone
+        keep["fish"] = []
     if out["returned"]:
         lost = keep.get("lost") or []
         obj = next((x for x in lost if x.get("name") == out["returned"]["name"]), None)

@@ -4236,7 +4236,7 @@ function fallenFrame(trip, now) {
   fallen.model.parts[2].visible = steps < 1; fallen.model.parts[1].visible = steps < 3;
   fallen.model.parts[1].scale.setScalar(steps < 2 ? 1 : .55);
   fallen.model.parts[0].visible = steps < 3;
-  const logs = f.logs || 16, buck = THREE.MathUtils.clamp((u - LIMB_END) / (BUCK_END - LIMB_END), 0, 1), cut = Math.floor(buck * logs + 1e-6);
+  const logs = f.logs || f.left || 16, buck = THREE.MathUtils.clamp((u - LIMB_END) / (BUCK_END - LIMB_END), 0, 1), cut = Math.floor(buck * logs + 1e-6);
   const left = 1 - cut / logs * .9;
   fallen.trunk.scale.y = fallen.H * left;
   fallen.cut.visible = cut > 0; fallen.cut.position.y = 1; fallen.cut.scale.set(1 / Math.max(.2, fallen.H * left), 1, 1);

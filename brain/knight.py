@@ -1469,7 +1469,22 @@ class Knight:
             steps = [{"place": "fire", "action": "sit", "minutes": 60, "emote": emote, "note": "resting", "thoughts": []}]
         steps = self.body_limits(self.trip_first(steps))
         save("plan.json", {"start": iso(), "mood": mood, "steps": steps})
+        self.draw_out(steps)
         self.memory["entries_since_condense"] = self.memory.get("entries_since_condense", 0) + 1
+
+    def draw_out(self, steps):
+        """Setting out: a being due later today that suits the place may come to it out there instead,
+        or now and then one turns up there (outdoors.come_out)."""
+        trip = self.trip()
+        if not trip or not creatures.enabled() or not steps or steps[0]["place"] != outdoors.PLACES[trip]:
+            return
+        t0 = now()
+        state = creatures.load(WORLD)
+        a = outdoors.come_out(state, steps[0]["place"], t0, t0 + dt.timedelta(minutes=steps[0]["minutes"]), self.sky,
+                              creatures.load_bestiary(WORLD)["step"], keep=self.keep)
+        if a:
+            (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
+            print(f"  out there, {'it finds' if a.get('found') else 'it draws'} {a['kind']}: at the {a['drawn']} at {a['start']}")
 
     def trip(self):
         """The trip outside the walls it made this wake (the last one), if any."""
@@ -1705,6 +1720,8 @@ class Knight:
         # out meets him there; anything else, he sees the signs and comes back to the keep (outdoors.where_met)
         out_place = current["place"] if current and current["place"] in outdoors.OUT and not woke else None
         arrived = encounters._parse(a.get("start")) or now()
+        if not out_place and a.get("drawn") and self.place_at(plan, arrived) == a["drawn"]:
+            out_place = a["drawn"]                  # (drawn to him out there; the check-in only came after he was home)
         where = outdoors.where_met(kind, out_place, bool(out_place) and self.place_at(plan, arrived) == out_place)
         if out_place:
             doing = {"forest": "felling a tree at the forest edge", "lake": "fishing at the lake"}[out_place]

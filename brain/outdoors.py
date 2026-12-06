@@ -18,7 +18,10 @@ away (a road person, a lake being, the lake folk). There is no hunger.
 RISK. Both trips are out in the open (full weather; a winter chill on top), heavy weather keeps
 him in, and each has a small chance of a minor injury (a tree falls wrong; a slip on wet rocks),
 under the same caps as every other injury. Beings that suit the outdoors can come upon him out
-there, but only those, and only if they arrive while he is out (where_met).
+there, but only those, and only if they arrive while he is out (where_met). A man alone at the forest
+edge draws them: when he sets out, one of them due later that day may come to him out there instead
+(draw_out), and now and then one turns up there that wasn't coming at all (find_out). And out there it goes worse for him
+(encounters.resolve, OUT_*): no walls, no gate, no fire to fall back on.
 
 The switch: OPEN (or KNIGHT_OUTSIDE=on for tests and the simulator). While it is off none of this
 runs and the woodshed keeps its old flat bonus.
@@ -431,9 +434,14 @@ def risk_words(activity):
     """What he is told about the risk, honestly, in his prompt."""
     if activity == "fell":
         return ("Hard work out in the weather; now and then a tree falls wrong or the axe glances (a small chance "
-                "of a minor injury, about 1 in 25 trips, more when you're tired or it's windy)")
+                "of a minor injury, about 1 in 25 trips, more when you're tired or it's windy). " + OUT_WORDS)
     return ("Out on the bank in the evening chill; the shore rocks are slippery (a small chance of a minor injury, "
-            "about 1 in 50 evenings, more when it's wet). In winter the fish bite far less and the cold gets in")
+            "about 1 in 50 evenings, more when it's wet). In winter the fish bite far less and the cold gets in. " + OUT_WORDS)
+
+
+OUT_WORDS = ("And you are away from the walls: now and then something finds you out there, without the signs "
+             "you'd see from the keep, and with no walls, gate or fire to fall back on it goes worse than at "
+             "home. Some can hurt you, and if you have to get away you may leave the day's work behind")
 
 
 def wet_before(sky, t):
@@ -461,6 +469,99 @@ def where_met(kind, out_place, arrived_out):
     if arrived_out and kind in (MEET_FOREST if out_place == "forest" else MEET_LAKE):
         return out_place
     return "keep"
+
+
+# A man alone out there draws them. When he sets out, a being that suits that place and is due later
+# that day (not yet showing its signs) may come to him out there instead: no extra meetings, only
+# where they happen; it comes without its usual signs (away from the walls, he doesn't see it coming).
+DRAW_CHANCE = .5              # (tuned with simulate.py --outdoors: about once a month out there)
+DRAW_AHEAD = (2, 20)          # hours ahead it may be drawn from (under 2: its signs may already show)
+DRAW_LATE = 40                # minutes before he heads home, at the latest (so a check-in finds him out there)
+
+
+def draw_out(state, place, t0, t1, now=None, rng=None):
+    """Maybe bring one being due later today to him out there, during [t0, t1). Changes state.
+    Returns the appearance moved, or None."""
+    import creatures                           # (here: creatures does not need this module)
+    rng, now = rng or random, now or t0
+    meet = MEET_FOREST if place == "forest" else MEET_LAKE
+    paired = {a.get("with") for a in state["appearances"]}
+    lo, hi = now + dt.timedelta(hours=DRAW_AHEAD[0]), now + dt.timedelta(hours=DRAW_AHEAD[1])
+    latest = t1 - dt.timedelta(minutes=DRAW_LATE)
+    picks = []
+    for a in state["appearances"]:
+        start = creatures._parse(a["start"])
+        if (a["kind"] not in meet or not (lo <= start < hi) or a.get("met") or a.get("cancelled") or a.get("witnessed")
+                or a.get("with") or a.get("companion") or a.get("chain") or a.get("last") or a.get("person")
+                or a.get("drawn") or a["id"] in paired):
+            continue
+        times = [t0 + dt.timedelta(minutes=m) for m in range(10, int((latest - t0).total_seconds() // 60) + 1, 5)]
+        times = [t for t in times if creatures._fits_hour(a["kind"], t, creatures._keeper_day(t))
+                 and (creatures.nature_of(a) != "hostile" or creatures.hostile_allowed(state, t))]
+        if times:
+            picks.append((a, times))
+    if not picks or rng.random() >= DRAW_CHANCE:
+        return None
+    a, times = rng.choice(picks)
+    begin = rng.choice(times)
+    length = creatures._parse(a["end"]) - creatures._parse(a["start"])
+    a["start"], a["end"] = _iso(begin), _iso(begin + length)
+    a["drawn"] = place
+    return a
+
+
+# Too few of them keep hours that fit his trips (the forest has only the rare day beings; the lake
+# only dusk and night ones) for drawing alone to make it about once a month, so now and then one
+# that wasn't coming at all finds him out there (a few more meetings a year: ~6k tokens each).
+FIND_CHANCE = .05             # (tuned with simulate.py --outdoors, with DRAW_CHANCE)
+
+
+def find_out(state, place, t0, t1, sched, step, rng=None, keep=None):
+    """Maybe a being that suits the place, and its hours and the weather, turns up during [t0, t1)
+    out there. Changes state (as creatures.update would). Returns the appearance, or None."""
+    import creatures
+    rng = rng or random
+    if rng.random() >= FIND_CHANCE:
+        return None
+    soon = t1 + dt.timedelta(hours=1)
+    if any(not a.get("met") and not a.get("cancelled") and creatures._parse(a["start"]) < soon
+           and t0 < creatures._parse(a["end"]) for a in state["appearances"]):
+        return None                                # something is about already: one at a time out there
+    meet = MEET_FOREST if place == "forest" else MEET_LAKE
+    latest = t1 - dt.timedelta(minutes=DRAW_LATE)
+    times = [t0 + dt.timedelta(minutes=m) for m in range(10, int((latest - t0).total_seconds() // 60) + 1, 5)]
+    rng.shuffle(times)
+    for t in times:
+        day = creatures._keeper_day(t)
+        choices = []
+        for kind in sorted(meet):
+            k = creatures.KINDS[kind]
+            if (k["step"] > step or not creatures.released(kind) or k.get("lane") or kind in creatures.CHAINS
+                    or kind in state.get("chains", {}) or not creatures.arc_open(state, kind, t)):
+                continue
+            until = creatures._parse(state["cooldowns"].get(kind))
+            fit = creatures._possible(kind, t, sched)
+            if (until and until > t) or not fit or not creatures._fits_hour(kind, t, day):
+                continue
+            if k["nature"] == "hostile" and not creatures.hostile_allowed(state, t):
+                continue
+            choices.append((kind, creatures.RARITY_WEIGHT[k["rarity"]] * fit * creatures.ecology(kind, state, t, keep)))
+        if not choices:
+            continue
+        kind = rng.choices([c for c, _ in choices], [w for _, w in choices])[0]
+        a = creatures._appearance(kind, day, t, rng, state)
+        length = creatures._parse(a["end"]) - creatures._parse(a["start"])
+        a["start"], a["end"] = _iso(t), _iso(t + length)
+        a["drawn"], a["found"] = place, True
+        state["appearances"].append(a)
+        state["cooldowns"][kind] = _iso(t + dt.timedelta(days=creatures.COOLDOWN_DAYS[creatures.KINDS[kind]["rarity"]]))
+        return a
+    return None
+
+
+def come_out(state, place, t0, t1, sched, step, rng=None, keep=None):
+    """Setting out: one due later today drawn to him out there, or (now and then) one turning up there."""
+    return draw_out(state, place, t0, t1, t0, rng) or find_out(state, place, t0, t1, sched, step, rng, keep)
 
 
 def where_words(where, out_place=None):

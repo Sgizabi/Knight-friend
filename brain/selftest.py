@@ -877,6 +877,39 @@ try:
             "needs": {"rest": 50, "warmth": 50, "inspiration": 50, "spirit": 50}, "body": {"injuries": []}, "keep": _kk,
             "entry": {}, "prepared": False, "step": 1, "week": [], "now": _t, "said": [], "sky": "", "where": "lake"}, _rnd.Random(_i))
         assert not _o["damage"] and not _o["loss"], _o
+    # and it goes worse out there: more bad turns than at the keep, lesser beings (thorn) can hurt him,
+    # and getting away he may leave the day's work behind (the pile loses that trip's logs)
+    def _odds(where, kind="thorn", choice="drive_off"):
+        bad = hurt = drop = 0
+        for _i in range(600):
+            _o = encounters.resolve({"id": f"q{_i}", "kind": kind, "start": _t.isoformat()}, choice, "I shout", {
+                "needs": {"rest": 50, "warmth": 50, "inspiration": 50, "spirit": 50}, "body": {"injuries": []}, "keep": _kk,
+                "entry": {}, "prepared": False, "step": 1, "week": [], "now": _t, "said": [], "sky": "", "where": where}, _rnd.Random(_i))
+            bad += _o["result"] == "bad"; hurt += bool(_o["injury"]); drop += bool(_o.get("dropped"))
+        return bad, hurt, drop
+    _home, _out = _odds(None), _odds("forest")
+    assert _out[0] > _home[0] and _home[1] == 0 < _out[1], (_home, _out)
+    assert _odds(None, choice="leave")[2] == 0 < _odds("forest", choice="leave")[2]
+    _kw = {"wood": {"logs": 40.0, "at": _t.isoformat(), "timber": 0, "felled": [{"tree": 0, "kind": "fir", "at": _t.isoformat(), "logs": 15, "timber": 1}]},
+           "fish": [{"kind": "perch", "cm": 20}]}
+    _o = encounters.resolve({"id": "q", "kind": "thorn", "start": _t.isoformat()}, "watch", "I wait", {
+        "needs": {"rest": 50, "warmth": 50, "inspiration": 50, "spirit": 50}, "body": {"injuries": []}, "keep": _kk,
+        "entry": {}, "prepared": False, "step": 1, "week": [], "now": _t, "said": [], "sky": "", "where": "forest"}, _rnd.Random(1))
+    encounters.apply({**_o, "effects": {}, "injury": None, "gift": None, "returned": None, "tell": None, "dropped": "forest"},
+                     {"kind": "thorn"}, {"rest": 50, "warmth": 50, "inspiration": 50, "spirit": 50}, {"injuries": []}, _kw, {}, "", _t)
+    assert _kw["wood"]["logs"] == 25 and _kw["wood"]["felled"][-1] == {**_kw["wood"]["felled"][-1], "logs": 0, "left": 15}
+    # setting out draws a being due later that day to him out there (inside his trip, at its own hours), never one paired or already showing signs
+    _te = _dt.datetime(2026, 7, 2, 0, tzinfo=_dt.timezone.utc)           # 7 pm, keeper's clock (he sets out at 8): an evening at the lake
+    _st = {"appearances": [{"id": "lh", "kind": "lanternheads", "start": (_te + _dt.timedelta(hours=3)).isoformat(), "end": (_te + _dt.timedelta(hours=4)).isoformat()},
+                           {"id": "aw", "kind": "ashwolves", "start": (_te + _dt.timedelta(minutes=70)).isoformat(), "end": (_te + _dt.timedelta(hours=2)).isoformat()}],
+           "cooldowns": {}, "chains": {}}
+    class _Yes(_rnd.Random):
+        def random(self): return 0.0
+    _d = outdoors.draw_out(_st, "lake", _te + _dt.timedelta(minutes=60), _te + _dt.timedelta(minutes=150), rng=_Yes(1))
+    assert _d and _d["id"] == "lh" and _d["drawn"] == "lake", _d                    # (the ashwolves: due too soon, their signs may show)
+    _s = creatures._parse(_d["start"])
+    assert _te + _dt.timedelta(minutes=70) <= _s <= _te + _dt.timedelta(minutes=150 - outdoors.DRAW_LATE) and creatures._fits_hour("lanternheads", _s, creatures._keeper_day(_s))
+    assert outdoors.draw_out(_st, "forest", _te, _te + _dt.timedelta(minutes=80), rng=_Yes(1)) is None   # (drawn already; and not by day)
 finally:
     outdoors.OPEN = _was
 print("all checks passed")

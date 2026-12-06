@@ -323,7 +323,7 @@ def run_outdoors(years, seed=1):
         for h in (0, 12):
             sched = weather.update(w, day + dt.timedelta(hours=h))
             creatures.update(w, sched, day + dt.timedelta(hours=h), keep=keep)
-        state = creatures.load(w)
+        state, step = creatures.load(w), creatures.load_bestiary(w)["step"]
         for hour in range(24):                                          # how warm the fire was, hour by hour
             year["fire_hours"] += 1
             year["fire_low"] += outdoors.fire_factor(keep, day + dt.timedelta(hours=hour)) < 1.0
@@ -363,6 +363,8 @@ def run_outdoors(years, seed=1):
             elif hurt:
                 year["hurt_capped"] += 1
             place, end = outdoors.PLACES[trip], t + dt.timedelta(minutes=outdoors.STRETCH[trip][0]["minutes"])
+            came = outdoors.come_out(state, place, t, end, sched, step, rng, keep)   # (setting out: one may come to him out there)
+            year["found" if came and came.get("found") else "drawn"] += bool(came)
             for a in state["appearances"]:                              # who arrives while he is out there
                 start = creatures._parse(a["start"])
                 if not (t <= start < end) or a.get("cancelled") or a.get("sim_out") or a["kind"] not in creatures.KINDS:
@@ -384,6 +386,10 @@ def run_outdoors(years, seed=1):
                 if out["injury"]:
                     body["injuries"].append(out["injury"])
                     year["hurt_by_being_out"] += 1
+                    year[f"hurt_out_sev{out['injury']['severity']}"] += 1
+                year[f"out_{out['result']}"] += 1
+                if out.get("dropped"):
+                    year[f"dropped_{place}"] += 1
                 if out["damage"] or out["loss"]:
                     year["keep_harmed_from_out"] += 1           # must stay 0: far from the walls
                 log.append({"time": start, "damage": out["damage"], "loss": out["loss"]})
@@ -401,6 +407,8 @@ def run_outdoors(years, seed=1):
               f"(blocked {y['fish_blocked']}), {y['fish']} fish, blank {y['blank']}; hurt felling {y['hurt_fell']}, "
               f"fishing {y['hurt_fish']}, by beings out there {y['hurt_by_being_out']} (capped {y['hurt_capped']}); "
               f"met out there {y['met_out']} (hostile {y['met_out_hostile']}, nuisance {y['met_out_nuisance']}), "
+              f"drawn out {y['drawn']}, found out there {y['found']}, went good/neutral/bad {y['out_good']}/{y['out_neutral']}/{y['out_bad']}, "
+              f"hurt sev1/sev2 {y['hurt_out_sev1']}/{y['hurt_out_sev2']}, left logs {y['dropped_forest']} / catch {y['dropped_lake']}; "
               f"arrived at the keep while out {y['arrive_keep']}, sky {y['arrive_anywhere']}; keep harmed from out "
               f"{y['keep_harmed_from_out']}; stumps {y['stumps_now']}, record {y['felled_record']}")
     print("worst body at once (injuries or severity):", worst_body, f"(caps {encounters.INJURIES_MOST} / {encounters.SEVERITY_MOST})")
