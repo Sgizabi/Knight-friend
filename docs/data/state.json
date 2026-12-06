@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-06T21:30:24+00:00",
+    "applied_until": "2026-12-06T22:00:26+00:00",
     "live_thought": {
-      "text": "The forge glows, iron sings, crows watch from the walls.",
-      "time": "2026-12-06T21:30:24+00:00"
+      "text": "The hawk circles, stone walls stare back.",
+      "time": "2026-12-06T22:00:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T21:30:24+00:00",
+    "since": "2026-12-06T22:00:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 59.7,
+    "warmth": 83.4,
+    "inspiration": 76.1,
+    "spirit": 81.1
+  },
+  "needs_prev": {
     "rest": 60.5,
     "warmth": 83.2,
     "inspiration": 74.2,
     "spirit": 81.9
   },
-  "needs_prev": {
-    "rest": 62.3,
-    "warmth": 84.2,
-    "inspiration": 74.2,
-    "spirit": 82.7
-  },
-  "needs_at": "2026-12-06T21:30:24+00:00",
+  "needs_at": "2026-12-06T22:00:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -169,14 +169,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2681,7 +2681,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T21:30:24+00:00",
+    "updated": "2026-12-06T22:00:26+00:00",
     "seen_until": "2026-12-06T20:55:30+00:00"
   },
   "gifts": [],
@@ -2696,12 +2696,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-05T14:16:44+00:00",
-        "end": "2026-12-05T19:42:46+00:00",
-        "kind": "fog",
-        "intensity": 0.81
-      },
       {
         "start": "2026-12-05T19:42:46+00:00",
         "end": "2026-12-05T23:14:18+00:00",
@@ -2761,6 +2755,12 @@
         "end": "2026-12-08T03:43:05+00:00",
         "kind": "rain",
         "intensity": 0.66
+      },
+      {
+        "start": "2026-12-08T03:43:05+00:00",
+        "end": "2026-12-08T09:16:17+00:00",
+        "kind": "snow",
+        "intensity": 0.92
       }
     ],
     "effects": {
@@ -2831,17 +2831,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-06T21:00:00+00:00",
-      "end": "2026-12-06T22:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-06T22:00:00+00:00",
       "end": "2026-12-06T23:00:00+00:00",
       "kinds": [
@@ -2907,6 +2896,13 @@
       "kinds": [
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-07T05:00:00+00:00",
+      "end": "2026-12-07T06:00:00+00:00",
+      "kinds": [
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2941,5 +2937,5 @@
       }
     }
   },
-  "exported": "2026-12-06T21:30:24+00:00"
+  "exported": "2026-12-06T22:00:26+00:00"
 }
