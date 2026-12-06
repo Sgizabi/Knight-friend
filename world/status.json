@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-06T23:00:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-06T23:00:32+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The fire hums and the glass shards rattle in my pocket, so I think about adding another brace to the glasshouse roof."
 }
