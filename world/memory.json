@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-06T02:30:22+00:00",
   "recent_thoughts": [
-    "Grey sky presses, stone steadies me.",
     "The fire's crackle feels like old stone breathing.",
     "The fire's glow fights the cold night",
     "The fire's glow holds the night at bay.",
@@ -67,7 +66,8 @@
     "Stone's cold, fire's warm, crows keep watch.",
     "The woodshed smells of damp pine, a quiet place to think.",
     "Stone under my quill feels steady, crows keep watch.",
-    "The fire crackles, crows watch, stone feels steady."
+    "The fire crackles, crows watch, stone feels steady.",
+    "A brief spar, a polite rider."
   ],
   "last_glance": "2026-12-06T16:30:24+00:00",
   "visits_seen_until": "2026-12-06T16:55:32+00:00",
@@ -78,8 +78,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261206",
-  "beings_since": [],
-  "last_encounter": "2026-12-05T14:01:52+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-06T17:30:23+00:00",
+      "kind": "knight",
+      "text": "A rider on the old road, the sun catching on mail. You see another knight who has reined in on the road outside your south wall and got down from the saddle, holding the horse by the bridle and looking over the wall at the keep. A knight on a grey horse, in mail and a surcoat, carrying a shield of blue and gold, divided on a slant, bearing a purple lozenge. They give their name as Sir Wystan of Harrowmere. You chose to speak (I step out of the forge, wipe my hands, and ask him why he wants a bout.). You talk a little; Sir Wystan answers politely, no more. Sir Wystan tilts his head and smiles beneath the helm, lifting it to reveal a calm face. He places the round steel against the low stone wall by the road. Sir Wystan says: \"My arm has grown dull from too much riding, friend, and I seek only to loosen the joints with a few friendly passes.\" You chose to spar (I step forward, hand him my "
+    }
+  ],
+  "last_encounter": "2026-12-06T17:31:50+00:00",
   "games": {
     "tictactoe": {
       "played": 2,

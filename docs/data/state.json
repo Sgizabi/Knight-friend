@@ -84,22 +84,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-06T17:30:23+00:00"
+    "applied_until": "2026-12-06T17:30:23+00:00",
+    "live_thought": {
+      "text": "A brief spar, a polite rider.",
+      "time": "2026-12-06T17:31:50+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T17:31:45+00:00",
-    "place": "bout",
-    "action": "spar",
-    "emote": "exclaim",
-    "note": "I step forward, hand him my blunt sword, and invite him to test.",
-    "thought": "He wants a practice bout, why not?"
+    "awake": false,
+    "since": "2026-12-06T17:31:51+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.1,
+    "rest": 71.1,
     "warmth": 75.6,
-    "inspiration": 75.4,
-    "spirit": 80.0
+    "inspiration": 77.6,
+    "spirit": 84.0
   },
   "needs_prev": {
     "rest": 79.1,
@@ -107,7 +111,7 @@
     "inspiration": 75.4,
     "spirit": 80.8
   },
-  "needs_at": "2026-12-06T17:31:45+00:00",
+  "needs_at": "2026-12-06T17:31:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2714,7 +2718,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T17:01:37+00:00",
+    "updated": "2026-12-06T17:31:50+00:00",
     "seen_until": "2026-12-06T16:55:32+00:00"
   },
   "gifts": [],
@@ -2995,6 +2999,7 @@
         "where": "keep",
         "render": "knight",
         "nature": "courteous",
+        "met": true,
         "times": 0
       }
     ],
@@ -3028,5 +3033,5 @@
       }
     }
   },
-  "exported": "2026-12-06T17:31:48+00:00"
+  "exported": "2026-12-06T17:31:51+00:00"
 }

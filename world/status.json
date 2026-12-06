@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-06T17:31:45+00:00",
-  "place": "bout",
-  "action": "spar",
-  "emote": "exclaim",
-  "note": "I step forward, hand him my blunt sword, and invite him to test.",
-  "thought": "He wants a practice bout, why not?"
+  "awake": false,
+  "since": "2026-12-06T17:31:51+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

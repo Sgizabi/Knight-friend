@@ -308,6 +308,18 @@
       "bout": {
         "result": "good",
         "at": "2026-12-06T17:31:48+00:00"
+      },
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-06T17:31:50+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "Seeking a friendly bout to keep my arm in sharp.",
+        "approach": "friendly",
+        "doing": "It stands on the grass by the road, holding the helm in one hand while the other rests on the pommel of the sword. It nods politely toward the forge's glow.",
+        "says": "Good day, master of the keep. I am Sir Wystan of Harrowmere. The road is quiet, and my arm grows stiff from idleness. Might I have the honor of a friendly bout?"
       }
     },
     {
