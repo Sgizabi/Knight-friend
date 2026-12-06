@@ -1,41 +1,14 @@
 {
-  "start": "2026-12-06T02:40:40+00:00",
+  "start": "2026-12-06T05:00:27+00:00",
   "mood": "content",
+  "applied_until": "2026-12-06T05:00:27+00:00",
   "steps": [
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to finish the brace alignment"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "stand",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Will the new slats hold the wind?"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "A quiet break before the next repair"
-      ]
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 120,
+      "emote": "zzz",
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-06T04:30:25+00:00",
-  "live_thought": {
-    "text": "The fire's glow holds the night at bay.",
-    "time": "2026-12-06T04:30:25+00:00"
-  }
+  ]
 }
