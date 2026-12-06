@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-06T17:01:37+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-06T17:30:25+00:00",
+  "place": "roadside",
+  "action": "stand",
+  "emote": "question",
+  "note": "I step out of the forge, wipe my hands, and ask him why he wants a bout.",
+  "thought": "A fresh blade to test, but I’ll ask first"
 }
