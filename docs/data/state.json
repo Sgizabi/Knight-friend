@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-06T19:00:28+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-06T19:00:31+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count and sort stones by size for future repairs",
+    "thought": "The fire's pop makes me think the stones need another look."
   },
   "needs": {
-    "rest": 71.0,
-    "warmth": 81.2,
+    "rest": 71.9,
+    "warmth": 81.8,
     "inspiration": 78.6,
-    "spirit": 82.3
+    "spirit": 81.5
   },
   "needs_prev": {
     "rest": 71.0,
@@ -111,7 +111,7 @@
     "inspiration": 78.6,
     "spirit": 82.3
   },
-  "needs_at": "2026-12-06T19:00:28+00:00",
+  "needs_at": "2026-12-06T19:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2987,5 +2987,5 @@
       }
     }
   },
-  "exported": "2026-12-06T19:00:28+00:00"
+  "exported": "2026-12-06T19:00:31+00:00"
 }
