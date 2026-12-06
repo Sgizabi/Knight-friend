@@ -42,5 +42,10 @@
         "Warmth feels like a coworker taking a coffee break"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-06T21:30:24+00:00",
+  "live_thought": {
+    "text": "The forge glows, iron sings, crows watch from the walls.",
+    "time": "2026-12-06T21:30:24+00:00"
+  }
 }
