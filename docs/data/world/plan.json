@@ -1,15 +1,15 @@
 {
-  "start": "2026-12-05T23:01:32+00:00",
-  "mood": "amused",
+  "start": "2026-12-06T01:01:36+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "workbench",
-      "action": "draw",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "The wood grain is stubborn today"
+        "Need to shave that splinter clean"
       ]
     },
     {
@@ -19,23 +19,28 @@
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need to tighten the bellows again"
+        "Bellows need a tighter grip"
+      ]
+    },
+    {
+      "place": "window",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Grey sky looks like spilled ink"
       ]
     },
     {
       "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "heart",
       "note": "",
       "thoughts": [
-        "Fog makes the night feel colder than it is"
+        "Fire's warmth still holding"
       ]
     }
-  ],
-  "applied_until": "2026-12-06T00:30:23+00:00",
-  "live_thought": {
-    "text": "The fire crackles, the cat watches, stone feels just right.",
-    "time": "2026-12-06T00:30:23+00:00"
-  }
+  ]
 }

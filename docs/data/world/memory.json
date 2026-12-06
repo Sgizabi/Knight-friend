@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.93,
-    "craft": 24.93
+    "repair": 24.933,
+    "craft": 24.933
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 64,
-      "strength": 13.218,
+      "strength": 12.689,
       "last": "2026-12-05T21:00:30+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 1.867,
+      "strength": 1.792,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "The fire crackles, the cat watches, stone feels just right."
   ],
   "last_glance": "2026-12-06T00:30:23+00:00",
-  "visits_seen_until": "2026-12-05T22:55:28+00:00",
+  "visits_seen_until": "2026-12-06T00:55:27+00:00",
   "visits_today": {
     "date": "20261204",
     "gift_each": {},

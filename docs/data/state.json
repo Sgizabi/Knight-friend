@@ -35,22 +35,22 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 144,
-    "last_wake": "2026-12-05T23:01:34+00:00",
+    "wakeups": 145,
+    "last_wake": "2026-12-06T01:01:36+00:00",
     "nights_slept_through": 64
   },
   "plan": {
-    "start": "2026-12-05T23:01:32+00:00",
-    "mood": "amused",
+    "start": "2026-12-06T01:01:36+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "workbench",
-        "action": "draw",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "The wood grain is stubborn today"
+          "Need to shave that splinter clean"
         ]
       },
       {
@@ -60,40 +60,45 @@
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Need to tighten the bellows again"
+          "Bellows need a tighter grip"
+        ]
+      },
+      {
+        "place": "window",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Grey sky looks like spilled ink"
         ]
       },
       {
         "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Fog makes the night feel colder than it is"
+          "Fire's warmth still holding"
         ]
       }
-    ],
-    "applied_until": "2026-12-06T00:30:23+00:00",
-    "live_thought": {
-      "text": "The fire crackles, the cat watches, stone feels just right.",
-      "time": "2026-12-06T00:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T01:00:30+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-06T01:01:36+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "strengthen the wall before the roof gap widens",
-    "thought": "The fire's crackle feels like a coworker nudging me to finish the east wall work."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 65.7,
-    "warmth": 88.4,
-    "inspiration": 87.0,
-    "spirit": 58.1
+    "rest": 59.7,
+    "warmth": 89.6,
+    "inspiration": 75.0,
+    "spirit": 66.1
   },
   "needs_prev": {
     "rest": 64.6,
@@ -101,7 +106,7 @@
     "inspiration": 87.0,
     "spirit": 58.2
   },
-  "needs_at": "2026-12-06T01:00:30+00:00",
+  "needs_at": "2026-12-06T01:01:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -188,128 +193,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A low metal bracket that holds a lantern against the wall",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.6,
-              0.1,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.45,
-              0.025
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.8,
-              0.05
-            ],
-            "pos": [
-              -0.28,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.8,
-              0.05
-            ],
-            "pos": [
-              0.28,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.03,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.02,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.05,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              1.0,
-              0.025
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          }
-        ],
-        "made": "2026-12-02T13:00:47+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A simple bracket to keep a lantern from rolling off the table",
@@ -2518,6 +2401,109 @@
           }
         ],
         "made": "2026-12-05T02:39:43+00:00"
+      },
+      {
+        "name": "East Wall Support",
+        "about": "A simple wooden brace for the broken east wall",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              1.1,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.55,
+              -0.4
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              1.1,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.55,
+              0.4
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.9
+            ],
+            "pos": [
+              0.0,
+              0.45,
+              0.0
+            ],
+            "rot": [
+              1.5708,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.2,
+              0.6
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              -0.1
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.2,
+              0.6
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              0.1
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-12-06T01:00:33+00:00"
       }
     ],
     "buildings": [
@@ -2621,8 +2607,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T00:30:23+00:00",
-    "seen_until": "2026-12-05T22:55:28+00:00"
+    "updated": "2026-12-06T01:01:36+00:00",
+    "seen_until": "2026-12-06T00:55:27+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2832,5 +2818,5 @@
     "seeing": 1,
     "traces": []
   },
-  "exported": "2026-12-06T01:00:30+00:00"
+  "exported": "2026-12-06T01:01:36+00:00"
 }
