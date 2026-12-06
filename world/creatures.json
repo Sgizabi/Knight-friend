@@ -320,7 +320,8 @@
         "approach": "friendly",
         "doing": "It stands on the grass by the road, holding the helm in one hand while the other rests on the pommel of the sword. It nods politely toward the forge's glow.",
         "says": "Good day, master of the keep. I am Sir Wystan of Harrowmere. The road is quiet, and my arm grows stiff from idleness. Might I have the honor of a friendly bout?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "traveller-202612071834",
@@ -411,7 +412,9 @@
         "on": "purple"
       },
       "horse": "grey",
-      "skill": 0.47
+      "skill": 0.47,
+      "visits": 1,
+      "last": "2026-12-06T17:26:00+00:00"
     },
     "traveller-2026-12-07-914": {
       "id": "traveller-2026-12-07-914",

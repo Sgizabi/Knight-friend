@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-06T18:00:30+00:00",
+    "applied_until": "2026-12-06T18:30:27+00:00",
     "live_thought": {
-      "text": "Glass panes frame the gray sky, the stones feel steady under my boots.",
-      "time": "2026-12-06T18:00:30+00:00"
+      "text": "Stone warm, fire steady, crows keep watch.",
+      "time": "2026-12-06T18:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T18:00:30+00:00",
+    "since": "2026-12-06T18:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 71.0,
+    "warmth": 81.2,
+    "inspiration": 78.6,
+    "spirit": 82.3
+  },
+  "needs_prev": {
     "rest": 69.9,
     "warmth": 76.2,
     "inspiration": 78.5,
     "spirit": 83.2
   },
-  "needs_prev": {
-    "rest": 71.1,
-    "warmth": 75.6,
-    "inspiration": 77.6,
-    "spirit": 84.0
-  },
-  "needs_at": "2026-12-06T18:00:30+00:00",
+  "needs_at": "2026-12-06T18:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2718,7 +2718,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T18:00:30+00:00",
+    "updated": "2026-12-06T18:30:27+00:00",
     "seen_until": "2026-12-06T16:55:32+00:00"
   },
   "gifts": [],
@@ -2959,52 +2959,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "knight-202612061726",
-        "kind": "knight",
-        "start": "2026-12-06T17:26:00+00:00",
-        "end": "2026-12-06T18:14:00+00:00",
-        "variant": {
-          "size": 0.97,
-          "hue": -0.024,
-          "mark": "",
-          "age": ""
-        },
-        "caption": "You win the bout: a clean touch they can't argue with. Sir Wystan laughs, taps the flat of his own sword to the grass, and bows in a genuflexion. Sir Wystan says: \"Well struck, friend. Your arm is steady. I shall ride on now.\" They laugh an",
-        "caption_at": "2026-12-06T17:31:48+00:00",
-        "person": {
-          "id": "knight-2026-12-06-755",
-          "kind": "knight",
-          "name": "Sir Wystan of Harrowmere",
-          "they": "he",
-          "age": "",
-          "manner": "boastful",
-          "arms": {
-            "field": "blue",
-            "div": "bend",
-            "second": "gold",
-            "charge": "lozenge",
-            "on": "purple"
-          },
-          "horse": "grey",
-          "skill": 0.47
-        },
-        "bout": {
-          "result": "good",
-          "at": "2026-12-06T17:31:48+00:00"
-        },
-        "chose": {
-          "choice": "spar",
-          "at": "2026-12-06T17:31:45+00:00"
-        },
-        "where": "keep",
-        "render": "knight",
-        "nature": "courteous",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": []
   },
@@ -3035,5 +2990,5 @@
       }
     }
   },
-  "exported": "2026-12-06T18:00:30+00:00"
+  "exported": "2026-12-06T18:30:27+00:00"
 }
