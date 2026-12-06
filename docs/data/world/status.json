@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-06T02:39:34+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-06T02:40:40+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "strengthen the glasshouse roof to prevent future sagging and protect the seedlings",
-  "thought": "The fire's crackle feels like a coworker urging me to finish the glasshouse work."
+  "note": "",
+  "thought": ""
 }

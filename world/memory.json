@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.933,
-    "craft": 24.933
+    "repair": 24.936,
+    "craft": 24.936
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "",
-  "entries_since_condense": 1,
+  "entries_since_condense": 2,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 64,
-      "strength": 12.689,
-      "last": "2026-12-05T21:00:30+00:00"
+      "times": 66,
+      "strength": 14.101,
+      "last": "2026-12-06T02:36:33+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,11 +50,11 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 1.792,
+      "strength": 1.72,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
-  "last_long": "2026-12-05T02:30:24+00:00",
+  "last_long": "2026-12-06T02:30:22+00:00",
   "recent_thoughts": [
     "Stone's warm, fog's thick, crows keep watch.",
     "The bellows roar, fog presses, crows stare, iron glows.",
@@ -70,7 +70,7 @@
     "Grey sky presses, stone steadies me."
   ],
   "last_glance": "2026-12-06T02:00:27+00:00",
-  "visits_seen_until": "2026-12-06T00:55:27+00:00",
+  "visits_seen_until": "2026-12-06T02:25:24+00:00",
   "visits_today": {
     "date": "20261204",
     "gift_each": {},

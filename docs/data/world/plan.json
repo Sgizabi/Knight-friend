@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-06T01:01:36+00:00",
+  "start": "2026-12-06T02:40:40+00:00",
   "mood": "content",
   "steps": [
     {
@@ -9,43 +9,28 @@
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to shave that splinter clean"
+        "Need to finish the brace alignment"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Bellows need a tighter grip"
-      ]
-    },
-    {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 20,
+      "place": "glasshouse",
+      "action": "stand",
+      "minutes": 15,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Grey sky looks like spilled ink"
+        "Will the new slats hold the wind?"
       ]
     },
     {
-      "place": "bedroll",
+      "place": "fire",
       "action": "sit",
-      "minutes": 20,
+      "minutes": 30,
       "emote": "heart",
       "note": "",
       "thoughts": [
-        "Fire's warmth still holding"
+        "A quiet break before the next repair"
       ]
     }
-  ],
-  "applied_until": "2026-12-06T02:00:27+00:00",
-  "live_thought": {
-    "text": "Grey sky presses, stone steadies me.",
-    "time": "2026-12-06T02:00:27+00:00"
-  }
+  ]
 }

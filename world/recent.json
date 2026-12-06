@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-28T19:01:38+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I bolted the new stool brace and the wobble stopped. The leg still squeaks a bit against the stone. I slipped another glass shard into my pocket out of habit. The fire stayed steady, and the woodshed wood is still damp, so I’ll dry it later.",
-    "creations": []
-  },
-  {
     "time": "2026-11-28T21:01:35+00:00",
     "activity": "quiet-sketch",
     "label": "Quiet Sketch",
@@ -502,6 +494,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I wedged the new brace into the east wall and gave it a firm tap. A splinter popped out and I knocked it off with my thumb. The cat hopped up, sniffed the wood, then strutted away. The wind slipped through the roof gap, reminding me the seals still need checking.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-06T02:40:40+00:00",
+    "activity": "evening",
+    "mood": "content",
+    "emote": "music",
+    "text": "I fitted the new roof slats into the glasshouse frame and tightened the bolts. The wood fit tighter than I expected, so I added a couple of extra nails. While I was hammering, a mouse darted across the floor and disappeared behind the forge. I counted the stones I set aside earlier; the medium pieces are more useful than the tiny shards. The fire kept its low hiss, but the heat felt a bit stronger after I cleared some ash. I noticed a thin crack in one of the glass panes I hadn’t seen before and marked it for later. The night sky looks heavy, but the keep holds steady.",
     "creations": []
   }
 ]
