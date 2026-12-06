@@ -35,78 +35,69 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 148,
-    "last_wake": "2026-12-06T15:01:42+00:00",
+    "wakeups": 149,
+    "last_wake": "2026-12-06T17:01:37+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T15:01:42+00:00",
+    "start": "2026-12-06T17:01:37+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Flat stones feel heavier than I thought."
+        ]
+      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "heat the bellows",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "Need more coal",
-          "Fire's still grumbling"
+          "Forge bellows need a tighter grip."
         ]
       },
       {
-        "place": "woodshed",
+        "place": "glasshouse",
         "action": "stand",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "check log stack",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "Logs look dry enough",
-          "Hope rain stays off"
+          "Seedlings look thirsty under the gray sky."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "music",
-        "note": "update inventory",
-        "thoughts": [
-          "Glass shards count up",
-          "Forgot to note the sparrow"
-        ]
-      },
-      {
-        "place": "bedroll",
+        "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "zzz",
-        "note": "short rest",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "Warm enough",
-          "Dream of a sturdier roof"
+          "Warmth is a good excuse for a short break."
         ]
       }
-    ],
-    "applied_until": "2026-12-06T16:30:24+00:00",
-    "live_thought": {
-      "text": "The fire crackles, crows watch, stone feels steady.",
-      "time": "2026-12-06T16:30:24+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T17:00:34+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-06T17:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Record the size distribution of the stones to plan future repairs.",
-    "thought": "The wind is still slipping through a tiny gap in the east wall. I could tighten it again or count the stones while the fire chats with me."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 82.1,
+    "rest": 79.1,
     "warmth": 76.3,
-    "inspiration": 64.9,
+    "inspiration": 75.4,
     "spirit": 80.8
   },
   "needs_prev": {
@@ -115,7 +106,7 @@
     "inspiration": 64.9,
     "spirit": 81.6
   },
-  "needs_at": "2026-12-06T17:00:34+00:00",
+  "needs_at": "2026-12-06T17:01:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2722,8 +2713,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T16:30:24+00:00",
-    "seen_until": "2026-12-06T14:55:32+00:00"
+    "updated": "2026-12-06T17:01:37+00:00",
+    "seen_until": "2026-12-06T16:55:32+00:00"
   },
   "gifts": [],
   "gate": [
@@ -3025,5 +3016,5 @@
       }
     }
   },
-  "exported": "2026-12-06T17:00:34+00:00"
+  "exported": "2026-12-06T17:01:38+00:00"
 }

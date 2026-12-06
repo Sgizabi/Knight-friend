@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-29T01:01:33+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I counted the stair stones to the twenty‑second row. No new cracks, just the same old chip. The fire stayed steady, the woodshed wood is still damp. Nothing else changed.",
-    "creations": []
-  },
-  {
     "time": "2026-11-29T02:40:33+00:00",
     "activity": "evening",
     "mood": "content",
@@ -500,6 +491,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I bolted the new east‑wall brace into place. The metal clanged louder than expected, so I tightened the screws again. A sparrow landed on the sill and pecked at a stray seed. I laughed, noting the brace holds firm.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-06T17:01:37+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I measured a batch of flat stones for the next wall patch. A beetle scurried across the workbench and vanished behind the forge. The roof gap lets a cold draft in, but the fire stays steady.",
     "creations": []
   }
 ]

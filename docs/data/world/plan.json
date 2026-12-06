@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-06T15:01:42+00:00",
+  "start": "2026-12-06T17:01:37+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Flat stones feel heavier than I thought."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "heat the bellows",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Need more coal",
-        "Fire's still grumbling"
+        "Forge bellows need a tighter grip."
       ]
     },
     {
-      "place": "woodshed",
+      "place": "glasshouse",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "check log stack",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Logs look dry enough",
-        "Hope rain stays off"
+        "Seedlings look thirsty under the gray sky."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "update inventory",
-      "thoughts": [
-        "Glass shards count up",
-        "Forgot to note the sparrow"
-      ]
-    },
-    {
-      "place": "bedroll",
+      "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "zzz",
-      "note": "short rest",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Warm enough",
-        "Dream of a sturdier roof"
+        "Warmth is a good excuse for a short break."
       ]
     }
-  ],
-  "applied_until": "2026-12-06T16:30:24+00:00",
-  "live_thought": {
-    "text": "The fire crackles, crows watch, stone feels steady.",
-    "time": "2026-12-06T16:30:24+00:00"
-  }
+  ]
 }
