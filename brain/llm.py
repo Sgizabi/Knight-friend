@@ -446,7 +446,7 @@ class FakeBrain(Brain):
         if task == "decide":
             own = re.findall(r"^- \[([a-z0-9-]+)\] ", prompt, re.M)  # its own pastimes, if any
             activity = random.choice(["draw", "write", "study", "build", "craft", "repair", "raise",
-                                      "rest", "sleep", "wander", "invent"] + own[-3:])
+                                      "rest", "sleep", "wander", "invent", "fell", "fish"] + own[-3:])
             subject = (random.choice(["doorway", "stair", "hearth"]) if activity == "repair" else
                        random.choice(["woodshed", "forge", "own", "a hut for my maps"]) if activity == "raise"
                        else "old lighthouses")

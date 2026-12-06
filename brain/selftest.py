@@ -815,4 +815,65 @@ assert "TALI_FACES = [1, 3, 4, 6], TALI_WEIGHTS = [1, 4, 4, 1], TALI_GOAL = 100"
 assert f"export const HD_GOAL = {games.HD_GOAL};" in _js
 assert games.OPEN == ("const GAMES_OPEN = true;" in (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8"))   # (the two switches go together)
 assert "options: [knock, gift, candle, question, answer, help, game]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
+# outside the walls (outdoors.py): the log pile, felling, the catch book, the risk, who meets him out there
+import outdoors  # noqa: E402
+import knight as _kn  # noqa: E402
+assert set(outdoors.ACTIVITIES) <= set(_kn.ACTIVITIES) and all(a in _kn.WHERE for a in _kn.ACTIVITIES)
+assert {_kn.WHERE[a][0] for a in outdoors.ACTIVITIES} == outdoors.OUT == set(outdoors.RATES)
+assert (outdoors.MEET_FOREST | outdoors.MEET_LAKE | outdoors.SKY) <= set(creatures.KINDS)
+_was = outdoors.OPEN
+_t = _dt.datetime(2027, 1, 10, 17, tzinfo=_dt.timezone.utc)              # noon, keeper's clock, winter
+_k = life.load_keep(Path(tempfile.mkdtemp()))
+_k["buildings"] = [{"key": "woodshed", "name": "the woodshed", "place": "woodshed", "plot": 0, "finished": "x"}]
+outdoors.OPEN = False
+assert life.rates_for(_k)["fire"]["warmth"] == round(life.NEED_RATES["fire"]["warmth"] * life.WOODSHED_FIRE, 4)   # off: as before
+assert not outdoors.can_go("fell", _k, _t, {})[0] and outdoors.pile_line(_k, _t) == ""
+try:
+    outdoors.OPEN = True
+    outdoors.wood(_k, _t)
+    assert outdoors.fire_factor(_k, _t) == outdoors.FIRE_FULL                                         # a good pile
+    _empty = _t + _dt.timedelta(days=10)
+    assert outdoors.logs_at(_k, _empty) == 0 and outdoors.fire_factor(_k, _empty) == outdoors.FIRE_EMPTY
+    assert life.rates_for(_k, _empty)["fire"]["warmth"] < life.NEED_RATES["fire"]["warmth"]           # empty: colder than a plain fire
+    _rng = _rnd.Random(5)
+    _got = [outdoors.fell(_k, _rng, _t) for _ in range(5)]
+    assert outdoors.wood(_k)["logs"] <= outdoors.PILE_MOST and outdoors.wood(_k)["timber"] <= outdoors.TIMBER_MOST
+    assert [g["slot"] for g in _got] == [0, 1, 2, 3, 4] and sum(g["left"] for g in _got) > 0          # full shed: the rest left out
+    outdoors.grow(_k, _t + _dt.timedelta(days=outdoors.TREE_DAYS + 1))
+    assert outdoors.wood(_k)["felled"] == []                                                           # trees again, in time
+    assert outdoors.can_go("fell", _k, _t, {})[0] and not outdoors.can_go("fish", _k, _t, {})[0]
+    assert not outdoors.can_go("fell", _k, _t, {"periods": [{"kind": "gale", "intensity": .7,
+                                                              "start": _t.isoformat(), "end": (_t + _dt.timedelta(hours=2)).isoformat()}]})[0]
+    _eve = _t + _dt.timedelta(hours=7)
+    _fish = [f for _ in range(300) for f in outdoors.catch(_eve, {"kind": "cloudy"}, _rng)]
+    assert _fish and all(outdoors.FISH[f["kind"]]["cm"][0] <= f["cm"] <= outdoors.FISH[f["kind"]]["cm"][1] for f in _fish)
+    _summer = sum(len(outdoors.catch(_eve.replace(month=7), {"kind": "cloudy"}, _rng)) for _ in range(300))
+    assert len(_fish) < _summer                                                                        # winter: fewer bites
+    _book = outdoors.load_book(Path(tempfile.mkdtemp()))
+    _new = outdoors.note_catch(_book, [{"kind": "perch", "cm": 20}, {"kind": "perch", "cm": 25}], _eve)
+    assert _book["kinds"]["perch"] == {"count": 2, "best": 25, "first": _eve.replace(microsecond=0).isoformat(), "best_at": _eve.replace(microsecond=0).isoformat()}
+    assert len(_new["first"]) == 1 and len(_new["best"]) == 1
+    assert len(outdoors.keep_best(_k, _fish[:5], _eve)) == 2 and len(_k["fish"]) <= outdoors.FISH_KEEP_MOST
+    assert outdoors.give_fish(_k, "I bow and hold out my hand") is None and outdoors.give_fish(_k, "I offer it my best fish")
+    assert outdoors.fresh_fish(_k, _eve + _dt.timedelta(days=outdoors.FISH_KEEP_DAYS + 1)) == []
+    assert all(outdoors.risk(a, {"rest": 10}, {"kind": "rain"}, True, _rnd.Random(i)) in outdoors.HURTS[a] + [None]
+               for a in outdoors.ACTIVITIES for i in range(50))
+    # who finds him out there: only the outdoor beings, only if they came while he was out; sky beings anywhere
+    assert outdoors.where_met("bellcrab", "lake", True) == "lake" and outdoors.where_met("bellcrab", "forest", True) == "keep"
+    assert outdoors.where_met("barrow", "forest", True) == "forest" and outdoors.where_met("ashwolves", "lake", False) == "keep"
+    assert outdoors.where_met("hill", "forest", False) == "anywhere" and outdoors.where_met("stranger", "lake", True) == "keep"
+    assert all(outdoors.where_met(k, p, True) == "keep" for k in ("well", "golem", "doorway", "longman", "thincrowd", "clockhead",
+                                                                  "stranger", "pedlar", "tidekin1", "wyrm", "axolotl") for p in outdoors.OUT)
+    assert outdoors.where_met("thorn", None, True) == "keep"
+    # out there it can hurt him but never harm the keep or take from it
+    _kk = life.load_keep(Path(tempfile.mkdtemp()))
+    _kk["repairs"] = {k: v["needed"] for k, v in life.REPAIRS.items()}
+    _kk["objects"] = [{"name": f"Thing {i}"} for i in range(4)]
+    for _i in range(300):
+        _o = encounters.resolve({"id": f"o{_i}", "kind": "ashwolves", "start": _t.isoformat()}, "watch", "I wait", {
+            "needs": {"rest": 50, "warmth": 50, "inspiration": 50, "spirit": 50}, "body": {"injuries": []}, "keep": _kk,
+            "entry": {}, "prepared": False, "step": 1, "week": [], "now": _t, "said": [], "sky": "", "where": "lake"}, _rnd.Random(_i))
+        assert not _o["damage"] and not _o["loss"], _o
+finally:
+    outdoors.OPEN = _was
 print("all checks passed")

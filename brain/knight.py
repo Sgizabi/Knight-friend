@@ -35,6 +35,7 @@ import creatures  # noqa: E402
 import encounters  # noqa: E402
 import minds  # noqa: E402
 import people  # noqa: E402
+import outdoors  # noqa: E402
 from llm import (Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta,  # noqa: E402
                  TPM_LIMIT, tests_today, write_meta)
 
@@ -77,14 +78,14 @@ DIARY_TEMPERATURE = 0.7
 MOODS = ["content", "curious", "melancholy", "restless", "absorbed", "proud",
          "delighted", "wistful", "frustrated", "sleepy", "amused", "lonely"]
 EMOTES = ["music", "exclaim", "question", "dots", "heart", "zzz", "spark", "cloud", "sigh", "anger"]
-ACTIVITIES = ["draw", "write", "study", "build", "craft", "repair", "raise", "rest", "sleep", "wander"]
+ACTIVITIES = ["draw", "write", "study", "build", "craft", "repair", "raise", "rest", "sleep", "wander", "fell", "fish"]
 SHEET_SECTIONS = ["traits", "values", "fears", "quirks"]
 ACTIONS = ["sit", "stand", "gaze", "read", "write", "draw", "work", "pace", "sleep", "vigil"]
 WHERE = {  # where each activity happens, for the animation
     "draw": ("easel", "draw"), "write": ("desk", "write"), "study": ("bookshelf", "read"),
     "build": ("workbench", "work"), "craft": ("workbench", "work"), "rest": ("fire", "sit"),
     "sleep": ("bedroll", "sleep"), "wander": ("window", "pace"), "repair": ("fire", "work"),
-    "raise": ("courtyard", "work"),
+    "raise": ("courtyard", "work"), "fell": ("forest", "work"), "fish": ("lake", "sit"),
 }
 
 SEED = """You are a knight. You woke, some time ago, beside a small fire in a ruined stone keep,
@@ -203,7 +204,7 @@ EVENING_UTC = (2.5, 4.5)  # the long evening by the fire: about 9:30-11:30 PM US
 NIGHT_UTC = (5.0, 12.0)   # about midnight to 7 AM US Eastern: the knight sleeps through the night
 EXHAUSTED = 15            # below this, its plan must include a proper sleep
 SPENT = 5                 # at or below this, it's too tired for heavy work until it sleeps
-HEAVY_WORK = {"repair", "build", "craft", "raise"}
+HEAVY_WORK = {"repair", "build", "craft", "raise", "fell"}
 GLANCE_SHARE = 0.8        # light check-ins stop once the day's usage passes this share of its cap
 UNWELL_AFTER = 4          # failed check-ins in a row before the pages say it seems unwell
 GLANCE_GAP_MINUTES = 25
@@ -587,6 +588,9 @@ class Knight:
         self.needs_idle_minutes = minutes_since(self.needs.get("updated")) or 0
         self.needs["previous"] = {n: self.needs[n] for n in life.NEEDS}
         self.memory.setdefault("pastimes", [])
+        if outdoors.is_open():             # stumps sprout and grow back; fish he kept go off after a day or two
+            outdoors.grow(self.keep)
+            outdoors.fresh_fish(self.keep)
         self.events = []  # what happened this session, for reflection
 
     # --- talking to its own mind -------------------------------------------------
@@ -649,6 +653,9 @@ class Knight:
     def context(self, encounter, letter):
         parts = [f"It is {part_of_day()}. {weather.describe(self.sky)} {animals.line(self.sky)} {creatures.places_line(WORLD)}".strip(), life.describe_needs(self.needs),
                  life.describe_keep(self.keep)]
+        outside = " ".join(x for x in (outdoors.pile_line(self.keep), outdoors.fish_line(self.keep)) if x)
+        if outside:
+            parts.append(outside)
         if self.body["injuries"]:
             parts.append(encounters.describe_body(self.body))
         if self.memory.get("beings_since"):
@@ -801,9 +808,29 @@ class Knight:
             activities.remove("raise")           # no courtyard yet, or no room left in it
         if "raise" in activities and weather.blocks_courtyard(weather.at(self.sky, now())):
             activities.remove("raise")           # too wild out for courtyard work just now
+        trips = []
+        for trip in outdoors.ACTIVITIES:         # outside the walls: offered only when he can go now
+            ok, why = outdoors.can_go(trip, self.keep, now(), self.sky)
+            if not ok:
+                activities.remove(trip)
+                if why and outdoors.is_open():
+                    trips.append(f"- (not now: {why}) '{trip}'")
+                continue
+            if trip == "fell":
+                trips.append("- 'fell': take the axe to the forest edge west of the keep, fell a tree, split it and "
+                             f"carry it home (about {sum(outdoors.LOGS_PER_TREE) // 2} logs for the fire, a few days' "
+                             "worth, and a length or two of good timber for the workbench). About an hour and a half. "
+                             + outdoors.risk_words("fell") + ".")
+            else:
+                trips.append("- 'fish': take a rod down to the lake and fish from the bank into the evening (fish bite "
+                             "best at dusk). Restful; whatever you catch goes in your catch book, and you can keep the "
+                             "best to give away. About an hour and a half. " + outdoors.risk_words("fish") + ".")
+        if trips:
+            extra += ("\n\nOutside the walls (your choice whether to go; out there, beings that roam the land could "
+                      "come upon you, away from the walls):\n" + "\n".join(trips))
         if self.needs["rest"] <= SPENT:          # its body sets a limit its will can't push past
             activities = [a for a in activities if a not in HEAVY_WORK]
-            extra += ("\n\nYou are utterly spent. Heavy work (repairing, building, crafting, raising) is "
+            extra += ("\n\nYou are utterly spent. Heavy work (repairing, building, crafting, raising, felling) is "
                       "beyond you until you've slept.")
         choices = activities + [p["slug"] for p in pastimes] + [INVENT]
         data = self.ask("decide", (
@@ -992,6 +1019,7 @@ class Knight:
     def do_craft(self, decision):
         data = self.ask("craft", (
             f"You go to your workbench to make something for the keep: {decision['subject']}.\n"
+            + self.timber_line() +
             "Design it as a small 3D object built from simple shapes. Units are metres, y is up, "
             "the object rests on y=0 and is centred on x=0, z=0.\n"
             "Shapes and their size lists: box [width, height, depth]; cylinder [radiusTop, "
@@ -999,7 +1027,8 @@ class Knight:
             'Each part: {"shape": "", "size": [], "pos": [x, y, z], "rot": [x, y, z] (radians), '
             '"color": "#rrggbb"}. Use 3 to 24 parts. placement: "floor" (up to about 1.2 m tall), '
             '"table" or "shelf" (small things), or "wall" (hung on a wall).\n'
-            'Reply as JSON: {"name": "", "about": "one line", "placement": "", "parts": []}'
+            'Reply as JSON: {"name": "", "about": "one line", "placement": "", "parts": []'
+            + (', "uses_timber": false}' if outdoors.is_open() else '}')
         ), max_tokens=2600)
         design = life.validate_design(data)
         if not design:
@@ -1011,9 +1040,78 @@ class Knight:
             print(f"  [object held back: {why}]")
             return {"summary": f"made {design['name']} but broke it down for parts"}
         design["made"] = iso()
+        timber = bool(data.get("uses_timber")) and outdoors.is_open() and outdoors.use_timber(self.keep)
+        if timber:
+            design["timber"] = True
         self.keep["objects"].append(design)
         return {"summary": f"made {design['name']} ({design['about']}) and set it in the keep "
-                           f"({design['placement']})", "ok": True}
+                           f"({design['placement']})" + (", from a length of your own timber" if timber else ""), "ok": True}
+
+    def timber_line(self):
+        """What the workbench has in the way of wood (once the outdoors is open)."""
+        if not outdoors.is_open():
+            return ""
+        n = outdoors.wood(self.keep)["timber"]
+        if n:
+            return (f"On hand: {n} straight length{'s' if n != 1 else ''} of good timber from trees you felled. If what "
+                    "you make is mostly wood, it can use one (set uses_timber true); or leave the timber for later.\n")
+        return "No good timber on hand just now (felling a tree brings some); offcuts and scraps will do for small things.\n"
+
+    # --- outside the walls ----------------------------------------------------------
+
+    def outdoor_risk(self, trip):
+        """The trip's small chance of a minor injury (outdoors.risk), under the same caps as every
+        other injury. Returns the sentence for his summary, or ''."""
+        t = now()
+        what = outdoors.risk(trip, self.needs, weather.at(self.sky, t), outdoors.wet_before(self.sky, t))
+        body = self.body
+        if not what or len(body["injuries"]) >= encounters.INJURIES_MOST or encounters.severity(body) >= encounters.SEVERITY_MOST:
+            return ""
+        lo, hi = encounters.HEAL_DAYS[1]
+        body["injuries"].append({"what": what, "severity": 1, "by": trip,
+                                 "heals": iso(t + dt.timedelta(days=random.uniform(lo, hi)))})
+        if "soaking" in what:
+            life.change(self.needs, {"warmth": -outdoors.SOAKED})
+        life.change(self.needs, {"spirit": -4})
+        return f" It cost you: {what}."
+
+    def do_fell(self, decision):
+        got = outdoors.fell(self.keep)
+        hurt = self.outdoor_risk("fell")
+        where = "the woodshed" if outdoors.has_shed(self.keep) else "the hearth"
+        text = f"felled a {got['tree']} at the forest edge, split it and carried {got['logs']} logs to {where}"
+        if got["left"]:
+            text += f" (it was full: {got['left']} logs left stacked at the edge of the trees)"
+        text += (f", and {got['timber']} straight length{'s' if got['timber'] != 1 else ''} of timber for the workbench"
+                 if got["timber"] else "")
+        text += f". The pile holds {got['pile']} logs now, about {round(got['days'])} days of fire. A stump stands where the tree was."
+        return {"summary": text + hurt, "ok": True, "trip": "fell"}
+
+    def do_fish(self, decision):
+        t = now()
+        fish = outdoors.catch(t, weather.at(self.sky, t))
+        book = outdoors.load_book(WORLD)
+        new = outdoors.note_catch(book, fish, t)
+        outdoors.save_book(WORLD, book)
+        hurt = self.outdoor_risk("fish")
+        if not fish:
+            text = "fished the lake from the bank into the evening; nothing bit"
+            if weather.season(t) == "winter":
+                text += " (the fish are slow in the cold)"
+            return {"summary": text + "." + hurt, "ok": True, "trip": "fish"}
+        kept = outdoors.keep_best(self.keep, fish, t)
+        names = [outdoors.fish_name(f) for f in fish]
+        text = (f"fished the lake from the bank into the evening and caught {', '.join(names[:-1]) + ' and ' if len(names) > 1 else ''}"
+                f"{names[-1]}; noted {'each' if len(fish) > 1 else 'it'} in your catch book (the pages where you write down kinds and sizes), "
+                f"kept {' and '.join(outdoors.fish_name(f) for f in kept)} alive in a keep-net to give away, and let the rest go")
+        for f in new["first"]:
+            about = outdoors.FISH[f["kind"]].get("about")
+            text += f". It is the first {f['kind']} you have ever written down" + (f": {about}" if about else "")
+        for f in new["best"]:
+            text += f". Your biggest {f['kind']} yet"
+        if new["first"] or new["best"]:
+            life.change(self.needs, {"spirit": 4})
+        return {"summary": text + "." + hurt, "ok": True, "trip": "fish"}
 
     def do_study(self, decision):
         found = craft.wiki_study(decision["subject"] or "curiosities")
@@ -1187,6 +1285,10 @@ class Knight:
         exhausted = self.needs["rest"] < EXHAUSTED
         sleep_part = (f"\nYou are exhausted (rest {round(self.needs['rest'])}/100). Your body won't take "
                       "more: your plan must include proper sleep on the bedroll, an hour or more.") if exhausted else ""
+        if self.trip():                        # the time out there opens its plan, however it words it
+            out = outdoors.STRETCH[self.trip()]
+            sleep_part += (f"\nYour plan starts out at the {out[0]['place']} ({out[0]['note']}, about "
+                           f"{sum(x['minutes'] for x in out)} minutes): make that your first step, then plan what comes after.")
         project_part = ("\nYou worked on a workshop project; say in project_note what you'd like to "
                         "do next with it, and set project_done true if you consider it finished."
                         ) if getattr(self, "last_project", None) else ""
@@ -1256,7 +1358,7 @@ class Knight:
             "you're there, in your voice and in English, under 15 words each. Small and in the moment (a "
             "complaint, a joke, something you notice or wonder), not a summary of the diary, and "
             "not repeating each other. Visitors see them float above your helm.\n"
-            f"mood: one of {MOODS}. emote: one of {EMOTES}. place: one of {self.plan_places()}. "
+            f"mood: one of {MOODS}. emote: one of {EMOTES}. place: one of {self.plan_places(self.trip())}. "
             f"action: one of {ACTIONS}.\n"
             "self_description: rewrite it only if you feel you have changed; else ''.\n"
             'Reply as JSON: {"diary": "", "mood": "", "emote": "", "interests": [], '
@@ -1362,14 +1464,36 @@ class Knight:
                 print(f"  let a pastime go: {p['name']}")
         self.memory["pastimes"] = kept
 
-        steps = self.clean_plan(data.get("plan"), emote, held)
+        steps = self.clean_plan(data.get("plan"), emote, held, trip=self.trip())
         if not steps:
             steps = [{"place": "fire", "action": "sit", "minutes": 60, "emote": emote, "note": "resting", "thoughts": []}]
-        steps = self.body_limits(steps)
+        steps = self.body_limits(self.trip_first(steps))
         save("plan.json", {"start": iso(), "mood": mood, "steps": steps})
         self.memory["entries_since_condense"] = self.memory.get("entries_since_condense", 0) + 1
 
-    def clean_plan(self, raw, emote, held=False):
+    def trip(self):
+        """The trip outside the walls it made this wake (the last one), if any."""
+        return next((e["trip"] for e in reversed(self.events) if e.get("trip")), None)
+
+    def trip_first(self, steps):
+        """A trip this wake: its plan opens with the time out there (outdoors.STRETCH), as long as the
+        trip takes, whatever it wrote; it can't wander out there again later in the same plan."""
+        trip = self.trip()
+        if not trip:
+            return steps
+        stretch = [dict(x, thoughts=[]) for x in outdoors.STRETCH[trip]]
+        if not outdoors.has_shed(self.keep):
+            stretch = [dict(x, place="fire") if x["place"] == "woodshed" else x for x in stretch]
+        out_place = outdoors.PLACES[trip]
+        mine = next((x for x in steps if x["place"] == out_place), None)
+        if mine:                                # its own words for the time out there: its thoughts and note
+            stretch[0]["thoughts"] = mine["thoughts"]
+            stretch[0]["note"] = mine["note"] or stretch[0]["note"]
+            stretch[0]["emote"] = mine["emote"]
+        rest = [x for x in steps if x["place"] not in outdoors.OUT]
+        return (stretch + rest)[:6]
+
+    def clean_plan(self, raw, emote, held=False, trip=None):
         """Its plan, checked: known places and actions, sensible lengths, a few short thoughts."""
         steps = []
         for step in (raw or [])[:6]:
@@ -1381,7 +1505,7 @@ class Knight:
             thoughts = [] if held else [str(t).strip()[:140] for t in (step.get("thoughts") or [])
                                         if isinstance(t, str) and t.strip()][:2]
             steps.append({
-                "place": choice(step.get("place"), self.plan_places(), "fire"),
+                "place": choice(step.get("place"), self.plan_places(trip), "fire"),
                 "action": action,
                 "minutes": max(5, min(longest, int(minutes))) if isinstance(minutes, (int, float)) else 20,
                 "emote": choice(step.get("emote"), EMOTES, emote),
@@ -1409,9 +1533,11 @@ class Knight:
         print(f"  [its body takes over: sleeps {nap['minutes']} minutes (rest {round(rest)})]")
         return steps[:6]
 
-    def plan_places(self):
-        """Where it can be in its plan: its places, plus the unmended parts of the keep."""
-        return life.places(self.keep) + [f"repair:{k}" for k in life.repair_jobs(self.keep) if k in life.REPAIRS]
+    def plan_places(self, trip=None):
+        """Where it can be in its plan: its places, plus the unmended parts of the keep (and, after a
+        trip outside the walls this wake, the place it went)."""
+        return life.places(self.keep) + [f"repair:{k}" for k in life.repair_jobs(self.keep) if k in life.REPAIRS] + (
+            [outdoors.PLACES[trip]] if trip else [])
 
     def answer_letters(self, letter):
         """Each letter gets a moment of its own: read properly, with what that friend wrote before
@@ -1530,6 +1656,18 @@ class Knight:
         if not early:
             self.identity["nights_slept_through"] = self.identity.get("nights_slept_through", 0) + 1
 
+    def place_at(self, plan, t):
+        """Where its plan had it at time t (None outside the plan)."""
+        start = encounters._parse(plan.get("start"))
+        if not start or t < start:
+            return None
+        end = start
+        for s in plan.get("steps") or []:
+            end += dt.timedelta(minutes=s["minutes"])
+            if t < end:
+                return s["place"]
+        return None
+
     def doing_now(self, plan):
         """What it is doing in its plan right now, and what's still to come."""
         steps = plan.get("steps") or []
@@ -1563,6 +1701,16 @@ class Knight:
         doing = ("asleep on your bedroll, until it woke you" if woke else
                  f"{DOING.get(current['action'], current['action'])} at the {current['place']}" if current else
                  "dozing by the fire")
+        # out at the forest edge or the lake: a being that suits the outdoors and arrived while he was
+        # out meets him there; anything else, he sees the signs and comes back to the keep (outdoors.where_met)
+        out_place = current["place"] if current and current["place"] in outdoors.OUT and not woke else None
+        arrived = encounters._parse(a.get("start")) or now()
+        where = outdoors.where_met(kind, out_place, bool(out_place) and self.place_at(plan, arrived) == out_place)
+        if out_place:
+            doing = {"forest": "felling a tree at the forest edge", "lake": "fishing at the lake"}[out_place]
+            if where == "keep":
+                doing += ", until the signs from the keep drew you back"
+        a["where"] = where
         history, prepared, shown, shown_exchange = [], False, False, False
         a["seeing"] = best["step"]                                # (its mind describes only what he can see)
         partner = next((x for x in state["appearances"] if x.get("id") == a.get("with")), None)
@@ -1595,7 +1743,8 @@ class Knight:
                           + (f", {exchange[1]['kind']} replies" if len(exchange) > 1 else ", no reply"))
         if minds.can_think(self.brain, today_usage(), WORLD):   # the being's own mind: why it came, how it goes about it
             m = minds.arrive(self.brain, a, WORLD, f"It is {part_of_day()}. {weather.describe(self.sky)} "
-                             f"The knight is {'asleep' if woke else doing}.")
+                             f"The knight is {'asleep' if woke else doing}."
+                             + (" You come upon him out there, away from his keep." if where in outdoors.OUT else ""))
             if m:
                 minds.settle_in(a, m, entry)
                 print(f"  its mind: {m['approach']}: {m['why']}")
@@ -1605,6 +1754,8 @@ class Knight:
             ph = encounters.phase(a)
             opts = encounters.options(ph, kind)
             sc = encounters.scene(a, entry, best["step"], ph, history)
+            if not history and outdoors.where_words(where, out_place):
+                sc = outdoors.where_words(where, out_place) + " " + sc
             if helpable:                                          # visitors helping drive it off (a plain fact)
                 h = visitor_help(a)
                 if h and h["count"] > helped["count"]:
@@ -1629,6 +1780,7 @@ class Knight:
                  if self.keep.get("objects") else "") +
                 (f"Things you were given or traded for: {', '.join(f['what'] for f in self.keep['finds'][-6:])}.\n"
                  if person and self.keep.get("finds") else "") +
+                (outdoors.fish_line(self.keep) + "\n" if outdoors.is_open() and outdoors.fish_line(self.keep) else "") +
                 "\nWhat do you do? It is yours to decide; no option is the right one, and each has its "
                 "own risks and rewards:\n" + "\n".join(f"- [{k}] {v}" for k, v in opts.items()) +
                 "\nOr something of your own: describe it in how, and put in choice the option above it is closest to.\n"
@@ -1644,9 +1796,12 @@ class Knight:
                 (current["place"], current["action"], "dots") if current else ("fire", "sit", "dots"))
             if place in ("courtyard", "roadside", "bout") and "courtyard" not in life.places(self.keep):
                 place = "window"
+            if where in outdoors.OUT:                              # out there, he stays out there
+                place = where
             for x in state["appearances"]:                         # what he chose: his body on the page acts it out
                 if x.get("id") == a["id"]:                         # (watching it, keeping back, a hand on his hilt)
                     x["chose"] = {"choice": choice, "at": iso()}
+                    x["where"] = where
             (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
             self.set_status(True, place, action, emote, how[:100], thought=thought)
             checkpoint(f"{self.identity['name']} faces something")
@@ -1654,8 +1809,13 @@ class Knight:
                 "needs": self.needs, "body": self.body, "keep": self.keep, "entry": entry, "prepared": prepared,
                 "step": step, "week": encounters.recent(WORLD), "now": now(), "said": [h["happened"] for h in history],
                 "sky": (weather.at(self.sky, now()) or {}).get("kind", ""), "help": helped["count"],
-                "bouts": people.bouts(encounters._lines(WORLD / "encounters.jsonl")) if kind == "knight" else 0})
+                "bouts": people.bouts(encounters._lines(WORLD / "encounters.jsonl")) if kind == "knight" else 0,
+                "where": where})
             encounters.apply(out, a, self.needs, self.body, self.keep, entry, how)
+            if choice == "offer" and outdoors.is_open():          # a fish he kept, offered: it leaves his keeping
+                given = outdoors.give_fish(self.keep, how)
+                if given:
+                    out["text"] = (out["text"] + f" (You gave {outdoors.fish_name(given)}.)").strip()
             if a.get("mind") and minds.can_think(self.brain, today_usage(), WORLD):   # its answer, within the outcome
                 t = minds.turn(self.brain, a, choice, how, out)
                 if t:
@@ -1728,6 +1888,7 @@ class Knight:
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
         (WORLD / "bestiary.json").write_text(json.dumps(best, indent=2, ensure_ascii=False), encoding="utf-8")
         encounters.record(WORLD, {"time": iso(start), "id": a["id"], "kind": kind, "woke": woke, "steps": history,
+                                  **({"where": where} if where != "keep" or out_place else {}),
                                   **({"person": person} if person else {}),
                                   "injury": any(h.get("injury") for h in history),
                                   "damage": any(h.get("damage") for h in history),
@@ -1738,7 +1899,8 @@ class Knight:
                                   **({"with": a["with_kind"], "stance": a.get("stance")} if a.get("with_kind") else {})})
         told = " ".join(f"You chose to {h['choice'].replace('_', ' ')} ({h['how']}). {h['happened']}" for h in history)
         self.memory["beings_since"].append({"time": iso(start), "kind": kind, "text": (
-            ("It woke you in the night. " if woke else "") + encounters.scene(a, entry, best["step"], "here", [])
+            ("It woke you in the night. " if woke else "") + (outdoors.where_words(where, out_place) + " " if out_place else "")
+            + encounters.scene(a, entry, best["step"], "here", [])
             + (f" Visitors outside the walls tried to help drive it off: {visits.helpers_line(helped)}." if helped["count"] else "")
             + (" " + exchange_text if exchange_text else "") + " " + told)[:900]})
         if after.get("thought"):

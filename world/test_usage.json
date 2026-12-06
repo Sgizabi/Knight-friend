@@ -1,17 +1,13 @@
 {
-  "date": "2026-12-05",
-  "tokens": 3467,
+  "date": "2026-12-06",
+  "tokens": 6017,
   "by_model": {
-    "openai/gpt-oss-120b": 3467
+    "openai/gpt-oss-120b": 6017
   },
   "runs": [
     {
-      "note": "hundreds voice test",
-      "tokens": 2326
-    },
-    {
-      "note": "hundreds voice test",
-      "tokens": 1141
+      "note": "outdoors session A: decide + fishing reflection",
+      "tokens": 6017
     }
   ]
 }

@@ -296,13 +296,130 @@ def report(policy, ys):
           f"max mind tokens in a day {max(y.get('max_mind_day', 0) for y in ys)} (limit 60,000)")
 
 
+# --- outside the walls (outdoors.py): a stand-in's trips, played against the real weather and beings ---
+FELL_BELOW_DAYS = 2.5        # the stand-in fells when the pile is under this many days of fire...
+FISH_EVENINGS = .35          # ...and fishes on about a third of evenings
+
+
+def run_outdoors(years, seed=1):
+    """Felling and fishing for some years: does the fire run short, how often is he hurt out there,
+    what does he catch, which beings find him out there (and do the injury caps hold)."""
+    import outdoors
+    os.environ["KNIGHT_OUTSIDE"] = "on"
+    rng = random.Random(seed)
+    w = Path(tempfile.mkdtemp())
+    t0 = dt.datetime(2026, 11, 21, 5, tzinfo=dt.timezone.utc)           # midnight, keeper's clock
+    keep = life.load_keep(w)
+    keep["repairs"] = {k: v["needed"] for k, v in life.REPAIRS.items()}
+    keep["buildings"] = [{"key": k, "name": f"the {k}", "place": k, "plot": i, "done": 4, "needed": 4, "finished": "x"}
+                         for i, k in enumerate(["forge", "woodshed", "glasshouse", "bathhouse"])]
+    outdoors.wood(keep, t0)
+    body, log, ys = {"injuries": []}, [], []
+    book = outdoors.load_book(w)
+    year, out_kinds = collections.Counter(), collections.Counter()
+    worst_body = 0
+    for d in range(int(365 * years)):
+        day = t0 + dt.timedelta(days=d)
+        for h in (0, 12):
+            sched = weather.update(w, day + dt.timedelta(hours=h))
+            creatures.update(w, sched, day + dt.timedelta(hours=h), keep=keep)
+        state = creatures.load(w)
+        for hour in range(24):                                          # how warm the fire was, hour by hour
+            year["fire_hours"] += 1
+            year["fire_low"] += outdoors.fire_factor(keep, day + dt.timedelta(hours=hour)) < 1.0
+            year["fire_empty"] += outdoors.logs_at(keep, day + dt.timedelta(hours=hour)) < 1
+        trips = []
+        t_fell = day + dt.timedelta(hours=rng.uniform(8, 15.9))
+        if outdoors.days_of_fire(keep, t_fell) < FELL_BELOW_DAYS:
+            ok, _ = outdoors.can_go("fell", keep, t_fell, sched)
+            if ok:
+                trips.append(("fell", t_fell))
+            else:
+                year["fell_blocked"] += 1
+        t_fish = day + dt.timedelta(hours=rng.uniform(16.5, 22.9))      # any time in the evening window
+        if rng.random() < FISH_EVENINGS:
+            ok, _ = outdoors.can_go("fish", keep, t_fish, sched)
+            if ok:
+                trips.append(("fish", t_fish))
+            else:
+                year["fish_blocked"] += 1
+        for trip, t in trips:
+            encounters.heal(body, t)
+            needs = {"rest": rng.uniform(25, 85), "warmth": 60, "inspiration": 60, "spirit": 55}
+            if trip == "fell":
+                outdoors.fell(keep, rng, t)
+                outdoors.grow(keep, t)
+                year["fells"] += 1
+            else:
+                fish = outdoors.catch(t, weather.at(sched, t), rng)
+                outdoors.note_catch(book, fish, t)
+                year["fish_evenings"] += 1
+                year["fish"] += len(fish)
+                year["blank"] += not fish
+            hurt = outdoors.risk(trip, needs, weather.at(sched, t), outdoors.wet_before(sched, t), rng)
+            if hurt and len(body["injuries"]) < encounters.INJURIES_MOST and encounters.severity(body) < encounters.SEVERITY_MOST:
+                body["injuries"].append({"what": hurt, "severity": 1, "heals": (t + dt.timedelta(days=rng.uniform(2, 3))).isoformat()})
+                year[f"hurt_{trip}"] += 1
+            elif hurt:
+                year["hurt_capped"] += 1
+            place, end = outdoors.PLACES[trip], t + dt.timedelta(minutes=outdoors.STRETCH[trip][0]["minutes"])
+            for a in state["appearances"]:                              # who arrives while he is out there
+                start = creatures._parse(a["start"])
+                if not (t <= start < end) or a.get("cancelled") or a.get("sim_out") or a["kind"] not in creatures.KINDS:
+                    continue
+                where = outdoors.where_met(a["kind"], place, True)
+                year[f"arrive_{where}"] += 1
+                if where not in outdoors.OUT:
+                    continue
+                a["sim_out"] = True
+                nature = creatures.nature_of(a)
+                out_kinds[f"{a['kind']}@{place}"] += 1
+                year["met_out"] += 1
+                year[f"met_out_{nature}"] += 1
+                choice = rng.choice(["drive_off", "hide", "leave"] if nature in WARY else ["watch", "offer", "speak", "approach"])
+                week = [e for e in log if start - e["time"] < dt.timedelta(days=7)]
+                out = encounters.resolve(a, choice, "I " + rng.choice(NEUTRAL_WORDS), {
+                    "needs": needs, "body": body, "keep": keep, "entry": {}, "prepared": False, "step": 1, "week": week,
+                    "now": start, "said": [], "sky": (weather.at(sched, start) or {}).get("kind", ""), "where": place}, rng)
+                if out["injury"]:
+                    body["injuries"].append(out["injury"])
+                    year["hurt_by_being_out"] += 1
+                if out["damage"] or out["loss"]:
+                    year["keep_harmed_from_out"] += 1           # must stay 0: far from the walls
+                log.append({"time": start, "damage": out["damage"], "loss": out["loss"]})
+            worst_body = max(worst_body, len(body["injuries"]), encounters.severity(body))
+        if (d + 1) % 365 == 0:
+            year["stumps_now"] = sum(1 for f in keep["wood"]["felled"] if outdoors.stage(f, day) == "stump")
+            year["felled_record"] = len(keep["wood"]["felled"])
+            ys.append(year)
+            year = collections.Counter()
+        (w / "creatures.json").write_text(json.dumps(state), encoding="utf-8")   # (who already met him out there)
+    print(f"\n=== outdoors, {years:g} years (stand-in fells under {FELL_BELOW_DAYS} days of fire, fishes {FISH_EVENINGS:.0%} of evenings) ===")
+    for i, y in enumerate(ys, 1):
+        print(f"year {i}: fells {y['fells']} (blocked {y['fell_blocked']}), fire below best {y['fire_low'] / y['fire_hours']:.1%} "
+              f"of hours, empty {y['fire_empty'] / y['fire_hours']:.1%}; fishing {y['fish_evenings']} evenings "
+              f"(blocked {y['fish_blocked']}), {y['fish']} fish, blank {y['blank']}; hurt felling {y['hurt_fell']}, "
+              f"fishing {y['hurt_fish']}, by beings out there {y['hurt_by_being_out']} (capped {y['hurt_capped']}); "
+              f"met out there {y['met_out']} (hostile {y['met_out_hostile']}, nuisance {y['met_out_nuisance']}), "
+              f"arrived at the keep while out {y['arrive_keep']}, sky {y['arrive_anywhere']}; keep harmed from out "
+              f"{y['keep_harmed_from_out']}; stumps {y['stumps_now']}, record {y['felled_record']}")
+    print("worst body at once (injuries or severity):", worst_body, f"(caps {encounters.INJURIES_MOST} / {encounters.SEVERITY_MOST})")
+    print("catch book:", {k: (v["count"], v["best"]) for k, v in sorted(book["kinds"].items(), key=lambda kv: -kv[1]["count"])})
+    print("met out there, by kind:", dict(out_kinds.most_common()))
+    return ys
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", type=float, default=10)
     ap.add_argument("--policy", choices=["habit", "varied", "cautious", "bold", "all"], default="all")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--detail", action="store_true")
+    ap.add_argument("--outdoors", action="store_true", help="felling and fishing instead of the beings")
     args = ap.parse_args()
+    if args.outdoors:
+        run_outdoors(args.years, args.seed)
+        return
     for policy in (["habit", "varied", "cautious", "bold"] if args.policy == "all" else [args.policy]):
         report(policy, run(args.years, policy, args.seed, args.detail))
     kinds_report()

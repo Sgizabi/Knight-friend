@@ -678,8 +678,9 @@ def resolve(a, choice, how, ctx, rng=None):
         danger = c.get("danger", 0)
         out["effects"] = {"spirit": -8, "rest": -3} if danger else {"spirit": -4}
         week = ctx.get("week", [])
-        can_damage = sum(1 for e in week if e.get("damage")) < DAMAGE_PER_WEEK
-        can_take = sum(1 for e in week if e.get("loss")) < LOSSES_PER_WEEK
+        away = ctx.get("where") in ("forest", "lake")     # out there, far from the walls: it can't harm the keep or take
+        can_damage = not away and sum(1 for e in week if e.get("damage")) < DAMAGE_PER_WEEK   # what's in it; only him
+        can_take = not away and sum(1 for e in week if e.get("loss")) < LOSSES_PER_WEEK
         body = ctx["body"]
         can_hurt = danger >= 2 and len(body["injuries"]) < INJURIES_MOST and severity(body) < SEVERITY_MOST
         harms = []

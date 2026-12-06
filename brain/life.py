@@ -16,6 +16,7 @@ from pathlib import Path
 import creatures
 import weather
 import animals
+import outdoors
 
 NEEDS = ["rest", "warmth", "inspiration", "spirit"]
 
@@ -229,7 +230,7 @@ LOOK = {
     "accent": ["rust red", "sea blue", "moss green", "plum", "ochre", "slate grey", "bone white"],
     "feature": ["chimney", "bench", "shelves", "lantern", "awning", "flower boxes", "weathervane"],
 }
-WOODSHED_FIRE = 1.15      # the fire's warmth, with dry logs to hand
+WOODSHED_FIRE = 1.15      # the fire's warmth, with dry logs to hand (while outdoors is off; then the log pile decides)
 FORGE_EASE = .75          # the tiring part of repairs, crafting and building, with proper tools
 
 
@@ -345,7 +346,7 @@ def validate_building(data):
 
 def activity_effects(activity, keep):
     """How an activity moves its needs, given what it has built (a forge eases heavy work)."""
-    effects = dict(ACTIVITY_EFFECTS.get(activity, {}))
+    effects = dict(ACTIVITY_EFFECTS.get(activity) or outdoors.EFFECTS.get(activity, {}))
     if activity in ("repair", "craft", "raise") and building_works(keep, "forge") and effects.get("rest", 0) < 0:
         effects["rest"] = round(effects["rest"] * FORGE_EASE, 1)
     return effects
@@ -362,10 +363,14 @@ def place_rates(keep):
     return out
 
 
-def rates_for(keep):
-    """NEED_RATES as they are for it now (dry logs make the fire warmer)."""
+def rates_for(keep, t=None):
+    """NEED_RATES as they are for it at time t (now if not given). With the outdoors open, the log
+    pile then decides how warm the fire is (outdoors.fire_factor); before, a working woodshed gave
+    a flat bonus."""
     rates = {k: dict(v) for k, v in NEED_RATES.items()}
-    if keep and building_works(keep, "woodshed"):
+    if keep and outdoors.is_open():
+        rates["fire"]["warmth"] = round(rates["fire"]["warmth"] * outdoors.fire_factor(keep, t), 4)
+    elif keep and building_works(keep, "woodshed"):
         rates["fire"]["warmth"] = round(rates["fire"]["warmth"] * WOODSHED_FIRE, 4)
     return rates
 
@@ -509,12 +514,15 @@ def exposure(step, keep):
     return 1.0
 
 
-def step_rates(step, keep, period=None):
-    """The per-minute effect of one step of its plan (in the weather of that time)."""
+def step_rates(step, keep, period=None, t=None):
+    """The per-minute effect of one step of its plan (in the weather of that time; t: when, for the
+    log pile and the season)."""
     action, place = step.get("action"), step.get("place")
-    base, inside = rates_for(keep), place_rates(keep)
+    base, inside = rates_for(keep, t), place_rates(keep)
     if action == "sleep":
         rates = dict(base["sleep"])
+    elif place in outdoors.OUT:          # out at the forest edge or the lake (full weather, below)
+        rates = outdoors.rates(place, t)
     elif place == "fire":
         rates = dict(base["fire"])
     elif place in inside:
@@ -558,7 +566,8 @@ def live_out_plan(needs, plan, keep, sky=None):
         end = t + dt.timedelta(minutes=step.get("minutes", 20))
         m = _overlap_minutes(t, end, counted_from, now)
         if m > 0:
-            change(needs, {k: v * m for k, v in step_rates(step, keep, weather.at(sky, t)).items()}, keep)
+            mid = max(t, counted_from) + dt.timedelta(minutes=m / 2)
+            change(needs, {k: v * m for k, v in step_rates(step, keep, weather.at(sky, t), mid).items()}, keep)
         t = end
     m = _overlap_minutes(t, now, counted_from, now)   # dozed by the fire after the plan ran out
     if m > 0:
@@ -610,7 +619,8 @@ def export_state(world: Path, docs: Path):
                         "spirit_settle_per_hour": SPIRIT_SETTLE_PER_HOUR,
                         "drift_max_hours": DRIFT_MAX_HOURS, "hearth_warmth": HEARTH_WARMTH,
                         "saturate_above": SATURATE_ABOVE, "saturate_min": SATURATE_MIN,
-                        "window_inspiration": WINDOW_INSPIRATION},
+                        "window_inspiration": WINDOW_INSPIRATION,
+                        **({"outside_rates": {p: outdoors.rates(p) for p in outdoors.OUT}} if outdoors.is_open() else {})},
         "keep": {"repairs": {k: {"done": keep["repairs"][k], "needed": v["needed"],
                                  **({"damaged": True} if damaged(keep, k) else {})} for k, v in REPAIRS.items()},
                  "damage": {k: v.get("how", "") for k, v in keep.get("damage", {}).items()},
@@ -637,6 +647,8 @@ def export_state(world: Path, docs: Path):
         "animals": animals.export(weather.load(world)),
         # beings at the keep now or soon, and how much it can see (only once creatures are switched on)
         **({"creatures": c} if (c := creatures.export(world)) else {}),
+        # outside the walls (once open): the log pile and how fast it burns, timber, stumps, his catch book
+        **({"outside": o} if (o := outdoors.export(keep, world)) else {}),
         "exported": _now().replace(microsecond=0).isoformat(),
     }
     _save(docs / "data" / "state.json", state)
