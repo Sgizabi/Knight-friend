@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-06T13:02:43+00:00",
+  "start": "2026-12-06T15:01:42+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "question",
+      "note": "heat the bellows",
       "thoughts": [
-        "The timber feels heavier than I thought."
+        "Need more coal",
+        "Fire's still grumbling"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "sigh",
+      "note": "check log stack",
       "thoughts": [
-        "Rabbit looks like it’s scouting for firewood."
+        "Logs look dry enough",
+        "Hope rain stays off"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
       "emote": "music",
-      "note": "",
+      "note": "update inventory",
       "thoughts": [
-        "Bellows need a tighter grip today."
+        "Glass shards count up",
+        "Forgot to note the sparrow"
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "zzz",
+      "note": "short rest",
       "thoughts": [
-        "Crackling is oddly soothing this grey morning."
+        "Warm enough",
+        "Dream of a sturdier roof"
       ]
     }
-  ],
-  "applied_until": "2026-12-06T14:30:23+00:00",
-  "live_thought": {
-    "text": "Stone's cold, fire's warm, crows keep watch.",
-    "time": "2026-12-06T14:30:23+00:00"
-  }
+  ]
 }

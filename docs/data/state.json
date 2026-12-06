@@ -35,75 +35,74 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 147,
-    "last_wake": "2026-12-06T13:02:44+00:00",
+    "wakeups": 148,
+    "last_wake": "2026-12-06T15:01:42+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T13:02:43+00:00",
+    "start": "2026-12-06T15:01:42+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "question",
+        "note": "heat the bellows",
         "thoughts": [
-          "The timber feels heavier than I thought."
+          "Need more coal",
+          "Fire's still grumbling"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "sigh",
+        "note": "check log stack",
         "thoughts": [
-          "Rabbit looks like it’s scouting for firewood."
+          "Logs look dry enough",
+          "Hope rain stays off"
         ]
       },
       {
-        "place": "forge",
-        "action": "work",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
         "emote": "music",
-        "note": "",
+        "note": "update inventory",
         "thoughts": [
-          "Bellows need a tighter grip today."
+          "Glass shards count up",
+          "Forgot to note the sparrow"
         ]
       },
       {
-        "place": "fire",
+        "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "zzz",
+        "note": "short rest",
         "thoughts": [
-          "Crackling is oddly soothing this grey morning."
+          "Warm enough",
+          "Dream of a sturdier roof"
         ]
       }
-    ],
-    "applied_until": "2026-12-06T14:30:23+00:00",
-    "live_thought": {
-      "text": "Stone's cold, fire's warm, crows keep watch.",
-      "time": "2026-12-06T14:30:23+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T15:00:34+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-06T15:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "tighten the joints and check the seal",
-    "thought": "The fire's steady pop feels like a coworker reminding me there's still work to do"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 91.1,
-    "warmth": 76.6,
-    "inspiration": 76.9,
-    "spirit": 80.3
+    "rest": 85.1,
+    "warmth": 79.1,
+    "inspiration": 64.9,
+    "spirit": 84.2
   },
   "needs_prev": {
     "rest": 90.8,
@@ -111,7 +110,7 @@
     "inspiration": 76.9,
     "spirit": 81.1
   },
-  "needs_at": "2026-12-06T15:00:34+00:00",
+  "needs_at": "2026-12-06T15:01:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -209,128 +208,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A small metal bracket to keep the lantern from tipping.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.08
-            ],
-            "pos": [
-              0.015,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.08
-            ],
-            "pos": [
-              -0.015,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.02,
-              0.015
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.02,
-              -0.015
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-03T01:08:45+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A simple metal bracket to keep lanterns from swinging",
@@ -2558,6 +2435,185 @@
           }
         ],
         "made": "2026-12-06T13:00:39+00:00"
+      },
+      {
+        "name": "EastWallBrace",
+        "about": "A simple brace for the east wall made from offcut metal pieces",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.1
+            ],
+            "pos": [
+              0.2,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.1
+            ],
+            "pos": [
+              -0.2,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.6
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.05
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.6
+            ],
+            "pos": [
+              0.2,
+              0.3,
+              0.05
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.6
+            ],
+            "pos": [
+              -0.2,
+              0.3,
+              0.05
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.2,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              -0.2,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-06T15:00:38+00:00"
       }
     ],
     "buildings": [
@@ -2661,8 +2717,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T14:30:23+00:00",
-    "seen_until": "2026-12-06T12:55:35+00:00"
+    "updated": "2026-12-06T15:01:42+00:00",
+    "seen_until": "2026-12-06T14:55:32+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2931,5 +2987,5 @@
       }
     }
   },
-  "exported": "2026-12-06T15:00:34+00:00"
+  "exported": "2026-12-06T15:01:43+00:00"
 }
