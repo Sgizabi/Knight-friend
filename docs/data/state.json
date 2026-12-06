@@ -59,18 +59,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-06T13:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-06T13:00:37+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "add a sturdy timber brace to the east wall to improve stability and reduce my fear of collapse",
+    "thought": "The fire is humming louder today, like a coworker ready for a new job."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 68.6,
-    "inspiration": 88.3,
-    "spirit": 67.5
+    "warmth": 67.1,
+    "inspiration": 88.9,
+    "spirit": 79.4
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +78,7 @@
     "inspiration": 88.3,
     "spirit": 67.5
   },
-  "needs_at": "2026-12-06T13:00:34+00:00",
+  "needs_at": "2026-12-06T13:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2940,5 +2940,5 @@
       }
     }
   },
-  "exported": "2026-12-06T13:00:34+00:00"
+  "exported": "2026-12-06T13:00:37+00:00"
 }
