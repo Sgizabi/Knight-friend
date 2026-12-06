@@ -8915,6 +8915,109 @@
         }
       ],
       "made": "2026-12-06T21:00:35+00:00"
+    },
+    {
+      "name": "Mini Roof Support Frame",
+      "about": "A lightweight lattice to brace the cracked glasshouse roof using scrap metal bars.",
+      "placement": "floor",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            1.0,
+            0.1
+          ],
+          "pos": [
+            -0.4,
+            0.5,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            1.0,
+            0.1
+          ],
+          "pos": [
+            0.4,
+            0.5,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.05,
+            0.8
+          ],
+          "pos": [
+            -0.4,
+            0.9,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#999999"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.05,
+            0.8
+          ],
+          "pos": [
+            0.4,
+            0.9,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#999999"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.8,
+            0.05,
+            0.05
+          ],
+          "pos": [
+            0.0,
+            1.1,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        }
+      ],
+      "made": "2026-12-06T23:00:34+00:00"
     }
   ],
   "buildings": [

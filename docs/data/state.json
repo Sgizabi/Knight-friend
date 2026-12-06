@@ -29,48 +29,38 @@
       "fears": [],
       "quirks": [
         {
-          "text": "I hum low tunes while I work, especially when the fire crackles.",
-          "since": "2026-12-05T23:01:34+00:00"
+          "text": "I find myself watching any animal that appears for a few extra minutes, as if waiting for a secret instruction.",
+          "since": "2026-12-06T23:02:41+00:00"
         }
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 151,
-    "last_wake": "2026-12-06T21:01:37+00:00",
+    "wakeups": 152,
+    "last_wake": "2026-12-06T23:02:41+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T21:01:37+00:00",
+    "start": "2026-12-06T23:01:38+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "glasshouse",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "",
+        "note": "check roof brace tension",
         "thoughts": [
-          "These nails bite more than I expected"
+          "Hope the lattice stays tight."
         ]
       },
       {
         "place": "forge",
-        "action": "stand",
+        "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "music",
+        "note": "heat some tools",
         "thoughts": [
-          "Better check the bellows pressure"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Seedlings look greener under the overcast"
+          "Fire needs a little more wood."
         ]
       },
       {
@@ -78,32 +68,27 @@
         "action": "sit",
         "minutes": 20,
         "emote": "heart",
-        "note": "",
+        "note": "warm up",
         "thoughts": [
-          "Warmth feels like a coworker taking a coffee break"
+          "Evening chill is stubborn."
         ]
       }
-    ],
-    "applied_until": "2026-12-06T22:30:27+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stones hum, crows keep watch.",
-      "time": "2026-12-06T22:30:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-06T23:00:32+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-06T23:02:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The fire hums and the glass shards rattle in my pocket, so I think about adding another brace to the glasshouse roof."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 62.2,
-    "warmth": 87.2,
-    "inspiration": 76.2,
-    "spirit": 79.5
+    "rest": 56.2,
+    "warmth": 88.5,
+    "inspiration": 64.2,
+    "spirit": 83.6
   },
   "needs_prev": {
     "rest": 61.0,
@@ -111,7 +96,7 @@
     "inspiration": 76.2,
     "spirit": 80.3
   },
-  "needs_at": "2026-12-06T23:00:32+00:00",
+  "needs_at": "2026-12-06T23:02:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -209,128 +194,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A small metal bracket to keep lanterns from swinging",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.06
-            ],
-            "pos": [
-              -0.045,
-              0.03,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.06
-            ],
-            "pos": [
-              0.045,
-              0.03,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.04,
-              0.02
-            ],
-            "pos": [
-              -0.045,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.04,
-              0.02
-            ],
-            "pos": [
-              0.045,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-03T15:30:33+00:00"
-      },
       {
         "name": "Reinforced Forge Door Hinge",
         "about": "A sturdy hinge made of a metal plate and two supporting brackets",
@@ -2578,6 +2441,109 @@
           }
         ],
         "made": "2026-12-06T21:00:35+00:00"
+      },
+      {
+        "name": "Mini Roof Support Frame",
+        "about": "A lightweight lattice to brace the cracked glasshouse roof using scrap metal bars.",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              1.0,
+              0.1
+            ],
+            "pos": [
+              -0.4,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              1.0,
+              0.1
+            ],
+            "pos": [
+              0.4,
+              0.5,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.8
+            ],
+            "pos": [
+              -0.4,
+              0.9,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.8
+            ],
+            "pos": [
+              0.4,
+              0.9,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.8,
+              0.05,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              1.1,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-06T23:00:34+00:00"
       }
     ],
     "buildings": [
@@ -2681,8 +2647,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T22:30:27+00:00",
-    "seen_until": "2026-12-06T20:55:30+00:00"
+    "updated": "2026-12-06T23:02:41+00:00",
+    "seen_until": "2026-12-06T22:55:30+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2935,5 +2901,5 @@
       }
     }
   },
-  "exported": "2026-12-06T23:00:32+00:00"
+  "exported": "2026-12-06T23:02:41+00:00"
 }

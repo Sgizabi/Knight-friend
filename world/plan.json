@@ -1,35 +1,25 @@
 {
-  "start": "2026-12-06T21:01:37+00:00",
+  "start": "2026-12-06T23:01:38+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "glasshouse",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "check roof brace tension",
       "thoughts": [
-        "These nails bite more than I expected"
+        "Hope the lattice stays tight."
       ]
     },
     {
       "place": "forge",
-      "action": "stand",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "music",
+      "note": "heat some tools",
       "thoughts": [
-        "Better check the bellows pressure"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Seedlings look greener under the overcast"
+        "Fire needs a little more wood."
       ]
     },
     {
@@ -37,15 +27,10 @@
       "action": "sit",
       "minutes": 20,
       "emote": "heart",
-      "note": "",
+      "note": "warm up",
       "thoughts": [
-        "Warmth feels like a coworker taking a coffee break"
+        "Evening chill is stubborn."
       ]
     }
-  ],
-  "applied_until": "2026-12-06T22:30:27+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stones hum, crows keep watch.",
-    "time": "2026-12-06T22:30:27+00:00"
-  }
+  ]
 }
