@@ -61,7 +61,12 @@ def fake_urlopen(request, timeout=0):
 
 
 urllib.request.urlopen = fake_urlopen
+import streamlit.components.v2 as _v2  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
+
+# the test runner can't mount the Games tab's two-way board bridge ("not registered"), so it
+# gets a stand-in that mounts nothing and reports no move; the rest of the tab still runs
+_v2.component = lambda name, **kw: (lambda **kw2: None)
 
 # 1. a page that has been up a while: brain code loaded, then an update lands underneath
 sys.path.insert(0, str(T / "brain"))
@@ -101,8 +106,7 @@ assert any(c.endswith("/visit.yml/dispatches") for c in calls), calls
 assert sum("groq.com" in c for c in calls) >= 2, "the letter and the answer should both have been checked"
 
 # 4. helping drive off a hostile being, with a name to be remembered by
-fields = {w.label: w for w in at.text_input}
-fields["A name to be remembered by (optional)"].input("Kitty")
+at.text_input(key=f"helpname-{HOSTILE['id']}").input("Kitty")   # by key: the Games tab has a field with the same label
 next(b for b in at.button if b.label == "📣 Help drive it off").click()
 at.run()
 assert not at.exception, at.exception
