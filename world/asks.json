@@ -1,5 +1,16 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202612061901",
+    "time": "2026-12-06T19:01:34+00:00",
+    "text": "Do you think the deer herd moves north in winter?",
+    "options": [
+      "Yes",
+      "No",
+      "Not sure"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",

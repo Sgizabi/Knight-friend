@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.943,
-    "craft": 24.943
+    "repair": 24.945,
+    "craft": 24.945
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 5,
+  "entries_since_condense": 6,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 67,
-      "strength": 13.436,
-      "last": "2026-12-06T17:00:36+00:00"
+      "times": 68,
+      "strength": 13.859,
+      "last": "2026-12-06T19:00:33+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 1.522,
+      "strength": 1.461,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "Stone warm, fire steady, crows keep watch."
   ],
   "last_glance": "2026-12-06T18:30:27+00:00",
-  "visits_seen_until": "2026-12-06T16:55:32+00:00",
+  "visits_seen_until": "2026-12-06T18:55:30+00:00",
   "visits_today": {
     "date": "20261204",
     "gift_each": {},
@@ -78,13 +78,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261206",
-  "beings_since": [
-    {
-      "time": "2026-12-06T17:30:23+00:00",
-      "kind": "knight",
-      "text": "A rider on the old road, the sun catching on mail. You see another knight who has reined in on the road outside your south wall and got down from the saddle, holding the horse by the bridle and looking over the wall at the keep. A knight on a grey horse, in mail and a surcoat, carrying a shield of blue and gold, divided on a slant, bearing a purple lozenge. They give their name as Sir Wystan of Harrowmere. You chose to speak (I step out of the forge, wipe my hands, and ask him why he wants a bout.). You talk a little; Sir Wystan answers politely, no more. Sir Wystan tilts his head and smiles beneath the helm, lifting it to reveal a calm face. He places the round steel against the low stone wall by the road. Sir Wystan says: \"My arm has grown dull from too much riding, friend, and I seek only to loosen the joints with a few friendly passes.\" You chose to spar (I step forward, hand him my "
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-06T17:31:50+00:00",
   "games": {
     "tictactoe": {
