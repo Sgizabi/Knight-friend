@@ -36,13 +36,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 146,
-    "last_wake": "2026-12-06T09:00:32+00:00",
-    "nights_slept_through": 67
+    "last_wake": "2026-12-06T11:00:28+00:00",
+    "nights_slept_through": 68
   },
   "plan": {
     "start": "2026-12-06T11:00:28+00:00",
     "mood": "content",
-    "applied_until": "2026-12-06T11:00:28+00:00",
+    "applied_until": "2026-12-06T12:00:31+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -51,30 +51,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "Stone cold, but the fire's warmth holds.",
+      "time": "2026-12-06T12:00:31+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-06T11:00:29+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-06T12:00:32+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 70.1,
+    "inspiration": 87.6,
+    "spirit": 67.9
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 73.1,
     "inspiration": 86.1,
     "spirit": 68.7
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 79.1,
-    "inspiration": 82.3,
-    "spirit": 70.5
-  },
-  "needs_at": "2026-12-06T11:00:29+00:00",
+  "needs_at": "2026-12-06T12:00:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2662,7 +2666,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-06T11:00:28+00:00",
+    "updated": "2026-12-06T12:00:31+00:00",
     "seen_until": "2026-12-06T02:25:24+00:00"
   },
   "gifts": [],
@@ -2818,18 +2822,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-06T11:00:00+00:00",
-      "end": "2026-12-06T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-06T12:00:00+00:00",
       "end": "2026-12-06T13:00:00+00:00",
       "kinds": [
@@ -2908,6 +2900,17 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-06T19:00:00+00:00",
+      "end": "2026-12-06T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2942,5 +2945,5 @@
       }
     }
   },
-  "exported": "2026-12-06T11:00:29+00:00"
+  "exported": "2026-12-06T12:00:32+00:00"
 }
