@@ -32,5 +32,10 @@
         "A quiet break before the next repair"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-06T03:30:23+00:00",
+  "live_thought": {
+    "text": "The fire's crackle feels like old stone breathing.",
+    "time": "2026-12-06T03:30:23+00:00"
+  }
 }
