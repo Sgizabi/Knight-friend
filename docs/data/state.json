@@ -102,18 +102,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T02:30:28+00:00",
-    "place": "workbench",
-    "action": "work",
+    "since": "2026-12-07T02:33:31+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "use spare stone and wood to create a simple rack that keeps the shards from rattling around the shelf",
-    "thought": "The fire is steady, the owl watches the dead tree. I have a few shards left to sort and I could use the extra inspiration to make a small stone holder."
+    "note": "update inventory and note any cracks",
+    "thought": "The fire is steady, the stones feel cold enough to count."
   },
   "needs": {
-    "rest": 55.1,
-    "warmth": 91.1,
-    "inspiration": 77.5,
-    "spirit": 82.6
+    "rest": 49.1,
+    "warmth": 92.1,
+    "inspiration": 65.5,
+    "spirit": 86.1
   },
   "needs_prev": {
     "rest": 52.9,
@@ -121,7 +121,7 @@
     "inspiration": 77.0,
     "spirit": 78.9
   },
-  "needs_at": "2026-12-07T02:30:28+00:00",
+  "needs_at": "2026-12-07T02:33:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -219,147 +219,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Reinforced Forge Door Hinge",
-        "about": "A sturdy hinge made of a metal plate and two supporting brackets",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.2,
-              0.02
-            ],
-            "pos": [
-              -0.04,
-              0.8,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.2,
-              0.02
-            ],
-            "pos": [
-              0.04,
-              0.8,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.1
-            ],
-            "pos": [
-              -0.04,
-              0.8,
-              0.01
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.1
-            ],
-            "pos": [
-              0.04,
-              0.8,
-              0.01
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.1
-            ],
-            "pos": [
-              -0.04,
-              0.8,
-              -0.01
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.1
-            ],
-            "pos": [
-              0.04,
-              0.8,
-              -0.01
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          }
-        ],
-        "made": "2026-12-04T01:30:30+00:00"
-      },
       {
         "name": "Glass Shard Shelf",
         "about": "A small wall-mounted shelf made of glass shards on a metal frame",
@@ -2569,6 +2428,109 @@
           }
         ],
         "made": "2026-12-06T23:00:34+00:00"
+      },
+      {
+        "name": "Shard Holder",
+        "about": "A low stone base with a small wooden lip to keep glass shards from rolling off",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.05,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              -0.15,
+              0.05,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.15,
+              0.05,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              -0.15,
+              0.05,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.15,
+              0.05,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          }
+        ],
+        "made": "2026-12-07T02:30:31+00:00"
       }
     ],
     "buildings": [
@@ -2923,5 +2885,5 @@
       }
     }
   },
-  "exported": "2026-12-07T02:30:28+00:00"
+  "exported": "2026-12-07T02:33:31+00:00"
 }
