@@ -35,75 +35,60 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 159,
-    "last_wake": "2026-12-07T21:01:38+00:00",
+    "wakeups": 160,
+    "last_wake": "2026-12-07T23:02:45+00:00",
     "nights_slept_through": 72
   },
   "plan": {
-    "start": "2026-12-07T21:01:38+00:00",
+    "start": "2026-12-07T23:01:42+00:00",
     "mood": "content",
     "steps": [
-      {
-        "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Rain makes fire greedy"
-        ]
-      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "question",
+        "note": "check bolt tightness",
         "thoughts": [
-          "Bolt module feels tighter"
+          "These bolts need a second look."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
+        "place": "woodshed",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "dots",
+        "note": "inspect logs",
         "thoughts": [
-          "Need to note moss growth"
+          "Logs look dry enough for tonight."
         ]
       },
       {
-        "place": "fire",
+        "place": "bedroll",
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "rest a bit",
         "thoughts": [
-          "Stone jokes still burn"
+          "Rain sounds like a noisy coworker."
         ]
       }
-    ],
-    "applied_until": "2026-12-07T22:30:31+00:00",
-    "live_thought": {
-      "text": "Rain drums, fire crackles, stone warm, ideas flicker.",
-      "time": "2026-12-07T22:30:31+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T23:00:35+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-07T23:02:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The rain taps the roof, but the new frame holds. I could tighten a few more bolts or add another shard holder."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 69.3,
-    "warmth": 88.3,
-    "inspiration": 82.9,
-    "spirit": 76.3
+    "rest": 63.3,
+    "warmth": 89.5,
+    "inspiration": 70.9,
+    "spirit": 81.0
   },
   "needs_prev": {
     "rest": 68.3,
@@ -111,7 +96,7 @@
     "inspiration": 82.9,
     "spirit": 77.0
   },
-  "needs_at": "2026-12-07T23:00:35+00:00",
+  "needs_at": "2026-12-07T23:02:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -209,280 +194,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Reinforced Glasshouse Frame",
-        "about": "A simple frame to hold broken glass panels",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              2.0,
-              0.1,
-              0.1
-            ],
-            "pos": [
-              -0.95,
-              0.05,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              2.0,
-              0.1,
-              0.1
-            ],
-            "pos": [
-              0.95,
-              0.05,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.1
-            ],
-            "pos": [
-              -1.0,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.1
-            ],
-            "pos": [
-              1.0,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.1,
-              1.2
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              0.6
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.1,
-              1.2
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              -0.6
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.5
-            ],
-            "pos": [
-              -0.9,
-              0.3,
-              0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.5
-            ],
-            "pos": [
-              -0.9,
-              0.3,
-              -0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.5
-            ],
-            "pos": [
-              0.9,
-              0.3,
-              0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.5
-            ],
-            "pos": [
-              0.9,
-              0.3,
-              -0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              -0.9,
-              0.4,
-              0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              -0.9,
-              0.4,
-              -0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              0.9,
-              0.4,
-              0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              0.9,
-              0.4,
-              -0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-05T01:00:32+00:00"
-      },
       {
         "name": "East Wall Roof Support",
         "about": "Simple wooden braces to keep the east wall roof from falling",
@@ -2366,6 +2077,223 @@
           }
         ],
         "made": "2026-12-07T17:00:42+00:00"
+      },
+      {
+        "name": "Shard Keeper Frame Reinforcement",
+        "about": "A low metal‑and‑scrap frame to hold broken glass shards safely.",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              -0.02,
+              0.06,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.02,
+              0.06,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              -0.02,
+              0.06,
+              -0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.02,
+              0.06,
+              -0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.12
+            ],
+            "pos": [
+              -0.02,
+              0.06,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.12
+            ],
+            "pos": [
+              0.02,
+              0.06,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.12
+            ],
+            "pos": [
+              -0.02,
+              0.06,
+              -0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.12
+            ],
+            "pos": [
+              0.02,
+              0.06,
+              -0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.01,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.03,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.01,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          }
+        ],
+        "made": "2026-12-07T23:00:39+00:00"
       }
     ],
     "buildings": [
@@ -2469,8 +2397,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T22:30:31+00:00",
-    "seen_until": "2026-12-07T20:55:32+00:00"
+    "updated": "2026-12-07T23:02:45+00:00",
+    "seen_until": "2026-12-07T22:55:33+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2722,5 +2650,5 @@
       }
     }
   },
-  "exported": "2026-12-07T23:00:35+00:00"
+  "exported": "2026-12-07T23:02:45+00:00"
 }

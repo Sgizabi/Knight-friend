@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-07T21:01:38+00:00",
+  "start": "2026-12-07T23:01:42+00:00",
   "mood": "content",
   "steps": [
-    {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Rain makes fire greedy"
-      ]
-    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "question",
+      "note": "check bolt tightness",
       "thoughts": [
-        "Bolt module feels tighter"
+        "These bolts need a second look."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "woodshed",
+      "action": "gaze",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "dots",
+      "note": "inspect logs",
       "thoughts": [
-        "Need to note moss growth"
+        "Logs look dry enough for tonight."
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "rest a bit",
       "thoughts": [
-        "Stone jokes still burn"
+        "Rain sounds like a noisy coworker."
       ]
     }
-  ],
-  "applied_until": "2026-12-07T22:30:31+00:00",
-  "live_thought": {
-    "text": "Rain drums, fire crackles, stone warm, ideas flicker.",
-    "time": "2026-12-07T22:30:31+00:00"
-  }
+  ]
 }
