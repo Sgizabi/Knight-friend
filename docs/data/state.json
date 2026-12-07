@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-07T15:30:26+00:00",
+    "applied_until": "2026-12-07T16:00:41+00:00",
     "live_thought": {
-      "text": "Logs stacked neat, stone cold, I could sharpen my axe.",
-      "time": "2026-12-07T15:30:26+00:00"
+      "text": "The ink's dry, the stone's cold, I can still hear the crows outside.",
+      "time": "2026-12-07T16:00:41+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T15:30:26+00:00",
+    "since": "2026-12-07T16:00:41+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.5,
+    "warmth": 73.5,
+    "inspiration": 68.7,
+    "spirit": 79.5
+  },
+  "needs_prev": {
     "rest": 84.8,
     "warmth": 76.4,
     "inspiration": 68.7,
     "spirit": 80.3
   },
-  "needs_prev": {
-    "rest": 86.5,
-    "warmth": 75.3,
-    "inspiration": 68.7,
-    "spirit": 81.1
-  },
-  "needs_at": "2026-12-07T15:30:26+00:00",
+  "needs_at": "2026-12-07T16:00:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -169,14 +169,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2526,7 +2526,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T15:30:26+00:00",
+    "updated": "2026-12-07T16:00:41+00:00",
     "seen_until": "2026-12-07T14:55:35+00:00"
   },
   "gifts": [],
@@ -2682,15 +2682,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-07T15:00:00+00:00",
-      "end": "2026-12-07T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-07T16:00:00+00:00",
       "end": "2026-12-07T17:00:00+00:00",
       "kinds": [
@@ -2772,6 +2763,14 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-07T23:00:00+00:00",
+      "end": "2026-12-08T00:00:00+00:00",
+      "kinds": [
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2812,5 +2811,5 @@
       }
     }
   },
-  "exported": "2026-12-07T15:30:27+00:00"
+  "exported": "2026-12-07T16:00:41+00:00"
 }
