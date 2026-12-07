@@ -368,7 +368,14 @@
         "name": "Yolande",
         "who": "a minstrel",
         "they": "she"
-      }
+      },
+      "queued": true,
+      "queued_at": "2026-12-07T18:30:34+00:00",
+      "chose": {
+        "choice": "prepare",
+        "at": "2026-12-07T18:30:37+00:00"
+      },
+      "where": "keep"
     },
     {
       "id": "crawl-202612081311",

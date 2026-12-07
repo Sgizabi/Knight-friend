@@ -74,34 +74,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-07T18:00:37+00:00",
+    "applied_until": "2026-12-07T18:30:36+00:00",
     "live_thought": {
       "text": "The fire cracks, the cat purrs, stone feels warm.",
       "time": "2026-12-07T18:00:37+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-07T18:00:38+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-07T18:30:37+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "exclaim",
+    "note": "I lower the fire, secure the door with a bolt, and set the shard holder nearby. I keep a shard of gl",
+    "thought": "Better make sure the door's not a surprise."
   },
   "needs": {
+    "rest": 77.6,
+    "warmth": 85.2,
+    "inspiration": 56.7,
+    "spirit": 80.1
+  },
+  "needs_prev": {
     "rest": 76.9,
     "warmth": 84.5,
     "inspiration": 56.7,
     "spirit": 80.9
   },
-  "needs_prev": {
-    "rest": 76.8,
-    "warmth": 82.3,
-    "inspiration": 56.7,
-    "spirit": 81.7
-  },
-  "needs_at": "2026-12-07T18:00:38+00:00",
+  "needs_at": "2026-12-07T18:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +159,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2722,6 +2722,11 @@
           "who": "a minstrel",
           "they": "she"
         },
+        "chose": {
+          "choice": "prepare",
+          "at": "2026-12-07T18:30:37+00:00"
+        },
+        "where": "keep",
         "render": "traveller",
         "nature": "gentle",
         "times": 0
@@ -2763,5 +2768,5 @@
       }
     }
   },
-  "exported": "2026-12-07T18:00:38+00:00"
+  "exported": "2026-12-07T18:30:37+00:00"
 }

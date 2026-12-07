@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-07T18:00:38+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-07T18:30:37+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "exclaim",
+  "note": "I lower the fire, secure the door with a bolt, and set the shard holder nearby. I keep a shard of gl",
+  "thought": "Better make sure the door's not a surprise."
 }
