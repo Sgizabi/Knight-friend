@@ -8,7 +8,9 @@
       "No",
       "Not sure"
     ],
-    "tally": {},
+    "tally": {
+      "0": 1
+    },
     "said": []
   },
   "past": [

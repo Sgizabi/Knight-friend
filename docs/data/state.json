@@ -102,18 +102,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T02:30:24+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T02:30:28+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "use spare stone and wood to create a simple rack that keeps the shards from rattling around the shelf",
+    "thought": "The fire is steady, the owl watches the dead tree. I have a few shards left to sort and I could use the extra inspiration to make a small stone holder."
   },
   "needs": {
-    "rest": 52.9,
-    "warmth": 90.7,
-    "inspiration": 77.0,
-    "spirit": 78.9
+    "rest": 55.1,
+    "warmth": 91.1,
+    "inspiration": 77.5,
+    "spirit": 82.6
   },
   "needs_prev": {
     "rest": 52.9,
@@ -121,7 +121,7 @@
     "inspiration": 77.0,
     "spirit": 78.9
   },
-  "needs_at": "2026-12-07T02:30:24+00:00",
+  "needs_at": "2026-12-07T02:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2923,5 +2923,5 @@
       }
     }
   },
-  "exported": "2026-12-07T02:30:24+00:00"
+  "exported": "2026-12-07T02:30:28+00:00"
 }
