@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-07T22:00:26+00:00",
+    "applied_until": "2026-12-07T22:30:31+00:00",
     "live_thought": {
-      "text": "Rain drums on roof, stone warm, ideas humming.",
-      "time": "2026-12-07T22:00:26+00:00"
+      "text": "Rain drums, fire crackles, stone warm, ideas flicker.",
+      "time": "2026-12-07T22:30:31+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T22:00:27+00:00",
+    "since": "2026-12-07T22:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.3,
+    "warmth": 87.9,
+    "inspiration": 82.9,
+    "spirit": 77.0
+  },
+  "needs_prev": {
     "rest": 67.2,
     "warmth": 84.8,
     "inspiration": 82.9,
     "spirit": 77.7
   },
-  "needs_prev": {
-    "rest": 68.8,
-    "warmth": 85.6,
-    "inspiration": 82.9,
-    "spirit": 78.4
-  },
-  "needs_at": "2026-12-07T22:00:27+00:00",
+  "needs_at": "2026-12-07T22:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2469,7 +2469,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T22:00:26+00:00",
+    "updated": "2026-12-07T22:30:31+00:00",
     "seen_until": "2026-12-07T20:55:32+00:00"
   },
   "gifts": [],
@@ -2734,5 +2734,5 @@
       }
     }
   },
-  "exported": "2026-12-07T22:00:27+00:00"
+  "exported": "2026-12-07T22:30:32+00:00"
 }
