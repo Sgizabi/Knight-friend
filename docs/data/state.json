@@ -40,78 +40,41 @@
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-07T02:40:43+00:00",
+    "start": "2026-12-07T05:00:30+00:00",
     "mood": "content",
+    "applied_until": "2026-12-07T05:00:30+00:00",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Stone jokes are getting old"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need to seal those new cracks"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "More logs would keep the fire steady"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "music",
-        "note": "",
-        "thoughts": [
-          "Catalog the shards before they multiply"
-        ]
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 120,
+        "emote": "zzz",
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-07T04:30:27+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stones warm, I watch the flames.",
-      "time": "2026-12-07T04:30:27+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T04:30:27+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-07T05:00:30+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 37.5,
+    "warmth": 90.1,
+    "inspiration": 76.9,
+    "spirit": 86.1
+  },
+  "needs_prev": {
     "rest": 36.3,
     "warmth": 89.8,
     "inspiration": 76.9,
     "spirit": 87.1
   },
-  "needs_prev": {
-    "rest": 35.1,
-    "warmth": 89.5,
-    "inspiration": 76.9,
-    "spirit": 88.1
-  },
-  "needs_at": "2026-12-07T04:30:27+00:00",
+  "needs_at": "2026-12-07T05:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -169,14 +132,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2472,7 +2435,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T04:30:27+00:00",
+    "updated": "2026-12-07T05:00:30+00:00",
     "seen_until": "2026-12-07T02:25:26+00:00"
   },
   "gifts": [],
@@ -2622,13 +2585,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-07T04:00:00+00:00",
-      "end": "2026-12-07T05:00:00+00:00",
-      "kinds": [
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-07T05:00:00+00:00",
       "end": "2026-12-07T06:00:00+00:00",
       "kinds": [
@@ -2687,35 +2643,22 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-07T12:00:00+00:00",
+      "end": "2026-12-07T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "larva-202612070323",
-        "kind": "larva",
-        "start": "2026-12-07T03:23:00+00:00",
-        "end": "2026-12-07T04:32:00+00:00",
-        "variant": {
-          "size": 0.9,
-          "hue": -0.041,
-          "mark": "",
-          "age": "old"
-        },
-        "arrival": "meteor",
-        "caption": "It seems to listen. It tilts its tall chrysalis toward the knight, splitting a sliver of glowing chitin from its side and letting it drift to the ground. The fading wing-case settles near the ruined hearth, pulsing with soft light as the cr",
-        "caption_at": "2026-12-07T03:31:48+00:00",
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-07T03:31:46+00:00"
-        },
-        "where": "keep",
-        "render": "larva",
-        "nature": "gentle",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": [
       {
@@ -2752,5 +2695,5 @@
       }
     }
   },
-  "exported": "2026-12-07T04:30:27+00:00"
+  "exported": "2026-12-07T05:00:30+00:00"
 }

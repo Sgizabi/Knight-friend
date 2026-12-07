@@ -1,5 +1,5 @@
 {
-  "points": 38,
+  "points": 42,
   "step": 1,
   "kinds": {
     "fog": {
@@ -74,7 +74,10 @@
         "I call out to it, asking why it seeks the fire. I keep my distance."
       ],
       "name": "Glowing Chrysalis",
-      "note": "It tilted toward the fire, then dropped a glowing sliver that pulsed near the hearth. It seemed to want warmth."
+      "note": "It tilted toward the fire, then dropped a glowing sliver that pulsed near the hearth. It seemed to want warmth.",
+      "first": "2026-12-07T03:23:00+00:00",
+      "count": 1,
+      "last": "2026-12-07T03:23:00+00:00"
     }
   },
   "people": {
