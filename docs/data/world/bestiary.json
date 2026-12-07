@@ -109,7 +109,10 @@
         "I step forward, holding the glass shard, and ask Yolande what she hopes to hear."
       ],
       "name": "Yolande the minstrel",
-      "note": "Yolande arrived, sang a bright chord, and left a silver lute string as a gift."
+      "note": "Yolande arrived, sang a bright chord, and left a silver lute string as a gift.",
+      "first": "2026-12-07T18:34:00+00:00",
+      "count": 1,
+      "last": "2026-12-07T18:34:00+00:00"
     }
   }
 }

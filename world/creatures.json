@@ -389,7 +389,8 @@
         "approach": "friendly",
         "doing": "It sets the lute on the grass near the wall and leans against the stones. It smiles at the dozing knight by the fire.",
         "says": "Forgive the noise, traveler. The rain is coming, and I have a verse that needs a warm ear."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "crawl-202612081311",
@@ -487,7 +488,9 @@
       "form": "minstrel",
       "name": "Yolande",
       "who": "a minstrel",
-      "they": "she"
+      "they": "she",
+      "visits": 1,
+      "last": "2026-12-07T18:34:00+00:00"
     }
   }
 }

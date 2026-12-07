@@ -87,11 +87,16 @@
           "Good thing I talked to it earlier."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-07T19:34:50+00:00",
+    "live_thought": {
+      "text": "The metal glows, the stone feels warm, ideas sparking like sparks.",
+      "time": "2026-12-07T19:34:50+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T19:01:40+00:00",
+    "since": "2026-12-07T19:34:51+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.0,
+    "warmth": 85.0,
+    "inspiration": 75.6,
+    "spirit": 81.4
+  },
+  "needs_prev": {
     "rest": 75.3,
     "warmth": 85.7,
     "inspiration": 75.6,
     "spirit": 82.3
   },
-  "needs_prev": {
-    "rest": 77.6,
-    "warmth": 85.2,
-    "inspiration": 65.1,
-    "spirit": 83.1
-  },
-  "needs_at": "2026-12-07T19:01:41+00:00",
+  "needs_at": "2026-12-07T19:34:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +173,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2468,7 +2473,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T19:01:40+00:00",
+    "updated": "2026-12-07T19:34:50+00:00",
     "seen_until": "2026-12-07T18:55:35+00:00"
   },
   "gifts": [],
@@ -2708,40 +2713,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "traveller-202612071834",
-        "kind": "traveller",
-        "start": "2026-12-07T18:34:00+00:00",
-        "end": "2026-12-07T19:20:00+00:00",
-        "variant": {
-          "size": 1.11,
-          "hue": 0.006,
-          "mark": "",
-          "age": "",
-          "kind": "minstrel"
-        },
-        "caption": "Yolande listens, and talks back readily. Yolande smiles widely, reaches into her pack, and drops a single silver lute string onto the grass near the wall before turning back to the road. Yolande says: \"For your ear, since you gave me a voic",
-        "caption_at": "2026-12-07T18:33:20+00:00",
-        "person": {
-          "id": "traveller-2026-12-07-914",
-          "kind": "traveller",
-          "form": "minstrel",
-          "name": "Yolande",
-          "who": "a minstrel",
-          "they": "she"
-        },
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-07T18:33:17+00:00"
-        },
-        "where": "keep",
-        "render": "traveller",
-        "nature": "gentle",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": [
       {
@@ -2778,5 +2750,5 @@
       }
     }
   },
-  "exported": "2026-12-07T19:01:41+00:00"
+  "exported": "2026-12-07T19:34:51+00:00"
 }
