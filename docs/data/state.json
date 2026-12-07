@@ -35,13 +35,13 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 153,
-    "last_wake": "2026-12-07T01:01:33+00:00",
+    "wakeups": 154,
+    "last_wake": "2026-12-07T02:40:43+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-07T01:01:33+00:00",
-    "mood": "restless",
+    "start": "2026-12-07T02:40:43+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "fire",
@@ -50,70 +50,55 @@
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "The fire feels a bit too chatty tonight"
+          "Stone jokes are getting old"
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Need to seal those new cracks"
         ]
       },
       {
         "place": "woodshed",
-        "action": "work",
+        "action": "stand",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Logs are dry enough, no need to ration"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "work",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "The seedlings sway, but I’m not sure they need more support"
+          "More logs would keep the fire steady"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "exclaim",
+        "emote": "music",
         "note": "",
         "thoughts": [
-          "Need to note the chipped stone before it gets lost"
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the night"
+          "Catalog the shards before they multiply"
         ]
       }
-    ],
-    "applied_until": "2026-12-07T02:00:27+00:00",
-    "live_thought": {
-      "text": "The glass hums, light spreads, ideas prick like frost.",
-      "time": "2026-12-07T02:00:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T02:39:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-07T02:40:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The fire feels like a coworker who won't let me quit now."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 43.1,
-    "warmth": 92.1,
-    "inspiration": 83.1,
-    "spirit": 86.1
+    "rest": 37.1,
+    "warmth": 93.1,
+    "inspiration": 71.1,
+    "spirit": 88.9
   },
   "needs_prev": {
     "rest": 52.9,
@@ -121,7 +106,7 @@
     "inspiration": 77.0,
     "spirit": 78.9
   },
-  "needs_at": "2026-12-07T02:39:36+00:00",
+  "needs_at": "2026-12-07T02:40:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -219,299 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Shelf",
-        "about": "A small wall-mounted shelf made of glass shards on a metal frame",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              -0.25,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.02
-            ],
-            "pos": [
-              0.25,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.52,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.79,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.5,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.4,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              -0.23,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              -0.18,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              -0.13,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              -0.08,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              -0.03,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              0.02,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              0.07,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              0.12,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              0.17,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.01,
-              0.12,
-              0.01
-            ],
-            "pos": [
-              0.22,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#88ccee"
-          }
-        ],
-        "made": "2026-12-04T02:30:32+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A simple metal bracket to hold a lantern on a wall",
@@ -2531,6 +2223,147 @@
           }
         ],
         "made": "2026-12-07T02:30:31+00:00"
+      },
+      {
+        "name": "Shard Keeper",
+        "about": "A low wooden‑free holder to keep broken glass from rolling away",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.15,
+              0.15,
+              0.6
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.12,
+              0.5
+            ],
+            "pos": [
+              0.0,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.35,
+              0.02,
+              0.35
+            ],
+            "pos": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.18,
+              1.1,
+              0.18
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              -0.18,
+              1.1,
+              0.18
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.18,
+              1.1,
+              -0.18
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              -0.18,
+              1.1
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          }
+        ],
+        "made": "2026-12-07T02:39:40+00:00"
       }
     ],
     "buildings": [
@@ -2634,14 +2467,14 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T02:00:27+00:00",
-    "seen_until": "2026-12-07T00:55:28+00:00"
+    "updated": "2026-12-07T02:40:43+00:00",
+    "seen_until": "2026-12-07T02:25:26+00:00"
   },
   "gifts": [],
   "gate": [
     {
-      "time": "2026-11-21T01:01:31+00:00",
-      "text": "A small polished stone left by the door."
+      "time": "2026-12-07T02:40:43+00:00",
+      "text": "A spare glass shard for any passerby"
     }
   ],
   "health": {
@@ -2885,5 +2718,5 @@
       }
     }
   },
-  "exported": "2026-12-07T02:39:36+00:00"
+  "exported": "2026-12-07T02:40:44+00:00"
 }

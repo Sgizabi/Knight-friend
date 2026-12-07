@@ -1,6 +1,6 @@
 {
-  "start": "2026-12-07T01:01:33+00:00",
-  "mood": "restless",
+  "start": "2026-12-07T02:40:43+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
@@ -9,53 +9,38 @@
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "The fire feels a bit too chatty tonight"
+        "Stone jokes are getting old"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to seal those new cracks"
       ]
     },
     {
       "place": "woodshed",
-      "action": "work",
+      "action": "stand",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Logs are dry enough, no need to ration"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "work",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "The seedlings sway, but I’m not sure they need more support"
+        "More logs would keep the fire steady"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "exclaim",
+      "emote": "music",
       "note": "",
       "thoughts": [
-        "Need to note the chipped stone before it gets lost"
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the night"
+        "Catalog the shards before they multiply"
       ]
     }
-  ],
-  "applied_until": "2026-12-07T02:00:27+00:00",
-  "live_thought": {
-    "text": "The glass hums, light spreads, ideas prick like frost.",
-    "time": "2026-12-07T02:00:27+00:00"
-  }
+  ]
 }
