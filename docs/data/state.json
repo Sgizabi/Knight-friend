@@ -82,18 +82,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T19:00:32+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T19:00:37+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Count the stones in the courtyard walls and note any new cracks or size changes.",
+    "thought": "I have been crafting all day and the wood feels good but my mind is itching for a change."
   },
   "needs": {
-    "rest": 77.6,
-    "warmth": 85.2,
+    "rest": 78.3,
+    "warmth": 85.7,
     "inspiration": 65.1,
-    "spirit": 83.1
+    "spirit": 82.3
   },
   "needs_prev": {
     "rest": 77.6,
@@ -101,7 +101,7 @@
     "inspiration": 65.1,
     "spirit": 83.1
   },
-  "needs_at": "2026-12-07T19:00:32+00:00",
+  "needs_at": "2026-12-07T19:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2769,5 +2769,5 @@
       }
     }
   },
-  "exported": "2026-12-07T19:00:32+00:00"
+  "exported": "2026-12-07T19:00:37+00:00"
 }
