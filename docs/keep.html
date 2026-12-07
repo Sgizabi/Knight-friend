@@ -65,6 +65,7 @@
                background:radial-gradient(ellipse at 50% 40%, #f3e7cb 55%, #e2cfa6 100%); border:1px solid #9c8358;
                box-shadow:0 6px 22px rgba(0,0,0,.55), inset 0 0 26px rgba(120,86,40,.28); }
   #gamePanel.on { display:flex; }
+  #gamePanel > * { flex-shrink:0; } /* never squash a part to fit (it would draw over the next); the panel scrolls instead */
   #gamePanel b { font-weight:normal; font-size:24px; line-height:1; }
   #gamePanel .gp-who { font-size:17px; color:#6b5434; }
   #gpBoard { width:100%; aspect-ratio:1; display:block; cursor:default; touch-action:manipulation; }
