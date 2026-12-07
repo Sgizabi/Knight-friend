@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.959,
-    "craft": 24.959
+    "repair": 24.961,
+    "craft": 24.961
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 5,
+  "entries_since_condense": 6,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 71,
-      "strength": 12.928,
-      "last": "2026-12-07T02:36:36+00:00"
+      "times": 72,
+      "strength": 13.371,
+      "last": "2026-12-07T19:00:39+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 1.097,
+      "strength": 1.053,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "A lute string for a quiet knight."
   ],
   "last_glance": "2026-12-07T18:00:37+00:00",
-  "visits_seen_until": "2026-12-07T16:55:36+00:00",
+  "visits_seen_until": "2026-12-07T18:55:35+00:00",
   "visits_today": {
     "date": "20261206",
     "gift_each": {
@@ -82,13 +82,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261207",
-  "beings_since": [
-    {
-      "time": "2026-12-07T18:30:36+00:00",
-      "kind": "traveller",
-      "text": "Someone is coming along the old road, on foot. You see a traveller on foot who has stopped on the road outside your south wall, looking over it at the keep. This one is a minstrel: a bright, patched doublet, a cap with a long feather, and a lute slung on their back. They give their name as Yolande. You chose to prepare (I lower the fire, secure the door with a bolt, and set the shard holder nearby. I keep a shard of glass in hand just in case.). You do what you can before they reach the keep. Yolande strums a light, cheerful chord on her lute and leans against the low stone wall with a warm smile. Yolande says: \"Even a quiet knight deserves a song before the night gets cold.\" You chose to watch (I stay where I am, eyes on the doorway, listening for any sound.). You watch. Yolande goes on with what they came for. She settles in the tall grass near the gate and lifts her lute to the open s"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-07T18:33:22+00:00",
   "games": {
     "tictactoe": {
