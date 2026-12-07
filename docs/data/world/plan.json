@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-07T15:01:47+00:00",
+  "start": "2026-12-07T17:01:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "sharpen tools",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "stone chips still cling to my thumb"
+        "These tools need a quick oil, otherwise they’ll squeak."
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "stack logs",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "logs look damp, might burn slower"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "update inventory",
-      "thoughts": [
-        "need to note new lattice"
+        "Logs look dry enough for tonight’s fire."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm hands",
+      "emote": "heart",
+      "note": "",
       "thoughts": [
-        "fire still complains about my timing"
+        "Rain’s a good excuse to stay warm."
       ]
     }
-  ],
-  "applied_until": "2026-12-07T16:30:28+00:00",
-  "live_thought": {
-    "text": "The fire hums, stones warm, I could stay a while.",
-    "time": "2026-12-07T16:30:28+00:00"
-  }
+  ]
 }

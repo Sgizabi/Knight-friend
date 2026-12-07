@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-30T01:01:36+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I checked the forge bellows. One leather strap was frayed, so I stitched it. The rain hammered the roof, but the fire kept the forge warm. I slipped a glass shard into my pocket while wiping the soot.",
-    "creations": []
-  },
-  {
     "time": "2026-11-30T02:40:45+00:00",
     "activity": "evening",
     "mood": "content",
@@ -499,6 +491,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I bolted the new metal lattice onto the Shard Keeper frame. The bolts fit tighter than I expected. A sparrow hopped over the workbench and stared while I tightened the last screw. The lattice feels solid enough for now.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-07T17:01:45+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I fitted the Bolt Reinforcement Module onto the wall today. The bolts bite tighter than the last batch. The metal feels more secure now. A crow perched on the broken stair and watched me work. The rain started tapping the roof, but the new piece stayed still.",
     "creations": []
   }
 ]
