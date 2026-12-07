@@ -67,6 +67,14 @@
       "first": "2026-12-04T16:25:00+00:00",
       "count": 1,
       "last": "2026-12-04T16:25:00+00:00"
+    },
+    "larva": {
+      "regard": 1,
+      "worked": [
+        "I call out to it, asking why it seeks the fire. I keep my distance."
+      ],
+      "name": "Glowing Chrysalis",
+      "note": "It tilted toward the fire, then dropped a glowing sliver that pulsed near the hearth. It seemed to want warmth."
     }
   },
   "people": {

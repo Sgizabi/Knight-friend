@@ -9317,5 +9317,12 @@
     "timber": 0,
     "felled": []
   },
-  "fish": []
+  "fish": [],
+  "finds": [
+    {
+      "what": "a cast-off skin that glows for a while",
+      "from": "larva",
+      "time": "2026-12-07T03:31:47+00:00"
+    }
+  ]
 }

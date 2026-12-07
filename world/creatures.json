@@ -271,7 +271,19 @@
       },
       "where": "keep",
       "caption": "It seems to listen. It tilts its tall chrysalis toward the knight, splitting a sliver of glowing chitin from its side and letting it drift to the ground. The fading wing-case settles near the ruined hearth, pulsing with soft light as the cr",
-      "caption_at": "2026-12-07T03:31:48+00:00"
+      "caption_at": "2026-12-07T03:31:48+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-07T03:31:50+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The cold seeps into its brittle shells; it seeks the hearth's glow.",
+        "approach": "distant",
+        "doing": "It stands still in the crater, splitting wider as light spills out. It tilts its tall, broken frame toward the woodshed, watching the knight's movement with slow, heavy patience.",
+        "says": ""
+      }
     },
     {
       "id": "knight-202612061726",
