@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-07T03:30:26+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am and keep my eyes on it.",
-  "thought": "A giant glowing bug? Guess the keep's getting weird."
+  "since": "2026-12-07T03:31:46+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out to it, asking why it seeks the fire. I keep my distance.",
+  "thought": "It glows, it wants heat. Maybe I can talk it down."
 }
