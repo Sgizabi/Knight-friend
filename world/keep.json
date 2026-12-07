@@ -9419,6 +9419,109 @@
         }
       ],
       "made": "2026-12-07T13:00:41+00:00"
+    },
+    {
+      "name": "Shard Keeper Frame Reinforcement",
+      "about": "A low metal lattice to brace the shattered frame of the Shard Keeper",
+      "placement": "floor",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.8,
+            0.1
+          ],
+          "pos": [
+            -0.3,
+            0.4,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.8,
+            0.1
+          ],
+          "pos": [
+            0.3,
+            0.4,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.05,
+            0.7
+          ],
+          "pos": [
+            0.0,
+            0.35,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.6,
+            0.1,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.05,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#444444"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.1,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.1,
+            -0.15
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#444444"
+        }
+      ],
+      "made": "2026-12-07T15:00:43+00:00"
     }
   ],
   "buildings": [

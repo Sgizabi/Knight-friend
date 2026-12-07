@@ -35,34 +35,22 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 155,
-    "last_wake": "2026-12-07T13:01:46+00:00",
+    "wakeups": 156,
+    "last_wake": "2026-12-07T15:01:47+00:00",
     "nights_slept_through": 72
   },
   "plan": {
-    "start": "2026-12-07T13:01:45+00:00",
+    "start": "2026-12-07T15:01:47+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
+        "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
-        "note": "refill hearth stones",
+        "emote": "sigh",
+        "note": "sharpen tools",
         "thoughts": [
-          "Stone gap still leaks a bit.",
-          "Stone jokes are getting old."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "question",
-        "note": "update inventory list",
-        "thoughts": [
-          "Do I need a separate list for shards?",
-          "Thumb measuring feels oddly satisfying."
+          "stone chips still cling to my thumb"
         ]
       },
       {
@@ -70,44 +58,47 @@
         "action": "stand",
         "minutes": 20,
         "emote": "sigh",
-        "note": "check log stock",
+        "note": "stack logs",
         "thoughts": [
-          "Logs look dry enough.",
-          "Hope rain doesn't delay."
+          "logs look damp, might burn slower"
         ]
       },
       {
-        "place": "glasshouse",
-        "action": "gaze",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
-        "emote": "heart",
-        "note": "watch seedlings",
+        "emote": "sigh",
+        "note": "update inventory",
         "thoughts": [
-          "Seedlings seem eager.",
-          "Maybe I should add more water."
+          "need to note new lattice"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "warm hands",
+        "thoughts": [
+          "fire still complains about my timing"
         ]
       }
-    ],
-    "applied_until": "2026-12-07T14:30:28+00:00",
-    "live_thought": {
-      "text": "The fire crackles, cat snoozes, ideas drift.",
-      "time": "2026-12-07T14:30:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T15:00:39+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-07T15:01:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Make the frame sturdier so the shards stay put longer",
-    "thought": "The fire is humming, the lantern is steady, and the shards are still in place. I could tighten the Shard Keeper or count the stones again."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 92.5,
-    "warmth": 72.4,
-    "inspiration": 80.7,
-    "spirit": 76.4
+    "rest": 86.5,
+    "warmth": 75.3,
+    "inspiration": 68.7,
+    "spirit": 81.1
   },
   "needs_prev": {
     "rest": 92.2,
@@ -115,7 +106,7 @@
     "inspiration": 80.7,
     "spirit": 77.1
   },
-  "needs_at": "2026-12-07T15:00:39+00:00",
+  "needs_at": "2026-12-07T15:01:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -213,109 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A small metal bracket to keep lanterns from swinging.",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.1,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              0.05,
-              0.16,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              -0.05,
-              0.16,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.2,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.22,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-04T17:00:43+00:00"
-      },
       {
         "name": "Reinforced Forge Door Hinge",
         "about": "A sturdy hinge made of two metal plates and a central pivot pin.",
@@ -2427,6 +2315,109 @@
           }
         ],
         "made": "2026-12-07T13:00:41+00:00"
+      },
+      {
+        "name": "Shard Keeper Frame Reinforcement",
+        "about": "A low metal lattice to brace the shattered frame of the Shard Keeper",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.1
+            ],
+            "pos": [
+              -0.3,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.1
+            ],
+            "pos": [
+              0.3,
+              0.4,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.7
+            ],
+            "pos": [
+              0.0,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.6,
+              0.1,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.1,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.1,
+              -0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          }
+        ],
+        "made": "2026-12-07T15:00:43+00:00"
       }
     ],
     "buildings": [
@@ -2530,8 +2521,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T14:30:28+00:00",
-    "seen_until": "2026-12-07T12:55:35+00:00"
+    "updated": "2026-12-07T15:01:47+00:00",
+    "seen_until": "2026-12-07T14:55:35+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2816,5 +2807,5 @@
       }
     }
   },
-  "exported": "2026-12-07T15:00:39+00:00"
+  "exported": "2026-12-07T15:01:48+00:00"
 }

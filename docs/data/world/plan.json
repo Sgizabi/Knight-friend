@@ -1,27 +1,15 @@
 {
-  "start": "2026-12-07T13:01:45+00:00",
+  "start": "2026-12-07T15:01:47+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "refill hearth stones",
+      "emote": "sigh",
+      "note": "sharpen tools",
       "thoughts": [
-        "Stone gap still leaks a bit.",
-        "Stone jokes are getting old."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "question",
-      "note": "update inventory list",
-      "thoughts": [
-        "Do I need a separate list for shards?",
-        "Thumb measuring feels oddly satisfying."
+        "stone chips still cling to my thumb"
       ]
     },
     {
@@ -29,27 +17,30 @@
       "action": "stand",
       "minutes": 20,
       "emote": "sigh",
-      "note": "check log stock",
+      "note": "stack logs",
       "thoughts": [
-        "Logs look dry enough.",
-        "Hope rain doesn't delay."
+        "logs look damp, might burn slower"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
-      "emote": "heart",
-      "note": "watch seedlings",
+      "emote": "sigh",
+      "note": "update inventory",
       "thoughts": [
-        "Seedlings seem eager.",
-        "Maybe I should add more water."
+        "need to note new lattice"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "warm hands",
+      "thoughts": [
+        "fire still complains about my timing"
       ]
     }
-  ],
-  "applied_until": "2026-12-07T14:30:28+00:00",
-  "live_thought": {
-    "text": "The fire crackles, cat snoozes, ideas drift.",
-    "time": "2026-12-07T14:30:28+00:00"
-  }
+  ]
 }
