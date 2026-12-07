@@ -35,64 +35,79 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 152,
-    "last_wake": "2026-12-06T23:02:41+00:00",
+    "wakeups": 153,
+    "last_wake": "2026-12-07T01:01:33+00:00",
     "nights_slept_through": 68
   },
   "plan": {
-    "start": "2026-12-06T23:01:38+00:00",
-    "mood": "content",
+    "start": "2026-12-07T01:01:33+00:00",
+    "mood": "restless",
     "steps": [
-      {
-        "place": "glasshouse",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "check roof brace tension",
-        "thoughts": [
-          "Hope the lattice stays tight."
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "music",
-        "note": "heat some tools",
-        "thoughts": [
-          "Fire needs a little more wood."
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "heart",
-        "note": "warm up",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Evening chill is stubborn."
+          "The fire feels a bit too chatty tonight"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Logs are dry enough, no need to ration"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "work",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "The seedlings sway, but I’m not sure they need more support"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Need to note the chipped stone before it gets lost"
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 20,
+        "emote": "zzz",
+        "note": "",
+        "thoughts": [
+          "Hope the roof holds through the night"
         ]
       }
-    ],
-    "applied_until": "2026-12-07T00:30:30+00:00",
-    "live_thought": {
-      "text": "The fire's glow keeps the cold at bay.",
-      "time": "2026-12-07T00:30:30+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T01:00:29+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-07T01:01:33+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "catalog sizes and quantities for the next repair batch",
-    "thought": "The stone pile looks ready for another count. I want to know exactly what I have before I start the next patch."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 57.2,
+    "rest": 54.2,
     "warmth": 91.7,
-    "inspiration": 65.7,
+    "inspiration": 76.0,
     "spirit": 80.4
   },
   "needs_prev": {
@@ -101,7 +116,7 @@
     "inspiration": 65.7,
     "spirit": 81.2
   },
-  "needs_at": "2026-12-07T01:00:29+00:00",
+  "needs_at": "2026-12-07T01:01:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2652,8 +2667,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T00:30:30+00:00",
-    "seen_until": "2026-12-06T22:55:30+00:00"
+    "updated": "2026-12-07T01:01:33+00:00",
+    "seen_until": "2026-12-07T00:55:28+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2895,5 +2910,5 @@
       }
     }
   },
-  "exported": "2026-12-07T01:00:29+00:00"
+  "exported": "2026-12-07T01:01:33+00:00"
 }

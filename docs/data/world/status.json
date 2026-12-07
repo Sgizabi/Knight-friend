@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-07T01:00:29+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-07T01:01:33+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "catalog sizes and quantities for the next repair batch",
-  "thought": "The stone pile looks ready for another count. I want to know exactly what I have before I start the next patch."
+  "note": "",
+  "thought": ""
 }

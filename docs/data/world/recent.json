@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-29T17:01:35+00:00",
-    "activity": "quiet-sketch",
-    "label": "Quiet Sketch",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I did another quiet sketch of the stair stones. Got to the fortieth row before the rain drummed louder. A tiny chip caught my eye and I added a rough line for it. My hand slipped on the paper, so the drawing looks a bit wonky. I laughed at the mess and set the page aside.",
-    "creations": []
-  },
-  {
     "time": "2026-11-29T18:55:20+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -500,6 +491,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I assembled the lattice for the glasshouse roof and wedged it between the beams. The metal squeaked a bit, but held. A moth brushed past the frame.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-07T01:01:33+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I measured the remaining stone pile again, this time checking each piece for cracks. Found one with a tiny chip that might need extra mortar. A rabbit hopped past the doorway, stared, then vanished.",
     "creations": []
   }
 ]
