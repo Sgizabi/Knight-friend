@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-07T02:36:34+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "since": "2026-12-07T02:39:36+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "update inventory and note any new cracks",
-  "thought": "I count the stones again, checking for cracks before the night gets colder."
+  "note": "continue",
+  "thought": "The fire feels like a coworker who won't let me quit now."
 }
