@@ -46,5 +46,10 @@
         "Maybe I should add more water."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-07T13:30:35+00:00",
+  "live_thought": {
+    "text": "The lantern glows, the cat purrs, ink waits.",
+    "time": "2026-12-07T13:30:35+00:00"
+  }
 }
