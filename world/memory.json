@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-07T02:30:24+00:00",
   "recent_thoughts": [
-    "The glass catches the firelight, humming like a quiet friend.",
     "The fire flickers, stones warm, I watch the flames.",
     "The fire's glow steadies the stones, crows keep watch.",
     "Dreams of cracked glass flicker with firelight",
@@ -67,7 +66,8 @@
     "The ink's dry, the stone's cold, I can still hear the crows outside.",
     "The fire hums, stones warm, I could stay a while.",
     "The rain taps the shed roof, steady as a drum.",
-    "The fire cracks, the cat purrs, stone feels warm."
+    "The fire cracks, the cat purrs, stone feels warm.",
+    "A lute string for a quiet knight."
   ],
   "last_glance": "2026-12-07T18:00:37+00:00",
   "visits_seen_until": "2026-12-07T16:55:36+00:00",
@@ -82,8 +82,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261207",
-  "beings_since": [],
-  "last_encounter": "2026-12-07T03:31:50+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-07T18:30:36+00:00",
+      "kind": "traveller",
+      "text": "Someone is coming along the old road, on foot. You see a traveller on foot who has stopped on the road outside your south wall, looking over it at the keep. This one is a minstrel: a bright, patched doublet, a cap with a long feather, and a lute slung on their back. They give their name as Yolande. You chose to prepare (I lower the fire, secure the door with a bolt, and set the shard holder nearby. I keep a shard of glass in hand just in case.). You do what you can before they reach the keep. Yolande strums a light, cheerful chord on her lute and leans against the low stone wall with a warm smile. Yolande says: \"Even a quiet knight deserves a song before the night gets cold.\" You chose to watch (I stay where I am, eyes on the doorway, listening for any sound.). You watch. Yolande goes on with what they came for. She settles in the tall grass near the gate and lifts her lute to the open s"
+    }
+  ],
+  "last_encounter": "2026-12-07T18:33:22+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

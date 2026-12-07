@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-07T18:33:17+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "question",
-  "note": "I step forward, holding the glass shard, and ask Yolande what she hopes to hear.",
-  "thought": "She’s just a wandering minstrel. Maybe she needs a song back."
+  "awake": false,
+  "since": "2026-12-07T18:33:23+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

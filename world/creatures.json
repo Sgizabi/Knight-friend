@@ -377,7 +377,19 @@
       },
       "where": "keep",
       "caption": "Yolande listens, and talks back readily. Yolande smiles widely, reaches into her pack, and drops a single silver lute string onto the grass near the wall before turning back to the road. Yolande says: \"For your ear, since you gave me a voic",
-      "caption_at": "2026-12-07T18:33:20+00:00"
+      "caption_at": "2026-12-07T18:33:20+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-07T18:33:22+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "to find an audience for a song of the road",
+        "approach": "friendly",
+        "doing": "It sets the lute on the grass near the wall and leans against the stones. It smiles at the dozing knight by the fire.",
+        "says": "Forgive the noise, traveler. The rain is coming, and I have a verse that needs a warm ear."
+      }
     },
     {
       "id": "crawl-202612081311",

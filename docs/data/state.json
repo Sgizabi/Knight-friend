@@ -76,24 +76,24 @@
     ],
     "applied_until": "2026-12-07T18:30:36+00:00",
     "live_thought": {
-      "text": "The fire cracks, the cat purrs, stone feels warm.",
-      "time": "2026-12-07T18:00:37+00:00"
+      "text": "A lute string for a quiet knight.",
+      "time": "2026-12-07T18:33:22+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T18:33:17+00:00",
-    "place": "roadside",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step forward, holding the glass shard, and ask Yolande what she hopes to hear.",
-    "thought": "She’s just a wandering minstrel. Maybe she needs a song back."
+    "awake": false,
+    "since": "2026-12-07T18:33:23+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 77.6,
     "warmth": 85.2,
-    "inspiration": 60.3,
-    "spirit": 80.1
+    "inspiration": 65.1,
+    "spirit": 83.1
   },
   "needs_prev": {
     "rest": 76.9,
@@ -101,7 +101,7 @@
     "inspiration": 56.7,
     "spirit": 80.9
   },
-  "needs_at": "2026-12-07T18:33:17+00:00",
+  "needs_at": "2026-12-07T18:33:23+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2459,7 +2459,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T18:00:37+00:00",
+    "updated": "2026-12-07T18:33:22+00:00",
     "seen_until": "2026-12-07T16:55:36+00:00"
   },
   "gifts": [],
@@ -2731,6 +2731,7 @@
         "where": "keep",
         "render": "traveller",
         "nature": "gentle",
+        "met": true,
         "times": 0
       }
     ],
@@ -2770,5 +2771,5 @@
       }
     }
   },
-  "exported": "2026-12-07T18:33:20+00:00"
+  "exported": "2026-12-07T18:33:23+00:00"
 }
