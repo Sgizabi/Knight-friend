@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-07T19:01:40+00:00",
-  "mood": "curious",
+  "start": "2026-12-07T21:01:38+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Check bolt reinforcement tightness",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "These bolts never stay loose for long.",
-        "Hope the rain doesn't find a new leak."
+        "Rain makes fire greedy"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "Heat a new piece of metal for future frame",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Metal warms up slower than I like.",
-        "Maybe I can make a better shard holder."
+        "Bolt module feels tighter"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 15,
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
       "emote": "sigh",
-      "note": "Inspect log stack for dampness",
+      "note": "",
       "thoughts": [
-        "Logs look dry enough.",
-        "Rain will test that soon."
+        "Need to note moss growth"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Take a short break, warm hands",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Fire's still demanding.",
-        "Good thing I talked to it earlier."
+        "Stone jokes still burn"
       ]
     }
-  ],
-  "applied_until": "2026-12-07T20:30:26+00:00",
-  "live_thought": {
-    "text": "The fire crackles, the stone feels warm, ideas flicker like sparks.",
-    "time": "2026-12-07T20:30:26+00:00"
-  }
+  ]
 }
