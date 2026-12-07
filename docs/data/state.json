@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T15:00:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T15:00:39+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Make the frame sturdier so the shards stay put longer",
+    "thought": "The fire is humming, the lantern is steady, and the shards are still in place. I could tighten the Shard Keeper or count the stones again."
   },
   "needs": {
-    "rest": 92.2,
-    "warmth": 71.5,
+    "rest": 92.5,
+    "warmth": 72.4,
     "inspiration": 80.7,
-    "spirit": 77.1
+    "spirit": 76.4
   },
   "needs_prev": {
     "rest": 92.2,
@@ -115,7 +115,7 @@
     "inspiration": 80.7,
     "spirit": 77.1
   },
-  "needs_at": "2026-12-07T15:00:33+00:00",
+  "needs_at": "2026-12-07T15:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2816,5 +2816,5 @@
       }
     }
   },
-  "exported": "2026-12-07T15:00:33+00:00"
+  "exported": "2026-12-07T15:00:39+00:00"
 }
