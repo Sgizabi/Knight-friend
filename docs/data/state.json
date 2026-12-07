@@ -82,17 +82,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T18:31:58+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am, eyes on the doorway, listening for any sound.",
-    "thought": "She sings, I’m curious but cautious"
+    "since": "2026-12-07T18:33:17+00:00",
+    "place": "roadside",
+    "action": "stand",
+    "emote": "question",
+    "note": "I step forward, holding the glass shard, and ask Yolande what she hopes to hear.",
+    "thought": "She’s just a wandering minstrel. Maybe she needs a song back."
   },
   "needs": {
     "rest": 77.6,
     "warmth": 85.2,
-    "inspiration": 56.7,
+    "inspiration": 60.3,
     "spirit": 80.1
   },
   "needs_prev": {
@@ -101,7 +101,7 @@
     "inspiration": 56.7,
     "spirit": 80.9
   },
-  "needs_at": "2026-12-07T18:31:58+00:00",
+  "needs_at": "2026-12-07T18:33:17+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2725,8 +2725,8 @@
           "they": "she"
         },
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-07T18:31:58+00:00"
+          "choice": "speak",
+          "at": "2026-12-07T18:33:17+00:00"
         },
         "where": "keep",
         "render": "traveller",
@@ -2770,5 +2770,5 @@
       }
     }
   },
-  "exported": "2026-12-07T18:32:00+00:00"
+  "exported": "2026-12-07T18:33:17+00:00"
 }
