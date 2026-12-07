@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-07T13:00:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-07T13:01:46+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "make",
-  "thought": "The fire seems to need a steadier light. I could make a simple oil lantern to keep the hearth bright without burning extra logs."
+  "note": "",
+  "thought": ""
 }

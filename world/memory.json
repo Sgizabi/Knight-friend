@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.953,
-    "craft": 24.953
+    "repair": 24.955,
+    "craft": 24.955
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 71,
-      "strength": 14.613,
+      "strength": 14.028,
       "last": "2026-12-07T02:36:36+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 1.241,
+      "strength": 1.191,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "Dreams of cracked glass flicker with firelight"
   ],
   "last_glance": "2026-12-07T12:30:33+00:00",
-  "visits_seen_until": "2026-12-07T02:25:26+00:00",
+  "visits_seen_until": "2026-12-07T12:55:35+00:00",
   "visits_today": {
     "date": "20261206",
     "gift_each": {
@@ -81,14 +81,8 @@
     "game": 4
   },
   "questions_waiting": [],
-  "questions_date": "20261206",
-  "beings_since": [
-    {
-      "time": "2026-12-07T03:30:25+00:00",
-      "kind": "larva",
-      "text": "A streak of light crosses the sky and something comes down on the plain with a thud you feel in your chest. A soft glow moving through the long grass. A faint chirring, like a cricket singing underwater. Then you see it: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. This one is old: no longer a grub at all: a tall chrysalis standing in the crater, split down the front with light, crumpled wings pushing out of the top. You chose to watch (I stay where I am and keep my eyes on it.). You watch. It goes on with whatever it came for. The tall chrysalis tilts its glowing, split front toward the distant windows of the keep, staying perfectly still in the crater. What it seems to want: warmth. You chose to speak (I call out to it, asking why it seeks the fire. I keep my distance.). It "
-    }
-  ],
+  "questions_date": "20261207",
+  "beings_since": [],
   "last_encounter": "2026-12-07T03:31:50+00:00",
   "games": {
     "tictactoe": {

@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261205",
-      "items": [
-        {
-          "id": "t20261205-0",
-          "text": "How's that new hinge holding up in the cold?"
-        },
-        {
-          "id": "t20261205-1",
-          "text": "Did the fox stare at the glasshouse for long?"
-        },
-        {
-          "id": "t20261205-2",
-          "text": "Do you ever worry the roof will cave in tonight?"
-        },
-        {
-          "id": "t20261205-3",
-          "text": "What’s the craziest thing you found in the stone inventory?"
-        },
-        {
-          "id": "t20261205-4",
-          "text": "Is the fire still steady when you work late?"
-        },
-        {
-          "id": "t20261205-5",
-          "text": "Got any plans for the next courtyard project?"
-        }
-      ]
-    },
-    {
       "date": "20261206",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261206-5",
           "text": "Do you ever miss the sound of rain on the roof?"
+        }
+      ]
+    },
+    {
+      "date": "20261207",
+      "items": [
+        {
+          "id": "t20261207-0",
+          "text": "Did the moth finally land on your newest shelf?"
+        },
+        {
+          "id": "t20261207-1",
+          "text": "Why does the jay stare while you sand wood?"
+        },
+        {
+          "id": "t20261207-2",
+          "text": "Got any tips for fitting those jagged stones tighter?"
+        },
+        {
+          "id": "t20261207-3",
+          "text": "Does the lantern’s glow keep the cat from stealing shards?"
+        },
+        {
+          "id": "t20261207-4",
+          "text": "What’s the weirdest thing you’ve found in the stone pile?"
+        },
+        {
+          "id": "t20261207-5",
+          "text": "How’s the bathhouse’s steam on a dry morning?"
         }
       ]
     }

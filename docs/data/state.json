@@ -35,42 +35,74 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 154,
-    "last_wake": "2026-12-07T11:00:29+00:00",
+    "wakeups": 155,
+    "last_wake": "2026-12-07T13:01:46+00:00",
     "nights_slept_through": 72
   },
   "plan": {
-    "start": "2026-12-07T11:00:29+00:00",
+    "start": "2026-12-07T13:01:45+00:00",
     "mood": "content",
-    "applied_until": "2026-12-07T12:30:33+00:00",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "fire",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "refill hearth stones",
+        "thoughts": [
+          "Stone gap still leaks a bit.",
+          "Stone jokes are getting old."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "question",
+        "note": "update inventory list",
+        "thoughts": [
+          "Do I need a separate list for shards?",
+          "Thumb measuring feels oddly satisfying."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "check log stock",
+        "thoughts": [
+          "Logs look dry enough.",
+          "Hope rain doesn't delay."
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "watch seedlings",
+        "thoughts": [
+          "Seedlings seem eager.",
+          "Maybe I should add more water."
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Dreams of cracked glass flicker with firelight",
-      "time": "2026-12-07T12:30:33+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-07T13:00:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-07T13:01:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make",
-    "thought": "The fire seems to need a steadier light. I could make a simple oil lantern to keep the hearth bright without burning extra logs."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
-    "warmth": 66.1,
-    "inspiration": 91.1,
-    "spirit": 74.0
+    "rest": 94.0,
+    "warmth": 69.7,
+    "inspiration": 79.1,
+    "spirit": 79.2
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +110,7 @@
     "inspiration": 90.6,
     "spirit": 74.6
   },
-  "needs_at": "2026-12-07T13:00:37+00:00",
+  "needs_at": "2026-12-07T13:01:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -176,109 +208,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Lantern Guard Reinforcement",
-        "about": "A simple metal bracket to hold a lantern on a wall",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.15,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.3,
-              0.02
-            ],
-            "pos": [
-              -0.065,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.3,
-              0.02
-            ],
-            "pos": [
-              0.065,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.95,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          }
-        ],
-        "made": "2026-12-04T15:00:37+00:00"
-      },
       {
         "name": "Lantern Guard Reinforcement",
         "about": "A small metal bracket to keep lanterns from swinging.",
@@ -2336,6 +2265,163 @@
           }
         ],
         "made": "2026-12-07T02:39:40+00:00"
+      },
+      {
+        "name": "Oil Lantern",
+        "about": "Simple lantern made from off‑cut wood and metal bits",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.07,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.125,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.06,
+              0.06,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.105,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#A67C52"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#C0A080"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.04,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.16,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#222222"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#4B3A2A"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.015
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.015
+            ],
+            "pos": [
+              0.0,
+              0.035,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#AAAAAA"
+          }
+        ],
+        "made": "2026-12-07T13:00:41+00:00"
       }
     ],
     "buildings": [
@@ -2439,8 +2525,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T12:30:33+00:00",
-    "seen_until": "2026-12-07T02:25:26+00:00"
+    "updated": "2026-12-07T13:01:46+00:00",
+    "seen_until": "2026-12-07T12:55:35+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2716,5 +2802,5 @@
       }
     }
   },
-  "exported": "2026-12-07T13:00:37+00:00"
+  "exported": "2026-12-07T13:01:46+00:00"
 }

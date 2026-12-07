@@ -1,18 +1,50 @@
 {
-  "start": "2026-12-07T11:00:29+00:00",
+  "start": "2026-12-07T13:01:45+00:00",
   "mood": "content",
-  "applied_until": "2026-12-07T12:30:33+00:00",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "fire",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "refill hearth stones",
+      "thoughts": [
+        "Stone gap still leaks a bit.",
+        "Stone jokes are getting old."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "update inventory list",
+      "thoughts": [
+        "Do I need a separate list for shards?",
+        "Thumb measuring feels oddly satisfying."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "check log stock",
+      "thoughts": [
+        "Logs look dry enough.",
+        "Hope rain doesn't delay."
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "watch seedlings",
+      "thoughts": [
+        "Seedlings seem eager.",
+        "Maybe I should add more water."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Dreams of cracked glass flicker with firelight",
-    "time": "2026-12-07T12:30:33+00:00"
-  }
+  ]
 }
