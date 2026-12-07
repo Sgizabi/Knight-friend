@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T17:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T17:00:39+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "strengthen the glass holder to keep shards from rolling out",
+    "thought": "I’ve been on the craft treadmill all day. My hands itch for something new, but the forge is ready and the wood is stacked. I could finish the metal lattice on t"
   },
   "needs": {
-    "rest": 84.0,
-    "warmth": 79.0,
+    "rest": 84.5,
+    "warmth": 79.7,
     "inspiration": 68.7,
-    "spirit": 78.8
+    "spirit": 78.1
   },
   "needs_prev": {
     "rest": 84.0,
@@ -111,7 +111,7 @@
     "inspiration": 68.7,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-07T17:00:34+00:00",
+  "needs_at": "2026-12-07T17:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2830,5 +2830,5 @@
       }
     }
   },
-  "exported": "2026-12-07T17:00:34+00:00"
+  "exported": "2026-12-07T17:00:39+00:00"
 }
