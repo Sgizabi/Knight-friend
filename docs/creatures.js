@@ -10558,10 +10558,12 @@ function haresNew(root, o) {
     const scut = G(body, [0, .03, -.205]); P(scut, A.ico(.026, 1), white, [0, -.006, 0], { jitter: 0 }); P(scut, A.ico(.022, 1), dark, [0, .008, -.003], { scale: [1, .7, 1], jitter: 0, cast: false });
     return { g, R, body, neck, head, jaw, ears, fore, hind, scut };
   };
-  const hs = Array.from({ length: 3 + Math.floor(Math.random() * 3) }, (_, i) => {
-    const f = make(i), x = -8 + i * 4.5 + Math.random() * 3, z = 11 + Math.random() * 8;
+  // (o.at: where each one lives, for a being's own scene; o.out gets them, so it can ask one to keep still: h.hold = a mode, h.look = a head turn)
+  const hs = Array.from({ length: o.at ? o.at.length : 3 + Math.floor(Math.random() * 3) }, (_, i) => {
+    const f = make(i), x = o.at ? o.at[i][0] : -8 + i * 4.5 + Math.random() * 3, z = o.at ? o.at[i][1] : 11 + Math.random() * 8;
     return { f, c: critter({ g: f.g }, x, z, Math.random() * 6), home: [x, z], tx: x, tz: z, next: 0, mode: 'graze', modeT: 0, ph: Math.random() * 9, gait: 0, box: null };
   });
+  o.out?.(hs);
   let boxT = 40 + Math.random() * 60;
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
@@ -10570,7 +10572,8 @@ function haresNew(root, o) {
     if (!sc && t > boxT && hs.length > 1) { const [a, b] = hs.slice().sort(() => Math.random() - .5); a.box = { other: b, t0: t }; b.box = { other: a, t0: t }; b.tx = a.c.x + .42; b.tz = a.c.z; a.tx = a.c.x; a.tz = a.c.z; a.mode = 'graze'; b.mode = 'walk'; boxT = t + 70 + Math.random() * 90; }   // one waits, the other comes to it
     for (const h of hs) {
       const F = h.f;
-      if (sc) { if (h.mode !== 'run' && h.mode !== 'freeze') { h.mode = 'freeze'; h.modeT = t; } if (h.mode === 'freeze' && t - h.modeT > .7) h.mode = 'run'; h.tx = h.home[0] + 30; h.tz = h.home[1] + 25; h.box = null; }
+      if (h.hold) { if (h.mode !== h.hold) { h.mode = h.hold; h.modeT = t; } h.tx = h.c.x; h.tz = h.c.z; h.box = null; h.next = t + 3; }
+      else if (sc) { if (h.mode !== 'run' && h.mode !== 'freeze') { h.mode = 'freeze'; h.modeT = t; } if (h.mode === 'freeze' && t - h.modeT > .7) h.mode = 'run'; h.tx = h.home[0] + 30; h.tz = h.home[1] + 25; h.box = null; }
       else if (h.mode === 'run' || h.mode === 'freeze') { h.mode = 'graze'; h.modeT = t; }
       else if (!h.box && t > h.next) { h.tx = h.home[0] + (Math.random() - .5) * 6; h.tz = h.home[1] + (Math.random() - .5) * 5; h.next = t + 4 + Math.random() * 7; const r = Math.random(); h.mode = 'walk'; h.after = r < .35 ? 'sit' : r < .5 ? 'wash' : 'graze'; }
       const vmax = h.mode === 'run' ? 7 : h.mode === 'walk' ? 1.1 : 0, d = h.c.to(h.tx, h.tz, vmax, dt, h.mode === 'run' ? 12 : 5);
@@ -10604,7 +10607,7 @@ function haresNew(root, o) {
       });
       F.body.position.y = bodyY; F.body.rotation.x = pitch;
       F.R.want('neck', graze && amp < .1 ? .85 : freeze ? .4 : .15 + sitUp * .4, 0, 0);   // up on its haunches, the head stays level
-      F.R.want('head', graze && amp < .1 ? .3 : sitUp ? sitUp * .5 + (washing ? .35 : 0) : 0, h.mode === 'sit' ? Math.sin(t * .7 + h.ph) * .5 : 0, 0);
+      F.R.want('head', graze && amp < .1 ? .3 : sitUp ? sitUp * .5 + (washing ? .35 : 0) : 0, h.look ?? (h.mode === 'sit' ? Math.sin(t * .7 + h.ph) * .5 : 0), 0);
       F.jaw.rotation.x = graze && amp < .1 ? Math.max(0, Math.sin(t * 13 + h.ph)) * .25 : 0;
       F.ears.forEach((e, k) => { const sx = k ? 1 : -1; F.R.want('ear' + sx, freeze || h.mode === 'run' ? 1.25 : graze ? .3 : -.25, h.mode === 'sit' ? Math.sin(t * 1.3 + k * 2 + h.ph) * .7 : 0, -sx * (freeze ? .05 : .12)); });
       F.scut.rotation.x = h.mode === 'run' ? -.6 : 0;
@@ -12764,6 +12767,1759 @@ function jestCamGag(root) {
     hideAll() { grp.visible = false; flare.visible = false; },
   };
 }
+
+// ------------------------------------------------------------------ THE NEIGHBOURS (mockup only)
+// Folk in Halloween costumes the whole year round, who say they live "just down the mountain" (a lie).
+// Under every costume the same body: a long pale thing FOLDED down to about Rooken's height (1.75 m).
+// Revealed, it throws the costume off and unfolds at once: low and wide like a crab, a bowed hump of a back
+// with the shoulders hiked above a head that hangs on a long neck, arms that are its front legs (an extra
+// joint in each, one longer), knees that bend backwards, ribs and a ridge of spine, and faces pressed up
+// under its skin. It rears up tall when it stops to look. Its face is a void ringed with small teeth.
+// Their shadow is always the true shape: the costumed body casts none, and a twin of the body, unfolded
+// and seen only by the sun, copies every move (the shadow tell).
+// The older siblings are the same body, bigger, that cannot fold far enough: their costumes do not fit.
+const NB_LEN = { th: [.42, .8], kn: [.41, .8], spine: [.5, .74], neck: [.07, .48], up: [.28, .56], fore: [.26, .5], fore2: [0, .45], fing: [.075, .19] };
+const NB_SKIN = '#bdb4a4';
+const nbTW = u => 1.18 - .18 * u, nbLW = u => 1.4 - .4 * u;   // how much wider the torso and the limbs are, folded
+const NBM = {};
+const nbTex = (c, kind = 'weave', bump = .006) => NBM[c + kind + bump] ??= texMat(c, kind, { bump });
+const nbMat = (c, rough = .8, metal = 0) => A.mat(c, metal, rough);
+const nbBlack = () => NBM.black ??= new T.MeshBasicMaterial({ color: '#050505' });
+// (the page's sun and moon cast no shadows, only the hearth fire does; so their shadow is drawn: the twin
+// flattened onto the ground along the light, dark and see-through, each spot darkened once however parts overlap)
+const nbShadowMat = () => NBM.shadow ??= new T.MeshBasicMaterial({ color: '#07060b', transparent: true, opacity: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp });
+const nbSide = (c, kind = 'weave', bump = .2) => NBM['side' + c + kind] ??= new T.MeshStandardMaterial({ color: c, roughness: .92, flatShading: true, side: T.DoubleSide, bumpMap: bumpTex(kind), bumpScale: bump });
+const nbGlow = (c, i = 1.6) => NBM['glow' + c + i] ??= new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: .6, flatShading: true, toneMapped: false });
+const nbPaint = (w, h, draw, rep) => { const t = canvasTex(w, h, draw); if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); } return t; };
+const nbMapMat = (key, w, h, draw, o = {}) => NBM[key] ??= new T.MeshStandardMaterial({ map: nbPaint(w, h, draw, o.rep), roughness: o.rough ?? .85, metalness: o.metal ?? 0, flatShading: true, side: o.side ?? T.FrontSide });
+// the torso's outline (radius at each height, 0 at the hips to 1 at the neck) and the hump on its back
+const NB_TORSO = [[.07, 0], [.11, .06], [.12, .3], [.14, .62], [.155, .84], [.15, .93], [.09, .99], [.04, 1]];
+const nbTR = y => { for (let i = 1; i < NB_TORSO.length; i++) { const [r0, y0] = NB_TORSO[i - 1], [r1, y1] = NB_TORSO[i]; if (y <= y1) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return .04; };
+const nbHump = y => .085 * Math.exp(-(((y - .66) / .2) ** 2));
+
+// the body: hips, legs, a narrow torso, a neck, an egg of a head with a void on its face; long arms and
+// hands with four fingers. Every length is between its folded and its unfolded size (setFold, 0 to 1).
+// o.mats: what each region is made of (the costume's clothes: thigh, shin, feet, torso, neck, upper, fore, hands, head).
+function nbBody(parent, o = {}) {
+  const skin = nbTex(NB_SKIN, 'fur', .003), m = { thigh: skin, shin: skin, feet: skin, torso: skin, upper: skin, fore: skin, hands: skin, head: skin, ...(o.mats || {}) };
+  m.neck ??= m.torso === skin ? skin : m.head;
+  const R = rig(), g = G(parent), segs = [], meshes = [], pieces = [], L = {}, decos = [];
+  const mk = (joint, geo, region, pos, opt) => { const me = P(joint, geo, m[region], pos, opt); meshes.push([me, region]); return me; };
+  const hips = R.add('hips', G(g, [0, .9, 0]), 10, .9);
+  const hipBall = mk(hips, A.ico(.12, 1), 'thigh', [0, -.03, 0], { scale: [1.1, .75, .8] });
+  const leg = {}, arm = {};
+  for (const sx of [1, -1]) {
+    const th = R.add('th' + sx, G(hips, [sx * .08, -.03, 0]), 14, .85), kn = R.add('kn' + sx, G(th, [0, -.42, 0]), 16, .85), an = R.add('an' + sx, G(kn, [0, -.41, 0]), 16, .85);
+    segs.push({ k: 'th', mesh: mk(th, A.cyl(.042, .058, 1, 7), 'thigh'), child: kn }, { k: 'kn', mesh: mk(kn, A.cyl(.032, .043, 1, 7), 'shin'), child: an });
+    mk(an, A.ico(.045, 1), 'feet', [0, -.03, .045], { scale: [.9, .65, 2] });
+    leg[sx] = { th, kn, an };
+  }
+  const chest = R.add('chest', G(hips, [0, .03, 0]), 9, .85);
+  const torso = lath(chest, NB_TORSO, m.torso, [0, 0, 0], [0, 0, 0], [1, .5, .7], 9);
+  meshes.push([torso, 'torso']); segs.push({ k: 'spine', mesh: torso, lathe: true });
+  const neck = R.add('neck', G(chest, [0, .5, 0]), 8, .9);
+  segs.push({ k: 'neck', mesh: mk(neck, A.cyl(.03, .036, 1, 6), 'neck'), up: true });
+  const head = R.add('head', G(neck, [0, .07, 0]), 8, .9), face = G(head, [0, .12, .01]);
+  mk(face, A.ico(.115, 2), 'head', [0, 0, 0], { scale: [.82, 1.18, .92] });
+  const voidTick = voidFace(face, true, [.82, 1.18, .92], .115), teeth = nbTeeth(face); teeth.visible = false;
+  for (const sx of [1, -1]) {
+    // shoulder, elbow, a second elbow (no length at all folded: it is there only unfolded), wrist
+    const sh = R.add('sh' + sx, G(chest, [sx * .165, .45, 0]), 11, .85), el = R.add('el' + sx, G(sh, [0, -.28, 0]), 13, .85),
+      e2 = R.add('e2' + sx, G(el, [0, -.26, 0]), 13, .85), wr = R.add('wr' + sx, G(e2), 14, .85);
+    segs.push({ k: 'ball', mesh: mk(sh, A.ico(.045, 1), 'upper', [0, -.01, 0]) });
+    segs.push({ k: 'up', arm: sx, mesh: mk(sh, A.cyl(.028, .036, 1, 6), 'upper'), child: el }, { k: 'fore', arm: sx, mesh: mk(el, A.cyl(.022, .029, 1, 6), 'fore'), child: e2 },
+      { k: 'fore2', arm: sx, mesh: mk(e2, A.cyl(.019, .024, 1, 6), 'fore'), child: wr }, { k: 'knob', mesh: mk(e2, A.ico(.027, 1), 'fore') });
+    mk(wr, A.box(.052, .072, .022), 'hands', [0, -.034, 0]);
+    const fing = [];
+    for (let i = 0; i < 4; i++) { const f = G(wr, [(i - 1.5) * .0135, -.068, 0], [-.18 - i * .05, 0, 0]); f.userData.r0 = f.rotation.x; fing.push(f); segs.push({ k: 'fing', mesh: mk(f, A.cyl(.0048, .0072, 1, 4), 'hands') }); }
+    const thumb = G(wr, [sx * .028, -.03, .012], [-.5, 0, sx * .45]); mk(thumb, A.cyl(.0055, .0075, .045, 4), 'hands', [0, -.022, 0]);
+    arm[sx] = { sh, el, e2, wr, fing };
+  }
+  const B = { g, R, hips, chest, neck, head, face, leg, arm, L, meshes, pieces, teeth, voidTick, u: 0, skin, S: 1, rv: null,
+    setFold(u) {
+      for (const k in NB_LEN) L[k] = NB_LEN[k][0] + (NB_LEN[k][1] - NB_LEN[k][0]) * u;
+      const tw = nbTW(u), lw = nbLW(u);   // (folded, it fills its clothes like anyone; unfolding stretches it thin)
+      for (const s of segs) { let len = L[s.k];
+        if (s.lathe) { s.mesh.scale.set(tw, len, .7 * tw); continue; }
+        if (s.k === 'ball') { s.mesh.scale.setScalar(lw); continue; }
+        if (s.k === 'knob') { s.mesh.visible = L.fore2 > .02; s.mesh.scale.setScalar(lw); continue; }
+        if (s.arm === -1) len *= 1 + .2 * Math.max(0, u);   // (unfolded, the right arm is the longer)
+        const w = s.k === 'fing' ? 1 + (lw - 1) * .5 : s.k === 'neck' ? tw : lw;
+        s.mesh.visible = len > .004; s.mesh.scale.set(w, Math.max(len, .001), w); s.mesh.position.y = s.up ? len / 2 : -len / 2;
+        if (s.child) s.child.position.y = s.up ? len : -len; }
+      hipBall.scale.set(1.1 * tw, .75, .8 * tw);
+      neck.position.y = L.spine; head.position.y = L.neck;
+      // unfolded, the shoulders spread and ride up the back (above the hung head, when it goes on all fours)
+      for (const sx of [1, -1]) arm[sx].sh.position.set(sx * (.165 + .04 * (tw - 1) / .18 + .09 * u), L.spine - .05 + .03 * u, -.07 * u);
+      face.scale.set(1, 1 + u * .45, 1 + u * .1); face.position.y = .12 * (1 + u * .45);
+      B.u = u;
+      for (const d of decos) d(L, tw, u);
+    },
+    reskin(map = {}) { for (const [me, r] of meshes) me.material = map[r] || skin; },
+    // what only shows when it is out of its costume: the hump, the spine's ridge, the ribs, and the faces
+    // pressed up under the skin (two sets to compare: a few large, or many small). shadow: the twin's (hump and ridge)
+    reveal(shadow) {
+      if (B.rv) return B.rv;
+      const rv = B.rv = { mode: 'few' }, sm = shadow ? nbShadowMat() : skin, show = u => smooth(.5, .95, u);
+      const add = (j, geo, mt, place) => { const me = P(j, geo, mt); if (shadow) { me.renderOrder = 2; me.castShadow = me.receiveShadow = false; }
+        decos.push((L, tw, u) => { const k = show(u); me.visible = k > .01; if (me.visible) place(me, L, tw, k); }); return me; };
+      add(chest, A.ico(1, 2), sm, (me, L, tw, k) => { me.position.set(0, .66 * L.spine, -nbTR(.66) * .7 * tw + .015); me.scale.set(.15 * tw * k, .2 * L.spine * k, .1 * k); });
+      for (let i = 0; i < 11; i++) { const y = .08 + i * .085;
+        add(chest, A.cyl(0, .017, .042, 4), sm, (me, L, tw, k) => { me.position.set(0, y * L.spine, -(nbTR(y) * .7 * tw + nbHump(y) * k)); me.rotation.set(-Math.PI / 2, 0, 0); me.scale.setScalar(k); }); }
+      if (shadow) return rv;
+      const rib = NBM.rib ??= (() => { const r = new T.TorusGeometry(1, .045, 4, 10, 1.5); r.rotateZ(-.65); r.rotateX(Math.PI / 2); return r; })();
+      for (const sx of [1, -1]) for (const y of [.3, .41, .52, .63, .74]) add(chest, rib, skin, (me, L, tw, k) => { const r = nbTR(y) * tw * (.9 + .1 * k);
+        me.position.set(0, y * L.spine, 0); me.rotation.set(.38, sx > 0 ? 0 : Math.PI, 0); me.scale.set(r, r, r * .7); });   // (on the sides, sloping down to the front)
+      const face = (set, j, size, seed, place) => { const f = nbFleshFace(j, size, seed, nz(seed * 1.7) > .5, skin);
+        decos.push((L, tw, u) => { const k = show(u); f.visible = k > .01 && rv.mode === set; if (f.visible) { place(f, L, tw, size); f.scale.set(k, k, .65 * k); } }); };   // (pressed flat: low relief)
+      const onTorso = (y, ang) => (f, L, tw, s) => { const r = nbTR(y), out = nbHump(y) * Math.max(0, -Math.cos(ang)) - .1 * s;
+        f.position.set(Math.sin(ang) * (r * tw + out), y * L.spine, Math.cos(ang) * (r * .7 * tw + out)); f.rotation.set(0, ang, 0); };
+      const onArm = (sx, seg, at) => (f, L, tw, s) => { const len = (seg === 'up' ? L.up : L.fore) * (sx < 0 ? 1 + .2 * B.u : 1);
+        f.position.set(-sx * (.029 - .2 * s), -len * at, .006); f.rotation.set(0, -sx * (Math.PI / 2 - .35), 0); };
+      const PI = Math.PI;
+      // a few large: one on the chest, one on the belly, one on the back, one inside each upper arm
+      face('few', chest, .085, 1, onTorso(.74, 0)); face('few', chest, .07, 2, onTorso(.3, .05)); face('few', chest, .08, 3, onTorso(.58, PI + .1));
+      for (const sx of [1, -1]) face('few', arm[sx].sh, .03, 4 + sx, onArm(sx, 'up', .5));
+      // many small: crowded over the chest, belly and back, and down the inside of both arms
+      [[.84, -.45], [.82, .42], [.68, 0], [.57, -.62], [.53, .58], [.72, .95], [.38, -.3], [.31, .36], [.2, 0], [.42, .82], [.25, -.85],
+        [.82, PI - .5], [.74, PI + .45], [.62, PI], [.5, PI - .6], [.46, PI + .62], [.32, PI - .25], [.88, PI + .1]].forEach(([y, a], i) => face('many', chest, .032 + nz(i * 5.3) * .016, 20 + i, onTorso(y, a)));
+      for (const sx of [1, -1]) { face('many', arm[sx].sh, .024, 50 + sx, onArm(sx, 'up', .3)); face('many', arm[sx].sh, .022, 53 + sx, onArm(sx, 'up', .68)); face('many', arm[sx].el, .02, 56 + sx, onArm(sx, 'fore', .45)); }
+      B.setFold(B.u); return rv;
+    },
+    setFaces(mode) { if (B.rv) { B.rv.mode = mode; B.setFold(B.u); } },
+  };
+  B.setFold(o.fold || 0);
+  return B;
+}
+// a face pressed up from under the skin: low, the skin's own colour; the eyes shut (a lid and a crease) or
+// hollow, the mouth a little open. Its front is +z, its top +y.
+function nbFleshFace(parent, s, seed, hollow, sk) {
+  const f = G(parent), dark = NBM.crease ??= nbMat('#4a3a30', .75), hole = NBM.hole ??= nbMat('#170e0b', .6);
+  P(f, A.ico(s, 2), sk, [0, 0, 0], { scale: [.72, 1, .4], jitter: 0 });
+  P(f, A.ico(s * .5, 1), sk, [0, s * .3, s * .2], { scale: [1.35, .32, .5], jitter: 0 });   // the brow
+  for (const sx of [1, -1]) {
+    if (hollow) P(f, A.ico(s * .15, 1), hole, [sx * s * .27, s * .1, s * .33], { scale: [1.1, .8, .5], jitter: 0 });
+    else { P(f, A.ico(s * .16, 1), sk, [sx * s * .27, s * .1, s * .3], { scale: [1.2, .7, .55], jitter: 0 }); P(f, A.box(s * .3, s * .025, s * .04), dark, [sx * s * .27, s * .08, s * .38], { rot: [0, 0, sx * .12], jitter: 0 }); }
+  }
+  P(f, A.ico(s * .12, 1), sk, [0, -s * .1, s * .36], { scale: [.7, 1.2, .8], jitter: 0 });   // the nose
+  P(f, A.ico(s * .2, 1), hole, [0, -s * .45, s * .3], { scale: [1, .45 + nz(seed) * .3, .4], jitter: 0 });   // the mouth, a little open
+  P(f, A.ico(s * .22, 1), sk, [0, -s * .36, s * .29], { scale: [1.1, .25, .45], jitter: 0 });
+  merge(f); return f;
+}
+// a ring of small teeth around the void (shown only when it is revealed), set in a thin wet rim
+function nbTeeth(face) {
+  const g = G(face), bone = nbMat('#d9cfae', .5), gum = nbMat('#4a0f10', .35);
+  const rx = .115 * .82 * .5, ry = .115 * 1.18 * .52, z0 = .115 * .92 * .87;
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * Math.PI * 2, x = Math.cos(a) * rx, y = Math.sin(a) * ry, len = .014 + nz(i * 3.1) * .02;
+    const tooth = P(g, A.cyl(0, .0055, len, 4), bone, [x * (1 - len * 4), y * (1 - len * 4), z0 + .003], { jitter: .001 });
+    tooth.quaternion.setFromUnitVectors(V(0, 1, 0), V(-x, -y, -.04).normalize());
+  }
+  P(g, new T.TorusGeometry(1, .1, 4, 30), gum, [0, 0, z0 - .002], { scale: [rx * 1.06, ry * 1.06, .02], jitter: 0 });
+  return g;
+}
+// feet on the ground: the hips as high as the longer leg reaches, whatever the knees are doing
+function nbPlant(B) {
+  let best = 0;
+  for (const sx of [1, -1]) { const a = B.leg[sx].th.rotation.x, b = a + B.leg[sx].kn.rotation.x; best = Math.max(best, B.L.th * Math.cos(a) + B.L.kn * Math.cos(b)); }
+  B.hips.position.y = .089 + best;   // (the soles' undersides on the ground: measured)
+}
+// a piece of the costume, on one joint of the body (on the head: not stretched when a taller one's head is long;
+// on an older sibling, the costume is the ordinary size on a bigger body)
+function nbPiece(B, joint, pos = [0, 0, 0], rot = [0, 0, 0]) {
+  const p = G(joint, pos, rot), u = B.u, s = 1 / (B.S || 1);
+  if (joint === B.face) p.scale.set(s / B.face.scale.x, s / B.face.scale.y, s / B.face.scale.z);
+  else if (joint === B.chest || joint === B.hips) p.scale.set(nbTW(u) * s, s, nbTW(u) * s);
+  else if ([1, -1].some(sx => [B.leg[sx].th, B.leg[sx].kn, B.arm[sx].sh, B.arm[sx].el].includes(joint))) p.scale.set(nbLW(u) * s, s, nbLW(u) * s);
+  else p.scale.setScalar(s);
+  B.pieces.push(p); return p;
+}
+// a painted mask on a ball (the face drawn round the front: canvas x = w/4 is straight ahead)
+function nbMask(parent, key, r, sc, paint, rough = .6) {
+  const mt = nbMapMat('mask' + key, 512, 256, paint, { rough });
+  const me = new T.Mesh(new T.SphereGeometry(r, 22, 14), mt); me.scale.set(...sc); me.castShadow = me.receiveShadow = true; parent.add(me); return me;
+}
+// painting helpers for the masks
+const nbEll = (c, x, y, rx, ry, col, rot = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, 6.283); c.fill(); };
+const nbLine = (c, pts, col, w = 3) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
+function nbCrayon(c, pts, col, w = 5, seed = 1) {   // a wobbly crayon line, gone over twice
+  for (let k = 0; k < 2; k++) { c.strokeStyle = col; c.lineWidth = w - k * 1.5; c.lineCap = 'round'; c.globalAlpha = .85; c.beginPath();
+    pts.forEach(([x, y], i) => { const jx = (nz(seed + i * 7 + k * 31) - .5) * 4, jy = (nz(seed + i * 13 + k * 17) - .5) * 4; i ? c.lineTo(x + jx, y + jy) : c.moveTo(x + jx, y + jy); }); c.stroke(); }
+  c.globalAlpha = 1;
+}
+const nbArc = (cx, cy, rx, ry, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+
+// THE COSTUMES. mats: the clothes (body regions); dress(B, c): the pieces. c.mask: what slips (or c.slip(k));
+// c.bagHand: which hand holds the sack (1 left, -1 right); c.splay: arms held out from a stiff costume.
+const NB_ORDER = ['ghost', 'skeleton', 'pumpkin', 'mummy', 'scarecrow', 'witch', 'vampire', 'cat', 'robot', 'paperbag', 'bunny', 'oldmask', 'spider', 'fish', 'bush'];
+const NB_COSTUMES = {
+  ghost: { name: 'sheet ghost', mats: () => ({ thigh: nbTex('#2c2a2e'), shin: nbTex('#2c2a2e'), feet: nbMat('#1a1614', .6) }),
+    dress(B, c) {
+      const S = B.S || 1, sy = S > 1 ? 1.1 : 1, p = nbPiece(B, B.neck), lift = S * (.352 + B.L.neck - .07 + (B.face.scale.y - 1) * .27) / sy - .352;   // (a taller one's longer neck and head lift the sheet with them)
+      if (S > 1) p.scale.multiply(V(1.3, sy, 1.3));   // (an ordinary sheet on a bigger body: pulled tight round the shoulders, barely past the hips)
+      const prof = [[.37, -1.1], [.345, -.9], [.325, -.6], [.31, -.3], [.305, -.08], [.262, 0], [.19, .06], [.148, .15], [.145, .22], [.122, .3], [.07, .34], [0, .352]];
+      const s = lath(p, prof, nbSide('#ecebe4'), [0, lift, 0], [0, 0, 0], [1, 1, .95], 18, .006);
+      clothSway(c.root, s, { amp: .022, speed: .8 });
+      for (const sx of [1, -1]) P(p, A.ico(.022, 1), nbBlack(), [sx * .045, .205 + lift, .133], { scale: [1, 1.45, .3] });
+      c.slip = k => { p.rotation.y = k * .55; p.rotation.z = k * .06; };   // the sheet twists round: the eye holes slide off to one side
+      c.swing = .25;   // (arms under a sheet hardly swing)
+    } },
+  skeleton: { name: 'skeleton suit', mats: () => { const k = nbTex('#17161a'); return { thigh: k, shin: k, torso: k, upper: k, fore: k, neck: k, hands: k, feet: nbMat('#0e0d0f', .6) }; },
+    dress(B, c) {
+      const w = nbMat('#e9e4d4', .55), ch = nbPiece(B, B.chest);
+      bone(ch, [0, .2, .1], [0, .44, .112], .011, .011, w, 5, 0);
+      for (let i = 0; i < 4; i++) { const y = .23 + i * .055, r = .138 + i * .005; P(ch, new T.TorusGeometry(r, .007, 3, 14, Math.PI * .8), w, [0, y, 0], { rot: [Math.PI / 2 - .25, 0, Math.PI * .1], scale: [1, .74, 1], jitter: 0 }); }
+      P(nbPiece(B, B.hips), A.ico(.06, 1), w, [0, -.03, .088], { scale: [1.6, .8, .3] });
+      for (const sx of [1, -1]) {
+        P(nbPiece(B, B.leg[sx].th), A.cyl(.011, .013, .34, 5), w, [0, -.21, .056]);
+        const kn = nbPiece(B, B.leg[sx].kn); for (const x of [-.012, .012]) P(kn, A.cyl(.006, .007, .33, 4), w, [x, -.2, .042]);
+        P(nbPiece(B, B.arm[sx].sh), A.cyl(.009, .01, .22, 5), w, [0, -.14, .036]);
+        const el = nbPiece(B, B.arm[sx].el); for (const x of [-.01, .01]) P(el, A.cyl(.005, .006, .21, 4), w, [x, -.13, .029]);
+      }
+      const f = nbPiece(B, B.face); c.mask = f;
+      P(f, A.ico(.125, 2), w, [0, .006, .008], { scale: [.84, 1.16, .94] });
+      for (const sx of [1, -1]) P(f, A.ico(.028, 1), nbBlack(), [sx * .038, .022, .102], { scale: [1, 1.2, .45] });
+      P(f, A.cyl(0, .014, .025, 3), nbBlack(), [0, -.022, .112], { rot: [Math.PI, 0, 0] });
+      P(f, A.box(.075, .026, .02), nbBlack(), [0, -.072, .1]);
+      for (let i = 0; i < 6; i++) P(f, A.box(.009, .018, .008), w, [(i - 2.5) * .0118, -.072, .111], { jitter: .001 });
+    } },
+  pumpkin: { name: 'pumpkin head', mats: () => ({ torso: nbTex('#26341f'), upper: nbTex('#26341f'), fore: nbTex('#26341f'), neck: nbTex('#26341f'), thigh: nbTex('#2c2622'), shin: nbTex('#2c2622'), feet: nbMat('#3a2416', .7), hands: nbTex('#4a4a2e') }),
+    dress(B, c) {
+      const p = nbPiece(B, B.face, [0, .025, 0]); c.mask = p;
+      const geo = new T.SphereGeometry(.185, 26, 14), pa = geo.attributes.position;
+      for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), a = Math.atan2(z, x), k = 1 - .07 * (Math.cos(a * 10) * .5 + .5);
+        pa.setXYZ(i, x * k, y * .8 - (Math.abs(y) > .17 ? Math.sign(y) * .012 : 0), z * k); }
+      geo.computeVertexNormals();
+      const pm = new T.Mesh(A.facet(geo, .006, 4), nbMat('#d8731f', .65)); pm.castShadow = true; p.add(pm);
+      P(p, A.cyl(.011, .019, .08, 5), nbMat('#56622c', .9), [.005, .16, 0], { rot: [.25, 0, .2] });
+      const glowM = nbGlow('#ffb238', 1.4), cut = (pts, x, y, sx = 1) => {   // a carved hole, its glow set into the curve of the skin
+        const sh = new T.Shape(pts.map(([u, v]) => new T.Vector2(u * sx, v))), me = new T.Mesh(new T.ShapeGeometry(sh), glowM);
+        const z = Math.sqrt(Math.max(0, .185 * .185 - x * x - (y / .8) * (y / .8))) * (1 - .0) - .004;
+        me.position.set(x, y, z); me.rotation.y = Math.atan2(x, z); p.add(me); return me; };
+      for (const sx of [1, -1]) cut([[-.03, -.02], [.03, -.02], [.004, .035]], sx * .062, .035, sx);
+      cut([[-.014, -.012], [.014, -.012], [0, .014]], 0, -.002);
+      const gw = .1 * (c.grin || 1), grin = [];   // the grin, a little wider each visit (c.grin)
+      for (let i = 0; i <= 8; i++) { const u = -1 + i / 4; grin.push([u * gw, -.045 + u * u * .022 * (c.grin || 1)]); }
+      for (let i = 8; i >= 0; i--) { const u = -1 + i / 4, tooth = i % 2 && Math.abs(u) < .9 ? .012 : 0; grin.push([u * gw * .9, -.068 + u * u * .03 + tooth]); }
+      cut(grin, 0, -.035);
+      if (!c.lineup) { const lt = new T.PointLight('#ff9a30', 0, 2.4, 2); lt.position.set(0, -.01, .03); p.add(lt);
+        c.ticks.push(t => { lt.intensity = ((A.hour >= 17 || A.hour < 7) ? .9 : .2) * (1 + Math.sin(t * 13) * .08 + Math.sin(t * 7.3) * .06); }); }
+      P(nbPiece(B, B.neck), new T.TorusGeometry(.055, .02, 5, 12), nbMat('#3c5a26', .9), [0, .02, 0], { rot: [Math.PI / 2, 0, 0] });
+    } },
+  mummy: { name: 'mummy wraps', mats: () => { const l = nbTex('#d8cdb0', 'weave', .01); return { thigh: l, shin: l, torso: l, upper: l, fore: l, neck: l, feet: l, hands: l, head: l }; },
+    dress(B, c) {
+      const l = nbTex('#cfc3a4', 'weave', .01), d = nbTex('#b9aa86', 'weave', .01);
+      const wrap = (j, y0, y1, r, n, seed, sz = 1) => { const p = nbPiece(B, j);
+        for (let i = 0; i < n; i++) P(p, A.cyl(r + .006, r + .008, (y1 - y0) / n * 1.15, 10), i % 2 ? l : d, [0, y0 + (y1 - y0) * (i + .5) / n, 0], { rot: [(nz(seed + i) - .5) * .5, 0, (nz(seed + i * 2) - .5) * .4], scale: [1, 1, sz], jitter: .004 });
+        return p; };
+      for (const sx of [1, -1]) { wrap(B.leg[sx].th, -.4, -.03, .056, 6, sx * 3); wrap(B.leg[sx].kn, -.38, -.02, .043, 6, sx * 5); wrap(B.arm[sx].sh, -.26, -.02, .036, 4, sx * 7); wrap(B.arm[sx].el, -.24, -.02, .03, 4, sx * 9); }
+      const ch = wrap(B.chest, .05, .2, .125, 3, 11, .72); wrap(B.chest, .22, .46, .148, 4, 13, .72);
+      const f = nbPiece(B, B.face); c.mask = f;
+      P(f, A.ico(.121, 2), l, [0, .004, .004], { scale: [.84, 1.17, .93] });
+      for (let i = 0; i < 5; i++) P(f, A.cyl(.104, .106, .034, 12), i % 2 ? d : l, [0, -.09 + i * .045 + (i > 2 ? .02 : 0), 0], { rot: [(nz(i + 40) - .5) * .4, 0, (nz(i + 50) - .5) * .3], scale: [.86, 1, .96], jitter: .003 });
+      P(f, A.box(.1, .015, .02), nbMat('#1c1510', .9), [0, .03, .104], { rot: [0, 0, .04] });   // the slit the eyes look out of (shadowed)
+      for (const [j, y] of [[B.arm[1].el, -.22], [B.hips, -.05]]) { const s = clothStrip(nbPiece(B, j, [.02, y, .02]), .017, .011, .32, nbSide('#d3c7a8'), { rows: 6, rag: .3 }); clothSway(c.root, s, { amp: .05, speed: 1.1 }); }
+    } },
+  scarecrow: { name: 'scarecrow', mats: () => { const plaid = nbMapMat('plaid', 64, 64, (g, w) => { g.fillStyle = '#8a2a22'; g.fillRect(0, 0, w, w); g.fillStyle = 'rgba(20,10,8,.45)'; g.fillRect(0, 20, w, 14); g.fillRect(20, 0, 14, w);
+        g.fillStyle = 'rgba(230,200,120,.5)'; g.fillRect(0, 48, w, 2); g.fillRect(48, 0, 2, w); }, { rep: [3, 3] });
+      const denim = nbTex('#3d5470'); return { torso: plaid, upper: plaid, fore: plaid, neck: nbTex('#9a7a4a'), thigh: denim, shin: denim, feet: nbMat('#4a3220', .8), hands: nbTex('#8a6a3a') }; },
+    dress(B, c) {
+      const f = nbPiece(B, B.face); c.mask = f;
+      nbMask(f, 'sack', .128, [.88, 1.18, .97], (g, w, h) => { g.fillStyle = '#a3814f'; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 3) { g.fillStyle = y % 6 ? 'rgba(60,40,20,.15)' : 'rgba(255,240,200,.08)'; g.fillRect(0, y, w, 1); }
+        for (let x = 0; x < w; x += 3) { g.fillStyle = 'rgba(60,40,20,.1)'; g.fillRect(x, 0, 1, h); }
+        const cx = 128, cy = 128;
+        for (const sx of [-1, 1]) { nbEll(g, cx + sx * 30, cy - 12, 11, 11, '#1e1410'); nbLine(g, [[cx + sx * 30 - 5, cy - 17], [cx + sx * 30 + 5, cy - 7]], '#6a5a40', 2); nbLine(g, [[cx + sx * 30 + 5, cy - 17], [cx + sx * 30 - 5, cy - 7]], '#6a5a40', 2); }
+        const m = nbArc(cx, cy + 14, 44, 26, .25, Math.PI - .25); nbLine(g, m, '#2a1a10', 3);
+        m.forEach(([x, y], i) => { if (i % 2) nbLine(g, [[x, y - 6], [x, y + 6]], '#2a1a10', 2); });
+        nbLine(g, [[cx - 6, cy + 4], [cx + 6, cy + 4], [cx, cy - 6], [cx - 6, cy + 4]], '#5a3a22', 3);
+      }, .95);
+      const straw = nbMat('#c9a95c', .95), hat = G(f, [0, .1, -.005], [-.1, 0, .12]);
+      P(hat, A.cyl(.22, .22, .012, 14), straw, [0, 0, 0], { jitter: .012 }); P(hat, A.cyl(.085, .1, .1, 10), straw, [0, .05, 0]);
+      P(hat, A.cyl(.101, .101, .022, 10), nbMat('#6a2a22', .9), [0, .015, 0]);
+      const tuft = (j, y, n, r, down = 1) => { const p = nbPiece(B, j); for (let i = 0; i < n; i++) { const a = i / n * 6.283;
+        P(p, A.cyl(.004, .012, .09 + nz(i) * .05, 3), straw, [Math.cos(a) * r, y - down * .03, Math.sin(a) * r], { rot: [Math.sin(a) * .6 * down + (down < 0 ? Math.PI : 0), 0, -Math.cos(a) * .6 * down] }); } };
+      for (const sx of [1, -1]) { tuft(B.arm[sx].el, -.25, 6, .025); tuft(B.leg[sx].kn, -.39, 7, .035); }
+      tuft(B.neck, .03, 8, .05, -1);
+      P(nbPiece(B, B.neck), new T.TorusGeometry(.05, .008, 4, 12), nbMat('#7a6040', .95), [0, .07, 0], { rot: [Math.PI / 2, 0, 0] });
+      P(nbPiece(B, B.leg[1].th), A.box(.07, .07, .01), nbTex('#7a5a3a'), [0, -.33, .056], { rot: [0, 0, .2] });
+    } },
+  witch: { name: 'witch hat', mats: () => { const k = nbTex('#1d1a22'); return { torso: k, upper: k, fore: k, neck: k, thigh: nbTex('#2a2630'), shin: nbTex('#5a2a4a'), feet: nbMat('#141014', .5), hands: nbTex('#6f8a52') }; },
+    dress(B, c) {
+      const f = nbPiece(B, B.face); c.mask = f;
+      const green = nbMat('#6f8f4f', .6);
+      nbMask(f, 'witch', .127, [.87, 1.19, .96], (g, w, h) => { g.fillStyle = '#6f8f4f'; g.fillRect(0, 0, w, h); const cx = 128, cy = 128;
+        for (const sx of [-1, 1]) { nbEll(g, cx + sx * 30, cy - 8, 14, 7, '#050505', sx * .15); nbLine(g, [[cx + sx * 14, cy - 18], [cx + sx * 46, cy - 30]], '#20281a', 6); }
+        nbLine(g, [[cx - 34, cy + 42], [cx - 10, cy + 46], [cx + 12, cy + 42], [cx + 34, cy + 47]], '#2a1a1a', 4);
+        g.fillStyle = '#e8e0c0'; g.fillRect(cx + 4, cy + 43, 7, 9);
+        nbEll(g, cx + 38, cy + 18, 4, 4, '#4a5a32'); nbEll(g, cx - 26, cy + 26, 3, 3, '#4a5a32');
+      });
+      P(f, A.cyl(0, .02, .085, 6), green, [0, -.01, .128], { rot: [Math.PI / 2 + .45, 0, 0] });
+      P(f, A.ico(.009, 0), nbMat('#4a5a32'), [.016, -.03, .142]);
+      const blk = nbMat('#141218', .85), hat = G(f, [0, .12, -.01], [-.12, 0, -.08]);
+      P(hat, A.cyl(.25, .25, .012, 16), blk, [0, 0, 0], { jitter: .01 }); P(hat, A.cyl(.05, .115, .22, 12), blk, [0, .11, 0]);
+      P(hat, A.cyl(0, .052, .14, 10), blk, [.035, .27, 0], { rot: [0, 0, -.55] }); P(hat, A.cyl(.116, .116, .03, 12), nbMat('#5a2a6a', .7), [0, .02, 0]);
+      for (let i = 0; i < 7; i++) { const a = Math.PI * .55 + i / 6 * Math.PI * .9, s = clothStrip(G(f, [Math.cos(a) * .1, .07, Math.sin(a) * .09 - .01]), .012, .006, .26 + nz(i) * .08, nbSide('#7a7a78', 'fur', .1), { rows: 5, rag: .3 });
+        s.rotation.y = -a + Math.PI / 2; clothSway(c.root, s, { amp: .03 }); }
+      const dress = lath(nbPiece(B, B.chest), [[.3, -.86], [.27, -.7], [.22, -.4], [.16, -.1], [.13, .1], [.14, .3], [.15, .45], [.08, .5]], nbSide('#1d1a22'), [0, 0, 0], [0, 0, 0], [1, 1, .8], 16, .004);
+      clothSway(c.root, dress, { amp: .02, speed: .7 });
+      const broom = nbPiece(B, B.arm[1].wr, [0, -.045, .015]);
+      P(broom, A.cyl(.011, .012, 1.25, 6), nbMat('#6a4a2c'), [0, -.18, 0]);
+      P(broom, A.cyl(.025, .085, .26, 9), nbMat('#b89a58', .95), [0, -.88, 0], { jitter: .012 });
+      P(broom, A.cyl(.03, .03, .03, 9), nbMat('#6a2a22'), [0, -.76, 0]);
+      c.bagHand = -1; c.broom = broom;
+    } },
+  vampire: { name: 'vampire cape', mats: () => { const k = nbTex('#141215'); return { torso: nbTex('#e6e2da'), neck: nbTex('#e6e2da'), upper: k, fore: k, thigh: k, shin: k, feet: nbMat('#0a0a0a', .25, .3), hands: nbMat('#ece6dc', .5) }; },
+    dress(B, c) {
+      const ch = nbPiece(B, B.chest), red = nbSide('#7a0f14', 'weave', .1), blk = nbSide('#100e12', 'weave', .1);
+      for (const [m, z] of [[blk, -.115], [red, -.105]]) { const s = clothStrip(G(ch, [0, .47, z], [.12, 0, 0]), .17, .36, 1.12, m, { rows: 10, rag: .05 }); clothSway(c.root, s, { amp: .045, speed: .7, phase: 2 }); }
+      for (const sx of [1, -1]) { const col = G(ch, [sx * .1, .5, -.07], [-.35, sx * .6, sx * .25]);
+        P(col, A.box(.14, .2, .008), nbMat('#100e12', .8), [0, .1, -.004]); P(col, A.box(.13, .19, .006), nbMat('#7a0f14', .7), [0, .1, .004]); }
+      P(ch, A.box(.2, .3, .015), nbTex('#2a0e14'), [0, .3, .1], { rot: [-.12, 0, 0] });
+      P(ch, new T.TorusGeometry(.022, .005, 4, 12), nbMat('#c9a24a', .4, .7), [0, .4, .118]); P(ch, A.ico(.013, 0), nbGlow('#b0101a', .6), [0, .4, .12]);
+      const f = nbPiece(B, B.face); c.mask = f;
+      nbMask(f, 'vamp', .126, [.86, 1.19, .95], (g, w, h) => { g.fillStyle = '#d9d4cc'; g.fillRect(0, 0, w, h); const cx = 128, cy = 128;
+        g.fillStyle = '#0c0a0c'; g.fillRect(0, 0, w, cy - 52); g.beginPath(); g.moveTo(cx - 70, cy - 52); g.lineTo(cx, cy - 30); g.lineTo(cx + 70, cy - 52); g.fill(); g.fillRect(256, 0, 256, h);
+        for (const sx of [-1, 1]) { nbEll(g, cx + sx * 28, cy + 2, 10, 14, 'rgba(90,60,90,.25)'); nbEll(g, cx + sx * 28, cy - 6, 13, 6, '#050505', sx * .2); nbLine(g, [[cx + sx * 12, cy - 16], [cx + sx * 44, cy - 22]], '#1a1418', 5); }
+        nbEll(g, cx, cy + 44, 20, 5, '#8a1018'); nbLine(g, [[cx - 20, cy + 44], [cx + 20, cy + 44]], '#3a0a0e', 2);
+      });
+      for (const sx of [1, -1]) P(f, A.cyl(0, .005, .018, 4), nbMat('#f2efe6', .3), [sx * .012, -.078, .108], { rot: [Math.PI, 0, 0] });
+    } },
+  cat: { name: 'cat mask', mats: () => { const k = nbTex('#1c1a1e', 'fur', .005); return { torso: k, upper: k, fore: k, neck: k, thigh: k, shin: k, hands: k, feet: nbMat('#121014', .7) }; },
+    dress(B, c) {
+      const f = nbPiece(B, B.face); c.mask = f;
+      const dk = nbMat('#26242a', .6);
+      nbMask(f, 'cat', .127, [.87, 1.18, .96], (g, w, h) => { g.fillStyle = '#26242a'; g.fillRect(0, 0, w, h); const cx = 128, cy = 128;
+        nbEll(g, cx, cy + 34, 34, 22, '#d8d2c8'); nbEll(g, cx, cy + 16, 8, 6, '#c06a7a');
+        nbLine(g, [[cx, cy + 22], [cx, cy + 34], [cx - 10, cy + 42]], '#26242a', 2); nbLine(g, [[cx, cy + 34], [cx + 10, cy + 42]], '#26242a', 2);
+        for (const sx of [-1, 1]) { g.save(); g.translate(cx + sx * 30, cy - 6); g.rotate(sx * -.3); nbEll(g, 0, 0, 17, 9, '#c8b040'); nbEll(g, 0, 0, 14, 6, '#050505'); g.restore();
+          for (let i = 0; i < 3; i++) nbLine(g, [[cx + sx * 26, cy + 30 + i * 5], [cx + sx * 70, cy + 22 + i * 9]], '#e8e4dc', 1.5); }
+      });
+      for (const sx of [1, -1]) { const e = G(f, [sx * .056, .112, -.01], [0, 0, -sx * .32]); P(e, A.cyl(0, .042, .075, 4), dk, [0, .03, 0], { rot: [0, Math.PI / 4, 0], scale: [1, 1, .45] });
+        P(e, A.cyl(0, .028, .05, 4), nbMat('#b0707a', .8), [0, .025, .012], { rot: [0, Math.PI / 4, 0], scale: [1, 1, .3] }); }
+      const tl = G(nbPiece(B, B.hips), [0, -.06, -.08], [-2.3, 0, 0]), j = chain(tl, 9, .075, .02, .011, nbTex('#1c1a1e', 'fur', .005), { sides: 6 });
+      c.ticks.push(t => j.forEach((q, i) => { q.rotation.x = .1 + i * .05; q.rotation.z = Math.sin(t * 1.4 - i * .5) * .1; }));
+    } },
+  robot: { name: 'cardboard-box robot', mats: () => { const duct = nbMat('#b9bdc2', .45, .6); return { torso: nbTex('#4a4c50'), upper: duct, fore: duct, thigh: nbTex('#4a4c50'), shin: nbTex('#4a4c50'), feet: nbMat('#2a2a2a', .7), hands: nbMat('#8a8e94', .5, .3) }; },
+    dress(B, c) {
+      const card = nbMat('#b89060', 1), ch = nbPiece(B, B.chest);
+      P(ch, A.box(.37, .45, .27), card, [0, .25, 0], { jitter: .008 });
+      const panel = nbMapMat('robopanel', 128, 160, (g, w, h) => { g.fillStyle = '#b89060'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a3a2a'; g.fillRect(18, 14, 92, 46); g.fillStyle = '#6ad06a'; g.font = '20px monospace'; g.fillText('HELLO', 30, 44);
+        for (const [x, col] of [[30, '#c83a2a'], [64, '#d8b02a'], [98, '#3a6ac8']]) nbEll(g, x, 90, 12, 12, col);
+        g.strokeStyle = '#3a2a1a'; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(20, 118 + i * 9); g.lineTo(108, 118 + i * 9); g.stroke(); }
+        nbEll(g, 104, 148, 7, 6, '#d84a6a'); }, { rough: .95 });
+      const pl = new T.Mesh(new T.PlaneGeometry(.26, .32), panel); pl.position.set(0, .25, .137); ch.add(pl);
+      const f = nbPiece(B, B.face, [0, .01, 0]); c.mask = f;
+      P(f, A.box(.27, .3, .26), card, [0, 0, 0], { jitter: .008 });
+      for (const sx of [1, -1]) P(f, A.box(.06, .022, .01), nbBlack(), [sx * .055, .03, .131]);
+      P(f, A.box(.13, .045, .008), nbMat('#c8ccd0', .35, .7), [0, -.06, .132]); for (let i = 0; i < 5; i++) P(f, A.box(.004, .04, .004), nbBlack(), [(i - 2) * .025, -.06, .137]);
+      bone(f, [0, .15, 0], [.03, .26, 0], .005, .005, nbMat('#c8ccd0', .35, .7), 4, 0); P(f, A.ico(.017, 1), nbGlow('#e0402a', .8), [.03, .27, 0]);
+      for (const sx of [1, -1]) for (const [j, n, r] of [[B.arm[sx].sh, 7, .042], [B.arm[sx].el, 7, .036]]) { const p = nbPiece(B, j); for (let i = 0; i < n; i++) P(p, new T.TorusGeometry(r, .011, 4, 10), nbMat('#c3c7cc', .4, .65), [0, -.02 - i * .036, 0], { rot: [Math.PI / 2, 0, 0], jitter: 0 }); }
+      c.splay = .2;
+    } },
+  paperbag: { name: 'paper-bag head (crayon face)', mats: () => { const st = nbMapMat('stripes', 16, 16, (g, w) => { g.fillStyle = '#e6dcc4'; g.fillRect(0, 0, w, w); g.fillStyle = '#b83a2e'; g.fillRect(0, 0, w, w / 2); }, { rep: [1, 9] });
+      return { torso: st, upper: st, fore: st, neck: nbTex('#e6dcc4'), thigh: nbTex('#5a4632'), shin: nbTex('#5a4632'), feet: nbMat('#dcd6cc', .7) }; },
+    dress(B, c) {
+      const f = nbPiece(B, B.face, [0, -.015, .005]); c.mask = f;
+      const paper = nbMat('#b8915e', .95), face = nbMapMat('crayonface', 256, 320, (g, w, h) => { g.fillStyle = '#b8915e'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(90,60,30,.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 40); g.lineTo(w, 46); g.moveTo(40, 0); g.lineTo(30, h); g.stroke();
+        nbCrayon(g, nbArc(78, 120, 26, 30, 0, 6.4, 16), '#111', 6, 3); nbCrayon(g, nbArc(172, 114, 22, 34, 0, 6.4, 16), '#111', 6, 9);
+        nbEll(g, 82, 126, 9, 10, '#111'); nbEll(g, 170, 120, 9, 10, '#111');
+        nbCrayon(g, nbArc(126, 196, 70, 50, .2, Math.PI - .2, 16), '#a81818', 8, 17);
+        for (let i = 0; i < 7; i++) nbCrayon(g, [[76 + i * 16, 222 + Math.sin(i * .5) * 8], [78 + i * 16, 238 + Math.sin(i * .5) * 8]], '#a81818', 4, 30 + i);
+        for (const x of [46, 206]) for (let k = 0; k < 4; k++) nbCrayon(g, [[x - 14, 182 + k * 6], [x + 14, 178 + k * 6]], 'rgba(220,90,120,.8)', 5, 50 + k + x); });
+      const bag = new T.Mesh(A.box(.25, .34, .22), [paper, paper, paper, paper, face, paper]); bag.castShadow = true; bag.position.y = -.01; f.add(bag);
+      P(f, A.box(.255, .03, .226), nbMat('#a8814e', .95), [0, .155, 0], { jitter: .006 });
+    } },
+  bunny: { name: 'bunny suit', mats: () => { const k = nbTex('#efe2e2', 'fur', .008); return { torso: k, upper: k, fore: k, neck: k, thigh: k, shin: k, hands: k, feet: k, head: k }; },
+    dress(B, c) {
+      const plush = nbTex('#efe2e2', 'fur', .008), pink = nbTex('#e6aab8', 'fur', .006), f = nbPiece(B, B.face); c.mask = f;
+      P(f, A.ico(.135, 2), plush, [0, 0, .005], { scale: [.92, 1.06, .96] });
+      P(f, A.ico(.06, 1), nbTex('#faf4f2', 'fur', .006), [0, -.06, .1], { scale: [1.2, .8, .7] });
+      P(f, A.ico(.016, 1), pink, [0, -.03, .138], { scale: [1.3, 1, 1] });
+      P(f, A.box(.03, .028, .01), nbMat('#f6f4ee', .4), [0, -.085, .13]);
+      for (const sx of [1, -1]) { P(f, A.ico(.019, 2), nbMat('#0a0a0c', .15), [sx * .048, .03, .112]); P(f, A.ico(.005, 0), nbMat('#ffffff', .2), [sx * .048 + .006, .038, .128]);
+        const e = G(f, [sx * .045, .12, -.02], [0, 0, sx < 0 ? -.15 : .1]); if (sx < 0) c.flop = e; P(e, A.ico(.05, 1), plush, [0, .12, 0], { scale: [.7, 2.5, .35] }); P(e, A.ico(.035, 1), pink, [0, .12, .012], { scale: [.6, 2.4, .2] });
+      }
+      c.flop.rotation.set(-.3, 0, -1.25); c.flop.position.x -= .02;   // one ear flops over
+      P(nbPiece(B, B.chest), A.ico(.09, 1), nbTex('#faf4f2', 'fur', .006), [0, .2, .07], { scale: [1, 1.4, .4] });
+      P(nbPiece(B, B.hips), A.ico(.05, 1), nbTex('#faf4f2', 'fur', .012), [0, .0, -.1]);
+    } },
+  oldmask: { name: 'rubber old-person mask', mats: () => ({ torso: nbTex('#a99a78', 'weave', .01), upper: nbTex('#a99a78', 'weave', .01), fore: nbTex('#a99a78', 'weave', .01), neck: nbTex('#e8e4da'), thigh: nbTex('#5a5652'), shin: nbTex('#5a5652'), feet: nbMat('#6a3a3a', .9) }),
+    dress(B, c) {
+      const S = B.S || 1, f = nbPiece(B, B.face, [0, c.perch || 0, S > 1 ? .106 - .62 * .124 / (S * B.face.scale.z) : 0]); c.mask = f;   // (on a bigger head the ordinary mask sits on its front, too small)
+      const flesh = nbMat('#d4ae94', .55);
+      nbMask(f, 'old', .128, [.88, 1.2, .97], (g, w, h) => { g.fillStyle = '#d4ae94'; g.fillRect(0, 0, w, h); const cx = 128, cy = 128;
+        g.fillStyle = '#e0bca4'; g.fillRect(0, 0, w, 40); g.fillStyle = '#9a948c'; g.fillRect(200, 40, 312, 110); g.fillRect(0, 40, 50, 110);
+        for (let i = 0; i < 3; i++) nbLine(g, nbArc(cx, cy - 40 + i * 9, 40 - i * 4, 8, Math.PI + .3, Math.PI * 2 - .3, 10), '#9a6a50', 2);
+        for (const sx of [-1, 1]) { nbEll(g, cx + sx * 28, cy - 2, 15, 11, '#b08870'); nbEll(g, cx + sx * 28, cy - 3, 11, 6, '#050505', sx * -.18);
+          nbLine(g, nbArc(cx + sx * 28, cy + 4, 13, 9, .2, Math.PI - .2, 8), '#8a5a44', 2); nbLine(g, [[cx + sx * 14, cy - 20], [cx + sx * 44, cy - 16]], '#c8c4bc', 7);
+          for (let i = 0; i < 3; i++) nbLine(g, [[cx + sx * 44, cy - 6 + i * 6], [cx + sx * 56, cy - 10 + i * 9]], '#9a6a50', 1.5);
+          nbLine(g, [[cx + sx * 14, cy + 18], [cx + sx * 26, cy + 46], [cx + sx * 24, cy + 60]], '#9a6a50', 2); }
+        nbLine(g, nbArc(cx, cy + 58, 22, 6, Math.PI + .2, Math.PI * 2 - .2, 8), '#a5605a', 4); nbLine(g, [[cx - 22, cy + 56], [cx - 26, cy + 62]], '#a5605a', 3); nbLine(g, [[cx + 22, cy + 56], [cx + 26, cy + 62]], '#a5605a', 3);
+        for (let i = 0; i < 9; i++) nbEll(g, cx - 50 + nz(i) * 100, cy - 60 + nz(i * 3) * 40, 3, 2, 'rgba(140,90,60,.5)');
+      }, .5);
+      P(f, A.ico(.026, 1), flesh, [0, -.012, .122], { scale: [.9, 1.1, 1] });
+      for (const sx of [1, -1]) { P(f, A.ico(.03, 1), flesh, [sx * .05, -.07, .088], { scale: [1, 1.2, .8] }); P(f, A.ico(.028, 1), flesh, [sx * .112, 0, -.01], { scale: [.35, 1, .8] }); }
+      for (let i = 0; i < 5; i++) { const a = -1.2 + i * .6; bone(f, [Math.sin(a) * .09, .12, Math.cos(a) * .05 - .02], [Math.sin(a) * .13, .17 + nz(i) * .03, Math.cos(a) * .07 - .03], .003, .002, nbMat('#d8d6d0', .9), 3, 0); }
+      P(nbPiece(B, B.neck), new T.TorusGeometry(.048, .012, 4, 12), nbMat('#ece8de', .8), [0, .02, .005], { rot: [Math.PI / 2 - .2, 0, 0] });
+      const ch = nbPiece(B, B.chest); for (let i = 0; i < 4; i++) P(ch, A.ico(.01, 0), nbMat('#5a3a22', .5), [0, .14 + i * .08, .104 + i * .005]);
+    } },
+  spider: { name: 'spider (stuffed extra legs)', mats: () => { const k = nbTex('#1a1a1d', 'fur', .005); return { torso: k, upper: k, fore: k, neck: k, hands: k, thigh: nbTex('#222226'), shin: nbTex('#222226'), feet: nbMat('#111113', .6) }; },
+    dress(B, c) {
+      const f = nbPiece(B, B.face); c.mask = f;
+      P(f, A.ico(.13, 2), nbTex('#18181b', 'fur', .006), [0, .005, -.004], { scale: [.86, 1.15, .96] });
+      const eye = nbMat('#9a1018', .15, .2);
+      for (const [x, y, r] of [[-.03, .02, .02], [.03, .02, .02], [-.065, .04, .013], [.065, .04, .013], [-.018, .058, .011], [.018, .058, .011], [-.05, .075, .008], [.05, .075, .008]]) {
+        const z = Math.sqrt(Math.max(0, 1 - (x / .112) ** 2 - (y / .15) ** 2)) * .121; P(f, A.ico(r, 1), eye, [x, y, z]); }
+      for (const sx of [1, -1]) P(f, A.cyl(.004, .013, .045, 4), nbMat('#2a2a2e', .5), [sx * .02, -.075, .1], { rot: [-.4, 0, -sx * .4] });
+      const ch = nbPiece(B, B.chest), legM = nbTex('#1d1d20', 'fur', .008), band = nbMat('#7a1418', .8), legs = [];
+      for (const sx of [1, -1]) for (const [y, k] of [[.34, 0], [.25, 1]]) {
+        const g = G(ch, [sx * .12, y, -.02], [0, 0, -sx * (1.1 + k * .2)]);
+        bone(g, [0, 0, 0], [0, .24, 0], .026, .022, legM, 6, .004); P(g, A.ico(.026, 1), band, [0, .24, 0]);
+        const kn = G(g, [0, .24, 0], [0, 0, -sx * 1.6]); bone(kn, [0, 0, 0], [0, .3, 0], .022, .012, legM, 6, .004);
+        legs.push({ g, kn, sx, k });
+      }
+      c.ticks.push(t => legs.forEach((l, i) => { const lag = Math.sin(t * 1.6 - i * .7) * .07; l.g.rotation.z = -l.sx * (1.1 + l.k * .2 + lag); l.kn.rotation.z = -l.sx * (1.6 + lag * 1.5); }));
+    } },
+  fish: { name: 'fish costume', mats: () => { const sc = NBM.fishskin ??= texMat('#7d9db4', 'scale', { bump: .02 }); return { torso: sc, upper: sc, fore: sc, neck: sc, hands: sc, thigh: nbTex('#4d5a4a'), shin: nbTex('#4d5a4a'), feet: nbMat('#2a2a26', .7) }; },
+    dress(B, c) {
+      const ch = nbPiece(B, B.chest), skin = NBM.fishskin, fin = nbSide('#d0703a', 'weave', .05);
+      lath(ch, [[0, -.5], [.12, -.47], [.2, -.34], [.25, -.08], [.265, .22], [.25, .52], [.215, .74], [.15, .9], [.07, .98], [0, 1.0]], skin, [0, 0, 0], [0, 0, 0], [1, 1, .74], 14, .004);
+      P(ch, A.ico(.06, 1), nbBlack(), [0, .84, .118], { scale: [1, .6, .35], rot: [-.6, 0, 0] });
+      P(ch, new T.TorusGeometry(.06, .016, 5, 14), nbMat('#e0a0a0', .5), [0, .84, .124], { rot: [-.6, 0, 0], scale: [1, .62, 1] });
+      lath(ch, [[0, -.42], [.1, -.38], [.16, -.1], [.17, .25], [.14, .55], [.0, .7]], nbTex('#dfe6e2', 'scale', .01), [0, 0, .05], [0, 0, 0], [.9, 1, .62], 12);
+      for (const sx of [1, -1]) { P(ch, A.ico(.05, 2), nbMat('#f4f2ea', .3), [sx * .145, .74, .07]); P(ch, A.ico(.024, 1), nbMat('#0a0a0c', .15), [sx * .17, .745, .1]); P(ch, A.ico(.006, 0), nbMat('#ffffff', .2), [sx * .177, .755, .118]);
+        const pf = flat(ch, [[0, 0], [sx * .16, -.05], [sx * .14, .08], [0, .05]], fin, [sx * .24, .38, .02], [0, 0, -sx * .6]); pf.castShadow = true; }
+      // the back fin and the tail stand in the plane down the fish's back: their outline's x points backwards, its z up
+      const backward = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(V(0, 0, -1), V(-1, 0, 0), V(0, 1, 0)));
+      const df = flat(ch, [[0, .1], [.2, .06], [.16, -.18], [0, -.2]], fin, [0, .5, -.16]); df.quaternion.copy(backward); df.castShadow = true;
+      const tg = G(ch, [0, -.36, -.12]), tf = flat(tg, [[0, 0], [.24, .2], [.16, 0], [.24, -.2]], fin); tf.quaternion.copy(backward); tf.castShadow = true;
+      c.ticks.push(t => { tg.rotation.y = Math.sin(t * 2.2) * .18; }); c.swing = .35;
+    } },
+  bush: { name: 'bush costume', mats: () => ({ torso: nbTex('#3c4a2e'), upper: nbTex('#3c4a2e'), fore: nbTex('#3c4a2e'), neck: nbTex('#3c4a2e'), thigh: nbTex('#3c4a2e'), shin: nbTex('#3c4a2e'), feet: nbMat('#2e2418', .8), hands: nbTex('#4a5a34') }),
+    dress(B, c) {
+      const L3 = [nbTex('#4f6b30', 'fur', .012), nbTex('#3d5a28', 'fur', .012), nbTex('#62803a', 'fur', .012)], twig = nbMat('#4a3826', .9);
+      const clump = (j, n, at, r0, seed, pos) => { const p = nbPiece(B, j, pos);
+        for (let i = 0; i < n; i++) { const [x, y, z] = at(i, n), r = r0 * (.75 + nz(seed + i) * .5); P(p, A.ico(r, 1), L3[(i + seed) % 3], [x, y, z], { jitter: r * .25, seed: i + seed }); }
+        merge(p); return p; };
+      const sph = (rx, ry, rz, y0 = 0) => (i, n) => { const yv = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - yv * yv), a = i * 2.4; return [Math.cos(a) * rr * rx, y0 + yv * ry, Math.sin(a) * rr * rz]; };
+      const f = clump(B.face, 14, sph(.1, .13, .1), .07, 1); c.mask = f;
+      clump(B.chest, 22, (i, n) => { const a = i * 2.4, y = .04 + i / n * .46, r = .13 + Math.sin(y * 3) * .02; return [Math.cos(a) * r, y, Math.sin(a) * r * .8]; }, .085, 7);
+      for (const sx of [1, -1]) { clump(B.arm[sx].sh, 4, (i) => [sx * .02, -.04 - i * .07, (nz(i + sx) - .5) * .03], .06, 11 + sx); clump(B.arm[sx].el, 3, (i) => [sx * .01, -.04 - i * .08, 0], .05, 15 + sx);
+        clump(B.leg[sx].th, 4, (i) => [sx * .02, -.04 - i * .1, (nz(i * 3 + sx) - .5) * .04], .07, 19 + sx); }
+      const tw = nbPiece(B, B.chest); for (let i = 0; i < 6; i++) { const a = i * 1.7; bone(tw, [Math.cos(a) * .12, .15 + i * .06, Math.sin(a) * .1], [Math.cos(a) * .26, .22 + i * .07, Math.sin(a) * .2], .006, .003, twig, 3, 0); }
+    } },
+};
+
+// one of them: the body in its costume, and its shadow-only twin (unfolded) that the sun sees instead.
+// o.scale: an older sibling's bigger body (its costume stays the ordinary size)
+function nbMake(root, key, o = {}) {
+  const def = NB_COSTUMES[key], mats = { ...def.mats(), ...(o.mats || {}) }, S = o.scale || 1;
+  const B = nbBody(root, { mats, fold: o.fold || 0 }); B.S = S; B.g.scale.setScalar(S);
+  const c = { root, ticks: [], bagHand: 1, splay: 0, grin: o.grin || 1, perch: o.perch || 0, lineup: !!o.lineup };
+  def.dress(B, c);
+  const sack = nbPiece(B, B.arm[c.bagHand].wr, [0, -.07, .02]);   // the sack they hold out (trick-or-treat, the other way round)
+  lath(sack, [[.035, .05], [.03, .03], [.045, .01], [.072, -.04], [.08, -.1], [.066, -.15], [.03, -.172], [0, -.175]], nbSide('#cfc0a0', 'weave', .15), [0, 0, 0], [0, 0, 0], [1, 1, .85], 12, .006);
+  P(sack, new T.TorusGeometry(.032, .006, 4, 10), nbMat('#7a6040', .9), [0, .028, 0], { rot: [Math.PI / 2, 0, 0], jitter: 0 });
+  const proj = new T.Group(); proj.matrixAutoUpdate = false; root.add(proj);
+  const twin = nbBody(proj, { fold: 1 }); twin.S = S;
+  twin.g.traverse(m => { if (m.isMesh) { m.material = nbShadowMat(); m.castShadow = m.receiveShadow = false; m.renderOrder = 2; } else if (m.isPoints) m.visible = false; });
+  B.g.traverse(m => { if (m.isMesh) m.castShadow = false; });
+  const N = { B, twin, c, sack, key, seed: o.seed || 1, trueShadow: true, crawl: false,
+    setShadow(on) { N.trueShadow = on; },   // the true shape (unfolded), or the shape it shows (as folded as the body is)
+    sync() { if (!B.g.visible) { proj.visible = false; return; } proj.visible = true;
+      twin.setFold(N.trueShadow ? Math.max(1, B.u) : B.u); twin.g.position.copy(B.g.position); twin.g.quaternion.copy(B.g.quaternion); twin.g.scale.copy(B.g.scale);
+      for (const k in B.R.J) twin.R.J[k].obj.rotation.copy(B.R.J[k].obj.rotation);
+      if (N.crawl) twin.hips.position.copy(B.hips.position); else nbPlant(twin);
+      // flatten onto the ground under it, along the light (sun, low sun, moon): p' = p - l (p.y - d) / l.y
+      const l = (A.sky?.position || V(6, 9, -3)).clone().normalize(), d = B.g.position.y + .012, a = l.x / Math.max(.15, l.y), b = l.z / Math.max(.15, l.y);
+      proj.matrix.set(1, -a, 0, a * d, 0, 0, 0, d, 0, -b, 1, b * d, 0, 0, 0, 1); proj.matrixWorldNeedsUpdate = true; } };
+  return N;
+}
+// costume off, quietly (the empty costume): every piece drops (pivoting on its lowest point), the soft ones
+// slump flat; the clothes go with them
+function nbDrop(N, root, hideBody = false) {
+  const { B } = N; root.updateMatrixWorld(true); const box = new T.Box3(), out = [];
+  B.pieces.forEach((p, i) => {
+    box.setFromObject(p); if (box.isEmpty()) return;
+    const c = box.getCenter(V()), pv = new T.Group(); pv.position.set(c.x, box.min.y, c.z); root.add(pv); pv.updateMatrixWorld(true); pv.attach(p);
+    const soft = (box.max.y - box.min.y) > .5 || p.children.some(m => m.material?.side === T.DoubleSide);
+    out.push({ pv, y0: box.min.y, y1: gy(c.x, c.z) + .01, soft, tip: (nz(i * 7 + N.seed) - .5) * 2.6, spin: nz(i * 3) * 2, d: nz(i * 5) * .25, h: box.max.y - box.min.y });
+  });
+  // the clothes (the costume's suit, trousers, sleeves) left in a crumpled heap where it stood
+  const mat = r => B.meshes.find(([, q]) => q === r)?.[0].material, sk = B.skin, x = B.g.position.x, z = B.g.position.z, y = gy(x, z), yaw = B.g.rotation.y;
+  const heap = G(root, [x, y, z], [0, yaw, 0]), cl = [[mat('torso'), A.ico(.2, 1), [0, .05, .05], [1.25, .3, 1], [0, .4, 0]], [mat('thigh'), A.cyl(.075, .085, .75, 7), [.12, .06, -.3], [1, 1, .5], [Math.PI / 2, 0, .35]],
+    [mat('shin'), A.cyl(.07, .08, .7, 7), [-.1, .05, -.32], [1, 1, .5], [Math.PI / 2, 0, -.2]], [mat('upper'), A.cyl(.05, .06, .55, 6), [.28, .04, .12], [1, 1, .5], [Math.PI / 2, 0, 1.3]], [mat('fore'), A.cyl(.05, .06, .5, 6), [-.27, .04, .16], [1, 1, .5], [Math.PI / 2, 0, -1.1]]];
+  for (const [m, geo, pos, sc, rot] of cl) if (m && m !== sk) P(heap, geo, m, pos, { scale: sc, rot, jitter: .03 });
+  heap.scale.setScalar(.001); out.push({ heap });
+  B.reskin({}); if (hideBody) B.g.visible = false;
+  return out;
+}
+function nbFall(drops, el) {
+  for (const f of drops) { if (f.heap) { f.heap.scale.setScalar(Math.max(.001, smooth(.15, .9, el))); continue; }
+    const k = Math.min(1, Math.max(0, (el - f.d) / .55)), k2 = k * k;
+    f.pv.position.y = f.y0 + (f.y1 - f.y0) * k2;
+    if (f.soft) { const s = smooth(.5, 1.2, el - f.d); f.pv.scale.set(1 + s * .35, 1 - s * .9, 1 + s * .35); f.pv.rotation.y = f.spin * s * .3; }
+    else { const s = smooth(.45, 1, el - f.d); f.pv.rotation.set(Math.abs(f.tip) > .4 ? Math.sign(f.tip) * 1.45 * s : 0, f.spin * s, Math.abs(f.tip) <= .4 ? 1.45 * s : 0); } }
+}
+// costume off, at the turn: torn off and FLUNG outward all at once, the pieces and the clothes in rags, spinning,
+// landing round it (never towards the keep: away is the direction away from the wall it stands at)
+function nbFling(N, root, away) {
+  const { B } = N; root.updateMatrixWorld(true); const box = new T.Box3(), c0 = B.g.position.clone(), out = [];
+  const fling = (obj, i, soft) => {
+    box.setFromObject(obj); if (box.isEmpty()) return;
+    const c = box.getCenter(V()), pv = new T.Group(); pv.position.copy(c); root.add(pv); pv.updateMatrixWorld(true); pv.attach(obj);
+    let dx = c.x - c0.x, dz = c.z - c0.z, d = Math.hypot(dx, dz); if (d < .04) { const a = nz(i * 13 + N.seed) * 6.283; dx = Math.cos(a); dz = Math.sin(a); d = 1; }
+    dx /= d; dz /= d; const tw = dx * away.x + dz * away.z;
+    if (tw < .25) { dx += away.x * (.25 - tw) * 2; dz += away.z * (.25 - tw) * 2; const n = Math.hypot(dx, dz); dx /= n; dz /= n; }
+    const sp = 2.4 + nz(i * 7 + N.seed) * 2.4;
+    out.push({ pv, v: V(dx * sp, 1.4 + nz(i * 5 + 1) * 2.2, dz * sp), w: V((nz(i * 3) - .5) * 16, (nz(i * 9) - .5) * 10, (nz(i * 11) - .5) * 16), soft, h: (box.max.y - box.min.y) * .3, rest: false });
+  };
+  B.pieces.forEach((p, i) => { box.setFromObject(p); fling(p, i, (box.max.y - box.min.y) > .5 || p.children.some(m => m.material?.side === T.DoubleSide)); });
+  const mat = r => B.meshes.find(([, q]) => q === r)?.[0].material, sk = B.skin; let i = 40;
+  for (const [r, j, sc, up] of [['torso', B.chest, [.2, .09, .26], .3], ['thigh', B.leg[1].th, [.11, .05, .26], -.2], ['thigh', B.leg[-1].th, [.11, .05, .26], -.2], ['shin', B.leg[1].kn, [.1, .05, .24], -.2],
+    ['shin', B.leg[-1].kn, [.1, .05, .24], -.2], ['upper', B.arm[1].sh, [.08, .04, .2], -.12], ['upper', B.arm[-1].sh, [.08, .04, .2], -.12], ['fore', B.arm[1].el, [.07, .04, .18], -.1], ['fore', B.arm[-1].el, [.07, .04, .18], -.1]]) {
+    const m = mat(r); if (!m || m === sk) continue;
+    const p = j.localToWorld(V(0, up, 0)), rag = P(root, A.ico(1, 1), m, [p.x, p.y, p.z], { scale: sc.map(v => v * B.S), jitter: .25 }); fling(rag, i++, true);
+  }
+  B.reskin({}); return out;
+}
+function nbFly(fl, dt) {
+  for (const f of fl) { if (f.rest) continue; const p = f.pv.position;
+    f.v.y -= 9.8 * dt; p.addScaledVector(f.v, dt); f.pv.rotation.x += f.w.x * dt; f.pv.rotation.y += f.w.y * dt; f.pv.rotation.z += f.w.z * dt;
+    const g = gy(p.x, p.z) + f.h * (f.soft ? .2 : 1);
+    if (p.y < g) { p.y = g;
+      if (f.soft) { f.pv.rotation.x = f.pv.rotation.z = 0; f.pv.scale.set(1.25, .25, 1.25); f.rest = true; }
+      else if (f.v.y < -2.5) { f.v.set(f.v.x * .35, -f.v.y * .22, f.v.z * .35); f.w.multiplyScalar(.35); } else f.rest = true; } }
+}
+// the mask slips: one edge lifts (the chin, or one cheek), a thin dark crescent where the skin should be
+// under it; it is pushed back at once. k: 0 to 1. (The sheet ghost's tell is its own: the sheet twists round.)
+function nbSlip(N, k) {
+  const c = N.c; if (c.slip) return c.slip(k);
+  const m = c.mask; if (!m) return; const u = m.userData;
+  if (!u.p0) { u.p0 = m.position.clone(); u.q0 = m.quaternion.clone(); u.cheek = nz(N.seed * 3.7) > .5 ? (nz(N.seed * 1.3) > .5 ? 1 : -1) : 0;
+    // (a black lining the mask's size, inside it, where its own position is: shown only while it slips)
+    u.ln = P(m.parent, A.ico(.128, 2), nbBlack(), [u.p0.x, u.p0.y, u.p0.z], { scale: [.88 * .92 * m.scale.x, 1.2 * .92 * m.scale.y, .97 * .92 * m.scale.z], jitter: 0 }); u.ln.visible = false;
+    // (most masks close round the head, so the gap is drawn: a thin dark crescent along the edge that lifts)
+    m.updateWorldMatrix(true, true); const bb = new T.Box3(), inv = m.matrixWorld.clone().invert();
+    m.traverse(o => { if (o.isMesh && o !== u.ln) { o.geometry.computeBoundingBox(); bb.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld))); } });
+    const ctr = bb.getCenter(V()), hs = bb.getSize(V()).multiplyScalar(.5), arc = new T.TorusGeometry(1, .09, 4, 16, 2.2);
+    if (u.cheek) { arc.rotateZ(-1.1); arc.rotateY(-Math.PI / 2); u.cr = P(m, arc, nbBlack(), [ctr.x + u.cheek * hs.x * .78, ctr.y, ctr.z], { scale: [.06, hs.y * .61, hs.z * .61], jitter: 0 }); }
+    else { arc.rotateZ(.47); arc.rotateX(Math.PI / 2); u.cr = P(m, arc, nbBlack(), [ctr.x, ctr.y - hs.y * .8, ctr.z], { scale: [hs.x * .59, .06, hs.z * .59], jitter: 0 }); }
+    u.cr.visible = false; }
+  const piv = u.cheek ? V(-u.cheek * .1, 0, .02) : V(0, .13, -.01), q = new T.Quaternion().setFromAxisAngle(u.cheek ? V(0, 1, 0) : V(1, 0, 0), u.cheek ? -u.cheek * .2 * k : -.18 * k);
+  piv.multiply(m.scale).add(u.p0);
+  m.position.copy(u.p0).sub(piv).applyQuaternion(q).add(piv); m.quaternion.copy(q).multiply(u.q0); u.ln.visible = k > .01; u.cr.visible = k > .15;
+}
+const nbSlipK = ls => ls < 0 || ls > 1.3 ? 0 : smooth(0, .12, ls) * (1 - smooth(.95, 1.15, ls));   // (sudden; held a moment; pushed back)
+// the whole body's pose, in its costume. p: { walk (phase) | null, crouch, knock, ask, look: [x, z] | null, tilt, freeze, splay }
+function nbPose(N, p, t, dt) {
+  const { B } = N, R = B.R, s = N.seed;
+  if (!p.freeze) {
+    const cr = p.crouch || 0, br = Math.sin(t * 1.25 + s) * .5 + .5, sway = Math.sin(t * .37 + s * 2) * .03;
+    for (const sx of [1, -1]) {
+      let th = 0, kn = .03, sh = 0, el = -.1;
+      if (p.walk != null) { const ph = p.walk + (sx > 0 ? 0 : Math.PI), a = .36 + cr * .2; th = -Math.sin(ph) * a; kn = .08 + Math.max(0, Math.cos(ph)) * (.75 + cr * .3); sh = Math.sin(ph) * (.28 - cr * .12) * (cr > .3 ? 1 : N.c.swing ?? 1); el = -.18; }
+      th += -.55 * cr + (p.walk == null ? sway * sx : 0); kn += 1.0 * cr;
+      R.want('th' + sx, th, 0, sx * .02); R.want('kn' + sx, kn); R.want('an' + sx, -(th + kn) * .85);
+      R.want('sh' + sx, sh - .62 * cr, 0, sx * (.06 + (p.splay || 0) + br * .01)); R.want('el' + sx, el - cr * .25); R.want('wr' + sx, 0);
+    }
+    R.want('chest', .04 + .78 * cr + br * .012, 0, sway * .4); R.want('neck', -.1 * cr, 0, 0);
+    let hx = -.04 - .62 * cr, hy = 0, hz = p.tilt || 0;
+    if (p.look) { const v = B.g.worldToLocal(V(p.look[0], B.g.position.y, p.look[1])), a = clampA(Math.atan2(v.x, v.z), 1.15); hy = a; }
+    R.want('neck', -.1 * cr, hy * .35, 0); R.want('head', hx, hy * .65, hz);
+    if (p.knock) {   // the right hand at the gate, knocking a rhythm (knock-knock-knock, knock-knock)
+      const k = p.knock, cyc = (t - p.knockT) % 2.4, hit = [0, .26, .52, 1.04, 1.3].reduce((m, h) => Math.max(m, cyc >= h && cyc < h + .2 ? Math.sin((cyc - h) / .2 * Math.PI) : 0), 0);
+      R.want('sh-1', -1.15 * k, .15 * k, -.1 * k); R.want('el-1', -.45 * k - hit * .35 * k); R.want('wr-1', (.35 + hit * .45) * k);
+    }
+    if (p.ask) { const sx = N.c.bagHand, k = p.ask; R.want('sh' + sx, -.72 * k, -sx * .15 * k, sx * .1); R.want('el' + sx, -.6 * k); R.want('wr' + sx, .2 * k); }
+  }
+  if (p.hold != null && (p.hold || p.freeze)) { const sx = p.holdSide || -1, k = p.hold; R.want('sh' + sx, -2.9 * k, 0, sx * .28 * k); R.want('el' + sx, -.12 * k); R.want('wr' + sx, .15 * k); }   // a hand held up high (the parent holds it); let go, it comes down even while the rest is held still
+  R.step(dt); nbPlant(B);
+  // the sack hangs straight down whatever the arm does
+  const q = N.sack.parent.getWorldQuaternion(new T.Quaternion()).invert(), qb = B.g.getWorldQuaternion(new T.Quaternion());
+  N.sack.quaternion.copy(q.multiply(qb));
+  B.voidTick(t);
+  for (const f of N.c.ticks) f(t);
+  N.sync();
+}
+
+// reach: turn each joint of a limb (about its x axis, or its z axis: the swing out to the side, or y: the twist; within its
+// limits) to bring the limb's end to a point. First the bend joint (the knee, the elbow) is set so the limb is
+// exactly as long as the reach (bisection), then the others aim it (cyclic coordinate descent, a few passes);
+// returns how far off it ended
+function nbReach(chain, end, tgt, bend, passes = 6) {
+  const piv = V(), e = V(), ax = V(), a = V(), b = V(), c = V(), q = new T.Quaternion(), eu = new T.Euler();
+  { const [o, lo, hi] = chain[bend], root = chain[0][0].getWorldPosition(V()), D = tgt.distanceTo(root);
+    const len = x => { o.rotation.x = x; o.updateWorldMatrix(false, true); return end.getWorldPosition(e).distanceTo(root); };
+    const dl = len(lo), dh = len(hi); let x0 = lo, x1 = hi;
+    if (D >= Math.max(dl, dh)) x0 = x1 = dl > dh ? lo : hi; else if (D <= Math.min(dl, dh)) x0 = x1 = dl < dh ? lo : hi;
+    else for (let n = 0; n < 16; n++) { const m = (x0 + x1) / 2; if ((len(m) > D) === (dl > dh)) x0 = m; else x1 = m; }
+    len((x0 + x1) / 2); }
+  for (let n = 0; n < passes; n++) for (let i = chain.length - 1; i >= 0; i--) { if (i === bend) continue;
+    const [o, lo, hi, axis] = chain[i];
+    o.getWorldPosition(piv); end.getWorldPosition(e);
+    if (axis === 'y') ax.set(0, 1, 0).applyQuaternion(q.setFromEuler(eu.set(o.rotation.x, 0, 0))).applyQuaternion(o.parent.getWorldQuaternion(q));
+    else if (axis === 'z') ax.set(0, 0, 1).applyQuaternion(q.setFromEuler(eu.set(o.rotation.x, o.rotation.y, 0))).applyQuaternion(o.parent.getWorldQuaternion(q));
+    else ax.setFromMatrixColumn(o.parent.matrixWorld, 0).normalize();
+    a.subVectors(e, piv); b.subVectors(tgt, piv); a.addScaledVector(ax, -a.dot(ax)); b.addScaledVector(ax, -b.dot(ax));
+    if (a.lengthSq() < 1e-8 || b.lengthSq() < 1e-8) continue;
+    const ang = Math.atan2(ax.dot(c.crossVectors(a, b)), a.dot(b));
+    const k = axis || 'x'; o.rotation[k] = Math.min(hi, Math.max(lo, o.rotation[k] + ang)); o.updateWorldMatrix(false, true);
+  }
+  return end.getWorldPosition(e).distanceTo(tgt);
+}
+// then turn the whole limb about the line from its root to its end (the end stays put) so its middle joint
+// (knee, elbow) points the way of pole: up and out, arched like a crab's or a spider's
+function nbPole(root, mid, end, pole) {
+  const H = root.getWorldPosition(V()), K = mid.getWorldPosition(V()), F = end.getWorldPosition(V()), n = F.clone().sub(H).normalize();
+  const k = K.sub(H), p = pole.clone(); k.addScaledVector(n, -k.dot(n)); p.addScaledVector(n, -p.dot(n));
+  if (k.lengthSq() < 1e-6 || p.lengthSq() < 1e-6) return;
+  const ang = Math.atan2(n.dot(V().crossVectors(k, p)), k.dot(p)), wq = root.getWorldQuaternion(new T.Quaternion());
+  wq.premultiply(new T.Quaternion().setFromAxisAngle(n, ang)).premultiply(root.parent.getWorldQuaternion(new T.Quaternion()).invert());
+  root.quaternion.copy(wq); root.updateWorldMatrix(false, true);
+}
+// the turned one, out of its costume: low and wide on all fours, or reared up tall (o.r, 0 to 1). Each hand
+// and foot is set down on the ground and stays there until the body has gone on past it, then steps (never two
+// neighbouring limbs at once); reared, the hands are off the ground, held up and out. The head turns to o.look.
+function nbBeast(N) {
+  const B = N.B, R = B.R, S = B.S || 1, up = V(0, 1, 0), tq = new T.Quaternion(), hq = new T.Quaternion(); let hInit = false;
+  const L4 = [1, -1].flatMap(sx => [{ arm: true, sx }, { arm: false, sx }]).map(l => ({ ...l, plant: null, from: V(), to: V(), sw: -1 }));
+  const near = (a, b) => a !== b && (a.sx === b.sx || a.arm === b.arm);
+  const rest = (l, r) => l.arm ? [l.sx * (l.sx > 0 ? .95 : 1.1), l.sx > 0 ? .95 : 1.12] : [l.sx * (.8 + .08 * r), -.5 + .05 * r];   // (reared, only the front comes up: the legs stay wide and low)
+  const st = { L4, err: [0, 0, 0, 0] };
+  st.tick = (o, t, dt) => {
+    const r = o.r, mix = (a, b) => a + (b - a) * r, wA = 1 - smooth(.2, .7, r), still = 1 - r;
+    B.hips.position.set(0, mix(.62, 1.0) + Math.sin(t * 1.1) * .025 * still, -.1 * still);
+    R.want('hips', 0, 0, Math.sin(t * .7) * .04 * still);
+    R.want('chest', mix(1.22, .1) + Math.sin(t * 1.1 + 1) * .03, Math.sin(t * .6) * .08, 0); R.want('neck', mix(1.05, .95), 0, 0);   // (reared, still hunched: the hump and shoulders above the hung head)
+    for (const sx of [1, -1]) {
+      R.want('th' + sx, mix(.35, .15), 0, sx * mix(.85, .45)); R.want('kn' + sx, mix(-1.5, -1.1)); R.want('an' + sx, 0);
+      R.want('sh' + sx, mix(-.25, -.55), 0, sx * mix(1.25, 2.05)); R.want('el' + sx, mix(-1.1, -.7)); R.want('e2' + sx, mix(1.0, 1.5)); R.want('wr' + sx, 0);
+    }
+    R.step(dt); B.g.updateWorldMatrix(true, true);
+    const fwd = V(Math.sin(o.yaw), 0, Math.cos(o.yaw)), side = V(Math.cos(o.yaw), 0, -Math.sin(o.yaw)), vel = V(o.vx, 0, o.vz);
+    L4.forEach((l, i) => {
+      const [rx, rz] = rest(l, r), d = B.g.localToWorld(V(rx, 0, rz)).addScaledVector(vel, .55); d.y = gy(d.x, d.z);
+      if (!l.plant || (l.arm && wA < .5)) { l.plant = d.clone(); l.sw = -1; }   // (o.quick: a scuttle, any limb at once, fast)
+      else if (l.sw < 0 && l.plant.distanceTo(d) > (l.arm ? .4 : .32) * S && (o.quick || !L4.some(m => m.sw >= 0 && near(l, m)))) { l.sw = 0; l.from.copy(l.plant); l.to.copy(d); }
+      if (l.sw >= 0) { l.to.lerp(d, o.quick ? .5 : .08); l.sw += dt / (o.quick ? .2 : .8); if (l.sw >= 1) { l.plant.copy(l.to); l.sw = -1; } }
+      const p = l.sw >= 0 ? V().lerpVectors(l.from, l.to, smooth(0, 1, l.sw)).add(V(0, Math.sin(Math.PI * l.sw) * .22 * S, 0)) : l.plant.clone();
+      if (l.arm) {
+        const a = B.arm[l.sx]; if (wA < .01) { a.fing.forEach((f, k) => f.rotation.set(-.3, 0, (k - 1.5) * .42)); return; }
+        const pre = [a.sh.rotation.x, a.el.rotation.x, a.e2.rotation.x, a.sh.rotation.z, a.sh.rotation.y], zl = l.sx > 0 ? [.5, 2.2] : [-2.2, -.5];
+        st.err[i] = nbReach([[a.sh, -3.2, 1.6], [a.sh, -1.2, 1.2, 'y'], [a.sh, ...zl, 'z'], [a.el, -2.8, -.05]], a.wr, p.add(V(0, .068 * S, 0)), 3);   // (the fingertips just on the ground: measured)
+        nbPole(a.sh, a.el, a.wr, V(0, 1, 0).addScaledVector(side, l.sx * .5));
+        [a.sh, a.el, a.e2].forEach((j, k) => { j.rotation.x = pre[k] + (j.rotation.x - pre[k]) * wA; }); a.sh.rotation.z = pre[3] + (a.sh.rotation.z - pre[3]) * wA; a.sh.rotation.y = pre[4] + (a.sh.rotation.y - pre[4]) * wA;
+        a.sh.updateWorldMatrix(false, true);
+        // the hand flat, palm down, pointing out and on; the long fingers spread and gripping the ground
+        const dir = fwd.clone().multiplyScalar(.55).addScaledVector(side, l.sx * .8).normalize(), Y = dir.negate(), Z = V(0, -1, 0), X = V().crossVectors(Y, Z);
+        const qd = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X, Y, Z)).premultiply(a.wr.parent.getWorldQuaternion(tq).invert());
+        a.wr.quaternion.slerp(qd, wA); a.fing.forEach((f, k) => f.rotation.set(-.3 * wA + -.3 * (1 - wA), 0, (k - 1.5) * (.32 + .1 * r)));
+      } else {
+        const g = B.leg[l.sx];
+        st.err[i] = nbReach([[g.th, -1.3, 1.5], [g.th, -1.9, 1.9, 'y'], [g.th, ...(l.sx > 0 ? [0, 1.4] : [-1.4, 0]), 'z'], [g.kn, -2.7, -.1]], g.an, p.add(V(0, .06 * S, 0)), 3);
+        nbPole(g.th, g.kn, g.an, V(0, 1, 0).addScaledVector(side, l.sx * .35).addScaledVector(fwd, -.3));   // (knees high, and back)
+        g.an.quaternion.setFromAxisAngle(up, o.yaw).premultiply(g.an.parent.getWorldQuaternion(tq).invert());   // the foot flat, toes on
+      }
+    });
+    // the head: turned to what it looks at (fast: a snap; slow: following), with a tilt
+    if (o.look) { B.head.updateWorldMatrix(true, false); const hp = B.head.getWorldPosition(V()), dv = o.look.clone().sub(hp).normalize();
+      const qd = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(dv, V(), up)).multiply(tq.setFromAxisAngle(V(0, 0, 1), o.roll || 0));
+      if (!hInit) { B.head.getWorldQuaternion(hq); hInit = true; }
+      hq.slerp(qd, 1 - Math.exp(-(o.snap || 4) * dt));
+      B.head.quaternion.copy(B.head.parent.getWorldQuaternion(tq).invert().multiply(hq)); }
+  };
+  return st;
+}
+
+// the visit: up the old road from the west to their own spot outside the low south wall, at its west end;
+// the sack held out over the wall (they ask HIM for a treat); waiting, looking about and at you; then back the
+// way they came. The knock at the west gate is a story beat (a trigger), as are the tells and the turn
+// (in the world they would be rare, gated, with warnings first).
+const NB_SPOT = [-16.25, 5.0];   // (outside the wall's one low stretch at its west end, x -16.65 to -15.85, 45 cm high: measured)
+const NB_IN = [[-31, 3.6], [-25.5, 3.95], [-21.6, 4.6], [-18.6, 5.9], [-16.6, 6.25], NB_SPOT];
+const NB_GATE = [[-16.6, 6.25], [-18.6, 5.9], [-19.4, 4.2], [-19.3, 1.3], [-17.905, .14]];   // (the last: where the knuckles just meet the gate's planks, measured)
+function nbVisit(root, N, kind) {
+  const C = 120, v = .85, LEN = pathLen(NB_IN), tin = LEN / v, OUT = [...NB_IN].reverse();
+  const st = { mode: 'visit', at: 0, off: 0, yaw: Math.PI / 2, ph: 0, x: NB_IN[0][0], z: NB_IN[0][1], still: -99, slip: -99, drops: null, fold0: N.B.u, bx: 0, bz: 0, faces: 'few', r: 1, vx: 0, vz: 0, now: 0 };
+  const cam = () => A.camera.position;
+  root.userData.st = st;   // (for testing)
+  root.userData.trigger = name => {
+    const t = st.now;
+    if (name === 'shadow') N.setShadow(!N.trueShadow);
+    else if (name === 'still') st.still = t;
+    else if (name === 'slip') st.slip = t;
+    else if (name === 'faces') { st.faces = st.faces === 'few' ? 'many' : 'few'; N.B.setFaces(st.faces); }
+    else if (name === 'unison') {}
+    else if (st.mode === 'visit' || (name === 'turn' && st.mode === 'knock')) {
+      st.mode = name; st.at = t; st.bx = st.x; st.bz = st.z;
+      if (name === 'knock') { st.go = [[st.x, st.z], ...NB_GATE.slice(st.x < -18.6 ? 2 : 0)]; st.back = [...st.go].reverse(); st.gl = pathLen(st.go); }
+    }
+  };
+  // the turn: held stillness; the costume flung off; it unfolds (fast, a little past its size and back), rears up,
+  // the head snaps round to you and the teeth show; then down low and wide, and it comes, slowly, as if under water
+  const turn = (t, dt) => {
+    const B = N.B, S = B.S, el = t - st.at, c = cam();
+    if (!st.drops) { st.drops = nbFling(N, root, st.x > -17.6 ? V(0, 0, 1) : V(-1, 0, 0)); B.reveal(); N.twin.reveal(true); B.setFaces(st.faces);
+      N.crawl = true; st.beast = nbBeast(N); for (const j in B.R.J) B.R.rate(j, 26); }
+    nbFly(st.drops, dt);
+    const k = Math.min(1, (el - 1.3) / .4), c1 = 1.3; B.setFold(st.fold0 + (1 - st.fold0) * (1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2));
+    B.teeth.visible = el > 1.75; B.teeth.scale.setScalar(Math.max(.001, smooth(1.75, 1.85, el)) * (1 + Math.sin(t * .9) * .05));
+    if (el > 2.4 && !st.calm) { st.calm = true; for (const j in B.R.J) B.R.rate(j, /^(sh|el|e2|wr)/.test(j) ? 6 : 4.5); }   // (then everything slow)
+    // where it may go: never nearer the keep than this (outside the low south wall, or west of the west wall)
+    const Zm = 4.6 + 1.9 * S, Xm = -17.2 - 1.9 * S,   // (its hands sweep forward as it rears: measured)
+      ok = (x, z) => z >= Zm || x <= Xm, proj = (x, z) => ok(x, z) ? [x, z] : Zm - z < x - Xm ? [x, Zm] : [Xm, z];
+    const x = st.x, z = st.z, dx = c.x - x, dz = c.z - z, d = Math.hypot(dx, dz) || 1;
+    let wx = 0, wz = 0, rate = el < 3.4 ? 9 : 1.3;   // (the lurch stops dead; after that, all slow)
+    if (!ok(x, z)) { const [px, pz] = proj(x, z), q = Math.hypot(px - x, pz - z); wx = (px - x) / q * 2.4; wz = (pz - z) / q * 2.4; rate = 9; }   // first, as it unfolds, a lurch back off the wall
+    else if (el > 3.4) {
+      const [px, pz] = proj(x + dx / d, z + dz / d), room = Math.hypot(px - x, pz - z);
+      if (st.going ? d < 3.2 * S || room < .3 : d > 4.2 * S && room > .5) st.going = !st.going;
+      if (st.going) { const sp = (1 - smooth(.15, .5, st.r)) * .3 * S; wx = (px - x) / room * sp; wz = (pz - z) / room * sp; }
+    }
+    const e = 1 - Math.exp(-rate * dt); st.vx += (wx - st.vx) * e; st.vz += (wz - st.vz) * e;
+    let nx = x + st.vx * dt, nzz = z + st.vz * dt; if (ok(x, z)) [nx, nzz] = proj(nx, nzz); st.x = nx; st.z = nzz;
+    const sp = Math.hypot(st.vx, st.vz), rt = el < 3.4 || !(st.going || sp > .04) ? 1 : 0;
+    st.r += (rt - st.r) * (1 - Math.exp(-(rt > st.r ? 1.5 : 3) * dt));
+    const yw = el > 3.4 && sp > .05 ? Math.atan2(st.vx, st.vz) : el > 2.4 ? Math.atan2(dx, dz) : st.yaw, ye = Math.atan2(Math.sin(yw - st.yaw), Math.cos(yw - st.yaw));
+    st.yaw += ye * Math.min(1, dt * 1.2);
+    B.g.position.set(st.x, gy(st.x, st.z), st.z); B.g.rotation.y = st.yaw;
+    const fw = V(st.x + Math.sin(st.yaw) * 3, 1.4, st.z + Math.cos(st.yaw) * 3);
+    st.beast.tick({ quick: rate > 5 && Math.hypot(st.vx, st.vz) > .3, r: st.r, yaw: st.yaw, vx: st.vx, vz: st.vz, look: el > 1.75 ? c.clone() : fw, snap: el < 2.6 ? 40 : 3, roll: Math.sin(el * .4) * .3 * smooth(4, 6, el) }, t, dt);
+    B.voidTick(t); N.sync();
+  };
+  return (t, dt = 1 / 60) => {
+    dt = Math.min(dt, .1); st.now = t;
+    const B = N.B, pose = { walk: null, look: null, tilt: 0 };
+    if (st.mode === 'turn' && t - st.at >= 1.3) return turn(t, dt);
+    let x = st.x, z = st.z, yaw = st.yaw, moving = 0;
+    if (st.mode === 'knock') st.off += dt;   // (the visit's own clock waits while it is away at the gate)
+    if (st.mode === 'visit') {
+      const s = window.__visitAt ?? ((t - st.off) % C + C) % C, k = s - tin, LEFT = C - s;   // (__visitAt: tests pin the moment)
+      if (s < tin) { [x, z, yaw] = atDist(NB_IN, s * v); moving = v; }
+      else if (LEFT < tin) { [x, z, yaw] = atDist(OUT, (tin - LEFT) * v); moving = v; }
+      else {
+        [x, z] = NB_SPOT; yaw = Math.PI;
+        if (k < 1.4) pose.look = [-16.3, 1.5];   // a look over the wall into the courtyard first
+        else if (k < 42) { pose.ask = smooth(1.4, 2.2, k) * (1 - smooth(41, 42, k)); const w = Math.floor(k / 6);
+          pose.look = nz(w + N.seed) > .55 ? [cam().x, cam().z] : [-13.5 + (nz(w * 3) - .5) * 7, 1 + (nz(w * 5) - .5) * 5]; pose.tilt = nz(w * 7) > .6 ? .28 : 0; }
+        else { const w = Math.floor(k / 5); pose.look = nz(w + 3 + N.seed) > .5 ? [cam().x, cam().z] : [x + (nz(w) - .5) * 8, z - 3]; pose.tilt = nz(w * 11) > .75 ? -.2 : 0; }
+      }
+    } else if (st.mode === 'knock') {   // the story beat: along the wall and round to the west gate, a knock in a rhythm, a wait, and back
+      const el = t - st.at, tg = st.gl / v;
+      if (el < tg) { [x, z, yaw] = atDist(st.go, el * v); moving = v; }
+      else if (el < tg + 7) { const k = el - tg; [x, z] = NB_GATE.at(-1); yaw = Math.PI / 2;
+        if (k < 3.6) { pose.knock = smooth(0, .5, k) * (1 - smooth(3.1, 3.6, k)); pose.knockT = st.at + tg + .4; pose.look = [-16.5, 0]; }
+        else { pose.look = k < 5.4 ? [-16.5, 0] : [cam().x, cam().z]; pose.tilt = k > 4.4 ? .25 : 0; } }
+      else if (el < 2 * tg + 7) { [x, z, yaw] = atDist(st.back, (el - tg - 7) * v); moving = v; }
+      else st.mode = 'visit';
+    } else if (st.mode === 'backwards') {   // caught in the lie: very still, then away backwards, still facing the keep
+      const el = t - st.at, back = [[st.bx, st.bz], ...OUT.filter(p => p[0] < st.bx - .3)], d = Math.max(0, el - 2.2) * .55;
+      pose.freeze = el < 2.2; pose.look = [-16.3, 1.5];
+      if (d > 0) { const r = atDist(back, d); x = r[0]; z = r[1]; yaw = r[2] + Math.PI; moving = -.55; }
+      B.g.visible = d < pathLen(back) - .1;
+    } else if (st.mode === 'empty') {
+      const el = t - st.at;
+      if (!st.drops && el > .05) st.drops = nbDrop(N, root, true);
+      if (st.drops) nbFall(st.drops, el - .05);
+    } else if (st.mode === 'turn') pose.freeze = true;   // (the turn's first beat: held stillness)
+    if (st.mode === 'visit' && t - st.still < 8) { pose.freeze = t - st.still > .25; }
+    if (moving) { st.ph += Math.abs(moving) * dt / (.62 * (1 + B.u) * B.S) * Math.PI * Math.sign(moving); pose.walk = st.ph; }
+    const e = Math.atan2(Math.sin(yaw - st.yaw), Math.cos(yaw - st.yaw)); st.yaw += e * Math.min(1, dt * 5);
+    st.x = x; st.z = z; B.g.position.set(x, gy(x, z), z); B.g.rotation.y = st.yaw;
+    pose.splay = N.c.splay;
+    nbPose(N, pose, t, dt);
+    const ls = t - st.slip, sk = nbSlipK(ls); nbSlip(N, sk);
+    if (ls > .45 && ls < 1.7) { const k = smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls)); B.R.want('sh-1', -2.3 * k, .3 * k, 0); B.R.want('el-1', -1.6 * k); }   // the right hand comes up and pushes it back
+  };
+}
+// all fifteen in a row on the grass south of the road, for comparing the costumes (and their shadows)
+function nbLineup(root) {
+  const row = NB_ORDER.map((key, i) => { const N = nbMake(root, key, { lineup: true, seed: i * 7 + 3 }); const x = -20.2 + i * .97, z = 11.5;
+    N.B.g.position.set(x, gy(x, z), z); return N; });
+  root.userData.view = [[-13.4, 3.4, 22.5], [-13.4, 1.0, 11.5]];
+  const st = { uni: -99, still: -99, slip: -99, now: 0, who: -1 };
+  const masked = row.map((N, i) => N.c.mask || N.c.slip ? i : -1).filter(i => i >= 0);
+  root.userData.trigger = name => { if (name === 'shadow') row.forEach(N => N.setShadow(!N.trueShadow)); else if (name === 'unison') st.uni = st.now; else if (name === 'still') st.still = st.now;
+    else if (name === 'slip') { st.slip = st.now; st.who = masked[Math.floor(Math.random() * masked.length)]; } };   // (one of them, never all at once)
+  return (t, dt = 1 / 60) => {
+    dt = Math.min(dt, .1); st.now = t; const cam = A.camera.position, u = t - st.uni, uni = u > 0 && u < 6;
+    row.forEach((N, i) => {
+      const w = Math.floor((t + i * 1.3) / 5), pose = { walk: null, splay: N.c.splay };
+      pose.look = uni || nz(w + i * 9) > .45 ? [cam.x, cam.z] : [N.B.g.position.x + (nz(w * 3 + i) - .5) * 8, N.B.g.position.z + 4];
+      pose.tilt = uni ? .3 : nz(w * 5 + i) > .8 ? .22 : 0; pose.freeze = t - st.still > .2 && t - st.still < 8;
+      if (uni) { N.B.R.rate('head', 40); N.B.R.rate('neck', 40); } else { N.B.R.rate('head', 8); N.B.R.rate('neck', 8); }   // all at once, all the same
+      N.B.g.rotation.y = 0;
+      nbPose(N, pose, t, dt);
+      const ls = t - st.slip; nbSlip(N, i === st.who ? nbSlipK(ls) : 0);
+      if (i === st.who && ls > .45 && ls < 1.7) { const k = smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls)); N.B.R.want('sh-1', -2.3 * k, .3 * k, 0); N.B.R.want('el-1', -1.6 * k); }
+    });
+  };
+}
+// ------------------------------------------------------------------ THE PARENT (mockup: two versions to compare)
+// The Neighbours' head of family. Not one of them: no void, no folding; its face is its own. The Hand's owner simply
+// decided it is their parent, so its parenting is an imitation, a little wrong. Dressed as an ordinary neighbour: a
+// long tweed coat, a knitted scarf, gloves, a flat cap (v2: a drover). Both versions share the walk, the child, the count:
+// it walks a child (a pumpkin) along the old road holding its hand at the wrong height (the child's arm straight up),
+// stops to look the keep over, points it out (the child looks), lets go and counts (taps the child's head, then the
+// empty air beside it, and holds up three fingers), takes the hand again and walks on. Both: its head stays level
+// whatever the body does, it turns its head in one slow even move that stops dead, its finger bones flex slowly,
+// each on its own timing, and at dusk and by night its thin bone glows faintly from inside (a cold light in the
+// seam, a pinprick at the bottom of a socket, a little mist rising from the seam).
+// VERSION 1 (wendigo-like, polished): gaunt and stooped, arms past the knees, bare bony feet; a long thin chalky
+// skull of two mismatched halves that meet badly (a narrow glowing gap, stitched across), nested sockets, sharp
+// cheekbones, the snouts ending in open nasal bone; antlers of branching finger bones. When the jaw splits down the
+// seam, two small pale hands inside are pushing the halves apart.
+// VERSION 2 (the drover: scary but oddly peaceful): a cattle drover down from the mountain, nearly four metres tall,
+// carrying its head low like a grazing beast at rest. A bleached bull's skull, eyes on the sides (so to look at you it
+// turns side-on and one pinprick eye holds on you), one horn long and sweeping, the other snapped off, a pale light
+// seeping from the break and a thread of mist; its cap hangs on the stump. A waxed coat to the knee, a wool shawl in
+// rust and ochre crossed over the chest, boots, a belt with a cowbell that swings with each step and falls still when
+// it stops, a crook in the right hand that it walks with (set down, lifted, set down) and points with. It breathes
+// slow even breaths of mist from the nose, like a cow in a cold field. Never fast. Its rare moment is THE LONG BREATH:
+// it lowers its head over the child and lets out one long sigh of mist that rolls away toward the keep, while the
+// light in the broken horn swells and fades.
+const NPL = { th: 1.08, kn: 1.05, foot: .075, spine: 1.22, neck: .52, up: .92, fore: .88, palm: .16, f1: .2, f2: .15 };
+const NP_GRIP = 2.0, NP_SCALE = 1.12;   // (v2) the crook: from its foot to where the hand holds it (body units); v2's size
+const npGlowBone = (c, rough = .5) => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0, roughness: rough, flatShading: true, side: T.DoubleSide });
+const npMats = () => NBM.np ??= {
+  coat: texMat('#4d4536', 'weave', { bump: .025, rough: .95, side: T.DoubleSide }), lapel: nbMat('#3a3329', .9),
+  trou: nbTex('#24221e'), scarf: texMat('#7a2c25', 'weave', { bump: .035, rough: 1 }), stripe: texMat('#c4ad7f', 'weave', { bump: .035, rough: 1 }),
+  glove: nbMat('#3a2819', .5), cap: texMat('#5c5546', 'weave', { bump: .025, rough: .95 }), skin: nbTex('#6f6a62', 'fur', .003),
+  boneA: npGlowBone('#e2e0d8'), boneB: npGlowBone('#bcb299', .6), antA: ds('#dedbd2', 0, .5), antB: ds('#b9ae95', 0, .6),
+  faceA: npGlowBone('#ebe8e0', .45), faceB: npGlowBone('#d6d0c0', .5), hand2: ds('#cfc8b6', 0, .55), pale: ds('#e8e2d6', 0, .6),
+  boneD: nbMat('#8c8676', .7), boneDD: nbMat('#3c3a35', .8), seam: nbMat('#2e2a24', .7), hoof: nbMat('#191513', .4), button: nbMat('#1d1915', .45, .2),
+  seamGlow: new T.MeshStandardMaterial({ color: '#0d0e12', emissive: '#cfe0ff', emissiveIntensity: .2, roughness: 1, toneMapped: false }), spark: nbGlow('#e4f0ff', 3),
+  bull: npGlowBone('#e8e2d2', .55), teeth: ds('#c9ba98', 0, .6), horn: Array.from({ length: 8 }, (_, i) => ds(['#e4dccb', '#d9cfba', '#cbbfa6', '#b6a88d', '#9c8e74', '#7d715c', '#5d5445', '#433c33'][i], 0, .5)),
+  wax: texMat('#3a3d2b', 'weave', { bump: .012, rough: .5, side: T.DoubleSide }), cord: nbTex('#352a20', 'weave', .01), shawlA: texMat('#8a3c23', 'weave', { bump: .04, rough: 1 }), shawlB: texMat('#b8892f', 'weave', { bump: .04, rough: 1 }),
+  boot: nbMat('#2a2018', .5), sole: nbMat('#141110', .8), belt: nbMat('#2b1e15', .55), iron: nbMat('#4e4537', .5, .55), wood: nbMat('#5c4732', .75),
+  stumpGlow: new T.MeshStandardMaterial({ color: '#f2f3ff', emissive: '#e6ecff', emissiveIntensity: .35, roughness: .8, flatShading: true, toneMapped: false, side: T.DoubleSide }),
+};
+// a finger that flexes: three phalanges, each a joint bending about its own x toward the palm side (+z).
+// flex: the list the visit moves each frame (slowly, each finger on its own timing); amp: how much this one moves
+function npJFinger(parent, m, p, dir, n, len, r, curl, flex, amp = 1, seed = 0) {
+  const y = dir.clone().normalize(), z = n.clone().addScaledVector(y, -n.dot(y)).normalize(), x = V().crossVectors(y, z);
+  const root = G(parent, p.toArray()); root.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
+  let at = root, prev = 0; const js = [];
+  [.42, .33, .25].forEach((f, i) => {
+    const j = G(at, [0, prev, 0]), ra = r * (1 - i * .2), l = len * f; j.rotation.x = i ? curl : 0;
+    P(j, A.ico(ra * 1.3, 1), m, [0, 0, 0], { jitter: .002 }); P(j, A.cyl(ra * .8, ra, l, 5), m, [0, l / 2, 0], { jitter: .003 });
+    if (i === 2) P(j, new T.ConeGeometry(ra * .45, len * .1, 5), m, [0, l + len * .04, 0], { jitter: .001 });
+    merge(j); js.push(j); flex?.push({ j, c0: j.rotation.x, amp: amp * (i ? .22 : .08), s: seed * 3.1 + i * 1.7 }); at = j; prev = l;
+  });
+  return { root, end: at, endLen: prev, joints: js };
+}
+// an antler of finger bones: a beam (one long finger), a knuckle like a palm at its end, fingers fanned out from it,
+// curling forward; the longer ones branch again into smaller hands. A thumb-like tine low on the beam points forward.
+function npAntler(g, m, base, sx, seed, flex) {
+  const Z = V(0, 0, 1);
+  const hand = (parent, p, dir, n, len, r, depth, s) => {
+    const f = npJFinger(parent, m, p, dir, n, len, r, .1 + nz(s) * .08, flex, depth > 1 ? .2 : depth ? .5 : 1, s);
+    if (!depth) return;
+    const e = G(f.end, [0, f.endLen + r * .6, 0]), k = depth > 1 ? 4 : 3, spread = depth > 1 ? 1.5 : 1.1;   // (the palm: +y the finger's way, +z its palm side)
+    P(e, A.ico(r * 1.6, 1), m, [0, 0, 0], { scale: [1.35, .7, .8], jitter: .004 });
+    for (let i = 0; i < k; i++) {
+      const a = (i / (k - 1) - .5) * spread + (nz(s + i * 3) - .5) * .2, d = V(0, 1, 0).applyAxisAngle(Z, -sx * a);
+      const L = len * .62 * (k > 3 ? [.72, 1, .94, .66] : [.8, 1, .78])[i] * (.9 + nz(s + i * 7) * .2);
+      hand(e, d.clone().multiplyScalar(r * 1.2), d, Z, L, r * .62, depth > 1 && (i === 1 || i === 2) ? 1 : 0, s + i * 11 + 5);
+    }
+  };
+  const dir = V(sx * .52, .82, -.22).normalize();
+  hand(g, base, dir, Z, .62, .027, 2, seed);
+  npJFinger(g, m, base.clone().addScaledVector(dir, .2), V(sx * .35, .45, .82).normalize(), V(0, 1, 0), .26, .016, .14, flex, .6, seed + 40);
+}
+// nested sockets on an ellipsoid (centre c, radii rad, at direction u): a rim, and inside it a smaller one, and inside
+// that a smaller one, each a little off and uneven (not lenses), down to a black point; spark: a pinprick of cold light there
+function npSocket(parent, M, c, rad, u, r, sq, tilt, rim, spark) {
+  const d = V(...u).normalize(), p = V(c[0] + d.x * rad[0], c[1] + d.y * rad[1], c[2] + d.z * rad[2]), nn = V(d.x / rad[0], d.y / rad[1], d.z / rad[2]).normalize();
+  const o = G(parent, p.addScaledVector(nn, .005).toArray()); o.quaternion.setFromUnitVectors(V(0, 0, 1), nn); o.rotateZ(tilt); o.scale.set(1, sq, 1);
+  let cx = 0, cy = 0;
+  [[1, .16, rim, 0], [.64, .13, M.boneD, -.004], [.36, .12, M.boneDD, -.008]].forEach(([k, tb, mt, z], i) => {
+    if (i) { cx += -Math.sign(nn.x || 1) * r * .1; cy -= r * .09; }
+    P(o, new T.CircleGeometry(r * k * .97, 18), nbBlack(), [cx, cy, z + .001 - i * .0005], { jitter: 0 });
+    P(o, new T.TorusGeometry(r * k, r * tb, 5, 16), mt, [cx, cy + r * k * .06, z + .004], { scale: [1 + i * .08, .9 - i * .06, 1], rot: [0, 0, i * .5], jitter: r * .07, seed: i * 5 + 3 });
+  });
+  P(o, A.ico(r * .1, 1), nbBlack(), [cx, cy, -.006], { jitter: 0 });
+  return spark ? P(o, A.ico(r * .07, 1), M.spark, [cx, cy, -.002], { jitter: 0, cast: false }) : null;
+}
+// a strip of cold light along a path (in a seam: it shows only through the gap)
+function npSeamLight(parent, M, pts, w = .006) {
+  const g = G(parent);
+  for (let i = 1; i < pts.length; i++) { const a = V(...pts[i - 1]), b = V(...pts[i]), m = P(g, A.box(w, .012, a.distanceTo(b) + .004), M.seamGlow, a.clone().add(b).multiplyScalar(.5).toArray(), { jitter: 0, cast: false });
+    m.quaternion.setFromUnitVectors(V(0, 0, 1), b.clone().sub(a).normalize()); }
+  return g;
+}
+// VERSION 1's skull (head-local: +z forward, +y up; its origin where the neck meets it, at the back and bottom)
+function npSkull(head, M) {
+  const s = G(head), PI = Math.PI, bits = G(s), gap = .007, sparks = [];
+  // the left half long and narrow, chalk-white; the right half a little fuller and older, from something else. They meet badly
+  P(bits, new T.SphereGeometry(.2, 16, 12, PI / 2, PI), M.boneA, [gap, .14, 0], { scale: [.74, .74, 1.45], jitter: .004 });
+  P(bits, new T.SphereGeometry(.21, 16, 12, -PI / 2, PI), M.boneB, [-gap, .155, -.01], { scale: [.84, .82, 1.32], jitter: .004 });
+  P(bits, new T.CircleGeometry(.2, 16), M.boneA, [gap, .14, 0], { rot: [0, PI / 2, 0], scale: [1.45, .74, 1], jitter: 0 });   // (each cut face closed, so the gap between shows only the light)
+  P(bits, new T.CircleGeometry(.21, 16), M.boneB, [-gap, .155, -.01], { rot: [0, PI / 2, 0], scale: [1.32, .82, 1], jitter: 0 });
+  for (let i = 0; i < 13; i++) { const th = -1.15 + i / 12 * 2.35;   // stitches across the gap
+    P(bits, A.box(.034, .012, .016), M.seam, [0, .148 + Math.cos(th) * .163, -.005 + Math.sin(th) * .287], { rot: [-th, (i % 2 ? .4 : -.4), 0], jitter: .003 }); }
+  for (const sx of [1, -1]) bone(bits, [sx * .1, .06, .2], [sx * .15, .045, -.08], .026, .004, sx > 0 ? M.boneA : M.boneB, 5, .003);   // sharp cheekbones, swept back
+  sparks.push(npSocket(bits, M, [gap, .14, 0], [.148, .148, .29], [.62, .22, .76], .075, 1, 0, M.boneA, true));
+  npSocket(bits, M, [-gap, .155, -.01], [.176, .172, .277], [-.62, .3, .72], .06, .72, -.4, M.boneB, false);
+  merge(bits);
+  const seam = npSeamLight(s, M, [...Array.from({ length: 14 }, (_, i) => { const th = -1.25 + i / 13 * 2.5; return [0, .148 + Math.cos(th) * .155, -.005 + Math.sin(th) * .275]; }), [0, .2, .3], [0, .15, .45], [0, .115, .56]]);
+  merge(seam);
+  // the two halves of the snout and jaw, each on its own hinge, so the face can split open down the seam
+  const throat = P(s, A.ico(1, 1), nbBlack(), [0, .04, .36], { scale: [.03, .045, .2], jitter: 0 });
+  const half = (sx, rb, rt, h, pos, tip, mt) => {
+    const j = G(s, [sx * gap, .09, .2]), sn = P(j, new T.CylinderGeometry(rt, rb, h, 9, 1, false, sx > 0 ? 0 : PI, PI), mt, pos, { rot: [PI / 2 + tip, 0, 0], jitter: .004 });
+    const sh = new T.Shape([new T.Vector2(-rb, -h / 2), new T.Vector2(rb, -h / 2), new T.Vector2(rt, h / 2), new T.Vector2(-rt, h / 2)]), pg = new T.ShapeGeometry(sh); pg.rotateY(-PI / 2);
+    sn.add(new T.Mesh(pg, mt));   // (the cut face along the seam, closed)
+    const r = y => rb + (rt - rb) * (y + h / 2) / h;
+    for (let i = 0; i < 9; i++) { const y = -h / 2 + h * (.12 + i * .09);   // a row of small teeth along each cut face, pointing across
+      P(sn, new T.ConeGeometry(.007, .034, 4), M.antA, [sx * .004, y, r(y) * .72], { rot: [0, 0, sx * PI / 2], jitter: .001 }); }
+    bone(sn, [sx * .04, -h * .42, rb * .85], [sx * .014, h * .44, rt * .95], .014, .008, mt, 5, .003);   // the lower jaw's bar
+    for (let i = 0; i < 6; i++) { const y = -h / 2 + h * (.14 + i * .085);   // the cheek teeth, a worn row along the outside
+      P(sn, A.box(.018, .026, .02), M.antA, [sx * r(y) * .5, y, r(y) * .97], { rot: [0, 0, sx * .2], jitter: .003 }); }
+    // the end is open nasal bone: a long dark slot along the top of the last third, two thin bones over it
+    const y0 = h * .3; P(sn, A.ico(1, 1), nbBlack(), [sx * r(y0) * .42, y0, -r(y0) * .93], { scale: [r(y0) * .38, h * .2, r(y0) * .22], jitter: 0 });
+    bone(sn, [sx * r(h * .1) * .12, h * .1, -r(h * .1) * 1.02], [sx * rt * .15, h * .5, -rt * 1.04], .006, .004, mt, 4, .001);
+    bone(sn, [sx * r(h * .1) * .75, h * .12, -r(h * .1) * .8], [sx * rt * .8, h * .5, -rt * .7], .005, .003, mt, 4, .001);
+    return { j, sn };
+  };
+  const L = half(1, .085, .032, .62, [0, -.05, .29], .22, M.boneA), R = half(-1, .1, .055, .42, [0, -.04, .19], .12, M.boneB);
+  P(R.sn, new T.ConeGeometry(.01, .09, 5), M.antB, [-.032, .17, .065], { rot: [PI / 2, 0, 0], jitter: .002 });   // one long tooth, on the short half only
+  // inside, two small pale hands, one gripping each half's cut face: when it splits, they are what push it open
+  const hands = [];
+  for (const sx of [1, -1]) {
+    const j = sx > 0 ? L.j : R.j, h = G(j, [-sx * .022, -.035, .15]);
+    P(h, A.box(.012, .05, .036), M.pale, [0, 0, 0], { jitter: .002 });
+    for (let i = 0; i < 4; i++) P(h, A.cyl(.0035, .0045, .036, 4), M.pale, [sx * .009, -.012 + i * .009, .028], { rot: [PI / 2 - .5, 0, -sx * .9], jitter: .001 });
+    P(h, A.cyl(.004, .005, .03, 4), M.pale, [0, -.03, -.006], { rot: [.4, 0, sx * .5], jitter: .001 });
+    const fa = P(s, A.cyl(.006, .007, 1, 5), M.pale, [0, 0, 0], { jitter: 0 });
+    hands.push({ h, fa, sx }); h.visible = fa.visible = false;
+  }
+  const root = V(0, .03, .1);
+  const open = jo => {
+    L.j.rotation.set(.12 * jo, .5 * jo, 0); R.j.rotation.set(.12 * jo, -.5 * jo, 0); seam.visible = jo < .03;
+    for (const { h, fa } of hands) { h.visible = fa.visible = jo > .02; if (!h.visible) continue;
+      s.updateMatrixWorld(true); const w = s.worldToLocal(h.getWorldPosition(V())), d = w.clone().sub(root);
+      fa.position.copy(root).addScaledVector(d, .5); fa.scale.set(1, d.length(), 1); fa.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); }
+  };
+  return { s, open, sparks, throat, mistAt: V(0, .3, .05), bones: [M.boneA, M.boneB], glowK: .22 };
+}
+// VERSION 2's head: a bull's skull, bleached, one horn long and sweeping (on the side away from the child), the other
+// snapped off short with a pale light seeping from the break; the cap hangs on the stump by a loop. Head-local: +z
+// forward, +y up, origin at the top of the neck. The skull is built in its own frame (k: +z down the face to the
+// muzzle, +y the top of the face, origin at the poll between the horns) and tipped muzzle-down. Its eyes are on the
+// sides of the skull, as a bull's are: to look at something it turns side-on and looks with one.
+function npBull(head, M) {
+  const s = G(head), PI = Math.PI, k = G(s, [0, .22, -.03], [.95, 0, 0]), b = G(k), mt = M.bull, sparks = []; k.scale.setScalar(1.22);
+  k.updateMatrix(); const toS = (...p) => V(...p).applyMatrix4(k.matrix), dirS = (...d) => V(...d).applyQuaternion(k.quaternion).normalize();
+  // the brow and face: one flat plate, broad across the poll and the eyes, long and narrowing to the muzzle
+  const O = [[-.16, 0], [.16, 0], [.175, .12], [.155, .25], [.14, .34], [.1, .46], [.075, .6], [.058, .7], [-.058, .7], [-.075, .6], [-.1, .46], [-.14, .34], [-.155, .25], [-.175, .12]];
+  const pg = new T.ExtrudeGeometry(new T.Shape(O.map(([x, z]) => new T.Vector2(x, z))), { depth: .045, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 1 }); pg.rotateX(PI / 2);
+  P(b, pg, mt, [0, 0, 0], { jitter: .003 });
+  P(b, new T.CylinderGeometry(.062, .15, .52, 7), mt, [0, -.1, .43], { rot: [PI / 2, 0, 0], scale: [1, 1, .62], jitter: .005 });   // the face's body under the plate, tapering to the muzzle
+  P(b, A.ico(1, 1), mt, [0, -.1, .09], { scale: [.165, .12, .13], jitter: .006 });   // the braincase behind the poll
+  bone(b, [-.175, -.025, .03], [.175, -.025, .03], .048, .048, mt, 7, .004);   // the ridge between the horns
+  for (const sx of [1, -1]) {
+    // the eye: on the side of the skull, in a raised ring of bone, nested and dark, a pinprick of cold light at the bottom
+    const c = V(sx * .225, -.035, .25), nrm = V(sx * .7, .55, .35).normalize();   // (it faces out and up: with the skull tipped, up is toward you)
+    P(b, A.ico(.075, 1), mt, c.clone().addScaledVector(nrm, -.085).toArray(), { scale: [1, .85, 1.2], jitter: .008 });   // (the bone the socket sits in, kept behind its dark)
+    bone(b, [sx * .13, -.005, .17], [sx * .2, -.02, .31], .022, .016, mt, 5, .003);   // the brow over it
+    const o = G(b, c.toArray()); o.quaternion.setFromUnitVectors(V(0, 0, 1), nrm);
+    P(o, new T.CircleGeometry(.068, 16), nbBlack(), [0, 0, .004], { scale: [1.15, .76, 1], rot: [0, 0, sx > 0 ? .35 : -.2], jitter: 0 });
+    P(o, A.ico(1, 1), nbBlack(), [0, 0, -.02], { scale: [.066, .056, .05], jitter: 0 });   // (the hollow behind it, so it reads deep from any side)
+    P(o, new T.TorusGeometry(.07, .015, 5, 14), mt, [0, .006, .008], { scale: [1.18, .78, 1], rot: [0, 0, sx > 0 ? .35 : -.2], jitter: .009, seed: sx > 0 ? 2 : 7 });
+    P(o, new T.TorusGeometry(.036, .009, 5, 14), M.boneD, [-sx * .008, -.008, .006], { scale: [1.1, .85, 1], rot: [0, 0, .4], jitter: .003 });
+    P(o, A.ico(.008, 1), nbBlack(), [-sx * .008, -.01, -.012], { jitter: 0 });
+    sparks.push(P(o, A.ico(.007, 1), M.spark, [-sx * .012, -.012, .007], { jitter: 0, cast: false }));
+    P(b, A.ico(.026, 1), mt, [sx * .118, -.135, .41], { jitter: .004 });   // the knob on the cheek
+    for (let i = 0; i < 5; i++) P(b, A.box(.022, .03, .04), M.teeth, [sx * .082, -.195, .27 + i * .052], { rot: [0, 0, sx * .15], jitter: .004 });   // the cheek teeth, worn
+    // the muzzle: the thin bones of the upper lip run out past the nose and meet; between them, the dark nasal opening
+    bone(b, [sx * .052, -.08, .64], [sx * .014, -.1, .775], .015, .012, mt, 5, .002);
+  }
+  P(b, A.ico(.032, 1), mt, [0, -.092, .772], { scale: [1.3, .75, 1], jitter: .003 });   // (the muzzle ends in one rounded knob of bone)
+  P(b, A.ico(1, 1), nbBlack(), [0, -.052, .7], { scale: [.017, .022, .075], jitter: 0 });   // (the nose: a narrow dark slot, set back between the bones)
+  for (const sx of [1, -1]) bone(b, [sx * .03, -.02, .6], [sx * .016, -.06, .775], .014, .01, mt, 5, .002);   // the bones either side of it, closing the muzzle
+  // hairline cracks across the brow
+  for (const cr of [[[-.02, .05], [.04, .11], [.03, .19], [.08, .25]], [[-.1, .3], [-.06, .38], [-.07, .45]], [[.12, .02], [.1, .08]]])
+    for (let i = 1; i < cr.length; i++) { const [x0, z0] = cr[i - 1], [x1, z1] = cr[i], a = V(x0, .0135, z0), c2 = V(x1, .0135, z1);
+      const m = P(b, A.box(.005, .003, a.distanceTo(c2) + .003), M.boneDD, a.clone().add(c2).multiplyScalar(.5).toArray(), { jitter: 0, cast: false }); m.quaternion.setFromUnitVectors(V(0, 0, 1), c2.sub(a).normalize()); }
+  merge(b);
+  // the horns: tapering bone, pale at the root and darkening toward the tip (head-local, from the corners of the poll)
+  const horn = (root, pts, r0, r1, dark) => { const hg = G(s), n = pts.length - 1;
+    for (let i = 0; i < n; i++) { const a = root.clone().add(V(...pts[i])), c2 = root.clone().add(V(...pts[i + 1])), ra = r0 + (r1 - r0) * (i / n) ** 1.2, rb = r0 + (r1 - r0) * ((i + 1) / n) ** 1.2, m = M.horn[Math.min(7, Math.round(i / n * dark))];
+      bone(hg, a.toArray(), c2.toArray(), ra, rb, m, 7, .003); if (i) P(hg, A.ico(ra * 1.02, 1), m, a.toArray(), { jitter: .002 }); }
+    merge(hg); return hg; };
+  const R = toS(-.17, -.025, .03), Lb = toS(.17, -.025, .03);
+  horn(R, [[0, 0, 0], [-.17, .015, .025], [-.37, .05, .075], [-.59, .1, .13], [-.78, .18, .18], [-.92, .28, .22], [-1.0, .4, .25], [-1.03, .51, .25]], .06, .008, 7);
+  // the broken one: a stump, its end jagged, shards round the rim and the light inside it
+  const sp = [[0, 0, 0], [.13, .03, .02], [.27, .07, .035]]; horn(Lb, sp, .06, .048, 1);
+  const E = Lb.clone().add(V(...sp[2])), u = V(.09, .03, .015).normalize(), side = V().crossVectors(u, V(0, 1, 0)).normalize(), up2 = V().crossVectors(side, u);
+  const br = G(s);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2 + .4, rr = side.clone().multiplyScalar(Math.cos(a)).addScaledVector(up2, Math.sin(a)), L2 = .025 + nz(i * 3 + 1) * .05;
+    const m = P(br, new T.ConeGeometry(.014, L2, 4), M.horn[1], E.clone().addScaledVector(rr, .036).addScaledVector(u, L2 / 2 - .006).toArray(), { jitter: .002 });
+    m.quaternion.setFromUnitVectors(V(0, 1, 0), u.clone().addScaledVector(rr, .25 + nz(i * 5) * .3).normalize()); }
+  merge(br);
+  const core = P(s, new T.CircleGeometry(.04, 10), M.stumpGlow, E.clone().addScaledVector(u, .004).toArray(), { jitter: .003, cast: false }); core.quaternion.setFromUnitVectors(V(0, 0, 1), u);
+  for (const [a, l] of [[.6, .09], [2.6, .07], [4.3, .1]]) {   // cracks that let the light out, back along the stump
+    const rr = side.clone().multiplyScalar(Math.cos(a)).addScaledVector(up2, Math.sin(a)), p0 = E.clone().addScaledVector(rr, .05), p1 = p0.clone().addScaledVector(u, -l).addScaledVector(rr, .004);
+    const m = P(s, A.box(.006, .004, l), M.stumpGlow, p0.clone().add(p1).multiplyScalar(.5).toArray(), { jitter: 0, cast: false }); m.quaternion.setFromUnitVectors(V(0, 0, 1), p1.sub(p0).normalize()); }
+  // the cap, hung on the stump by a loop of cord: hanging below it, its crown to the front, its peak up
+  const hookAt = Lb.clone().add(V(.21, .055, .028)), cap = G(s, hookAt.toArray());
+  P(cap, new T.TorusGeometry(.062, .006, 4, 12), M.belt, [0, 0, 0], { rot: [0, PI / 2, 0], jitter: 0 });
+  bone(cap, [0, -.055, 0], [.05, -.16, .02], .005, .005, M.belt, 4, 0);
+  const cb = G(cap, [.06, -.29, .03]); cb.rotation.set(PI / 2, 0, PI, 'ZYX');
+  P(cb, A.cyl(.115, .13, .05, 16), M.cap, [0, 0, 0], { scale: [1, 1, 1.12] });
+  P(cb, new T.CylinderGeometry(.105, .105, .012, 12, 1, false, -PI / 2, PI), M.cap, [0, -.02, .09], { rot: [.14, 0, 0], scale: [1, 1, .9] });
+  P(cb, A.ico(.014, 1), M.cap, [0, .03, 0]);
+  P(cb, new T.CircleGeometry(.11, 14), M.lapel, [0, -.026, 0], { rot: [PI / 2, 0, 0], jitter: 0 });   // (the lining)
+  merge(cb);
+  return { s, open() {}, sparks, mistAt: E.clone().addScaledVector(u, .03), bones: [mt], glowK: .1, cap,
+    nose: toS(0, -.1, .82), noseDir: dirS(0, -.35, 1), glowCore: M.stumpGlow };
+}
+// the mist: a few soft puffs rising slowly from the seam at dusk and by night (in the world, not on the head)
+function npMist(root, n = 9) {
+  const ps = Array.from({ length: n }, (_, i) => { const m = new T.SpriteMaterial({ map: puff(), color: '#d6dde8', transparent: true, opacity: 0, depthWrite: false, fog: true });
+    const sp = new T.Sprite(m); root.add(sp); return { sp, age: i * .5, life: 4.5, v: V() }; });
+  return (dt, src, k) => { for (const p of ps) { p.age += dt;
+    if (p.age > p.life) { p.age = 0; p.sp.position.copy(src).add(V((Math.random() - .5) * .06, 0, (Math.random() - .5) * .06)); p.v.set((Math.random() - .5) * .05, .07 + Math.random() * .04, (Math.random() - .5) * .05); }
+    p.sp.position.addScaledVector(p.v, dt); p.v.x += (Math.random() - .5) * dt * .04; p.v.z += (Math.random() - .5) * dt * .04;
+    const a = p.age / p.life; p.sp.visible = k > .02; p.sp.material.opacity = k * .16 * Math.sin(a * Math.PI); p.sp.scale.setScalar(.1 + a * .45); } };
+}
+// breath: puffs let out on demand (each with its own speed, life, growth, sinking and drag); they fade in, then out
+function npBreath(root, n = 72) {
+  const ps = Array.from({ length: n }, () => { const m = new T.SpriteMaterial({ map: puff(), color: '#dfe4ea', transparent: true, opacity: 0, depthWrite: false, fog: true });
+    const sp = new T.Sprite(m); sp.visible = false; root.add(sp); return { sp, age: 0, life: 1, v: V(), s0: .1, s1: .3, op: .1, sink: 0, drag: 0, floor: -9 }; });
+  let next = 0;
+  return {
+    emit(p, v, o) { const q = ps[next++ % n]; q.sp.position.copy(p); q.v.copy(v); Object.assign(q, o); q.age = 0; q.sp.visible = true; },
+    tick(dt) { for (const q of ps) { if (!q.sp.visible) continue; q.age += dt; if (q.age > q.life) { q.sp.visible = false; continue; }
+      q.v.multiplyScalar(Math.max(0, 1 - q.drag * dt)); q.v.y -= q.sink * dt; q.v.x += (Math.random() - .5) * dt * .05; q.v.z += (Math.random() - .5) * dt * .05;
+      q.sp.position.addScaledVector(q.v, dt); if (q.sp.position.y < q.floor) { q.sp.position.y = q.floor; q.v.y = Math.max(0, q.v.y); }
+      const a = q.age / q.life; q.sp.material.opacity = q.op * Math.min(1, a * 5) * (1 - a) ** 1.3; q.sp.scale.setScalar(q.s0 + (q.s1 - q.s0) * Math.sqrt(a)); } },
+  };
+}
+// the body: a rig of plain joints (no springs: the walk is driven, the arms are solved each frame). ver: 1 (the
+// wendigo-like skull) or 2 (the drover: the bull skull, a waxed coat to the knee, a wool shawl crossed over the chest, a
+// belt with a cowbell, boots, and a crook in the right hand)
+function npBody(parent, ver = 1) {
+  const M = npMats(), L = NPL, g = G(parent), PI = Math.PI, bull = ver === 2, spine = L.spine, flex = [], coat = bull ? M.wax : M.coat, trou = bull ? M.cord : M.trou;
+  const hips = G(g, [0, L.th + L.kn + L.foot, 0]), leg = {}, arm = {}, skirt = {};
+  P(hips, A.ico(.2, 1), trou, [0, -.04, 0], { scale: [1.1, .6, .7] });
+  P(hips, A.cyl(.235, .24, .14, 12), coat, [0, .03, 0], { scale: [1, 1, .66] });   // the coat's waist
+  for (const sx of [1, -1]) {
+    const th = G(hips, [sx * .12, -.04, 0]), kn = G(th, [0, -L.th, 0]), an = G(kn, [0, -L.kn, 0]);
+    P(th, A.cyl(.08, .065, L.th, 7), trou, [0, -L.th / 2, 0]); P(kn, A.ico(.066, 1), trou);
+    if (bull) {   // trousers to the boot; old boots, laced high
+      P(kn, A.cyl(.062, .054, L.kn * .76, 7), trou, [0, -L.kn * .38, 0]);
+      P(kn, A.cyl(.066, .06, L.kn * .3, 7), M.boot, [0, -L.kn * .85, 0]);
+      P(an, A.ico(.058, 1), M.boot, [0, -.02, 0]);
+      P(an, A.box(.115, .065, .3), M.boot, [0, -.035, .085], { jitter: .006 });
+      P(an, A.box(.125, .018, .32), M.sole, [0, -.066, .085], { jitter: .003 });
+    } else {
+      P(kn, A.cyl(.062, .05, L.kn * .8, 7), trou, [0, -L.kn * .4, 0]); P(kn, A.cyl(.056, .056, .05, 7), trou, [0, -L.kn * .79, 0]);   // (trousers a little short)
+      P(kn, A.cyl(.024, .032, L.kn * .26, 6), M.skin, [0, -L.kn * .87, 0]);   // a bony bare ankle
+      P(an, A.ico(.045, 1), M.skin, [0, -.02, -.03]);
+      bone(an, [0, -.03, 0], [0, -.05, .22], .035, .027, M.skin, 6);
+      for (const tx of [1, -1]) { bone(an, [tx * .018, -.05, .21], [tx * .042, -.058, .35], .021, .016, M.skin, 5); P(an, A.ico(.022, 1), M.hoof, [tx * .044, -.06, .37], { scale: [1, .75, 1.5] }); }   // two long toes, black at the tips
+    }
+    leg[sx] = { th, kn, an };
+    // the coat's skirt, in two halves (open a little at the front): they swing with each thigh
+    const prof = [[.4, -1.22], [.38, -1.05], [.33, -.7], [.27, -.3], [.24, 0]];
+    const sk = G(hips, [0, .02, 0]), geo = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 10, sx > 0 ? .22 : PI, PI - .22);
+    const me = new T.Mesh(geo, coat); me.scale.set(1, 1, .7); me.castShadow = me.receiveShadow = true; sk.add(me); skirt[sx] = sk;
+  }
+  const chest = G(hips, [0, .02, 0]), PR = [[.2, 0], [.23, .3], [.26, .7], [.33, 1.0], [.37, 1.12], [.3, 1.2], [.12, 1.24]];
+  lath(chest, PR, coat, [0, 0, 0], [0, 0, 0], [1, 1, .62], 12, .004);
+  let tail = G(chest), bell = null, staff = null;
+  if (!bull) {
+    for (const sx of [1, -1]) P(chest, A.box(.15, .34, .025), M.lapel, [sx * .1, 1.04, .2], { rot: [-.3, sx * .45, sx * .3] });   // the lapels
+    for (let i = 0; i < 4; i++) P(chest, A.cyl(.022, .022, .012, 8), M.button, [.06, .3 + i * .19, (.23 + i * .02) * .62 + .012], { rot: [PI / 2, 0, 0], jitter: 0 });
+    // the scarf's tails hang from the collar (kept hanging straight down, whatever the back does)
+    tail = G(chest, [.07, spine - .06, .24]);
+    P(tail, A.box(.13, .78, .03), M.scarf, [0, -.36, 0], { rot: [0, 0, .04] });
+    for (const y of [-.52, -.62]) P(tail, A.box(.135, .05, .033), M.stripe, [0, y, 0]);
+    for (let i = 0; i < 5; i++) P(tail, A.box(.012, .07, .012), M.stripe, [-.05 + i * .025, -.78, 0]);
+  } else {
+    // the shawl: wound round the neck, crossed over the chest and the back, its ends tucked under the belt. Each band
+    // is laid on the coat's surface (the chest is a lathe: radius r(y), squashed to .62 front to back)
+    const rAt = y => { for (let i = 1; i < PR.length; i++) if (y <= PR[i][1]) { const [r0, y0] = PR[i - 1], [r1, y1] = PR[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return .12; };
+    const on = (x, y, side, lift) => { const r = rAt(y), zz = Math.sqrt(Math.max(0, r * r - x * x)) * .62, nn = V(x, 0, side * zz / .3844).normalize(); return [V(x, y, side * zz).addScaledVector(nn, lift), nn]; };
+    const sh = G(chest);
+    const band = (x0, y0, x1, y1, side, mat, w, lift) => { let prev = null;
+      for (let i = 0; i <= 8; i++) { const cur = on(x0 + (x1 - x0) * i / 8, y0 + (y1 - y0) * i / 8, side, lift);
+        if (prev) { const d = cur[0].clone().sub(prev[0]), len = d.length(), z = d.normalize(), y = prev[1].clone().addScaledVector(z, -prev[1].dot(z)).normalize(), x = V().crossVectors(y, z);
+          const m = P(sh, A.box(w, .024, len + .02), mat, prev[0].clone().add(cur[0]).multiplyScalar(.5).toArray(), { jitter: .004 }); m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)); }
+        prev = cur; } };
+    for (const side of [1, -1]) for (const sx of [1, -1]) {   // (the band from the left shoulder lies over the other, front and back)
+      const top = sx > 0 ? .034 : .026; band(sx * .25, 1.12, -sx * .15, .05, side, M.shawlA, .17, top); band(sx * .25 + .045, 1.12, -sx * .15 + .045, .05, side, M.shawlB, .028, top + .006);
+    }
+    P(sh, new T.TorusGeometry(.2, .065, 6, 14), M.shawlA, [0, 1.19, -.01], { rot: [PI / 2 - .12, 0, 0], scale: [1.15, .78, 1], jitter: .006 });   // the shawl's fold across the shoulders
+    for (let i = 0; i < 7; i++) P(sh, A.box(.012, .07, .012), M.shawlB, [.09 + i * .022, .02, on(.09 + i * .022, .08, 1, .05)[0].z], { jitter: .002 });   // a fringe peeping below the belt
+    merge(sh);
+    // the belt, and the cowbell on its strap at the right hip
+    P(hips, new T.TorusGeometry(.248, .02, 5, 18), M.belt, [0, .0, 0], { rot: [PI / 2, 0, 0], scale: [1, .67, 1], jitter: .002 });
+    P(hips, A.box(.05, .045, .012), M.iron, [0, 0, .172], { jitter: 0 });
+    const bp = G(hips, [-.25, -.005, 0], [0, 0, -.45]);   // (at the right side, tipped out: the bell rests on the coat's skirt) P(bp, A.box(.03, .14, .008), M.belt, [-.01, -.07, 0], { rot: [0, 0, -.12], jitter: 0 });
+    const bb = G(bp, [-.02, -.15, 0]);
+    P(bb, new T.CylinderGeometry(.034, .056, .11, 8, 1, true), M.iron, [0, -.055, 0], { jitter: .003 });
+    P(bb, A.cyl(.034, .034, .008, 8), M.iron, [0, 0, 0], { jitter: 0 });
+    const cl = G(bb, [0, -.01, 0]); P(cl, A.cyl(.004, .004, .07, 4), M.iron, [0, -.035, 0], { jitter: 0 }); P(cl, A.ico(.014, 1), M.sole, [0, -.075, 0], { jitter: 0 });
+    bell = { p: bp, b: bb, c: cl };
+    // the crook: a tall plain staff with a hook (its origin where the hand holds it, +y up along it to the hook)
+    staff = G(parent); const SL = NP_GRIP;
+    P(staff, A.cyl(.04, .044, SL + .55, 7), M.wood, [0, (.55 - SL) / 2, 0], { jitter: .003 });
+    P(staff, A.cyl(.047, .047, .06, 7), M.iron, [0, -SL + .025, 0], { jitter: 0 });   // (an iron ferrule at the foot)
+    P(staff, new T.TorusGeometry(.11, .034, 5, 14, PI * 1.25), M.wood, [.11, .55, 0], { rot: [0, 0, -PI * .25], jitter: .003 });
+    P(staff, A.ico(.038, 1), M.wood, [.11 + .11 * Math.cos(-PI * .25), .55 + .11 * Math.sin(-PI * .25), 0], { jitter: .003 });
+    merge(staff);
+  }
+  const neckLen = bull ? .45 : L.neck, neck = G(chest, [0, spine, .02]), head = G(neck, [0, neckLen, 0]);
+  P(neck, A.cyl(.036, .046, neckLen, 6), M.skin, [0, neckLen / 2, 0]);
+  for (let i = 0; i < 6; i++) if (!bull || i > 3) P(neck, A.ico(.05, 1), M.skin, [0, .07 + i * (bull ? .063 : .085), -.012], { scale: [1, .7, 1.1] });
+  (bull ? [[.04, .1, M.shawlA], [.12, -.2, M.shawlB], [.2, .15, M.shawlA], [.27, -.1, M.shawlA]] : [[.05, 0, M.scarf], [.13, .2, M.stripe], [.21, -.15, M.scarf]])
+    .forEach(([y, a, mt], i) => P(neck, new T.TorusGeometry(bull ? .09 - i * .006 : .085, bull ? .05 : .045, 6, 14), mt, [0, y, 0], { rot: [PI / 2 + a * .3, a, 0], jitter: .006 }));
+  const hd = bull ? npBull(head, M) : npSkull(head, M);
+  if (!bull) { const antl = G(head); npAntler(antl, M.antA, V(.105, .25, -.05), 1, 3, flex); npAntler(antl, M.antB, V(-.125, .285, -.06), -1, 8, flex);
+    const cap = G(head, [-.005, .325, -.01], [0, 0, -.14]);   // (perched crooked on the skull's uneven top)
+    P(cap, A.cyl(.115, .13, .05, 16), M.cap, [0, 0, 0], { scale: [1, 1, 1.12] });
+    P(cap, new T.CylinderGeometry(.105, .105, .012, 12, 1, false, -PI / 2, PI), M.cap, [0, -.02, .09], { rot: [.14, 0, 0], scale: [1, 1, .9] });
+    P(cap, A.ico(.014, 1), M.cap, [0, .03, 0]); }
+  for (const sx of [1, -1]) {
+    const sh = G(chest, [sx * .38, spine - .12, -.02]), el = G(sh, [0, -L.up, 0]), wr = G(el, [0, -L.fore, 0]);
+    P(sh, A.ico(.095, 1), coat); P(sh, A.cyl(.085, .07, L.up, 8), coat, [0, -L.up / 2, 0]);
+    const sl = bull ? .9 : .72;   // (v1's sleeves too short: a bony wrist)
+    P(el, A.ico(.072, 1), coat); P(el, A.cyl(.068, .06, L.fore * sl, 8), coat, [0, -L.fore * sl / 2, 0]); P(el, A.cyl(.067, .067, .05, 8), bull ? M.belt : M.lapel, [0, -L.fore * (sl - .02), 0]);
+    if (!bull) P(el, A.cyl(.029, .024, L.fore * .32, 6), M.skin, [0, -L.fore * .84, 0]);
+    P(wr, A.box(.11, L.palm, .045), M.glove, [0, -L.palm / 2, 0]);
+    const fing = [], ox = [.039, .013, -.013, -.039], ln = [.93, 1, .95, .78];
+    for (let i = 0; i < 4; i++) {
+      const f1 = G(wr, [sx * ox[i], -L.palm, 0]), f2 = G(f1, [0, -L.f1 * ln[i], 0]);
+      P(f1, A.cyl(.015, .017, L.f1 * ln[i], 5), M.glove, [0, -L.f1 * ln[i] / 2, 0]); P(f2, A.ico(.017, 1), M.glove);
+      P(f2, A.cyl(.011, .015, L.f2 * ln[i], 5), M.glove, [0, -L.f2 * ln[i] / 2, 0]); P(f2, A.ico(.012, 1), M.glove, [0, -L.f2 * ln[i], 0]);
+      fing.push([f1, f2]);
+    }
+    const t1 = G(wr, [sx * .055, -.04, .015]), t2 = G(t1, [0, -.12, 0]);
+    P(t1, A.cyl(.016, .019, .12, 5), M.glove, [0, -.06, 0]); P(t2, A.cyl(.012, .015, .1, 5), M.glove, [0, -.05, 0]);
+    arm[sx] = { sh, el, wr, fing, thumb: [t1, t2] };
+  }
+  const sc = bull ? NP_SCALE : 1; g.scale.setScalar(sc); staff?.scale.setScalar(sc);   // (v2 is built 12% bigger, in its own units)
+  const Pa = { ver, sc, g, hips, chest, neck, head, neckLen, leg, arm, skirt, tail, flex, hd, M, bell, staff,
+    // a fingertip, hand-local (the index, held straight)
+    tip: sx => V(sx * .039, -(L.palm + (L.f1 + L.f2) * .93 + .012), 0),
+    // curl: [thumb, index, middle, ring, little], 0 straight to 1 closed
+    curl(sx, c, spread = 0) { const a = Pa.arm[sx]; a.fing.forEach(([f1, f2], i) => { f1.rotation.set(-c[i + 1] * 1.35, 0, sx * (1.5 - i) * .12 * spread); f2.rotation.x = -c[i + 1] * 1.5; });
+      a.thumb[0].rotation.set(-c[0] * .7, 0, sx * (.55 - c[0] * .45)); a.thumb[1].rotation.x = -c[0] * .9; },
+    // the light inside (dark: 0 by day, 1 at night); flare: the stump's light swelling (the long breath)
+    glow(dark, flare = 0) { for (const m of hd.bones) m.emissiveIntensity = hd.glowK * dark; M.seamGlow.emissiveIntensity = .15 + 2.4 * dark;
+      M.stumpGlow.emissiveIntensity = .35 + 2.2 * dark + 3.2 * flare;
+      for (const sp of hd.sparks) if (sp) sp.scale.setScalar(.35 + .65 * dark); },
+  };
+  return Pa;
+}
+// the arms: two bones solved exactly. W: the wrist's world point; pole: which way the elbow points; q: the hand's world turn
+const npDir = (o, dir) => { const pq = o.parent.getWorldQuaternion(new T.Quaternion()).invert(); o.quaternion.copy(pq.multiply(new T.Quaternion().setFromUnitVectors(V(0, -1, 0), dir.clone().normalize()))); o.updateMatrixWorld(true); };
+function npArm(a, W, pole, q, sc = 1) {   // (sc: the body's size, if it is built bigger)
+  const S = a.sh.getWorldPosition(V()), A1 = NPL.up * sc, B1 = NPL.fore * sc, d = W.clone().sub(S), D = Math.min(Math.max(d.length(), .3 * sc), (A1 + B1) * .9995), n = d.normalize();
+  const ca = (A1 * A1 + D * D - B1 * B1) / (2 * A1 * D), sa = Math.sqrt(Math.max(0, 1 - ca * ca)), pp = pole.clone().addScaledVector(n, -pole.dot(n)).normalize();
+  const E = S.clone().addScaledVector(n, A1 * ca).addScaledVector(pp, A1 * sa);
+  npDir(a.sh, E.clone().sub(S)); npDir(a.el, S.clone().addScaledVector(n, D).sub(E));
+  a.wr.quaternion.copy(a.el.getWorldQuaternion(new T.Quaternion()).invert().multiply(q)); a.wr.updateMatrixWorld(true);
+}
+// a hand's world turn from where its fingers point (f) and which way its palm faces (n)
+const npHandQ = (f, n) => { const y = f.clone().normalize().negate(), z = n.clone().addScaledVector(y, -n.dot(y)).normalize(), x = V().crossVectors(y, z);
+  return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z)); };
+const NP_IN = [[-34, 4.7], [-25, 5.0], [-21, 5.7], [-18.4, 6.7], [-15, 7.8], [-10.5, 8.7], [-7.4, 8.95]];
+const NP_OUT = [[-7.4, 8.95], [-3, 9.3], [6, 9.5], [15, 9.1], [26, 8.5]];
+const npPoint = () => V(-3, 3.2, .5);   // what it points out (the keep)
+// the walk with the child, the stop, the count, and on. Everything follows from the moment in the loop (s), so a
+// test can pin any moment (window.__visitAt); the child's springs and step, the head's slow turn and the mist keep their own time.
+function npVisit(root, Pa, N) {
+  const bull = Pa.ver === 2, PI = Math.PI, SC = Pa.sc, v = bull ? .65 : .8, Lin = pathLen(NP_IN), Lout = pathLen(NP_OUT), D = 22, tout = Lout / v, STEP = 1.5 * SC;
+  // (v2) the child dawdles once on the way in: it stops and lets go to look at something; the drover slows, stops, turns
+  // one eye back to it and waits; the child trots up (knocking its pumpkin askew) and takes its hand again, and on they go.
+  // r: seconds since the child stopped. fP: the drover's pace through it (1 walking, 0 waiting); fC: the child's, as it stops
+  const DW = bull ? { t0: 15 / v, P: 7.2 } : null, fP = r => 1 - smooth(0, 2, r) + smooth(6, 7.2, r), fC = r => 1 - smooth(0, .5, r);
+  const cum = f => { const tb = [0]; for (let i = 1; i <= 720; i++) tb.push(tb[i - 1] + f((i - .5) * .01) * .01); return tb; }, tP = cum(fP), tC = cum(fC);
+  const tin = Lin / v + (DW ? DW.P - tP[720] : 0), C = tin + D + tout + 4;
+  const dIn = s => { if (!DW || s < DW.t0) return s * v; const r = s - DW.t0; return v * (DW.t0 + (r >= DW.P ? tP[720] + r - DW.P : tP[Math.floor(r * 100)])); };
+  const dKid = s => { if (!DW || s < DW.t0) return dIn(s); const r = s - DW.t0; if (r >= 4.9) return dIn(s); const stopAt = v * (DW.t0 + tC[Math.min(720, Math.floor(r * 100))]); return stopAt + (dIn(s) - stopAt) * smooth(3.6, 4.9, r); };
+  const st = { jaw: -99, now: 0, cph: 0, cx: null, cz: 0, tin, D, C, gy, hy: null, hp: 0, hr: 0, sb: null, sw: -1, sf: null, eye: null, be: 0, DW };   // (gy: for tests)
+  root.userData.st = st;
+  root.userData.trigger = name => { if (name === 'jaw') st.jaw = st.now; else if (name === 'shadow') N.setShadow(!N.trueShadow); };
+  N.sack.visible = false; N.B.R.rate('sh-1', 7); N.B.R.rate('el-1', 7);
+  const mist = npMist(root), breath = bull ? npBreath(root) : null;
+  const heading = (pts, d) => { const a = atDist(pts, Math.max(0, d - 1.3)), b = atDist(pts, d + 1.3); return Math.atan2(b[0] - a[0], b[1] - a[1]); };
+  const lerpA = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+  const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const bump = (k, a, b) => k > a && k < b ? Math.sin((k - a) / (b - a) * PI) : 0;
+  // a schedule: [[from, what], ...] by the stop's own clock; blends from the one before over `dur`
+  const at = (list, k, dur = .9) => { let i = 0; while (i + 1 < list.length && k >= list[i + 1][0]) i++; return [list[Math.max(0, i - 1)][1], list[i][1], i ? smooth(0, dur, k - list[i][0]) : 1]; };
+  // (v2, after the count: straightens the child's pumpkin, then takes its hand again)
+  const R0 = bull ? 'staff' : 'hang', ARM_L = bull ? [[-99, 'grip'], [11, 'tap1'], [13.0, 'tap2'], [14.45, 'count'], [17.5, 'fix'], [19.0, 'grip']] : [[-99, 'grip'], [11, 'tap1'], [13.0, 'tap2'], [14.45, 'count'], [17.8, 'low'], [18.6, 'grip']], ARM_R = [[-99, R0], [6.6, 'point'], [9.8, R0]];
+  // (v2's eye holds on the keep after it has pointed, a little too long, until it looks down at the child)
+  const LOOK = [[-99, 'ahead'], [0, [-9, 2, 0]], [1.8, [-14, 3, -2]], [3.4, [-4, 5, -3]], [5, [-7, 1, 1]], [6.6, 'point'], ...(bull ? [] : [[10.2, [-7, 2, 0]]]), [11, 'child'], [13.0, 'air'], [14.5, 'hand'], [bull ? 17.3 : 17.8, 'child'], [19.2, [-6, 2.5, 0]], [20.2, 'ahead']];
+  const restH = NPL.foot + .04 + NPL.th + NPL.kn * Math.cos(.05);   // (the hips, standing: the head is kept level against this)
+  const NECK = bull ? .78 : .5, HOME = V(-.64, 0, .8), GRIP_AT = V(0, -.075, .085), CL = bull ? 1.0 : .95, LEAN = .16;   // (v2: where the crook's foot rests, body-local; where in the hand it is held; the child's distance; the lean toward it)
+  return (t, dt = 1 / 60) => {
+    dt = Math.min(dt, .1); st.now = t;
+    const s = window.__visitAt ?? t % C, k = s - tin, off = s >= tin + D + tout, r = DW ? s - DW.t0 : -99, dw = DW && r >= 0 && r < DW.P;
+    Pa.g.visible = N.B.g.visible = !off; if (Pa.staff) Pa.staff.visible = !off;
+    if (off) { N.sync(); st.cx = null; st.hy = null; st.sb = null; mist(dt, V(0, -50, 0), 0); breath?.tick(dt); return; }
+    let x, z, yaw, amp, dist;
+    if (s < tin) { dist = dIn(s); [x, z] = atDist(NP_IN, dist); yaw = heading(NP_IN, dist); amp = (1 - smooth(tin - .7, tin, s)) * (dw ? fP(r) : 1); }
+    else if (k < D) { dist = Lin + k * v; [x, z] = NP_IN.at(-1); const y0 = heading(NP_IN, Lin), y1 = heading(NP_OUT, 0);
+      yaw = k < 10 ? lerpA(y0, PI, smooth(0, 1.6, k)) : lerpA(PI, y1, smooth(20, 21.6, k)); amp = Math.max(.42 * bump(k, 0, 1.8), .42 * bump(k, 19.9, 21.7), smooth(21.2, 22, k)); }
+    else { const d = (k - D) * v; dist = Lin + D * v + d; [x, z] = atDist(NP_OUT, d); yaw = heading(NP_OUT, d); amp = 1; }
+    const ph = dist / STEP * PI;
+    Pa.g.position.set(x, gy(x, z), z); Pa.g.rotation.y = yaw; Pa.g.updateMatrixWorld(true);
+    const dirW = (a, b, c) => V(a, b, c).applyQuaternion(Pa.g.quaternion), stop = s >= tin && k < D;
+    // the child, at its left hand, holding on (its own arm straight up); still while it is counted. (On the way in it keeps
+    // its own place on the road, so it can fall behind.)
+    let cx = x + Math.cos(yaw) * CL, cz = z - Math.sin(yaw) * CL, cyaw = yaw;
+    if (s < tin && DW) { const dc = dKid(s), [px, pz] = atDist(NP_IN, dc); cyaw = heading(NP_IN, dc); cx = px + Math.cos(cyaw) * CL; cz = pz - Math.sin(cyaw) * CL; }
+    const B = N.B, moved = st.cx == null ? 0 : Math.hypot(cx - st.cx, cz - st.cz); st.cx = cx; st.cz = cz; st.cph += moved / .62 * PI;
+    B.g.position.set(cx, gy(cx, cz), cz); B.g.rotation.y = cyaw;
+    let hold = stop ? 1 - smooth(11.2, 12, k) + (bull ? smooth(19.0, 19.7, k) : smooth(18, 18.8, k)) : 1;
+    if (dw) hold = 1 - smooth(.1, .6, r) + smooth(4.7, 5.3, r);
+    let clook = stop && k > 6.9 && k < 10.4 ? [-3, .5] : [cx + Math.sin(cyaw) * 6, cz + Math.cos(cyaw) * 6];
+    if (dw && r > .4 && r < 4.2) clook = [cx - 2, cz + 5];   // (what it stopped for: something off the road, away from the keep)
+    // (v2) its pumpkin, knocked askew as it trots to catch up; straightened by the drover at the stop
+    const tilt = bull ? .24 * (s < tin ? (dw ? smooth(3.8, 4.8, r) : r >= DW.P ? 1 : 0) : stop ? 1 - smooth(18.25, 18.9, k) : 0) : 0;
+    nbPose(N, { walk: moved / dt > .15 ? st.cph : null, look: clook, hold, holdSide: -1, splay: N.c.splay, tilt, freeze: stop && k > 12.4 && k < (bull ? 17.6 : 18) }, t, dt);
+    B.g.updateMatrixWorld(true);
+    const cHand = N.B.arm[-1].wr.localToWorld(V(0, -.045, 0));
+    const cBox = new T.Box3().setFromObject(N.B.head), cTop = V(cx, cBox.max.y, cz);
+    // it walks: the planted thigh sweeps back at an even rate, so the foot on the ground stays put; the other swings
+    // through with its knee bent. Each foot is set on the ground under it, so the hips ride as high as the planted leg allows
+    const lg = {};
+    for (const sx of [1, -1]) { const q = ((ph + (sx > 0 ? 0 : PI)) % (2 * PI) + 2 * PI) % (2 * PI), a = .36 * amp;
+      const sw = q < PI / 2 ? q / PI + .5 : q > 3 * PI / 2 ? (q - 3 * PI / 2) / PI : -1;   // (swing progress 0..1, or -1 while planted)
+      const th = sw < 0 ? -a + 2 * a * (q - PI / 2) / PI : a - 2 * a * smooth(0, 1, sw), kn = .05 + (sw < 0 ? 0 : Math.sin(sw * PI) * .7 * amp);
+      lg[sx] = [th, kn]; const l = Pa.leg[sx]; l.th.rotation.set(th, 0, sx * .02); l.kn.rotation.x = kn; l.an.rotation.x = -(th + kn); Pa.skirt[sx].rotation.x = th * .55; }
+    Pa.hips.position.y = 3; Pa.g.updateMatrixWorld(true); let hy = -9;
+    for (const sx of [1, -1]) { const [th, kn] = lg[sx], w = Pa.leg[sx].an.getWorldPosition(V()); hy = Math.max(hy, NPL.th * Math.cos(th) + NPL.kn * Math.cos(th + kn) + (gy(w.x, w.z) - Pa.g.position.y) / SC); }
+    Pa.hips.position.y = NPL.foot + .04 + hy;   // (the thighs hang .04 below the hips; all in the body's own units)
+    const bob = Pa.hips.position.y - restH;
+    // (v2) the cowbell swings with each step, its clapper a beat behind; when it stops, so does the bell
+    if (Pa.bell) { Pa.bell.p.rotation.set(Math.sin(ph * 2 + .5) * .22 * amp, 0, -.45 + Math.sin(ph + .3) * .05 * amp); Pa.bell.c.rotation.set(Math.sin(ph * 2 - .5) * .32 * amp, 0, 0); }
+    const stoop = (bull ? .24 : .2) + (stop ? (bull ? .12 : .18) * smooth(11.2, 12.2, k) * (1 - smooth(14, 15, k)) : 0);
+    // (v2 is too tall to reach the child's hand standing straight: it leans a little toward it while it holds it)
+    Pa.chest.rotation.set(stoop + Math.sin(t * .9) * .01, 0, bull ? -LEAN * Math.min(1, hold) : 0); Pa.tail.rotation.x = -stoop;
+    Pa.neck.rotation.set(NECK, 0, 0); Pa.head.position.set(0, Pa.neckLen, 0);
+    Pa.g.updateMatrixWorld(true);
+    // the long breath (v2, the rare moment): the head comes down over the child, one long sigh, the stump's light swells
+    const je = t - st.jaw, lb = bull ? smooth(0, 1.4, je) * (1 - smooth(8.6, 10.2, je)) : 0, sigh = bull ? bump(je, 2.6, 8.4) : 0;
+    // where it looks: the head turned in the world, at an even slow speed that stops dead (no settle); the neck follows a little.
+    // v2's eyes are on the sides: at the stop it turns side-on to what it looks at, and tips its head to aim that eye up or down
+    const tipAir = cTop.clone().add(dirW(.75, 0, 0));
+    const lookAt = w => w === 'ahead' ? Pa.g.localToWorld(V(0, 3.2, 8)) : w === 'point' ? npPoint() : w === 'child' ? cTop.clone() : w === 'air' ? tipAir.clone()
+      : w === 'hand' ? Pa.arm[1].wr.getWorldPosition(V()).add(V(0, .25, 0)) : V(...w);
+    let lt, eyeW = 0;
+    if (!stop) { const kk = s < tin ? smooth(-24, -20, x) * (1 - smooth(-14, -11, x)) : 0; lt = lookAt('ahead').lerp(V(-10, 2.5, 0), kk);
+      if (dw) { const wl = smooth(.9, 1.6, r) * (1 - smooth(5.4, 6.2, r)); lt.lerp(cTop.clone(), wl); eyeW = wl; } }   // (waiting: one eye turned back on the child)
+    else { const [a, b, kb] = at(LOOK, k, .8); lt = lookAt(a).lerp(lookAt(b), kb); eyeW = bull && b !== 'ahead' ? 1 : 0; }
+    if (lb > 0) { lt.lerp(cTop.clone().add(V(0, .15, 0)), lb); eyeW *= 1 - lb; }
+    const hp = Pa.head.getWorldPosition(V()), dl = lt.sub(hp), rel = wrapA(Math.atan2(dl.x, dl.z) - yaw);
+    if (eyeW > 0 && (st.eye == null || Math.abs(rel) > .4)) st.eye = rel >= 0 ? -1 : 1;   // (which eye: -1 the left, turning the head right of the target)
+    let wantP = Math.atan2(dl.y, Math.hypot(dl.x, dl.z)), wantR = stop ? .22 * smooth(15.3, 16, k) * (1 - smooth(17.3, 17.9, k)) : 0;
+    const wantY = yaw + clampA(rel + (eyeW ? st.eye * .82 * eyeW : 0), bull ? 1.75 : 1.3);   // (.82: the eye sockets face .82 rad off forward)
+    if (eyeW) { wantR += -st.eye * clampA(wantP, .85) * eyeW; wantP *= 1 - eyeW; }
+    if (st.hy == null) { st.hy = wantY; st.hp = wantP; st.hr = wantR; }
+    const step = (cur, want, rate) => { const e = wrapA(want - cur); return cur + Math.max(-rate * dt, Math.min(rate * dt, e)); };
+    st.hy = step(st.hy, wantY, .75); st.hp = step(st.hp, wantP, .5); st.hr = step(st.hr, wantR, .3);
+    Pa.neck.rotation.set(NECK - st.hp * .25 + lb * .25, clampA(wrapA(st.hy - yaw), 1.3) * .3, 0); Pa.neck.updateMatrixWorld(true);
+    const nq = Pa.neck.getWorldQuaternion(new T.Quaternion());
+    // level: whatever the walk does to the body, the head keeps its height (the stride lifts and drops the hips; the neck takes it up)
+    Pa.head.position.set(0, Pa.neckLen, 0).add(V(0, -bob, 0).applyQuaternion(nq.clone().invert()));
+    Pa.head.quaternion.copy(nq.invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-st.hp + (bull ? .1 : .22), st.hy, st.hr, 'YXZ')))); Pa.head.updateMatrixWorld(true);
+    // (v1) the jaw, when it splits: rare, a trigger here
+    if (!bull) Pa.hd.open(smooth(0, .3, je) * (1 - smooth(1.9, 2.4, je)));
+    else Pa.hd.cap.rotation.set(Math.sin(ph * 2 + 1) * .07 * amp + drift(t * .8, 3) * .03, 0, Math.sin(ph + 2) * .03 * amp);   // (the cap on the stump sways a little)
+    // the finger bones flex, slowly; the light inside; the mist
+    for (const f of Pa.flex) f.j.rotation.x = f.c0 + f.amp * drift(t * 1.2, f.s);
+    const dark = Math.max(smooth(16.5, 19.5, A.hour ?? 13), 1 - smooth(5, 7.5, A.hour ?? 13));
+    Pa.glow(dark, sigh); mist(dt, Pa.head.localToWorld(Pa.hd.mistAt.clone()), dark);
+    if (bull) {
+      // its breath: slow even breaths from the nose, a beast in a cold field (faint by day); or the long sigh, rolling low toward the keep
+      const nose = Pa.head.localToWorld(Pa.hd.nose.clone()), nd = Pa.hd.noseDir.clone().applyQuaternion(Pa.head.getWorldQuaternion(new T.Quaternion()));
+      const bc = (t % 5.4) / 5.4, exh = bc > .58 ? Math.sin((bc - .58) / .42 * PI) : 0;
+      st.be += dt * (sigh > 0 ? 11 * sigh : 7 * exh * (1 - lb));
+      while (st.be >= 1) { st.be -= 1; const p = nose.clone().add(dirW((Math.random() - .5) * .06, 0, 0));
+        if (sigh > 0) { const toK = npPoint().sub(nose).setY(0).normalize();
+          const side = V(-toK.z, 0, toK.x).multiplyScalar((Math.random() - .5) * .3);   // (it spreads as it goes: a slow, wide, low roll)
+          breath.emit(p, nd.clone().multiplyScalar(.2).addScaledVector(toK, .32 + Math.random() * .16).add(side).add(V(0, -.08 + Math.random() * .05, 0)), { life: 10 + Math.random() * 3, s0: .15, s1: 2.2 + Math.random() * .8, op: .085 + .06 * dark, sink: .02, drag: .09, floor: gy(p.x, p.z) + .4 }); }
+        else breath.emit(p, nd.clone().multiplyScalar(.2 + Math.random() * .06).add(V(0, .015, 0)), { life: 2.8 + Math.random() * .6, s0: .05, s1: .32, op: .1 + .16 * dark, sink: -.012, drag: .55, floor: -9 }); }
+      breath.tick(dt);
+      // the crook's foot: planted beside it while it walks on; when it falls too far behind (or it turns), lifted and set down ahead
+      const ground = w => { w.y = gy(w.x, w.z); return w; }, lead = .62 * amp;
+      if (!st.sb) { st.sb = ground(Pa.g.localToWorld(HOME.clone().setZ(HOME.z + lead))); st.sw = -1; }
+      if (st.sw < 0) { const l = Pa.g.worldToLocal(st.sb.clone()).setY(0);
+        if (l.z < HOME.z - lead - .03 || Math.hypot(l.x - HOME.x, l.z - HOME.z) > .95) { st.sw = 0; st.sf = l; } }
+      if (st.sw >= 0) { st.sw = Math.min(1, st.sw + dt / .8); const u = smooth(0, 1, st.sw);
+        st.sb = ground(Pa.g.localToWorld(st.sf.clone().lerp(V(HOME.x, 0, HOME.z + lead), u))); st.sb.y += .2 * SC * Math.sin(u * PI); if (st.sw >= 1) st.sw = -1; }
+    }
+    // the arms: each a blend of two poses (wrist point, hand turn, elbow pole, finger curl). Offsets are in the body's
+    // own size (x SC: v2 is built bigger)
+    // (holding the crook: the staff runs across the fist, along the hand's x; from grip G its foot lies the way D points)
+    const holdQ = (D, n0) => { const n = n0.addScaledVector(D, -n0.dot(D)).normalize(); return npHandQ(V().crossVectors(D, n), n); };
+    const dW = (a, b, c) => dirW(a * SC, b * SC, c * SC), inHand = (p, q) => p.clone().multiplyScalar(SC).applyQuaternion(q);
+    const pose = (sx, name) => {
+      const S = Pa.arm[sx].sh.getWorldPosition(V());
+      if (name === 'hang') { const sw = Math.sin(ph + (sx > 0 ? PI : 0)) * .32 * amp;
+        return { W: S.add(dW(sx * .12, -1.7, .25 + sw)), q: npHandQ(dirW(0, -1, .15), dirW(-sx, 0, .1)), pole: dirW(sx * .3, 0, -1), c: [.35, .3, .35, .4, .45] }; }
+      if (name === 'staff') {   // the hand on the crook: as high as the staff, its foot where it is set, lets it be
+        const gh = Pa.g.localToWorld(V(-.6, 0, .92)), h = V(gh.x - st.sb.x, 0, gh.z - st.sb.z), GL = NP_GRIP * SC; if (h.length() > 1.3 * SC) h.setLength(1.3 * SC);
+        const Gp = st.sb.clone().add(h).add(V(0, Math.sqrt(GL * GL - h.lengthSq()), 0)), q = holdQ(st.sb.clone().sub(Gp).normalize(), dirW(-sx, 0, 0));
+        return { W: Gp.sub(inHand(GRIP_AT, q)), q, pole: dirW(sx * .25, -1, -.6), c: [.6, 1.23, 1.23, 1.23, 1.23] }; }
+      if (name === 'grip') { const f = dirW(.15, -1, .15).normalize(), n = dirW(1, 0, .2).normalize();
+        return { W: cHand.clone().addScaledVector(f, -.1 * SC).addScaledVector(n, -.045 * SC), q: npHandQ(f, n), pole: dirW(.7, -.2, -.7), c: [.6, .78, .78, .78, .78] }; }
+      if (name === 'low') { const f = dirW(.2, -1, .3), n = dirW(1, 0, .2); return { W: S.add(dW(.45, -1.35, .55)), q: npHandQ(f, n), pole: dirW(.7, -.2, -.7), c: [.5, .5, .5, .5, .5] }; }
+      if (name === 'offer') { const f = dirW(.25, -.8, -.55), n = dirW(.1, .3, -1); return { W: S.add(dW(.5, -1.45, -.25)), q: npHandQ(f, n), pole: dirW(.8, 0, .3), c: [.2, .15, .15, .2, .25] }; }   // (v2, waiting: the big hand held out low and back to the child, open)
+      if (name === 'point') { const d = npPoint().sub(S).normalize();
+        if (!bull) return { W: S.clone().addScaledVector(d, 1.72), q: npHandQ(d, V(0, -1, 0)), pole: V(0, -1, 0).add(dirW(sx * .5, 0, 0)), c: [.9, 0, .95, .95, .95] };
+        // (v2 points with the crook: the hand a little low, the staff raised along the line to the keep, its foot first)
+        const q = holdQ(d, V(0, -1, 0));
+        return { W: S.clone().addScaledVector(d.clone().add(V(0, -.5, 0)).normalize(), 1.5 * SC), q, pole: V(0, -1, 0).add(dirW(sx * .5, 0, 0)), c: [.6, 1.23, 1.23, 1.23, 1.23] }; }
+      if (name === 'tap1' || name === 'tap2') { const X = name === 'tap1' ? cTop.clone() : tipAir.clone(), dip = name === 'tap1' ? bump(k, 12.5, 12.9) : bump(k, 13.95, 14.35);
+        X.y += .14 * (1 - dip); const q = npHandQ(dirW(0, -1, .3), dirW(-sx * .4, 0, -1));
+        return { W: X.sub(inHand(Pa.tip(sx), q)), q, pole: dirW(sx * .8, .3, -.4), c: [.8, 0, .9, .9, .9] }; }
+      if (name === 'count') { const hd = Pa.head.getWorldPosition(V()); return { W: hd.add(dW(sx * (bull ? .85 : .72), -.2, bull ? .6 : .45)), q: npHandQ(dirW(sx * .25, 1, .1), dirW(-sx * .3, 0, -1)), pole: dirW(sx * .6, -1, 0), c: [1, 0, 0, 0, 1], sp: 1 }; }
+      if (name === 'fix') {   // (v2) the big fingers flat on the side of the child's pumpkin, turning it straight
+        const c = cBox.getCenter(V()), hw = (cBox.max.x - cBox.min.x + cBox.max.z - cBox.min.z) / 4, touch = c.add(dirW(-hw - .042, .03, 0));
+        const q = new T.Quaternion().setFromAxisAngle(dirW(1, 0, 0), -(tilt - .24) * .8).multiply(npHandQ(dirW(.12, -1, .1), dirW(1, 0, 0)));
+        return { W: touch.sub(inHand(V(0, -(NPL.palm + NPL.f1 * .8), .018), q)), q, pole: dirW(sx * .8, -.2, -.6), c: [.35, .12, .12, .16, .22] }; }
+    };
+    for (const sx of [1, -1]) {
+      let [a, b, kb] = stop ? at(sx > 0 ? ARM_L : ARM_R, k, .9) : [sx > 0 ? 'grip' : R0, sx > 0 ? 'grip' : R0, 1];
+      if (dw && sx > 0) [a, b, kb] = r < 3 ? ['grip', 'offer', smooth(.3, 1.6, r)] : ['offer', 'grip', smooth(4.8, 5.6, r)];   // (the child has let go: its hand comes down, and back up to take it again)
+      const A0 = pose(sx, a), B0 = a === b ? A0 : pose(sx, b);
+      npArm(Pa.arm[sx], A0.W.lerp(B0.W, kb), A0.pole.lerp(B0.pole, kb), A0.q.slerp(B0.q, kb), SC);
+      Pa.curl(sx, A0.c.map((c, i) => c + (B0.c[i] - c) * kb), (A0.sp || 0) + ((B0.sp || 0) - (A0.sp || 0)) * kb);
+    }
+    // (v2) the crook goes where the hand has it: through the fist, along the hand's x (toward its foot), the hook turned forward
+    if (Pa.staff) { const wr = Pa.arm[-1].wr, G0 = wr.localToWorld(GRIP_AT.clone()), D = V(1, 0, 0).applyQuaternion(wr.getWorldQuaternion(new T.Quaternion())).normalize();
+      const y = D.negate(), x0 = dirW(0, 0, 1), xa = x0.addScaledVector(y, -x0.dot(y)).normalize(), za = V().crossVectors(xa, y);
+      root.updateMatrixWorld(); Pa.staff.position.copy(root.worldToLocal(G0));
+      Pa.staff.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xa, y, za)).premultiply(root.getWorldQuaternion(new T.Quaternion()).invert()); }
+  };
+}
+BEASTS.neighbours = {
+  name: 'The Neighbours', hour: 17,
+  blurb: 'Folk in Halloween costumes the whole year round, who say they live "just down the mountain". At dusk one comes up the old road to their own spot outside the low south wall, at its west end, and holds a sack out over it: they ask HIM for a treat. (The knock at the west gate is a story beat: a trigger.) Under every costume is the same long pale body folded down to his height; their shadow always shows the true shape. The older siblings are bigger and cannot fold small enough, so their costumes do not fit. THE TURN: very still; the costume flung off; it unfolds at once, rears up, its head snaps round to you and the teeth show; then down low and wide like a crab, the hump of its back above its hung head, faces pressed up under its skin, and it comes, slowly.',
+  variants: [...NB_ORDER.map(k => [k, NB_COSTUMES[k].name]), ['tallghost', 'older sibling: sheet too short'], ['tallmask', 'older sibling: mask perched'], ['all', 'all fifteen, in a line'], ['parent', 'THE PARENT v1: skull + finger antlers'], ['parent2', 'THE PARENT v2: the drover (bull skull, broken horn)']],
+  triggers: [['shadow', 'shadow: true shape / costume'], ['slip', 'the mask slips'], ['still', 'too still'], ['unison', 'all heads at once (line)'], ['knock', 'the knock at the west gate (story beat)'], ['backwards', 'caught in the lie: backs away'], ['empty', 'the empty costume'], ['turn', 'THE TURN: costume off, unfold'], ['faces', 'faces: a few large / many small'], ['jaw', 'parent: v1 the jaw splits / v2 the long breath (rare)']],
+  view: [[-12.9, 2.3, 1.4], [-16.3, 1.0, 5.2]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'someone at the low wall' },
+  build(root) {
+    const kind = root.userData.appearance?.variant?.kind || 'ghost';
+    if (kind === 'all') return nbLineup(root);
+    if (kind === 'parent' || kind === 'parent2') { const Pa = npBody(root, kind === 'parent2' ? 2 : 1), N = nbMake(root, 'pumpkin', { seed: 11 }); root.userData.np = Pa; root.userData.nb = N;
+      root.userData.view = [[-4.6, 2.1, -1.6], [-7.6, 2.6, 8.6]]; return npVisit(root, Pa, N); }
+    const sib = { tallghost: ['ghost', .35, {}], tallmask: ['oldmask', .35, { shin: nbTex(NB_SKIN, 'fur', .003), fore: nbTex(NB_SKIN, 'fur', .003) }] }[kind];
+    const N = sib ? nbMake(root, sib[0], { fold: sib[1], mats: sib[2], perch: .03, seed: 5, scale: 1.35 }) : nbMake(root, NB_COSTUMES[kind] ? kind : 'ghost', { seed: 3 });
+    root.userData.nb = N;   // (for testing: its body, twin and costume)
+    return nbVisit(root, N, kind);
+  },
+};
+
+// ------------------------------------------------------------------ THE CELESTIAL REAPER (mockup: keeper's idea 12-03, look picked 12-07)
+// A broad, heavy, hooded shape about three metres tall that glides over the plain at night and pays Rooken no mind.
+// Where its face should be there is no face, and low on its robe there is no cloth: there is a WINDOW onto deep space
+// (rpSpace: stars at three depths that shift as you move, one layer as far as the sky, a faint nebula), and its hem comes
+// apart into motes that rise. Its sleeves are empty (space inside) and hold a scythe whose blade IS the moon: the sky's moon
+// is gone while it is here. It casts no shadow. rpSpace is the shared star material for the Between and the Little Star.
+const RP_GLSL = `
+uniform float uTime, uCut, uHW, uBaseY;
+uniform vec3 uNebA, uNebB, uSeam;   // (the colours of the space inside it: they drift slowly, see PAL)
+float rpH(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+vec3 rpH3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+float rpN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(rpH(i), rpH(i + vec3(1., 0., 0.)), f.x), mix(rpH(i + vec3(0., 1., 0.)), rpH(i + vec3(1., 1., 0.)), f.x), f.y),
+             mix(mix(rpH(i + vec3(0., 0., 1.)), rpH(i + vec3(1., 0., 1.)), f.x), mix(rpH(i + vec3(0., 1., 1.)), rpH(i + vec3(1., 1., 1.)), f.x), f.y), f.z); }
+float rpF(vec3 p) { float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * rpN(p); p *= 2.03; a *= .5; } return s; }
+// one layer of stars: a star in some of the cells of a grid; never smaller than about a pixel (fwidth), so they don't shimmer
+float rpStars(vec3 q, float dens) {
+  vec3 c = floor(q), r = rpH3(c);
+  float d = length(q - (c + .15 + .7 * r)), rad = max(.07, length(fwidth(q)) * .9);
+  float on = step(1. - dens, rpH(c + 7.13)), tw = .7 + .3 * sin(uTime * (.5 + 2. * r.x) + r.y * 40.);
+  return on * (1. - smoothstep(rad * .15, rad, d)) * clamp(.1 / rad, .65, 1.) * tw * (.35 + .65 * r.z * r.z);
+}
+// what you see through it: wp the point on its surface, vd the way you are looking. The near layers sit a little way
+// behind the surface (they slide as you move: depth), the last is as far as the sky; all drift slowly upward
+vec3 rpSpace(vec3 wp, vec3 vd) {
+  vec3 col = vec3(.004, .006, .018), q = wp + vd * 2.5 + vec3(0., uTime * .01, 0.);
+  float n = rpF(q * .5), n2 = rpF(q * 1.2 + 9.);
+  col += uNebA * smoothstep(.42, .8, n) + uNebB * smoothstep(.5, .85, n2) * smoothstep(.4, .7, n);
+  col += mix(vec3(.75, .82, 1.), normalize(uNebA + .001) * 1.1, .3) * rpStars((wp + vd * .3 + vec3(0., uTime * .025, 0.)) * 12., .62) * 2.4;
+  col += vec3(1., .9, .78) * rpStars((wp + vd * 1.3 + vec3(0., uTime * .014, uTime * .005)) * 7.5, .55) * 1.8;
+  col += vec3(.85, .9, 1.) * rpStars(vd * 240., .45) * 1.2;
+  return col;
+}
+// coming and going: a part shows where this field is above uCut (noise, or height when uHW is 1), with a cold seam of light
+float rpField(vec3 wp) { return mix(rpN(wp * 2.6), clamp((wp.y - uBaseY) / 4.2, 0., 1.), uHW); }
+`;
+const RP_CUT = `if (uCut > 0.) { float rf = rpField(vWP); if (rf < uCut) discard; gl_FragColor.rgb += uSeam * (1. - smoothstep(0., .07, rf - uCut)) * 1.6; }`;
+const RU = { uTime: { value: 0 }, uCut: { value: 0 }, uHW: { value: .35 }, uBaseY: { value: 0 }, uLean: { value: null }, uNebA: { value: null }, uNebB: { value: null }, uSeam: { value: null },
+             uGround: { value: 0 }, uSlope: { value: null }, uC: { value: null }, uSwing: { value: 0 } };   // shared by all its parts
+// its cloth: lit like cloth, but it can sway (o.sway: its height), come apart at the hem (o.hem: [from, ragged]), have a hole
+// (o.hole: [rx, ry, y], the hood's opening) and turn to window low down (o.window: [all space below, all cloth above])
+function rpCloth(color, o = {}) {
+  const m = new T.MeshStandardMaterial({ color, roughness: 1, metalness: 0, side: o.side ?? T.FrontSide, flatShading: true });   // (faceted, like the rest of the world)
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, RU);
+    sh.vertexShader = 'varying vec3 vWP, vLP;\nuniform float uTime, uGround, uSwing; uniform vec2 uLean, uSlope, uC;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      ${o.sway ? `{ float hg = clamp(1. - position.y / ${o.sway.toFixed(2)}, 0., 1.), an = atan(position.z, position.x);
+        transformed.xz *= 1. + .035 * sin(uTime * .45 + an * 3.) * hg; transformed.xz += uLean * hg * hg; transformed.y += .035 * sin(uTime * .6 + an * 5.) * hg * hg;
+        float sw = uSwing * hg * hg, cs = cos(sw), sn = sin(sw); transformed.xz = mat2(cs, -sn, sn, cs) * transformed.xz; }` : ''}
+      ${o.ground ? `{ vec4 w = modelMatrix * vec4(transformed, 1.); float gY = uGround + dot(uSlope, w.xz - uC) + .012;   // (cloth that would go into the ground lies on it, and spreads out a little)
+        if (w.y < gY) { float ex = gY - w.y; w.y = gY; w.xz += normalize(w.xz - uC + 1e-4) * ex * .6; transformed = (inverse(modelMatrix) * w).xyz; } }` : ''}
+      vLP = position; vWP = (modelMatrix * vec4(transformed, 1.)).xyz;`);
+    sh.fragmentShader = 'varying vec3 vWP, vLP;\n' + RP_GLSL + sh.fragmentShader.replace(/}\s*$/, `
+      ${o.fray ? `if (vLP.z - ${o.fray.toFixed(3)} < .3 * rpN(vec3(vWP.xz * 3., uTime * .15))) discard;` : ''}
+      ${o.hem ? `if (vLP.y < ${o.hem[0].toFixed(3)} + ${o.hem[1].toFixed(3)} * rpN(vec3(vWP.xz * 2.2, uTime * .12))) discard;` : ''}
+      ${o.hole ? `if (vLP.z > 0. && length(vec2(vLP.x / ${o.hole[0].toFixed(3)}, (vLP.y - ${o.hole[2].toFixed(3)}) / ${o.hole[1].toFixed(3)})) < 1.) discard;` : ''}
+      ${o.window ? `{ float wv = 1. - smoothstep(${o.window[0].toFixed(3)}, ${o.window[1].toFixed(3)}, vLP.y + .55 * (rpF(vWP * 1.4 + vec3(0., -uTime * .06, 0.)) - .5));
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, rpSpace(vWP, normalize(vWP - cameraPosition)), wv); }` : ''}
+      ${RP_CUT}
+    }`);
+  };
+  m.customProgramCacheKey = () => 'rp' + JSON.stringify(o);
+  return m;
+}
+// pure window: its face, the mouths of its sleeves (no light, no mist: a hole in the night)
+const rpWin = (side = T.FrontSide) => new T.ShaderMaterial({ uniforms: RU, side, fog: false,
+  vertexShader: 'varying vec3 vWP; void main() { vec4 w = modelMatrix * vec4(position, 1.); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: RP_GLSL + 'varying vec3 vWP; void main() { gl_FragColor = vec4(rpSpace(vWP, normalize(vWP - cameraPosition)), 1.); ' + RP_CUT + ' }' });
+// the moon, for the blade: a grey disc of seas and craters
+let rpMoonTex = null;
+const rpMoon = () => rpMoonTex ??= canvasTex(256, 256, (c, w) => {
+  const g = c.createRadialGradient(w * .45, w * .45, w * .05, w / 2, w / 2, w * .5); g.addColorStop(0, '#d8d4c6'); g.addColorStop(1, '#a9a596');
+  c.fillStyle = g; c.fillRect(0, 0, w, w);
+  for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(92,90,84,${.25 + nz(i) * .3})`; c.beginPath(); c.ellipse(w * (.2 + nz(i + 3) * .6), w * (.2 + nz(i + 7) * .6), w * (.05 + nz(i + 11) * .12), w * (.04 + nz(i + 13) * .09), nz(i + 17) * 3, 0, 6.3); c.fill(); }   // the seas
+  for (let i = 0; i < 46; i++) { const x = w * nz(i + 40), y = w * nz(i + 90), r = w * (.006 + nz(i + 140) ** 3 * .05);   // craters: a shadowed floor, a bright rim
+    c.fillStyle = 'rgba(70,68,64,.35)'; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); c.strokeStyle = 'rgba(240,238,228,.45)'; c.lineWidth = Math.max(1, r * .25); c.beginPath(); c.arc(x - r * .1, y - r * .1, r, 0, 6.3); c.stroke(); }
+});
+// the blade: a crescent of the moon (no dark part), solid: a little thickness, a bevelled pale edge
+const rpCrescent = () => { const sh = new T.Shape(), aR = Math.atan2(-.354, .935), N = 48;
+  for (let i = 0; i <= N; i++) { const a = aR + (Math.PI - 2 * aR) * i / N; i ? sh.lineTo(Math.cos(a), Math.sin(a)) : sh.moveTo(Math.cos(a), Math.sin(a)); }   // the lit limb, horn to horn over the top
+  for (let i = 1; i < N; i++) { const b = Math.PI + .1 - (Math.PI + .2) * i / N; sh.lineTo(.94 * Math.cos(b), -.26 + .94 * Math.sin(b)); }   // the inner edge (the cutting edge)
+  return new T.ExtrudeGeometry(sh, { depth: .03, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 1 }).translate(0, 0, -.015); };
+const rpBladeMat = () => new T.ShaderMaterial({ uniforms: { ...RU, uMap: { value: rpMoon() }, uGlow: { value: 1 } }, transparent: true, fog: false,
+  vertexShader: 'varying vec2 vP; varying vec3 vN, vLN; void main() { vP = position.xy; vLN = normal; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform sampler2D uMap; uniform float uGlow; varying vec2 vP; varying vec3 vN, vLN;
+    void main() { if (uGlow < .01) discard;
+      vec3 tx = texture2D(uMap, vP * .5 + .5).rgb * 1.22 * vec3(1., .99, .94), edge = vec3(.93, .93, .9) * (.55 + .5 * pow(abs(normalize(vN).z), .5));
+      gl_FragColor = vec4(mix(edge, tx, smoothstep(.6, .95, abs(normalize(vLN).z))), uGlow); }` });
+// the tear: a slit in the air onto its own sky (a huge pale world low down, its limb lit, thick stars and a heavier nebula)
+// its fingers: the same space, with a faint cold edge so they read against the night
+const rpFingerMat = () => new T.ShaderMaterial({ uniforms: RU, fog: false,
+  vertexShader: 'varying vec3 vWP, vN; void main() { vec4 w = modelMatrix * vec4(position, 1.); vWP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: RP_GLSL + 'varying vec3 vWP, vN; void main() { vec3 vd = normalize(vWP - cameraPosition); float rim = pow(1. - abs(dot(normalize(vN), vd)), 4.); gl_FragColor = vec4(rpSpace(vWP * 2., vd) * 1.3 + mix(vec3(.6, .7, 1.), uSeam, .5) * rim * .3, 1.); ' + RP_CUT + ' }' });
+// the colours it drifts through, slowly (A the main nebula, B the second): indigo, violet, teal, dusty rose, amber dust, deep blue
+const RP_PAL = [[[.05, .04, .2], [.02, .05, .12]], [[.12, .04, .18], [.05, .02, .12]], [[.02, .1, .12], [.04, .08, .06]], [[.11, .035, .075], [.06, .03, .1]], [[.13, .08, .03], [.05, .03, .08]], [[.03, .06, .18], [.06, .03, .12]]];
+const rpTearMat = () => new T.ShaderMaterial({ uniforms: { ...RU, uTop: { value: 0 }, uBot: { value: 0 }, uW: { value: 0 }, uPd: { value: V(0, 0, 1) } }, side: T.DoubleSide, fog: false,
+  vertexShader: 'varying vec2 vP; varying vec3 vWP; void main() { vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: RP_GLSL + `uniform float uTop, uBot, uW; uniform vec3 uPd; varying vec2 vP; varying vec3 vWP;
+    void main() { float y = vP.y; if (uW <= 0. || y > uTop + .02 || y < uBot - .02) discard;
+      float mid = (uTop + uBot) * .5, hl = max(.001, (uTop - uBot) * .5), s = clamp((y - mid) / hl, -1., 1.);
+      float w = uW * pow(max(0., 1. - s * s), .7) * (1. + .5 * (rpN(vec3(y * 7., uTime * .25, 3.)) - .5)) + .01 * (1. - s * s);
+      float e = abs(vP.x + .06 * (rpN(vec3(y * 2.5, 1., uTime * .1)) - .5)) - w;
+      if (e > .02) discard;
+      vec3 vd = normalize(vWP - cameraPosition), col = rpSpace(vWP * 1.7, vd) * 1.5 + uNebA * 1.6 * smoothstep(.35, .8, rpF(vd * 3. + 4.));
+      vec3 u = normalize(cross(vec3(0., 1., 0.), uPd)), v = cross(uPd, u); vec2 pd = vec2(dot(vd, u), dot(vd, v)) / .42; float pr = dot(pd, pd);
+      if (dot(vd, uPd) > 0. && pr < 1.) { vec3 nm = vec3(pd, sqrt(1. - pr)); float di = max(0., dot(nm, normalize(vec3(-.7, .55, .45))));
+        vec3 pl = mix(vec3(.5, .52, .58), vec3(.78, .74, .7), rpN(vec3(pd.y * 9. + pd.x * 1.5, pd.x * 2., 5.))) * (.025 + di * 1.1);
+        col = pl + vec3(.3, .45, .95) * pow(1. - nm.z, 3.) * .9; }
+      col = mix(col, mix(vec3(.85, .88, 1.), uSeam, .4) * 1.3, smoothstep(-.012, 0., e) * (.55 + .45 * rpN(vec3(vP.y * 9., uTime * .4, 2.))));
+      if (e > 0.) col = vec3(.75, .8, 1.) * (1. - e / .02) * .8;
+      gl_FragColor = vec4(col, 1.); }` });
+
+function celestialReaper(root) {
+  RU.uLean.value = new T.Vector2(); RU.uCut.value = 0; RU.uHW.value = .35; RU.uSlope.value = new T.Vector2(); RU.uC.value = new T.Vector2();
+  RU.uNebA.value = new T.Vector3(); RU.uNebB.value = new T.Vector3(); RU.uSeam.value = new T.Vector3();
+  const PATH = [[-1.5, 20.5], [6.5, 16], [13.5, 12.5]], HARE = [4.6, 19.2], SPEED = .4, HOVER = .05;
+    const hoodM = rpCloth('#0e0e1c', { side: T.DoubleSide, hole: [.2, .25, -.03] }), sleeveM = rpCloth('#0e0e1b', { side: T.DoubleSide }), win = rpWin(), winB = rpWin(T.BackSide), winD = rpWin(T.DoubleSide);
+  const ironM = rpCloth('#1b1a22'); ironM.roughness = .45; ironM.metalness = .55;
+  const body = G(root);
+  const mesh = (geo, m, parent, pos = [0, 0, 0]) => { const o = new T.Mesh(geo, m); o.position.set(...pos); o.castShadow = o.receiveShadow = false; parent.add(o); return o; };   // (it casts no shadow)
+  // the mantle: a heavy bell, deep folds that grow toward the hem, a little flattened front to back
+  const MP = [[.62, -.15], [.6, .2], [.57, .8], [.52, 1.5], [.47, 2.1], [.43, 2.6], [.39, 2.95], [.31, 3.18], [.2, 3.33], [.12, 3.4]], CP = [[.42, 0], [.4, .15], [.36, .38], [.3, .58], [.23, .72], [.15, .81], [.1, .85]], CAPE_Y = 2.58;
+  const bell = (prof, folds, deep, foldK, train = 0) => { const g = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 72, Math.PI), pa = g.attributes.position;
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), a = Math.atan2(z, x), f = 1 + foldK * Math.sin(a * folds + Math.sin(a * 4) * .8) * smooth(deep, 0, y);
+      let X = x * f, Y = y, Z = z * f * .84; const bk = Math.max(0, -z / Math.max(1e-4, Math.hypot(x, z))), tl = y < 1.4 ? (1 - y / 1.4) ** 2 : 0;
+      if (train) { Z -= train * bk ** 1.5 * tl; Y -= .12 * bk * tl; }   // (the back runs out into a train along the ground)
+      pa.setXYZ(i, X, Y, Z); }
+    g.computeVertexNormals(); return g; };
+  const mg = bell(MP, 9, 3.1, .055, 1.0); mg.computeBoundingBox(); const ZMIN = mg.boundingBox.min.z;
+  const cloth = rpCloth('#0c0c17', { sway: 3.4, ground: 1, fray: ZMIN, window: [1.8, 2.7] }), cape = rpCloth('#0e0e1b', { sway: .85, hem: [0, .07] });
+  const mantle = mesh(mg, cloth, body), capelet = mesh(bell(CP, 7, .85, .04), cape, body, [0, CAPE_Y, 0]);
+  const lerpProf = (prof, y) => { if (y <= prof[0][1]) return prof[0][0]; for (let i = 1; i < prof.length; i++) if (y <= prof[i][1]) { const [r0, y0] = prof[i - 1], [r1, y1] = prof[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return 0; };
+  const mR = y => Math.max(lerpProf(MP, y), y >= CAPE_Y ? lerpProf(CP, y - CAPE_Y) : 0) * 1.06;
+  const pushOut = (c, r) => { const R = mR(c.y) + r, e = Math.hypot(c.x / R, c.z / (R * .84)); if (e < 1 && e > 1e-4) { c.x /= e; c.z /= e; } };   // (a sleeve never goes into the body)
+  // the hood: deep, bowed forward, a soft peak behind; inside it nothing but space
+  const neck = G(body, [0, 3.27, .03]), hoodG = G(neck, [0, .22, .07], [.34, 0, 0]); hoodG.scale.set(.8, 1.25, 1.25);
+  const hg = new T.SphereGeometry(.34, 40, 28), hp = hg.attributes.position;
+  for (let i = 0; i < hp.count; i++) { const y = hp.getY(i), z = hp.getZ(i); if (y > 0 && z < 0) hp.setY(i, y + .16 * (y / .34) ** 2 * (-z / .34)); if (y > 0 && z > 0) hp.setZ(i, z + .07 * (y / .34) * (z / .34)); }   // (a peak behind; the top edge overhangs the face)
+  hg.computeVertexNormals(); mesh(hg, hoodM, hoodG);
+  const rim = mesh(new T.TorusGeometry(1, .14, 8, 40), hoodM, hoodG, [0, -.03, .25]); rim.scale.set(.2, .25, .2); rim.rotation.x = .2;
+  mesh(new T.SphereGeometry(.27, 28, 18), winB, hoodG, [0, -.03, -.02]);   // the face: the far inside of it, a long way back
+  // the scythe: a dark snath with an iron collar; the blade is the moon (heel at the top of the snath, hanging forward like a hook)
+  const L = 4, GR = 2.2, GL = 1.4, scythe = G(root), blade = G(scythe, [0, L, 0], [.87, 0, 0]);
+  mesh(new T.CylinderGeometry(.028, .036, L, 8).translate(0, L / 2, 0), ironM, scythe);
+  mesh(new T.CylinderGeometry(.045, .045, .12, 8), ironM, scythe, [0, L - .04, 0]);
+  const bladeM = rpBladeMat(), disc = mesh(rpCrescent(), bladeM, blade, [0, .354, .935]); disc.rotation.y = Math.PI / 2;
+  const moonLight = new T.PointLight('#dde4f4', 0, 11, 2); moonLight.castShadow = false; root.add(moonLight);
+  const TIP = V(0, L - 1.43, 1.2);   // (the far horn, in the scythe's own frame)
+  // the sleeves: long, sagging, pulled out round the body; space inside, and fingers of it reaching out
+  const SH = { [-1]: V(-.34, 3.0, .04), [1]: V(.34, 3.0, .04) };
+  const sleeve = (out) => {
+    const NR = 12, NS = 14, pos = new Float32Array(NR * (NS + 1) * 3), idx = [];
+    for (let i = 0; i < NR - 1; i++) for (let j = 0; j < NS; j++) { const a = i * (NS + 1) + j, b = a + NS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const m = mesh(geo, sleeveM, body); m.frustumCulled = false;
+    const w = mesh(new T.CircleGeometry(1, 20), winD, body);
+    const S = SH[out], F = { r: 0 }, C = V(), CS = V(), MC = V(), c = V(), tn = V(), sd = V(), nr = V(), up = V(0, 1, 0), q = V();
+    return M => {
+      C.copy(S).add(M).multiplyScalar(.5); C.y -= .32; C.x += out * .12; CS.subVectors(C, S); MC.subVectors(M, C); let r = 0;
+      for (let i = 0; i < NR; i++) { const u = i / (NR - 1), iu = 1 - u;
+        c.copy(S).multiplyScalar(iu * iu).addScaledVector(C, 2 * iu * u).addScaledVector(M, u * u);
+        tn.copy(CS).multiplyScalar(2 * iu).addScaledVector(MC, 2 * u).normalize();
+        r = .14 + .1 * u + .05 * smooth(.65, 1, u);
+        if (i > 0 && i < NR - 1) pushOut(c, r * .8);
+        sd.crossVectors(tn, up); if (sd.lengthSq() < 1e-4) sd.set(1, 0, 0); sd.normalize(); nr.crossVectors(sd, tn);
+        for (let j = 0; j <= NS; j++) { const a = j / NS * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+          q.copy(c).addScaledVector(sd, ca * r).addScaledVector(nr, sa * r).addScaledVector(tn, .14 * smooth(.6, 1, u) * Math.max(0, -sa));   // (the lower lip hangs longer)
+          pos[(i * (NS + 1) + j) * 3] = q.x; pos[(i * (NS + 1) + j) * 3 + 1] = q.y; pos[(i * (NS + 1) + j) * 3 + 2] = q.z; } }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+      w.position.copy(c).addScaledVector(tn, -.04); w.scale.setScalar(r * .96); w.quaternion.setFromUnitVectors(V(0, 0, 1), tn);
+      Object.assign(F, { c, tn, sd, nr, r }); return F;
+    };
+  };
+  const sleeves = { [-1]: sleeve(-1), [1]: sleeve(1) };
+  // the fingers: five to a sleeve (one a thumb), too long, too thin, a joint too many; made of space. Holding, they reach
+  // out of the void, bow at a knuckle and wind round the snath (now and then one loosens, slowly, and closes again);
+  // let go, they hang out of the sleeve, curling a little
+  const FA = [-.5, .35, 1.1, 1.85, 3.7], FH = [-.1, -.05, 0, .05, -.02], FG = new T.CylinderGeometry(.6, 1, 1, 6).translate(0, .5, 0), fingerM = rpFingerMat();
+  const HANDS = { [-1]: FA.map(() => Array.from({ length: 5 }, () => mesh(FG, fingerM, body))), [1]: FA.map(() => Array.from({ length: 5 }, () => mesh(FG, fingerM, body))) };
+  const fp6 = Array.from({ length: 6 }, () => V()), rp6 = Array.from({ length: 6 }, () => V()), e1 = V(), e2 = V(), dn = V(0, -1, 0), Y1 = V(0, 1, 0);
+  const fingers = (sx, F, g, ax, hand, rt) => FA.forEach((a, i) => {
+    const thumb = i === 4, root = F.c.clone().addScaledVector(F.sd, Math.cos(a) * F.r * .75).addScaledVector(F.nr, Math.sin(a) * F.r * .75);
+    const loose = pulse(rt + i * 1.7 + (sx > 0 ? 0 : 5), 13, 3) * .6, R = .055 + .045 * loose, c0 = g.clone().addScaledVector(ax, FH[i]);
+    e1.copy(root).sub(c0); e1.addScaledVector(ax, -e1.dot(ax)).normalize(); e2.crossVectors(ax, e1).multiplyScalar(thumb ? -1 : 1);
+    const ring = th => c0.clone().addScaledVector(e1, Math.cos(th) * R).addScaledVector(e2, Math.sin(th) * R);
+    fp6[0].copy(root); fp6[2].copy(ring(0)); fp6[1].copy(root).add(fp6[2]).multiplyScalar(.5).addScaledVector(e1, .07 + .04 * loose).addScaledVector(ax, .03);
+    fp6[3].copy(ring(1.75)); fp6[4].copy(ring(3.3)); fp6[5].copy(ring(4.7 - loose * 1.5));
+    const inw = F.c.clone().sub(root).normalize();
+    for (let k = 0; k < 6; k++) rp6[k].copy(root).addScaledVector(dn, .075 * k).addScaledVector(inw, .012 * k * k).addScaledVector(F.sd, Math.sin(rt * .6 + i + k * .5) * .008 * k);
+    const segs = HANDS[sx][i], r0 = thumb ? .028 : .024;
+    for (let k = 0; k < 5; k++) { const A0 = rp6[k].clone().lerp(fp6[k], hand), d = rp6[k + 1].clone().lerp(fp6[k + 1], hand).sub(A0), len = d.length() || 1e-3, m = segs[k], rk = r0 * (1 - k * .13);
+      m.position.copy(A0); m.quaternion.setFromUnitVectors(Y1, d.divideScalar(len)); m.scale.set(rk, len + rk * .5, rk); }
+  });
+  // motes: its hem coming apart, its coming and its going (one pool, one draw)
+  const NM = 900, mp = new Float32Array(NM * 3), mc = new Float32Array(NM * 3), MO = Array.from({ length: NM }, () => ({ on: false }));
+  const mgeo = new T.BufferGeometry(); mgeo.setAttribute('position', new T.BufferAttribute(mp, 3)); mgeo.setAttribute('color', new T.BufferAttribute(mc, 3));
+  const motes = new T.Points(mgeo, new T.PointsMaterial({ size: .06, map: canvasTex(32, 32, (c, w) => { const g = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, '#fff'); g.addColorStop(.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); }),
+    vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+  motes.frustumCulled = false; root.add(motes);
+  let mNext = 0;
+  const mote = o => { for (let k = 0; k < NM; k++) { const i = (mNext + k) % NM; if (!MO[i].on) { mNext = i + 1; return Object.assign(MO[i], { on: true, age: 0, del: 0, b: 1, ...o }); } } return null; };
+  // points on it, in its own frame (for the stars that make it, and the stars it goes back to)
+  body.updateMatrixWorld(true);
+  const SAMP = [];
+  for (const [m, every] of [[mantle, 5], [capelet, 4]]) { const pa = m.geometry.attributes.position; for (let i = 0; i < pa.count; i += every) { const p = V(pa.getX(i), pa.getY(i), pa.getZ(i)).add(m.position); if (p.y > .3) SAMP.push(p); } }
+  for (let i = 0; i < hp.count; i += 6) SAMP.push(hoodG.localToWorld(V(hp.getX(i), hp.getY(i), hp.getZ(i))).sub(body.position));
+  SAMP.sort((a, b) => a.y - b.y);
+  // the hare it marks, and a few fireflies by the lake (things that stop when the world does)
+  let hare = null;
+  const hareTick = haresNew(root, { at: [HARE], scared: () => false, out: hs => { hare = hs[0]; } });
+  const NF = 26, fp = new Float32Array(NF * 3), FF = Array.from({ length: NF }, (_, i) => ({ x: 9 + nz(i) * 8, y: .35 + nz(i + 50) * 1.1, z: 12 + nz(i + 99) * 10, ph: nz(i + 7) * 30 }));
+  const fgeo = new T.BufferGeometry(); fgeo.setAttribute('position', new T.BufferAttribute(fp, 3));
+  const ffMat = new T.PointsMaterial({ color: '#ffd98a', size: .07, map: motes.material.map, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+  const flies = new T.Points(fgeo, ffMat); flies.frustumCulled = false; root.add(flies);
+  const markPts =new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, .045, .036, -.013, .05, .02, .014, .053, .022], 3)),
+    new T.PointsMaterial({ color: '#dfe8ff', size: .03, map: motes.material.map, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+  markPts.visible = false;
+  const flash = new T.Sprite(new T.SpriteMaterial({ map: motes.material.map, color: '#dfe8ff', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); flash.visible = false; root.add(flash);
+  // the tear
+  const tear = mesh(new T.PlaneGeometry(1.8, 3.8, 1, 1), rpTearMat(), root); tear.visible = false;
+  const tearLight = new T.PointLight('#cbc4ff', 0, 9, 2); root.add(tearLight);
+  // ---------------------------------------------------------------- how it moves
+  const segL = PATH.slice(1).map((p, i) => Math.hypot(p[0] - PATH[i][0], p[1] - PATH[i][1])), total = segL.reduce((a, b) => a + b, 0);
+  const along = s => { for (let i = 0; i < segL.length; i++) { if (s <= segL[i] || i === segL.length - 1) { const k = Math.min(1, s / segL[i]); return [PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * k, PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * k]; } s -= segL[i]; } };
+  const st = { mode: 'patrol', m0: 0, rt: 0, s: total * .35, dir: 1, x: 0, z: 0, yaw: 0, nextStop: 6, stopUntil: 0, queue: null, look: [0, 0], lookAt: [0, 0], lookNext: 3,
+               lean: new T.Vector2(), leanV: new T.Vector2(), px: 0, pz: 0, pyaw: 0, swing: 0, swV: 0, hue0: Math.random() * 240, hand: 1, world: null, pose: null, from: null, to: null, k0: 0, kd: 1, hold: false, marked: false };
+  [st.x, st.z] = along(st.s); st.px = st.x; st.pz = st.z; st.yaw = st.pyaw = Math.atan2(PATH[2][0] - PATH[1][0], PATH[2][1] - PATH[1][1]);
+  const turnTo = (want, dt, rate = .5) => { let d = Math.atan2(Math.sin(want - st.yaw), Math.cos(want - st.yaw)); st.yaw += Math.sign(d) * Math.min(Math.abs(d), rate * dt); return Math.abs(d); };   // (an even turn that stops dead)
+  const glideTo = (x, z, dt) => { const dx = x - st.x, dz = z - st.z, d = Math.hypot(dx, dz); if (d < .02) return true;
+    if (turnTo(Math.atan2(dx, dz), dt) > .5) return false; const step = Math.min(d, SPEED * dt); st.x += dx / d * step; st.z += dz / d * step; return false; };
+  // the scythe's poses, in its own frame: where the butt of the snath is, and which way it all turns
+  const qUp = (dir, fwd) => { const q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir.clone().normalize()), z = V(0, 0, 1).applyQuaternion(q), d = dir.clone().normalize();
+    const w = fwd.clone().addScaledVector(d, -fwd.dot(d)).normalize(), ang = Math.atan2(V().crossVectors(z, w).dot(d), z.dot(w)); return new T.Quaternion().setFromAxisAngle(d, ang).multiply(q); };
+  const line = (butt, top, fwd = V(0, 0, 1)) => ({ p: V(...butt), q: qUp(V(...top).sub(V(...butt)), fwd) });
+  const CARRY = line([.42, .25, .8], [.55, 4.15, .45], V(.6, 0, 1));   // (the blade turned a little out, so the moon reads from the front too)
+  const LIFT = { p: CARRY.p.clone().add(V(0, .35, 0)), q: CARRY.q.clone() };
+  const solveTip = (H, G0, gy0 = GR) => {   // the blade's far horn at H (its own frame), the hand near G0: the snath kept as upright as it will go
+    const v = TIP.clone().sub(V(0, gy0, 0)), dir = H.clone().sub(G0).normalize(), Gp = H.clone().addScaledVector(dir, -v.length()), q0 = new T.Quaternion().setFromUnitVectors(v.clone().normalize(), dir);
+    let best = null, by = -99; for (let i = 0; i < 48; i++) { const q = new T.Quaternion().setFromAxisAngle(dir, i / 48 * Math.PI * 2).multiply(q0), ax = V(0, 1, 0).applyQuaternion(q), bt = Gp.clone().addScaledVector(ax, -gy0);
+      let y = ax.y - Math.abs(V(0, 0, 1).applyQuaternion(q).x) * .3;
+      for (let k = 0; k <= 12; k++) { const p = bt.clone().addScaledVector(ax, k * L / 12); if (p.y > 0 && p.y < 3.4) { const R = mR(p.y) + .06, e = Math.hypot(p.x / R, p.z / (R * .84)); if (e < 1) y -= 6 * (1 - e) + 1; } }   // (never through its own robe)
+      if (y > by) { by = y; best = q; } }
+    return { p: Gp.clone().sub(V(0, gy0, 0).applyQuaternion(best)), q: best }; };
+  st.pose = { p: CARRY.p.clone(), q: CARRY.q.clone() };
+  const poseTo = (to, dur) => { st.from = { p: st.pose.p.clone(), q: st.pose.q.clone() }; st.to = to; st.k0 = st.rt; st.kd = dur; };
+  const ease = k => k * k * (3 - 2 * k);
+  const bodyQ = new T.Quaternion(), tmpQ = new T.Quaternion();
+  const toWorld = p => p.clone().applyQuaternion(bodyQ).add(body.position);
+  const toLocal = p => p.clone().sub(body.position).applyQuaternion(bodyQ.clone().invert());
+  const go = (mode) => { st.mode = mode; st.m0 = st.rt; st.phase = 0; };
+  let tearAt = null;
+  const start = name => {
+    if (st.mode === 'gone' && name !== 'arrive') { st.queue = name; name = 'arrive'; }
+    if (name === 'arrive') { if (st.mode !== 'gone') { RU.uCut.value = 1; bladeM.uniforms.uGlow.value = 0; moonLight.intensity = 0; } go('arrive'); A.takeMoon?.(false);
+      const t0 = 0; for (const s of SAMP) if (Math.random() < .5) { const w = toWorld(s); mote({ kind: 'in', del: t0 + Math.random() * 2.2, dur: 2.2 + Math.random(), from: V(w.x + (Math.random() - .5) * 10, 13 + Math.random() * 6, w.z + (Math.random() - .5) * 10), to: w, side: (Math.random() - .5) * 3 }); }
+      return; }
+    if (st.mode !== 'patrol') { st.queue = name; return; }
+    if (name === 'leave') { go('leave'); RU.uHW.value = .85; st.spawned = 0; }
+    if (name === 'mark') { go('mark'); st.marked = false; }
+    if (name === 'stop') { go('stop'); poseTo(LIFT, 1.6); }
+    if (name === 'tear') { go('tear'); const f = V(Math.sin(st.yaw), 0, Math.cos(st.yaw)); tearAt = V(st.x, 0, st.z).addScaledVector(f, 1.9); tearAt.y = gy(tearAt.x, tearAt.z);
+      tear.position.set(tearAt.x, tearAt.y + 1.75, tearAt.z); const cam = A.camera.position; tear.rotation.set(0, Math.atan2(cam.x - tearAt.x, cam.z - tearAt.z), 0);
+      const vd = tear.position.clone().sub(cam).normalize(), side = V().crossVectors(vd, V(0, 1, 0)).normalize();
+      tear.material.uniforms.uPd.value.copy(vd).addScaledVector(V(0, 1, 0), -.32).addScaledVector(side, .18).normalize(); }
+  };
+  root.userData.trigger = name => start(name);
+  root.userData.reaper = st;   // (for testing)
+  // ---------------------------------------------------------------- its own time (goes on while the world is held)
+  const own = dt => {
+    st.rt += dt; const rt = st.rt, mk = rt - st.m0; RU.uTime.value = rt;
+    let moving = false, hand = st.hand, lookYaw = 0, lookPitch = 0, scy = null;
+    if (st.mode === 'patrol') {
+      if (st.queue) { const q = st.queue; st.queue = null; start(q); }
+      else if (rt < st.stopUntil) {}
+      else if (rt > st.nextStop) { st.stopUntil = rt + 3 + Math.random() * 2.5; st.nextStop = st.stopUntil + 9 + Math.random() * 6; }
+      else { const ns = st.s + st.dir * SPEED * dt, [tx, tz] = along(Math.max(0, Math.min(total, ns)));
+        if (turnTo(Math.atan2(tx - st.x, tz - st.z), dt) < .05) { st.s = Math.max(0, Math.min(total, ns)); [st.x, st.z] = along(st.s); moving = true; }
+        if (st.s <= 0 || st.s >= total) { st.dir *= -1; st.stopUntil = rt + 3; } }
+      if (rt > st.lookNext) { const r = Math.random(); st.lookAt = r < .35 ? [0, 0] : r < .6 ? [0, -.3] : r < .8 ? [.45, 0] : [-.4, .08]; st.lookNext = rt + 5 + Math.random() * 5; }   // ahead, up at the sky, to one side
+      [lookYaw, lookPitch] = st.lookAt;
+    }
+    if (st.mode === 'arrive') {
+      RU.uHW.value = .3; RU.uCut.value = 1 - smooth(2.8, 6.2, mk); bladeM.uniforms.uGlow.value = smooth(5.6, 7, mk); moonLight.intensity = 2.5 * smooth(5.6, 7, mk);
+      if (mk > 5.6 && !st.took) { st.took = true; A.takeMoon?.(true); }   // the sky's moon goes out as the blade lights
+      scythe.visible = true; body.visible = true; blade.position.set(0, L, 0); blade.scale.setScalar(1);
+      if (mk > 7.2) { st.took = false; RU.uCut.value = 0; go('patrol'); }
+    }
+    if (st.mode === 'leave') {
+      RU.uCut.value = smooth(.5, 4.5, mk) * 1.02;
+      for (; st.spawned < SAMP.length * smooth(.5, 4.5, mk); st.spawned += 2) { const w = toWorld(SAMP[st.spawned]); mote({ kind: 'up', from: w, dur: 3 + Math.random() * 2, rise: 9 + Math.random() * 6, side: (Math.random() - .5) * 2 }); }
+      if (mk > 4.2) { const k = ease(smooth(4.6, 8.6, mk)), from = toWorld(V(0, L, 0)), to = A.moonAt ?? V(-14, 26, -30);   // the blade goes back to the sky, and is the moon again
+        blade.position.copy(scythe.worldToLocal(from.clone().lerp(to, k))); blade.scale.setScalar(1 - k * .5); bladeM.uniforms.uGlow.value = 1 - smooth(8, 8.6, mk); moonLight.intensity = 2.5 * (1 - k); }
+      if (mk > 8.6) { A.takeMoon?.(false); body.visible = false; scythe.visible = false; go('gone'); }
+    }
+    if (st.mode === 'gone' && mk > 5) { st.s = Math.random() * total; [st.x, st.z] = along(st.s); start('arrive'); }   // (the mockup: it comes back by itself)
+    if (st.mode === 'mark') {
+      const hx = hare.c.x, hz = hare.c.z, d = Math.hypot(st.x - hx, st.z - hz);
+      if (d < 8) { hare.hold = 'sit'; const want = Math.atan2(st.x - hx, st.z - hz); let e = Math.atan2(Math.sin(want - hare.c.yaw), Math.cos(want - hare.c.yaw)); hare.c.yaw += e * Math.min(1, dt * 1.5); hare.look = 0; }
+      if (st.phase === 0) { st.ap ??= [hx + (st.x - hx) / d * 2.5, hz + (st.z - hz) / d * 2.5]; moving = true; if (glideTo(st.ap[0], st.ap[1], dt)) { st.phase = 1; st.p0 = rt; st.ap = null; } }
+      else if (st.phase === 1) { lookPitch = .35; if (turnTo(Math.atan2(hx - st.x, hz - st.z), dt) < .02 && rt - st.p0 > 1.5) { st.phase = 2; st.p0 = rt;
+        const H = toLocal(hare.f.head.getWorldPosition(V()).add(V(0, .05, 0))); st.H = H; poseTo(solveTip(H, V(.4, 2.4, .75)), 3.2); } }
+      else if (st.phase === 2) { lookPitch = .45; if (rt - st.p0 > 3.2 && !st.marked) { st.marked = true; hare.f.head.add(markPts); markPts.visible = true; flash.visible = true; st.flash = rt; }
+        if (rt - st.p0 > 4.8) { st.phase = 3; st.p0 = rt; poseTo(CARRY, 2.6); } }
+      else if (st.phase === 3) { lookPitch = .3 * (1 - smooth(0, 2.6, rt - st.p0)); if (rt - st.p0 > 2.6) { setTimeout(() => { hare.hold = null; hare.look = null; }, 4000); go('patrol'); st.stopUntil = rt + 2; } }
+    }
+    if (st.mode === 'stop') {
+      const plant = line([.95, -HOVER, .45], [.95, 4, .45]);   // (out past the hem: it glides by it)
+      if (mk > 1.6 && st.phase === 0) { st.phase = 1; poseTo(plant, .8); }
+      if (mk > 2.4 && st.phase === 1) { st.phase = 2; st.world = { p: scythe.position.clone(), q: scythe.quaternion.clone() }; st.home = [st.x, st.z];   // the butt of the snath meets the ground: the world holds
+        for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283; mote({ kind: 'ring', from: st.world.p.clone().add(V(0, .03, 0)), vel: V(Math.cos(a) * 1.6, .05, Math.sin(a) * 1.6), dur: 1.4 }); }
+        st.hold = true; A.hold?.start(own); }
+      if (st.phase >= 2) {
+        hand = 1 - smooth(2.4, 3.4, mk) + smooth(11.4, 12.6, mk);
+        const f = V(Math.sin(st.yaw), 0, Math.cos(st.yaw));
+        if (mk > 3.4 && mk < 6.4) { const k = ease(smooth(3.4, 6.4, mk)); st.x = st.home[0] + f.x * 1.8 * k; st.z = st.home[1] + f.z * 1.8 * k; moving = true; }
+        if (mk > 4 && mk < 8.4) { lookYaw = -.5; lookPitch = -.12; }   // it looks at the fireflies, hanging in the air
+        if (mk > 8.4 && mk < 11.4) { const k = ease(smooth(8.4, 11.4, mk)); st.x = st.home[0] + f.x * 1.8 * (1 - k); st.z = st.home[1] + f.z * 1.8 * (1 - k); moving = true; }
+        if (mk > 12.6 && st.phase === 2) { st.phase = 3; st.world = null; st.pose = { p: plant.p.clone(), q: plant.q.clone() }; poseTo(LIFT, 1); }
+        if (mk > 13 && st.hold) { st.hold = false; A.hold?.end(); }   // it lifts the scythe: the world goes on
+        if (mk > 13.6 && st.phase === 3) { st.phase = 4; poseTo(CARRY, 1.9); }
+        if (mk > 15.5) { st.hand = 1; go('patrol'); st.stopUntil = rt + 2; }
+      }
+    }
+    if (st.mode === 'tear') {
+      const tu = tear.material.uniforms, G0 = V(.5, 2.5, .85), H = y => toLocal(V(tearAt.x, tearAt.y + y, tearAt.z));
+      if (st.phase === 0 && mk > 1.5) { st.phase = 1; poseTo(solveTip(H(3.4), G0), 2); tear.visible = true; tu.uW.value = 0; }
+      if (st.phase === 1 && mk > 3.5) { st.phase = 2; }
+      if (st.phase === 2) { const k = ease(smooth(3.5, 5.3, mk)), y = 3.4 - 3.15 * k; st.pose = solveTip(H(y), G0); st.to = null;   // the stroke: the slit opens behind the blade's horn
+        tu.uTop.value = 3.4 - 1.75; tu.uBot.value = y - 1.75; tu.uW.value = .03; if (mk > 5.3) { st.phase = 3; poseTo(CARRY, 2.6); } }
+      if (st.phase >= 3) { const open = ease(smooth(5.3, 7.3, mk)), shut = ease(smooth(13.3, 15.8, mk)), mid = (3.4 + .25) / 2 - 1.75, hl = (3.4 - .25) / 2 * (1 - shut);
+        tu.uTop.value = mid + hl; tu.uBot.value = mid - hl; tu.uW.value = (.03 + .28 * open) * (1 - shut) * (1 + .06 * Math.sin(rt * 1.3)); lookPitch = .1;
+        tearLight.position.copy(tear.position).add(V(Math.sin(tear.rotation.y) * .4, 0, Math.cos(tear.rotation.y) * .4)); tearLight.intensity = 5 * open * (1 - shut);
+        if (mk > 15.8) { tear.visible = false; tearLight.intensity = 0; go('patrol'); st.stopUntil = rt + 2; } }
+    }
+    // the body: hovering, a slow breath; the heavy mantle swings behind when it moves, and swings on when it stops dead
+    body.position.set(st.x, gy(st.x, st.z) + HOVER + Math.sin(rt * .7) * .03, st.z); body.rotation.y = st.yaw; bodyQ.setFromEuler(body.rotation);
+    RU.uBaseY.value = body.position.y;
+    RU.uGround.value = gy(st.x, st.z); RU.uC.value.set(st.x, st.z); RU.uSlope.value.set(gy(st.x + .5, st.z) - gy(st.x - .5, st.z), gy(st.x, st.z + .5) - gy(st.x, st.z - .5));   // (the ground under it, for the cloth lying on it)
+    if (dt > 0) { const yr = Math.atan2(Math.sin(st.yaw - st.pyaw), Math.cos(st.yaw - st.pyaw)) / dt, W = 2, Z = .3;   // the train swings out on a turn, and on after it
+      st.swV += (W * W * (-yr * .55 - st.swing) - 2 * Z * W * st.swV) * dt; st.swing += st.swV * dt; } st.pyaw = st.yaw; RU.uSwing.value = st.swing;
+    { const h = (rt + st.hue0) / 40, i = Math.floor(h), k = ease(h - i), [a0, b0] = RP_PAL[i % 6], [a1, b1] = RP_PAL[(i + 1) % 6];   // its colours: one to the next every 40 s, easing
+      RU.uNebA.value.set(...a0.map((v, j) => v + (a1[j] - v) * k)); RU.uNebB.value.set(...b0.map((v, j) => v + (b1[j] - v) * k));
+      RU.uSeam.value.set(.55, .7, 1).lerp(RU.uNebA.value.clone().normalize().multiplyScalar(1.1), .35); }
+    if (dt > 0) { const vx = (st.x - st.px) / dt, vz = (st.z - st.pz) / dt, c = Math.cos(st.yaw), s = Math.sin(st.yaw);
+      const lx = vx * c - vz * s, lz = vx * s + vz * c, W = 2.4, Z = .3;   // (its velocity in its own frame)
+      st.leanV.x += (W * W * (-lx * .5 - st.lean.x) - 2 * Z * W * st.leanV.x) * dt; st.leanV.y += (W * W * (-lz * .5 - st.lean.y) - 2 * Z * W * st.leanV.y) * dt;
+      st.lean.addScaledVector(st.leanV, dt); }
+    st.px = st.x; st.pz = st.z; RU.uLean.value.set(st.lean.x, st.lean.y);
+    // the hood: turns slowly and evenly, and stops dead
+    const lr = .35 * dt; st.look[0] += Math.max(-lr, Math.min(lr, lookYaw - st.look[0])); st.look[1] += Math.max(-lr, Math.min(lr, lookPitch - st.look[1]));
+    neck.rotation.set(st.look[1], st.look[0], 0);
+    // the scythe: in its hands, or standing where it was planted
+    if (st.to) { const k = ease(Math.min(1, (rt - st.k0) / st.kd)); st.pose = { p: st.from.p.clone().lerp(st.to.p, k), q: st.from.q.clone().slerp(st.to.q, k) }; if (k >= 1) st.to = null; }
+    if (st.world) { scythe.position.copy(st.world.p); scythe.quaternion.copy(st.world.q); }
+    else { const sway = st.mode === 'patrol' ? Math.sin(rt * .5) * .02 : 0; scythe.position.copy(toWorld(st.pose.p.clone().add(V(0, sway, 0)))); scythe.quaternion.copy(bodyQ).multiply(st.pose.q); }
+    scythe.updateMatrixWorld(true);
+    if (st.mode !== 'leave') moonLight.position.copy(disc.getWorldPosition(V()));
+    const grip = y => toLocal(scythe.localToWorld(V(0, y, 0)));
+    const ax = Y1.clone().applyQuaternion(scythe.quaternion).applyQuaternion(bodyQ.clone().invert());
+    for (const sx of [-1, 1]) { const g = grip(sx > 0 ? GR : GL), at = g.clone().addScaledVector(SH[sx].clone().sub(g).normalize(), .32), rest = V(sx * .42, 2.0, .25);   // (the sleeve stops short: its fingers reach the snath)
+      fingers(sx, sleeves[sx](rest.lerp(at, hand)), g, ax, hand, rt); }
+    if (flash.visible) { const k = (rt - st.flash) / .7; flash.position.copy(markPts.getWorldPosition(V())); flash.scale.setScalar(.6 * (1 - k)); flash.material.opacity = 1 - k; if (k >= 1) flash.visible = false; }
+    // motes
+    if (body.visible && st.mode !== 'leave' && RU.uCut.value < .5) for (let n = Math.random() * 40 * dt; n > 0; n--) { if (n < 1 && Math.random() > n) break;
+      const w = toWorld(V((Math.random() - .5) * .7, 0, ZMIN + .1 + Math.random() * .35)); w.y = gy(w.x, w.z) + .03;   // the end of its train, fraying into motes
+      mote({ kind: 'hem', from: w, vel: V((Math.random() - .5) * .06, .2 + Math.random() * .15, (Math.random() - .5) * .06), dur: 2.5 + Math.random() * 2 }); }
+    for (let i = 0; i < NM; i++) { const m = MO[i]; let b = 0;
+      if (m.on) { m.age += dt; const a = m.age - m.del, k = a / m.dur;
+        if (a < 0) b = 0;
+        else if (k >= 1) { m.on = false; }
+        else if (m.kind === 'in') { const e = ease(k), p = m.from.clone().lerp(m.to, e); p.x += Math.sin(k * 3.14) * m.side; mp.set([p.x, p.y, p.z], i * 3); b = Math.min(1, k * 4) * (1 - smooth(.85, 1, k)); }
+        else if (m.kind === 'up') { const p = m.from.clone(); p.y += m.rise * k * k; p.x += m.side * k; mp.set([p.x, p.y, p.z], i * 3); b = (1 - k) * Math.min(1, a * 3); }
+        else { m.from.addScaledVector(m.vel, dt); if (m.kind === 'ring') m.vel.multiplyScalar(1 - dt * 2.5); mp.set([m.from.x, m.from.y, m.from.z], i * 3); b = Math.sin(k * 3.14) * (m.kind === 'ring' ? 1 : .8); } }
+      mc[i * 3] = .82 * b; mc[i * 3 + 1] = .88 * b; mc[i * 3 + 2] = b; if (!m.on || b === 0) mp[i * 3 + 1] = -99; }
+    mgeo.attributes.position.needsUpdate = true; mgeo.attributes.color.needsUpdate = true;
+  };
+  // the world's own things (they stop when it holds the world)
+  const world = (t, dt) => {
+    hareTick(t, dt);
+    for (let i = 0; i < NF; i++) { const f = FF[i]; fp[i * 3] = f.x + Math.sin(t * .4 + f.ph) * .6; fp[i * 3 + 1] = f.y + Math.sin(t * .7 + f.ph * 2) * .25; fp[i * 3 + 2] = f.z + Math.cos(t * .33 + f.ph) * .6; }
+    fgeo.attributes.position.needsUpdate = true; ffMat.opacity = .85;
+    markPts.material.opacity = .55 + .45 * Math.sin(t * .8);
+  };
+  A.takeMoon?.(true); moonLight.intensity = 2.5;
+  return (t, dt = 1 / 60) => { own(Math.min(dt, .1)); world(t, dt); };
+}
+BEASTS.reaper = {
+  name: 'The celestial reaper', hour: 22,
+  blurb: 'A tall, hooded shape, four metres high, that glides over the plain at night and pays Rooken no mind at all. There is no face in the hood, and low on its robe there is no cloth: you see through it into deep space, slowly changing colour. Its robe drags on the grass behind it. Long fingers of that same space reach out of its sleeves to hold a scythe whose blade is the moon; while it is here, the moon is gone from the sky. An omen: what comes after it may come changed. (The fireflies are only here to show the world stopping.)',
+  triggers: [['arrive', 'arrives: stars come down and gather'], ['leave', 'leaves: up into the sky (the moon goes back)'], ['mark', 'marks a creature (the hare)'], ['stop', 'time-stop: the world holds'], ['tear', 'the tear: a slit onto its own sky']],
+  view: [[-4.5, 2.6, 8.5], [6.5, 1.9, 16.5]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something out on the plain' },
+  build(root) { return celestialReaper(root); },
+  exit() { A.hold?.end(); A.takeMoon?.(false); },
+};
 
 const ORDER = Object.keys(BEASTS);
 // beings that come young, grown or old, each age its own design (brain/creatures.py AGED: keep the two in step)

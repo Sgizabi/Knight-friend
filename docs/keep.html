@@ -1557,6 +1557,7 @@ const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#dfe6
 scene.add(stars);
 const moon = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 8), new THREE.MeshBasicMaterial({ color: '#e9e3c8', fog: false }));
 moon.position.set(-14, 26, -30); scene.add(moon);
+let moonTaken = false;   // (a being has the moon: the celestial reaper's blade is it, and the sky's is gone while it is here)
 
 function updateSky() {   // follows the viewer's own clock
   const h = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60);
@@ -1570,7 +1571,7 @@ function updateSky() {   // follows the viewer's own clock
   hemi.color.set(look.hs); hemi.groundColor.set(look.hg); hemi.intensity = look.hi;
   sky.color.set(look.sc); sky.intensity = look.si;
   sky.position.set(night ? -4 : 6, dusk ? 3 : 9, night ? -6 : -3);
-  stars.visible = moon.visible = night;
+  stars.visible = night; moon.visible = night && !moonTaken;
   BM.lamp.emissiveIntensity = night ? 2.2 : dusk ? 1.3 : .35;
   setLandHaze(night, dusk);
   weatherLook(night, dusk);
@@ -2039,7 +2040,7 @@ function demoState() {
     projects: [{ slug: 'a', title: 'The Lighthouse Ledger', status: 'in progress' }, { slug: 'b', title: 'A Bestiary of the Keep', status: 'finished' }],
     writings: [{ title: 'Ode to a Candle', form: 'poem' }, { title: 'Complaint about the Rain', form: 'letter' }],
     plan: OUT_DEMO ? demoTrip().plan : { mood: 'curious' },
-    ...(OUT_DEMO ? { outside: demoTrip().outside } : {}),
+    ...(OUT_DEMO || CREATURE ? { outside: demoTrip().outside } : {}),   // (creature previews too: the live keep has the west gate, stumps and log pile now)
     visits: { candles_tonight: +(params.get('candles') ?? 6), knocks_today: 4 },
     // ?demo&appear=glassbeak: a being at the keep, the way the live keep would show one
     ...(params.has('appear') ? { creatures: { seeing: 4, current: [{ id: 'demo', kind: params.get('appear'), render: params.get('appear'),
@@ -3105,8 +3106,19 @@ function gameCamera(dt) {   // the view from the road side of the wall, over the
   }, 400);
 }
 
+// A being holding the world still (the celestial reaper's time-stop): while held, only what it names goes on
+// (its own motion) and the camera; Rooken, the weather, the fire and every other being stop where they are.
+// The world's clock stops with them (heldFor is taken off it), so nothing jumps when it lets go.
+let held = null, heldFor = 0;
 function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the whole scene, Rooken too, without drawing)
-  const dt = stepDt ?? Math.min(clock.getDelta(), .25), t = clock.elapsedTime + benchT, now = Date.now();   // (benchT: time skipped ahead by the test hooks, 0 otherwise)
+  const dt = stepDt ?? Math.min(clock.getDelta(), .25);
+  if (held) {
+    heldFor += dt; held(dt);
+    updateCamera(dt); if (camMode === 'follow' && !grab.on) controls.update();
+    if (stepDt !== undefined) return;
+    renderer.render(scene, camera); requestAnimationFrame(tick); return;
+  }
+  const t = clock.elapsedTime + benchT - heldFor, now = Date.now();   // (benchT: time skipped ahead by the test hooks, 0 otherwise)
   const k = 1 - Math.exp(-dt * 7);
   const goal = current(now);
   gameFrame(t);
@@ -4735,7 +4747,7 @@ window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, g
     if (!creatureMod) creatureMod = await loadCreatures(); const p = { id: 'test-' + seed, seed, t0: Date.now() - ago * 1000 };
     passers.get(p.id)?.remove(); passers.set(p.id, Object.assign(creatureMod.spawnPasser(p, creatureApi()), { t0: p.t0 })); return passers.get(p.id).label; },
   advance(seconds, step = 1 / 30) {   // for testing: run the beings' own animation forward in time, without drawing
-    for (let s = 0; s < seconds; s += step) { benchT += step; const t = clock.elapsedTime + benchT; for (const f of onTick) f(t, step); }
+    for (let s = 0; s < seconds; s += step) { benchT += step; if (held) { heldFor += step; held(step); continue; } const t = clock.elapsedTime + benchT - heldFor; for (const f of onTick) f(t, step); }
     scene.updateMatrixWorld(true); return benchT;
   },
   play(seconds, step = 1 / 30) {   // for testing: run everything forward (him too, unlike advance), without drawing
@@ -4785,6 +4797,8 @@ const creatureApi = () => ({
   page: { get allowed() { return !noTricks(); }, away: t => tabAway(t), back: () => tabBack(), where: w => pageWhere(w), poke: w => pagePoke(w), unpoke: w => pageUnpoke(w), note: (t, ms) => pageNote(t, ms) },   // (the jester and the page's small things)
   shy: { get allowed() { return !noTricks(); }, ask: cb => shyAsk(cb), answer: a => shyAnswer(a), close: hold => shyClose(hold), get curtain() { return shyCurtainState(); } },   // (the jester gone camera shy)
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
+  hold: { start: f => { held = f; }, end: () => { held = null; }, get on() { return !!held; } },   // (the celestial reaper: the world held still)
+  takeMoon(on) { moonTaken = !!on; updateSky(); }, moonAt: moon.position,   // (the celestial reaper: its blade is the moon)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy
 if (CREATURE) loadCreatures().then(m => m.start(CREATURE, creatureApi())).catch(e => console.error('creature preview', e));
