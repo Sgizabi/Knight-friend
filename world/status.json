@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-07T18:30:37+00:00",
-  "place": "courtyard",
-  "action": "stand",
+  "since": "2026-12-07T18:31:58+00:00",
+  "place": "window",
+  "action": "gaze",
   "emote": "exclaim",
-  "note": "I lower the fire, secure the door with a bolt, and set the shard holder nearby. I keep a shard of gl",
-  "thought": "Better make sure the door's not a surprise."
+  "note": "I stay where I am, eyes on the doorway, listening for any sound.",
+  "thought": "She sings, I’m curious but cautious"
 }
