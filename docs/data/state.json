@@ -42,7 +42,7 @@
   "plan": {
     "start": "2026-12-07T11:00:29+00:00",
     "mood": "content",
-    "applied_until": "2026-12-07T12:00:33+00:00",
+    "applied_until": "2026-12-07T12:30:33+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -53,13 +53,13 @@
       }
     ],
     "live_thought": {
-      "text": "The fire's glow steadies the stones, crows keep watch.",
-      "time": "2026-12-07T12:00:33+00:00"
+      "text": "Dreams of cracked glass flicker with firelight",
+      "time": "2026-12-07T12:30:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T12:00:33+00:00",
+    "since": "2026-12-07T12:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -68,17 +68,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 67.6,
+    "inspiration": 90.6,
+    "spirit": 74.6
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 69.1,
     "inspiration": 90.1,
     "spirit": 75.2
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 72.1,
-    "inspiration": 88.9,
-    "spirit": 76.5
-  },
-  "needs_at": "2026-12-07T12:00:33+00:00",
+  "needs_at": "2026-12-07T12:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -136,14 +136,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2439,7 +2439,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T12:00:33+00:00",
+    "updated": "2026-12-07T12:30:33+00:00",
     "seen_until": "2026-12-07T02:25:26+00:00"
   },
   "gifts": [],
@@ -2714,5 +2714,5 @@
       }
     }
   },
-  "exported": "2026-12-07T12:00:33+00:00"
+  "exported": "2026-12-07T12:30:33+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "start": "2026-12-07T11:00:29+00:00",
   "mood": "content",
-  "applied_until": "2026-12-07T12:00:33+00:00",
+  "applied_until": "2026-12-07T12:30:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "The fire's glow steadies the stones, crows keep watch.",
-    "time": "2026-12-07T12:00:33+00:00"
+    "text": "Dreams of cracked glass flicker with firelight",
+    "time": "2026-12-07T12:30:33+00:00"
   }
 }
