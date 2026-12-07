@@ -59,18 +59,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T13:00:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T13:00:37+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make",
+    "thought": "The fire seems to need a steadier light. I could make a simple oil lantern to keep the hearth bright without burning extra logs."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 67.6,
-    "inspiration": 90.6,
-    "spirit": 74.6
+    "warmth": 66.1,
+    "inspiration": 91.1,
+    "spirit": 74.0
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +78,7 @@
     "inspiration": 90.6,
     "spirit": 74.6
   },
-  "needs_at": "2026-12-07T13:00:33+00:00",
+  "needs_at": "2026-12-07T13:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2716,5 +2716,5 @@
       }
     }
   },
-  "exported": "2026-12-07T13:00:33+00:00"
+  "exported": "2026-12-07T13:00:37+00:00"
 }
