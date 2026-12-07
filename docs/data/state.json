@@ -82,18 +82,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T01:00:26+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T01:00:29+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "catalog sizes and quantities for the next repair batch",
+    "thought": "The stone pile looks ready for another count. I want to know exactly what I have before I start the next patch."
   },
   "needs": {
-    "rest": 56.0,
-    "warmth": 91.4,
+    "rest": 57.2,
+    "warmth": 91.7,
     "inspiration": 65.7,
-    "spirit": 81.2
+    "spirit": 80.4
   },
   "needs_prev": {
     "rest": 56.0,
@@ -101,7 +101,7 @@
     "inspiration": 65.7,
     "spirit": 81.2
   },
-  "needs_at": "2026-12-07T01:00:26+00:00",
+  "needs_at": "2026-12-07T01:00:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2895,5 +2895,5 @@
       }
     }
   },
-  "exported": "2026-12-07T01:00:26+00:00"
+  "exported": "2026-12-07T01:00:29+00:00"
 }
