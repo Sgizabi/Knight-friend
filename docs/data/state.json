@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-07T23:00:32+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-07T23:00:35+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The rain taps the roof, but the new frame holds. I could tighten a few more bolts or add another shard holder."
   },
   "needs": {
-    "rest": 68.3,
-    "warmth": 87.9,
+    "rest": 69.3,
+    "warmth": 88.3,
     "inspiration": 82.9,
-    "spirit": 77.0
+    "spirit": 76.3
   },
   "needs_prev": {
     "rest": 68.3,
@@ -111,7 +111,7 @@
     "inspiration": 82.9,
     "spirit": 77.0
   },
-  "needs_at": "2026-12-07T23:00:32+00:00",
+  "needs_at": "2026-12-07T23:00:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2722,5 +2722,5 @@
       }
     }
   },
-  "exported": "2026-12-07T23:00:32+00:00"
+  "exported": "2026-12-07T23:00:35+00:00"
 }
