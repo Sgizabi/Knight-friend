@@ -83,11 +83,16 @@
           "fire still complains about my timing"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-07T15:30:26+00:00",
+    "live_thought": {
+      "text": "Logs stacked neat, stone cold, I could sharpen my axe.",
+      "time": "2026-12-07T15:30:26+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T15:01:47+00:00",
+    "since": "2026-12-07T15:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 84.8,
+    "warmth": 76.4,
+    "inspiration": 68.7,
+    "spirit": 80.3
+  },
+  "needs_prev": {
     "rest": 86.5,
     "warmth": 75.3,
     "inspiration": 68.7,
     "spirit": 81.1
   },
-  "needs_prev": {
-    "rest": 92.2,
-    "warmth": 71.5,
-    "inspiration": 80.7,
-    "spirit": 77.1
-  },
-  "needs_at": "2026-12-07T15:01:48+00:00",
+  "needs_at": "2026-12-07T15:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2521,7 +2526,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T15:01:47+00:00",
+    "updated": "2026-12-07T15:30:26+00:00",
     "seen_until": "2026-12-07T14:55:35+00:00"
   },
   "gifts": [],
@@ -2807,5 +2812,5 @@
       }
     }
   },
-  "exported": "2026-12-07T15:01:48+00:00"
+  "exported": "2026-12-07T15:30:27+00:00"
 }
