@@ -36,13 +36,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 154,
-    "last_wake": "2026-12-07T09:00:30+00:00",
-    "nights_slept_through": 71
+    "last_wake": "2026-12-07T11:00:29+00:00",
+    "nights_slept_through": 72
   },
   "plan": {
     "start": "2026-12-07T11:00:29+00:00",
     "mood": "content",
-    "applied_until": "2026-12-07T11:00:29+00:00",
+    "applied_until": "2026-12-07T12:00:33+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -51,30 +51,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "The fire's glow steadies the stones, crows keep watch.",
+      "time": "2026-12-07T12:00:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T11:00:29+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-07T12:00:33+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 69.1,
+    "inspiration": 90.1,
+    "spirit": 75.2
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 72.1,
     "inspiration": 88.9,
     "spirit": 76.5
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 78.1,
-    "inspiration": 85.8,
-    "spirit": 79.3
-  },
-  "needs_at": "2026-12-07T11:00:29+00:00",
+  "needs_at": "2026-12-07T12:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -132,14 +136,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2435,7 +2439,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T11:00:29+00:00",
+    "updated": "2026-12-07T12:00:33+00:00",
     "seen_until": "2026-12-07T02:25:26+00:00"
   },
   "gifts": [],
@@ -2585,18 +2589,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-07T11:00:00+00:00",
-      "end": "2026-12-07T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-07T12:00:00+00:00",
       "end": "2026-12-07T13:00:00+00:00",
       "kinds": [
@@ -2670,6 +2662,18 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-07T19:00:00+00:00",
+      "end": "2026-12-07T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2710,5 +2714,5 @@
       }
     }
   },
-  "exported": "2026-12-07T11:00:29+00:00"
+  "exported": "2026-12-07T12:00:33+00:00"
 }
