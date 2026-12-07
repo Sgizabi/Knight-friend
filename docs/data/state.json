@@ -73,11 +73,16 @@
           "Rain sounds like a noisy coworker."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-07T23:30:25+00:00",
+    "live_thought": {
+      "text": "Logs lie damp, rain drumming, stone warm under my hand.",
+      "time": "2026-12-07T23:30:25+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T23:02:45+00:00",
+    "since": "2026-12-07T23:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +90,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 61.6,
+    "warmth": 89.4,
+    "inspiration": 71.4,
+    "spirit": 80.3
+  },
+  "needs_prev": {
     "rest": 63.3,
     "warmth": 89.5,
     "inspiration": 70.9,
     "spirit": 81.0
   },
-  "needs_prev": {
-    "rest": 68.3,
-    "warmth": 87.9,
-    "inspiration": 82.9,
-    "spirit": 77.0
-  },
-  "needs_at": "2026-12-07T23:02:45+00:00",
+  "needs_at": "2026-12-07T23:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2397,7 +2402,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T23:02:45+00:00",
+    "updated": "2026-12-07T23:30:25+00:00",
     "seen_until": "2026-12-07T22:55:33+00:00"
   },
   "gifts": [],
@@ -2650,5 +2655,5 @@
       }
     }
   },
-  "exported": "2026-12-07T23:02:45+00:00"
+  "exported": "2026-12-07T23:30:26+00:00"
 }
