@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-07T21:00:30+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-07T21:00:35+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count the courtyard stones and note any new cracks",
+  "thought": "The rain taps the repaired roof, the bolts hold steady, and the shards sit quietly in their keeper. I could use the steady rhythm of counting stones to keep the"
 }
