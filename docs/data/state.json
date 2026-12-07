@@ -83,11 +83,16 @@
           "Stone jokes still burn"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-07T21:30:24+00:00",
+    "live_thought": {
+      "text": "The metal glows, I shape it.",
+      "time": "2026-12-07T21:30:24+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-07T21:01:38+00:00",
+    "since": "2026-12-07T21:30:24+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.8,
+    "warmth": 85.6,
+    "inspiration": 82.9,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 70.8,
     "warmth": 87.4,
     "inspiration": 82.9,
     "spirit": 79.1
   },
-  "needs_prev": {
-    "rest": 73.0,
-    "warmth": 87.0,
-    "inspiration": 75.6,
-    "spirit": 79.9
-  },
-  "needs_at": "2026-12-07T21:01:39+00:00",
+  "needs_at": "2026-12-07T21:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2464,7 +2469,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-07T21:01:38+00:00",
+    "updated": "2026-12-07T21:30:24+00:00",
     "seen_until": "2026-12-07T20:55:32+00:00"
   },
   "gifts": [],
@@ -2736,5 +2741,5 @@
       }
     }
   },
-  "exported": "2026-12-07T21:01:39+00:00"
+  "exported": "2026-12-07T21:30:24+00:00"
 }
