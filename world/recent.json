@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-11-30T19:01:40+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I did another stone count on the stair. Got to the seventy‑second row this time. One stone had a fresh chip near the edge. I noted it and set a tiny piece of wood beside it for later repair.",
-    "creations": []
-  },
-  {
     "time": "2026-11-30T21:01:44+00:00",
     "activity": "craft",
     "mood": "content",
@@ -501,6 +492,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I walked the courtyard again, but the rain kept the stones slick. No new cracks showed, but a small fox slipped past the forge doorway and vanished behind the woodshed. I noted the dampness on my boots and thought the rain might actually help the mortar set faster.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T02:40:47+00:00",
+    "activity": "evening",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened the two new roof plates onto the east wall. The metal was cold, but the bolts held. While I was working a tiny icicle formed on the edge of the metal; it melted quickly as the fire's heat drifted in. A sparrow landed on the forge door and stared at me for a moment before hopping away. I noticed a faint smell of wet pine from the woodshed; the logs are still dry enough. The candle on the desk flickered unevenly, reminding me to check the wick later. The rain kept drumming, but the new pieces stayed put.",
     "creations": []
   }
 ]

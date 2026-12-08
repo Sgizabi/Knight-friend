@@ -1,27 +1,27 @@
 {
-  "start": "2026-12-08T01:01:37+00:00",
-  "mood": "curious",
+  "start": "2026-12-08T02:40:47+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Warm up and dry boots",
+      "emote": "zzz",
+      "note": "",
       "thoughts": [
-        "Cold stone still clings to my boots.",
-        "Rain sounds like a drumbeat."
+        "Warmth feels decent after metal work.",
+        "Fire's crackle is louder than rain."
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Check bolt reinforcements for rust",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Bolt heads look dull.",
-        "Maybe a bit of oil will help."
+        "Check bolt tension on new plates.",
+        "Make sure no rust is forming."
       ]
     },
     {
@@ -29,10 +29,10 @@
       "action": "stand",
       "minutes": 20,
       "emote": "spark",
-      "note": "Arrange logs for tomorrow",
+      "note": "",
       "thoughts": [
-        "Logs are still dry enough.",
-        "Fox might return."
+        "Count remaining logs.",
+        "Rain shouldn't soak them."
       ]
     },
     {
@@ -40,16 +40,11 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "Rest before night deepens",
+      "note": "",
       "thoughts": [
-        "Rain will keep the roof busy.",
-        "Hope the roof holds."
+        "Hope the roof holds through the snow.",
+        "Dream of a dry courtyard."
       ]
     }
-  ],
-  "applied_until": "2026-12-08T02:00:29+00:00",
-  "live_thought": {
-    "text": "Rain taps the wood, logs wait to be stacked.",
-    "time": "2026-12-08T02:00:29+00:00"
-  }
+  ]
 }
