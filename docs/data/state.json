@@ -84,12 +84,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-08T14:58:40+00:00",
+    "awake": true,
+    "since": "2026-12-08T15:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -99,12 +99,12 @@
     "spirit": 73.8
   },
   "needs_prev": {
-    "rest": 94.4,
-    "warmth": 74.0,
+    "rest": 94.7,
+    "warmth": 75.0,
     "inspiration": 83.1,
-    "spirit": 74.4
+    "spirit": 73.8
   },
-  "needs_at": "2026-12-08T14:58:40+00:00",
+  "needs_at": "2026-12-08T15:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -162,14 +162,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2428,21 +2428,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T14:00:00+00:00",
-      "end": "2026-12-08T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "cat",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-08T15:00:00+00:00",
       "end": "2026-12-08T16:00:00+00:00",
       "kinds": [
@@ -2523,39 +2508,22 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-08T22:00:00+00:00",
+      "end": "2026-12-08T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "crawl-202612081311",
-        "kind": "crawl",
-        "start": "2026-12-08T13:11:00+00:00",
-        "end": "2026-12-08T14:59:00+00:00",
-        "variant": {
-          "size": 1.13,
-          "hue": 0.012,
-          "mark": "",
-          "age": ""
-        },
-        "chain": 1,
-        "caption": "It stops short: whatever you did, it works on it. The many-legged shape halts its crawl at the edge of the plain, its body low and still. It remains there, motionless, until the firelight dims, then it turns and retreats into the dark. You ",
-        "caption_at": "2026-12-08T13:00:37+00:00",
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-08T13:00:34+00:00"
-        },
-        "where": "keep",
-        "render": "crawl",
-        "nature": "hostile",
-        "met": true,
-        "times": 0,
-        "help": 0,
-        "help_full": 5,
-        "help_open": false,
-        "help_sends": true
-      }
-    ],
+    "current": [],
     "seeing": 1,
     "traces": [
       {
@@ -2592,5 +2560,5 @@
       }
     }
   },
-  "exported": "2026-12-08T14:58:40+00:00"
+  "exported": "2026-12-08T15:30:25+00:00"
 }
