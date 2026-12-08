@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-08T22:30:28+00:00",
+    "applied_until": "2026-12-08T23:00:30+00:00",
     "live_thought": {
-      "text": "The wood smells damp, crows linger.",
-      "time": "2026-12-08T22:30:28+00:00"
+      "text": "Crows stare, fire crackles, stone cold under my hand.",
+      "time": "2026-12-08T23:00:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T22:30:29+00:00",
+    "since": "2026-12-08T23:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.7,
+    "warmth": 88.2,
+    "inspiration": 55.8,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 65.5,
     "warmth": 85.2,
     "inspiration": 55.8,
     "spirit": 79.1
   },
-  "needs_prev": {
-    "rest": 67.1,
-    "warmth": 86.9,
-    "inspiration": 55.8,
-    "spirit": 79.9
-  },
-  "needs_at": "2026-12-08T22:30:29+00:00",
+  "needs_at": "2026-12-08T23:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -169,14 +169,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2333,7 +2333,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T22:30:29+00:00",
+    "updated": "2026-12-08T23:00:30+00:00",
     "seen_until": "2026-12-08T21:25:26+00:00"
   },
   "gifts": [],
@@ -2489,18 +2489,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T22:00:00+00:00",
-      "end": "2026-12-08T23:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "deer",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-08T23:00:00+00:00",
       "end": "2026-12-09T00:00:00+00:00",
       "kinds": [
@@ -2564,6 +2552,11 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-09T06:00:00+00:00",
+      "end": "2026-12-09T07:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2604,5 +2597,5 @@
       }
     }
   },
-  "exported": "2026-12-08T22:30:29+00:00"
+  "exported": "2026-12-08T23:00:30+00:00"
 }
