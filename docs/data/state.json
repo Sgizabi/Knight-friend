@@ -77,15 +77,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-08T14:30:28+00:00",
+    "applied_until": "2026-12-08T14:58:39+00:00",
     "live_thought": {
-      "text": "The fire's glow keeps the stone warm enough for now.",
-      "time": "2026-12-08T14:30:28+00:00"
+      "text": "The fire's glow keeps the stone warm enough for now",
+      "time": "2026-12-08T14:58:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T14:30:28+00:00",
+    "since": "2026-12-08T14:58:40+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -93,18 +93,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.7,
+    "warmth": 75.0,
+    "inspiration": 83.1,
+    "spirit": 73.8
+  },
+  "needs_prev": {
     "rest": 94.4,
     "warmth": 74.0,
     "inspiration": 83.1,
     "spirit": 74.4
   },
-  "needs_prev": {
-    "rest": 95.0,
-    "warmth": 66.4,
-    "inspiration": 83.1,
-    "spirit": 75.0
-  },
-  "needs_at": "2026-12-08T14:30:28+00:00",
+  "needs_at": "2026-12-08T14:58:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2272,7 +2272,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T14:30:28+00:00",
+    "updated": "2026-12-08T14:58:39+00:00",
     "seen_until": "2026-12-08T13:25:27+00:00"
   },
   "gifts": [],
@@ -2592,5 +2592,5 @@
       }
     }
   },
-  "exported": "2026-12-08T14:30:28+00:00"
+  "exported": "2026-12-08T14:58:40+00:00"
 }
