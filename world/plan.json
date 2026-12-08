@@ -42,5 +42,10 @@
         "List the shards I collected today"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-08T16:00:37+00:00",
+  "live_thought": {
+    "text": "The glass catches the firelight, steady as stone.",
+    "time": "2026-12-08T16:00:37+00:00"
+  }
 }
