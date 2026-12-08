@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-08T01:30:25+00:00",
+    "applied_until": "2026-12-08T02:00:29+00:00",
     "live_thought": {
-      "text": "Rain drums, steel glows, I tighten the bolt.",
-      "time": "2026-12-08T01:30:25+00:00"
+      "text": "Rain taps the wood, logs wait to be stacked.",
+      "time": "2026-12-08T02:00:29+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T01:30:25+00:00",
+    "since": "2026-12-08T02:00:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 58.4,
+    "warmth": 88.4,
+    "inspiration": 80.4,
+    "spirit": 76.7
+  },
+  "needs_prev": {
     "rest": 60.0,
     "warmth": 90.2,
     "inspiration": 80.4,
     "spirit": 77.4
   },
-  "needs_prev": {
-    "rest": 59.6,
-    "warmth": 87.2,
-    "inspiration": 80.4,
-    "spirit": 78.1
-  },
-  "needs_at": "2026-12-08T01:30:25+00:00",
+  "needs_at": "2026-12-08T02:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2416,7 +2416,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T01:30:25+00:00",
+    "updated": "2026-12-08T02:00:29+00:00",
     "seen_until": "2026-12-08T00:55:32+00:00"
   },
   "gifts": [],
@@ -2572,16 +2572,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T01:00:00+00:00",
-      "end": "2026-12-08T02:00:00+00:00",
-      "kinds": [
-        "crows",
-        "owl",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-08T02:00:00+00:00",
       "end": "2026-12-08T03:00:00+00:00",
       "kinds": [
@@ -2631,6 +2621,14 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-08T09:00:00+00:00",
+      "end": "2026-12-08T10:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2671,5 +2669,5 @@
       }
     }
   },
-  "exported": "2026-12-08T01:30:25+00:00"
+  "exported": "2026-12-08T02:00:30+00:00"
 }
