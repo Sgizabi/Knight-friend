@@ -406,7 +406,19 @@
       },
       "drive": "toward warmth",
       "temper": "bold",
-      "chain": 1
+      "chain": 1,
+      "queued": true,
+      "queued_at": "2026-12-08T13:00:29+00:00",
+      "help": {
+        "count": 0,
+        "names": [],
+        "unnamed": 0
+      },
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-08T13:00:34+00:00"
+      },
+      "where": "keep"
     },
     {
       "id": "brood-202612100436",
