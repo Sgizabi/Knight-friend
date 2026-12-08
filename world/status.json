@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-08T13:30:25+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-08T13:30:28+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "check for new cracks and note any moss spread",
+  "thought": "The fire crackles and the many-legged thing paused at the light. I wonder if the glow keeps it at bay."
 }
