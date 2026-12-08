@@ -84,15 +84,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-08T18:00:33+00:00",
+    "applied_until": "2026-12-08T18:30:32+00:00",
     "live_thought": {
       "text": "Stone feels cool, crows watch, I count the logs.",
-      "time": "2026-12-08T18:00:33+00:00"
+      "time": "2026-12-08T18:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T18:00:34+00:00",
+    "since": "2026-12-08T18:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 82.4,
+    "warmth": 79.2,
+    "inspiration": 79.8,
+    "spirit": 74.6
+  },
+  "needs_prev": {
     "rest": 83.6,
     "warmth": 82.0,
     "inspiration": 79.8,
     "spirit": 75.2
   },
-  "needs_prev": {
-    "rest": 83.8,
-    "warmth": 78.8,
-    "inspiration": 79.8,
-    "spirit": 75.8
-  },
-  "needs_at": "2026-12-08T18:00:34+00:00",
+  "needs_at": "2026-12-08T18:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2279,7 +2279,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T18:00:33+00:00",
+    "updated": "2026-12-08T18:30:32+00:00",
     "seen_until": "2026-12-08T17:25:28+00:00"
   },
   "gifts": [],
@@ -2572,5 +2572,5 @@
       }
     }
   },
-  "exported": "2026-12-08T18:00:34+00:00"
+  "exported": "2026-12-08T18:30:32+00:00"
 }
