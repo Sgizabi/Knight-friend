@@ -418,7 +418,9 @@
         "choice": "watch",
         "at": "2026-12-08T13:00:34+00:00"
       },
-      "where": "keep"
+      "where": "keep",
+      "caption": "It stops short: whatever you did, it works on it. The many-legged shape halts its crawl at the edge of the plain, its body low and still. It remains there, motionless, until the firelight dims, then it turns and retreats into the dark. You ",
+      "caption_at": "2026-12-08T13:00:37+00:00"
     },
     {
       "id": "brood-202612100436",
