@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-08T17:31:33+00:00",
+  "start": "2026-12-08T19:31:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
-      "action": "work",
+      "action": "sit",
       "minutes": 20,
-      "emote": "spark",
-      "note": "check bolts and tighten any loose pieces",
+      "emote": "heart",
+      "note": "Warm up and let the new stand settle.",
       "thoughts": [
-        "Stone feels colder than my coffee"
+        "The fire still complains about my coffee breaks."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 30,
+      "emote": "question",
+      "note": "Check bolt tension on the roof plates.",
+      "thoughts": [
+        "Do these bolts ever get loose on purpose?"
       ]
     },
     {
       "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "stack logs and count remaining",
+      "action": "pace",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "Gather a log for later.",
       "thoughts": [
-        "Eleven logs, still enough for a day"
+        "Log smells like pine, not like my socks."
       ]
     },
     {
       "place": "desk",
       "action": "write",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "update inventory list",
+      "minutes": 25,
+      "emote": "exclaim",
+      "note": "Update inventory list.",
       "thoughts": [
-        "Glass shards still rattle in my pocket"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "rest and warm my hands",
-      "thoughts": [
-        "Fire is a demanding coworker today"
+        "Should I catalog the crow as a pest?"
       ]
     }
-  ],
-  "applied_until": "2026-12-08T19:00:30+00:00",
-  "live_thought": {
-    "text": "Fire flickers, stone still cold, crows keep watch.",
-    "time": "2026-12-08T19:00:30+00:00"
-  }
+  ]
 }

@@ -35,75 +35,70 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 165,
-    "last_wake": "2026-12-08T17:31:33+00:00",
+    "wakeups": 166,
+    "last_wake": "2026-12-08T19:31:45+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T17:31:33+00:00",
+    "start": "2026-12-08T19:31:45+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
-        "action": "work",
+        "action": "sit",
         "minutes": 20,
-        "emote": "spark",
-        "note": "check bolts and tighten any loose pieces",
+        "emote": "heart",
+        "note": "Warm up and let the new stand settle.",
         "thoughts": [
-          "Stone feels colder than my coffee"
+          "The fire still complains about my coffee breaks."
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 30,
+        "emote": "question",
+        "note": "Check bolt tension on the roof plates.",
+        "thoughts": [
+          "Do these bolts ever get loose on purpose?"
         ]
       },
       {
         "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "stack logs and count remaining",
+        "action": "pace",
+        "minutes": 15,
+        "emote": "dots",
+        "note": "Gather a log for later.",
         "thoughts": [
-          "Eleven logs, still enough for a day"
+          "Log smells like pine, not like my socks."
         ]
       },
       {
         "place": "desk",
         "action": "write",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "update inventory list",
+        "minutes": 25,
+        "emote": "exclaim",
+        "note": "Update inventory list.",
         "thoughts": [
-          "Glass shards still rattle in my pocket"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "rest and warm my hands",
-        "thoughts": [
-          "Fire is a demanding coworker today"
+          "Should I catalog the crow as a pest?"
         ]
       }
-    ],
-    "applied_until": "2026-12-08T19:00:30+00:00",
-    "live_thought": {
-      "text": "Fire flickers, stone still cold, crows keep watch.",
-      "time": "2026-12-08T19:00:30+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T19:30:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-08T19:31:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "craft",
-    "thought": "The fire's crack is louder today. I think the shards could use a better holder."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 83.5,
-    "warmth": 84.0,
-    "inspiration": 79.8,
-    "spirit": 73.4
+    "rest": 77.5,
+    "warmth": 85.7,
+    "inspiration": 67.8,
+    "spirit": 78.7
   },
   "needs_prev": {
     "rest": 83.0,
@@ -111,7 +106,7 @@
     "inspiration": 79.8,
     "spirit": 74.0
   },
-  "needs_at": "2026-12-08T19:30:37+00:00",
+  "needs_at": "2026-12-08T19:31:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -209,128 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glasshouse Roof Cross‑Brace",
-        "about": "Simple wooden braces to stiffen the glasshouse roof",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.05
-            ],
-            "pos": [
-              0.6,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.5,
-              0.05
-            ],
-            "pos": [
-              0.3,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.5,
-              0.05
-            ],
-            "pos": [
-              0.3,
-              0.25,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.6
-            ],
-            "pos": [
-              0.0,
-              0.8,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.6
-            ],
-            "pos": [
-              0.6,
-              0.8,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          }
-        ],
-        "made": "2026-12-06T02:39:37+00:00"
-      },
       {
         "name": "East Wall Brace",
         "about": "Simple timber brace made from offcut planks",
@@ -2176,6 +2049,147 @@
           }
         ],
         "made": "2026-12-08T15:30:33+00:00"
+      },
+      {
+        "name": "ShardDisplayStand",
+        "about": "A small stand for glass shards, made from scrap wood and a metal base",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.125,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.15,
+              0.02
+            ],
+            "pos": [
+              -0.05,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.15,
+              0.02
+            ],
+            "pos": [
+              0.05,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.05
+            ],
+            "pos": [
+              -0.04,
+              0.33,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#C0C0C0"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.33,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#C0C0C0"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.05
+            ],
+            "pos": [
+              0.04,
+              0.33,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#C0C0C0"
+          }
+        ],
+        "made": "2026-12-08T19:30:40+00:00"
       }
     ],
     "buildings": [
@@ -2279,8 +2293,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T19:00:30+00:00",
-    "seen_until": "2026-12-08T17:25:28+00:00"
+    "updated": "2026-12-08T19:31:45+00:00",
+    "seen_until": "2026-12-08T19:25:36+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2564,5 +2578,5 @@
       }
     }
   },
-  "exported": "2026-12-08T19:30:37+00:00"
+  "exported": "2026-12-08T19:31:45+00:00"
 }
