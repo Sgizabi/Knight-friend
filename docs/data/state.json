@@ -82,18 +82,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-08T01:00:29+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-08T01:00:33+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count and note any new cracks",
+    "thought": "I’ve been bolting metal all day. My mind is itching for a break from the clang."
   },
   "needs": {
-    "rest": 61.4,
-    "warmth": 86.8,
+    "rest": 62.6,
+    "warmth": 87.2,
     "inspiration": 72.0,
-    "spirit": 78.8
+    "spirit": 78.1
   },
   "needs_prev": {
     "rest": 61.4,
@@ -101,7 +101,7 @@
     "inspiration": 72.0,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-08T01:00:29+00:00",
+  "needs_at": "2026-12-08T01:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2657,5 +2657,5 @@
       }
     }
   },
-  "exported": "2026-12-08T01:00:29+00:00"
+  "exported": "2026-12-08T01:00:33+00:00"
 }

@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-08T01:00:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-08T01:00:33+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count and note any new cracks",
+  "thought": "I’ve been bolting metal all day. My mind is itching for a break from the clang."
 }
