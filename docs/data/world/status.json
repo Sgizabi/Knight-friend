@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-08T13:00:34+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am, eyes on the line. The fire crackles beside me.",
-  "thought": "A line? Could be trouble, but I’m not panicking."
+  "awake": false,
+  "since": "2026-12-08T13:00:40+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

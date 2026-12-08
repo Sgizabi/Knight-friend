@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-08T02:30:26+00:00",
   "recent_thoughts": [
-    "Rain drums on roof, stone warm, ideas humming.",
     "Rain drums, fire crackles, stone warm, ideas flicker.",
     "Logs lie damp, rain drumming, stone warm under my hand.",
     "Rain drums, stone warm, I watch the fox.",
@@ -67,7 +66,8 @@
     "Cold stone under me, fire humming, fox watches outside.",
     "The fire crackles, warm stone under my fingers.",
     "The fire flickers, cold stone under my palm.",
-    "The crows stare, the stone is cool, I could linger a bit longer."
+    "The crows stare, the stone is cool, I could linger a bit longer.",
+    "Fire scares it, it backs off when I stare."
   ],
   "last_glance": "2026-12-08T12:30:35+00:00",
   "visits_seen_until": "2026-12-08T02:25:28+00:00",
@@ -82,8 +82,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261207",
-  "beings_since": [],
-  "last_encounter": "2026-12-07T18:33:22+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-08T13:00:32+00:00",
+      "kind": "crawl",
+      "text": "A dark line on the plain that is a little closer each day. Then you see it: a long, low, many-legged shape crawling across the plain toward the keep, slow and steady. It is the first time; closer than before. You chose to watch (I stay where I am, eyes on the line. The fire crackles beside me.). It stops short: whatever you did, it works on it. The many-legged shape halts its crawl at the edge of the plain, its body low and still. It remains there, motionless, until the firelight dims, then it turns and retreats into the dark. You notice something about it: it pauses whenever the fire is bright."
+    }
+  ],
+  "last_encounter": "2026-12-08T13:00:40+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

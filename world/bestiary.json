@@ -78,6 +78,17 @@
       "first": "2026-12-07T03:23:00+00:00",
       "count": 1,
       "last": "2026-12-07T03:23:00+00:00"
+    },
+    "crawl": {
+      "regard": 0,
+      "tells": [
+        "it pauses whenever the fire is bright"
+      ],
+      "worked": [
+        "I stay where I am, eyes on the line. The fire crackles beside me."
+      ],
+      "name": "Low Crawl",
+      "note": "A many‑legged creature stopped at the plain’s edge. It froze when the fire burned bright and left when the light faded."
     }
   },
   "people": {

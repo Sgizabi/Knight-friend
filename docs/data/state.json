@@ -53,24 +53,24 @@
       }
     ],
     "live_thought": {
-      "text": "The crows stare, the stone is cool, I could linger a bit longer.",
-      "time": "2026-12-08T12:30:35+00:00"
+      "text": "Fire scares it, it backs off when I stare.",
+      "time": "2026-12-08T13:00:40+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T13:00:34+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am, eyes on the line. The fire crackles beside me.",
-    "thought": "A line? Could be trouble, but I’m not panicking."
+    "awake": false,
+    "since": "2026-12-08T13:00:40+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 100.0,
     "warmth": 65.6,
-    "inspiration": 68.3,
-    "spirit": 73.5
+    "inspiration": 75.9,
+    "spirit": 76.2
   },
   "needs_prev": {
     "rest": 100.0,
@@ -78,7 +78,7 @@
     "inspiration": 66.5,
     "spirit": 74.1
   },
-  "needs_at": "2026-12-08T13:00:34+00:00",
+  "needs_at": "2026-12-08T13:00:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2246,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T12:30:35+00:00",
+    "updated": "2026-12-08T13:00:40+00:00",
     "seen_until": "2026-12-08T02:25:28+00:00"
   },
   "gifts": [],
@@ -2522,10 +2522,11 @@
         "where": "keep",
         "render": "crawl",
         "nature": "hostile",
+        "met": true,
         "times": 0,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": true,
         "sign": "a dark line on the plain that is a little closer each day"
       }
@@ -2566,5 +2567,5 @@
       }
     }
   },
-  "exported": "2026-12-08T13:00:37+00:00"
+  "exported": "2026-12-08T13:00:40+00:00"
 }

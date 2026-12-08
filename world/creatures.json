@@ -420,7 +420,19 @@
       },
       "where": "keep",
       "caption": "It stops short: whatever you did, it works on it. The many-legged shape halts its crawl at the edge of the plain, its body low and still. It remains there, motionless, until the firelight dims, then it turns and retreats into the dark. You ",
-      "caption_at": "2026-12-08T13:00:37+00:00"
+      "caption_at": "2026-12-08T13:00:37+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 1,
+        "time": "2026-12-08T13:00:40+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The heat of the fire is a pity in the cold.",
+        "approach": "distant",
+        "doing": "The many legs drag across the grey stones. The body settles near the edge of the light.",
+        "says": ""
+      }
     },
     {
       "id": "brood-202612100436",
