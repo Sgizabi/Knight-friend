@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-08T19:31:45+00:00",
+  "start": "2026-12-08T21:31:34+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "desk",
+      "action": "work",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Warm up and let the new stand settle.",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "The fire still complains about my coffee breaks."
+        "Need to tighten that lamp base soon"
       ]
     },
     {
       "place": "forge",
       "action": "work",
-      "minutes": 30,
+      "minutes": 20,
       "emote": "question",
-      "note": "Check bolt tension on the roof plates.",
+      "note": "",
       "thoughts": [
-        "Do these bolts ever get loose on purpose?"
+        "Check bellows for rust"
       ]
     },
     {
       "place": "woodshed",
-      "action": "pace",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "Gather a log for later.",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Log smells like pine, not like my socks."
+        "Logs look dry enough for tonight"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 25,
-      "emote": "exclaim",
-      "note": "Update inventory list.",
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "",
       "thoughts": [
-        "Should I catalog the crow as a pest?"
+        "Fire’s still demanding overtime"
       ]
     }
-  ],
-  "applied_until": "2026-12-08T21:00:29+00:00",
-  "live_thought": {
-    "text": "The desk feels solid, ink ready, crows keep watch.",
-    "time": "2026-12-08T21:00:29+00:00"
-  }
+  ]
 }

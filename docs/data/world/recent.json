@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-01T13:01:42+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I set the new stool by the fire and gave it a test sit. One leg creaked, so I wedged a small scrap of wood under it. The fire seemed to grin at my improvisation.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T15:01:51+00:00",
     "activity": "stone-whisper",
     "label": "Stone Whisper",
@@ -502,6 +494,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I assembled the ShardDisplayStand from scrap wood and a metal base. The joints fit tighter than the old roof plates. I set it on the table and slipped a few shards onto it. A crow landed on the sill, stared, then flapped off. The fire muttered about my timing.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T21:31:34+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I placed the new glass lamp on the desk and tested it. The shards catch the firelight oddly, like tiny mirrors. A rabbit paused at the doorway, sniffed, then darted away. The lamp hums faintly when the wind whistles through the roof gap. I noted the lamp’s base is a bit wobbly, might need a tighter bolt later.",
     "creations": []
   }
 ]

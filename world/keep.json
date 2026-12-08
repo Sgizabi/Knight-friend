@@ -10555,6 +10555,106 @@
         }
       ],
       "made": "2026-12-08T19:30:40+00:00"
+    },
+    {
+      "name": "Glass Shard Desk Lamp",
+      "about": "A low lamp made from off‑cuts and broken glass, for a desk or shelf",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.04,
+            0.04,
+            0.45
+          ],
+          "pos": [
+            0.0,
+            0.225,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.12,
+            0.2
+          ],
+          "pos": [
+            0.0,
+            0.55,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#bbbbbb"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.18,
+            0.02,
+            0.18
+          ],
+          "pos": [
+            0.0,
+            0.65,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#aaaaaa"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.73,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#88ccff"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.025,
+            0.12,
+            0.025
+          ],
+          "pos": [
+            0.0,
+            0.38,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        }
+      ],
+      "made": "2026-12-08T21:30:31+00:00"
     }
   ],
   "buildings": [

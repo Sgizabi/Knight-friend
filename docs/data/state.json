@@ -35,75 +35,70 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 166,
-    "last_wake": "2026-12-08T19:31:45+00:00",
+    "wakeups": 167,
+    "last_wake": "2026-12-08T21:31:34+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T19:31:45+00:00",
+    "start": "2026-12-08T21:31:34+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
+        "place": "desk",
+        "action": "work",
         "minutes": 20,
-        "emote": "heart",
-        "note": "Warm up and let the new stand settle.",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "The fire still complains about my coffee breaks."
+          "Need to tighten that lamp base soon"
         ]
       },
       {
         "place": "forge",
         "action": "work",
-        "minutes": 30,
+        "minutes": 20,
         "emote": "question",
-        "note": "Check bolt tension on the roof plates.",
+        "note": "",
         "thoughts": [
-          "Do these bolts ever get loose on purpose?"
+          "Check bellows for rust"
         ]
       },
       {
         "place": "woodshed",
-        "action": "pace",
-        "minutes": 15,
-        "emote": "dots",
-        "note": "Gather a log for later.",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Log smells like pine, not like my socks."
+          "Logs look dry enough for tonight"
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 25,
-        "emote": "exclaim",
-        "note": "Update inventory list.",
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
         "thoughts": [
-          "Should I catalog the crow as a pest?"
+          "Fire’s still demanding overtime"
         ]
       }
-    ],
-    "applied_until": "2026-12-08T21:00:29+00:00",
-    "live_thought": {
-      "text": "The desk feels solid, ink ready, crows keep watch.",
-      "time": "2026-12-08T21:00:29+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T21:30:27+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-08T21:31:34+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "create a simple lamp using shards and wood to add light to the workbench",
-    "thought": "The fire feels steady, the shards are humming in my pocket. I could tighten something else or make a small lamp for the desk."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 75.1,
-    "warmth": 86.6,
-    "inspiration": 67.8,
-    "spirit": 75.9
+    "rest": 69.1,
+    "warmth": 88.0,
+    "inspiration": 55.8,
+    "spirit": 80.7
   },
   "needs_prev": {
     "rest": 74.5,
@@ -111,7 +106,7 @@
     "inspiration": 67.8,
     "spirit": 76.6
   },
-  "needs_at": "2026-12-08T21:30:27+00:00",
+  "needs_at": "2026-12-08T21:31:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -209,71 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "East Wall Brace",
-        "about": "Simple timber brace made from offcut planks",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.05
-            ],
-            "pos": [
-              -0.55,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.05
-            ],
-            "pos": [
-              0.55,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              1.2,
-              0.1,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.95,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          }
-        ],
-        "made": "2026-12-06T13:00:39+00:00"
-      },
       {
         "name": "EastWallBrace",
         "about": "A simple brace for the east wall made from offcut metal pieces",
@@ -2195,6 +2125,106 @@
           }
         ],
         "made": "2026-12-08T19:30:40+00:00"
+      },
+      {
+        "name": "Glass Shard Desk Lamp",
+        "about": "A low lamp made from off‑cuts and broken glass, for a desk or shelf",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.45
+            ],
+            "pos": [
+              0.0,
+              0.225,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.12,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.55,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#bbbbbb"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.18,
+              0.02,
+              0.18
+            ],
+            "pos": [
+              0.0,
+              0.65,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#aaaaaa"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.73,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#88ccff"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.025,
+              0.12,
+              0.025
+            ],
+            "pos": [
+              0.0,
+              0.38,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-08T21:30:31+00:00"
       }
     ],
     "buildings": [
@@ -2298,8 +2328,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T21:00:29+00:00",
-    "seen_until": "2026-12-08T19:25:36+00:00"
+    "updated": "2026-12-08T21:31:34+00:00",
+    "seen_until": "2026-12-08T21:25:26+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2572,5 +2602,5 @@
       }
     }
   },
-  "exported": "2026-12-08T21:30:27+00:00"
+  "exported": "2026-12-08T21:31:34+00:00"
 }
