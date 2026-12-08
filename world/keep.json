@@ -9964,6 +9964,109 @@
         }
       ],
       "made": "2026-12-08T02:30:32+00:00"
+    },
+    {
+      "name": "Roof Reinforcement Plate",
+      "about": "A flat wooden brace for the east roof, built from off‑cut planks",
+      "placement": "wall",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            1.2,
+            0.05,
+            0.2
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            -0.55,
+            0.425,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.8,
+            0.2
+          ],
+          "pos": [
+            0.55,
+            0.425,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.02,
+            0.6
+          ],
+          "pos": [
+            -0.55,
+            0.8,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.02,
+            0.6
+          ],
+          "pos": [
+            0.55,
+            0.8,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        }
+      ],
+      "made": "2026-12-08T02:33:36+00:00"
     }
   ],
   "buildings": [

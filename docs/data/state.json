@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-08T02:33:33+00:00",
+    "since": "2026-12-08T02:36:36+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "strengthen the roof against the storm and keep the keep dry",
-    "thought": "The rain keeps hammering but the new plate holds. I could add another reinforcement to the roof before the night deepens."
+    "note": "secure the roof further to prevent collapse",
+    "thought": "The rain's steady tap makes me think the roof plates could use another check."
   },
   "needs": {
-    "rest": 59.7,
-    "warmth": 88.7,
-    "inspiration": 69.1,
-    "spirit": 80.8
+    "rest": 53.7,
+    "warmth": 89.9,
+    "inspiration": 57.1,
+    "spirit": 84.6
   },
   "needs_prev": {
     "rest": 58.4,
@@ -115,7 +115,7 @@
     "inspiration": 80.4,
     "spirit": 76.7
   },
-  "needs_at": "2026-12-08T02:33:33+00:00",
+  "needs_at": "2026-12-08T02:36:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -213,185 +213,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glasshouse Roof Reinforcement",
-        "about": "A lightweight lattice to brace the open roof.",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              2.0
-            ],
-            "pos": [
-              -0.5,
-              1.0,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              2.0
-            ],
-            "pos": [
-              0.5,
-              1.0,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              2.0
-            ],
-            "pos": [
-              0.0,
-              1.0,
-              -0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              2.0
-            ],
-            "pos": [
-              0.0,
-              1.0,
-              0.5
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              1.1,
-              0.1,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              1.1,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.1,
-              1.1
-            ],
-            "pos": [
-              0.0,
-              1.1,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.5,
-              0.05,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              1.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#bbbbbb"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.5,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#bbbbbb"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.05,
-              0.5
-            ],
-            "pos": [
-              0.0,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#bbbbbb"
-          }
-        ],
-        "made": "2026-12-05T02:33:35+00:00"
-      },
       {
         "name": "Glasshouse Roof Reinforcement",
         "about": "Simple brace to keep broken roof from falling",
@@ -2256,6 +2077,109 @@
           }
         ],
         "made": "2026-12-08T02:30:32+00:00"
+      },
+      {
+        "name": "Roof Reinforcement Plate",
+        "about": "A flat wooden brace for the east roof, built from off‑cut planks",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.2,
+              0.05,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              -0.55,
+              0.425,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.8,
+              0.2
+            ],
+            "pos": [
+              0.55,
+              0.425,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.6
+            ],
+            "pos": [
+              -0.55,
+              0.8,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.6
+            ],
+            "pos": [
+              0.55,
+              0.8,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-12-08T02:33:36+00:00"
       }
     ],
     "buildings": [
@@ -2612,5 +2536,5 @@
       }
     }
   },
-  "exported": "2026-12-08T02:33:33+00:00"
+  "exported": "2026-12-08T02:36:36+00:00"
 }
