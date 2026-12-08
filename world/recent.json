@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-30T23:01:48+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I moved the last loose slab on the east wall and filled the gap with fresh mortar. The lantern guard handle fits snugly now. A stray glass piece slipped from my pocket onto the floor, but I tossed it into the organizer.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T01:01:41+00:00",
     "activity": "craft",
     "mood": "restless",
@@ -501,6 +493,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I walked the courtyard again and checked the stones. No fresh cracks. A moth fluttered near the fire and lingered before it drifted away. I wondered if it was looking for a warm spot or just bored with the stone.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T15:31:36+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I fitted the new Shard Holder on my desk and slipped a few glass pieces onto it. The wood smells of fresh cut pine. A sparrow perched on the window sill and stared at the rack before hopping away. I wondered if the shards will stay put when the fire flickers.",
     "creations": []
   }
 ]

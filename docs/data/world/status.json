@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-08T15:30:29+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-08T15:31:36+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Create a small wooden frame that can hold broken glass shards safely on the desk, using bits of timber from the woodshed and a few bolts from the forge.",
-  "thought": "The stones have been counted enough today. I want to make something useful with the shards I collect."
+  "note": "",
+  "thought": ""
 }

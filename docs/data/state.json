@@ -35,68 +35,70 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 163,
-    "last_wake": "2026-12-08T13:31:33+00:00",
+    "wakeups": 164,
+    "last_wake": "2026-12-08T15:31:36+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T13:31:32+00:00",
+    "start": "2026-12-08T15:31:36+00:00",
     "mood": "content",
     "steps": [
-      {
-        "place": "courtyard",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "continue stone counting, note any moss spread",
-        "thoughts": [
-          "Stone still stubbornly whole",
-          "Moth might be a sign"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "sharpen tools for upcoming repairs",
-        "thoughts": [
-          "Blade needs a good edge",
-          "Fire's a picky boss"
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "rest and warm up",
+        "note": "",
         "thoughts": [
-          "Warmth feels like a paycheck",
-          "Maybe check the roof later"
+          "The heat feels like a coworker on a slow day"
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Need to check the bolt tightness again"
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Watch for more moss spreading"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "List the shards I collected today"
         ]
       }
-    ],
-    "applied_until": "2026-12-08T14:58:39+00:00",
-    "live_thought": {
-      "text": "The fire's glow keeps the stone warm enough for now",
-      "time": "2026-12-08T14:58:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T15:30:29+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-08T15:31:36+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Create a small wooden frame that can hold broken glass shards safely on the desk, using bits of timber from the woodshed and a few bolts from the forge.",
-    "thought": "The stones have been counted enough today. I want to make something useful with the shards I collect."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 95.0,
-    "warmth": 75.8,
-    "inspiration": 83.1,
-    "spirit": 73.2
+    "rest": 89.0,
+    "warmth": 78.3,
+    "inspiration": 71.1,
+    "spirit": 78.6
   },
   "needs_prev": {
     "rest": 94.7,
@@ -104,7 +106,7 @@
     "inspiration": 83.1,
     "spirit": 73.8
   },
-  "needs_at": "2026-12-08T15:30:29+00:00",
+  "needs_at": "2026-12-08T15:31:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -202,109 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glasshouse Roof Reinforcement",
-        "about": "A set of wooden slats to brace the broken glasshouse roof",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.2
-            ],
-            "pos": [
-              -0.4,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.2
-            ],
-            "pos": [
-              -0.2,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.2
-            ],
-            "pos": [
-              0.2,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.8,
-              0.2
-            ],
-            "pos": [
-              0.4,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          }
-        ],
-        "made": "2026-12-06T02:30:28+00:00"
-      },
       {
         "name": "Glasshouse Roof Cross‑Brace",
         "about": "Simple wooden braces to stiffen the glasshouse roof",
@@ -2169,6 +2068,109 @@
           }
         ],
         "made": "2026-12-08T02:39:44+00:00"
+      },
+      {
+        "name": "Shard Holder",
+        "about": "A small wooden rack for keeping broken glass shards on the desk.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.16,
+              -0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.3,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.16,
+              0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.1
+            ],
+            "pos": [
+              -0.04,
+              0.16,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.3,
+              0.1
+            ],
+            "pos": [
+              0.04,
+              0.16,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-12-08T15:30:33+00:00"
       }
     ],
     "buildings": [
@@ -2272,8 +2274,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T14:58:39+00:00",
-    "seen_until": "2026-12-08T13:25:27+00:00"
+    "updated": "2026-12-08T15:31:36+00:00",
+    "seen_until": "2026-12-08T15:25:28+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2560,5 +2562,5 @@
       }
     }
   },
-  "exported": "2026-12-08T15:30:29+00:00"
+  "exported": "2026-12-08T15:31:36+00:00"
 }
