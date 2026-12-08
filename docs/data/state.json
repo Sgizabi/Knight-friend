@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-08T02:36:36+00:00",
+    "since": "2026-12-08T02:39:40+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "secure the roof further to prevent collapse",
-    "thought": "The rain's steady tap makes me think the roof plates could use another check."
+    "note": "continue reinforcing the roof to prevent collapse",
+    "thought": "The rain's still drumming, the fire's steady. I could tighten up the roof a bit more before it gets any worse."
   },
   "needs": {
-    "rest": 53.7,
-    "warmth": 89.9,
-    "inspiration": 57.1,
-    "spirit": 84.6
+    "rest": 47.7,
+    "warmth": 91.0,
+    "inspiration": 45.1,
+    "spirit": 87.7
   },
   "needs_prev": {
     "rest": 58.4,
@@ -115,7 +115,7 @@
     "inspiration": 80.4,
     "spirit": 76.7
   },
-  "needs_at": "2026-12-08T02:36:36+00:00",
+  "needs_at": "2026-12-08T02:39:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -213,147 +213,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glasshouse Roof Reinforcement",
-        "about": "Simple brace to keep broken roof from falling",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.6,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              -0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.6,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.03,
-              0.8
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              -0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#aaaaaa"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#aaaaaa"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              -0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.4
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          }
-        ],
-        "made": "2026-12-05T02:39:43+00:00"
-      },
       {
         "name": "East Wall Support",
         "about": "A simple wooden brace for the broken east wall",
@@ -2180,6 +2039,128 @@
           }
         ],
         "made": "2026-12-08T02:33:36+00:00"
+      },
+      {
+        "name": "East Wall Roof Reinforcement Plate",
+        "about": "A simple metal brace to catch falling stones",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              1.2,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.55,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.8
+            ],
+            "pos": [
+              -0.55,
+              0.55,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.8
+            ],
+            "pos": [
+              0.55,
+              0.55,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.4,
+              0.1
+            ],
+            "pos": [
+              -0.55,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.4,
+              0.1
+            ],
+            "pos": [
+              0.55,
+              0.75,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.9,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          }
+        ],
+        "made": "2026-12-08T02:36:39+00:00"
       }
     ],
     "buildings": [
@@ -2536,5 +2517,5 @@
       }
     }
   },
-  "exported": "2026-12-08T02:36:36+00:00"
+  "exported": "2026-12-08T02:39:40+00:00"
 }
