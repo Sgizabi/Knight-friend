@@ -40,82 +40,41 @@
     "nights_slept_through": 72
   },
   "plan": {
-    "start": "2026-12-08T02:40:47+00:00",
+    "start": "2026-12-08T05:00:27+00:00",
     "mood": "content",
+    "applied_until": "2026-12-08T05:00:27+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Warmth feels decent after metal work.",
-          "Fire's crackle is louder than rain."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Check bolt tension on new plates.",
-          "Make sure no rust is forming."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Count remaining logs.",
-          "Rain shouldn't soak them."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the snow.",
-          "Dream of a dry courtyard."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-08T04:30:24+00:00",
-    "live_thought": {
-      "text": "The fire crackles, warm stone under my fingers.",
-      "time": "2026-12-08T04:30:24+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T04:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-08T05:00:28+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 49.9,
+    "warmth": 89.6,
+    "inspiration": 34.5,
+    "spirit": 85.4
+  },
+  "needs_prev": {
     "rest": 48.7,
     "warmth": 89.3,
     "inspiration": 34.5,
     "spirit": 86.4
   },
-  "needs_prev": {
-    "rest": 47.4,
-    "warmth": 89.0,
-    "inspiration": 34.5,
-    "spirit": 87.4
-  },
-  "needs_at": "2026-12-08T04:30:25+00:00",
+  "needs_at": "2026-12-08T05:00:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -173,14 +132,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2283,7 +2242,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T04:30:24+00:00",
+    "updated": "2026-12-08T05:00:27+00:00",
     "seen_until": "2026-12-08T02:25:28+00:00"
   },
   "gifts": [],
@@ -2298,12 +2257,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-06T20:36:06+00:00",
-        "end": "2026-12-07T02:33:43+00:00",
-        "kind": "cloudy",
-        "intensity": 0.53
-      },
       {
         "start": "2026-12-07T02:33:43+00:00",
         "end": "2026-12-07T07:26:27+00:00",
@@ -2439,13 +2392,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T04:00:00+00:00",
-      "end": "2026-12-08T05:00:00+00:00",
-      "kinds": [
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-08T05:00:00+00:00",
       "end": "2026-12-08T06:00:00+00:00",
       "kinds": [
@@ -2504,6 +2450,15 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-08T12:00:00+00:00",
+      "end": "2026-12-08T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat"
+      ]
     }
   ],
   "creatures": {
@@ -2544,5 +2499,5 @@
       }
     }
   },
-  "exported": "2026-12-08T04:30:25+00:00"
+  "exported": "2026-12-08T05:00:28+00:00"
 }

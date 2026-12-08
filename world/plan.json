@@ -1,55 +1,14 @@
 {
-  "start": "2026-12-08T02:40:47+00:00",
+  "start": "2026-12-08T05:00:27+00:00",
   "mood": "content",
+  "applied_until": "2026-12-08T05:00:27+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Warmth feels decent after metal work.",
-        "Fire's crackle is louder than rain."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Check bolt tension on new plates.",
-        "Make sure no rust is forming."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Count remaining logs.",
-        "Rain shouldn't soak them."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the snow.",
-        "Dream of a dry courtyard."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-08T04:30:24+00:00",
-  "live_thought": {
-    "text": "The fire crackles, warm stone under my fingers.",
-    "time": "2026-12-08T04:30:24+00:00"
-  }
+  ]
 }
