@@ -87,11 +87,16 @@
           "Hope the roof holds."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-08T01:30:25+00:00",
+    "live_thought": {
+      "text": "Rain drums, steel glows, I tighten the bolt.",
+      "time": "2026-12-08T01:30:25+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T01:01:37+00:00",
+    "since": "2026-12-08T01:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 60.0,
+    "warmth": 90.2,
+    "inspiration": 80.4,
+    "spirit": 77.4
+  },
+  "needs_prev": {
     "rest": 59.6,
     "warmth": 87.2,
     "inspiration": 80.4,
     "spirit": 78.1
   },
-  "needs_prev": {
-    "rest": 61.4,
-    "warmth": 86.8,
-    "inspiration": 72.0,
-    "spirit": 78.8
-  },
-  "needs_at": "2026-12-08T01:01:37+00:00",
+  "needs_at": "2026-12-08T01:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2411,7 +2416,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T01:01:37+00:00",
+    "updated": "2026-12-08T01:30:25+00:00",
     "seen_until": "2026-12-08T00:55:32+00:00"
   },
   "gifts": [],
@@ -2666,5 +2671,5 @@
       }
     }
   },
-  "exported": "2026-12-08T01:01:37+00:00"
+  "exported": "2026-12-08T01:30:25+00:00"
 }
