@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-08T21:30:24+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-08T21:30:27+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "create a simple lamp using shards and wood to add light to the workbench",
+    "thought": "The fire feels steady, the shards are humming in my pocket. I could tighten something else or make a small lamp for the desk."
   },
   "needs": {
-    "rest": 74.5,
-    "warmth": 86.3,
+    "rest": 75.1,
+    "warmth": 86.6,
     "inspiration": 67.8,
-    "spirit": 76.6
+    "spirit": 75.9
   },
   "needs_prev": {
     "rest": 74.5,
@@ -111,7 +111,7 @@
     "inspiration": 67.8,
     "spirit": 76.6
   },
-  "needs_at": "2026-12-08T21:30:24+00:00",
+  "needs_at": "2026-12-08T21:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2572,5 +2572,5 @@
       }
     }
   },
-  "exported": "2026-12-08T21:30:24+00:00"
+  "exported": "2026-12-08T21:30:27+00:00"
 }
