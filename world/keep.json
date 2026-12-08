@@ -10655,6 +10655,106 @@
         }
       ],
       "made": "2026-12-08T21:30:31+00:00"
+    },
+    {
+      "name": "Glass Shard Desk Lamp",
+      "about": "A small lamp made from offcut wood and a glass shard, with a tightened bolt.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.3,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.04,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.36,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.08,
+            0.02,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.42,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#A0A0A0"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.06
+          ],
+          "pos": [
+            0.0,
+            0.48,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#7F7FFF"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.005,
+            0.005,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.51,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        }
+      ],
+      "made": "2026-12-08T23:30:30+00:00"
     }
   ],
   "buildings": [
