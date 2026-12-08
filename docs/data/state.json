@@ -36,13 +36,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 162,
-    "last_wake": "2026-12-08T09:00:29+00:00",
-    "nights_slept_through": 75
+    "last_wake": "2026-12-08T11:00:31+00:00",
+    "nights_slept_through": 76
   },
   "plan": {
     "start": "2026-12-08T11:00:31+00:00",
     "mood": "content",
-    "applied_until": "2026-12-08T11:00:31+00:00",
+    "applied_until": "2026-12-08T12:00:37+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -51,30 +51,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "The fire flickers, cold stone under my palm.",
+      "time": "2026-12-08T12:00:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T11:00:32+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-08T12:00:38+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 68.6,
+    "inspiration": 64.6,
+    "spirit": 74.7
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 71.6,
     "inspiration": 60.3,
     "spirit": 76.0
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 77.6,
-    "inspiration": 51.7,
-    "spirit": 78.8
-  },
-  "needs_at": "2026-12-08T11:00:32+00:00",
+  "needs_at": "2026-12-08T12:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2242,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T11:00:31+00:00",
+    "updated": "2026-12-08T12:00:37+00:00",
     "seen_until": "2026-12-08T02:25:28+00:00"
   },
   "gifts": [],
@@ -2398,17 +2402,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T11:00:00+00:00",
-      "end": "2026-12-08T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-08T12:00:00+00:00",
       "end": "2026-12-08T13:00:00+00:00",
       "kinds": [
@@ -2488,10 +2481,44 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-08T19:00:00+00:00",
+      "end": "2026-12-08T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "crawl-202612081311",
+        "kind": "crawl",
+        "start": "2026-12-08T13:11:00+00:00",
+        "end": "2026-12-08T14:59:00+00:00",
+        "variant": {
+          "size": 1.13,
+          "hue": 0.012,
+          "mark": "",
+          "age": ""
+        },
+        "chain": 1,
+        "render": "crawl",
+        "nature": "hostile",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "a dark line on the plain that is a little closer each day"
+      }
+    ],
     "seeing": 1,
     "traces": [
       {
@@ -2528,5 +2555,5 @@
       }
     }
   },
-  "exported": "2026-12-08T11:00:32+00:00"
+  "exported": "2026-12-08T12:00:38+00:00"
 }
