@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-08T02:30:29+00:00",
+    "since": "2026-12-08T02:33:33+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "install additional plates to brace the open gap and prevent collapse",
-    "thought": "The rain's steady tap makes the new bolts feel secure, so I’ll keep working on the roof before the night deepens."
+    "note": "strengthen the roof against the storm and keep the keep dry",
+    "thought": "The rain keeps hammering but the new plate holds. I could add another reinforcement to the roof before the night deepens."
   },
   "needs": {
-    "rest": 65.7,
-    "warmth": 87.4,
-    "inspiration": 81.1,
-    "spirit": 76.0
+    "rest": 59.7,
+    "warmth": 88.7,
+    "inspiration": 69.1,
+    "spirit": 80.8
   },
   "needs_prev": {
     "rest": 58.4,
@@ -115,7 +115,7 @@
     "inspiration": 80.4,
     "spirit": 76.7
   },
-  "needs_at": "2026-12-08T02:30:29+00:00",
+  "needs_at": "2026-12-08T02:33:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -213,166 +213,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "East Wall Roof Support",
-        "about": "Simple wooden braces to keep the east wall roof from falling",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.9,
-              0.05
-            ],
-            "pos": [
-              -0.4,
-              0.45,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.9,
-              0.05
-            ],
-            "pos": [
-              0.4,
-              0.45,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.8,
-              0.05,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.8,
-              0.05,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.45,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.45,
-              0.05
-            ],
-            "pos": [
-              -0.4,
-              0.225,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.45,
-              0.05
-            ],
-            "pos": [
-              0.4,
-              0.225,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.1,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              0.2
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.1,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              -0.2
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          }
-        ],
-        "made": "2026-12-05T02:30:30+00:00"
-      },
       {
         "name": "Glasshouse Roof Reinforcement",
         "about": "A lightweight lattice to brace the open roof.",
@@ -2313,6 +2153,109 @@
           }
         ],
         "made": "2026-12-07T23:00:39+00:00"
+      },
+      {
+        "name": "Roof Reinforcement Plate",
+        "about": "A simple metal plate with bolt holes to fasten to stone beams.",
+        "placement": "wall",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.6,
+              0.02,
+              0.4
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              -0.25,
+              0.58,
+              -0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.25,
+              0.58,
+              -0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              -0.25,
+              0.58,
+              0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.25,
+              0.58,
+              0.15
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-08T02:30:32+00:00"
       }
     ],
     "buildings": [
@@ -2669,5 +2612,5 @@
       }
     }
   },
-  "exported": "2026-12-08T02:30:29+00:00"
+  "exported": "2026-12-08T02:33:33+00:00"
 }
