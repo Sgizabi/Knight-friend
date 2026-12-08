@@ -83,11 +83,16 @@
           "Should I catalog the crow as a pest?"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-08T20:00:41+00:00",
+    "live_thought": {
+      "text": "Stone cool, crows stare, fire hums, bolt check awaits.",
+      "time": "2026-12-08T20:00:41+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T19:31:45+00:00",
+    "since": "2026-12-08T20:00:42+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -96,17 +101,17 @@
   },
   "needs": {
     "rest": 77.5,
+    "warmth": 89.0,
+    "inspiration": 67.8,
+    "spirit": 78.0
+  },
+  "needs_prev": {
+    "rest": 77.5,
     "warmth": 85.7,
     "inspiration": 67.8,
     "spirit": 78.7
   },
-  "needs_prev": {
-    "rest": 83.0,
-    "warmth": 83.5,
-    "inspiration": 79.8,
-    "spirit": 74.0
-  },
-  "needs_at": "2026-12-08T19:31:45+00:00",
+  "needs_at": "2026-12-08T20:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2293,7 +2298,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T19:31:45+00:00",
+    "updated": "2026-12-08T20:00:41+00:00",
     "seen_until": "2026-12-08T19:25:36+00:00"
   },
   "gifts": [],
@@ -2449,18 +2454,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-08T19:00:00+00:00",
-      "end": "2026-12-08T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-08T20:00:00+00:00",
       "end": "2026-12-08T21:00:00+00:00",
       "kinds": [
@@ -2538,6 +2531,13 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-09T03:00:00+00:00",
+      "end": "2026-12-09T04:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -2578,5 +2578,5 @@
       }
     }
   },
-  "exported": "2026-12-08T19:31:45+00:00"
+  "exported": "2026-12-08T20:00:42+00:00"
 }
