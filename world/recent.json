@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-30T21:01:44+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I checked the stair again. Found a stone that had shifted near the top. Pushed it back and tightened the mortar. The fire muttered about my slow pace. A glass shard fell from my pocket and rolled under a board. I set it aside for later.",
-    "creations": []
-  },
-  {
     "time": "2026-11-30T23:01:48+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +492,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I tightened the two new roof plates onto the east wall. The metal was cold, but the bolts held. While I was working a tiny icicle formed on the edge of the metal; it melted quickly as the fire's heat drifted in. A sparrow landed on the forge door and stared at me for a moment before hopping away. I noticed a faint smell of wet pine from the woodshed; the logs are still dry enough. The candle on the desk flickered unevenly, reminding me to check the wick later. The rain kept drumming, but the new pieces stayed put.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T13:31:32+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I walked the courtyard again and checked the stones. No fresh cracks. A moth fluttered near the fire and lingered before it drifted away. I wondered if it was looking for a warm spot or just bored with the stone.",
     "creations": []
   }
 ]

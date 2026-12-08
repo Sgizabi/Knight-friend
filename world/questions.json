@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261206",
-      "items": [
-        {
-          "id": "t20261206-0",
-          "text": "Did the sparrow enjoy the seed you left?"
-        },
-        {
-          "id": "t20261206-1",
-          "text": "Why do you keep counting those extra slabs?"
-        },
-        {
-          "id": "t20261206-2",
-          "text": "Is the east wall feeling sturdier now?"
-        },
-        {
-          "id": "t20261206-3",
-          "text": "Did the cat judge your sketching skills?"
-        },
-        {
-          "id": "t20261206-4",
-          "text": "How's the bathhouse after the final verification?"
-        },
-        {
-          "id": "t20261206-5",
-          "text": "Do you ever miss the sound of rain on the roof?"
-        }
-      ]
-    },
-    {
       "date": "20261207",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261207-5",
           "text": "How’s the bathhouse’s steam on a dry morning?"
+        }
+      ]
+    },
+    {
+      "date": "20261208",
+      "items": [
+        {
+          "id": "t20261208-0",
+          "text": "Did the moss win any battles on the slabs?"
+        },
+        {
+          "id": "t20261208-1",
+          "text": "What’s the fox up to after slipping by?"
+        },
+        {
+          "id": "t20261208-2",
+          "text": "Did the sparrow enjoy your forge’s heat?"
+        },
+        {
+          "id": "t20261208-3",
+          "text": "Any trouble keeping the roof plates from freezing?"
+        },
+        {
+          "id": "t20261208-4",
+          "text": "How’s the bathhouse’s steam treating your boots?"
+        },
+        {
+          "id": "t20261208-5",
+          "text": "Did the beetle leave a souvenir on the courtyard?"
         }
       ]
     }

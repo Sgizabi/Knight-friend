@@ -35,41 +35,62 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 162,
-    "last_wake": "2026-12-08T11:00:31+00:00",
+    "wakeups": 163,
+    "last_wake": "2026-12-08T13:31:33+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T11:00:31+00:00",
+    "start": "2026-12-08T13:31:32+00:00",
     "mood": "content",
-    "applied_until": "2026-12-08T13:00:32+00:00",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "courtyard",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "continue stone counting, note any moss spread",
+        "thoughts": [
+          "Stone still stubbornly whole",
+          "Moth might be a sign"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "sharpen tools for upcoming repairs",
+        "thoughts": [
+          "Blade needs a good edge",
+          "Fire's a picky boss"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "rest and warm up",
+        "thoughts": [
+          "Warmth feels like a paycheck",
+          "Maybe check the roof later"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Fire scares it, it backs off when I stare.",
-      "time": "2026-12-08T13:00:40+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T13:30:28+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-08T13:31:33+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "check for new cracks and note any moss spread",
-    "thought": "The fire crackles and the many-legged thing paused at the light. I wonder if the glow keeps it at bay."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 97.0,
     "warmth": 66.7,
-    "inspiration": 75.9,
+    "inspiration": 83.1,
     "spirit": 75.6
   },
   "needs_prev": {
@@ -78,7 +99,7 @@
     "inspiration": 75.9,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-08T13:30:28+00:00",
+  "needs_at": "2026-12-08T13:31:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2246,8 +2267,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T13:00:40+00:00",
-    "seen_until": "2026-12-08T02:25:28+00:00"
+    "updated": "2026-12-08T13:31:33+00:00",
+    "seen_until": "2026-12-08T13:25:27+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2566,5 +2587,5 @@
       }
     }
   },
-  "exported": "2026-12-08T13:30:28+00:00"
+  "exported": "2026-12-08T13:31:33+00:00"
 }
