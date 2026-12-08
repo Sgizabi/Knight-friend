@@ -83,11 +83,16 @@
           "Fire is a demanding coworker today"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-08T18:00:33+00:00",
+    "live_thought": {
+      "text": "Stone feels cool, crows watch, I count the logs.",
+      "time": "2026-12-08T18:00:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T17:31:33+00:00",
+    "since": "2026-12-08T18:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.6,
+    "warmth": 82.0,
+    "inspiration": 79.8,
+    "spirit": 75.2
+  },
+  "needs_prev": {
     "rest": 83.8,
     "warmth": 78.8,
     "inspiration": 79.8,
     "spirit": 75.8
   },
-  "needs_prev": {
-    "rest": 86.4,
-    "warmth": 78.1,
-    "inspiration": 71.1,
-    "spirit": 76.5
-  },
-  "needs_at": "2026-12-08T17:31:33+00:00",
+  "needs_at": "2026-12-08T18:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2274,7 +2279,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T17:31:33+00:00",
+    "updated": "2026-12-08T18:00:33+00:00",
     "seen_until": "2026-12-08T17:25:28+00:00"
   },
   "gifts": [],
@@ -2360,6 +2365,12 @@
         "end": "2026-12-09T23:35:54+00:00",
         "kind": "wind",
         "intensity": 0.8
+      },
+      {
+        "start": "2026-12-09T23:35:54+00:00",
+        "end": "2026-12-10T05:18:49+00:00",
+        "kind": "wind",
+        "intensity": 0.58
       }
     ],
     "effects": {
@@ -2429,16 +2440,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-08T17:00:00+00:00",
-      "end": "2026-12-08T18:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "flock",
-        "ducks"
-      ]
-    },
     {
       "start": "2026-12-08T18:00:00+00:00",
       "end": "2026-12-08T19:00:00+00:00",
@@ -2519,6 +2520,18 @@
         "owl",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-09T01:00:00+00:00",
+      "end": "2026-12-09T02:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "fox",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2559,5 +2572,5 @@
       }
     }
   },
-  "exported": "2026-12-08T17:31:33+00:00"
+  "exported": "2026-12-08T18:00:34+00:00"
 }

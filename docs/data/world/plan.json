@@ -42,5 +42,10 @@
         "Fire is a demanding coworker today"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-08T18:00:33+00:00",
+  "live_thought": {
+    "text": "Stone feels cool, crows watch, I count the logs.",
+    "time": "2026-12-08T18:00:33+00:00"
+  }
 }
