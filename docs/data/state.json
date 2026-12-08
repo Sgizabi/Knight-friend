@@ -35,64 +35,73 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 160,
-    "last_wake": "2026-12-07T23:02:45+00:00",
+    "wakeups": 161,
+    "last_wake": "2026-12-08T01:01:37+00:00",
     "nights_slept_through": 72
   },
   "plan": {
-    "start": "2026-12-07T23:01:42+00:00",
-    "mood": "content",
+    "start": "2026-12-08T01:01:37+00:00",
+    "mood": "curious",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "Warm up and dry boots",
+        "thoughts": [
+          "Cold stone still clings to my boots.",
+          "Rain sounds like a drumbeat."
+        ]
+      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "check bolt tightness",
+        "emote": "dots",
+        "note": "Check bolt reinforcements for rust",
         "thoughts": [
-          "These bolts need a second look."
+          "Bolt heads look dull.",
+          "Maybe a bit of oil will help."
         ]
       },
       {
         "place": "woodshed",
-        "action": "gaze",
+        "action": "stand",
         "minutes": 20,
-        "emote": "dots",
-        "note": "inspect logs",
+        "emote": "spark",
+        "note": "Arrange logs for tomorrow",
         "thoughts": [
-          "Logs look dry enough for tonight."
+          "Logs are still dry enough.",
+          "Fox might return."
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "rest a bit",
+        "emote": "zzz",
+        "note": "Rest before night deepens",
         "thoughts": [
-          "Rain sounds like a noisy coworker."
+          "Rain will keep the roof busy.",
+          "Hope the roof holds."
         ]
       }
-    ],
-    "applied_until": "2026-12-08T00:30:27+00:00",
-    "live_thought": {
-      "text": "Rain drums, stone warm, fox watches.",
-      "time": "2026-12-08T00:30:27+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T01:00:33+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-08T01:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count and note any new cracks",
-    "thought": "I’ve been bolting metal all day. My mind is itching for a break from the clang."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 62.6,
+    "rest": 59.6,
     "warmth": 87.2,
-    "inspiration": 72.0,
+    "inspiration": 80.4,
     "spirit": 78.1
   },
   "needs_prev": {
@@ -101,7 +110,7 @@
     "inspiration": 72.0,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-08T01:00:33+00:00",
+  "needs_at": "2026-12-08T01:01:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2402,8 +2411,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T00:30:27+00:00",
-    "seen_until": "2026-12-07T22:55:33+00:00"
+    "updated": "2026-12-08T01:01:37+00:00",
+    "seen_until": "2026-12-08T00:55:32+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2657,5 +2666,5 @@
       }
     }
   },
-  "exported": "2026-12-08T01:00:33+00:00"
+  "exported": "2026-12-08T01:01:37+00:00"
 }

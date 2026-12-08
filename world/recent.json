@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-11-30T17:01:43+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I finished the final Lantern Guard and placed it on the workbench. The bolt sat tighter than I thought, so I gave it another turn. A stray glass shard fell off and I knocked it onto the floor.",
-    "creations": []
-  },
-  {
     "time": "2026-11-30T19:01:40+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -500,6 +492,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I set the new Shard Keeper frame reinforcement on the stone floor. The rain hammers the roof louder than usual. A mouse scurried past the hearth and vanished into a crack. I wonder if the moss will claim more slabs soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T01:01:37+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I walked the courtyard again, but the rain kept the stones slick. No new cracks showed, but a small fox slipped past the forge doorway and vanished behind the woodshed. I noted the dampness on my boots and thought the rain might actually help the mortar set faster.",
     "creations": []
   }
 ]

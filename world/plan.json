@@ -1,41 +1,50 @@
 {
-  "start": "2026-12-07T23:01:42+00:00",
-  "mood": "content",
+  "start": "2026-12-08T01:01:37+00:00",
+  "mood": "curious",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "Warm up and dry boots",
+      "thoughts": [
+        "Cold stone still clings to my boots.",
+        "Rain sounds like a drumbeat."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "check bolt tightness",
+      "emote": "dots",
+      "note": "Check bolt reinforcements for rust",
       "thoughts": [
-        "These bolts need a second look."
+        "Bolt heads look dull.",
+        "Maybe a bit of oil will help."
       ]
     },
     {
       "place": "woodshed",
-      "action": "gaze",
+      "action": "stand",
       "minutes": 20,
-      "emote": "dots",
-      "note": "inspect logs",
+      "emote": "spark",
+      "note": "Arrange logs for tomorrow",
       "thoughts": [
-        "Logs look dry enough for tonight."
+        "Logs are still dry enough.",
+        "Fox might return."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "rest a bit",
+      "emote": "zzz",
+      "note": "Rest before night deepens",
       "thoughts": [
-        "Rain sounds like a noisy coworker."
+        "Rain will keep the roof busy.",
+        "Hope the roof holds."
       ]
     }
-  ],
-  "applied_until": "2026-12-08T00:30:27+00:00",
-  "live_thought": {
-    "text": "Rain drums, stone warm, fox watches.",
-    "time": "2026-12-08T00:30:27+00:00"
-  }
+  ]
 }
