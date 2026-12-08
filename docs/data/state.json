@@ -42,7 +42,7 @@
   "plan": {
     "start": "2026-12-08T11:00:31+00:00",
     "mood": "content",
-    "applied_until": "2026-12-08T12:00:37+00:00",
+    "applied_until": "2026-12-08T12:30:35+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -53,13 +53,13 @@
       }
     ],
     "live_thought": {
-      "text": "The fire flickers, cold stone under my palm.",
-      "time": "2026-12-08T12:00:37+00:00"
+      "text": "The crows stare, the stone is cool, I could linger a bit longer.",
+      "time": "2026-12-08T12:30:35+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-08T12:00:38+00:00",
+    "since": "2026-12-08T12:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -68,17 +68,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 67.1,
+    "inspiration": 66.5,
+    "spirit": 74.1
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 68.6,
     "inspiration": 64.6,
     "spirit": 74.7
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 71.6,
-    "inspiration": 60.3,
-    "spirit": 76.0
-  },
-  "needs_at": "2026-12-08T12:00:38+00:00",
+  "needs_at": "2026-12-08T12:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -136,14 +136,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2246,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T12:00:37+00:00",
+    "updated": "2026-12-08T12:30:35+00:00",
     "seen_until": "2026-12-08T02:25:28+00:00"
   },
   "gifts": [],
@@ -2555,5 +2555,5 @@
       }
     }
   },
-  "exported": "2026-12-08T12:00:38+00:00"
+  "exported": "2026-12-08T12:30:35+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "start": "2026-12-08T11:00:31+00:00",
   "mood": "content",
-  "applied_until": "2026-12-08T12:00:37+00:00",
+  "applied_until": "2026-12-08T12:30:35+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "The fire flickers, cold stone under my palm.",
-    "time": "2026-12-08T12:00:37+00:00"
+    "text": "The crows stare, the stone is cool, I could linger a bit longer.",
+    "time": "2026-12-08T12:30:35+00:00"
   }
 }
