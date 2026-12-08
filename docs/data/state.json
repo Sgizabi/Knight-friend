@@ -35,74 +35,69 @@
       ]
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 164,
-    "last_wake": "2026-12-08T15:31:36+00:00",
+    "wakeups": 165,
+    "last_wake": "2026-12-08T17:31:33+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T15:31:36+00:00",
+    "start": "2026-12-08T17:31:33+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The heat feels like a coworker on a slow day"
-        ]
-      },
-      {
-        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "spark",
+        "note": "check bolts and tighten any loose pieces",
         "thoughts": [
-          "Need to check the bolt tightness again"
+          "Stone feels colder than my coffee"
         ]
       },
       {
-        "place": "courtyard",
-        "action": "pace",
+        "place": "woodshed",
+        "action": "stand",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "spark",
+        "note": "stack logs and count remaining",
         "thoughts": [
-          "Watch for more moss spreading"
+          "Eleven logs, still enough for a day"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "spark",
+        "note": "update inventory list",
         "thoughts": [
-          "List the shards I collected today"
+          "Glass shards still rattle in my pocket"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "rest and warm my hands",
+        "thoughts": [
+          "Fire is a demanding coworker today"
         ]
       }
-    ],
-    "applied_until": "2026-12-08T17:00:33+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stone cool under my hand.",
-      "time": "2026-12-08T17:00:33+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-08T17:30:29+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-08T17:31:33+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Make a quick inventory of the courtyard wall stones and note any size changes.",
-    "thought": "The fire's crackle feels like a coworker reminding me to check the stones again."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 86.8,
+    "rest": 83.8,
     "warmth": 78.8,
-    "inspiration": 71.1,
+    "inspiration": 79.8,
     "spirit": 75.8
   },
   "needs_prev": {
@@ -111,7 +106,7 @@
     "inspiration": 71.1,
     "spirit": 76.5
   },
-  "needs_at": "2026-12-08T17:30:29+00:00",
+  "needs_at": "2026-12-08T17:31:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2279,8 +2274,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-08T17:00:33+00:00",
-    "seen_until": "2026-12-08T15:25:28+00:00"
+    "updated": "2026-12-08T17:31:33+00:00",
+    "seen_until": "2026-12-08T17:25:28+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2564,5 +2559,5 @@
       }
     }
   },
-  "exported": "2026-12-08T17:30:29+00:00"
+  "exported": "2026-12-08T17:31:33+00:00"
 }

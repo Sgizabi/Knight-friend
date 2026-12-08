@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-08T15:31:36+00:00",
+  "start": "2026-12-08T17:31:33+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The heat feels like a coworker on a slow day"
-      ]
-    },
-    {
-      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "spark",
+      "note": "check bolts and tighten any loose pieces",
       "thoughts": [
-        "Need to check the bolt tightness again"
+        "Stone feels colder than my coffee"
       ]
     },
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "woodshed",
+      "action": "stand",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "spark",
+      "note": "stack logs and count remaining",
       "thoughts": [
-        "Watch for more moss spreading"
+        "Eleven logs, still enough for a day"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "spark",
+      "note": "update inventory list",
       "thoughts": [
-        "List the shards I collected today"
+        "Glass shards still rattle in my pocket"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "rest and warm my hands",
+      "thoughts": [
+        "Fire is a demanding coworker today"
       ]
     }
-  ],
-  "applied_until": "2026-12-08T17:00:33+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone cool under my hand.",
-    "time": "2026-12-08T17:00:33+00:00"
-  }
+  ]
 }

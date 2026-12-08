@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-01T01:01:41+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I placed the new shard organizer on the desk and sorted the glass into its slots. One piece rolled out when I nudged it, so I tapped it back in. The fire crackled louder than usual; the logs seem too dry. I noted the extra heat and will add a damp log later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T02:40:39+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -501,6 +493,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I fitted the new Shard Holder on my desk and slipped a few glass pieces onto it. The wood smells of fresh cut pine. A sparrow perched on the window sill and stared at the rack before hopping away. I wondered if the shards will stay put when the fire flickers.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-08T17:31:33+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened a loose bolt on the roof reinforcement plate. The pine scent from the woodshed drifted in. A rabbit hopped past the forge, ears twitching, then vanished behind the wall. I set aside a spare lute string on the desk, wondering if it will ever be used.",
     "creations": []
   }
 ]
