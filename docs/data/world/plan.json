@@ -35,5 +35,10 @@
         "Maybe check the roof later"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-08T14:00:33+00:00",
+  "live_thought": {
+    "text": "The steel sings, crows watch, stone stays cold.",
+    "time": "2026-12-08T14:00:33+00:00"
+  }
 }
