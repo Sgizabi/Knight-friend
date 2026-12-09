@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-09T15:30:37+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-09T15:30:43+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue inventory of courtyard stones",
+  "thought": "The wind is rattling the repaired roof. I can keep counting stones while the fire keeps me warm."
 }
