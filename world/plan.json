@@ -1,61 +1,14 @@
 {
-  "start": "2026-12-09T02:40:42+00:00",
+  "start": "2026-12-09T05:30:24+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-09T05:30:24+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The heat is a good excuse to linger"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Will this bolt hold when the wind picks up?"
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Those new cracks look like they could widen"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Jotting down the crack feels oddly satisfying"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Fog outside, fire inside – time to recharge"
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-09T04:30:26+00:00",
-  "live_thought": {
-    "text": "Stone cold under my hand, fire keeps the fog at bay.",
-    "time": "2026-12-09T04:30:26+00:00"
-  }
+  ]
 }

@@ -35,88 +35,41 @@
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-09T02:40:42+00:00",
+    "start": "2026-12-09T05:30:24+00:00",
     "mood": "restless",
+    "applied_until": "2026-12-09T05:30:24+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The heat is a good excuse to linger"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Will this bolt hold when the wind picks up?"
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Those new cracks look like they could widen"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "music",
-        "note": "",
-        "thoughts": [
-          "Jotting down the crack feels oddly satisfying"
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Fog outside, fire inside – time to recharge"
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-09T04:30:26+00:00",
-    "live_thought": {
-      "text": "Stone cold under my hand, fire keeps the fog at bay.",
-      "time": "2026-12-09T04:30:26+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T04:30:26+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-09T05:30:24+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 49.3,
+    "warmth": 86.6,
+    "inspiration": 78.3,
+    "spirit": 77.7
+  },
+  "needs_prev": {
     "rest": 46.9,
     "warmth": 85.7,
     "inspiration": 78.3,
     "spirit": 79.2
   },
-  "needs_prev": {
-    "rest": 39.5,
-    "warmth": 86.6,
-    "inspiration": 77.5,
-    "spirit": 80.0
-  },
-  "needs_at": "2026-12-09T04:30:26+00:00",
+  "needs_at": "2026-12-09T05:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -125,7 +78,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2787,
+        "warmth": 0.2757,
         "rest": 0.05
       },
       "away": {
@@ -174,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2259,7 +2212,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T04:30:26+00:00",
+    "updated": "2026-12-09T05:30:24+00:00",
     "seen_until": "2026-12-09T02:25:30+00:00"
   },
   "gifts": [],
@@ -2421,13 +2374,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-09T04:00:00+00:00",
-      "end": "2026-12-09T05:00:00+00:00",
-      "kinds": [
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-09T05:00:00+00:00",
       "end": "2026-12-09T06:00:00+00:00",
       "kinds": [
@@ -2486,6 +2432,11 @@
         "hares",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-09T12:00:00+00:00",
+      "end": "2026-12-09T13:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2526,5 +2477,5 @@
       }
     }
   },
-  "exported": "2026-12-09T04:30:26+00:00"
+  "exported": "2026-12-09T05:30:24+00:00"
 }
