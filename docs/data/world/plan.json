@@ -1,25 +1,35 @@
 {
-  "start": "2026-12-09T13:31:33+00:00",
-  "mood": "restless",
+  "start": "2026-12-09T15:31:47+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "forge",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "spark",
+      "note": "sharpen tools",
       "thoughts": [
-        "The bellows need a tighter grip."
+        "stone still stubborn"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "continue stone count",
+      "thoughts": [
+        "wind likes to shift slabs"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "spark",
+      "note": "add a log to the fire",
       "thoughts": [
-        "Four logs left; need more soon."
+        "log almost gone"
       ]
     },
     {
@@ -27,15 +37,10 @@
       "action": "write",
       "minutes": 20,
       "emote": "spark",
-      "note": "",
+      "note": "note new shard in inventory",
       "thoughts": [
-        "Updating the inventory while the wind rattles."
+        "need to record the fragment"
       ]
     }
-  ],
-  "applied_until": "2026-12-09T15:00:38+00:00",
-  "live_thought": {
-    "text": "The fire crackles, keeping the gale at bay for now.",
-    "time": "2026-12-09T15:00:38+00:00"
-  }
+  ]
 }

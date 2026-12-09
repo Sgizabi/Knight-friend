@@ -30,32 +30,42 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 171,
-    "last_wake": "2026-12-09T13:31:33+00:00",
+    "wakeups": 172,
+    "last_wake": "2026-12-09T15:31:47+00:00",
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-09T13:31:33+00:00",
-    "mood": "restless",
+    "start": "2026-12-09T15:31:47+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "forge",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "spark",
+        "note": "sharpen tools",
         "thoughts": [
-          "The bellows need a tighter grip."
+          "stone still stubborn"
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "continue stone count",
+        "thoughts": [
+          "wind likes to shift slabs"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "spark",
+        "note": "add a log to the fire",
         "thoughts": [
-          "Four logs left; need more soon."
+          "log almost gone"
         ]
       },
       {
@@ -63,31 +73,26 @@
         "action": "write",
         "minutes": 20,
         "emote": "spark",
-        "note": "",
+        "note": "note new shard in inventory",
         "thoughts": [
-          "Updating the inventory while the wind rattles."
+          "need to record the fragment"
         ]
       }
-    ],
-    "applied_until": "2026-12-09T15:00:38+00:00",
-    "live_thought": {
-      "text": "The fire crackles, keeping the gale at bay for now.",
-      "time": "2026-12-09T15:00:38+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T15:30:43+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-09T15:31:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue inventory of courtyard stones",
-    "thought": "The wind is rattling the repaired roof. I can keep counting stones while the fire keeps me warm."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 94.6,
+    "rest": 91.6,
     "warmth": 64.1,
-    "inspiration": 94.7,
+    "inspiration": 97.7,
     "spirit": 67.3
   },
   "needs_prev": {
@@ -96,7 +101,7 @@
     "inspiration": 94.7,
     "spirit": 67.7
   },
-  "needs_at": "2026-12-09T15:30:43+00:00",
+  "needs_at": "2026-12-09T15:31:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -105,7 +110,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2447,
+        "warmth": 0.2446,
         "rest": 0.05
       },
       "away": {
@@ -2239,8 +2244,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T15:00:38+00:00",
-    "seen_until": "2026-12-09T13:25:28+00:00"
+    "updated": "2026-12-09T15:31:47+00:00",
+    "seen_until": "2026-12-09T15:25:39+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2519,5 +2524,5 @@
       }
     }
   },
-  "exported": "2026-12-09T15:30:43+00:00"
+  "exported": "2026-12-09T15:31:47+00:00"
 }

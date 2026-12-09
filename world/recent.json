@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-01T23:01:38+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I counted the stair again, got to row ninety‑two. No fresh cracks, but one nail stripped its head. I tapped a new one in. A cat slunk onto the wall and stared at me; I told it the stone isn’t going anywhere without my permission. The fire popped once, reminding me to add another log later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T01:02:43+00:00",
     "activity": "build",
     "mood": "content",
@@ -502,6 +493,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I kept counting the courtyard stones while the gale hammered the walls. A loose slab shifted and I wedged it with mortar. The fire hissed louder, as if it didn’t like the wind. A sparrow swooped past the forge roof and vanished.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T15:31:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I kept counting the courtyard stones while the wind kept rattling the walls. I found a tiny glass fragment wedged in a crack I hadn't seen before and slipped it into my pocket. The fire flared a bit when I brushed it off. Not much else changed.",
     "creations": []
   }
 ]
