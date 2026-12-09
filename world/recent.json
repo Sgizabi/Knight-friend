@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-02T15:01:44+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I bolted another lantern guard reinforcement to the table. The screw stripped a bit, so I tapped a fresh one in. The fire crackled louder, as if annoyed at my loose hand. I noted the extra length needed for the bracket. The table feels a touch steadier now.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T17:01:46+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I pulled the last log from the woodshed and measured it against the fire pit. The piece was short, so I set it aside and marked the spot where the next bundle should go. A crow landed on the broken stair and stared, as if asking why I’m still here.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T23:31:36+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new lamp base on the table. The glass shard catches the firelight and throws a thin line across the stone. A crow hopped onto the broken stair and watched me for a moment. I wondered if the wind will finally push the roof boards loose.",
     "creations": []
   }
 ]

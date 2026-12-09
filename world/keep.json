@@ -11064,6 +11064,106 @@
         }
       ],
       "made": "2026-12-09T19:30:32+00:00"
+    },
+    {
+      "name": "Glass Shard Lamp Base",
+      "about": "A low stand that holds a candle and a glass shard for light",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.12,
+            0.12,
+            0.05
+          ],
+          "pos": [
+            0.0,
+            0.025,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.3,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#4f4f4f"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.07,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.35,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#6a6a6a"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.45,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b0c4de"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.04,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.48,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#ffd700"
+        }
+      ],
+      "made": "2026-12-09T23:30:32+00:00"
     }
   ],
   "buildings": [

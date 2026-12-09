@@ -30,79 +30,74 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 175,
-    "last_wake": "2026-12-09T21:31:39+00:00",
+    "wakeups": 176,
+    "last_wake": "2026-12-09T23:32:39+00:00",
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-09T21:31:39+00:00",
+    "start": "2026-12-09T23:31:36+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "woodshed",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Gather more twigs for fire",
+        "emote": "spark",
+        "note": "Add fresh kindling, keep warmth steady.",
         "thoughts": [
-          "Need more fuel before night",
-          "Twigs are stubborn in this wind"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "Heat brass for next brace",
-        "thoughts": [
-          "Heat rises, stone feels cooler",
-          "Brass will hold the lamp better"
+          "Wind keeps trying to snuff it.",
+          "Need more logs soon."
         ]
       },
       {
         "place": "workbench",
-        "action": "sit",
+        "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Fit new brace onto lamp",
+        "emote": "question",
+        "note": "Secure the lamp base, test stability.",
         "thoughts": [
-          "Brace fits, click is satisfying",
-          "Spare lute string still in pocket"
+          "Does this brace hold?",
+          "Maybe tighten the screw again."
         ]
       },
       {
-        "place": "fire",
+        "place": "courtyard",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "Inspect doorway rubble, clear any loose stones.",
+        "thoughts": [
+          "One more slab to shift.",
+          "Crows love the open sky."
+        ]
+      },
+      {
+        "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Warm up and watch wind",
+        "emote": "zzz",
+        "note": "Take a short rest before night deepens.",
         "thoughts": [
-          "Wind rattles stones again",
-          "Fire stays stubbornly steady"
+          "Warmth holds, but wind whistles.",
+          "Dream of a steadier roof."
         ]
       }
-    ],
-    "applied_until": "2026-12-09T23:00:28+00:00",
-    "live_thought": {
-      "text": "Fire crackles, wind hisses, I watch the stones.",
-      "time": "2026-12-09T23:00:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T23:30:29+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-09T23:32:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "attach another brass brace to secure the lamp stand",
-    "thought": "The wind rattles the repaired walls, but the fire seems calmer now. I could finish the lamp while the night settles."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 68.2,
-    "warmth": 77.6,
-    "inspiration": 81.6,
-    "spirit": 77.2
+    "rest": 62.2,
+    "warmth": 80.0,
+    "inspiration": 69.6,
+    "spirit": 81.8
   },
   "needs_prev": {
     "rest": 67.2,
@@ -110,7 +105,7 @@
     "inspiration": 81.6,
     "spirit": 76.7
   },
-  "needs_at": "2026-12-09T23:30:29+00:00",
+  "needs_at": "2026-12-09T23:32:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +114,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.22,
+        "warmth": 0.2198,
         "rest": 0.05
       },
       "away": {
@@ -208,147 +203,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Shard Keeper",
-        "about": "A low wooden‑free holder to keep broken glass from rolling away",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.15,
-              0.15,
-              0.6
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.12,
-              0.5
-            ],
-            "pos": [
-              0.0,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.35,
-              0.02,
-              0.35
-            ],
-            "pos": [
-              0.0,
-              1.0,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#444444"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.18,
-              1.1,
-              0.18
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              -0.18,
-              1.1,
-              0.18
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.18,
-              1.1,
-              -0.18
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              -0.18,
-              1.1
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#333333"
-          }
-        ],
-        "made": "2026-12-07T02:39:40+00:00"
-      },
       {
         "name": "Oil Lantern",
         "about": "Simple lantern made from off‑cut wood and metal bits",
@@ -2150,6 +2004,106 @@
           }
         ],
         "made": "2026-12-09T19:30:32+00:00"
+      },
+      {
+        "name": "Glass Shard Lamp Base",
+        "about": "A low stand that holds a candle and a glass shard for light",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.12,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.3,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#4f4f4f"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.07,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6a6a6a"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.45,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b0c4de"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.04,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.48,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffd700"
+          }
+        ],
+        "made": "2026-12-09T23:30:32+00:00"
       }
     ],
     "buildings": [
@@ -2253,8 +2207,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T23:00:28+00:00",
-    "seen_until": "2026-12-09T21:25:34+00:00"
+    "updated": "2026-12-09T23:32:39+00:00",
+    "seen_until": "2026-12-09T23:25:27+00:00"
   },
   "gifts": [
     "oak"
@@ -2531,5 +2485,5 @@
       }
     }
   },
-  "exported": "2026-12-09T23:30:29+00:00"
+  "exported": "2026-12-09T23:32:39+00:00"
 }
