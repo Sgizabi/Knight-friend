@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T14:00:40+00:00",
+    "applied_until": "2026-12-09T14:30:27+00:00",
     "live_thought": {
-      "text": "The gale rattles the shed, stone cold under my boots.",
-      "time": "2026-12-09T14:00:40+00:00"
+      "text": "The gale hammers the walls, but the fire still hums.",
+      "time": "2026-12-09T14:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T14:00:40+00:00",
+    "since": "2026-12-09T14:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.0,
+    "warmth": 61.8,
+    "inspiration": 94.7,
+    "spirit": 68.1
+  },
+  "needs_prev": {
     "rest": 95.2,
     "warmth": 64.6,
     "inspiration": 94.7,
     "spirit": 68.5
   },
-  "needs_prev": {
-    "rest": 97.0,
-    "warmth": 62.6,
-    "inspiration": 94.7,
-    "spirit": 68.9
-  },
-  "needs_at": "2026-12-09T14:00:40+00:00",
+  "needs_at": "2026-12-09T14:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -105,7 +105,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2493,
+        "warmth": 0.2478,
         "rest": 0.05
       },
       "away": {
@@ -2239,7 +2239,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T14:00:40+00:00",
+    "updated": "2026-12-09T14:30:27+00:00",
     "seen_until": "2026-12-09T13:25:28+00:00"
   },
   "gifts": [],
@@ -2511,5 +2511,5 @@
       }
     }
   },
-  "exported": "2026-12-09T14:00:40+00:00"
+  "exported": "2026-12-09T14:30:27+00:00"
 }
