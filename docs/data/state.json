@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T14:30:27+00:00",
+    "applied_until": "2026-12-09T15:00:38+00:00",
     "live_thought": {
-      "text": "The gale hammers the walls, but the fire still hums.",
-      "time": "2026-12-09T14:30:27+00:00"
+      "text": "The fire crackles, keeping the gale at bay for now.",
+      "time": "2026-12-09T15:00:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T14:30:27+00:00",
+    "since": "2026-12-09T15:00:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.3,
+    "warmth": 62.9,
+    "inspiration": 94.7,
+    "spirit": 67.7
+  },
+  "needs_prev": {
     "rest": 94.0,
     "warmth": 61.8,
     "inspiration": 94.7,
     "spirit": 68.1
   },
-  "needs_prev": {
-    "rest": 95.2,
-    "warmth": 64.6,
-    "inspiration": 94.7,
-    "spirit": 68.5
-  },
-  "needs_at": "2026-12-09T14:30:27+00:00",
+  "needs_at": "2026-12-09T15:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -105,7 +105,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2478,
+        "warmth": 0.2462,
         "rest": 0.05
       },
       "away": {
@@ -2239,7 +2239,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T14:30:27+00:00",
+    "updated": "2026-12-09T15:00:38+00:00",
     "seen_until": "2026-12-09T13:25:28+00:00"
   },
   "gifts": [],
@@ -2401,11 +2401,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-09T14:00:00+00:00",
-      "end": "2026-12-09T15:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-09T15:00:00+00:00",
       "end": "2026-12-09T16:00:00+00:00",
       "kinds": []
@@ -2471,6 +2466,19 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-09T22:00:00+00:00",
+      "end": "2026-12-09T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2511,5 +2519,5 @@
       }
     }
   },
-  "exported": "2026-12-09T14:30:27+00:00"
+  "exported": "2026-12-09T15:00:38+00:00"
 }
