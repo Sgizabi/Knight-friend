@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-09T02:30:31+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "since": "2026-12-09T02:33:33+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "catalog stone sizes and note new cracks",
-  "thought": "I've been at the lamp and stand too long. Need to step back to the stones."
+  "note": "secure the lamp so it stays steady and test the hum again",
+  "thought": "I feel the rest of the evening slipping by while the lamp still wobbles. The fire is chatting, but I keep hearing that loose bolt in my head."
 }
