@@ -94,15 +94,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T20:00:28+00:00",
+    "applied_until": "2026-12-09T20:30:25+00:00",
     "live_thought": {
-      "text": "Log in, fire hums, wind rattles stone",
-      "time": "2026-12-09T20:00:28+00:00"
+      "text": "Stone rattles, fire hums, I note the inventory.",
+      "time": "2026-12-09T20:30:25+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T20:00:28+00:00",
+    "since": "2026-12-09T20:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -110,18 +110,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 72.4,
+    "warmth": 71.7,
+    "inspiration": 73.7,
+    "spirit": 80.4
+  },
+  "needs_prev": {
     "rest": 73.6,
     "warmth": 74.6,
     "inspiration": 73.7,
     "spirit": 81.2
   },
-  "needs_prev": {
-    "rest": 75.3,
-    "warmth": 73.2,
-    "inspiration": 73.7,
-    "spirit": 82.0
-  },
-  "needs_at": "2026-12-09T20:00:28+00:00",
+  "needs_at": "2026-12-09T20:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -130,7 +130,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2308,
+        "warmth": 0.2292,
         "rest": 0.05
       },
       "away": {
@@ -2264,7 +2264,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T20:00:28+00:00",
+    "updated": "2026-12-09T20:30:25+00:00",
     "seen_until": "2026-12-09T19:25:26+00:00"
   },
   "gifts": [
@@ -2553,5 +2553,5 @@
       }
     }
   },
-  "exported": "2026-12-09T20:00:28+00:00"
+  "exported": "2026-12-09T20:30:25+00:00"
 }
