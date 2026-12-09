@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-02T02:40:43+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I kept at the stone count after the last entry. I reached row one hundred and three before the wind knocked a loose slab loose. I slipped a piece of scrap wood under it and marked the spot with chalk. The slab gave a little sigh when I pressed, nothing broke. While I was at it I found a tiny crack I hadn't seen before, but it was too fine to worry about now. I also noticed a few more glass shards rattling in my pocket; I shook them out onto the bench and set them aside. The fire cracked once, as if it were impatient for a log. I logged the new numbers and the extra work.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T13:01:49+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +492,14 @@
     "mood": "content",
     "emote": "exclaim",
     "text": "I fitted the new brass L‑brace onto the lamp base and tightened the screw. The metal settled with a soft click. The fire seemed to sigh as the lamp steadied. I slipped a spare lute string into my pocket, just in case.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T19:32:38+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I forged a tiny L‑brace from brass scraps and bolted it to the lamp base. The piece fits the glass shard holder snugly. The fire crackled as I placed the stand on the workbench. A crow perched on the east wall and stared. I tucked the spare lute string into my coat pocket for later.",
     "creations": []
   }
 ]

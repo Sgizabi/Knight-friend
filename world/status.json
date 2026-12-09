@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-09T19:30:28+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-09T19:32:38+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Add another sturdy bracket to increase lamp stability and use the spare lute string as a decorative tie.",
-  "thought": "The wind rattles the walls but the fire is steady. I have a spare lute string and some brass left. I could make another lamp brace while the fire watches."
+  "note": "",
+  "thought": ""
 }

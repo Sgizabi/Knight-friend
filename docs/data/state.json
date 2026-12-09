@@ -30,79 +30,85 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 173,
-    "last_wake": "2026-12-09T17:31:35+00:00",
+    "wakeups": 174,
+    "last_wake": "2026-12-09T19:32:38+00:00",
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-09T17:31:35+00:00",
+    "start": "2026-12-09T19:32:38+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "warm up",
-        "thoughts": [
-          "The wind rattles the gap again.",
-          "Hope the roof holds."
-        ]
-      },
-      {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "sharpen tools",
+        "note": "sharpening tongs",
         "thoughts": [
-          "Thumb measuring the new bolt.",
-          "Stone feels colder today."
+          "The wind rattles the anvil like a nervous clerk.",
+          "These tongs need a little oil."
         ]
       },
       {
-        "place": "courtyard",
-        "action": "pace",
+        "place": "woodshed",
+        "action": "stand",
         "minutes": 20,
-        "emote": "dots",
-        "note": "check logs",
+        "emote": "sigh",
+        "note": "adding a log",
         "thoughts": [
-          "Only three logs left.",
-          "Maybe a sparrow will bring twigs."
+          "Only two logs left, the fire will need twigs soon.",
+          "The wood smells damp."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "heart",
-        "note": "update inventory",
+        "emote": "spark",
+        "note": "updating shard inventory",
         "thoughts": [
-          "Add brass brace to lamp list.",
-          "Glass shards still clink in pocket."
+          "Numbers stay same, still 82 big stones.",
+          "Maybe I should map them tomorrow."
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "rest a bit",
+        "thoughts": [
+          "The heat is steady, no more drafts.",
+          "I wonder if the roof will ever feel truly solid."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "inspect mortar lines",
+        "thoughts": [
+          "The east wall mortar looks dry.",
+          "A sparrow hopped over the new stone."
         ]
       }
-    ],
-    "applied_until": "2026-12-09T19:00:34+00:00",
-    "live_thought": {
-      "text": "The fire flickers, wind rattles, I stay still.",
-      "time": "2026-12-09T19:00:34+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T19:30:28+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-09T19:32:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Add another sturdy bracket to increase lamp stability and use the spare lute string as a decorative tie.",
-    "thought": "The wind rattles the walls but the fire is steady. I have a spare lute string and some brass left. I could make another lamp brace while the fire watches."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 81.3,
-    "warmth": 70.0,
-    "inspiration": 85.7,
-    "spirit": 77.5
+    "rest": 75.3,
+    "warmth": 73.2,
+    "inspiration": 73.7,
+    "spirit": 82.0
   },
   "needs_prev": {
     "rest": 80.7,
@@ -110,7 +116,7 @@
     "inspiration": 85.7,
     "spirit": 71.1
   },
-  "needs_at": "2026-12-09T19:30:28+00:00",
+  "needs_at": "2026-12-09T19:32:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +125,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2323,
+        "warmth": 0.2322,
         "rest": 0.05
       },
       "away": {
@@ -208,109 +214,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Shard Holder",
-        "about": "A low stone base with a small wooden lip to keep glass shards from rolling off",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.05,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              -0.15,
-              0.05,
-              0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.15,
-              0.05,
-              0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              -0.15,
-              0.05,
-              -0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.15,
-              0.05,
-              -0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          }
-        ],
-        "made": "2026-12-07T02:30:31+00:00"
-      },
       {
         "name": "Shard Keeper",
         "about": "A low wooden‑free holder to keep broken glass from rolling away",
@@ -2150,6 +2053,109 @@
           }
         ],
         "made": "2026-12-09T17:30:31+00:00"
+      },
+      {
+        "name": "Brass L‑Brace Lamp Stand",
+        "about": "A small L‑shaped bracket to hold a glass shard lamp, made from brass off‑cuts",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              -0.04,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.12,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.12
+            ],
+            "pos": [
+              0.04,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.01,
+              0.02
+            ],
+            "pos": [
+              0.07,
+              0.13,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.07,
+              0.14,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          }
+        ],
+        "made": "2026-12-09T19:30:32+00:00"
       }
     ],
     "buildings": [
@@ -2253,16 +2259,16 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T19:00:34+00:00",
-    "seen_until": "2026-12-09T17:25:26+00:00"
+    "updated": "2026-12-09T19:32:38+00:00",
+    "seen_until": "2026-12-09T19:25:26+00:00"
   },
   "gifts": [
     "oak"
   ],
   "gate": [
     {
-      "time": "2026-12-07T02:40:43+00:00",
-      "text": "A spare glass shard for any passerby"
+      "time": "2026-12-09T19:32:38+00:00",
+      "text": "A spare brass nail for anyone needing a fix."
     }
   ],
   "health": {
@@ -2541,5 +2547,5 @@
       }
     }
   },
-  "exported": "2026-12-09T19:30:28+00:00"
+  "exported": "2026-12-09T19:32:38+00:00"
 }
