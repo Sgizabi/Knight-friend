@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-01T19:01:37+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "exclaim",
-    "text": "I did another stone count on the stair. Got to the eighty‑fifth row. One slab had a fresh crack near the top; I wedged a thin piece of wood under it. While moving the organizer I saw a loose nail on the workbench and tightened it. The fire kept popping, reminding me to add a damp log later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T21:01:46+00:00",
     "activity": "craft",
     "mood": "content",
@@ -502,6 +493,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I counted the stones in the courtyard again. Found a wedge-sized crack I hadn't noted before and added it to the inventory. The fire crackled louder than usual, like it was trying to get my attention.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T02:40:42+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "sigh",
+    "text": "I tightened the new bracket on the lamp and felt the metal settle with a faint click. The fog pressed against the roof like a cold hand, but the fire stayed steady. A lone owl hooted from the dead tree outside, making me wonder if it watches the keep as much as I watch it. I ran my thumb over a few stones in the courtyard wall and saw a thin line that hadn’t been there before; I logged it in the notebook. The fox slipped by the woodshed again, sniffing the remaining logs. I set the spare lute string back on the desk, still unsure if I’ll ever use it.",
     "creations": []
   }
 ]

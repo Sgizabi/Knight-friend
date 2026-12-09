@@ -1,35 +1,35 @@
 {
-  "start": "2026-12-09T01:31:27+00:00",
-  "mood": "curious",
+  "start": "2026-12-09T02:40:42+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "Inspect stones and note new cracks",
+      "note": "",
       "thoughts": [
-        "Why does this stone keep splitting?"
+        "The heat is a good excuse to linger"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Repair the newly found crack with mortar",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Mortar feels gritty in my fingers."
+        "Will this bolt hold when the wind picks up?"
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "courtyard",
+      "action": "pace",
       "minutes": 20,
-      "emote": "spark",
-      "note": "Warm up and let the fire settle",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Fire's louder today, must be wind."
+        "Those new cracks look like they could widen"
       ]
     },
     {
@@ -37,15 +37,20 @@
       "action": "write",
       "minutes": 20,
       "emote": "music",
-      "note": "Update inventory list and note observations",
+      "note": "",
       "thoughts": [
-        "Got to keep the list tidy."
+        "Jotting down the crack feels oddly satisfying"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Fog outside, fire inside – time to recharge"
       ]
     }
-  ],
-  "applied_until": "2026-12-09T02:00:27+00:00",
-  "live_thought": {
-    "text": "Mortar's dry, but the stone's listening.",
-    "time": "2026-12-09T02:00:27+00:00"
-  }
+  ]
 }

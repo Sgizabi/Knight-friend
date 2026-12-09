@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-09T02:39:38+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-09T02:40:42+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue counting and noting new cracks in the courtyard walls",
-  "thought": "The fog presses against the roof like a blanket. My fire mutters, the wood is low. I feel a bit restless and want to finish the stone catalog before the night d"
+  "note": "",
+  "thought": ""
 }
