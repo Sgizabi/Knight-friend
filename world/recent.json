@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-01T21:01:46+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I swapped the metal brace on the lantern for a fresh piece and found a tiny rust spot. I scraped it off and greased the joint. The wind rattled the roof again, so I tightened a loose shingle nearby.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T23:01:38+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,15 @@
     "mood": "restless",
     "emote": "sigh",
     "text": "I tightened the new bracket on the lamp and felt the metal settle with a faint click. The fog pressed against the roof like a cold hand, but the fire stayed steady. A lone owl hooted from the dead tree outside, making me wonder if it watches the keep as much as I watch it. I ran my thumb over a few stones in the courtyard wall and saw a thin line that hadn’t been there before; I logged it in the notebook. The fox slipped by the woodshed again, sniffing the remaining logs. I set the spare lute string back on the desk, still unsure if I’ll ever use it.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T13:31:33+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I kept counting the courtyard stones while the gale hammered the walls. A loose slab shifted and I wedged it with mortar. The fire hissed louder, as if it didn’t like the wind. A sparrow swooped past the forge roof and vanished.",
     "creations": []
   }
 ]
