@@ -88,11 +88,16 @@
           "Fog outside, fire inside – time to recharge"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-09T04:00:34+00:00",
+    "live_thought": {
+      "text": "Ink waits, cold stone under my hand.",
+      "time": "2026-12-09T04:00:34+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T02:40:42+00:00",
+    "since": "2026-12-09T04:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 39.5,
+    "warmth": 86.6,
+    "inspiration": 77.5,
+    "spirit": 80.0
+  },
+  "needs_prev": {
     "rest": 41.5,
     "warmth": 89.9,
     "inspiration": 77.5,
     "spirit": 82.1
   },
-  "needs_prev": {
-    "rest": 56.3,
-    "warmth": 86.9,
-    "inspiration": 55.8,
-    "spirit": 78.3
-  },
-  "needs_at": "2026-12-09T02:40:43+00:00",
+  "needs_at": "2026-12-09T04:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -120,7 +125,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2844,
+        "warmth": 0.2803,
         "rest": 0.05
       },
       "away": {
@@ -169,14 +174,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2254,7 +2259,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T02:40:43+00:00",
+    "updated": "2026-12-09T04:00:34+00:00",
     "seen_until": "2026-12-09T02:25:30+00:00"
   },
   "gifts": [],
@@ -2416,22 +2421,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-09T02:00:00+00:00",
-      "end": "2026-12-09T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "owl",
-        "fox"
-      ]
-    },
-    {
-      "start": "2026-12-09T03:00:00+00:00",
-      "end": "2026-12-09T04:00:00+00:00",
-      "kinds": [
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-09T04:00:00+00:00",
       "end": "2026-12-09T05:00:00+00:00",
       "kinds": [
@@ -2474,6 +2463,29 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-09T10:00:00+00:00",
+      "end": "2026-12-09T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "owl",
+        "herd",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-09T11:00:00+00:00",
+      "end": "2026-12-09T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2514,5 +2526,5 @@
       }
     }
   },
-  "exported": "2026-12-09T02:40:43+00:00"
+  "exported": "2026-12-09T04:00:34+00:00"
 }
