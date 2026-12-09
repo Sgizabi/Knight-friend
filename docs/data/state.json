@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-09T01:30:21+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-09T01:30:24+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count each stone and note its size for the inventory list",
+    "thought": "I need to break the monotony of crafting and get back to something simple. The stones in the courtyard wall have been waiting for a count."
   },
   "needs": {
-    "rest": 59.5,
-    "warmth": 88.8,
+    "rest": 60.7,
+    "warmth": 89.2,
     "inspiration": 43.8,
-    "spirit": 79.8
+    "spirit": 79.0
   },
   "needs_prev": {
     "rest": 59.5,
@@ -106,7 +106,7 @@
     "inspiration": 43.8,
     "spirit": 79.8
   },
-  "needs_at": "2026-12-09T01:30:21+00:00",
+  "needs_at": "2026-12-09T01:30:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2507,5 +2507,5 @@
       }
     }
   },
-  "exported": "2026-12-09T01:30:21+00:00"
+  "exported": "2026-12-09T01:30:24+00:00"
 }

@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-09T01:30:21+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-09T01:30:24+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count each stone and note its size for the inventory list",
+  "thought": "I need to break the monotony of crafting and get back to something simple. The stones in the courtyard wall have been waiting for a count."
 }
