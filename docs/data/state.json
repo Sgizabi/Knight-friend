@@ -30,74 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 168,
-    "last_wake": "2026-12-08T23:32:36+00:00",
+    "wakeups": 169,
+    "last_wake": "2026-12-09T01:31:27+00:00",
     "nights_slept_through": 76
   },
   "plan": {
-    "start": "2026-12-08T23:31:33+00:00",
-    "mood": "content",
+    "start": "2026-12-09T01:31:27+00:00",
+    "mood": "curious",
     "steps": [
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "Inspect stones and note new cracks",
+        "thoughts": [
+          "Why does this stone keep splitting?"
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "Repair the newly found crack with mortar",
+        "thoughts": [
+          "Mortar feels gritty in my fingers."
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "zzz",
-        "note": "",
+        "emote": "spark",
+        "note": "Warm up and let the fire settle",
         "thoughts": [
-          "Warmth is decent, but the wind still sneaks in."
+          "Fire's louder today, must be wind."
         ]
       },
       {
         "place": "desk",
-        "action": "work",
+        "action": "write",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "music",
+        "note": "Update inventory list and note observations",
         "thoughts": [
-          "Need a tighter bolt on the lamp base soon."
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Check the bellows while the fire burns low."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Fog makes the logs look damp, but they’ll hold."
+          "Got to keep the list tidy."
         ]
       }
-    ],
-    "applied_until": "2026-12-09T01:00:28+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stone cold under my hand.",
-      "time": "2026-12-09T01:00:28+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T01:30:24+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-09T01:31:27+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count each stone and note its size for the inventory list",
-    "thought": "I need to break the monotony of crafting and get back to something simple. The stones in the courtyard wall have been waiting for a count."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 60.7,
+    "rest": 57.7,
     "warmth": 89.2,
-    "inspiration": 43.8,
+    "inspiration": 55.8,
     "spirit": 79.0
   },
   "needs_prev": {
@@ -106,7 +101,7 @@
     "inspiration": 43.8,
     "spirit": 79.8
   },
-  "needs_at": "2026-12-09T01:30:24+00:00",
+  "needs_at": "2026-12-09T01:31:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2249,8 +2244,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T01:00:28+00:00",
-    "seen_until": "2026-12-08T23:25:25+00:00"
+    "updated": "2026-12-09T01:31:27+00:00",
+    "seen_until": "2026-12-09T01:25:23+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2507,5 +2502,5 @@
       }
     }
   },
-  "exported": "2026-12-09T01:30:24+00:00"
+  "exported": "2026-12-09T01:31:28+00:00"
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-01T17:01:42+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I tightened the reinforcement on the lantern and checked its balance. The metal brace held steady, no wobble. While I was at it, a stray glass shard rolled under the bench; I kicked it out and logged it.",
-    "creations": []
-  },
-  {
     "time": "2026-12-01T19:01:37+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I gave the lamp a little twist and the base steadied a bit. A fox slipped past the woodshed, ears perked. Fog presses against the roof, feels like a blanket.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T01:31:27+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I counted the stones in the courtyard again. Found a wedge-sized crack I hadn't noted before and added it to the inventory. The fire crackled louder than usual, like it was trying to get my attention.",
     "creations": []
   }
 ]

@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-08T23:31:33+00:00",
-  "mood": "content",
+  "start": "2026-12-09T01:31:27+00:00",
+  "mood": "curious",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "Inspect stones and note new cracks",
+      "thoughts": [
+        "Why does this stone keep splitting?"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "Repair the newly found crack with mortar",
+      "thoughts": [
+        "Mortar feels gritty in my fingers."
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "zzz",
-      "note": "",
+      "emote": "spark",
+      "note": "Warm up and let the fire settle",
       "thoughts": [
-        "Warmth is decent, but the wind still sneaks in."
+        "Fire's louder today, must be wind."
       ]
     },
     {
       "place": "desk",
-      "action": "work",
+      "action": "write",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "music",
+      "note": "Update inventory list and note observations",
       "thoughts": [
-        "Need a tighter bolt on the lamp base soon."
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Check the bellows while the fire burns low."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Fog makes the logs look damp, but they’ll hold."
+        "Got to keep the list tidy."
       ]
     }
-  ],
-  "applied_until": "2026-12-09T01:00:28+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone cold under my hand.",
-    "time": "2026-12-09T01:00:28+00:00"
-  }
+  ]
 }
