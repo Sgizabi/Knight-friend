@@ -30,75 +30,74 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 172,
-    "last_wake": "2026-12-09T15:31:47+00:00",
+    "wakeups": 173,
+    "last_wake": "2026-12-09T17:31:35+00:00",
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-09T15:31:47+00:00",
+    "start": "2026-12-09T17:31:35+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "warm up",
+        "thoughts": [
+          "The wind rattles the gap again.",
+          "Hope the roof holds."
+        ]
+      },
+      {
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "question",
         "note": "sharpen tools",
         "thoughts": [
-          "stone still stubborn"
+          "Thumb measuring the new bolt.",
+          "Stone feels colder today."
         ]
       },
       {
         "place": "courtyard",
-        "action": "work",
+        "action": "pace",
         "minutes": 20,
-        "emote": "spark",
-        "note": "continue stone count",
+        "emote": "dots",
+        "note": "check logs",
         "thoughts": [
-          "wind likes to shift slabs"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "add a log to the fire",
-        "thoughts": [
-          "log almost gone"
+          "Only three logs left.",
+          "Maybe a sparrow will bring twigs."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "spark",
-        "note": "note new shard in inventory",
+        "emote": "heart",
+        "note": "update inventory",
         "thoughts": [
-          "need to record the fragment"
+          "Add brass brace to lamp list.",
+          "Glass shards still clink in pocket."
         ]
       }
-    ],
-    "applied_until": "2026-12-09T17:28:15+00:00",
-    "live_thought": {
-      "text": "The glass catches the firelight, a tiny sun in the ash.",
-      "time": "2026-12-09T17:28:15+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T17:30:27+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-09T17:31:35+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make the lamp sturdier so the wind can't tip it over",
-    "thought": "The wind rattles the repaired roof, but the fire is steady. I have a few ideas for the lamp."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 89.1,
-    "warmth": 65.4,
-    "inspiration": 97.7,
-    "spirit": 65.8
+    "rest": 83.1,
+    "warmth": 69.0,
+    "inspiration": 85.7,
+    "spirit": 72.6
   },
   "needs_prev": {
     "rest": 89.1,
@@ -106,7 +105,7 @@
     "inspiration": 97.7,
     "spirit": 65.8
   },
-  "needs_at": "2026-12-09T17:30:27+00:00",
+  "needs_at": "2026-12-09T17:31:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -115,7 +114,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2385,
+        "warmth": 0.2384,
         "rest": 0.05
       },
       "away": {
@@ -204,109 +203,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Mini Roof Support Frame",
-        "about": "A lightweight lattice to brace the cracked glasshouse roof using scrap metal bars.",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.1
-            ],
-            "pos": [
-              -0.4,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.0,
-              0.1
-            ],
-            "pos": [
-              0.4,
-              0.5,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.05,
-              0.05,
-              0.8
-            ],
-            "pos": [
-              -0.4,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.05,
-              0.05,
-              0.8
-            ],
-            "pos": [
-              0.4,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.8,
-              0.05,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              1.1,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-06T23:00:34+00:00"
-      },
       {
         "name": "Shard Holder",
         "about": "A low stone base with a small wooden lip to keep glass shards from rolling off",
@@ -2146,6 +2042,109 @@
           }
         ],
         "made": "2026-12-09T02:33:36+00:00"
+      },
+      {
+        "name": "Brass Bracket for Glass Shard Lamp",
+        "about": "A small L‑shaped brass support to stop the lamp base wobbling.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              -0.05,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.05,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.11,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.03
+            ],
+            "pos": [
+              -0.05,
+              0.115,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.03
+            ],
+            "pos": [
+              0.05,
+              0.115,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b5a642"
+          }
+        ],
+        "made": "2026-12-09T17:30:31+00:00"
       }
     ],
     "buildings": [
@@ -2249,8 +2248,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T17:28:15+00:00",
-    "seen_until": "2026-12-09T15:25:39+00:00"
+    "updated": "2026-12-09T17:31:35+00:00",
+    "seen_until": "2026-12-09T17:25:26+00:00"
   },
   "gifts": [],
   "gate": [
@@ -2537,5 +2536,5 @@
       }
     }
   },
-  "exported": "2026-12-09T17:30:27+00:00"
+  "exported": "2026-12-09T17:31:35+00:00"
 }

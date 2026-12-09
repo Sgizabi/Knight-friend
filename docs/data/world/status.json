@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-09T17:30:27+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-09T17:31:35+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "make the lamp sturdier so the wind can't tip it over",
-  "thought": "The wind rattles the repaired roof, but the fire is steady. I have a few ideas for the lamp."
+  "note": "",
+  "thought": ""
 }

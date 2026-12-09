@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-09T15:31:47+00:00",
+  "start": "2026-12-09T17:31:35+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "warm up",
+      "thoughts": [
+        "The wind rattles the gap again.",
+        "Hope the roof holds."
+      ]
+    },
+    {
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "question",
       "note": "sharpen tools",
       "thoughts": [
-        "stone still stubborn"
+        "Thumb measuring the new bolt.",
+        "Stone feels colder today."
       ]
     },
     {
       "place": "courtyard",
-      "action": "work",
+      "action": "pace",
       "minutes": 20,
-      "emote": "spark",
-      "note": "continue stone count",
+      "emote": "dots",
+      "note": "check logs",
       "thoughts": [
-        "wind likes to shift slabs"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "add a log to the fire",
-      "thoughts": [
-        "log almost gone"
+        "Only three logs left.",
+        "Maybe a sparrow will bring twigs."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "spark",
-      "note": "note new shard in inventory",
+      "emote": "heart",
+      "note": "update inventory",
       "thoughts": [
-        "need to record the fragment"
+        "Add brass brace to lamp list.",
+        "Glass shards still clink in pocket."
       ]
     }
-  ],
-  "applied_until": "2026-12-09T17:28:15+00:00",
-  "live_thought": {
-    "text": "The glass catches the firelight, a tiny sun in the ash.",
-    "time": "2026-12-09T17:28:15+00:00"
-  }
+  ]
 }

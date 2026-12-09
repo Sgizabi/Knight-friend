@@ -10858,6 +10858,109 @@
         }
       ],
       "made": "2026-12-09T02:33:36+00:00"
+    },
+    {
+      "name": "Brass Bracket for Glass Shard Lamp",
+      "about": "A small L‑shaped brass support to stop the lamp base wobbling.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.1,
+            0.02
+          ],
+          "pos": [
+            -0.05,
+            0.05,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b5a642"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.1,
+            0.02
+          ],
+          "pos": [
+            0.05,
+            0.05,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b5a642"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.11,
+            0.02,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b5a642"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.015,
+            0.015,
+            0.03
+          ],
+          "pos": [
+            -0.05,
+            0.115,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b5a642"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.015,
+            0.015,
+            0.03
+          ],
+          "pos": [
+            0.05,
+            0.115,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b5a642"
+        }
+      ],
+      "made": "2026-12-09T17:30:31+00:00"
     }
   ],
   "buildings": [
