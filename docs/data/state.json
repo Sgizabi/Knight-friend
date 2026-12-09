@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T16:00:39+00:00",
+    "applied_until": "2026-12-09T16:30:36+00:00",
     "live_thought": {
-      "text": "Stone cold under my hand, wind rattles, fire hums steady.",
-      "time": "2026-12-09T16:00:39+00:00"
+      "text": "Log in, fire hums, wind rattles the walls.",
+      "time": "2026-12-09T16:30:36+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T16:00:40+00:00",
+    "since": "2026-12-09T16:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.5,
+    "warmth": 65.6,
+    "inspiration": 97.7,
+    "spirit": 66.5
+  },
+  "needs_prev": {
     "rest": 91.1,
     "warmth": 69.2,
     "inspiration": 97.7,
     "spirit": 66.9
   },
-  "needs_prev": {
-    "rest": 91.6,
-    "warmth": 64.1,
-    "inspiration": 97.7,
-    "spirit": 67.3
-  },
-  "needs_at": "2026-12-09T16:00:40+00:00",
+  "needs_at": "2026-12-09T16:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -115,7 +115,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2432,
+        "warmth": 0.2416,
         "rest": 0.05
       },
       "away": {
@@ -2249,7 +2249,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T16:00:39+00:00",
+    "updated": "2026-12-09T16:30:36+00:00",
     "seen_until": "2026-12-09T15:25:39+00:00"
   },
   "gifts": [],
@@ -2264,12 +2264,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-08T09:16:17+00:00",
-        "end": "2026-12-08T14:04:46+00:00",
-        "kind": "cloudy",
-        "intensity": 0.74
-      },
       {
         "start": "2026-12-08T14:04:46+00:00",
         "end": "2026-12-08T19:07:49+00:00",
@@ -2341,6 +2335,12 @@
         "end": "2026-12-10T22:17:54+00:00",
         "kind": "wind",
         "intensity": 0.84
+      },
+      {
+        "start": "2026-12-10T22:17:54+00:00",
+        "end": "2026-12-11T01:37:08+00:00",
+        "kind": "gale",
+        "intensity": 0.74
       }
     ],
     "effects": {
@@ -2536,5 +2536,5 @@
       }
     }
   },
-  "exported": "2026-12-09T16:00:40+00:00"
+  "exported": "2026-12-09T16:30:37+00:00"
 }
