@@ -1,7 +1,7 @@
 {
   "start": "2026-12-09T11:30:36+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-09T12:30:28+00:00",
+  "applied_until": "2026-12-09T13:00:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "The wind rattles the stones, but the fire still hums.",
-    "time": "2026-12-09T12:30:28+00:00"
+    "text": "The wind hammers the stone, but the fire keeps the night at bay.",
+    "time": "2026-12-09T13:00:33+00:00"
   }
 }
