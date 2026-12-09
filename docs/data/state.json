@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-09T02:33:33+00:00",
-    "place": "workbench",
-    "action": "work",
+    "since": "2026-12-09T02:36:36+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "secure the lamp so it stays steady and test the hum again",
-    "thought": "I feel the rest of the evening slipping by while the lamp still wobbles. The fire is chatting, but I keep hearing that loose bolt in my head."
+    "note": "continue counting and noting new cracks",
+    "thought": "The fire's chatter is getting louder. I’m tired but the stones still have numbers left to count."
   },
   "needs": {
-    "rest": 53.5,
-    "warmth": 88.7,
-    "inspiration": 67.8,
-    "spirit": 77.6
+    "rest": 47.5,
+    "warmth": 89.9,
+    "inspiration": 55.8,
+    "spirit": 82.1
   },
   "needs_prev": {
     "rest": 56.3,
@@ -106,7 +106,7 @@
     "inspiration": 55.8,
     "spirit": 78.3
   },
-  "needs_at": "2026-12-09T02:33:33+00:00",
+  "needs_at": "2026-12-09T02:36:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -115,7 +115,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2848,
+        "warmth": 0.2846,
         "rest": 0.05
       },
       "away": {
@@ -204,109 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Mini Shelf",
-        "about": "A small wooden shelf for the broken bookshelf, built from scraps.",
-        "placement": "shelf",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0522d"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.6,
-              0.2
-            ],
-            "pos": [
-              -0.19,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0522d"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.6,
-              0.2
-            ],
-            "pos": [
-              0.19,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0522d"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              -0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          }
-        ],
-        "made": "2026-12-06T21:00:35+00:00"
-      },
       {
         "name": "Mini Roof Support Frame",
         "about": "A lightweight lattice to brace the cracked glasshouse roof using scrap metal bars.",
@@ -2146,6 +2043,109 @@
           }
         ],
         "made": "2026-12-08T23:30:30+00:00"
+      },
+      {
+        "name": "Base Bolt Bracket",
+        "about": "A small metal bracket to tighten the base bolt of the glass shard lamp",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.06
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.03,
+              0.02
+            ],
+            "pos": [
+              0.06,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.03,
+              0.02
+            ],
+            "pos": [
+              -0.06,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.008,
+              0.008,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#444444"
+          }
+        ],
+        "made": "2026-12-09T02:33:36+00:00"
       }
     ],
     "buildings": [
@@ -2509,5 +2509,5 @@
       }
     }
   },
-  "exported": "2026-12-09T02:33:33+00:00"
+  "exported": "2026-12-09T02:36:36+00:00"
 }
