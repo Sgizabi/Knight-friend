@@ -32,5 +32,10 @@
         "Updating the inventory while the wind rattles."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-09T14:00:40+00:00",
+  "live_thought": {
+    "text": "The gale rattles the shed, stone cold under my boots.",
+    "time": "2026-12-09T14:00:40+00:00"
+  }
 }
