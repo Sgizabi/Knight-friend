@@ -89,15 +89,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T04:00:34+00:00",
+    "applied_until": "2026-12-09T04:30:26+00:00",
     "live_thought": {
-      "text": "Ink waits, cold stone under my hand.",
-      "time": "2026-12-09T04:00:34+00:00"
+      "text": "Stone cold under my hand, fire keeps the fog at bay.",
+      "time": "2026-12-09T04:30:26+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T04:00:34+00:00",
+    "since": "2026-12-09T04:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -105,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 46.9,
+    "warmth": 85.7,
+    "inspiration": 78.3,
+    "spirit": 79.2
+  },
+  "needs_prev": {
     "rest": 39.5,
     "warmth": 86.6,
     "inspiration": 77.5,
     "spirit": 80.0
   },
-  "needs_prev": {
-    "rest": 41.5,
-    "warmth": 89.9,
-    "inspiration": 77.5,
-    "spirit": 82.1
-  },
-  "needs_at": "2026-12-09T04:00:34+00:00",
+  "needs_at": "2026-12-09T04:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -125,7 +125,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2803,
+        "warmth": 0.2787,
         "rest": 0.05
       },
       "away": {
@@ -174,14 +174,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2259,7 +2259,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-09T04:00:34+00:00",
+    "updated": "2026-12-09T04:30:26+00:00",
     "seen_until": "2026-12-09T02:25:30+00:00"
   },
   "gifts": [],
@@ -2526,5 +2526,5 @@
       }
     }
   },
-  "exported": "2026-12-09T04:00:34+00:00"
+  "exported": "2026-12-09T04:30:26+00:00"
 }
