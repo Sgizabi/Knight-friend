@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-09T13:30:26+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-09T13:30:29+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The wind rattles the roof gap. I could count stones while the fire watches."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 64.1,
-    "inspiration": 91.2,
-    "spirit": 69.3
+    "warmth": 62.6,
+    "inspiration": 91.7,
+    "spirit": 68.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 91.2,
     "spirit": 69.3
   },
-  "needs_at": "2026-12-09T13:30:26+00:00",
+  "needs_at": "2026-12-09T13:30:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2484,5 +2484,5 @@
       }
     }
   },
-  "exported": "2026-12-09T13:30:26+00:00"
+  "exported": "2026-12-09T13:30:29+00:00"
 }
