@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-09T22:00:30+00:00",
+    "applied_until": "2026-12-09T22:30:34+00:00",
     "live_thought": {
-      "text": "The brass glows, wind hammers stone, I keep at it.",
-      "time": "2026-12-09T22:00:30+00:00"
+      "text": "The brace fits the lamp, the wind just whines outside.",
+      "time": "2026-12-09T22:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T22:00:31+00:00",
+    "since": "2026-12-09T22:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.1,
+    "warmth": 72.5,
+    "inspiration": 81.6,
+    "spirit": 77.4
+  },
+  "needs_prev": {
     "rest": 67.7,
     "warmth": 72.7,
     "inspiration": 81.6,
     "spirit": 78.1
   },
-  "needs_prev": {
-    "rest": 69.7,
-    "warmth": 74.0,
-    "inspiration": 81.6,
-    "spirit": 78.8
-  },
-  "needs_at": "2026-12-09T22:00:31+00:00",
+  "needs_at": "2026-12-09T22:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +119,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2246,
+        "warmth": 0.223,
         "rest": 0.05
       },
       "away": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2253,7 +2253,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T22:00:30+00:00",
+    "updated": "2026-12-09T22:30:34+00:00",
     "seen_until": "2026-12-09T21:25:34+00:00"
   },
   "gifts": [
@@ -2533,5 +2533,5 @@
       }
     }
   },
-  "exported": "2026-12-09T22:00:31+00:00"
+  "exported": "2026-12-09T22:30:34+00:00"
 }
