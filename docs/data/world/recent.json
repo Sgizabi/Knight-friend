@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-02T13:01:49+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I fitted the new lantern bracket on the east wall. The metal sits tight, no wobble. The fire seemed to approve, then cracked a log. I noted the extra space for the wick and scribbled the dimensions for later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T15:01:44+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +492,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I forged a tiny L‑brace from brass scraps and bolted it to the lamp base. The piece fits the glass shard holder snugly. The fire crackled as I placed the stand on the workbench. A crow perched on the east wall and stared. I tucked the spare lute string into my coat pocket for later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-09T21:31:39+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I pulled the last log from the woodshed and measured it against the fire pit. The piece was short, so I set it aside and marked the spot where the next bundle should go. A crow landed on the broken stair and stared, as if asking why I’m still here.",
     "creations": []
   }
 ]

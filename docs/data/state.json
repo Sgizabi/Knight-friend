@@ -30,89 +30,73 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 174,
-    "last_wake": "2026-12-09T19:32:38+00:00",
+    "wakeups": 175,
+    "last_wake": "2026-12-09T21:31:39+00:00",
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-09T19:32:38+00:00",
+    "start": "2026-12-09T21:31:39+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "woodshed",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "Gather more twigs for fire",
+        "thoughts": [
+          "Need more fuel before night",
+          "Twigs are stubborn in this wind"
+        ]
+      },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "sharpening tongs",
+        "emote": "sigh",
+        "note": "Heat brass for next brace",
         "thoughts": [
-          "The wind rattles the anvil like a nervous clerk.",
-          "These tongs need a little oil."
+          "Heat rises, stone feels cooler",
+          "Brass will hold the lamp better"
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "workbench",
+        "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "adding a log",
+        "note": "Fit new brace onto lamp",
         "thoughts": [
-          "Only two logs left, the fire will need twigs soon.",
-          "The wood smells damp."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "updating shard inventory",
-        "thoughts": [
-          "Numbers stay same, still 82 big stones.",
-          "Maybe I should map them tomorrow."
+          "Brace fits, click is satisfying",
+          "Spare lute string still in pocket"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "heart",
-        "note": "rest a bit",
+        "emote": "sigh",
+        "note": "Warm up and watch wind",
         "thoughts": [
-          "The heat is steady, no more drafts.",
-          "I wonder if the roof will ever feel truly solid."
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "inspect mortar lines",
-        "thoughts": [
-          "The east wall mortar looks dry.",
-          "A sparrow hopped over the new stone."
+          "Wind rattles stones again",
+          "Fire stays stubbornly steady"
         ]
       }
-    ],
-    "applied_until": "2026-12-09T21:00:29+00:00",
-    "live_thought": {
-      "text": "Stone feels cold, wind rattles, I keep pacing.",
-      "time": "2026-12-09T21:00:29+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-09T21:30:36+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-09T21:31:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting and noting stone dimensions",
-    "thought": "The wind rattles the walls, but the lamp is steady and the fire is humming. I could keep counting stones or sketch the pattern of the mortar."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 72.7,
+    "rest": 69.7,
     "warmth": 74.0,
-    "inspiration": 73.7,
+    "inspiration": 81.6,
     "spirit": 78.8
   },
   "needs_prev": {
@@ -121,7 +105,7 @@
     "inspiration": 73.7,
     "spirit": 79.6
   },
-  "needs_at": "2026-12-09T21:30:36+00:00",
+  "needs_at": "2026-12-09T21:31:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2264,8 +2248,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T21:00:29+00:00",
-    "seen_until": "2026-12-09T19:25:26+00:00"
+    "updated": "2026-12-09T21:31:39+00:00",
+    "seen_until": "2026-12-09T21:25:34+00:00"
   },
   "gifts": [
     "oak"
@@ -2545,5 +2529,5 @@
       }
     }
   },
-  "exported": "2026-12-09T21:30:36+00:00"
+  "exported": "2026-12-09T21:31:40+00:00"
 }
