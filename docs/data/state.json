@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-09T02:36:36+00:00",
+    "since": "2026-12-09T02:39:38+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "continue counting and noting new cracks",
-    "thought": "The fire's chatter is getting louder. I’m tired but the stones still have numbers left to count."
+    "note": "continue counting and noting new cracks in the courtyard walls",
+    "thought": "The fog presses against the roof like a blanket. My fire mutters, the wood is low. I feel a bit restless and want to finish the stone catalog before the night d"
   },
   "needs": {
-    "rest": 47.5,
+    "rest": 44.5,
     "warmth": 89.9,
-    "inspiration": 55.8,
+    "inspiration": 67.8,
     "spirit": 82.1
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 55.8,
     "spirit": 78.3
   },
-  "needs_at": "2026-12-09T02:36:36+00:00",
+  "needs_at": "2026-12-09T02:39:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -115,7 +115,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2846,
+        "warmth": 0.2844,
         "rest": 0.05
       },
       "away": {
@@ -2509,5 +2509,5 @@
       }
     }
   },
-  "exported": "2026-12-09T02:36:36+00:00"
+  "exported": "2026-12-09T02:39:38+00:00"
 }
