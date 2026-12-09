@@ -90,12 +90,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-09T23:00:29+00:00",
+    "awake": true,
+    "since": "2026-12-09T23:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -105,12 +105,12 @@
     "spirit": 76.7
   },
   "needs_prev": {
-    "rest": 66.1,
-    "warmth": 72.5,
+    "rest": 67.2,
+    "warmth": 76.9,
     "inspiration": 81.6,
-    "spirit": 77.4
+    "spirit": 76.7
   },
-  "needs_at": "2026-12-09T23:00:29+00:00",
+  "needs_at": "2026-12-09T23:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +119,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2215,
+        "warmth": 0.22,
         "rest": 0.05
       },
       "away": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2347,6 +2347,12 @@
         "end": "2026-12-11T05:04:25+00:00",
         "kind": "wind",
         "intensity": 0.5
+      },
+      {
+        "start": "2026-12-11T05:04:25+00:00",
+        "end": "2026-12-11T09:59:22+00:00",
+        "kind": "wind",
+        "intensity": 0.32
       }
     ],
     "effects": {
@@ -2525,5 +2531,5 @@
       }
     }
   },
-  "exported": "2026-12-09T23:00:29+00:00"
+  "exported": "2026-12-09T23:30:25+00:00"
 }
