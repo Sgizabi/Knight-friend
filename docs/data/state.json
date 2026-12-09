@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-09T19:30:24+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-09T19:30:28+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Add another sturdy bracket to increase lamp stability and use the spare lute string as a decorative tie.",
+    "thought": "The wind rattles the walls but the fire is steady. I have a spare lute string and some brass left. I could make another lamp brace while the fire watches."
   },
   "needs": {
-    "rest": 80.7,
-    "warmth": 69.0,
+    "rest": 81.3,
+    "warmth": 70.0,
     "inspiration": 85.7,
-    "spirit": 71.1
+    "spirit": 77.5
   },
   "needs_prev": {
     "rest": 80.7,
@@ -110,7 +110,7 @@
     "inspiration": 85.7,
     "spirit": 71.1
   },
-  "needs_at": "2026-12-09T19:30:24+00:00",
+  "needs_at": "2026-12-09T19:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,7 +2256,9 @@
     "updated": "2026-12-09T19:00:34+00:00",
     "seen_until": "2026-12-09T17:25:26+00:00"
   },
-  "gifts": [],
+  "gifts": [
+    "oak"
+  ],
   "gate": [
     {
       "time": "2026-12-07T02:40:43+00:00",
@@ -2539,5 +2541,5 @@
       }
     }
   },
-  "exported": "2026-12-09T19:30:24+00:00"
+  "exported": "2026-12-09T19:30:28+00:00"
 }
