@@ -1,9 +1,9 @@
 {
   "awake": false,
-  "since": "2026-12-09T11:30:36+00:00",
-  "place": "bedroll",
-  "action": "sleep",
-  "emote": "zzz",
-  "note": "asleep for the night",
+  "since": "2026-12-09T12:00:33+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
   "thought": ""
 }
