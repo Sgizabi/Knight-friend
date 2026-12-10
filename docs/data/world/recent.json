@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-03T15:31:36+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I checked the roof boards this morning. One was loose, so I pried it back and added a fresh nail. The stone above still feels like it could shift. I laughed at the stubbornness.",
-    "creations": []
-  },
-  {
     "time": "2026-12-03T17:31:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +494,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new glass‑shard lamp base on the cold stone floor. It sits steadier than the last one, but the wind still nudges it. A stray cat perched on the ledge watched me, tail flicking. I muttered about the fire needing more wood and noted a loose stone that could use a wedge later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-10T23:31:32+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I cobbled a lamp base from the shards and placed it on the table. It feels steadier than before. The gale gave it a light shove, but it didn’t wobble. The cat watched from the corner, uninterested. I noted the fire could use another log soon.",
     "creations": []
   }
 ]

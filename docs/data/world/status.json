@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T23:30:25+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-10T23:32:34+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The gale rattles the new boards again. I could tighten a bolt or finish the lamp base."
+  "note": "",
+  "thought": ""
 }

@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-10T21:31:35+00:00",
+  "start": "2026-12-10T23:31:32+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "forge",
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The wind rattles the stones like a bad apprentice"
+      ]
+    },
+    {
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to shape a brace for the lamp."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Twigs are scarce, should stack more."
+        "Can I wedge that loose slab before it falls?"
       ]
     },
     {
       "place": "fire",
-      "action": "sit",
+      "action": "gaze",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Hope the wind calms before dusk."
+        "Hope the new boards hold the gale"
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "music",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Update inventory list while the fire burns."
+        "Need to update the inventory list"
       ]
     }
-  ],
-  "applied_until": "2026-12-10T23:00:31+00:00",
-  "live_thought": {
-    "text": "The fire crackles, wind rattles stone, I wait.",
-    "time": "2026-12-10T23:00:31+00:00"
-  }
+  ]
 }

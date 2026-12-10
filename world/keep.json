@@ -11498,6 +11498,138 @@
         }
       ],
       "made": "2026-12-10T21:30:32+00:00"
+    },
+    {
+      "name": "Glass Shard Lamp Base",
+      "about": "A small lamp base made from glass shards and scrap metal, sits on a table.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.02,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.075,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.07,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.14,
+            0.02,
+            0.14
+          ],
+          "pos": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#777777"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.015
+          ],
+          "pos": [
+            0.04,
+            0.25,
+            0.03
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#aaddff"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.015
+          ],
+          "pos": [
+            -0.03,
+            0.23,
+            -0.05
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#aaddff"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.015
+          ],
+          "pos": [
+            0.02,
+            0.22,
+            -0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#aaddff"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.015
+          ],
+          "pos": [
+            -0.04,
+            0.24,
+            0.02
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#aaddff"
+        }
+      ],
+      "made": "2026-12-10T23:30:28+00:00"
     }
   ],
   "buildings": [
