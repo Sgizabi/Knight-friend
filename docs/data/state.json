@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 178,
-    "last_wake": "2026-12-10T07:00:27+00:00",
-    "nights_slept_through": 82
+    "last_wake": "2026-12-10T09:00:30+00:00",
+    "nights_slept_through": 83
   },
   "plan": {
-    "start": "2026-12-10T09:00:30+00:00",
+    "start": "2026-12-10T11:00:30+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-10T09:00:30+00:00",
+    "applied_until": "2026-12-10T11:00:30+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -50,7 +50,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T09:00:30+00:00",
+    "since": "2026-12-10T11:00:31+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -58,18 +58,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 61.0,
+    "inspiration": 97.5,
+    "spirit": 71.5
+  },
+  "needs_prev": {
     "rest": 99.0,
     "warmth": 67.0,
     "inspiration": 95.3,
     "spirit": 73.7
   },
-  "needs_prev": {
-    "rest": 88.5,
-    "warmth": 73.0,
-    "inspiration": 93.1,
-    "spirit": 76.2
-  },
-  "needs_at": "2026-12-10T09:00:30+00:00",
+  "needs_at": "2026-12-10T11:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2114,7 +2114,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-10T09:00:30+00:00",
+    "updated": "2026-12-10T11:00:30+00:00",
     "seen_until": "2026-12-10T02:25:43+00:00"
   },
   "gifts": [
@@ -2214,6 +2214,12 @@
         "end": "2026-12-11T15:41:42+00:00",
         "kind": "gale",
         "intensity": 0.61
+      },
+      {
+        "start": "2026-12-11T15:41:42+00:00",
+        "end": "2026-12-11T20:52:13+00:00",
+        "kind": "clear",
+        "intensity": 0.8
       }
     ],
     "effects": {
@@ -2284,16 +2290,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-10T09:00:00+00:00",
-      "end": "2026-12-10T10:00:00+00:00",
-      "kinds": []
-    },
-    {
-      "start": "2026-12-10T10:00:00+00:00",
-      "end": "2026-12-10T11:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-10T11:00:00+00:00",
       "end": "2026-12-10T12:00:00+00:00",
       "kinds": []
@@ -2350,6 +2346,25 @@
         "flock",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-10T17:00:00+00:00",
+      "end": "2026-12-10T18:00:00+00:00",
+      "kinds": [
+        "songbirds",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
+    },
+    {
+      "start": "2026-12-10T18:00:00+00:00",
+      "end": "2026-12-10T19:00:00+00:00",
+      "kinds": [
+        "songbirds",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2390,5 +2405,5 @@
       }
     }
   },
-  "exported": "2026-12-10T09:00:30+00:00"
+  "exported": "2026-12-10T11:00:31+00:00"
 }
