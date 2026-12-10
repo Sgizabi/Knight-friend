@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-10T04:00:29+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-10T04:30:32+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I keep my eyes on the doorway while the fire crackles.",
+  "thought": "A wind‑spooked raccoon? Or my own imagination?"
 }

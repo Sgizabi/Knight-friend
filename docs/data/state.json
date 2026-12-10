@@ -89,34 +89,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-10T04:00:28+00:00",
+    "applied_until": "2026-12-10T04:30:30+00:00",
     "live_thought": {
       "text": "Wind hammers stone, I scribble on the desk.",
       "time": "2026-12-10T04:00:28+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-10T04:00:29+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-10T04:30:32+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I keep my eyes on the doorway while the fire crackles.",
+    "thought": "A wind‑spooked raccoon? Or my own imagination?"
   },
   "needs": {
+    "rest": 46.7,
+    "warmth": 78.3,
+    "inspiration": 90.0,
+    "spirit": 78.6
+  },
+  "needs_prev": {
     "rest": 39.5,
     "warmth": 79.1,
     "inspiration": 89.6,
     "spirit": 79.3
   },
-  "needs_prev": {
-    "rest": 40.7,
-    "warmth": 81.9,
-    "inspiration": 89.6,
-    "spirit": 80.1
-  },
-  "needs_at": "2026-12-10T04:00:29+00:00",
+  "needs_at": "2026-12-10T04:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2390,6 +2390,11 @@
           "mark": "",
           "age": ""
         },
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-10T04:30:32+00:00"
+        },
+        "where": "keep",
         "render": "brood",
         "nature": "nuisance",
         "times": 0,
@@ -2436,5 +2441,5 @@
       }
     }
   },
-  "exported": "2026-12-10T04:00:29+00:00"
+  "exported": "2026-12-10T04:30:32+00:00"
 }

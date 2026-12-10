@@ -448,7 +448,14 @@
         "age": ""
       },
       "drive": "tools",
-      "temper": "wary"
+      "temper": "wary",
+      "queued": true,
+      "queued_at": "2026-12-10T04:30:28+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-10T04:30:32+00:00"
+      },
+      "where": "keep"
     },
     {
       "id": "crawl-202612101510",
