@@ -52,5 +52,10 @@
         "Hope the roof holds through the gale."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-10T03:30:27+00:00",
+  "live_thought": {
+    "text": "The wind hammers the stones, keeps me moving.",
+    "time": "2026-12-10T03:30:27+00:00"
+  }
 }
