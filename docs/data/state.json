@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T13:00:37+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T13:00:41+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count stones to select suitable slabs for roof reinforcement",
+    "thought": "The wind rattles the roof boards, and I need more stone sizes for the next repair."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 56.5,
-    "inspiration": 99.1,
-    "spirit": 70.0
+    "warmth": 55.0,
+    "inspiration": 99.6,
+    "spirit": 69.5
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 99.1,
     "spirit": 70.0
   },
-  "needs_at": "2026-12-10T13:00:37+00:00",
+  "needs_at": "2026-12-10T13:00:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2421,5 +2421,5 @@
       }
     }
   },
-  "exported": "2026-12-10T13:00:37+00:00"
+  "exported": "2026-12-10T13:00:41+00:00"
 }
