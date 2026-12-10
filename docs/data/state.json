@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T01:30:24+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T01:30:28+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "design and assemble a simple brass shade to improve the lamp’s glow",
+    "thought": "The wind is rattling the newly mended roof boards, but the fire is steady. I think I’ll add a brass shade to the lamp so the glass shards catch more light."
   },
   "needs": {
-    "rest": 60.0,
-    "warmth": 77.8,
+    "rest": 61.2,
+    "warmth": 78.5,
     "inspiration": 69.6,
-    "spirit": 79.4
+    "spirit": 78.7
   },
   "needs_prev": {
     "rest": 60.0,
@@ -110,7 +110,7 @@
     "inspiration": 69.6,
     "spirit": 79.4
   },
-  "needs_at": "2026-12-10T01:30:24+00:00",
+  "needs_at": "2026-12-10T01:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +119,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2138,
+        "warmth": 0.2137,
         "rest": 0.05
       },
       "away": {
@@ -2476,5 +2476,5 @@
       }
     }
   },
-  "exported": "2026-12-10T01:30:24+00:00"
+  "exported": "2026-12-10T01:30:28+00:00"
 }

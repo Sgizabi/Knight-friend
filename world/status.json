@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-10T01:30:24+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-10T01:30:28+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "design and assemble a simple brass shade to improve the lamp’s glow",
+  "thought": "The wind is rattling the newly mended roof boards, but the fire is steady. I think I’ll add a brass shade to the lamp so the glass shards catch more light."
 }
