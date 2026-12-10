@@ -82,11 +82,16 @@
           "Dream of a steadier roof."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-10T00:00:33+00:00",
+    "live_thought": {
+      "text": "The lamp base feels solid, wind just whistles outside.",
+      "time": "2026-12-10T00:00:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-09T23:32:39+00:00",
+    "since": "2026-12-10T00:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 62.0,
+    "warmth": 82.4,
+    "inspiration": 69.6,
+    "spirit": 81.0
+  },
+  "needs_prev": {
     "rest": 62.2,
     "warmth": 80.0,
     "inspiration": 69.6,
     "spirit": 81.8
   },
-  "needs_prev": {
-    "rest": 67.2,
-    "warmth": 76.9,
-    "inspiration": 81.6,
-    "spirit": 76.7
-  },
-  "needs_at": "2026-12-09T23:32:39+00:00",
+  "needs_at": "2026-12-10T00:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -114,7 +119,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2198,
+        "warmth": 0.2184,
         "rest": 0.05
       },
       "away": {
@@ -2207,7 +2212,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-09T23:32:39+00:00",
+    "updated": "2026-12-10T00:00:33+00:00",
     "seen_until": "2026-12-09T23:25:27+00:00"
   },
   "gifts": [
@@ -2377,18 +2382,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-09T23:00:00+00:00",
-      "end": "2026-12-10T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2026-12-10T00:00:00+00:00",
       "end": "2026-12-10T01:00:00+00:00",
       "kinds": [
@@ -2445,6 +2438,11 @@
       "start": "2026-12-10T06:00:00+00:00",
       "end": "2026-12-10T07:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-10T07:00:00+00:00",
+      "end": "2026-12-10T08:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2485,5 +2483,5 @@
       }
     }
   },
-  "exported": "2026-12-09T23:32:39+00:00"
+  "exported": "2026-12-10T00:00:34+00:00"
 }
