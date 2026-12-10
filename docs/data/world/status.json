@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-10T17:30:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-10T17:30:34+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Count the size of each visible slab and note any chips that could fit the roof later.",
+  "thought": "The wind is rattling the new boards again. I could count another slab or try a quick sketch of the pattern before the gusts blow it loose."
 }

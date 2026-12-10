@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T17:30:29+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T17:30:34+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Count the size of each visible slab and note any chips that could fit the roof later.",
+    "thought": "The wind is rattling the new boards again. I could count another slab or try a quick sketch of the pattern before the gusts blow it loose."
   },
   "needs": {
-    "rest": 89.6,
-    "warmth": 66.5,
+    "rest": 89.9,
+    "warmth": 67.6,
     "inspiration": 100.0,
-    "spirit": 66.3
+    "spirit": 66.0
   },
   "needs_prev": {
     "rest": 89.6,
@@ -106,7 +106,7 @@
     "inspiration": 100.0,
     "spirit": 66.3
   },
-  "needs_at": "2026-12-10T17:30:29+00:00",
+  "needs_at": "2026-12-10T17:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2434,5 +2434,5 @@
       }
     }
   },
-  "exported": "2026-12-10T17:30:29+00:00"
+  "exported": "2026-12-10T17:30:34+00:00"
 }
