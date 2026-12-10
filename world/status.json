@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T21:30:29+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-10T21:31:35+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "assemble another lamp base using collected glass shards and brass parts",
-  "thought": "The wind's rattling is annoying but I have enough ideas to keep busy."
+  "note": "",
+  "thought": ""
 }
