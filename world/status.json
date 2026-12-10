@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-10T15:01:54+00:00",
+  "since": "2026-12-10T15:03:15+00:00",
   "place": "courtyard",
   "action": "stand",
   "emote": "question",
-  "note": "I stand, step toward the creature, keeping my hand on my dagger.",
-  "thought": "It wants the keep. Maybe it needs something."
+  "note": "I call out to it, keeping my voice low. I ask if it wants fire.",
+  "thought": "It’s just another critter, maybe it wants warmth"
 }
