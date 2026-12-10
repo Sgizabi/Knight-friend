@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T19:30:25+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T19:30:28+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "build a stable base for the glass shard lamp using timber from the woodshed",
+    "thought": "The wind keeps shaking the new boards, but the lamp glows steady. I could make a sturdier wooden stand for it."
   },
   "needs": {
-    "rest": 83.3,
-    "warmth": 65.0,
+    "rest": 83.8,
+    "warmth": 66.1,
     "inspiration": 100.0,
-    "spirit": 65.1
+    "spirit": 64.8
   },
   "needs_prev": {
     "rest": 83.3,
@@ -106,7 +106,7 @@
     "inspiration": 100.0,
     "spirit": 65.1
   },
-  "needs_at": "2026-12-10T19:30:25+00:00",
+  "needs_at": "2026-12-10T19:30:28+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2428,5 +2428,5 @@
       }
     }
   },
-  "exported": "2026-12-10T19:30:25+00:00"
+  "exported": "2026-12-10T19:30:28+00:00"
 }
