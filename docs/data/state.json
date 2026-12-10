@@ -78,11 +78,16 @@
           "maybe I should label the glass shards"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-10T13:30:26+00:00",
+    "live_thought": {
+      "text": "Wind rattles the fresh logs, makes my fingers itch.",
+      "time": "2026-12-10T13:30:26+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T13:01:45+00:00",
+    "since": "2026-12-10T13:30:26+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 95.3,
+    "warmth": 57.4,
+    "inspiration": 100.0,
+    "spirit": 69.1
+  },
+  "needs_prev": {
     "rest": 97.0,
     "warmth": 55.0,
     "inspiration": 100.0,
     "spirit": 69.5
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 56.5,
-    "inspiration": 99.1,
-    "spirit": 70.0
-  },
-  "needs_at": "2026-12-10T13:01:45+00:00",
+  "needs_at": "2026-12-10T13:30:26+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2146,7 +2151,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-10T13:01:45+00:00",
+    "updated": "2026-12-10T13:30:26+00:00",
     "seen_until": "2026-12-10T12:55:39+00:00"
   },
   "gifts": [
@@ -2163,12 +2168,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-09T06:26:48+00:00",
-        "end": "2026-12-09T11:05:45+00:00",
-        "kind": "fog",
-        "intensity": 1.0
-      },
       {
         "start": "2026-12-09T11:05:45+00:00",
         "end": "2026-12-09T15:11:50+00:00",
@@ -2412,7 +2411,29 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "crawl-202612101510",
+        "kind": "crawl",
+        "start": "2026-12-10T15:10:00+00:00",
+        "end": "2026-12-10T16:41:00+00:00",
+        "variant": {
+          "size": 1.03,
+          "hue": 0.05,
+          "mark": "scarred",
+          "age": ""
+        },
+        "chain": 2,
+        "render": "crawl",
+        "nature": "hostile",
+        "times": 1,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "a dark line on the plain that is a little closer each day"
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -2449,5 +2470,5 @@
       }
     }
   },
-  "exported": "2026-12-10T13:01:45+00:00"
+  "exported": "2026-12-10T13:30:26+00:00"
 }
