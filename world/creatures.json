@@ -498,7 +498,9 @@
         "choice": "watch",
         "at": "2026-12-10T15:00:32+00:00"
       },
-      "where": "keep"
+      "where": "keep",
+      "caption": "You watch. It goes on with whatever it came for. It crawls in a slow, grinding arc, shifting its weight to avoid the flat stones near the ruin. The many legs pick their paths with deliberate care, closing the distance without haste. It does",
+      "caption_at": "2026-12-10T15:00:36+00:00"
     },
     {
       "id": "bloom-202612120010",
