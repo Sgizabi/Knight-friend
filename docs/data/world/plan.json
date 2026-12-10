@@ -42,5 +42,10 @@
         "Update inventory list while the fire burns."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-10T22:00:28+00:00",
+  "live_thought": {
+    "text": "The wind rattles the shed, I’ll stack more wood.",
+    "time": "2026-12-10T22:00:28+00:00"
+  }
 }
