@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 178,
-    "last_wake": "2026-12-10T02:40:55+00:00",
-    "nights_slept_through": 80
+    "last_wake": "2026-12-10T05:00:32+00:00",
+    "nights_slept_through": 81
   },
   "plan": {
-    "start": "2026-12-10T05:00:32+00:00",
+    "start": "2026-12-10T07:00:27+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-10T05:00:32+00:00",
+    "applied_until": "2026-12-10T07:00:27+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -50,7 +50,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T05:00:32+00:00",
+    "since": "2026-12-10T07:00:27+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -58,18 +58,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 88.5,
+    "warmth": 73.0,
+    "inspiration": 93.1,
+    "spirit": 76.2
+  },
+  "needs_prev": {
     "rest": 47.9,
     "warmth": 79.0,
     "inspiration": 90.9,
     "spirit": 79.0
   },
-  "needs_prev": {
-    "rest": 46.7,
-    "warmth": 78.3,
-    "inspiration": 90.9,
-    "spirit": 79.7
-  },
-  "needs_at": "2026-12-10T05:00:32+00:00",
+  "needs_at": "2026-12-10T07:00:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -127,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2114,7 +2114,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-10T05:00:32+00:00",
+    "updated": "2026-12-10T07:00:27+00:00",
     "seen_until": "2026-12-10T02:25:43+00:00"
   },
   "gifts": [
@@ -2214,6 +2214,12 @@
         "end": "2026-12-11T12:44:16+00:00",
         "kind": "gale",
         "intensity": 0.8
+      },
+      {
+        "start": "2026-12-11T12:44:16+00:00",
+        "end": "2026-12-11T15:41:42+00:00",
+        "kind": "gale",
+        "intensity": 0.61
       }
     ],
     "effects": {
@@ -2284,19 +2290,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-10T05:00:00+00:00",
-      "end": "2026-12-10T06:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
-      "start": "2026-12-10T06:00:00+00:00",
-      "end": "2026-12-10T07:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-10T07:00:00+00:00",
       "end": "2026-12-10T08:00:00+00:00",
       "kinds": []
@@ -2325,39 +2318,35 @@
       "start": "2026-12-10T12:00:00+00:00",
       "end": "2026-12-10T13:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-10T13:00:00+00:00",
+      "end": "2026-12-10T14:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-10T14:00:00+00:00",
+      "end": "2026-12-10T15:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "brood-202612100436",
-        "kind": "brood",
-        "start": "2026-12-10T04:36:00+00:00",
-        "end": "2026-12-10T05:19:00+00:00",
-        "variant": {
-          "size": 0.97,
-          "hue": 0.04,
-          "mark": "",
-          "age": ""
-        },
-        "caption": "It stops short: whatever you did, it works on it. They freeze at the move, claws twitching as a dozen pale eyes fix on the knight, then turn and scuttle back into the dark.",
-        "caption_at": "2026-12-10T04:31:53+00:00",
-        "chose": {
-          "choice": "prepare",
-          "at": "2026-12-10T04:31:51+00:00"
-        },
-        "where": "keep",
-        "render": "brood",
-        "nature": "nuisance",
-        "met": true,
-        "times": 0,
-        "help": 0,
-        "help_full": 5,
-        "help_open": false,
-        "help_sends": false
-      }
-    ],
-    "seeing": 1,
+    "current": [],
+    "seeing": 2,
     "traces": [
       {
         "kind": "meteor",
@@ -2393,5 +2382,5 @@
       }
     }
   },
-  "exported": "2026-12-10T05:00:32+00:00"
+  "exported": "2026-12-10T07:00:27+00:00"
 }
