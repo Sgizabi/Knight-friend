@@ -19,6 +19,7 @@ from pathlib import Path
 import beings
 import creatures
 import life
+import neighbours
 import people
 
 FLOOR = 25                  # a being can push a need no lower than this
@@ -250,6 +251,8 @@ def due(world: Path, asleep=False, now=None):
     for a in creatures.current(state, now, ahead_minutes=NOTICE_BEFORE):
         if a.get("met") or a.get("slept") or a["kind"] not in creatures.KINDS or not leads(a, by_id):
             continue                                   # (the other one in a meeting is met with it)
+        if a.get("glance"):
+            continue                                   # only seen, never met (the Parent walking by: neighbours.py)
         if _parse(a["end"]) - now < dt.timedelta(minutes=5):
             continue                                   # all but gone
         if asleep:
@@ -294,9 +297,15 @@ def settle(world: Path, asleep_at, now=None):
             a["slept"], a["seen"] = True, False
             if c.get("trace"):
                 news.append({"time": a["start"], "kind": a["kind"], "text": f"In the morning you found {c['trace']}."})
+        elif a.get("glance"):                          # only seen (the Parent walking by): the plain facts of it
+            a["met"] = {"outcome": "glimpsed"}
+            news.append({"time": a["start"], "kind": a["kind"],
+                         "text": neighbours.sighting_text(a, creatures.load_bestiary(world)["step"])})
         else:
             a["met"] = {"outcome": "glimpsed"}
             news.append({"time": a["start"], "kind": a["kind"], "text": f"You glimpsed {c.get('looks', 'something strange')}, and then it was gone."})
+    later = neighbours.later_news(state, now)          # what he finds out only now (the knock from inside...)
+    news += later
     if news or changed:
         (world / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
     return news
@@ -312,6 +321,10 @@ def form_of(a):
 
 def is_person(a):
     return creatures.KINDS.get(a["kind"], {}).get("lane") == "road"
+
+
+def is_neighbour(a):
+    return neighbours.is_nb(a)
 
 
 def person_scene(a, entry, ph, history):
@@ -341,11 +354,13 @@ def person_scene(a, entry, ph, history):
     return " ".join(lines)
 
 
-def scene(a, entry, seeing, ph, history):
+def scene(a, entry, seeing, ph, history, best=None):
     """What he notices, in plain words: signs first, then the being itself."""
     kind, c = a["kind"], character(a["kind"])
     if is_person(a):
         return person_scene(a, entry, ph, history)
+    if is_neighbour(a):
+        return neighbours.scene(a, entry, seeing, ph, history, best)
     lines = []
     if not history:
         if a.get("arrival") == "meteor":
@@ -404,11 +419,13 @@ def knowledge(entry, person=False):
     return " ".join(parts)
 
 
-def options(ph, kind=""):
+def options(ph, kind="", a=None):
     keys = [k for k in beings.OPTIONS if ph == "signs" or k != "prepare"]
     out = {k: beings.OPTIONS[k] for k in keys}
     if ph == "here":                               # some have options of their own (a trade, a bout): added, never instead
         out.update(beings.EXTRA_OPTIONS.get(kind, {}))
+        if a and is_neighbour(a):                  # (a treat, when they hold out a sack; coming in, when they ask)
+            out.update(neighbours.options(a, ph))
     return out
 
 
@@ -519,7 +536,8 @@ def offers_liked(kind, how, a=None):
 
 
 TOOL_FINDS = {"a brass hand-bell", "a little hand mirror of polished tin", "a horn lantern", "a good whetstone",
-              "a twist of salt", "a carved wooden whistle"}   # (things he traded for that are of use, like the things he makes)
+              "a twist of salt", "a carved wooden whistle"} | neighbours.TOOLS   # (things he traded for, or was given, that
+                                                                                # are of use, like the things he makes)
 
 
 def uses_tool(how, keep):
@@ -593,6 +611,8 @@ def resolve(a, choice, how, ctx, rng=None):
     kind = a["kind"]
     if choice in beings.EXTRA_OPTIONS.get(kind, {}):   # a trade with a pedlar, a bout with a knight
         return resolve_people(a, choice, how, ctx, rng)
+    if is_neighbour(a) and not ctx.get("_nb"):      # the Neighbours' own rules (they call back here for the usual ones)
+        return neighbours.resolve(a, choice, how, ctx, rng)
     k, c = creatures.KINDS[kind], character(kind)
     nature = creatures.nature_of(a)
     choice = choice if choice in ODDS[nature] else "watch"
@@ -650,7 +670,8 @@ def resolve(a, choice, how, ctx, rng=None):
            "injury": None, "damage": None, "loss": None, "gift": None, "returned": None, "regard": 0,
            "tell": None, "turned_back": False, "dropped": None}
     n = people.short(a.get("person")) if is_person(a) else ""   # (a person is spoken of by name)
-    said = (PEOPLE_SAYS[(choice, result)].format(n=n) if n else WEAKNESS_SAYS if weak and result == "good" else SAYS[(choice, result)])
+    said = (PEOPLE_SAYS[(choice, result)].format(n=n) if n else WEAKNESS_SAYS if weak and result == "good" else
+            (ctx.get("says") or SAYS)[(choice, result)])   # (ctx says: a group's own wording, the Neighbours')
     react = beings.REACTS.get(kind, ("", ""))[0 if result == "good" else 1]
     if any(react and react in t for t in ctx.get("said", [])):
         react = "It keeps on, as before." if result == "bad" else ""   # (it already did that this time)
@@ -685,7 +706,7 @@ def resolve(a, choice, how, ctx, rng=None):
             out["returned"] = lost[0]
             text.append(f"And {lost[0]['name']} is back: it drops it, or leaves it behind.")
     elif result == "bad":
-        danger = c.get("danger", 0)
+        danger = ctx.get("danger", c.get("danger", 0))   # (one of the Neighbours that has turned, out there: 2)
         out["effects"] = {"spirit": -8, "rest": -3} if danger else {"spirit": -4}
         week = ctx.get("week", [])
         # out there, far from the walls: it can't harm the keep or take what's in it; only him
@@ -829,6 +850,8 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
             kept = not _ease(body) or kept             # (a salve: it eases a bruise now, or he keeps it for later)
         if kept:
             _keep_find(keep, out["gift"], a["kind"], now)
+    if is_neighbour(a):                            # what he gave them goes; their gifts do what they do
+        neighbours.apply(out, a, needs, body, keep, now)
     if out.get("trade"):                           # what changed hands with a pedlar
         x = out["trade"]
         if x["gives_kind"] == "object":

@@ -31,6 +31,7 @@ import beings  # noqa: E402
 import creatures  # noqa: E402
 import encounters  # noqa: E402
 import life  # noqa: E402
+import neighbours  # noqa: E402
 import weather  # noqa: E402
 
 # Rooken's tokens a meeting: real ones ran ~5-6,000 (11-22 4.8k, 11-24 5.3k, 12-03 12.2k for two);
@@ -110,7 +111,7 @@ def run(years, policy, seed=1, detail=False):
             state, best = creatures.load(w), creatures.load_bestiary(w)
             today = creatures._keeper_day(now)
             notable_today = len({a["id"] for a in state["appearances"]
-                                 if a.get("day") == today.isoformat() and not a.get("companion") and a["kind"] not in creatures.ROAD})
+                                 if a.get("day") == today.isoformat() and not a.get("companion") and a["kind"] not in creatures.ROAD and not a.get("nb")})
             max_notable_day = max(max_notable_day, notable_today)
             changed = False
             for a in sorted(state["appearances"],
@@ -120,6 +121,10 @@ def run(years, policy, seed=1, detail=False):
                     continue
                 if not encounters.leads(a, {x["id"]: x for x in state["appearances"]}):   # met with the one that leads
                     a["met"], a["with_met"], changed = {"outcome": "with"}, True, True
+                    continue
+                if a.get("glance"):                          # the Neighbours' Parent walking by: only seen, never met
+                    a["met"], a["seen"], changed = {"outcome": "glimpsed"}, not asleep_at(start), True
+                    year["nb_glances"] += 1
                     continue
                 changed = True
                 kind = a["kind"]
@@ -149,13 +154,25 @@ def run(years, policy, seed=1, detail=False):
                 day_tokens[day_key]["enc"] += MEETING_COST
                 day_tokens[day_key]["mind"] += 600           # its mind arriving (up to 600 tokens)
                 steps_done, met_steps = 0, []
+                nb = a.get("nb")
+                if nb:
+                    year["nb_meetings"] += 1
                 for step in range(1, encounters.STEPS_MOST + 1):
                     choice, how = decide(policy, kind, nature, mem, rng)
+                    if nb and nb.get("sack") and not nb.get("treated") and rng.random() < .5:
+                        choice, how = "treat", rng.choice(["I give them some bread.", "I put an apple in the sack.",
+                                                           f"I put {keep['objects'][-1]['name']} in their sack."])
                     known = (choice, how) in mem["worked"]
                     out = encounters.resolve(a, choice, how, {
                         "needs": needs, "body": body, "keep": keep, "entry": entry, "prepared": prepared, "step": step,
                         "week": week + [rec], "now": start, "said": said,
-                        "sky": (weather.at(sched, start) or {}).get("kind", "")}, rng)
+                        "sky": (weather.at(sched, start) or {}).get("kind", ""),
+                        **({"family": neighbours.family(state)} if nb else {})}, rng)
+                    if nb:
+                        for k_ in ("trick", "gift"):
+                            year[f"nb_{k_}s"] += bool(out.get(k_))
+                        year["nb_treats"] += choice == "treat"
+                        year["nb_caught"] += bool(out["ends"] and nb.get("caught"))
                     encounters.apply(out, a, needs, body, keep, entry, how, start)
                     met_steps.append((choice, out["result"]))
                     said.append(out["text"])
@@ -291,6 +308,10 @@ def report(policy, ys):
           f"companions {tot['companions']}, overlaps met {tot['overlaps']}, arrival exchanges {tot['exchanges']} "
           f"(2 lines each), slept through {tot['slept']}, capped by the encounter budget {tot['capped']}, "
           f"hostile-cap violations {tot['danger_violations']}")
+    nb_tot = {k: sum(y.get(k, 0) for y in ys) for k in ("nb_meetings", "nb_glances", "nb_treats", "nb_tricks", "nb_gifts", "nb_caught")}
+    print(f"  the Neighbours over {len(ys)}y: met {nb_tot['nb_meetings']} (~{nb_tot['nb_meetings'] / len(ys):.0f}/y), only seen "
+          f"{nb_tot['nb_glances']}, treats given {nb_tot['nb_treats']}, tricks {nb_tot['nb_tricks']}, gifts and things left "
+          f"{nb_tot['nb_gifts']}, caught in their lie {nb_tot['nb_caught']}")
     print(f"  caps: max notable beings in a day {max(y.get('max_notable_day', 0) for y in ys)} (limit 2), "
           f"max encounter tokens in a day {max(y.get('max_enc_day', 0) for y in ys)} (limit 25,000), "
           f"max mind tokens in a day {max(y.get('max_mind_day', 0) for y in ys)} (limit 60,000)")
@@ -365,11 +386,13 @@ def run_outdoors(years, seed=1):
             place, end = outdoors.PLACES[trip], t + dt.timedelta(minutes=outdoors.STRETCH[trip][0]["minutes"])
             came = outdoors.come_out(state, place, t, end, sched, step, rng, keep)   # (setting out: one may come to him out there)
             year["found" if came and came.get("found") else "drawn"] += bool(came)
+            came = came or neighbours.come_out(state, place, t, end, sched, step, rng, keep)   # (or some of the Neighbours)
+            year["nb_out"] += bool(came and came.get("nb"))
             for a in state["appearances"]:                              # who arrives while he is out there
                 start = creatures._parse(a["start"])
                 if not (t <= start < end) or a.get("cancelled") or a.get("sim_out") or a["kind"] not in creatures.KINDS:
                     continue
-                where = outdoors.where_met(a["kind"], place, True)
+                where = neighbours.where(a, place, True) if a.get("nb") else outdoors.where_met(a["kind"], place, True)
                 year[f"arrive_{where}"] += 1
                 if where not in outdoors.OUT:
                     continue
@@ -380,9 +403,28 @@ def run_outdoors(years, seed=1):
                 year[f"met_out_{nature}"] += 1
                 choice = rng.choice(["drive_off", "hide", "leave"] if nature in WARY else ["watch", "offer", "speak", "approach"])
                 week = [e for e in log if start - e["time"] < dt.timedelta(days=7)]
-                out = encounters.resolve(a, choice, "I " + rng.choice(NEUTRAL_WORDS), {
-                    "needs": needs, "body": body, "keep": keep, "entry": {}, "prepared": False, "step": 1, "week": week,
-                    "now": start, "said": [], "sky": (weather.at(sched, start) or {}).get("kind", ""), "where": place}, rng)
+                for step_ in range(1, encounters.STEPS_MOST + 1 if a.get("nb") else 2):   # (the Neighbours: the moment
+                    if a.get("nb", {}).get("turned"):                                    #  before a turn, then the turned one)
+                        choice = rng.choice(["drive_off", "hide", "drive_off"])
+                    elif a.get("nb") and rng.random() < .25:
+                        choice = "speak"                                                 # (now and then he catches the lie)
+                    out = encounters.resolve(a, choice, "I " + rng.choice(NEUTRAL_WORDS + (["say you don't live down the mountain"]
+                                                                                          if choice == "speak" and a.get("nb") else [])), {
+                        "needs": needs, "body": body, "keep": keep, "entry": {}, "prepared": False, "step": step_, "week": week,
+                        "now": start, "said": [], "sky": (weather.at(sched, start) or {}).get("kind", ""), "where": place,
+                        **({"family": neighbours.family(state)} if a.get("nb") else {})}, rng)
+                    if out["injury"] and a.get("nb"):
+                        body["injuries"].append(out["injury"])
+                        year["hurt_by_neighbour"] += 1
+                        out["injury"] = None                                             # (counted here, once)
+                    if out["ends"]:
+                        break
+                if a.get("nb"):
+                    year["nb_met_out"] += 1
+                    year["nb_turned"] += bool(a["nb"].get("turned"))
+                    year["nb_turn_planned"] += bool(a["nb"].get("turn"))
+                    year["nb_averted"] += bool(a["nb"].get("averted") or (a["nb"].get("turn") and a["nb"].get("caught")
+                                                                           and not a["nb"].get("turned")))
                 if out["injury"]:
                     body["injuries"].append(out["injury"])
                     year["hurt_by_being_out"] += 1
@@ -411,6 +453,8 @@ def run_outdoors(years, seed=1):
               f"hurt sev1/sev2 {y['hurt_out_sev1']}/{y['hurt_out_sev2']}, left logs {y['dropped_forest']} / catch {y['dropped_lake']}; "
               f"arrived at the keep while out {y['arrive_keep']}, sky {y['arrive_anywhere']}; keep harmed from out "
               f"{y['keep_harmed_from_out']}; stumps {y['stumps_now']}, record {y['felled_record']}")
+        print(f"        Neighbours out there: came {y['nb_out']}, met {y['nb_met_out']}, a turn planned {y['nb_turn_planned']}, "
+              f"turned {y['nb_turned']}, stopped before it {y['nb_averted']}, hurt him {y['hurt_by_neighbour']}")
     print("worst body at once (injuries or severity):", worst_body, f"(caps {encounters.INJURIES_MOST} / {encounters.SEVERITY_MOST})")
     print("catch book:", {k: (v["count"], v["best"]) for k, v in sorted(book["kinds"].items(), key=lambda kv: -kv[1]["count"])})
     print("met out there, by kind:", dict(out_kinds.most_common()))

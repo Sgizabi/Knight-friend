@@ -115,6 +115,15 @@ KINDS = {
                          forms={"tinker": 1, "spicer": 1, "curios": 1}, fresh=True, shuns=["storm", "gale", "hail", "snow"]),
     "knight":       dict(name="a knight errant", nature="courteous", rarity="uncommon", step=0, when="road", minutes=(30, 60), lane="road",
                          natures=["courteous", "courteous", "proud"], shuns=["storm", "hail"]),
+    # THE NEIGHBOURS (lane "neighbours": planned on a lane of their own by neighbours.py, which holds all their rules;
+    # docs/dev/neighbours-book.md holds the keeper's decisions). Folk in Halloween costumes who say they live just down
+    # the mountain; their nature is drawn each visit (neighbours.make), and turns: one can turn hostile, out there only,
+    # and a visit planned to turn counts against the hostile caps like any hostile being. Their Parent walks the old road
+    # with a child by the hand, or sits and watches at the forest edge or by the lake; it never turns.
+    "neighbours":   dict(name="the Neighbours", nature="neutral", rarity="common", step=0, when="neighbours", minutes=(20, 45),
+                         lane="neighbours", turns=True, render="neighbours", shuns=["storm", "gale", "hail"]),
+    "parent":       dict(name="the tall drover", nature="neutral", rarity="uncommon", step=0, when="neighbours", minutes=(15, 30),
+                         lane="neighbours", render="neighbours", shuns=["storm", "gale", "hail"]),
 }
 ROAD_CHANCE = .45                 # someone stops at the keep on a given day (about three a week); their own lane
 ROAD_WEIGHT = {"traveller": 5, "pedlar": 2.5, "knight": 2.5}
@@ -215,7 +224,8 @@ DAY_CHANCE = {"normal": .55, "strange": .75, "quiet": .12}   # a notable being, 
 HOSTILE_QUIET_DAYS = 3            # after anything hostile, no hostile beings for this long
 HOSTILE_PER_WEEK = 2              # at most this many hostile visits in a keeper's week
 HOURS = {"day": range(8, 17), "dusk": range(17, 20), "night": [20, 21, 22, 23, 0, 1],   # (keeper's hours: evenings, when people look in)
-         "dark": [17, 18, 19, 20, 21, 22, 23, 0], "any": range(8, 23), "road": range(8, 20)}
+         "dark": [17, 18, 19, 20, 21, 22, 23, 0], "any": range(8, 23), "road": range(8, 20),
+         "neighbours": range(9, 22)}                          # (by day, at dusk, by firelight: neighbours.VISIT_HOURS)
 CLEARISH = {"clear", "wind", "still", "starfall", "aurora"}
 WINDY = {"wind", "gale"}          # needs="wind"
 WILD_WIND = {"gale", "storm"}     # needs="gale": wind too wild even for the Kitemakers to stay up in
@@ -341,7 +351,8 @@ def hostile_visit(a):
     """Hostile as the caps count it: a hostile kind (whatever this visit's nature: a neutral stranger still
     counts), or a being whose mood can turn hostile and came hostile this time (the jester)."""
     k = KINDS.get(a["kind"], {})
-    return k.get("nature") == "hostile" or (bool(k.get("form_natures")) and a.get("nature") == "hostile")
+    return (k.get("nature") == "hostile" or (bool(k.get("form_natures")) and a.get("nature") == "hostile")
+            or (bool(k.get("turns")) and bool((a.get("nb") or {}).get("turn"))))   # (a Neighbours visit planned to turn)
 
 
 def counts_as_danger(a):
@@ -769,6 +780,10 @@ def update(world: Path, sched=None, now=None, keep=None):
         if r:
             state["appearances"].append(r)
             state["cooldowns"][r["kind"]] = _iso(_parse(r["start"]) + dt.timedelta(days=COOLDOWN_DAYS[KINDS[r["kind"]]["rarity"]]))
+        import neighbours                          # (here: neighbours imports this module)
+        n = neighbours.plan_day(state, day, sched, best["step"], keep=keep)   # and the Neighbours, on a lane of their own
+        if n:
+            state["appearances"].append(n)
     witness(state, best, now)                      # (again: a visit just planned may already be over by now, e.g. a morning
     state["appearances"] = state["appearances"][-60:]   #  traveller planned at noon; credited here, so asking twice changes nothing)
     keep_people(state)
@@ -806,6 +821,10 @@ def witness(state, best, now):
         if not seen:
             continue
         k = KINDS[a["kind"]]
+        if k.get("lane") == "neighbours":          # the Neighbours: their family's story moves on (no seeing points)
+            import neighbours
+            neighbours.witnessed(state, best, a)
+            continue
         if k.get("lane") == "road":                # someone on the road: remembered as themselves (no seeing points: nothing uncanny)
             pid = (a.get("person") or {}).get("id")
             p = state.setdefault("people", {}).get(pid)
@@ -865,7 +884,8 @@ def export(world: Path, now=None):
             continue
         both_here = bool(a.get("with") in here_ids)   # a stance is only shown while both of them are here
         item = {**{k: a[k] for k in ("id", "kind", "start", "end", "variant", "arrival", "chain", "last", "with",
-                                     "with_met", "prevails", "caption", "caption_at", "regard", "person", "bout", "chose", "where") if k in a},
+                                     "with_met", "prevails", "caption", "caption_at", "regard", "person", "bout", "chose", "where",
+                                     "nb", "glance", "drawn") if k in a},
                 "render": KINDS[a["kind"]].get("render", a["kind"]), "nature": nature_of(a)}
         if a.get("met"):                           # (his meeting with it is over: the page stops acting out a choice in progress)
             item["met"] = True
@@ -895,5 +915,7 @@ def export(world: Path, now=None):
         traces.append({"kind": p["kind"], "id": f"{p['arc']}-{p['kind']}-{'leaving' if p['leaving'] else int(p['grown'] * 6)}",
                        "since": p["since"], "grown": p["grown"], "leaving": p["leaving"]})
     helpers = visitors.roll(world, now)            # the roll of helpers (recent deeds, screened names only)
+    import neighbours
+    nb = neighbours.export(state, now) if neighbours.released() else None
     return {"current": shown, "seeing": best["step"], "traces": traces,
-            **({"helpers": helpers} if helpers["deeds"] else {})}
+            **({"helpers": helpers} if helpers["deeds"] else {}), **({"neighbours": nb} if nb else {})}

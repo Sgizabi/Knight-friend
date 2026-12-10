@@ -34,6 +34,7 @@ import animals  # noqa: E402
 import creatures  # noqa: E402
 import encounters  # noqa: E402
 import minds  # noqa: E402
+import neighbours  # noqa: E402
 import people  # noqa: E402
 import outdoors  # noqa: E402
 from llm import (Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta,  # noqa: E402
@@ -217,6 +218,7 @@ PEOPLE_POSE = {"offer": ("roadside", "stand", "heart"), "speak": ("roadside", "s
                "trade": ("roadside", "stand", "spark"), "spar": ("bout", "spar", "exclaim"), "drive_off": ("roadside", "stand", "anger")}
 POSE = {   # where he goes and how he stands for each choice, while it plays out on the page
     "watch": ("window", "gaze", "exclaim"), "hide": ("fire", "sit", "sigh"), "prepare": ("courtyard", "stand", "exclaim"),
+    "treat": ("courtyard", "stand", "heart"), "invite": ("courtyard", "stand", "heart"),   # (the Neighbours' own)
     "offer": ("courtyard", "stand", "heart"), "speak": ("courtyard", "stand", "question"),
     "drive_off": ("courtyard", "pace", "anger"), "approach": ("courtyard", "stand", "question"),
 }
@@ -1480,8 +1482,9 @@ class Knight:
             return
         t0 = now()
         state = creatures.load(WORLD)
-        a = outdoors.come_out(state, steps[0]["place"], t0, t0 + dt.timedelta(minutes=steps[0]["minutes"]), self.sky,
-                              creatures.load_bestiary(WORLD)["step"], keep=self.keep)
+        t1, step = t0 + dt.timedelta(minutes=steps[0]["minutes"]), creatures.load_bestiary(WORLD)["step"]
+        a = (outdoors.come_out(state, steps[0]["place"], t0, t1, self.sky, step, keep=self.keep)
+             or neighbours.come_out(state, steps[0]["place"], t0, t1, self.sky, step, keep=self.keep))   # (or some of the Neighbours)
         if a:
             (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
             print(f"  out there, {'it finds' if a.get('found') else 'it draws'} {a['kind']}: at the {a['drawn']} at {a['start']}")
@@ -1709,6 +1712,9 @@ class Knight:
         person = (a.get("person") or {}).get("id")           # someone on the road: what he knows is of them, not their kind
         entry = best.setdefault("people", {}).setdefault(person, {}) if person else best["kinds"].setdefault(kind, {})
         known = encounters.knowledge(entry, bool(person))
+        nb = encounters.is_neighbour(a)
+        if nb and neighbours.known_line(best, kind):
+            known += " " + neighbours.known_line(best, kind)   # (who he has seen most, by costume)
         woke = is_night()
         if woke:
             life.change(self.needs, {"rest": -6})
@@ -1723,6 +1729,8 @@ class Knight:
         if not out_place and a.get("drawn") and self.place_at(plan, arrived) == a["drawn"]:
             out_place = a["drawn"]                  # (drawn to him out there; the check-in only came after he was home)
         where = outdoors.where_met(kind, out_place, bool(out_place) and self.place_at(plan, arrived) == out_place)
+        if nb:                                      # the Neighbours: out there only if they came to him out there
+            where = neighbours.where(a, out_place, bool(out_place) and self.place_at(plan, arrived) == out_place)
         if out_place:
             doing = {"forest": "felling a tree at the forest edge", "lake": "fishing at the lake"}[out_place]
             if where == "keep":
@@ -1769,8 +1777,8 @@ class Knight:
         helpable = creatures.nature_of(a) in visits.HELP_NATURES   # (help counts from its signs on)
         for step in range(1, encounters.STEPS_MOST + 1):
             ph = encounters.phase(a)
-            opts = encounters.options(ph, kind)
-            sc = encounters.scene(a, entry, best["step"], ph, history)
+            opts = encounters.options(ph, kind, a)
+            sc = encounters.scene(a, entry, best["step"], ph, history, best)
             if not history and outdoors.where_words(where, out_place):
                 sc = outdoors.where_words(where, out_place) + " " + sc
             if helpable:                                          # visitors helping drive it off (a plain fact)
@@ -1827,9 +1835,9 @@ class Knight:
                 "step": step, "week": encounters.recent(WORLD), "now": now(), "said": [h["happened"] for h in history],
                 "sky": (weather.at(self.sky, now()) or {}).get("kind", ""), "help": helped["count"],
                 "bouts": people.bouts(encounters._lines(WORLD / "encounters.jsonl")) if kind == "knight" else 0,
-                "where": where})
+                "where": where, **({"family": neighbours.family(state)} if nb else {})})
             encounters.apply(out, a, self.needs, self.body, self.keep, entry, how)
-            if choice == "offer" and outdoors.is_open():          # a fish he kept, offered: it leaves his keeping
+            if choice in ("offer", "treat") and outdoors.is_open():   # a fish he kept, offered: it leaves his keeping
                 given = outdoors.give_fish(self.keep, how)
                 if given:
                     out["text"] = (out["text"] + f" (You gave {outdoors.fish_name(given)}.)").strip()
@@ -1852,7 +1860,7 @@ class Knight:
                 time.sleep(ENCOUNTER_PAUSE)
         exchange_text = " ".join(f"{creatures.KINDS[e['kind']]['name']}: {minds.told(e['does'], e['says'])}"
                                  for e in exchange)
-        story = encounters.scene(a, entry, best["step"], "here", []) + "\n" + (
+        story = encounters.scene(a, entry, best["step"], "here", [], best) + "\n" + (
             exchange_text + "\n" if exchange_text else "") + "\n".join(
             f"- You chose to {h['choice'].replace('_', ' ')}: {h['how']} What happened: {h['happened']}" for h in history)
         try:
@@ -1864,7 +1872,8 @@ class Knight:
                  'and anything you learned about them. Only what happened above; add nothing that did not."}' if person else
                  f'"name": "what you call it, a few words{" (you have called it " + entry["name"] + "; keep it unless you have a reason)" if entry.get("name") else ""}", '
                  '"note": "one or two plain sentences for your own record of the beings you meet: what it is like, '
-                 'and anything you learned about it. Only what happened above; add nothing that did not."}')), max_tokens=700, temperature=0.8)
+                 'and anything you learned about it. Only what happened above; add nothing that did not.'
+                 + (neighbours.CORRECT if nb and entry.get("note") else "") + '"}')), max_tokens=700, temperature=0.8)
         except LLMError as err:
             print(f"  [no note this time: {err}]")
             after = {}
@@ -1878,6 +1887,8 @@ class Knight:
         creatures.remember(state, kind, [(h["choice"], h["result"]) for h in history])   # (a people may remember this one)
         for x in state["appearances"]:
             if x.get("id") == a["id"]:
+                if nb:                              # (what came of it: the treat, the trick, the turn, for the page and after)
+                    x["nb"], x["nature"] = a["nb"], a.get("nature", x.get("nature"))
                 x["met"] = {"outcome": final, "steps": len(history), "time": iso()}
                 x["seen"] = True
                 if a.get("mind"):
@@ -1917,7 +1928,7 @@ class Knight:
         told = " ".join(f"You chose to {h['choice'].replace('_', ' ')} ({h['how']}). {h['happened']}" for h in history)
         self.memory["beings_since"].append({"time": iso(start), "kind": kind, "text": (
             ("It woke you in the night. " if woke else "") + (outdoors.where_words(where, out_place) + " " if out_place else "")
-            + encounters.scene(a, entry, best["step"], "here", [])
+            + encounters.scene(a, entry, best["step"], "here", [], best)
             + (f" Visitors outside the walls tried to help drive it off: {visits.helpers_line(helped)}." if helped["count"] else "")
             + (" " + exchange_text if exchange_text else "") + " " + told)[:900]})
         if after.get("thought"):
@@ -1943,6 +1954,8 @@ class Knight:
         if not text and out.get("choice") != "spar":
             return
         for x in state["appearances"]:
+            if x.get("id") == a["id"] and a.get("nb"):   # (the Neighbours: the page follows the turn, the treat, live)
+                x["nb"], x["nature"] = a["nb"], a.get("nature", x.get("nature"))
             if x.get("id") == a["id"] and text:
                 x["caption"], x["caption_at"] = text[:240], iso()
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")

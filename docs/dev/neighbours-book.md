@@ -133,3 +133,71 @@ Each session in its own fresh chat; nothing is live until the keeper adds `neigh
   listening upward, the new sitting-and-watching at the forest edge and the lake, cowbell sound.
 - **D. Later.** Story beats (empty costume, hide-and-seek, mask offer, the invitation once designed), then the
   Parent's jobs (fishing / felling, with a sim check).
+
+## 9. Session A: the brain, built (12-10; not live, not committed)
+
+All in `brain/neighbours.py` (pure rules, no AI), hooked into creatures / encounters / minds / knight / simulate.
+Two kinds: `neighbours` (the children, with the Parent along when the visit has one) and `parent` (the tall drover on
+its own). Both use the `neighbours` lane and are planned by `neighbours.plan_day`, after the road folk, never in place
+of a wild being.
+
+**Numbers (dials at the top of neighbours.py):**
+
+| Dial | Value | What it gives |
+|---|---|---|
+| `NB_CHANCE` | .28 a day | about 76 meetings a year at the keep plus about 17 visits that are only seen (≈450k tokens a year) |
+| `OUT_CHANCE` | .07 per stretch out | about 10-14 a year at the forest and lake (only when no wild being comes; about half of all meetings out there) |
+| `STAGE_AT` | 0 / 6 / 20 / 45 visits seen | stage 2 about day 25, stage 3 about day 100, stage 4 about day 220 |
+| hours | 9-21 (the Parent's own 9-19) | the 20-21 hour at half weight |
+| `WEAR_STEP` / `GRIN_STEP` | .006-.014 / .02 | costumes still under half worn after a year (mending later); the grin widens slowly |
+| `TURN_CHANCE` | .4, at least 40 days apart, stage 3+ | 1-3 turns a year, always out at the forest or lake, never at the keep |
+
+**Visit kinds:** solo, pair, the Parent walking past (stops 30% of the time), group 3-6 (stage 2+, more than 3 stand
+"wide" instead of at the wall), Parent supervising, Parent sitting at the trees or lake (only seen), sibling minding,
+field trip (stage 3+), and the Oct 31 night (8 children, the Parent and a sibling, every year).
+
+**Roster:** 8 close regulars (ghost, skeleton, pumpkin, mummy, scarecrow, witch, cat, robot) weigh 10 each; the 7 rare
+(vampire, paper bag, bunny, old mask, spider, fish, bush) weigh 2. The fish is 4× likelier at the lake and the bush 4×
+likelier at the forest. Every visit brings a new name, never the same as last time.
+
+**The treat and the tricks:** if they carry a sack (75%) he can give them something. A good treat ends well about 83%
+of the time, and what he gives leaves his things. If he gives nothing, a trick follows 25% / 40% / 60% of the time
+(gentle / neutral / nuisance). The tricks are the woodpile scattered, the fire put out, buckets tipped, chalk on the
+walls, things tied together, or one of his things taken (the `loss` trick: the one trick that costs him
+something). None of them damages the keep or hurts him.
+
+**Gifts:** after a good meeting they sometimes leave a useful, strange or unsettling thing, which goes into his
+things (it grows likelier with the stage). A few do something: logs go onto the pile, and a cooked fish counts as
+food. If he gave nothing and no trick follows, 35% of the time they leave a wrong little "sweet" on the wall instead
+(`WRONG`: pebbles twisted in paper, an empty wrapper).
+
+**Tells (stage 2+, by seeing level):** stillness, staying late, a slip, unison, the village name, a shadow wrong in his
+lantern light, and the sibling's voice. They come at most every 10 days. Even with no warning, 12% of visits show one
+plain tell.
+
+**The turn:** only out there, only at stage 3+, always after at least one tell. Calling the lie ("you don't live
+anywhere") or driving them off stops it about 80% of the time in the rules test. When it goes ahead it counts as
+danger under the hostile caps. In the 5-year outdoor sim (a stand-in who never calls the lie) it hurt him 2 times; the
+keep was never harmed; the worst body was 2.
+
+**Minds:** a new wrong name every visit, unison as a sign, the village named down the mountain (`VILLAGES`), and the
+Parent never speaks. Turned, they have no voice at all.
+
+**Diary and bestiary:** the diary records only plain facts (costumes, names given, what was given, what was left). The
+bestiary entry grows by costume. After the meeting, a note in `CORRECT` puts right anything Rooken got wrong.
+
+**5-year sims:** at the keep 1993 encounters, hostile-cap violations 0, budget caps 0, most encounter tokens in a day
+24k. Over 5 years: 382 Neighbours met, 85 only seen, 256 treats, 12 tricks, 90 gifts and things left, caught in the
+lie 17 times.
+
+**Defaults picked here (the keeper may change any):**
+
+- the regular/rare split above;
+- the Parent stops on 30% of walks and never at the trees or lake;
+- the lure has no effect yet (it waits for "fish not in the catch book");
+- "worn wrong" is shown as a child wearing something he gave them;
+- the invitation ending is still open (§7). For now, inviting them in only keeps them gentle, with no trick.
+
+**For page sessions B/C:** `creatures.export` gives each item `nb` (visit, spot, members with costume / name / wear /
+grin / sib / worn, parent, tells with who/at, ambient, beats, sack, turn) and `glance`. The top-level `neighbours` gives
+soon, stage, and costumes (wear, grin).

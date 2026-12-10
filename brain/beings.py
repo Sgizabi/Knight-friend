@@ -572,6 +572,38 @@ CHARACTERS = {
                "spar", "challenge", "wine", "bread"],
         voice=True, danger=0, gifts=["news from the far end of the road"],
         trace="hoofprints on the road, and a horse's tether marks on the grass by the south wall"),
+    # THE NEIGHBOURS (neighbours.py: their visits, treats, tricks, gifts, tells and the turn). Who comes, in which
+    # costumes, what they ask and what he sees is planned per visit (a["nb"]) and told by neighbours.scene; these are
+    # what they share. danger 0: they never hurt him at the keep; one that has turned, out there, is met as danger 2
+    # (neighbours.resolve). gifts: their own (neighbours.GIFTS, paced by their story), never these generic ones.
+    "neighbours": B(
+        traits=["costumed", "polite", "deceptive", "not what they seem", "a family", "regulars"],
+        drives=["to ask the knight for a treat", "out for a walk, they say", "to see the knight in the ruin"],
+        signs=["giggling, somewhere out past the south wall", "small figures in costumes coming up the old road"],
+        looks="children in Halloween costumes, about your height",
+        looks_seeing="children in Halloween costumes, about your height; but they stand a little wrong, and the costumes "
+                      "hang on them as if on something folded up much longer",
+        tell="they glance at each other before any of them answers you",
+        likes=["treat", "treats", "sweet", "sweets", "cake", "apple", "bread", "honey", "candle", "toy", "carved", "story",
+               "game", "play", "costume", "mask", "sack"],
+        weakness=B(words=["you don't live", "you do not live", "no village", "there is no village", "you're lying",
+                          "you are lying", "liar", "a lie", "lying to me", "not your name", "that isn't your name",
+                          "that's not your name", "i know what you are", "not children", "you're not children",
+                          "show me your face", "take off your mask", "take off the mask"],
+                   note="caught in their lie, they go still and leave walking backwards"),
+        voice=True, danger=0,
+        hurts=["a wrenched shoulder from the fall as you got away", "long scratches down your forearm",
+               "a twisted ankle on the run back"],
+        damages=[], gifts=[], trace="a sweet wrapper on the south wall, folded very small; and no footprints at all"),
+    "parent": B(
+        traits=["vast", "slow", "patient", "watchful", "not what it seems", "a parent, or playing at being one"],
+        drives=["showing a child round the neighbourhood", "looking the keep over, as if weighing what it's worth"],
+        signs=["a cowbell, slow, somewhere along the old road", "something very tall walking the old road, a small figure beside it"],
+        looks="something very tall walking the old road with a child in costume by the hand: a bleached bull's skull for a "
+              "head, one long horn and one broken, a flat cap hung on the stump, a long waxed coat and a shepherd's crook",
+        tell="the children with it go very still whenever it turns its head toward them",
+        likes=[], voice=False, danger=0, hurts=[], damages=[], gifts=[],
+        trace="the dust of the old road swept smooth in a long track, with a crook's round marks beside it"),
 }
 
 # More than one way to keep a being back, so no answer is the answer forever. Each individual
@@ -615,6 +647,8 @@ MORE_WEAKNESSES = {
                          note="no audience, no show")],
                "deep": [B(words=["tell it a joke", "a joke", "make it laugh", "a riddle", "my own trick", "juggle"],
                           note="beaten at its own game, it laughs, bows and gives up the stage")]},
+    "neighbours": {"alt": [B(words=["lantern", "light on them", "shine", "their shadows", "your shadow", "your shadows"],
+                             note="in a steady light their true shadows show, and they don't like being seen")]},
 }
 
 # Weather that blunts a being's main weakness (fire is hard to keep up in the rain, a steady
@@ -778,7 +812,8 @@ FORM_GIFTS = {"traveller": {"minstrel": ["a song made up on the spot about your 
 # stay dependable puzzles.
 LEARNS = {"dragon": .3, "glassbeak": .3, "barrow": .3, "longman": .3, "well": .25, "doorway": .25, "watcher": .25,
           "bentone": .25, "thincrowd": .2, "basilisk": .15, "ashwolves": .2, "brood": .15, "manyjoint": .15,
-          "golem": .15, "fog": .05, "wyrm": .05, "crawl": 0, "moths": .05, "stranger": .3, "jester": .25}
+          "golem": .15, "fog": .05, "wyrm": .05, "crawl": 0, "moths": .05, "stranger": .3, "jester": .25,
+          "neighbours": .2}       # (they have done this countless times, to other people in other worlds)
 
 # How each one answers him, in plain words: (when it goes well, when it goes badly). The rules
 # pick which; these say what that looks like for this being (its behaviour mind, from session 6,
@@ -899,6 +934,10 @@ REACTS = {
                "They purse their lips, and start folding up the cloth."),
     "knight": ("They take their hand off their sword hilt and give you a nod, one knight to another.",
                "They stiffen, a hand on the hilt, and their horse sidesteps."),
+    "neighbours": ("They nod, all of them at once, and one says thank you, very politely.",
+                   "They whisper together behind their hands, looking at you."),
+    "parent": ("It lowers its great head a little, slowly, and a long breath of mist comes from it.",
+               "It turns its skull side-on and holds you in one eye for a long time."),
 }
 # Options only some have, added to his usual ones (said as plainly as the rest; whether to is his)
 EXTRA_OPTIONS = {"pedlar": {"trade": "trade: offer something of yours (a thing you have, some work, a song) for something on their cloth"},
@@ -911,6 +950,7 @@ INTANGIBLE = {"news from along the road", "a bit of news from the villages", "ne
               "clay packed hard at the foot of your east wall, where it was weak", "a true answer to something", "a sound you can't forget", "a dream you can't stop thinking about",
               "a dream not your own", "a true secret", "an hour you remember twice", "help with one heavy stone",
               "a map of the keep drawn in light on the flagstones, gone by morning",
+              "a cooked fish, still warm, of a kind you can't name", "an armful of logs from a tree that doesn't grow here",
               "a new spring of clear water at the hill's foot", "a ring of the old bell, which carries for miles"}
 # Gifts that do something: (what, where)
 GIFT_DOES = {"help with one heavy stone": ("repair", "wall"),

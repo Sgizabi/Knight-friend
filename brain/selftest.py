@@ -158,7 +158,7 @@ for _d in range(120):
         creatures.update(_cw, weather.update(_cw, _now), _now)
 _st, _be = creatures.load(_cw), creatures.load_bestiary(_cw)
 _apps = _st["appearances"]
-_days = [a["day"] for a in _apps if not a.get("companion") and not a.get("person")]   # (a companion comes with the day's being; road people have their own lane)
+_days = [a["day"] for a in _apps if not a.get("companion") and not a.get("person") and not a.get("nb")]   # (a companion comes with the day's being; road people and the Neighbours have their own lanes)
 assert max(_days.count(d) for d in set(_days)) <= creatures.MAX_NOTABLE_PER_DAY   # at most two notable beings a day
 assert 25 <= len(_apps) <= 60, len(_apps)                                # an encounter every few days (60 kept)
 _seconds = [a for a in _apps if a.get("second")]
@@ -175,7 +175,7 @@ for _a in _apps:
         assert (weather.at(weather.load(_cw), creatures._parse(_a["start"])) or {}).get("kind", "clear") in creatures.CLEARISH or True
 _by = {}
 for _a in _apps:
-    if _a.get("chain", 1) == 1:                                          # (a slow presence's returns are one visit)
+    if _a.get("chain", 1) == 1 and not _a.get("nb"):                     # (a slow presence's returns are one visit; the Neighbours pace themselves)
         _by.setdefault(_a["kind"], []).append(creatures._parse(_a["start"]))
 for _kind, _ts in _by.items():                                           # no kind back before its cooldown
     _cd = _dt.timedelta(days=creatures.COOLDOWN_DAYS[creatures.KINDS[_kind]["rarity"]])
@@ -623,7 +623,7 @@ _ka = creatures._appearance("kite3", _d0, _t0, _rnd.Random(3), _kt)
 assert _ka.get("arrival") in (None, "silk") and "silk" in creatures.LEFT_AFTER and creatures.TRACE_DAYS["silk"] == 2
 # knights on the road: released; for a bout he goes out over the wall (the page's 'bout' spot), and how it went reaches the page
 assert "knight" in creatures.RELEASED and _kn.PEOPLE_POSE["spar"][:2] == ("bout", "spar")
-assert '"bout", "chose", "where") if k in a' in open(creatures.__file__, encoding="utf-8").read()   # (and where he met it: out on the land, the page shows it there)
+assert '"bout", "chose", "where",' in open(creatures.__file__, encoding="utf-8").read()   # (and where he met it: out on the land, the page shows it there)
 # the horror pass: what he chose reaches the page as he chooses it (so his body acts it out); the page
 # also learns when his meeting is over, and how often a being has come before (some show themselves more)
 _src = open(creatures.__file__, encoding="utf-8").read()
@@ -912,4 +912,137 @@ try:
     assert outdoors.draw_out(_st, "forest", _te, _te + _dt.timedelta(minutes=80), rng=_Yes(1)) is None   # (drawn already; and not by day)
 finally:
     outdoors.OPEN = _was
+
+# THE NEIGHBOURS (neighbours.py; the keeper's decisions: docs/dev/neighbours-book.md). Not live until the keeper adds them.
+import neighbours  # noqa: E402
+import random as _nr  # noqa: E402
+assert "neighbours" not in creatures.RELEASED and "parent" not in creatures.RELEASED   # (keeper releases them; flip this then)
+assert set(neighbours.COSTUMES) == set(neighbours.REGULARS) | set(neighbours.RARE) and len(neighbours.REGULARS) == 8 \
+    and len(neighbours.RARE) == 7 and {"fish", "bush"} <= set(neighbours.RARE)    # 8 close regulars + 7 rare
+assert all(creatures.KINDS[k]["lane"] == "neighbours" for k in neighbours.KINDS)  # their own lane: never a wild being's day
+_nw = Path(tempfile.mkdtemp())                                         # years of them, planned for real (with the rest)
+_nk = life.load_keep(_nw)
+_nk["objects"] = [{"name": f"Lantern Guard {_i}"} for _i in range(4)]
+_nt0 = _dt.datetime(2026, 11, 21, 17, tzinfo=_dt.timezone.utc)
+_seen_nb, _first = {}, None
+for _d in range(400):
+    for _h in (0, 9):
+        _now = _nt0 + _dt.timedelta(days=_d, hours=_h)
+        creatures.update(_nw, weather.update(_nw, _now), _now, keep=_nk)
+    for _a in creatures.load(_nw)["appearances"]:
+        if _a.get("nb"):
+            _seen_nb.setdefault(_a["id"], _a)
+_nbs = list(_seen_nb.values())
+assert 60 <= len(_nbs) <= 130, len(_nbs)                                # about two a week (a few only seen)
+assert all(_a["kind"] in neighbours.KINDS and not creatures.hostile_visit(_a) for _a in _nbs)   # never hostile at the keep
+assert all(weather.keeper_time(creatures._parse(_a["start"])).hour in range(9, 22) for _a in _nbs)   # day, dusk, firelight
+assert all(_a["nb"]["visit"] in ("walk", "sit") for _a in _nbs if _a.get("glance"))       # only seen: the Parent walking or sitting
+assert all(not _a.get("glance") for _a in _nbs if _a["kind"] == "neighbours")                 # only the Parent passes by
+assert any(_a.get("glance") for _a in _nbs) and any(_a["kind"] == "parent" and not _a.get("glance") for _a in _nbs)
+assert all(_a["nb"]["stage"] == 1 for _a in _nbs[:6]) and all(_a["nb"]["visit"] in ("solo", "pair", "walk")
+                                                              for _a in _nbs if _a["nb"]["stage"] == 1)   # early: plain
+assert all(not _a["nb"]["tells"] for _a in _nbs if _a["nb"]["stage"] < 2)          # no warning signs while plain
+assert any(_a["nb"]["visit"] == "allhallows" and _a["day"].endswith("-10-31") for _a in _nbs)   # the October 31 night
+_names = {}
+for _a in sorted(_nbs, key=lambda x: x["start"]):                       # a new name every visit, never last visit's
+    for _m in _a["nb"]["members"]:
+        assert _names.get(_m["costume"]) != _m["name"], _m
+        _names[_m["costume"]] = _m["name"]
+assert all(len({_m["name"] for _m in _a["nb"]["members"]}) == len(_a["nb"]["members"]) for _a in _nbs)
+_fam = creatures.load(_nw)["neighbours"]
+assert 0 < max(_c["wear"] for _c in _fam["costumes"].values()) < .5   # costumes wear slowly (mending: a later beat)
+assert neighbours.stage(_fam) >= 3 and creatures.load_bestiary(_nw)["neighbours"]["costumes"]   # known by costume
+assert all(_a["nb"]["spot"] in ("wall", "wide", "road", "forest", "lake") for _a in _nbs)
+assert all(_a["nb"]["spot"] == "wide" for _a in _nbs if len(_a["nb"]["members"]) > neighbours.WALL_MOST and _a["nb"]["spot"] != "road")
+__import__("os").environ["KNIGHT_CREATURES"] = "on"
+_ex = creatures.export(_nw, creatures._parse(_nbs[-1]["start"]) + _dt.timedelta(minutes=1))
+__import__("os").environ.pop("KNIGHT_CREATURES")
+assert any(_x.get("nb") for _x in _ex["current"]) and "neighbours" in _ex and "costumes" in _ex["neighbours"]
+assert not any(a.get("day") == b.get("day") and creatures.KINDS[b["kind"]].get("arc") in ("tidekin", "burrow", "kite")
+               for a in _nbs for b in creatures.load(_nw)["appearances"] if not a["nb"]["visit"] == "allhallows")   # peoples keep away
+
+
+def _nctx(keep, step=1, where="keep", fam=None):
+    return {"needs": {"rest": 60, "warmth": 60, "inspiration": 60, "spirit": 60}, "body": {"injuries": []}, "keep": keep,
+            "entry": {}, "prepared": False, "step": step, "week": [], "now": _nt0, "said": [], "sky": "clear",
+            "where": where, "family": fam or {"once": {}, "gifts": []}}
+
+
+def _nstate(seen):
+    _s = {"appearances": [], "cooldowns": {}, "chains": {}, "arcs": {}}
+    neighbours.family(_s)["seen"] = seen
+    for _c in neighbours.REGULARS:
+        neighbours.costume_state(_s["neighbours"], _c)["visits"] = 5
+    return _s
+
+
+def _nkeep():
+    _k = life.load_keep(Path(tempfile.mkdtemp()))
+    _k["objects"] = [{"name": "Carved Owl"}, {"name": "Lantern Guard"}, {"name": "Bowl"}]
+    return _k
+
+
+_tr = {"good": 0, "trick": 0, "refused_trick": 0, "harm": 0, "caught": 0}
+for _i in range(200):
+    _a = neighbours.make(_nstate(30), "solo", _nt0, _nr.Random(_i), None, 2, _nkeep())
+    _a["nb"]["sack"] = True
+    _k = _nkeep()
+    assert "treat" in encounters.options("here", "neighbours", _a)      # a treat: theirs to ask, his to give
+    _o = neighbours.resolve(_a, "treat", "I put the Carved Owl in the sack", _nctx(_k), _nr.Random(_i))
+    encounters.apply(_o, _a, _nctx(_k)["needs"], {"injuries": []}, _k, {}, "", _nt0)
+    _tr["good"] += _o["result"] == "good"
+    _tr["trick"] += bool(_o.get("trick"))
+    if _o["result"] != "bad":
+        assert not any(o["name"] == "Carved Owl" for o in _k["objects"])  # what he gave goes from his things
+    _b = neighbours.make(_nstate(30), "pair", _nt0, _nr.Random(_i + 500), None, 2, _nkeep())
+    _b["nb"]["sack"], _b["nature"] = True, "nuisance"
+    for _step in (1, 2, 3):
+        _o = neighbours.resolve(_b, "leave", "I carry on", _nctx(_nkeep(), _step), _nr.Random(_i + _step))
+        _tr["harm"] += bool(_o.get("damage") or _o.get("injury"))
+        if _o["ends"]:
+            break
+    _tr["refused_trick"] += bool(_o.get("trick"))
+    _c = neighbours.make(_nstate(30), "solo", _nt0, _nr.Random(_i + 900), None, 2, _nkeep())
+    neighbours.resolve(_c, "speak", "You don't live down the mountain. There is no village.", _nctx(_nkeep()), _nr.Random(_i))
+    _tr["caught"] += bool(_c["nb"].get("caught"))
+assert _tr["good"] > 140 and _tr["trick"] == 0 and 80 < _tr["refused_trick"] < 160 and _tr["harm"] == 0, _tr   # refusing: tricks, never harm
+assert _tr["caught"] > 100, _tr                                         # caught in their lie: still, then backwards away
+# the turn: out there only, under the caps, never without a sign he can see; never at the keep
+_ns = _nstate(60)
+assert neighbours.stage(_ns["neighbours"]) >= 3
+_turns = [neighbours.make(_nstate(60), "out", _nt0, _nr.Random(_i), None, _i % 4, _nkeep(), place="lake", turn=True) for _i in range(80)]
+assert all(_x["nb"]["tells"] and all(neighbours.TELLS[_t["tell"]][0] <= _i % 4 or _t["tell"] == "shadow"
+                                     for _t in _x["nb"]["tells"]) for _i, _x in enumerate(_turns))
+assert all(creatures.hostile_visit(_x) and creatures.counts_as_danger(_x) for _x in _turns)
+assert all(_x["nb"]["spot"] == "lake" and not _x["nb"]["sack"] for _x in _turns)
+_f = neighbours.family(_ns)
+_f["last_tell"] = "still"
+assert all(_t["tell"] != "still" for _i in range(40)
+           for _t in neighbours.make(_ns, "out", _nt0, _nr.Random(_i), None, 0, _nkeep(), place="forest", turn=True)["nb"]["tells"])
+for _i, _x in enumerate(_turns[:20]):                                   # met at the keep after all: no turn there, ever
+    for _step in (1, 2):
+        _o = neighbours.resolve(_x, "watch", "I watch", _nctx(_nkeep(), _step, "keep"), _nr.Random(_i))
+    assert not _x["nb"].get("turned") and not _o["injury"]
+_x = _turns[30]
+neighbours.resolve(_x, "watch", "I watch", _nctx(_nkeep(), 1, "lake"), _nr.Random(1))
+assert _x["nb"]["turned"] and _x["nature"] == "hostile" and neighbours.TURN_TEXT in neighbours.scene(_x, {}, 2, "here", [1])
+assert "Neighbours" in __import__("minds")._who({**_x, "seeing": 2}) and "cannot talk" in __import__("minds")._who({**_x, "seeing": 2})
+_busy = {"appearances": [{"id": "fog-1", "kind": "fog", "start": _nt0.isoformat(), "end": (_nt0 + _dt.timedelta(hours=1)).isoformat(), "chain": 1}]}
+neighbours.family(_busy)["seen"] = 60
+assert not any((neighbours.come_out(_busy, "lake", _nt0 + _dt.timedelta(days=1), _nt0 + _dt.timedelta(days=1, hours=2), None, 2,
+                                    _Yes(1), _nkeep()) or {}).get("nb", {}).get("turn") for _i in range(5))   # the quiet spell holds
+# invited in: friendly, no trick, the keep safe
+_g = neighbours.make(_nstate(30), "solo", _nt0, _nr.Random(3), None, 2, _nkeep())
+_g["nb"].update(asks_in=True, sack=True)
+neighbours.resolve(_g, "invite", "Come in", _nctx(_nkeep()), _nr.Random(3))
+_o = neighbours.resolve(_g, "leave", "I carry on", _nctx(_nkeep(), 2), _nr.Random(3))
+assert _g["nature"] == "gentle" and not _o.get("trick")
+# their minds: new names, the lie, unison when it's a sign; the Parent never speaks
+_u = neighbours.make(_nstate(30), "pair", _nt0, _nr.Random(8), None, 2, _nkeep())
+_u["nb"]["tells"] = [{"tell": "unison", "who": None, "at": .3}]
+_w = __import__("minds")._who({**_u, "seeing": 1})
+assert "lie" in _w and "never by name" in _w and "together" in _w and __import__("minds")._voice(_u)
+_p = neighbours.make(_nstate(30), "walk", _nt0, _nr.Random(8), None, 2, _nkeep())
+assert "never talk" in __import__("minds")._who({**_p, "seeing": 1}) and not __import__("minds")._voice(_p)
+assert neighbours.sighting_text(_p) and "skull" in neighbours.sighting_text(_p)
 print("all checks passed")

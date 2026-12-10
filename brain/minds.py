@@ -24,6 +24,7 @@ import re
 
 import beings
 import creatures
+import neighbours
 import encounters
 import llm
 import people
@@ -153,10 +154,17 @@ def road_news(world, now):
     return " ".join(x for x in parts if x)
 
 
+def _voice(a):
+    """Whether it can talk this time (one of the Neighbours that has turned cannot)."""
+    return bool(beings.CHARACTERS[a["kind"]].get("voice")) and not (a.get("nb") or {}).get("turned")
+
+
 def _who(a):
     kind = a["kind"]
     if creatures.KINDS[kind].get("lane") == "road":
         return _who_person(a)
+    if creatures.KINDS[kind].get("lane") == "neighbours":
+        return neighbours.mind_who(a)
     c, k = beings.CHARACTERS[kind], creatures.KINDS[kind]
     if c.get("looks_seeing") and a.get("seeing", 0) < 2:    # he can't see what it truly is yet: neither may it say
         lines = [f"You are a being that looks like {c['looks']}. What you truly are ({c['looks_seeing']}) the knight "
@@ -225,6 +233,8 @@ def arrive(brain, a, world, setting, now=None):
         past = history(world, a["kind"], now, HISTORY, person)
     else:
         past = history(world, a["kind"], now, AGE_HISTORY.get(encounters.age_of(a), HISTORY))
+    if a["kind"] == "jester" and neighbours.about(creatures.load(world), now):
+        setting = f"{setting}\n{neighbours.QUIET}"   # (the one other thing he won't joke about)
     prompt = (f"{_who(a)}\n\n{setting}\n\n" +
               (f"Your past meetings with the knight ({'you remember' if person else 'your kind remembers'}):\n" + "\n".join(past) + "\n\n" if past else
                "You have never met this knight.\n\n") +
@@ -244,7 +254,7 @@ def arrive(brain, a, world, setting, now=None):
     approach = str(data.get("approach") or "").strip().lower()
     m = {"why": _clean(data.get("why"), 160) or a.get("drive", ""), "approach": approach if approach in APPROACHES else "careful",
          "doing": _clean(data.get("doing"), 260),
-         "says": _clean(data.get("says"), 160) if beings.CHARACTERS[a["kind"]].get("voice") else ""}
+         "says": _clean(data.get("says"), 160) if _voice(a) else ""}
     return m if m["doing"] else None
 
 
@@ -288,7 +298,7 @@ def turn(brain, a, choice, how, out):
         print(f"  [its mind is quiet: {err}]")
         return None
     t = {"does": _clean(data.get("does"), 260),
-         "says": _clean(data.get("says"), 160) if beings.CHARACTERS[a["kind"]].get("voice") else ""}
+         "says": _clean(data.get("says"), 160) if _voice(a) else ""}
     return t if t["does"] else None
 
 
@@ -310,7 +320,7 @@ def react(brain, a, b, world, setting):
         print(f"  [its mind is quiet: {err}]")
         return None
     t = {"does": _clean(data.get("does"), 260),
-         "says": _clean(data.get("says"), 160) if beings.CHARACTERS[a["kind"]].get("voice") else ""}
+         "says": _clean(data.get("says"), 160) if _voice(a) else ""}
     return t if t["does"] else None
 
 
@@ -334,7 +344,7 @@ def reply(brain, b, a, reaction, world, setting):
         print(f"  [its mind is quiet: {err}]")
         return None
     t = {"does": _clean(data.get("does"), 260),
-         "says": _clean(data.get("says"), 160) if beings.CHARACTERS[b["kind"]].get("voice") else ""}
+         "says": _clean(data.get("says"), 160) if _voice(b) else ""}
     return t if t["does"] else None
 
 
