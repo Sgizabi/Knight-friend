@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T04:31:51+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "exclaim",
-  "note": "I pull the hammers away, stack the glass shards, and bank the fire to keep it steady.",
-  "thought": "The wind screams, but those little hands look hungry for metal."
+  "awake": false,
+  "since": "2026-12-10T04:31:55+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

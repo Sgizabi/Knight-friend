@@ -91,24 +91,24 @@
     ],
     "applied_until": "2026-12-10T04:30:30+00:00",
     "live_thought": {
-      "text": "Wind hammers stone, I scribble on the desk.",
-      "time": "2026-12-10T04:00:28+00:00"
+      "text": "Those pale hands just want my hammers.",
+      "time": "2026-12-10T04:31:54+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-10T04:31:51+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "exclaim",
-    "note": "I pull the hammers away, stack the glass shards, and bank the fire to keep it steady.",
-    "thought": "The wind screams, but those little hands look hungry for metal."
+    "awake": false,
+    "since": "2026-12-10T04:31:55+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 46.7,
     "warmth": 78.3,
     "inspiration": 90.9,
-    "spirit": 78.6
+    "spirit": 79.7
   },
   "needs_prev": {
     "rest": 39.5,
@@ -116,7 +116,7 @@
     "inspiration": 89.6,
     "spirit": 79.3
   },
-  "needs_at": "2026-12-10T04:31:51+00:00",
+  "needs_at": "2026-12-10T04:31:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2161,7 +2161,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-10T04:00:28+00:00",
+    "updated": "2026-12-10T04:31:54+00:00",
     "seen_until": "2026-12-10T02:25:43+00:00"
   },
   "gifts": [
@@ -2399,10 +2399,11 @@
         "where": "keep",
         "render": "brood",
         "nature": "nuisance",
+        "met": true,
         "times": 0,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": false,
         "sign": "little scrabbling sounds in the dark"
       }
@@ -2443,5 +2444,5 @@
       }
     }
   },
-  "exported": "2026-12-10T04:31:53+00:00"
+  "exported": "2026-12-10T04:31:55+00:00"
 }

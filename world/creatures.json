@@ -457,7 +457,19 @@
       },
       "where": "keep",
       "caption": "It stops short: whatever you did, it works on it. They freeze at the move, claws twitching as a dozen pale eyes fix on the knight, then turn and scuttle back into the dark.",
-      "caption_at": "2026-12-10T04:31:53+00:00"
+      "caption_at": "2026-12-10T04:31:53+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-10T04:31:54+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The smithing hammers nearby gleam like bright food; the wind makes escape easy.",
+        "approach": "cunning",
+        "doing": "Many pale elbows scuttle in through the broken window shutters. They freeze instantly, listening to the heavy breathing of the dozing knight.",
+        "says": ""
+      }
     },
     {
       "id": "crawl-202612101510",

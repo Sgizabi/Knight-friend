@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-10T02:30:33+00:00",
   "recent_thoughts": [
-    "Log in, fire hums, wind rattles stone",
     "Stone rattles, fire hums, I note the inventory.",
     "Stone feels cold, wind rattles, I keep pacing.",
     "The brass glows, wind hammers stone, I keep at it.",
@@ -67,7 +66,8 @@
     "The flame flickers, stone sighs, wind keeps its gossip.",
     "Logs stack, wind rattles, I keep chopping.",
     "The wind hammers the stones, keeps me moving.",
-    "Wind hammers stone, I scribble on the desk."
+    "Wind hammers stone, I scribble on the desk.",
+    "Those pale hands just want my hammers."
   ],
   "last_glance": "2026-12-10T04:00:28+00:00",
   "visits_seen_until": "2026-12-10T02:25:43+00:00",
@@ -83,8 +83,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261209",
-  "beings_since": [],
-  "last_encounter": "2026-12-08T13:00:40+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-10T04:30:30+00:00",
+      "kind": "brood",
+      "text": "Little scrabbling sounds in the dark. Something knocks over a cup in the hall. Then you see it: small pale things, all elbows and eyes, scuttling off with whatever they can carry. You chose to watch (I keep my eyes on the doorway while the fire crackles.). You watch. It goes on with whatever it came for. The pale brood scuttles from the shadows, many small hands grasping at the gleaming hammers near the forge. What it seems to want: tools. You chose to prepare (I pull the hammers away, stack the glass shards, and bank the fire to keep it steady.). It stops short: whatever you did, it works on it. They freeze at the move, claws twitching as a dozen pale eyes fix on the knight, then turn and scuttle back into the dark."
+    }
+  ],
+  "last_encounter": "2026-12-10T04:31:54+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

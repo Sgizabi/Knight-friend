@@ -92,6 +92,20 @@
       "first": "2026-12-08T13:11:00+00:00",
       "count": 1,
       "last": "2026-12-08T13:11:00+00:00"
+    },
+    "brood": {
+      "regard": 0,
+      "wise": {
+        "main": {
+          "level": 0.15,
+          "at": "2026-12-10T04:31:52+00:00"
+        }
+      },
+      "worked": [
+        "I pull the hammers away, stack the glass shards, and bank the fire to keep it steady."
+      ],
+      "name": "Pale Tool‑Snatchers",
+      "note": "They were small, elbow‑bent creatures with many eyes. They grabbed for tools and fled when I moved them away."
     }
   },
   "people": {
