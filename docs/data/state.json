@@ -2430,8 +2430,8 @@
           "age": ""
         },
         "chain": 2,
-        "caption": "You go closer. It keeps its distance. It halts forward, lifting a cluster of legs to place them precisely at the edge of the knight's reach, holding that fixed distance with a low, grinding patience.",
-        "caption_at": "2026-12-10T15:01:57+00:00",
+        "caption": "You speak; if it hears, it gives no sign. The long shape pauses, its many legs folding beneath it, before it shuffles away from the keep and sinks back into the shadowed plain. It doesn't react the way you expected; this one seems different",
+        "caption_at": "2026-12-10T15:03:19+00:00",
         "chose": {
           "choice": "speak",
           "at": "2026-12-10T15:03:15+00:00"
@@ -2483,5 +2483,5 @@
       }
     }
   },
-  "exported": "2026-12-10T15:03:15+00:00"
+  "exported": "2026-12-10T15:03:19+00:00"
 }
