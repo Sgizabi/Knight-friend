@@ -1,61 +1,14 @@
 {
-  "start": "2026-12-10T02:40:55+00:00",
+  "start": "2026-12-10T05:00:32+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-10T05:00:32+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The flame is a noisy coworker tonight."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need more dry wood before the wind gets worse."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Counting stones feels like a never‑ending inventory."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Will the lamp hold up when the roof shakes?"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the gale."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-10T04:30:30+00:00",
-  "live_thought": {
-    "text": "Those pale hands just want my hammers.",
-    "time": "2026-12-10T04:31:54+00:00"
-  }
+  ]
 }

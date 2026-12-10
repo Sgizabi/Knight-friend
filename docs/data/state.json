@@ -35,88 +35,41 @@
     "nights_slept_through": 80
   },
   "plan": {
-    "start": "2026-12-10T02:40:55+00:00",
+    "start": "2026-12-10T05:00:32+00:00",
     "mood": "restless",
+    "applied_until": "2026-12-10T05:00:32+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The flame is a noisy coworker tonight."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Need more dry wood before the wind gets worse."
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "",
-        "thoughts": [
-          "Counting stones feels like a never‑ending inventory."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Will the lamp hold up when the roof shakes?"
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the gale."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-10T04:30:30+00:00",
-    "live_thought": {
-      "text": "Those pale hands just want my hammers.",
-      "time": "2026-12-10T04:31:54+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T04:31:55+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-10T05:00:32+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 47.9,
+    "warmth": 79.0,
+    "inspiration": 90.9,
+    "spirit": 79.0
+  },
+  "needs_prev": {
     "rest": 46.7,
     "warmth": 78.3,
     "inspiration": 90.9,
     "spirit": 79.7
   },
-  "needs_prev": {
-    "rest": 39.5,
-    "warmth": 79.1,
-    "inspiration": 89.6,
-    "spirit": 79.3
-  },
-  "needs_at": "2026-12-10T04:31:55+00:00",
+  "needs_at": "2026-12-10T05:00:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -174,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2160,8 +2113,8 @@
   ],
   "visits": {
     "candles_tonight": 0,
-    "knocks_today": 1,
-    "updated": "2026-12-10T04:31:54+00:00",
+    "knocks_today": 0,
+    "updated": "2026-12-10T05:00:32+00:00",
     "seen_until": "2026-12-10T02:25:43+00:00"
   },
   "gifts": [
@@ -2331,14 +2284,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-10T04:00:00+00:00",
-      "end": "2026-12-10T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-10T05:00:00+00:00",
       "end": "2026-12-10T06:00:00+00:00",
       "kinds": [
@@ -2375,6 +2320,11 @@
       "start": "2026-12-10T11:00:00+00:00",
       "end": "2026-12-10T12:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-10T12:00:00+00:00",
+      "end": "2026-12-10T13:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2404,8 +2354,7 @@
         "help": 0,
         "help_full": 5,
         "help_open": false,
-        "help_sends": false,
-        "sign": "little scrabbling sounds in the dark"
+        "help_sends": false
       }
     ],
     "seeing": 1,
@@ -2444,5 +2393,5 @@
       }
     }
   },
-  "exported": "2026-12-10T04:31:55+00:00"
+  "exported": "2026-12-10T05:00:32+00:00"
 }
