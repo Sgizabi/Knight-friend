@@ -79,34 +79,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-10T14:30:30+00:00",
+    "applied_until": "2026-12-10T15:00:28+00:00",
     "live_thought": {
       "text": "The fire flickers, the wind keeps tapping the stones.",
       "time": "2026-12-10T14:30:30+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-10T14:30:30+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-10T15:00:32+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I keep my eyes on the line while the fire crackles beside me.",
+    "thought": "It hates the fire, so I’ll just watch."
   },
   "needs": {
+    "rest": 94.6,
+    "warmth": 62.0,
+    "inspiration": 100.0,
+    "spirit": 67.9
+  },
+  "needs_prev": {
     "rest": 94.3,
     "warmth": 60.8,
     "inspiration": 100.0,
     "spirit": 68.3
   },
-  "needs_prev": {
-    "rest": 95.0,
-    "warmth": 61.6,
-    "inspiration": 100.0,
-    "spirit": 68.7
-  },
-  "needs_at": "2026-12-10T14:30:30+00:00",
+  "needs_at": "2026-12-10T15:00:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2251,6 +2251,12 @@
         "end": "2026-12-11T20:52:13+00:00",
         "kind": "clear",
         "intensity": 0.8
+      },
+      {
+        "start": "2026-12-11T20:52:13+00:00",
+        "end": "2026-12-12T03:15:48+00:00",
+        "kind": "cloudy",
+        "intensity": 0.94
       }
     ],
     "effects": {
@@ -2320,18 +2326,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-10T14:00:00+00:00",
-      "end": "2026-12-10T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
     {
       "start": "2026-12-10T15:00:00+00:00",
       "end": "2026-12-10T16:00:00+00:00",
@@ -2408,6 +2402,18 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-10T22:00:00+00:00",
+      "end": "2026-12-10T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2424,6 +2430,11 @@
           "age": ""
         },
         "chain": 2,
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-10T15:00:32+00:00"
+        },
+        "where": "keep",
         "render": "crawl",
         "nature": "hostile",
         "times": 1,
@@ -2470,5 +2481,5 @@
       }
     }
   },
-  "exported": "2026-12-10T14:30:30+00:00"
+  "exported": "2026-12-10T15:00:32+00:00"
 }
