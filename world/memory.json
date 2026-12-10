@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-10T02:30:33+00:00",
   "recent_thoughts": [
-    "The lamp base feels solid, wind just whistles outside.",
     "Stone creaks, wind howls, I watch the crows.",
     "The flame flickers, stone sighs, wind keeps its gossip.",
     "Logs stack, wind rattles, I keep chopping.",
@@ -67,7 +66,8 @@
     "The wind rattles the stones, I can’t stay still.",
     "Wind rattles the fresh logs, makes my fingers itch.",
     "The wind rattles the fire, I’ll write while it sings.",
-    "The fire flickers, the wind keeps tapping the stones."
+    "The fire flickers, the wind keeps tapping the stones.",
+    "It just walks, no fuss."
   ],
   "last_glance": "2026-12-10T14:30:30+00:00",
   "visits_seen_until": "2026-12-10T12:55:39+00:00",
@@ -83,8 +83,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261210",
-  "beings_since": [],
-  "last_encounter": "2026-12-10T04:31:54+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-10T15:00:28+00:00",
+      "kind": "crawl",
+      "text": "A dark line on the plain that is a little closer each day. Then you see it: a long, low, many-legged shape crawling across the plain toward the keep, slow and steady. This one has an old scar. It is the second time; closer than before. You chose to watch (I keep my eyes on the line while the fire crackles beside me.). You watch. It goes on with whatever it came for. It crawls in a slow, grinding arc, shifting its weight to avoid the flat stones near the ruin. The many legs pick their paths with deliberate care, closing the distance without haste. It doesn't react the way you expected; this one seems different. What it seems to want: toward the keep. You chose to approach (I stand, step toward the creature, keeping my hand on my dagger.). You go closer. It keeps its distance. It halts forward, lifting a cluster of legs to place them precisely at the edge of the knight's reach, holding tha"
+    }
+  ],
+  "last_encounter": "2026-12-10T15:03:22+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

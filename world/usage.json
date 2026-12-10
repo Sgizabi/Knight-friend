@@ -1,14 +1,14 @@
 {
   "date": "2026-12-10",
-  "tokens": 46628,
+  "tokens": 53898,
   "wakeups": 3,
   "glances": 11,
   "by_model": {
-    "openai/gpt-oss-120b": 45070,
-    "openai/gpt-oss-20b": 1558,
-    "qwen/qwen3.8-27b": 1432
+    "openai/gpt-oss-120b": 51427,
+    "openai/gpt-oss-20b": 2471,
+    "qwen/qwen3.8-27b": 3369
   },
-  "encounter_tokens": 4904,
-  "mind_tokens": 1432,
-  "encounters": 1
+  "encounter_tokens": 12174,
+  "mind_tokens": 3369,
+  "encounters": 2
 }

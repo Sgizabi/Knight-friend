@@ -500,7 +500,19 @@
       },
       "where": "keep",
       "caption": "You speak; if it hears, it gives no sign. The long shape pauses, its many legs folding beneath it, before it shuffles away from the keep and sinks back into the shadowed plain. It doesn't react the way you expected; this one seems different",
-      "caption_at": "2026-12-10T15:03:19+00:00"
+      "caption_at": "2026-12-10T15:03:19+00:00",
+      "met": {
+        "outcome": "neutral",
+        "steps": 3,
+        "time": "2026-12-10T15:03:22+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The wind carries the scent of waste and rest, which is an insult to the hunger.",
+        "approach": "cunning",
+        "doing": "The many legs dig into the earth, pressing the body low against the gusts. It moves around the fire's heat, keeping to the shadowed side of the keep.",
+        "says": ""
+      }
     },
     {
       "id": "bloom-202612120010",
