@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.982,
-    "craft": 24.982
+    "repair": 24.983,
+    "craft": 24.983
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 87,
-      "strength": 16.822,
-      "last": "2026-12-10T02:39:53+00:00"
+      "times": 88,
+      "strength": 17.109,
+      "last": "2026-12-10T13:00:43+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 0.466,
+      "strength": 0.447,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "The wind rattles the stones, I can’t stay still."
   ],
   "last_glance": "2026-12-10T12:30:29+00:00",
-  "visits_seen_until": "2026-12-10T02:25:43+00:00",
+  "visits_seen_until": "2026-12-10T12:55:39+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {
@@ -82,14 +82,8 @@
     "game": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261209",
-  "beings_since": [
-    {
-      "time": "2026-12-10T04:30:30+00:00",
-      "kind": "brood",
-      "text": "Little scrabbling sounds in the dark. Something knocks over a cup in the hall. Then you see it: small pale things, all elbows and eyes, scuttling off with whatever they can carry. You chose to watch (I keep my eyes on the doorway while the fire crackles.). You watch. It goes on with whatever it came for. The pale brood scuttles from the shadows, many small hands grasping at the gleaming hammers near the forge. What it seems to want: tools. You chose to prepare (I pull the hammers away, stack the glass shards, and bank the fire to keep it steady.). It stops short: whatever you did, it works on it. They freeze at the move, claws twitching as a dozen pale eyes fix on the knight, then turn and scuttle back into the dark."
-    }
-  ],
+  "questions_date": "20261210",
+  "beings_since": [],
   "last_encounter": "2026-12-10T04:31:54+00:00",
   "games": {
     "tictactoe": {

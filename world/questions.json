@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261208",
-      "items": [
-        {
-          "id": "t20261208-0",
-          "text": "Did the moss win any battles on the slabs?"
-        },
-        {
-          "id": "t20261208-1",
-          "text": "What’s the fox up to after slipping by?"
-        },
-        {
-          "id": "t20261208-2",
-          "text": "Did the sparrow enjoy your forge’s heat?"
-        },
-        {
-          "id": "t20261208-3",
-          "text": "Any trouble keeping the roof plates from freezing?"
-        },
-        {
-          "id": "t20261208-4",
-          "text": "How’s the bathhouse’s steam treating your boots?"
-        },
-        {
-          "id": "t20261208-5",
-          "text": "Did the beetle leave a souvenir on the courtyard?"
-        }
-      ]
-    },
-    {
       "date": "20261209",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261209-5",
           "text": "Any plans for the cracked courtyard stone?"
+        }
+      ]
+    },
+    {
+      "date": "20261210",
+      "items": [
+        {
+          "id": "t20261210-0",
+          "text": "Did that brass L‑brace finally stop the lamp wobbling?"
+        },
+        {
+          "id": "t20261210-1",
+          "text": "What’s the crow’s favorite perch these days?"
+        },
+        {
+          "id": "t20261210-2",
+          "text": "Did the wind finally loosen any roof boards yet?"
+        },
+        {
+          "id": "t20261210-3",
+          "text": "Why keep a spare lute string on you?"
+        },
+        {
+          "id": "t20261210-4",
+          "text": "Did the fox ever return after it stared?"
+        },
+        {
+          "id": "t20261210-5",
+          "text": "How’s the new bathhouse soak treating you?"
         }
       ]
     }

@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-02T21:01:37+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I kept counting the courtyard wall. Got to row one‑one‑eight. No new cracks this stretch. The wind rattles the stones, but the stones stay put.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T23:01:40+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +491,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I kept at the stone tally for a while longer. The wind kept rattling the walls, but I managed to note a few larger slabs that might be useful for the roof boards. While I was at it, a fox slipped past the east wall and stared at me for a beat before disappearing. I slipped the spare lute string into my pocket again, just in case. The fire crackled louder than usual, making the metal tools glow a bit. I realized I’ve been spending most of my time on tiny metal parts and not enough on the bigger repairs.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-10T13:01:44+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I measured a slab from the east wall and set it beside the forge. The wind rattled the new boards, almost knocked the lamp over. I tucked the spare lute string into my belt again, just in case. A hare hopped past the doorway and stared for a moment.",
     "creations": []
   }
 ]

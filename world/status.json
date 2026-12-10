@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T13:00:41+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-10T13:01:45+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "count stones to select suitable slabs for roof reinforcement",
-  "thought": "The wind rattles the roof boards, and I need more stone sizes for the next repair."
+  "note": "",
+  "thought": ""
 }
