@@ -13938,15 +13938,18 @@ const npPoint = () => V(-3, 3.2, .5);   // what it points out (the keep)
 // test can pin any moment (window.__visitAt); the child's springs and step, the head's slow turn and the mist keep their own time.
 function npVisit(root, Pa, N) {
   const bull = Pa.ver === 2, PI = Math.PI, SC = Pa.sc, v = bull ? .65 : .8, Lin = pathLen(NP_IN), Lout = pathLen(NP_OUT), D = 22, tout = Lout / v, STEP = 1.5 * SC;
-  // (v2) the child dawdles once on the way in: it stops and lets go to look at something; the drover slows, stops, turns
-  // one eye back to it and waits; the child trots up (knocking its pumpkin askew) and takes its hand again, and on they go.
+  // (v2) the child dawdles once on the way in: it stops, lets go and wanders a step off the road to look at something; the
+  // drover walks on a moment before it notices the empty hand, slows, stops, twists round and turns one eye back on it,
+  // its hand loose at its side; it waits. When the child trots up (knocking its pumpkin askew) the big hand reaches back
+  // for it, takes it again, and on they go.
   // r: seconds since the child stopped. fP: the drover's pace through it (1 walking, 0 waiting); fC: the child's, as it stops
-  const DW = bull ? { t0: 15 / v, P: 7.2 } : null, fP = r => 1 - smooth(0, 2, r) + smooth(6, 7.2, r), fC = r => 1 - smooth(0, .5, r);
-  const cum = f => { const tb = [0]; for (let i = 1; i <= 720; i++) tb.push(tb[i - 1] + f((i - .5) * .01) * .01); return tb; }, tP = cum(fP), tC = cum(fC);
-  const tin = Lin / v + (DW ? DW.P - tP[720] : 0), C = tin + D + tout + 4;
-  const dIn = s => { if (!DW || s < DW.t0) return s * v; const r = s - DW.t0; return v * (DW.t0 + (r >= DW.P ? tP[720] + r - DW.P : tP[Math.floor(r * 100)])); };
-  const dKid = s => { if (!DW || s < DW.t0) return dIn(s); const r = s - DW.t0; if (r >= 4.9) return dIn(s); const stopAt = v * (DW.t0 + tC[Math.min(720, Math.floor(r * 100))]); return stopAt + (dIn(s) - stopAt) * smooth(3.6, 4.9, r); };
-  const st = { jaw: -99, now: 0, cph: 0, cx: null, cz: 0, tin, D, C, gy, hy: null, hp: 0, hr: 0, sb: null, sw: -1, sf: null, eye: null, be: 0, DW };   // (gy: for tests)
+  const DW = bull ? { t0: 15 / v, P: 10.2 } : null, fP = r => 1 - smooth(2.4, 5.4, r) + smooth(9.0, 10.2, r), fC = r => 1 - smooth(0, .5, r);
+  const NT = DW ? Math.round(DW.P * 100) : 720;
+  const cum = f => { const tb = [0]; for (let i = 1; i <= NT; i++) tb.push(tb[i - 1] + f((i - .5) * .01) * .01); return tb; }, tP = cum(fP), tC = cum(fC);
+  const tin = Lin / v + (DW ? DW.P - tP[NT] : 0), C = tin + D + tout + 4;
+  const dIn = s => { if (!DW || s < DW.t0) return s * v; const r = s - DW.t0; return v * (DW.t0 + (r >= DW.P ? tP[NT] + r - DW.P : tP[Math.floor(r * 100)])); };
+  const dKid = s => { if (!DW || s < DW.t0) return dIn(s); const r = s - DW.t0; if (r >= 8.9) return dIn(s); const stopAt = v * (DW.t0 + tC[Math.min(NT, Math.floor(r * 100))]); return stopAt + (dIn(s) - stopAt) * smooth(7.0, 8.9, r); };
+  const st = { jaw: -99, now: 0, cph: 0, cx: null, cz: 0, tin, D, C, gy, hq: null, sb: null, sw: -1, sf: null, eye: null, be: 0, DW };   // (gy: for tests)
   root.userData.st = st;
   root.userData.trigger = name => { if (name === 'jaw') st.jaw = st.now; else if (name === 'shadow') N.setShadow(!N.trueShadow); };
   N.sack.visible = false; N.B.R.rate('sh-1', 7); N.B.R.rate('el-1', 7);
@@ -13963,11 +13966,16 @@ function npVisit(root, Pa, N) {
   const LOOK = [[-99, 'ahead'], [0, [-9, 2, 0]], [1.8, [-14, 3, -2]], [3.4, [-4, 5, -3]], [5, [-7, 1, 1]], [6.6, 'point'], ...(bull ? [] : [[10.2, [-7, 2, 0]]]), [11, 'child'], [13.0, 'air'], [14.5, 'hand'], [bull ? 17.3 : 17.8, 'child'], [19.2, [-6, 2.5, 0]], [20.2, 'ahead']];
   const restH = NPL.foot + .04 + NPL.th + NPL.kn * Math.cos(.05);   // (the hips, standing: the head is kept level against this)
   const NECK = bull ? .78 : .5, HOME = V(-.64, 0, .8), GRIP_AT = V(0, -.075, .085), CL = bull ? 1.0 : .95, LEAN = .16;   // (v2: where the crook's foot rests, body-local; where in the hand it is held; the child's distance; the lean toward it)
+  // the head turns as ONE rotation at an even speed (rad/s) and stops dead; the neck takes half of the bend. NOD_MIN: how far
+  // down it may look (v2: the muzzle never goes past straight down)
+  // (the bull's muzzle already hangs ~80 deg down when it looks level, so it has little nod to give: lower than this the
+  // muzzle would fold back toward its own neck. The rest of "coming down" is done by the neck and the chest)
+  const HEAD_W = .7, OFF = bull ? .1 : .22, NOD_MIN = bull ? Math.atan2(-Pa.hd.noseDir.y, Pa.hd.noseDir.z) + OFF - PI / 2 : -1.2;
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1); st.now = t;
     const s = window.__visitAt ?? t % C, k = s - tin, off = s >= tin + D + tout, r = DW ? s - DW.t0 : -99, dw = DW && r >= 0 && r < DW.P;
     Pa.g.visible = N.B.g.visible = !off; if (Pa.staff) Pa.staff.visible = !off;
-    if (off) { N.sync(); st.cx = null; st.hy = null; st.sb = null; mist(dt, V(0, -50, 0), 0); breath?.tick(dt); return; }
+    if (off) { N.sync(); st.cx = null; st.hq = null; st.sb = null; mist(dt, V(0, -50, 0), 0); breath?.tick(dt); return; }
     let x, z, yaw, amp, dist;
     if (s < tin) { dist = dIn(s); [x, z] = atDist(NP_IN, dist); yaw = heading(NP_IN, dist); amp = (1 - smooth(tin - .7, tin, s)) * (dw ? fP(r) : 1); }
     else if (k < D) { dist = Lin + k * v; [x, z] = NP_IN.at(-1); const y0 = heading(NP_IN, Lin), y1 = heading(NP_OUT, 0);
@@ -13979,15 +13987,19 @@ function npVisit(root, Pa, N) {
     // the child, at its left hand, holding on (its own arm straight up); still while it is counted. (On the way in it keeps
     // its own place on the road, so it can fall behind.)
     let cx = x + Math.cos(yaw) * CL, cz = z - Math.sin(yaw) * CL, cyaw = yaw;
-    if (s < tin && DW) { const dc = dKid(s), [px, pz] = atDist(NP_IN, dc); cyaw = heading(NP_IN, dc); cx = px + Math.cos(cyaw) * CL; cz = pz - Math.sin(cyaw) * CL; }
+    let thing = null;   // (v2: what the child dawdles over, off the road on the far side from the keep)
+    if (s < tin && DW) { const dc = dKid(s), [px, pz] = atDist(NP_IN, dc); cyaw = heading(NP_IN, dc); cx = px + Math.cos(cyaw) * CL; cz = pz - Math.sin(cyaw) * CL;
+      if (dw) { thing = [cx - 2, cz + 5]; const wv = smooth(.7, 2.4, r) * (1 - smooth(7.0, 8.9, r)), tl = Math.hypot(2, 5);
+        cx += -2 / tl * .55 * wv; cz += 5 / tl * .55 * wv;   // (it wanders a step toward it, and faces it while it looks)
+        cyaw = lerpA(cyaw, Math.atan2(-2, 5), smooth(.5, 1.3, r) * (1 - smooth(6.7, 7.3, r))); } }
     const B = N.B, moved = st.cx == null ? 0 : Math.hypot(cx - st.cx, cz - st.cz); st.cx = cx; st.cz = cz; st.cph += moved / .62 * PI;
     B.g.position.set(cx, gy(cx, cz), cz); B.g.rotation.y = cyaw;
     let hold = stop ? 1 - smooth(11.2, 12, k) + (bull ? smooth(19.0, 19.7, k) : smooth(18, 18.8, k)) : 1;
-    if (dw) hold = 1 - smooth(.1, .6, r) + smooth(4.7, 5.3, r);
+    if (dw) hold = 1 - smooth(.1, .6, r) + smooth(8.8, 9.4, r);
     let clook = stop && k > 6.9 && k < 10.4 ? [-3, .5] : [cx + Math.sin(cyaw) * 6, cz + Math.cos(cyaw) * 6];
-    if (dw && r > .4 && r < 4.2) clook = [cx - 2, cz + 5];   // (what it stopped for: something off the road, away from the keep)
+    if (dw && r > .4 && r < 6.6) clook = thing;   // (what it stopped for: something off the road, away from the keep)
     // (v2) its pumpkin, knocked askew as it trots to catch up; straightened by the drover at the stop
-    const tilt = bull ? .24 * (s < tin ? (dw ? smooth(3.8, 4.8, r) : r >= DW.P ? 1 : 0) : stop ? 1 - smooth(18.25, 18.9, k) : 0) : 0;
+    const tilt = bull ? .24 * (s < tin ? (dw ? smooth(7.6, 8.6, r) : r >= DW.P ? 1 : 0) : stop ? 1 - smooth(18.25, 18.9, k) : 0) : 0;
     nbPose(N, { walk: moved / dt > .15 ? st.cph : null, look: clook, hold, holdSide: -1, splay: N.c.splay, tilt, freeze: stop && k > 12.4 && k < (bull ? 17.6 : 18) }, t, dt);
     B.g.updateMatrixWorld(true);
     const cHand = N.B.arm[-1].wr.localToWorld(V(0, -.045, 0));
@@ -14006,12 +14018,16 @@ function npVisit(root, Pa, N) {
     // (v2) the cowbell swings with each step, its clapper a beat behind; when it stops, so does the bell
     if (Pa.bell) { Pa.bell.p.rotation.set(Math.sin(ph * 2 + .5) * .22 * amp, 0, -.45 + Math.sin(ph + .3) * .05 * amp); Pa.bell.c.rotation.set(Math.sin(ph * 2 - .5) * .32 * amp, 0, 0); }
     const stoop = (bull ? .24 : .2) + (stop ? (bull ? .12 : .18) * smooth(11.2, 12.2, k) * (1 - smooth(14, 15, k)) : 0);
+    // the long breath (v2, the rare moment): the upper body turns a little to the child, the head comes down in front of it,
+    // one long sigh, the stump's light swells
+    const je = t - st.jaw, lb = bull ? smooth(0, 1.4, je) * (1 - smooth(8.6, 10.2, je)) : 0, sigh = bull ? bump(je, 2.6, 8.4) : 0;
+    // (v2) the upper body twists toward the child: round to it while it waits for it (dawdle), a little for the long breath
+    // (the shoulders start the look-back: the twist begins just before the head turns, and goes ~40 deg)
+    const twist = bull ? Math.max(dw ? .7 * smooth(.9, 2.6, r) * (1 - smooth(8.4, 9.6, r)) : 0, .3 * lb) : 0;
     // (v2 is too tall to reach the child's hand standing straight: it leans a little toward it while it holds it)
-    Pa.chest.rotation.set(stoop + Math.sin(t * .9) * .01, 0, bull ? -LEAN * Math.min(1, hold) : 0); Pa.tail.rotation.x = -stoop;
+    Pa.chest.rotation.set(stoop + .18 * lb + Math.sin(t * .9) * .01, twist, bull ? -LEAN * Math.min(1, hold) : 0); Pa.tail.rotation.x = -stoop;
     Pa.neck.rotation.set(NECK, 0, 0); Pa.head.position.set(0, Pa.neckLen, 0);
     Pa.g.updateMatrixWorld(true);
-    // the long breath (v2, the rare moment): the head comes down over the child, one long sigh, the stump's light swells
-    const je = t - st.jaw, lb = bull ? smooth(0, 1.4, je) * (1 - smooth(8.6, 10.2, je)) : 0, sigh = bull ? bump(je, 2.6, 8.4) : 0;
     // where it looks: the head turned in the world, at an even slow speed that stops dead (no settle); the neck follows a little.
     // v2's eyes are on the sides: at the stop it turns side-on to what it looks at, and tips its head to aim that eye up or down
     const tipAir = cTop.clone().add(dirW(.75, 0, 0));
@@ -14019,22 +14035,27 @@ function npVisit(root, Pa, N) {
       : w === 'hand' ? Pa.arm[1].wr.getWorldPosition(V()).add(V(0, .25, 0)) : V(...w);
     let lt, eyeW = 0;
     if (!stop) { const kk = s < tin ? smooth(-24, -20, x) * (1 - smooth(-14, -11, x)) : 0; lt = lookAt('ahead').lerp(V(-10, 2.5, 0), kk);
-      if (dw) { const wl = smooth(.9, 1.6, r) * (1 - smooth(5.4, 6.2, r)); lt.lerp(cTop.clone(), wl); eyeW = wl; } }   // (waiting: one eye turned back on the child)
+      if (dw) { const wl = smooth(1.2, 2.1, r) * (1 - smooth(8.8, 9.6, r)); lt.lerp(cTop.clone(), wl); eyeW = wl; } }   // (waiting: one eye turned back on the child)
     else { const [a, b, kb] = at(LOOK, k, .8); lt = lookAt(a).lerp(lookAt(b), kb); eyeW = bull && b !== 'ahead' ? 1 : 0; }
-    if (lb > 0) { lt.lerp(cTop.clone().add(V(0, .15, 0)), lb); eyeW *= 1 - lb; }
-    const hp = Pa.head.getWorldPosition(V()), dl = lt.sub(hp), rel = wrapA(Math.atan2(dl.x, dl.z) - yaw);
+    // (v2, the long breath: the head down in front of the child, looked at face-on: no changing eyes in the middle of it)
+    if (lb > 0) { lt.lerp(cTop.clone().add(dirW(-.15, .2, .55)), lb); eyeW = 0; }
+    const hp = Pa.head.getWorldPosition(V()), dl = lt.sub(hp), body = yaw + twist, rel = wrapA(Math.atan2(dl.x, dl.z) - body);
+    // (v2) the side-on stare is for far things (the keep, the viewer); what is close (its own hand, the child) it looks at face-on
+    if (bull) eyeW *= smooth(1.5, 2.3, Math.hypot(dl.x, dl.z));
     if (eyeW > 0 && (st.eye == null || Math.abs(rel) > .4)) st.eye = rel >= 0 ? -1 : 1;   // (which eye: -1 the left, turning the head right of the target)
-    let wantP = Math.atan2(dl.y, Math.hypot(dl.x, dl.z)), wantR = stop ? .22 * smooth(15.3, 16, k) * (1 - smooth(17.3, 17.9, k)) : 0;
-    const wantY = yaw + clampA(rel + (eyeW ? st.eye * .82 * eyeW : 0), bull ? 1.75 : 1.3);   // (.82: the eye sockets face .82 rad off forward)
+    let wantP = Math.max(NOD_MIN, Math.atan2(dl.y, Math.hypot(dl.x, dl.z))), wantR = stop && !bull ? .22 * smooth(15.3, 16, k) * (1 - smooth(17.3, 17.9, k)) : 0;
+    const wantY = body + clampA(rel + (eyeW ? st.eye * .82 * eyeW : 0), bull ? 1.75 : 1.3);   // (.82: the eye sockets face .82 rad off forward)
     if (eyeW) { wantR += -st.eye * clampA(wantP, .85) * eyeW; wantP *= 1 - eyeW; }
-    if (st.hy == null) { st.hy = wantY; st.hp = wantP; st.hr = wantR; }
-    const step = (cur, want, rate) => { const e = wrapA(want - cur); return cur + Math.max(-rate * dt, Math.min(rate * dt, e)); };
-    st.hy = step(st.hy, wantY, .75); st.hp = step(st.hp, wantP, .5); st.hr = step(st.hr, wantR, .3);
-    Pa.neck.rotation.set(NECK - st.hp * .25 + lb * .25, clampA(wrapA(st.hy - yaw), 1.3) * .3, 0); Pa.neck.updateMatrixWorld(true);
+    // one rotation of the whole head toward where it wants to be, at an even speed, stopping dead (no settle, no axis first)
+    const wq = new T.Quaternion().setFromEuler(new T.Euler(-wantP + OFF, wantY, wantR, 'YXZ'));
+    if (!st.hq) st.hq = wq.clone(); else st.hq.rotateTowards(wq, HEAD_W * dt);
+    const he = new T.Euler().setFromQuaternion(st.hq, 'YXZ'), hP = OFF - he.x, hY = wrapA(he.y - body);
+    // the neck takes about half the bend (down, and round), the head the rest
+    Pa.neck.rotation.set(NECK - clampA(hP * .5, .55) + lb * .45, clampA(hY * .5, .8), 0); Pa.neck.updateMatrixWorld(true);
     const nq = Pa.neck.getWorldQuaternion(new T.Quaternion());
     // level: whatever the walk does to the body, the head keeps its height (the stride lifts and drops the hips; the neck takes it up)
     Pa.head.position.set(0, Pa.neckLen, 0).add(V(0, -bob, 0).applyQuaternion(nq.clone().invert()));
-    Pa.head.quaternion.copy(nq.invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-st.hp + (bull ? .1 : .22), st.hy, st.hr, 'YXZ')))); Pa.head.updateMatrixWorld(true);
+    Pa.head.quaternion.copy(nq.invert().multiply(st.hq)); Pa.head.updateMatrixWorld(true);
     // (v1) the jaw, when it splits: rare, a trigger here
     if (!bull) Pa.hd.open(smooth(0, .3, je) * (1 - smooth(1.9, 2.4, je)));
     else Pa.hd.cap.rotation.set(Math.sin(ph * 2 + 1) * .07 * amp + drift(t * .8, 3) * .03, 0, Math.sin(ph + 2) * .03 * amp);   // (the cap on the stump sways a little)
@@ -14094,7 +14115,8 @@ function npVisit(root, Pa, N) {
     };
     for (const sx of [1, -1]) {
       let [a, b, kb] = stop ? at(sx > 0 ? ARM_L : ARM_R, k, .9) : [sx > 0 ? 'grip' : R0, sx > 0 ? 'grip' : R0, 1];
-      if (dw && sx > 0) [a, b, kb] = r < 3 ? ['grip', 'offer', smooth(.3, 1.6, r)] : ['offer', 'grip', smooth(4.8, 5.6, r)];   // (the child has let go: its hand comes down, and back up to take it again)
+      // (the child has let go: its hand hangs loose at its side while it waits; it reaches back only as the child trots up, and takes it)
+      if (dw && sx > 0) [a, b, kb] = r < 3 ? ['grip', 'hang', smooth(.2, 1.4, r)] : r < 8.3 ? ['hang', 'offer', smooth(6.9, 8.1, r)] : ['offer', 'grip', smooth(8.5, 9.3, r)];
       const A0 = pose(sx, a), B0 = a === b ? A0 : pose(sx, b);
       npArm(Pa.arm[sx], A0.W.lerp(B0.W, kb), A0.pole.lerp(B0.pole, kb), A0.q.slerp(B0.q, kb), SC);
       Pa.curl(sx, A0.c.map((c, i) => c + (B0.c[i] - c) * kb), (A0.sp || 0) + ((B0.sp || 0) - (A0.sp || 0)) * kb);
