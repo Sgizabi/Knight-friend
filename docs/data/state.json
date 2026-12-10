@@ -86,12 +86,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-10T19:00:32+00:00",
+    "awake": true,
+    "since": "2026-12-10T19:30:25+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -101,12 +101,12 @@
     "spirit": 65.1
   },
   "needs_prev": {
-    "rest": 84.0,
-    "warmth": 66.5,
+    "rest": 83.3,
+    "warmth": 65.0,
     "inspiration": 100.0,
-    "spirit": 65.4
+    "spirit": 65.1
   },
-  "needs_at": "2026-12-10T19:00:32+00:00",
+  "needs_at": "2026-12-10T19:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2428,5 +2428,5 @@
       }
     }
   },
-  "exported": "2026-12-10T19:00:32+00:00"
+  "exported": "2026-12-10T19:30:25+00:00"
 }
