@@ -455,7 +455,9 @@
         "choice": "watch",
         "at": "2026-12-10T04:30:32+00:00"
       },
-      "where": "keep"
+      "where": "keep",
+      "caption": "You watch. It goes on with whatever it came for. The pale brood scuttles from the shadows, many small hands grasping at the gleaming hammers near the forge. What it seems to want: tools.",
+      "caption_at": "2026-12-10T04:30:34+00:00"
     },
     {
       "id": "crawl-202612101510",
