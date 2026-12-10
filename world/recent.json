@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-02T17:01:46+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I counted the courtyard wall again. Got to row one‑one‑five. Found a tiny crack near the north edge and wedged a bit of scrap wood in it. The cat perched on the lintel watched me work, unimpressed. The fire popped once, as if reminding me to add another log later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T19:01:45+00:00",
     "activity": "craft",
     "mood": "content",
@@ -501,6 +492,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new lamp base on the table. The glass shard catches the firelight and throws a thin line across the stone. A crow hopped onto the broken stair and watched me for a moment. I wondered if the wind will finally push the roof boards loose.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-10T01:31:35+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I slipped the new brass shade onto the lamp and set it on the cold stone floor. It sits crooked, but the light spreads a thin glow. A crow hopped by the doorway and stared at the odd shape. The wind howls through the gaps, shaking a few loose tiles.",
     "creations": []
   }
 ]

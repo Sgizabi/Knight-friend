@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-09T23:31:36+00:00",
+  "start": "2026-12-10T01:31:35+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
-      "action": "work",
+      "action": "sit",
       "minutes": 20,
-      "emote": "spark",
-      "note": "Add fresh kindling, keep warmth steady.",
+      "emote": "sigh",
+      "note": "warm up",
       "thoughts": [
-        "Wind keeps trying to snuff it.",
-        "Need more logs soon."
+        "The fire feels like a coworker on a break"
       ]
     },
     {
-      "place": "workbench",
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "Secure the lamp base, test stability.",
+      "emote": "sigh",
+      "note": "gather logs",
       "thoughts": [
-        "Does this brace hold?",
-        "Maybe tighten the screw again."
+        "These twigs are shorter than I hoped"
       ]
     },
     {
-      "place": "courtyard",
-      "action": "stand",
+      "place": "forge",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Inspect doorway rubble, clear any loose stones.",
+      "emote": "sigh",
+      "note": "sharpen tools",
       "thoughts": [
-        "One more slab to shift.",
-        "Crows love the open sky."
+        "A sharper file saves a lot of time"
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "zzz",
-      "note": "Take a short rest before night deepens.",
+      "emote": "sigh",
+      "note": "rest",
       "thoughts": [
-        "Warmth holds, but wind whistles.",
-        "Dream of a steadier roof."
+        "The wind might keep me up, but I’ll try"
       ]
     }
-  ],
-  "applied_until": "2026-12-10T01:00:27+00:00",
-  "live_thought": {
-    "text": "The flame flickers, stone sighs, wind keeps its gossip.",
-    "time": "2026-12-10T01:00:27+00:00"
-  }
+  ]
 }
