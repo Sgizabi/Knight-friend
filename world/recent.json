@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-02T19:01:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I made another lantern guard reinforcement today. The screw went in cleanly, no stripping. The fire stayed quiet, as if it was finally done with my jokes. The brace sits tight on the table.",
-    "creations": []
-  },
-  {
     "time": "2026-12-02T21:01:37+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -500,6 +492,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I slipped the new brass shade onto the lamp and set it on the cold stone floor. It sits crooked, but the light spreads a thin glow. A crow hopped by the doorway and stared at the odd shape. The wind howls through the gaps, shaking a few loose tiles.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-10T02:40:55+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I kept at the stone tally for a while longer. The wind kept rattling the walls, but I managed to note a few larger slabs that might be useful for the roof boards. While I was at it, a fox slipped past the east wall and stared at me for a beat before disappearing. I slipped the spare lute string into my pocket again, just in case. The fire crackled louder than usual, making the metal tools glow a bit. I realized I’ve been spending most of my time on tiny metal parts and not enough on the bigger repairs.",
     "creations": []
   }
 ]

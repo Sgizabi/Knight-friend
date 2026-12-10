@@ -1,51 +1,56 @@
 {
-  "start": "2026-12-10T01:31:35+00:00",
-  "mood": "content",
+  "start": "2026-12-10T02:40:55+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "warm up",
+      "note": "",
       "thoughts": [
-        "The fire feels like a coworker on a break"
+        "The flame is a noisy coworker tonight."
       ]
     },
     {
       "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "gather logs",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "These twigs are shorter than I hoped"
+        "Need more dry wood before the wind gets worse."
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
+      "place": "courtyard",
+      "action": "pace",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "sharpen tools",
+      "emote": "exclaim",
+      "note": "",
       "thoughts": [
-        "A sharper file saves a lot of time"
+        "Counting stones feels like a never‑ending inventory."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Will the lamp hold up when the roof shakes?"
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "rest",
+      "emote": "zzz",
+      "note": "",
       "thoughts": [
-        "The wind might keep me up, but I’ll try"
+        "Hope the roof holds through the gale."
       ]
     }
-  ],
-  "applied_until": "2026-12-10T02:00:36+00:00",
-  "live_thought": {
-    "text": "Logs stack, wind rattles, I keep chopping.",
-    "time": "2026-12-10T02:00:36+00:00"
-  }
+  ]
 }

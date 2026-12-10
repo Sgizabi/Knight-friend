@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T02:39:51+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-10T02:40:55+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The wind rattles the repaired roof and the crows keep watching me. I’m still counting stones, hoping the numbers will keep me busy."
+  "note": "",
+  "thought": ""
 }
