@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-10T17:31:38+00:00",
-  "mood": "curious",
+  "start": "2026-12-10T19:31:36+00:00",
+  "mood": "content",
   "steps": [
+    {
+      "place": "fire",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "The flame needs more twigs, not just scraps."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "secure slab",
+      "emote": "exclaim",
+      "note": "",
       "thoughts": [
-        "this piece fits better than I thought"
+        "Those new slabs feel heavier than they look."
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "If I stack the logs better, the fire will last longer."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
       "emote": "sigh",
-      "note": "stack firewood",
+      "note": "",
       "thoughts": [
-        "twigs are damp, need dry ones"
-      ]
-    },
-    {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "question",
-      "note": "watch wind",
-      "thoughts": [
-        "wonder if the roof will hold"
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "rest a bit",
-      "thoughts": [
-        "warmth from fire is low"
+        "Need to note the dimensions of the lamp stand for future builds."
       ]
     }
-  ],
-  "applied_until": "2026-12-10T19:00:32+00:00",
-  "live_thought": {
-    "text": "Wind sings, stones hum, I watch sparks dance.",
-    "time": "2026-12-10T19:00:32+00:00"
-  }
+  ]
 }

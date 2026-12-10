@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T19:30:28+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-10T19:31:36+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "build a stable base for the glass shard lamp using timber from the woodshed",
-  "thought": "The wind keeps shaking the new boards, but the lamp glows steady. I could make a sturdier wooden stand for it."
+  "note": "",
+  "thought": ""
 }

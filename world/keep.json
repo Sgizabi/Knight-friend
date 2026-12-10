@@ -11264,6 +11264,106 @@
         }
       ],
       "made": "2026-12-10T01:30:31+00:00"
+    },
+    {
+      "name": "Simple Lamp Stand",
+      "about": "A small wooden lamp stand made from offcut pieces.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.7
+          ],
+          "pos": [
+            0.0,
+            0.35,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.1,
+            0.02,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.71,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B5A2B"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.04,
+            0.04,
+            0.05
+          ],
+          "pos": [
+            0.0,
+            0.75,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#C0A080"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.06,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.86,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#C0A080"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.07
+          ],
+          "pos": [
+            0.0,
+            0.94,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#F5DEB3"
+        }
+      ],
+      "made": "2026-12-10T19:30:32+00:00"
     }
   ],
   "buildings": [
