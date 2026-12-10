@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T23:30:23+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T23:30:25+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The gale rattles the new boards again. I could tighten a bolt or finish the lamp base."
   },
   "needs": {
-    "rest": 68.0,
-    "warmth": 78.2,
+    "rest": 69.0,
+    "warmth": 78.9,
     "inspiration": 76.0,
-    "spirit": 74.0
+    "spirit": 73.4
   },
   "needs_prev": {
     "rest": 68.0,
@@ -106,7 +106,7 @@
     "inspiration": 76.0,
     "spirit": 74.0
   },
-  "needs_at": "2026-12-10T23:30:23+00:00",
+  "needs_at": "2026-12-10T23:30:25+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2419,5 +2419,5 @@
       }
     }
   },
-  "exported": "2026-12-10T23:30:23+00:00"
+  "exported": "2026-12-10T23:30:25+00:00"
 }
