@@ -42,5 +42,10 @@
         "warmth from fire is low"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-10T18:00:29+00:00",
+  "live_thought": {
+    "text": "The wind rattles the shed, I’ll stack more wood.",
+    "time": "2026-12-10T18:00:29+00:00"
+  }
 }
