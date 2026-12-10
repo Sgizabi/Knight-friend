@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-10T21:30:26+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-10T21:30:29+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "assemble another lamp base using collected glass shards and brass parts",
+    "thought": "The wind's rattling is annoying but I have enough ideas to keep busy."
   },
   "needs": {
-    "rest": 75.2,
-    "warmth": 72.7,
+    "rest": 75.9,
+    "warmth": 73.6,
     "inspiration": 88.0,
-    "spirit": 70.3
+    "spirit": 69.8
   },
   "needs_prev": {
     "rest": 75.2,
@@ -106,7 +106,7 @@
     "inspiration": 88.0,
     "spirit": 70.3
   },
-  "needs_at": "2026-12-10T21:30:26+00:00",
+  "needs_at": "2026-12-10T21:30:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2421,5 +2421,5 @@
       }
     }
   },
-  "exported": "2026-12-10T21:30:26+00:00"
+  "exported": "2026-12-10T21:30:29+00:00"
 }
