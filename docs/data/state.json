@@ -2390,8 +2390,8 @@
           "mark": "",
           "age": ""
         },
-        "caption": "You watch. It goes on with whatever it came for. The pale brood scuttles from the shadows, many small hands grasping at the gleaming hammers near the forge. What it seems to want: tools.",
-        "caption_at": "2026-12-10T04:30:34+00:00",
+        "caption": "It stops short: whatever you did, it works on it. They freeze at the move, claws twitching as a dozen pale eyes fix on the knight, then turn and scuttle back into the dark.",
+        "caption_at": "2026-12-10T04:31:53+00:00",
         "chose": {
           "choice": "prepare",
           "at": "2026-12-10T04:31:51+00:00"
@@ -2443,5 +2443,5 @@
       }
     }
   },
-  "exported": "2026-12-10T04:31:51+00:00"
+  "exported": "2026-12-10T04:31:53+00:00"
 }
