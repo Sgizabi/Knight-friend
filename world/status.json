@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-10T04:30:32+00:00",
-  "place": "window",
-  "action": "gaze",
+  "since": "2026-12-10T04:31:51+00:00",
+  "place": "courtyard",
+  "action": "stand",
   "emote": "exclaim",
-  "note": "I keep my eyes on the doorway while the fire crackles.",
-  "thought": "A wind‑spooked raccoon? Or my own imagination?"
+  "note": "I pull the hammers away, stack the glass shards, and bank the fire to keep it steady.",
+  "thought": "The wind screams, but those little hands look hungry for metal."
 }
