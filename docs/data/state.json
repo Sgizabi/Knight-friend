@@ -78,11 +78,16 @@
           "Stone still complains about my jokes"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-10T16:00:30+00:00",
+    "live_thought": {
+      "text": "Wind rattles the shed, stones humming like old comrades.",
+      "time": "2026-12-10T16:00:30+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T15:31:35+00:00",
+    "since": "2026-12-10T16:00:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 90.1,
+    "warmth": 65.2,
+    "inspiration": 100.0,
+    "spirit": 67.1
+  },
+  "needs_prev": {
     "rest": 91.9,
     "warmth": 63.2,
     "inspiration": 100.0,
     "spirit": 67.5
   },
-  "needs_prev": {
-    "rest": 94.6,
-    "warmth": 62.0,
-    "inspiration": 100.0,
-    "spirit": 67.9
-  },
-  "needs_at": "2026-12-10T15:31:36+00:00",
+  "needs_at": "2026-12-10T16:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2146,7 +2151,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-10T15:31:35+00:00",
+    "updated": "2026-12-10T16:00:30+00:00",
     "seen_until": "2026-12-10T15:25:30+00:00"
   },
   "gifts": [
@@ -2322,19 +2327,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-10T15:00:00+00:00",
-      "end": "2026-12-10T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "cat",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-10T16:00:00+00:00",
       "end": "2026-12-10T17:00:00+00:00",
       "kinds": [
@@ -2409,6 +2401,11 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-10T23:00:00+00:00",
+      "end": "2026-12-11T00:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2478,5 +2475,5 @@
       }
     }
   },
-  "exported": "2026-12-10T15:31:36+00:00"
+  "exported": "2026-12-10T16:00:31+00:00"
 }
