@@ -86,12 +86,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-10T23:00:31+00:00",
+    "awake": true,
+    "since": "2026-12-10T23:30:23+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -101,12 +101,12 @@
     "spirit": 74.0
   },
   "needs_prev": {
-    "rest": 68.5,
-    "warmth": 79.4,
+    "rest": 68.0,
+    "warmth": 78.2,
     "inspiration": 76.0,
-    "spirit": 74.6
+    "spirit": 74.0
   },
-  "needs_at": "2026-12-10T23:00:31+00:00",
+  "needs_at": "2026-12-10T23:30:23+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2419,5 +2419,5 @@
       }
     }
   },
-  "exported": "2026-12-10T23:00:31+00:00"
+  "exported": "2026-12-10T23:30:23+00:00"
 }
