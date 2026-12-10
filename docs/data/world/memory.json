@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.983,
-    "craft": 24.983
+    "repair": 24.984,
+    "craft": 24.984
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 88,
-      "strength": 17.109,
-      "last": "2026-12-10T13:00:43+00:00"
+      "times": 89,
+      "strength": 17.385,
+      "last": "2026-12-10T15:30:34+00:00"
     },
     {
       "slug": "quiet-sketch",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 0.447,
+      "strength": 0.429,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "It just walks, no fuss."
   ],
   "last_glance": "2026-12-10T14:30:30+00:00",
-  "visits_seen_until": "2026-12-10T12:55:39+00:00",
+  "visits_seen_until": "2026-12-10T15:25:30+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {
@@ -83,13 +83,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261210",
-  "beings_since": [
-    {
-      "time": "2026-12-10T15:00:28+00:00",
-      "kind": "crawl",
-      "text": "A dark line on the plain that is a little closer each day. Then you see it: a long, low, many-legged shape crawling across the plain toward the keep, slow and steady. This one has an old scar. It is the second time; closer than before. You chose to watch (I keep my eyes on the line while the fire crackles beside me.). You watch. It goes on with whatever it came for. It crawls in a slow, grinding arc, shifting its weight to avoid the flat stones near the ruin. The many legs pick their paths with deliberate care, closing the distance without haste. It doesn't react the way you expected; this one seems different. What it seems to want: toward the keep. You chose to approach (I stand, step toward the creature, keeping my hand on my dagger.). You go closer. It keeps its distance. It halts forward, lifting a cluster of legs to place them precisely at the edge of the knight's reach, holding tha"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-10T15:03:22+00:00",
   "games": {
     "tictactoe": {

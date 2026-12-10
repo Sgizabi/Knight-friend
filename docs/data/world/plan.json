@@ -1,35 +1,25 @@
 {
-  "start": "2026-12-10T13:01:44+00:00",
-  "mood": "restless",
+  "start": "2026-12-10T15:31:35+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "tighten bolts on the new slab",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "these boards feel like stubborn kids"
+        "Need a tighter fit for this slab"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "stack fresh logs",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "twigs will finally feed a decent fire"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "warm hands",
-      "thoughts": [
-        "stone still complains about wind"
+        "Twigs are scarce, fire could be hotter"
       ]
     },
     {
@@ -37,15 +27,20 @@
       "action": "write",
       "minutes": 20,
       "emote": "dots",
-      "note": "update inventory",
+      "note": "",
       "thoughts": [
-        "maybe I should label the glass shards"
+        "Catalog the new stone measurements"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 10,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Stone still complains about my jokes"
       ]
     }
-  ],
-  "applied_until": "2026-12-10T15:00:28+00:00",
-  "live_thought": {
-    "text": "It just walks, no fuss.",
-    "time": "2026-12-10T15:03:22+00:00"
-  }
+  ]
 }

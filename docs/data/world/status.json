@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-10T15:30:32+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-10T15:31:35+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "count and record stone sizes for future repairs",
-  "thought": "The wind rattles the new boards and the creature still lingers at the edge. I want to see how many usable stones are left before I decide what to do next."
+  "note": "",
+  "thought": ""
 }
