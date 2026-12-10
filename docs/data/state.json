@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-10T00:00:33+00:00",
+    "applied_until": "2026-12-10T00:30:27+00:00",
     "live_thought": {
-      "text": "The lamp base feels solid, wind just whistles outside.",
-      "time": "2026-12-10T00:00:33+00:00"
+      "text": "Stone creaks, wind howls, I watch the crows.",
+      "time": "2026-12-10T00:30:27+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T00:00:34+00:00",
+    "since": "2026-12-10T00:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 60.4,
+    "warmth": 79.3,
+    "inspiration": 69.6,
+    "spirit": 80.2
+  },
+  "needs_prev": {
     "rest": 62.0,
     "warmth": 82.4,
     "inspiration": 69.6,
     "spirit": 81.0
   },
-  "needs_prev": {
-    "rest": 62.2,
-    "warmth": 80.0,
-    "inspiration": 69.6,
-    "spirit": 81.8
-  },
-  "needs_at": "2026-12-10T00:00:34+00:00",
+  "needs_at": "2026-12-10T00:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -119,7 +119,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2184,
+        "warmth": 0.2168,
         "rest": 0.05
       },
       "away": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2212,7 +2212,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 1,
-    "updated": "2026-12-10T00:00:33+00:00",
+    "updated": "2026-12-10T00:30:27+00:00",
     "seen_until": "2026-12-09T23:25:27+00:00"
   },
   "gifts": [
@@ -2483,5 +2483,5 @@
       }
     }
   },
-  "exported": "2026-12-10T00:00:34+00:00"
+  "exported": "2026-12-10T00:30:27+00:00"
 }
