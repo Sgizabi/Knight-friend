@@ -1,51 +1,39 @@
 {
-  "start": "2026-12-11T15:01:43+00:00",
+  "start": "2026-12-11T17:01:38+00:00",
   "mood": "restless",
   "steps": [
     {
-      "place": "fire",
+      "place": "courtyard",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "Secure the odd slab with a timber wedge.",
       "thoughts": [
-        "Stone's still cold, need more logs."
+        "Stone still complains.",
+        "Mouse might steal my logs."
       ]
     },
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "dots",
+      "note": "Heat a new piece of iron for a tool handle.",
       "thoughts": [
-        "That tile will bite later if I ignore it."
+        "Heat feels nice.",
+        "Hope this handle lasts."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "woodshed",
+      "action": "stand",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "cloud",
+      "note": "Add a few twigs to the fire.",
       "thoughts": [
-        "Better note the new base location."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Gale's loud, but I can still think."
+        "Fire still asks for more.",
+        "Twigs are cheap fuel."
       ]
     }
-  ],
-  "applied_until": "2026-12-11T16:30:34+00:00",
-  "live_thought": {
-    "text": "The fire crackles, but my mind wanders to the next repair.",
-    "time": "2026-12-11T16:30:34+00:00"
-  }
+  ]
 }

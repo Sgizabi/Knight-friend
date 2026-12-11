@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-04T01:31:34+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I fitted the new hinge on the forge door and tightened the bolts. The metal sits solid, no wobble. While the fire hissed, an owl perched on the broken east wall and stared. I set aside a few glass shards I found under a beam. The night snow is thin, but the air feels sharp.",
-    "creations": []
-  },
-  {
     "time": "2026-12-04T02:40:41+00:00",
     "activity": "evening",
     "mood": "content",
@@ -500,6 +492,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I fitted the new glass‑shard lamp base onto the stone floor. The shards settle nicely, no wobble. The wind whistles through the roof gap, rattling a loose tile I mark for later. The fire mutters for more wood, but I keep it low.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T17:01:38+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I went back to the courtyard wall and tapped each block. One slab is still half the height of the rest and gives a loose sound. A mouse darted out of the fire pit again, eyeing the fresh logs. The crows perched on the broken stair watched me like auditors.",
     "creations": []
   }
 ]
