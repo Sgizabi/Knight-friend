@@ -487,5 +487,11 @@ build at no Groq cost: the edge cases (check rejects mid-sitting, Groq error, vi
 budget runs out mid-sitting: what does the visitor see?) and a budget simulation on busy days. The build's
 own real-model test of the new prompts still runs (quality standard).
 
-**Order:** fresh chat: write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
+**Test budget check (keeper, 2026-12-11): FIRST step of the next session, before the decks.** One shared
+check every real-model test calls before it spends anything: today's tokens on his model (world/usage.json,
+world/test_usage.json from origin/main) + room kept for his talk with visitors (40k) + the test's planned size
+must fit 200k; if not, it says so and the test waits for another day. Every test script uses it, so it can't
+be forgotten. (The GitHub-variable guard is NOT needed: no such variable is set.)
+
+**Order:** fresh chat: test budget check -> write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
 (on the keeper's say; open: release sessions 1 + 2 now, or wait and release with this round).
