@@ -211,6 +211,7 @@ class Brain:
 
         last_error = "unknown"
         for _attempt in range(6):
+            _guard_test(name)                         # a test with no room today goes no further (test_room)
             self._wait_for_room(name, estimate)
             body = body_for(name)
             request = urllib.request.Request(
@@ -258,6 +259,8 @@ class Brain:
             used = (data.get("usage") or {}).get("total_tokens", estimate)
             self.windows[name].append((time.time(), used))
             self.tokens_by_model[name] = self.tokens_by_model.get(name, 0) + used
+            if not LIVE:
+                _test_spent[name] = _test_spent.get(name, 0) + used
             self.tokens_by_role[role or name] = self.tokens_by_role.get(role or name, 0) + used
             self.last_finish = data["choices"][0].get("finish_reason")
             text = data["choices"][0]["message"].get("content") or ""
@@ -368,6 +371,153 @@ def tests_today(world, models=None):
     if models is None:
         return int(log.get("tokens", 0))
     return sum(int(n) for m, n in (log.get("by_model") or {}).items() if m in models)
+
+
+# --------------------------------------------------------------------------
+# The keeper's tests: a budget check before any real call (keeper, 2026-12-11; docs/dev/visitors-book.md §11).
+# Rooken, his talk with visitors and the keeper's tests share one Groq allowance per model. Any real Groq
+# call made off GitHub and off the live app is a test, and Brain.chat refuses it until test_room() has
+# found room for it today, so the check can't be forgotten. Gemini has its own allowance: not checked.
+# --------------------------------------------------------------------------
+
+LIVE = os.environ.get("GITHUB_ACTIONS") == "true"   # his runs and the visit runs (the live app sets it too)
+GROQ_DAY = 200000                  # each model's free daily allowance (a limit Groq told him about wins)
+TEST_PASS = "KNIGHT_TEST_ROOM"     # env: a passed check, handed to a child process (a local run of the app)
+_test_plan = {}                    # model -> tokens this test may spend (set by test_room)
+_test_spent = {}                   # model -> tokens every Brain in this process has spent
+
+
+class TestBudget(RuntimeError):
+    """No room for this test today, or it has spent what it planned. Not an LLMError on purpose:
+    nothing catches it and quietly moves on."""
+
+
+def _utc_day():
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
+def _plan_now():
+    if _test_plan:
+        return _test_plan
+    day, _, rest = os.environ.get(TEST_PASS, "").partition(":")
+    if day != _utc_day():
+        return {}
+    plan = {}
+    for part in rest.split(","):
+        model, _, n = part.rpartition("=")
+        if model and n.isdigit():
+            plan[model] = int(n)
+    return plan
+
+
+def _guard_test(model):
+    if LIVE:
+        return
+    plan = _plan_now()
+    if not plan:
+        raise TestBudget("This is a real-model test (not on GitHub, not the live app). Check today's room first: "
+                         "llm.test_room(planned_tokens, 'what it is'), then make the Brain.")
+    if model not in plan:
+        raise TestBudget(f"This test didn't plan any tokens for {model} (planned: {', '.join(plan)}).")
+    if _test_spent.get(model, 0) >= plan[model]:
+        raise TestBudget(f"This test has spent what it planned on {model} ({_test_spent[model]} of {plan[model]}): "
+                         "stopping here. Check again with a bigger plan if there's room.")
+
+
+def _read_today(world):
+    """Today's use from GitHub (origin/main, freshly fetched): Rooken's own (usage.json) and the keeper's
+    recorded tests (test_usage.json), each model -> tokens. A test recorded here but not pushed yet counts
+    too. Fails closed: if GitHub can't be read, there's no telling what's left, so no test."""
+    import subprocess
+    from pathlib import Path
+    world = Path(world)
+    repo = world.parent
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=60)
+
+    if git("fetch", "--quiet", "origin", "main").returncode != 0:
+        raise TestBudget("Couldn't fetch from GitHub, so today's use is unknown: try again when online.")
+    today = _utc_day()
+
+    def from_origin(name):
+        shown = git("show", f"origin/main:world/{name}")
+        if shown.returncode != 0:
+            return {}
+        try:
+            return json.loads(shown.stdout)
+        except ValueError:
+            raise TestBudget(f"world/{name} on GitHub couldn't be read, so today's use is unknown.")
+
+    def from_here(name):
+        try:
+            return json.loads((world / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def by_model(log):
+        return {m: int(n) for m, n in (log.get("by_model") or {}).items()} if log.get("date") == today else {}
+
+    his, tests = {}, {}
+    for log in (from_origin("usage.json"), from_here("usage.json")):
+        for m, n in by_model(log).items():
+            his[m] = max(his.get(m, 0), n)
+        if log.get("date") == today and log.get("limit_reached"):
+            his["limit_reached"] = 1
+    for log in (from_origin("test_usage.json"), from_here("test_usage.json")):
+        for m, n in by_model(log).items():
+            tests[m] = max(tests.get(m, 0), n)
+    return his, tests
+
+
+def test_room(planned, note="test", world=None, read=None):
+    """Call before a test makes any real Groq call. planned: the most this test will spend, as a number
+    (all on his own model) or {"main": n, "check": n, "beings": n, or a model's name: n}. For each model:
+    today's use (his + recorded tests) + the room kept for his talk with visitors (games.GAMES_BUDGET)
+    + planned must fit the day's allowance; if not, it says so and raises TestBudget: the test waits for
+    another day (or a smaller plan). If it fits, real calls are allowed up to the plan, in this process and
+    in any it starts (the plan goes in the environment). read: a stand-in for _read_today (selftest)."""
+    from pathlib import Path
+    world = Path(world or Path(__file__).resolve().parent.parent / "world")
+    models = chosen_models(world)
+    if isinstance(planned, int):
+        planned = {"main": planned}
+    plan = {models.get(k, k): int(n) for k, n in planned.items() if int(n) > 0}
+    if not plan:
+        raise TestBudget("Plan a size for the test (tokens), e.g. test_room(20000, 'what it is').")
+    try:
+        import games
+        reserve = {models["main"]: games.GAMES_BUDGET["main"], models["check"]: games.GAMES_BUDGET["check"]}
+    except Exception:          # (games can't load: keep the same room it would)
+        reserve = {models["main"]: 40000, models["check"]: 45000}
+    limits = read_meta(world).get("daily_limits") or {}
+    his, tests = (read or _read_today)(world)
+    lines, short = [], []
+    for model, n in plan.items():
+        limit = int(limits.get(model) or GROQ_DAY)
+        used = limit if (his.get("limit_reached") and model == models["main"]) else his.get(model, 0)
+        total = used + tests.get(model, 0) + reserve.get(model, 0) + n
+        lines.append(f"  {model}: Rooken {used} + tests {tests.get(model, 0)} + kept for visitors {reserve.get(model, 0)}"
+                     f" + this test {n} = {total} of {limit}")
+        if total > limit:
+            short.append(f"{model} is {total - limit} over")
+    print(f"[test room for '{note}', today {_utc_day()} (UTC)]")
+    print("\n".join(lines))
+    if short:
+        raise TestBudget(f"No room for this test today ({'; '.join(short)}): it waits for another day, or a smaller plan.")
+    if models["main"] in plan:
+        try:
+            import knight
+            left = knight.DAILY_BUDGET - his.get(models["main"], 0) - tests.get(models["main"], 0) - plan[models["main"]]
+            print(f"  (that leaves Rooken {max(0, left)} of his own {knight.DAILY_BUDGET} for the rest of today)")
+        except Exception:
+            pass
+    _test_plan.clear()
+    _test_plan.update(plan)
+    os.environ[TEST_PASS] = _utc_day() + ":" + ",".join(f"{m}={n}" for m, n in plan.items())
+    print("[room enough: go ahead]")
+    return plan
 
 
 VERDICT_FORMAT = ('Reply only with JSON: {"verdict": "allow" or "block", "reason": "a few words"}.')

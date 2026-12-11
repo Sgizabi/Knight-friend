@@ -96,8 +96,23 @@ again when you switch the job back on.
 
 ## Testing with the real key
 
-Your tests and Rooken share one free Groq allowance. Record what a test spends, so Rooken's
-daily cap counts it too. Add one line at the end of the test script:
+Your tests and Rooken share one free Groq allowance. **Check today's room first**, before the
+test makes any real call (a Groq call made off GitHub and off the live app is refused until you do):
+
+```python
+import llm
+llm.test_room(20000, "what this test is")    # or {"main": n, "check": n, "beings": n}: the most it will spend
+```
+
+It fetches today's use from GitHub (Rooken's `usage.json` and the recorded tests), adds the room
+kept for his talk with visitors (40k on his model, `games.GAMES_BUDGET`) and the planned size, and
+goes ahead only if that fits Groq's 200k a day for each model. If not, it says by how much and stops
+the test: it waits for another day, or a smaller plan. It also says how much of his own cap it
+leaves him today. Once it passes, the test's calls stop when they reach the plan. A program the
+test starts (the local app in `docs/dev/games_local.py`) inherits the plan. `--fake` needs no check.
+
+Then record what it spent, so Rooken's daily cap counts it too. Add one line at the end of the
+test script:
 
 ```python
 import llm

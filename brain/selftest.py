@@ -1185,4 +1185,77 @@ import knight as _kn_mod  # noqa: E402
 assert "portrait" not in visitors.KINDS and not (Path(__file__).resolve().parent / "portraits.py").exists()
 assert "portrait" not in _kn_mod.ACTIVITIES and "portrait" not in life.ACTIVITY_EFFECTS and "portrait" not in _kn_mod.WHERE
 assert "known" not in _insp.getsource(_kn_mod.Knight.condense)                                        # guard 1: condense never reads them
+# the keeper's tests: a budget check before any real call (visitors' book §11)
+import os as _os  # noqa: E402
+import urllib.request as _ur  # noqa: E402
+_live, _env, _open = llm.LIVE, _os.environ.pop(llm.TEST_PASS, None), _ur.urlopen
+llm.LIVE = False
+llm._test_plan.clear()
+llm._test_spent.clear()
+
+
+def _no_net(*a, **k):
+    raise AssertionError("a test reached the network without test_room")
+
+
+_ur.urlopen = _no_net
+try:
+    try:
+        llm.Brain("x", remember=False).chat([{"role": "user", "content": "hi"}])
+        raise AssertionError("a real call with no check went ahead")
+    except llm.TestBudget:
+        pass                                                                                          # refused before any network
+    assert FakeBrain().chat([{"role": "user", "content": "TASK: draw"}])                              # --fake needs no check
+    _tw = Path(tempfile.mkdtemp())
+    _tm = llm.chosen_models(_tw)
+
+
+    def _busy(world):                                                                                 # 120k his + 30k tests + 40k visitors
+        return {_tm["main"]: 120000, _tm["check"]: 5000}, {_tm["main"]: 30000}
+
+
+    for _plan in (20000, {"main": 9000, "check": 200000}):
+        try:
+            llm.test_room(_plan, "selftest", _tw, read=_busy)
+            raise AssertionError(f"no room, but {_plan} went ahead")
+        except llm.TestBudget:
+            pass
+    assert not llm._test_plan and llm.TEST_PASS not in _os.environ                                     # a refusal leaves nothing open
+    _limit = (lambda w: ({"limit_reached": 1}, {}))
+    try:
+        llm.test_room(1000, "selftest", _tw, read=_limit)
+        raise AssertionError("Groq said no more today, but a test went ahead")
+    except llm.TestBudget:
+        pass
+    assert llm.test_room({"main": 9000, "check": 1000}, "selftest", _tw, read=_busy) == {_tm["main"]: 9000, _tm["check"]: 1000}
+    assert _os.environ[llm.TEST_PASS].endswith(f"{_tm['main']}=9000,{_tm['check']}=1000")
+    llm._test_plan.clear()
+    assert llm._plan_now() == {_tm["main"]: 9000, _tm["check"]: 1000}                                 # a child process reads it
+    llm._guard_test(_tm["main"])
+    try:
+        llm._guard_test(_tm["beings"])
+        raise AssertionError("a model the test didn't plan for went ahead")
+    except llm.TestBudget:
+        pass
+    llm._test_spent[_tm["main"]] = 9000
+    try:
+        llm._guard_test(_tm["main"])
+        raise AssertionError("a test went past its plan")
+    except llm.TestBudget:
+        pass
+    _os.environ[llm.TEST_PASS] = "2000-01-01:" + _tm["main"] + "=9000"
+    assert llm._plan_now() == {}                                                                      # yesterday's check is no check
+finally:
+    _ur.urlopen, llm.LIVE = _open, _live
+    llm._test_plan.clear()
+    llm._test_spent.clear()
+    _os.environ.pop(llm.TEST_PASS, None)
+    if _env is not None:
+        _os.environ[llm.TEST_PASS] = _env
+# every test script that records real tokens checks today's room first
+_root = Path(__file__).resolve().parent.parent
+for _f in list((_root / "brain").glob("*.py")) + list((_root / "docs" / "dev").glob("*.py")):
+    _src = _f.read_text(encoding="utf-8")
+    if _f.name != "llm.py" and "record_test_usage(" in _src:
+        assert "test_room(" in _src, f"{_f.name} records test tokens but never checks today's room"
 print("all checks passed")

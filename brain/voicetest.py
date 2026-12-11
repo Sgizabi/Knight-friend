@@ -318,6 +318,7 @@ def main():
     ap.add_argument("--runs", type=int, default=1, help="times each case runs at each level")
     ap.add_argument("--being", default="jester", choices=["jester", "neighbours"])
     ap.add_argument("--out", default="jester-voice-test.md", help="file name in docs/dev (a new name for each round)")
+    ap.add_argument("--plan", type=int, default=30000, help="most Groq tokens this run may spend (checked against today's room first)")
     args = ap.parse_args()
     if args.efforts:
         return efforts(args)
@@ -326,6 +327,7 @@ def main():
     gk, mk = key("GROQ_API_KEY"), key("GEMINI_API_KEY")
     groq = gemini = None
     if args.only != "gemini" and gk:
+        llm.test_room({"beings": args.plan}, bg["note"])      # today's room first, or no test (MAINTAINING.md)
         groq = llm.Brain(gk, remember=False)
         cols["groq"] = run(groq, "qwen", bg["cases"])
     if args.only != "groq" and mk:

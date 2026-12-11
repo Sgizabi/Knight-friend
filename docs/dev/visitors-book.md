@@ -493,5 +493,15 @@ world/test_usage.json from origin/main) + room kept for his talk with visitors (
 must fit 200k; if not, it says so and the test waits for another day. Every test script uses it, so it can't
 be forgotten. (The GitHub-variable guard is NOT needed: no such variable is set.)
 
+**BUILT (2026-12-11):** `llm.test_room(planned, note)`. Reads origin/main's world/usage.json + test_usage.json
+(fresh fetch; unpushed local test records count too; fails closed offline), per model: his use + tests + kept for
+visitors (GAMES_BUDGET: 40k main, 45k check) + planned <= 200k (or a limit Groq told him). Can't be forgotten:
+`Brain.chat` refuses any Groq call off GitHub (`GITHUB_ACTIONS`) and off the live app (the app sets `llm.LIVE` when
+its key is a Streamlit secret) until a check passed today, and stops a test once it reaches its plan. The plan
+goes in the environment (`KNIGHT_TEST_ROOM`) for a program the test starts. voicetest.py (`--plan`) and
+games_local.py (`--plan`) use it; selftest checks the arithmetic, the refusals, and that every script calling
+record_test_usage also calls test_room. Dry run 2026-12-11 17:22 UTC: a 20k test fit (194k of 200k) but would
+leave him ~6k of his 160k for the rest of the day. **Open for the keeper:** also keep room for his own evening?
+
 **Order:** fresh chat: test budget check -> write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
 (on the keeper's say; open: release sessions 1 + 2 now, or wait and release with this round).

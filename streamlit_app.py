@@ -171,6 +171,10 @@ def fresh_brain():
 
 
 fresh_brain()
+try:            # the live app (its key is a Streamlit secret): real calls are visitors', not a test (llm.test_room)
+    sys.modules["llm"].LIVE = sys.modules["llm"].LIVE or "groq_api_key" in st.secrets
+except Exception:
+    pass
 import fireside  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
