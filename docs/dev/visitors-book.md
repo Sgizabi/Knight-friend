@@ -448,3 +448,44 @@ his seat; +0.3 ms a frame with a guest; no console errors.
 
 **Tests:** selftest (new fireside section), apptest step 7 (a whole sitting through the home page: let in,
 one question answered, goodbye, the sit visit sent with the fingerprint and never the secret). Both pass.
+
+## 11. The fire, round 2: APPROVED plan (keeper, 2026-12-11), not built
+
+**Why:** 11 fixed picks get stale fast, and several ("How has your day been?", "What have you been working on?")
+are question cards said aloud. The fire needs its own purpose that visitors can feel: **being with him, here and
+now.** The cards stay the "tell me about you" channel; nothing at the fire asks about his life lately the way a card would.
+
+**What a sitting offers (still ONE call per sitting, ~1,300-1,400 tokens):**
+1. **He asks you back** (the heart of it): partway through he asks the visitor something ("Where did you walk in
+   from?", "Do you have a fire like this at home?"); they pick one of 4 fixed replies, he reacts (his reaction to
+   each reply written in the same call, ~60 tokens each), and the reply goes to being known ("you're the one
+   from the coast"). **Replies stay FIXED, never typed** (keeper agreed: typed text from strangers on an
+   all-ages page is the biggest risk; kids would type real names/towns into his memory; people would try to
+   steer him; it would force a call per turn).
+2. **Things you do:** hand him a stick, warm your hands, show him your lantern, offer to help at the bench
+   (he may refuse), point at the sparks, ask to see the last thing he made. (The old idea 4, fireside things
+   like "Tell me a story" or "What shape is the fire making?", folds in here as a few lines.)
+3. **What's in the room right now**, built from the live world: the being that came today ("Was that the jester
+   earlier?"), what's on the bench, the fox, the moon, the weather. Endless and always current.
+   Kept: sit quietly, goodnight.
+
+**Variety, guaranteed (keeper's condition):** his-questions deck of ~60-80, each with 6-8 replies of which 4
+show; he never asks the same visitor the same question twice (tracked by fingerprint); follow-ups unlock from
+earlier replies, so a regular visitor's sittings build on each other; all hand-written, **keeper reviews the
+deck before the build**; selftest enforces no repeats, a minimum per kind, no overlap with
+brain/question_deck.json.
+
+**Budget RAISED (keeper, 2026-12-11, done):** his talk with visitors (`games.GAMES_BUDGET` main) 25k -> 40k;
+his own cap (`knight.DAILY_BUDGET`) 175k -> 160k so the two still fit Groq's 200k a day for his model (selftest
+checks the sum). His real use is 87k-112k a day over the last two weeks, so 160k leaves ~48k spare. Trade-off:
+on a heavy test day (today's tests used 75k on his model) late calls could hit Groq's limit; tests should
+check usage first. If a repo variable KNIGHT_DAILY_BUDGET is set on GitHub it overrides the 160k and must be
+lowered too (couldn't check from here: no gh).
+
+**No standalone call-per-turn test** (keeper agreed): fixed replies don't need per-turn calls. Folded into the
+build at no Groq cost: the edge cases (check rejects mid-sitting, Groq error, visitor leaves while waiting,
+budget runs out mid-sitting: what does the visitor see?) and a budget simulation on busy days. The build's
+own real-model test of the new prompts still runs (quality standard).
+
+**Order:** fresh chat: write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
+(on the keeper's say; open: release sessions 1 + 2 now, or wait and release with this round).

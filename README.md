@@ -135,7 +135,7 @@ part of the knight's real memories.
 
 ## How it stays safe and free
 
-- **Allowance**: the knight tracks its own token use and stops at 175,000 of the free
+- **Allowance**: the knight tracks its own token use and stops at 160,000 of the free
   200,000 per day; long sessions are skipped if not enough is left. If Groq ever allows
   less, it learns the new limit and turns in early instead of failing. If its model is
   retired, it moves to a backup. [MAINTAINING.md](MAINTAINING.md) is the keeper's guide:

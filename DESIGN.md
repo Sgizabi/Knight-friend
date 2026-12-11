@@ -423,7 +423,7 @@ them. Each kind of mind gets its own lane:
 
 | Model | Who | Budget |
 |---|---|---|
-| gpt-oss-120b | **Rooken only**: wake-ups, diary, letters, encounter decisions | his cap stays 175,000; his real use has been about 80,000 to 95,000 a day; encounters get their own cap of about 25,000 a day (roughly 10,000 each) |
+| gpt-oss-120b | **Rooken only**: wake-ups, diary, letters, encounter decisions | his cap is 160,000 (since 2026-12-11; 40,000 is left for his talk with visitors at the game stone and the fire); his real use has been about 90,000 to 112,000 a day; encounters get their own cap of about 25,000 a day (roughly 10,000 each) |
 | qwen3.8-27b | **everyone else**: creature behaviour minds, voices, wanderers, knights | about 2,000 to 5,000 per appearance; capped well under its own 200,000 |
 | gpt-oss-20b | the checker: screens everything public (and visitors' names) | very little |
 

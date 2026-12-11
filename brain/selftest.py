@@ -824,6 +824,7 @@ import known  # noqa: E402
 import json as _json  # noqa: E402
 _kh = (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8")
 assert fireside.OPEN == ("const FIRE_OPEN = true;" in _kh)   # (the two switches go together)
+assert _kn.DAILY_BUDGET + fireside.games.GAMES_BUDGET["main"] <= 200000   # his cap + his talk with visitors fit Groq's daily limit
 assert "options: [knock, gift, candle, question, answer, help, game, sit]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 assert fireside.world_says_no({**_awake, "status": {}, "plan": {"start": _now.isoformat(), "steps": [{"place": "lake", "action": "fish", "minutes": 90}]}}) == "out"
 assert fireside.world_says_no(_awake, game_busy=True) == "game" and fireside.world_says_no(_awake) is None

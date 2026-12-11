@@ -45,7 +45,7 @@ ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent
 WORLD = ROOT / "world"
 DOCS = ROOT / "docs"
 
-DAILY_BUDGET = int(os.environ.get("KNIGHT_DAILY_BUDGET") or "175000")  # of 200,000 free
+DAILY_BUDGET = int(os.environ.get("KNIGHT_DAILY_BUDGET") or "160000")  # of 200,000 free (40,000 left for his talk with visitors, games.GAMES_BUDGET)
 LONG_ROUNDS = int(os.environ.get("KNIGHT_LONG_ROUNDS", "4"))
 ROUND_PAUSE = int(os.environ.get("KNIGHT_ROUND_PAUSE", "180"))
 # GitHub's schedule checks in every 20 minutes (it often drops runs); the knight only

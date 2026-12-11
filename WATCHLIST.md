@@ -83,7 +83,7 @@ the letter arrived (`20261119-230053-…` is 2026-11-19 23:00:53).
 ### Daily checks
 
 **5. His allowance.** Read `world/usage.json`.
-- Normal: `tokens` well under 175,000. `"limit_reached": true` now and then just means he
+- Normal: `tokens` well under 160,000 (his cap since 2026-12-11; it was 175,000). `"limit_reached": true` now and then just means he
   went to bed early.
 - Tell the keeper: `limit_reached` true before about 9 PM Eastern, or on two days in a row.
 - Once creatures are switched on (wave 1): `encounter_tokens` (meetings with beings) stays

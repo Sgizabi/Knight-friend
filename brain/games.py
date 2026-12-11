@@ -229,7 +229,7 @@ def moment_text(game, key):
 
 LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
         "cornered", "venus", "dog_big", "bust_big", "sweep", "great", "reach", "queen", "hang", "promote", "missed_mate", "road", "two_roads", "hemmed"}   # always worth a line (if he wants one)
-GAMES_BUDGET = {"main": 25000, "check": 45000}   # tokens a day for his talk with visitors (the game stone and the fire
+GAMES_BUDGET = {"main": 40000, "check": 45000}   # tokens a day for his talk with visitors (the game stone and the fire
                                                  # share it, see fireside.py), per model: his own model fits in the room his
                                                  # self-cap leaves under Groq's limit; the checker's model has plenty more room
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
