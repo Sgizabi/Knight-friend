@@ -9730,10 +9730,18 @@ export function spawnGuest(o, api) {
   T = api.THREE; A = api; A.mat = api.mat;
   const r = A.rand(1 + (o.look || 1) % 99991); r(); r();
   const pick = list => list[Math.floor(r() * list.length)], fem = r() < .5;
+  let cloakC = null;
   const root = new T.Group(); A.scene.add(root);
   const p = roadFolk(root, { seed: 3 + (o.look || 0) % 9973, root, fem, height: (fem ? 1.58 : 1.66) + r() * .16,
-    tunic: pick(GUEST_TUNICS), hose: [pick(['#3a3028', '#2e2a26', '#4a3a2e'])], hem: 'knee', cloak: pick(GUEST_CLOAKS), cloakLen: .98,
+    tunic: pick(GUEST_TUNICS), hose: [pick(['#3a3028', '#2e2a26', '#4a3a2e'])], hem: 'knee', cloak: (cloakC = pick(GUEST_CLOAKS)), cloakLen: .98, hood: false,
     hairStyle: fem ? pick(['long', 'tied']) : pick(['short', 'short', 'bald']), boot: pick(['#3a281c', '#2a1e16']) });
+  // the hood, up for the whole visit (keeper, 2026-12-11): deep enough that the face sits back in it, mostly in shadow, so a
+  // visitor isn't handed a stranger's face; only the firelight catches the cheek and nose. The cloak's own cloth.
+  const hood = new T.Mesh(A.facet(new T.SphereGeometry(.136, 12, 9, Math.PI / 2 + .62, Math.PI * 2 - 1.24, 0, 2.55), .005, 2), tex(cloakC));
+  hood.position.set(0, .105, .005); hood.scale.set(1.02, 1.04, 1.5); hood.rotation.x = .25;   // (measured: the face 0-11 cm behind its edge, nothing through it)
+  hood.castShadow = true; hood.material.side = T.DoubleSide; hood.userData.keep = true; p.head.add(hood);
+  const tail = new T.Mesh(A.facet(new T.ConeGeometry(.055, .15, 7, 1, true), .004, 2), hood.material);   // its point, drooping at the back: cloth, not a helmet
+  tail.position.set(0, .2, -.14); tail.rotation.x = -1.95; tail.castShadow = true; tail.userData.keep = true; p.head.add(tail);
   // the lantern: an iron frame round a warm horn pane, a ring to carry it by
   const iron = A.mat('#3a3430', .55, .45), lamp = new T.Group();
   for (const [y, s] of [[0, 1], [.15, .85]]) { const m = new T.Mesh(new T.CylinderGeometry(.052 * s, .056 * s, .016, 8), iron); m.position.y = y; lamp.add(m); }
@@ -9768,10 +9776,11 @@ export function spawnGuest(o, api) {
     newthing: ['nod'], smile: ['nod'], quiet: ['eyes'],
     being: ['lean'], lake: ['lean'], fish: ['lean'], trees: ['lean'], fox: ['side'], candles: ['lean'], gift: ['lean'], game: ['lean'],
     sitters: ['lean'], tired: ['lean'], weather: ['up'] };
+  const KNOCK = [-.12, .31, .203, .08, .65];   // (where the hand goes, in metres from the log's foot whatever their height; the chest's lean to that side, and forward)
   let held = null, heldPitch = 0, heldYaw = 0;
   const _hp = V(), _hq = new T.Quaternion(), _he = new T.Euler();
   const api2 = {
-    root, p, lamp,
+    root, p, lamp, hood,
     // where they are and which way they face (the page works it out)
     place(x, y, z, yaw) { g0.position.set(x, y, z); g0.rotation.y = yaw; },
     walk(ph, amp = 1) { holdLamp(true); skirt.scale.y = 1; skirt.position.y = .02 - HEM / 2; p.walk(ph, amp, .85); p.R.want('sh1', -.1, 0, .12); p.R.want('el1', -.75); },   // (the lantern held out a little)
@@ -9821,7 +9830,10 @@ export function spawnGuest(o, api) {
       else if (kind === 'nod') { neck(.1 + (s2 < 2 ? Math.max(0, Math.sin(s2 * 7)) * .22 : 0)); }
       else if (kind === 'settle') { p.R.want('chest', -.03, 0, 0); neck(-.02); }
       else if (kind === 'thumb') { R(-.12, 1.06, .54); neck(.02); }                                                       // a thumb held up at arm's length
-      else if (kind === 'knock') { R(-.36, .86 + (s2 < 2.4 ? Math.max(0, Math.sin(s2 * 11)) * .03 : 0), -.22); neck(0, -.9); p.R.want('chest', .05, -.25, 0); }
+      else if (kind === 'knock') {   // knuckles on the front corner of the log they sit on, under its rim (their left, in the cloak's opening: the side the sitter's view sees)
+        // the hand starts on the thigh, so it goes out round the outside of the leg and down, and back the same way at the end (k fading)
+        const s3 = s2 - 1.2, tap = s3 > 0 && s3 < 2.4 ? Math.max(0, Math.sin(s3 * 9)) ** 2 : 0, wide = Math.max(0, 1 - s2 / 1.2, (1 - act.k) * 1.4);
+        L(-(KNOCK[0] - wide * .17) / scale, (KNOCK[1] + wide * .14) / scale, (KNOCK[2] + wide * .04 - tap * .014) / scale); neck(.35, .35); p.R.want('chest', KNOCK[4], .1, -KNOCK[3]); }
       else if (kind === 'side') { neck(.05, .85); }                                                                       // over at the broken stair, counting
       else if (kind === 'ash') { R(-.13 + Math.sin(t * 5) * .04, .5, .56); heldPitch = 2.62; heldYaw = 0; neck(.45); p.R.want('chest', .8, 0, 0); }
     },
@@ -9837,6 +9849,7 @@ export function spawnGuest(o, api) {
     },
     hand(sx, v) { return p.hand(sx).getWorldPosition(v || me); },
     get held() { return held; },
+    get knockAim() { return KNOCK; },   // (for testing: tuned against the log, see visitors' book §12)
     get tip() { return held === props.stick ? held.localToWorld(V(0, .23, 0)) : null; },   // (for testing: the stick's far end)
     head(v) { return p.head.getWorldPosition(v || me); },
     set lampOn(v) { pane.material.emissiveIntensity = v ? 1.4 : .1; },

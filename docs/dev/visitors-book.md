@@ -556,8 +556,21 @@ today, 306 over). Then the keeper reads docs/dev/fireside-round2-test.md.
 from the fire's centre at 0.84 m (over the flames); warming hands both 0.54 m out at 0.74 m; the lantern lifted to
 1.04 m; looking up 42° above level, resting eyes 43° below; feet slide 0.2 m toward the fire; to the stair 50° round;
 the ash stick's tip 1 cm above the hearth slab's lip, 0.71-0.72 m from the centre (outside the ring of stones at
-0.53-0.67) through the whole scratching. No console errors. Known small mismatch: "Knock on a wall stone" reaches
-back-and-right into the air (no wall that close behind the log).
+0.53-0.67) through the whole scratching. No console errors.
+
+**Knock (keeper, 2026-12-11):** "Knock on a wall stone" reached into the air, so it is now "Knock on the log you're sitting
+on, to hear if it's hollow". The guest leans forward and raps the front corner of their log, under the rim, with their
+left hand (the side the sitter's view sees; at the log's side the cloak's drape hid it). The aim is in metres from the
+log's foot, so every height hits the wood. The hand goes out round the thigh and back the same way. Measured on 5 guests
+(looks 4242, 17, 90001, 555, 31337): knuckles 3-4 mm from the wood at each tap, 11-12 mm between taps, never in it; the
+hand at least 20 mm clear of the legs all the way.
+
+**The hood (keeper, 2026-12-11):** the guest keeps their own look (their fingerprint picks it, so the same person always
+looks the same), but at the fire their hood is up: the face sits back in the hood and the firelight catches only the cheek
+and nose. It is cloth in the cloak's colour with a drooping point at the back (without the point it read as a helmet).
+Measured on 5 looks: nothing of the head or hair comes through it; the face sits 0-11 cm behind its front edge; the point
+stays 15-25 cm above the neck in every gesture (looking up, eyes closed, the knock lean, humming). The hood is kept apart
+when the head's meshes are merged (`userData.keep`), or the merge moves it off the head.
 
 **Budget (estimate until the real test):** one sitting ~1.45k tokens in (persona + prompt, worst case: a regular with
 notes, 6 things, two questions) + ~0.4k out + his low thinking = ~2.0-2.5k on his model, + ~0.6k for the check on the
@@ -566,7 +579,8 @@ checker's allowance. A full day of 14 sittings: ~32k of the 40k his talk with vi
 nothing half-said). Round 1 was ~1k a sitting.
 
 **Changed in the decks:** "Look at the {thing} by the hearth" -> "Look at the {thing} he made today" (what he makes goes
-on walls and floors, not always by the hearth).
+on walls and floors, not always by the hearth). And "Knock on a wall stone" -> "Knock on the log you're sitting on, to hear if it's
+hollow" (above).
 
 **Tests:** selftest (deck rules: 6-8 replies, follow-ups point at real replies, ≥60 for anyone and ≥4 per kind, no question
 card, every condition one the world can say; the whole sitting flow; follow-ups first for regulars; depth only at 3+ days;

@@ -936,7 +936,7 @@ He sees what they did and answers in his own way. He can say no (the bench), or 
 | Ask how he measures stone with his thumb | any time | the guest holds up a thumb | asked about measuring with a thumb |
 | Ask what's on his list today | any time | the guest leans in | asked about his list |
 | Tell him the fire's doing good work | any time | the guest nods at the fire | praised the fire |
-| Knock on a wall stone, to hear if it's hollow | any time | the guest reaches back and taps the wall | knocked on his wall |
+| Knock on the log you're sitting on, to hear if it's hollow | any time | the guest raps their knuckles on the side of the log beside them | knocked on the log by his fire |
 | Count the steps on the broken stair with him | any time | the guest looks over at the stair, counting | counted the stair steps with him |
 | Draw something in the ash with a stick | any time | the guest scratches a shape at the hearth's edge | drew in the ash |
 

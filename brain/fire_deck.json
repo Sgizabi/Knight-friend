@@ -3868,9 +3868,9 @@
    "id": "do.knock",
    "kind": "ask",
    "when": [],
-   "button": "Knock on a wall stone, to hear if it's hollow",
-   "shows": "the guest reaches back and taps the wall",
-   "known": "knocked on his wall"
+   "button": "Knock on the log you're sitting on, to hear if it's hollow",
+   "shows": "the guest raps their knuckles on the side of the log beside them",
+   "known": "knocked on the log by his fire"
   },
   {
    "id": "do.stair",
