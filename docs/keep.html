@@ -1296,7 +1296,7 @@ const REPO = (() => {
   catch { return null; }
 })();
 let liveCandles = null, candlesNow = 0;
-const VISIT_TITLE = /^Visit · (knock|gift|candle|question|answer|help) · (.*)$/;
+const VISIT_TITLE = /^Visit · (knock|gift|candle|question|answer|help|portrait) · (?:@[0-9a-f]{12} · )?(.*)$/;   // (@…: the visitor's fingerprint, since 2026-12)
 const seenRuns = new Set();
 const helpTags = new Map();   // being id -> (helper tag -> when it first helped): see helpCount, below
 let pollBaseline = false, lastPoll = 0, polledGifts = [], localGifts = [], localRecent = [];
@@ -1374,6 +1374,7 @@ function react(kind, item, someoneElse) {
     toast(someoneElse ? '📣 Someone is helping drive it off' : '📣 You help drive it off');
   }
   else if (kind === 'answer') toast(someoneElse ? '✉️ Someone answered Rooken\'s question' : '✉️ Your answer is at the gate');
+  else if (kind === 'portrait') toast(someoneElse ? '🖼️ Someone asked for a portrait' : '🖼️ Your request is by the easel');
 }
 // Visitors helping drive off a hostile being (DESIGN.md section 8). The page counts the meter live
 // from the Visit runs (one per helper per being); Rooken's side counts it again when it matters.

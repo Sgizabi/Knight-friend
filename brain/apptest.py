@@ -53,7 +53,7 @@ def fake_urlopen(request, timeout=0):
     if getattr(request, "data", None):
         sent.append(request.data.decode("utf-8", "replace"))
     if "groq.com" in url:
-        return _Reply(json.dumps({"choices": [{"message": {"content": "ALLOW - fine"}, "finish_reason": "stop"}],
+        return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps({"verdict": "allow", "reason": "fine"})}, "finish_reason": "stop"}],
                                   "usage": {"total_tokens": 10}}).encode())
     if "api.github.com" in url and getattr(request, "method", "GET") == "GET":
         return _Reply(json.dumps({"workflow_runs": []}).encode())
@@ -111,9 +111,27 @@ next(b for b in at.button if b.label == "📣 Help drive it off").click()
 at.run()
 assert not at.exception, at.exception
 helps = [b for b in sent if '"kind": "help"' in b]
-assert helps and HOSTILE["id"] in helps[-1] and helps[-1].rstrip('"}').endswith(":Kitty"), helps
+assert helps and HOSTILE["id"] in helps[-1] and ':Kitty"' in helps[-1], helps
 at.run()
 assert any("helped with this one" in c.value for c in at.caption), "a second help from the same visit should not be offered"
+import re as _re  # noqa: E402
+_who = _re.search(r'"who": "([0-9a-f]{12})"', helps[-1])
+assert _who and f":{_who.group(1)}:Kitty" in helps[-1], helps[-1]          # the fingerprint, never the cookie's secret
+assert "secret_kept" in at.session_state and len(at.session_state["visitor_secret"]) == 32
+assert at.session_state["visitor_secret"] not in " ".join(sent)
+
+# 4b. a portrait request: picks from the lists and a name, sent with the same fingerprint
+at.selectbox(key="pt_carry").set_value(1)
+at.selectbox(key="pt_with").set_value(4)
+at.text_input(key="pt_name").input("Moth")
+next(b for b in at.button if b.label == "🖼️ Leave the request at the easel").click()
+at.run()
+assert not at.exception, at.exception
+asks = [b for b in sent if '"kind": "portrait"' in b]
+assert asks and _re.search(r'"item": "p:0014\d\d:Moth"', asks[-1]) and f'"who": "{_who.group(1)}"' in asks[-1], asks
+assert any("Left by the easel" in m.value for m in at.success)
+at.run()
+assert any("waiting by the easel" in c.value for c in at.caption)
 
 # 5. help opens when the signs begin; past the weekly send-away, and for a nuisance, help only
 # improves his odds (and the page says so); the roll of helpers shows screened names only

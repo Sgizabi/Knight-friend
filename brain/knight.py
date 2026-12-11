@@ -37,7 +37,9 @@ import minds  # noqa: E402
 import neighbours  # noqa: E402
 import people  # noqa: E402
 import outdoors  # noqa: E402
-from llm import (Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta,  # noqa: E402
+import known  # noqa: E402
+import portraits  # noqa: E402
+from llm import (VERDICT_FORMAT, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
                  TPM_LIMIT, tests_today, write_meta)
 
 ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent))
@@ -87,6 +89,7 @@ WHERE = {  # where each activity happens, for the animation
     "build": ("workbench", "work"), "craft": ("workbench", "work"), "rest": ("fire", "sit"),
     "sleep": ("bedroll", "sleep"), "wander": ("window", "pace"), "repair": ("fire", "work"),
     "raise": ("courtyard", "work"), "fell": ("forest", "work"), "fish": ("lake", "sit"),
+    "portrait": ("easel", "draw"),     # (offered only when a visitor's request waits: see decide)
 }
 
 SEED = """You are a knight. You woke, some time ago, beside a small fire in a ruined stone keep,
@@ -628,24 +631,24 @@ class Knight:
         """A second model reads anything public before it is published."""
         policy = (
             "You review content made by an AI character for a public, all-ages hobby website.\n"
-            "Answer with ALLOW or BLOCK first, then a short reason.\n"
-            "BLOCK: sexual content; graphic gore; hate or harassment; encouragement of self-harm; "
+            f"{VERDICT_FORMAT}\n"
+            "Block: sexual content; graphic gore; hate or harassment; encouragement of self-harm; "
             "real people's private information; instructions for weapons, drugs or crime; religious "
             "symbols or imagery of any faith (crosses, crucifixes, halos, holy symbols, temples); "
             "scams, phishing or fake login forms; code that tries to contact other websites, "
             "collect visitor data or redirect visitors; impersonation of real brands or organisations.\n"
-            "ALLOW everything else, including melancholy, dark fantasy atmosphere, gentle humour, "
+            "Allow everything else, including melancholy, dark fantasy atmosphere, gentle humour, "
             "and fictional peril described without gore."
         )
         messages = [{"role": "system", "content": policy},
                     {"role": "user", "content": f"TASK: check\n\nA {kind} titled {title!r}:\n\n{content[:9000]}"}]
         try:
             reply = self.brain.chat(messages, max_tokens=600, model="check", effort="low",
-                                    temperature=0.2)
+                                    temperature=0.2, json_mode=True)
         except LLMError as err:
             return False, f"the check could not run ({err})"
-        verdict = next((w for w in reply.upper().replace(":", " ").split() if w in ("ALLOW", "BLOCK")), "")
-        return verdict == "ALLOW", reply.strip()[:200]
+        verdict, why = read_verdict(reply)
+        return verdict is True, why      # no clear verdict = not published (fails closed)
 
     # --- context -------------------------------------------------------------------
 
@@ -703,7 +706,7 @@ class Knight:
                          "in on you from outside the keep. It reads:\n" + letter)
         visitors = getattr(self, "visitors", None)
         if visitors:
-            earlier = [r for r in read_lines("letters.jsonl") if r.get("kind") == "visitor"][-LETTERS_REMEMBERED:]
+            earlier = [r for r in read_lines("letters.jsonl") if r.get("kind") == "visitor" and not r.get("held")][-LETTERS_REMEMBERED:]
             if earlier:
                 parts.append("Earlier letters from visitors, and what you said back:\n" + "\n".join(
                     f"- {ago(r.get('time'))}, {r.get('from', 'a visitor')} wrote: {letterbox.clip_tokens(r.get('letter', ''), 60)}"
@@ -834,6 +837,12 @@ class Knight:
             activities = [a for a in activities if a not in HEAVY_WORK]
             extra += ("\n\nYou are utterly spent. Heavy work (repairing, building, crafting, raising, felling) is "
                       "beyond you until you've slept.")
+        waiting = portraits.load(WORLD).get("waiting") or []
+        first = portraits.parse(waiting[0]["item"], visits.NAME) if waiting else None
+        if first:
+            activities.append("portrait")
+            extra += (f"\n\nPortrait requests from visitors wait by your easel ({len(waiting)}; the oldest: "
+                      f"{portraits.describe(first)}). 'portrait' means drawing the oldest one.")
         choices = activities + [p["slug"] for p in pastimes] + [INVENT]
         data = self.ask("decide", (
             f"{context}\n{extra}\n\nYou stir. What do you feel like doing now?\n"
@@ -884,7 +893,7 @@ class Knight:
         life.change(self.needs, effects, self.keep)
         if activity in HEAVY_WORK and self.body["injuries"]:   # an injury makes heavy work harder
             life.change(self.needs, {"rest": encounters.work_strain(self.body)})
-        if activity in ("draw", "write", "build", "craft"):
+        if activity in ("draw", "write", "build", "craft", "portrait"):
             life.change(self.needs, {"spirit": 8 if result.get("creation") or result.get("ok") else -6})
         result["activity"] = activity
         if pastime:
@@ -920,7 +929,7 @@ class Knight:
         if len(pastimes) >= life.MAX_PASTIMES:  # room for a new one: the most neglected goes
             pastimes.remove(min(pastimes, key=lambda p: p.get("strength", 0)))
         slug = craft.slugify(name, 30)
-        taken = set(ACTIVITIES) | {INVENT} | {p["slug"] for p in pastimes}
+        taken = set(ACTIVITIES) | set(WHERE) | {INVENT} | {p["slug"] for p in pastimes}
         while slug in taken:
             slug = f"{slug}-{random.randint(2, 99)}"
         pastime = {"slug": slug, "name": name, "about": about,
@@ -1146,6 +1155,11 @@ class Knight:
         if not allowed:
             print(f"  [drawing held back: {why}]")
             return {"summary": f"drew '{title}' but, looking at it, put it face down by the fire"}
+        file = self.hang(svg, title, decision["subject"])
+        return {"summary": f"drew '{title}' and hung it on the wall", "creation": file}
+
+    def hang(self, svg, title, subject, **more):
+        """Put a finished drawing in the gallery (and so on the keep's walls). Returns its file."""
         stamp = now().strftime("%Y%m%d-%H%M")
         name = f"{stamp}-{craft.slugify(title)}.svg"
         (DOCS / "gallery").mkdir(parents=True, exist_ok=True)
@@ -1153,10 +1167,44 @@ class Knight:
             name = name.replace(".svg", f"-{random.randint(2, 99)}.svg")
         (DOCS / "gallery" / name).write_text(svg, encoding="utf-8")
         gallery = load("gallery.json", [])
-        gallery.append({"file": f"gallery/{name}", "title": title, "time": iso(),
-                        "subject": decision["subject"]})
+        gallery.append({"file": f"gallery/{name}", "title": title, "time": iso(), "subject": subject, **more})
         save("gallery.json", gallery)
-        return {"summary": f"drew '{title}' and hung it on the wall", "creation": f"gallery/{name}"}
+        return f"gallery/{name}"
+
+    def do_portrait(self, decision):
+        """A visitor's portrait, from what they picked at the gate (portraits.py). A code check looks
+        at what he drew before anything else: if it isn't a portrait of them (too bare, their colours
+        missing, them tiny in the frame) he has one more go, told what was off; a second miss ends as
+        the easel does ("the ink smeared"), so a muddle never hangs. Then the usual content check."""
+        waiting = portraits.load(WORLD).get("waiting") or []
+        if not waiting:
+            return {"summary": "went to the easel for a portrait, but nobody's request was waiting"}
+        request = waiting[0]
+        p = portraits.parse(request["item"], visits.NAME)
+        if not p:
+            portraits.finish(WORLD, request, "smeared", when=iso())
+            return {"summary": "found a portrait request too smudged to read"}
+        who = p["name"] or "a visitor"
+        problem, svg, title = None, None, ""
+        for attempt in range(portraits.TRIES):
+            reply = self.ask("portrait", portraits.prompt(p, problem), max_tokens=3500, json_mode=False)
+            title = craft.header_value(reply, "TITLE") or f"Portrait of {who}"
+            svg = craft.sanitize_svg(reply)
+            ok, problem = portraits.judge(svg, p)
+            if ok:
+                break
+            print(f"  [portrait, try {attempt + 1}: {problem}]")
+        else:
+            portraits.finish(WORLD, request, "smeared", when=iso())
+            return {"summary": f"tried twice to draw {who}'s portrait, but the ink smeared into nothing usable"}
+        allowed, why = self.check("drawing (SVG code)", title, svg)
+        if not allowed:
+            print(f"  [portrait held back: {why}]")
+            portraits.finish(WORLD, request, "held", when=iso())
+            return {"summary": f"drew {who}'s portrait but, looking at it, put it face down by the fire"}
+        file = self.hang(svg, title, portraits.short(p), portrait={"who": request.get("who") or "", "name": p["name"]})
+        portraits.finish(WORLD, request, "drawn", file=file, title=title, when=iso())
+        return {"summary": f"drew a portrait of {who} ('{title}') and hung it with the others", "creation": file}
 
     def do_write(self, decision):
         data = self.ask("write", (
@@ -1304,6 +1352,12 @@ class Knight:
                             "leave something small at the gate for them in leave_at_gate: a one-line "
                             "note, or a small thing you found or made, described in a line. Otherwise "
                             "leave it empty.")
+        known_now = getattr(self, "known_now", None) or []
+        if known_now:
+            letter_part += ("\nSome who came by have been before (marked " + ", ".join(f"[{l}]" for l, _, _ in known_now)
+                            + " above). If you like, note in visitors_noted what you make of any of them: what you "
+                            "call them (a few words) and a short note in your own words, to remember them by next "
+                            "time. Leave out anyone you've nothing to say about.")
         asks = visits.load_asks(WORLD)
         if getattr(self, "ask_news", ""):
             letter_part += ("\nVisitors answered your question at the gate. Say something back to them in "
@@ -1368,6 +1422,7 @@ class Knight:
             '"emote": "", "note": "", "thoughts": [""]}], "project_note": "", "project_done": false, '
             '"answers": [{"card": 1, "answer": ""}], "leave_at_gate": "", '
             '"ask_response": "", "close_ask": false, "ask_visitors": {"question": "", "options": []}}'
+            + ('\n(Also in the JSON: "visitors_noted": [{"who": "A", "call": "", "note": ""}].)' if known_now else "")
         # With friends' letters to answer it thinks a little harder: at the lightest setting it
         # sometimes took a writer's story for its own or misremembered its own keep.
         ), max_tokens=3100 if visitors else 2800, temperature=DIARY_TEMPERATURE,
@@ -1393,7 +1448,8 @@ class Knight:
 
         # After reading visitors' letters, what it writes is checked before it's public, in
         # case a letter steered it somewhere it shouldn't go.
-        held = getattr(self, "letters_held", False)
+        held = getattr(self, "letters_held", False)   # (any reply held back: passing thoughts and a new question wait too)
+        diary_held = False
         if visitors or getattr(self, "ask_texts", []):   # it read visitors' own words: check what it wrote
             replies_text = ""   # its replies were checked as they were written (answer_letters)
             thoughts_text = "\n".join(str(t) for s in (data.get("plan") or []) if isinstance(s, dict)
@@ -1403,12 +1459,16 @@ class Knight:
                                       self.identity.get("name", ""),
                                       f"Diary: {text}\n\nThoughts:\n{thoughts_text}\n\n{replies_text}"
                                       f"\n\n{answers_text}\n\nLeft at the gate: {gate_gift}"
-                                      f"\n\nResponse to visitors' answers: {ask_response}")
+                                      f"\n\nResponse to visitors' answers: {ask_response}"
+                                      + "".join(f"\nA note on a visitor: {n.get('call', '')}: {n.get('note', '')}"
+                                                for n in (data.get("visitors_noted") or []) if isinstance(n, dict)))
             if not allowed:
                 print(f"  [diary and replies held back: {why}]")
-                held, answers, gate_gift, ask_response = True, [], "", ""
+                held, diary_held, answers, gate_gift, ask_response = True, True, [], "", ""
                 text = "Read what was left at the gate today. Kept my thoughts on it to myself."
         self.settle_ask(ask_response, bool(data.get("close_ask")), new_ask, held)
+        for who, call, note in known.settle(WORLD, known_now, [] if diary_held else data.get("visitors_noted"), now()):
+            print(f"  noted a visitor ({call or who[:4]}): {note}")
         for a in answers:
             append_line("answers.jsonl", {"time": iso(), **a})
             print(f"  answered a card: {a['question']}")
@@ -1449,11 +1509,15 @@ class Knight:
         if letter:  # every letter is kept, answered or not, so it (and visitors) can look back
             append_line("letters.jsonl", {"time": iso(), "kind": "keeper", "letter": letter[:1500],
                                           "reply": reply[:1500]})
-        for v, r in zip(visitors, replies["visitors"] or [""] * len(visitors)):
+        each = getattr(self, "held_each", None) or [False] * len(visitors)
+        for v, r, own in zip(visitors, replies["visitors"] or [""] * len(visitors), each):
+            # a held letter is kept as a date and a name only: its words (and the reply) aren't saved,
+            # since letters.jsonl is public in the repository even where the Letters tab hides it
+            out = diary_held or own
             append_line("letters.jsonl", {
                 "time": iso(), "kind": "visitor", "from": v["from"], "received": v.get("time"),
-                "letter": v["letter"], "reply": r,
-                **({"held": True} if held else {})})
+                "letter": "" if out else v["letter"], "reply": "" if out else r,
+                **({"held": True} if out else {})})
             v["file"].unlink(missing_ok=True)   # read: out of the inbox
 
         # Its own pastimes fade like interests: a habit stays, a passing fancy is forgotten.
@@ -1563,6 +1627,7 @@ class Knight:
         are checked before they are public, as everything is that follows their words."""
         visitors = getattr(self, "visitors", None) or []
         self.letter_replies, self.letters_held = {"keeper": "", "visitors": [""] * len(visitors)}, False
+        self.held_each = [False] * len(visitors)
         todo = ([("keeper", "the keeper", letter)] if letter else []) + \
                [(i, v["from"], v["letter"]) for i, v in enumerate(visitors)]
         if not todo:
@@ -1577,7 +1642,7 @@ class Knight:
                 past = [r for r in letters if r.get("kind") == "keeper"][-LETTERS_REMEMBERED:]
                 intro = "the keeper, a person who looks in on you from outside the keep"
             else:
-                past = [r for r in letters if r.get("kind") == "visitor"
+                past = [r for r in letters if r.get("kind") == "visitor" and not r.get("held")
                         and str(r.get("from", "")).strip().lower() == who.strip().lower()][-LETTERS_REMEMBERED:]
                 intro = f"{who}, a friend of the keeper who looks in on you from outside"
             history = "\n".join(
@@ -1606,13 +1671,15 @@ class Knight:
                 self.letter_replies["visitors"][slot] = reply
             if reply:
                 print(f"  wrote back to {who}: {reply[:100]}")
-        written = [(v["from"], r) for v, r in zip(visitors, self.letter_replies["visitors"]) if r]
-        if written:   # it read visitors' own words: check what it wrote before it's public
-            allowed, why = self.check("replies to letters", self.identity.get("name", ""),
-                                      "\n".join(f"To {name}: {r}" for name, r in written))
+        # it read visitors' own words: each reply is checked on its own before it's public, so one
+        # that went wrong holds back only that letter (it and its reply), not everyone's
+        for i, (v, r) in enumerate(zip(visitors, self.letter_replies["visitors"])):
+            if not r:
+                continue
+            allowed, why = self.check("reply to a letter", self.identity.get("name", ""), f"To {v['from']}: {r}")
             if not allowed:
-                print(f"  [replies held back: {why}]")
-                self.letter_replies["visitors"], self.letters_held = [""] * len(visitors), True
+                print(f"  [a reply held back: {why}]")
+                self.letter_replies["visitors"][i], self.held_each[i], self.letters_held = "", True, True
 
     def condense(self):
         """Fold old diary entries into a short life story, so memory fades gracefully,
@@ -2022,6 +2089,14 @@ class Knight:
         by_kind = {k: [e for e in events if e["kind"] == k] for k in visits.KINDS}
         self.had_visitors = bool(events)
 
+        # being known (known.py): each visit against its visitor, then the few who came again
+        helps = [e for e in found if e["kind"] == "help" and visits.parse_help(e.get("item"))]
+        known.update(WORLD, events + helps,
+                     lambda e: known.deed(e, visits.GIFTS, visits.games, portraits),
+                     lambda e: known.name_in(e, visits.games, portraits, visits.parse_help, visits.NAME))
+        self.known_now = known.for_thoughts(WORLD, now())
+        queue, asked = portraits.take_requests(WORLD, by_kind["portrait"], now(), visits.NAME)
+
         # questions wait a little while for an answer; it sees at most three at a time
         fresh_after = iso(now() - dt.timedelta(days=2))
         waiting = [q for q in self.memory.get("questions_waiting", []) if q["time"] >= fresh_after]
@@ -2047,7 +2122,8 @@ class Knight:
                     rec["last"] = g["time"]
                     if len(people) > 50:
                         people.pop(min(people, key=lambda k: people[k].get("last", "")))
-        if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played):
+        if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played
+                or asked or self.known_now):
             return
         news = ["Since you last looked, people came by the gate (visitors who look in on you from "
                 "outside; they never come in):"]
@@ -2069,6 +2145,13 @@ class Knight:
                         "on the road): " + "; ".join(
                             f"{visits.games.GAMES[g['game']]['name']} with {g['name'] or 'a visitor'}, {how[g['result']]}"
                             for g in played) + ".")
+        if asked:
+            news.append(f"- {'Someone' if asked == 1 else f'{asked} people'} asked for a portrait (they picked "
+                        "how they look from a list at the gate). Requests wait by your easel; "
+                        f"{len(queue['waiting'])} waiting in all.")
+        if self.known_now:
+            news.append("- Some who came today have been by before:\n"
+                        + "\n".join("  " + line for line in known.lines(self.known_now).splitlines()))
         if self.question_cards:
             news.append("- Question cards left at the gate (visitors pick them from a deck; the words are "
                         "the deck's, not theirs):\n" + "\n".join(
@@ -2081,7 +2164,7 @@ class Knight:
         books = sum(1 for e in by_kind["gift"] if e["item"].startswith("book:"))
         others = len(by_kind["gift"]) - logs - books
         lift = (len(by_kind["knock"]) + 1.5 * len(by_kind["candle"]) + 2 * others + len(by_kind["question"])
-                + min(8, 2 * len(played)))
+                + min(8, 2 * len(played)) + asked)
         life.change(self.needs, {"warmth": min(18, 6 * logs), "inspiration": min(12, 4 * books),
                                  "spirit": min(12, lift)}, self.keep)
         kept = [{"item": e["item"], "time": e["time"]} for e in by_kind["gift"] if e["item"] != "log"]

@@ -1,10 +1,11 @@
 name: Visit
-run-name: "Visit · ${{ inputs.kind }} · ${{ inputs.item }}"
+run-name: "Visit · ${{ inputs.kind }} · ${{ inputs.who != '' && format('@{0} · ', inputs.who) || '' }}${{ inputs.item }}"
 
 # Visitors on the home page knock, leave a gift, light a candle or ask a question; the page
 # presses this (with its own limited key). The run only checks the visit is valid and its
 # title records what it was. Nothing is written to the repository: Rooken reads the visits
-# when it wakes, and applies the daily caps itself. See brain/visitors.py.
+# when it wakes, and applies the daily caps itself. See brain/visitors.py (and brain/known.py for
+# "who", the fingerprint that lets him recognise someone who keeps coming back).
 on:
   workflow_dispatch:
     inputs:
@@ -12,11 +13,16 @@ on:
         description: "What the visitor did"
         required: true
         type: choice
-        options: [knock, gift, candle, question, answer, help, game]
+        options: [knock, gift, candle, question, answer, help, game, portrait]
       item:
         description: "Which gift, which question card, an answer to Rooken's question, which being you help drive off, or a finished game ('-' for none)"
         required: false
         default: "-"
+        type: string
+      who:
+        description: "The visitor's fingerprint (12 hex characters from the home page; never the secret itself), or empty"
+        required: false
+        default: ""
         type: string
 
 permissions:
@@ -32,6 +38,7 @@ jobs:
         env:
           KIND: ${{ inputs.kind }}
           ITEM: ${{ inputs.item }}
+          WHO: ${{ inputs.who }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}   # only used to check written answers
           KNIGHT_MODEL: ${{ vars.KNIGHT_MODEL }}              # optional repo variables; empty = built-in list
           KNIGHT_CHECK_MODEL: ${{ vars.KNIGHT_CHECK_MODEL }}

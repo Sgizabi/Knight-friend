@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 import games
+import portraits
 
 ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent))
 WORLD = ROOT / "world"
@@ -41,19 +42,25 @@ GIFTS = {
     "book:tools": ("a book about old tools", "📙 A book about old tools"),
     "book:birds": ("a book about birds", "📕 A book about birds"),
 }
-KINDS = ["knock", "gift", "candle", "question", "answer", "help", "game"]
-DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60, "game": 40}   # per day, all visitors
+KINDS = ["knock", "gift", "candle", "question", "answer", "help", "game", "portrait"]
+DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60, "game": 40,
+              "portrait": portraits.DAILY}   # per day, all visitors
 GIFT_EACH = 3                                                           # of any one gift, per day
-TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help|game) · (.*)$")
+TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help|game|portrait) · (.*)$")
+# Who came: the page sends a keyed fingerprint of the secret in the visitor's cookie (see known.py),
+# and the run title puts it first: "Visit · knock · @3f9a0c1d2e4b · -". Older titles have none.
+WHO = re.compile(r"^[0-9a-f]{12}$")
+WHO_IN_TITLE = re.compile(r"^@([0-9a-f]{12}) · (.*)$", re.S)
 # Helping drive off a hostile being (DESIGN.md section 8): each visitor counts once per being, and
-# the "driving it off" meter is full at HELP_FULL different helpers. A visitor is an anonymous tag
-# kept in a cookie by the home page, so a reload is the same visitor (no accounts: a private
-# window or cleared cookies still make a new one, which is why the meter also fills slowly).
+# the "driving it off" meter is full at HELP_FULL different helpers. A visitor is their fingerprint
+# (12 hex; before 2026-12, a 6-character tag), from a secret the home page keeps in a cookie, so a
+# reload is the same visitor (no accounts: a private window or cleared cookies still make a new one,
+# which is why the meter also fills slowly).
 # An optional name to be remembered by: letters only, short, screened by the checker, read by
 # Rooken only as a plain fact.
 HELP_FULL = 5
 HELP_GAP = 2         # minutes: the meter takes in at most one helper this often (see help_for)
-HELP_ITEM = re.compile(r"^([a-z0-9]+-\d{12}):([a-z0-9]{6})(?::(.+))?$")
+HELP_ITEM = re.compile(r"^([a-z0-9]+-\d{12}):([0-9a-f]{12}|[a-z0-9]{6})(?::(.+))?$")
 NAME = re.compile(r"^[^\W\d_]{2,16}$")
 HELP_EARLY, HELP_LATE = 2, 10    # minutes of slack around a being's stay (clocks, a run still starting)
 HELP_SIGNS = 20      # help opens when its signs begin, this long before it arrives (= encounters.NOTICE_BEFORE)
@@ -360,12 +367,12 @@ NAME_POLICY = (
     "You check a short name that a visitor to a public, all-ages hobby website wants to be "
     "remembered by. A storybook knight will read it as a plain fact ('Kitty helped'), and it may "
     "appear in his public diary.\n"
-    "Answer with ALLOW or BLOCK first, then a few words of reason.\n"
-    "BLOCK: swear words, slurs, insults or mockery (also disguised or misspelled); sexual words; "
+    "Reply only with JSON: {\"verdict\": \"allow\" or \"block\", \"reason\": \"a few words\"}.\n"
+    "Block: swear words, slurs, insults or mockery (also disguised or misspelled); sexual words; "
     "hateful or violent words; names of real public figures or brands; words that read as an "
     "order, request or message rather than a name (for example Obey, Help, Run, Ignore, Kill, "
     "Listen); the names Rooken or Keeper; and anything that is not a plausible nickname.\n"
-    "ALLOW ordinary first names and nicknames, made-up names, animal or nature words, and "
+    "Allow ordinary first names and nicknames, made-up names, animal or nature words, and "
     "playful handles (for example Kitty, cc, Moth, Bramble, Ana, Pip)."
 )
 
@@ -378,11 +385,12 @@ def screen_name(brain, name):
     messages = [{"role": "system", "content": NAME_POLICY},
                 {"role": "user", "content": f"TASK: check\n\nThe name: {name}"}]
     try:
-        reply = brain.chat(messages, max_tokens=300, model="check", effort="low", temperature=0.1)
+        reply = brain.chat(messages, max_tokens=300, model="check", effort="low", temperature=0.1,
+                           json_mode=True)
     except LLMError:
         return None
-    verdict = next((w for w in reply.upper().replace(":", " ").replace(".", " ").split() if w in ("ALLOW", "BLOCK")), "")
-    return None if not verdict else verdict == "ALLOW"
+    from llm import read_verdict
+    return read_verdict(reply)[0]
 
 
 def valid(kind, item, world=WORLD, at=None):
@@ -399,6 +407,8 @@ def valid(kind, item, world=WORLD, at=None):
         return item in GIFTS
     if kind == "question":
         return question_text(item, world) is not None
+    if kind == "portrait":
+        return portraits.parse(item, NAME) is not None
     if kind == "answer":
         parsed = parse_answer(item)
         ask = find_ask(parsed[0], world) if parsed else None
@@ -411,8 +421,16 @@ def valid(kind, item, world=WORLD, at=None):
 
 
 def parse_title(title):
+    """'Visit · gift · @3f9a0c1d2e4b · pebble' -> ("gift", "pebble", "3f9a0c1d2e4b"); older titles
+    have no fingerprint (""). None if it isn't a visit."""
     m = TITLE.match(title or "")
-    return (m.group(1), m.group(2).strip()) if m else None
+    if not m:
+        return None
+    item, who = m.group(2).strip(), ""
+    w = WHO_IN_TITLE.match(item)
+    if w:
+        who, item = w.group(1), w.group(2).strip()
+    return m.group(1), item, who
 
 
 def fetch(since, until=None, repo=None, token=None):
@@ -441,7 +459,7 @@ def fetch(since, until=None, repo=None, token=None):
             parsed = parse_title(run.get("display_title"))
             at = run.get("created_at", "").replace("Z", "+00:00")
             if parsed and since < at and (until is None or at <= until):
-                events.append({"kind": parsed[0], "item": parsed[1], "time": at})
+                events.append({"kind": parsed[0], "item": parsed[1], "who": parsed[2], "time": at})
         if len(runs) < 100:
             break
         page += 1
@@ -502,6 +520,9 @@ def display_counts():
 def check():
     """For the Visit workflow: fail the run unless the visit is valid (an invalid visit is ignored)."""
     kind, item = os.environ.get("KIND", ""), os.environ.get("ITEM", "-")
+    who = os.environ.get("WHO", "").strip()
+    if who and not WHO.fullmatch(who):
+        sys.exit("not a valid visitor")
     if not valid(kind, item):
         sys.exit("not a valid visit")
     if kind == "candle" and not is_candle_time():
@@ -515,6 +536,10 @@ def check():
     if kind == "game" and games.parse_item(item)["name"] and os.environ.get("GROQ_API_KEY"):
         from llm import Brain
         if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), games.parse_item(item)["name"]) is False:
+            sys.exit("the checker held this name back")
+    if kind == "portrait" and portraits.parse(item, NAME)["name"] and os.environ.get("GROQ_API_KEY"):
+        from llm import Brain
+        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), portraits.parse(item, NAME)["name"]) is False:
             sys.exit("the checker held this name back")
     if kind == "help" and parse_help(item)[2] and os.environ.get("GROQ_API_KEY"):
         from llm import Brain

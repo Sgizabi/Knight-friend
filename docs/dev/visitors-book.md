@@ -1,0 +1,355 @@
+# The visitors' book: open letters, birds, commissions, the keeping room
+
+The blueprint for the second track in the keeper's order (2026-12-10): visitor features and open
+letters. Everything in §2 was decided by the keeper on 2026-12-06; §3 is what the code does today
+(read 2026-12-11); §4 are new findings from that reading that need the keeper's call before
+building; §6 is the build plan. Nothing here is built yet.
+
+## 1. What this track is
+
+Four things, all of which let people outside put something into Rooken's world:
+
+1. **Open letters**: the mailbox loses its passcode for strangers. The passcode stays as the
+   friend tier.
+2. **Messenger birds**: a short note from a mood deck, flown to him, seen live; he may send a
+   reply bird back.
+3. **Commissions**: a visitor asks him to make something; he takes it, changes it or declines it,
+   his choice.
+4. **The keeping room**: a building he may choose to raise to keep what he made for people.
+
+The rule over all of it (keeper: "as robust as possible"): every path that carries visitor text is
+screened, escaped and audited before it opens, and nothing a visitor writes can steer who he is.
+
+## 2. What the keeper already decided (2026-12-06)
+
+### Open letters
+- Passcode stays: **friends** (passcode) and **strangers** (no passcode) are two tiers.
+- Strangers get a stricter screen. Their letters are not published word for word at first: the
+  page shows **his summary + his full reply**.
+- **Earned trust**: after ~3 clean letters on 3+ different days a stranger's letters show word for
+  word. Trust changes what is *shown* only; every letter still gets both screens, the per-reply
+  check and next-wake publishing. Any held or blocked letter, or a warden flag, drops them back to
+  summary, with a longer road back. Trust rides on the visitor's cookie tag or keepsake code, so a
+  new identity starts untrusted. The writer always sees their own letter in full. A note in the
+  Letters section explains this.
+- Separate daily caps for friends and strangers, plus a per-device cap.
+- Strangers' claims shape his memory less.
+- Names screened like visitor names (the help-meter name check).
+- Keeper controls: hide a letter, pause the mailbox.
+
+### The robust checker and the warden
+- Normalize text first (zero-width characters, look-alike letters, leetspeak, spacing), then run
+  the rules on both the raw and the normalized text.
+- Two independent screens for strangers; hold if **either** objects; unsure -> hold for the keeper.
+  Friends block only on clear problems (as today).
+  - Screen A: gpt-oss-safeguard-20b on Groq (already in the check ladder).
+  - Screen B: Gemini Flash (already wired for the jester and the Neighbours; a different provider
+    has different blind spots). Gemini's free tier may use prompts for training: a privacy note
+    goes on the form.
+  - The stranger screens get **their own token budget**: a flood can never use up Rooken's own
+    allowance or the friends' check.
+- Strict JSON verdicts (today the first ALLOW/BLOCK word anywhere wins).
+- **Fail closed** for strangers (today a letter is posted when the checker is down).
+- Per-reply check (today one bad reply holds every reply in the batch).
+- Strangers' content is published on the next wake, never at once.
+- Warden: auto-hide; auto-pause strangers on spikes (reopens after a day); drift is a FLAG only (it
+  never edits him); weekly spot audit of passed letters with a stronger model; a GitHub issue only
+  when it acts.
+- A test set in apptest: adversarial letters that must be held, friendly letters that must pass,
+  hostile markup.
+- Code-safety rule: visitor text only ever travels as env/JSON data and is escaped on every page
+  (Streamlit `escape()`, keep.html `esc()`); never in a shell, eval or raw innerHTML.
+
+### Messenger birds and reply birds
+- The visitor picks a bird (pigeon, crow, robin; an owl at night), cute style.
+- The note comes from a **mood deck** (warm / road news / nudge / warning), plus an optional
+  screened name.
+- One per visitor per day, one bird in the air at a time.
+- Arrival is seen live by everyone: lands on his wrist if awake, waits on the sill if asleep, finds
+  him outside, circles high when a hostile being is near.
+- Notes kept in a box. Replies wait on the visitor's cookie tag, with an optional **keepsake code**
+  to carry identity across devices. Regular senders' birds get names. Maybe a perch or dovecote he
+  crafts. Warning birds count toward help against beings.
+
+### Commissions
+- The visitor picks who it is for (the keep / himself / a being / just because), an item, material
+  and colour, plus an optional ~40-character screened detail line. Tiers: no passcode = picker
+  only; mailbox passcode = picker + detail.
+- The detail is never shown publicly (the tag and diary use his own words). A "for Name" tag goes
+  through name screening. The form says "he makes what he can, and what moves him".
+- One open commission per visitor, 1-2 a day, a capped queue. He takes, changes or declines (his
+  choice). Made over 1-2 days through `do_craft` with the request as the subject, seen at the bench
+  and in the diary, tagged "for <name>". A reply bird announces it; the visitor sees it in 3D.
+- He is told what he has never made before. Final model look at the shape list. Keeper switch
+  turns the detail line off; keeper control to remove an object.
+
+### The keeping room
+- His choice to raise it, not prebuilt: a new catalogue building on a **new 5th plot** (so no
+  forge or glasshouse is crowded out). Shelves, table, wall pegs, ~16-20 spaces, a small spirit
+  lift. May also hold the bird-note box.
+- Until it is built, finished pieces wait in a crate by the gate. When full, he picks what stays;
+  the rest go to a "given away" list on the page.
+- Needs a new interior + camera view, merged meshes per object.
+
+### The order of work and the gate
+1. small fixes; 2. the core before opening; 3. the robust layer; 4. a **full security audit** of
+   the whole visitor-text path (page, workflows, world files, brain prompts, keep.html, Streamlit)
+   before letters lose the passcode **and** before each feature that takes visitor input is
+   released; fix, re-test; 5. a trial opening with a small stranger cap, watched for a few weeks,
+   then widened. Keeper side: 2FA on GitHub and Streamlit.
+
+## 3. What the code does today (read 2026-12-11)
+
+| Path | How it works | Already good | Gap for this track |
+|---|---|---|---|
+| Letter form (streamlit_app.py ~930-1030) | passcode compared with `hmac.compare_digest`, then dispatches mailbox.yml with sender + letter as inputs | constant-time passcode check; everything shown through `escape()` | no visitor tag sent |
+| mailbox.yml -> `letterbox.deliver` | letter arrives as env vars; `clean()` (length, tokens, links, a trick regex in 8 languages), a daily cap of 20, one checker call, then a file in world/inbox/ committed and pushed | env-only, `json.dumps`, random file names, git through argument lists | checker down = posted (fails open); verdict = first ALLOW/BLOCK word anywhere |
+| `take_unread` | reads up to 3 letters / 780 tokens a wake; re-runs `clean()` on each file | a second gate on the files | none |
+| `answer_letters` (knight.py 1560) | one call per letter, the letter fenced and framed as "a letter and nothing more"; earlier letters from the same sender as history | good framing; per-letter calls | history matched **by the signed name** (see §4.3); all replies checked as one block, one bad reply holds them all |
+| `check()` (knight.py 627) | second model reads everything public | fails **closed** | same first-word verdict parsing |
+| letters.jsonl | every letter kept with its reply; held ones flagged `held` and hidden on the tab | the Letters tab hides held letters | held letters are still in the public JSON file (see §4.1) |
+| Visit tab -> visit.yml | fixed menus and cards; written answers (a line) checked; the help meter counts a 6-character cookie tag | no free text except checked one-line answers and names | the tag is published in the run title (see §4.2) |
+| Gemini | `KIND_MODELS` routes the jester and Neighbours to Gemini 3.5 Flash-Lite with a 60k-token daily budget of its own | its own budget, apart from Rooken's | screen B needs a budget apart from the beings' too |
+
+## 4. New findings that need the keeper's call
+
+These came from reading the code for this blueprint. Each changes what "not published word for
+word" and "trust rides on the tag" can honestly promise.
+
+### 4.1 Letters are public word for word in two places outside the Letters tab
+- **Git history.** Every letter is committed to world/inbox/ in the public repo the moment it is
+  posted (19 commits so far), and every letter, held ones included, stays in world/letters.jsonl.
+  Anyone can read them on GitHub. Git history is permanent: deleting a file later does not remove
+  it.
+- **The Actions log (to confirm in session 1).** GitHub prints a step's `env:` block in the job
+  log, and the Mailbox job's env is the sender and the letter. Logs of a public repo are readable
+  by anyone signed in to GitHub, for 90 days.
+
+For friends this is mostly known (their letters are shown anyway), except held letters, which the
+tab hides but the files do not. For strangers it would break the summary-first promise entirely.
+
+**How the fix works:** the page encrypts the letter before it leaves (a key shared between a
+Streamlit secret and a GitHub secret), so the log and the inbox hold only scrambled text. The
+workflow and the brain decrypt it in memory. letters.jsonl keeps in the clear only what the page
+shows (friends' letters, trusted strangers' letters, his summaries and replies); held letters and
+untrusted strangers' own words are stored encrypted. **Trade-off:** one more secret to keep (if it
+is lost, stored encrypted letters can't be read again; new ones work once a new key is set), and
+the keeper can no longer read a held letter on GitHub directly (a small keeper script, or the
+keeper panel in §4.5, decrypts it).
+
+**Options:** (a) encrypt everything new, friends' letters too (my pick: one path, and held friends'
+letters stop being public); (b) encrypt strangers' letters only; (c) leave friends as today. Past
+letters already in git history stay there either way: removing them means rewriting the repo's
+history with a force push, which I would not do unless the keeper wants it.
+
+### 4.2 The visitor tag is public, so it can be copied
+The help item is `being:tag:name`, and visit.yml's run title is `Visit · help · <item>`, so every
+helper's tag is listed on the repo's public Actions page. Today that costs little (a copied tag can
+only count once for the help meter). With earned trust, reply birds and commissions riding on the
+tag, someone could copy a regular's tag and read their reply birds or start as trusted.
+
+**How the fix works:** the cookie holds a long secret (not 6 characters); only a keyed fingerprint
+of it ever appears in run titles, files and prompts. The keepsake code is that secret written as a
+few words the visitor can copy to another device. **Trade-off:** existing tags change once (the page
+moves an old cookie to the new form quietly; helpers already counted stay counted). My pick: do it.
+
+### 4.3 His letter memory follows the signed name, not the person
+`answer_letters` finds "earlier letters between you" by matching the sender's name. Anyone who signs
+as an existing friend's name is read as that friend, with that friend's history. Once strangers can
+write, that is an easy impersonation. **Fix:** history follows the (fingerprinted) identity; the name
+is only what he calls them. Two different people both called Mia become two Mias to him.
+**Trade-off:** friends' existing history has no identity on it yet: the first letter from each friend
+after the change starts a fresh thread unless their old history is linked by name once, on their
+first letter from the new form (my pick: link once, by name, friends only).
+
+### 4.4 Where the bird/commission features sit against the opening
+Birds and commissions both need the identity and screening work from the first two sessions. Two
+orders are possible:
+- **(a) Foundation -> birds -> commissions -> keeping room -> full audit -> trial opening** of
+  everything at once. One big audit; strangers wait longest for letters.
+- **(b) Foundation -> audit -> trial opening of letters -> birds -> commissions -> keeping room**,
+  each with its own audit before release. Strangers can write sooner, and the trial weeks of
+  watching run while the other features are built; more audit passes (smaller ones).
+
+My pick is (b): the trial needs weeks of watching anyway, and it is better spent while building.
+
+### 4.5 Where the keeper's controls live
+Hide a letter, pause the mailbox, switch off the commission detail line, remove an object, read a
+held letter. Options:
+- **(a) A keeper panel** on the Streamlit page behind its own keeper passcode (a new secret, not
+  the mailbox one), which dispatches a small keeper workflow that writes world/moderation.json.
+  Easy from a phone. More code, and one more thing for the audit to cover.
+- **(b) GitHub only**: repo variables for the switches, and a hide list edited on GitHub web. No
+  new code paths; clumsier, and reading a held letter needs a script.
+
+My pick: (a), because the warden's alerts and the keeper's answer to them should be one click apart.
+
+## 5. How the pieces fit (design for the build)
+
+- **One identity**: secret in the cookie (or typed in as a keepsake code), a keyed fingerprint
+  everywhere else. Every visitor feature (help, birds, commissions, letters) uses it.
+- **One screening stack** (`brain/screen.py`, new): normalize -> rules on raw and normalized text ->
+  screen A -> screen B (strangers) -> strict JSON verdict `{"verdict": "allow|hold|block",
+  "reason": ""}` -> fail closed for strangers. Letters, bird names, commission details and "for
+  Name" tags all go through it; friends' path keeps its lighter policy.
+- **One moderation file** (`world/moderation.json`): hidden ids, pauses, trust per identity, warden
+  flags. The page and the brain both read it.
+- **One budget per purpose**: Rooken's allowance; the friends' check; the stranger screens; the
+  beings' Gemini. A flood can only empty the stranger screens' own budget, and then strangers' mail
+  waits (fails closed), it is never posted unchecked.
+
+## 6. Build plan (proposal; each a fresh chat)
+
+1. **Session 1: the letters' foundation.** Strict JSON verdicts and per-reply checks (the small
+   fixes); confirm §4.1 on a real log, then the encrypted path (page -> workflow -> inbox ->
+   letters.jsonl); the new identity (§4.2) and keepsake code; history by identity (§4.3); friend and
+   stranger tiers with separate caps, per-device cap and fail-closed; nothing opened yet.
+2. **Session 2: the robust layer.** `screen.py` (normalize, screen A + B, own budget), his summary +
+   earned trust on the Letters tab, strangers' claims weighted lightly in memory, the keeper panel
+   (§4.5), the warden, and the test set (adversarial, must-pass, hostile markup) in apptest, run
+   against the real models within a small test allowance.
+3. **Session 3: full security audit** of the visitor-text path, fixes, re-test; then (keeper's say)
+   the trial opening with a small stranger cap.
+4. **Session 4: messenger birds, the brain and the form** (deck, caps, queue, reply birds, notes
+   box, named regulars, warning birds counting toward help).
+5. **Session 5: messenger birds on the page** (the cute birds, flight, wrist / sill / outside /
+   circling, owl at night), then the feature's own audit pass and release.
+6. **Session 6: commissions** (form, queue, his accept/change/decline, `do_craft` with the request as
+   subject, crate by the gate, "for Name", reply bird), audit pass.
+7. **Session 7: the keeping room** (5th plot, catalogue building, interior + camera, shelves and
+   pegs, given-away list).
+
+Under option §4.4 (a), session 3 moves to after session 7.
+
+## 7a. The revised lineup (keeper, 2026-12-11)
+
+After talking it through, the keeper chose three new features and moved two to the back burner.
+§6's session plan is out of date until the open questions below are settled.
+
+**Chosen:**
+- **Sit by the fire.** A visitor asks to sit with him a while: a figure (its own silhouette, never
+  a recoloured Rooken) on the bench across the fire, seen live by everyone; he speaks a few lines
+  in his own voice about his day; the visitor answers from a few picks (no free text). One sitter
+  at a time; one AI call per sitting, under a cap and a budget of its own (like games).
+- **His portrait of you.** The visitor describes themselves from a picker (cloak, what they carry,
+  a bird on the shoulder, colours); he draws them through his existing easel path (`do_draw`,
+  `craft.sanitize_svg`, `self.check`). It hangs in a "folk who came by" part of the gallery.
+  Quality (keeper chose 1 + 2):
+  1. Clearer prompt guidance: one figure, filling the frame, head and shoulders or full body,
+     using what was picked; his own style stays.
+  2. A code check before hanging: on the page, enough shapes, fills a fair share of the frame,
+     uses the picked colours; on a fail he tries once more; a second fail ends as the easel does
+     today ("the ink smeared"). A muddle never reaches the gallery.
+  Not chosen: a code-drawn base figure he dresses (always readable, but partly our drawing and
+  one shared pose). Before building: a real-model test of ~6 portraits from different picks
+  (~20k of his 175k daily tokens, recorded as test usage).
+- **Being known.** Repeat visitors build a small impression in his memory. Guards so it never
+  reshapes who he is:
+  1. Impressions live apart from his character sheet and self-description; `condense` (where he
+     rewrites who he is) does not read them.
+  2. Written in his own words, neutrally ("comes at night, quiet, asked for a portrait"); he is
+     never told how to feel about anyone and may find someone tiresome.
+  3. Only those who came since he last woke enter his thoughts, a few at most; the rest wait, so
+     his own projects, the beings and the weather keep their room.
+  4. Rides on the fingerprinted identity (§4.2), so a regular can't be impersonated.
+  5. If open letters ever come, the drift flag watches for slow drift.
+
+**Back burner (keeper 2026-12-11; to be built eventually, not now):** commissions (my note: in
+picker-only form, finished pieces in the crate by the gate) and the keeping room.
+
+**Found while weighing portraits (2026-12-11):** the gallery is empty because he has never picked
+the `draw` activity; he does sketch, but through a pastime he invented ("quiet-sketch", 4 times),
+and pastimes leave only a diary entry. A possible small change, keeper's call: let a drawing-type
+pastime leave a real sketch (widens what his own choice produces; doesn't push him to draw).
+
+**Messenger birds DROPPED (keeper 2026-12-11):** too much overlap with letters to stand on their
+own (two ways of messaging him, split only by length). Portraits and replies appear on the page
+with no courier. Not on the back burner: dropped.
+
+**Session plan for this lineup (keeper approved 2026-12-11; replaces §6):**
+1. **Being known + portraits** (both mostly brain and plain page sections, no 3D figure).
+   - Early: the real-model test of ~6 portraits from different picks, shown to the keeper while
+     the rest goes on (keeper checkpoint).
+   - The visitor ID fix (§4.2): secret cookie + keyed fingerprint (old tags move over quietly).
+   - Being known: impressions with the five guards; who came since he last woke enters his thoughts.
+   - Portraits: the picker, the prompt guidance, the code check with one retry, the "folk who came
+     by" gallery section.
+   - Small letter fixes: strict JSON verdicts, per-reply check, held letters' text no longer saved.
+2. **Sit by the fire** (fresh chat): brain (the sitting, his lines, the visitor's picks, cap + own
+   budget) and the page (the visitor figure with its own silhouette on the bench, live for all
+   watchers; clearance + motion checks). Then the audit of every visitor input path the three add
+   (picks, names, the ID), fixes, and release (keeper's say).
+
+2 sessions, against 7 in §6. Not one session: a long chat costs more weekly usage than two fresh
+ones, the fire's 3D figure deserves a session of its own, and the portrait test needs the keeper's
+eyes partway through.
+
+**Open letters to strangers: BACK BURNER (keeper 2026-12-11).** Friends keep the passcode mailbox; strangers connect through the fire, portraits, being known, the gate and the checked one-line answers to "Rooken asks". When it comes back, §2 and §4 hold the design (keep the protective core, cut the comfort parts). Session 1 also stops saving the text of held letters (they are public in letters.jsonl today).
+
+**Was open:** open letters (and if so, the full
+protective core of §2 with the comfort parts cut: keeper panel -> GitHub, weekly audit -> keeper
+reads during the trial, earned trust = keeper's taste, keepsake codes optional), and the §4 calls.
+
+## 7. Open for the keeper before session 1
+- §4.1: encrypt (a) everything new / (b) strangers only / (c) as today; and leave past letters in
+  git history (yes / rewrite)?
+- §4.2: move the visitor tag to a secret + fingerprint (yes / no)?
+- §4.3: letter memory by identity, friends' old history linked once by name (yes / other)?
+- §4.4: order (a) or (b)?
+- §4.5: keeper panel (a) or GitHub only (b)?
+- Screen B and the stranger budget: a separate Gemini budget for screens (suggest ~40k tokens a
+  day, apart from the beings' 60k), and the weekly audit model (free: the strongest Groq model;
+  paid: Claude Haiku, cents a month).
+
+## 8. Session 1 BUILT (2026-12-11): being known, portraits, the visitor ID, letter fixes
+
+Committed, **not pushed, not released** (release is session 2's, keeper's say).
+
+**The visitor ID (§4.2).** The cookie `keep_visitor` now holds a 32-character random secret
+(`secrets.token_urlsafe(24)`) that never leaves the page. Every visit carries only
+`who` = HMAC-SHA256(visitor_key, secret), first 12 hex. visit.yml has a new optional input `who`;
+the run title puts it first: `Visit · knock · @3f9a0c1d2e4b · -` (older titles still parse).
+Help items carry the fingerprint as their tag (old 6-character tags still read). An old 6-character
+cookie gets a new secret on the next visit (a visitor mid-being when it changes could count twice
+for that one being: minutes, once). **Before release the keeper adds a Streamlit secret
+`visitor_key`** (any long random string); until then the page derives a key from the gate token,
+which works but changes if that token is ever replaced (everyone becomes a stranger again).
+
+**Being known (`brain/known.py`, `world/known.json`).** Each visit with a fingerprint is noted:
+days seen, what they did, time of day, any screened name they gave. At a wake, up to 3 people who
+came again (seen on 2+ different days; most days first) enter his visit news as [A]/[B]/[C] with the
+facts and his last note; the rest wait up to 3 days. In the diary call he may fill `visitors_noted`
+(what he calls them, a note in his own words, 160 chars). The five guards hold: notes live apart
+from his sheet; `condense` never reads them (selftest checks); neutral wording, no "friends", no
+feelings prescribed; few per wake; identity by fingerprint (two "Mia"s are two people). Notes are
+dropped if the diary check holds the entry. Not shown on the page anywhere (yet: keeper's call).
+
+**Portraits (`brain/portraits.py`, `world/portraits.json`).** Visit tab: six lists (wearing, head,
+carrying, with you, two colours from 10, swatches shown) and an optional screened name; one request
+per visit, 3 a day for everyone, 6 waiting at most, one waiting per visitor, let go after 4 days.
+He sees requests in his news; when any wait, `portrait` is one of his choices (draws the oldest). The
+prompt lists what the visitor will look for (cloak, head, what they carry, the animal) and gives the
+colours' hex as a hint. The code check (`judge`): >=10 shapes not counting full-width scenery, both
+picked colours present (RGB distance <= 80, gradients count), and the shapes in their colours span
+>=45% of the frame's height. One retry told what was off; a second miss = "the ink smeared"; then
+the usual content check. Hangs in the gallery with `portrait: {who, name}` (so also on the keep's
+walls / easel like any drawing); Gallery tab has a "Folk who came by" section ("for Name"); the
+Visit tab shows the visitor their own portrait, or that it didn't come out. Effects on his needs =
+the same as drawing. Real-model test: 12 portraits (two prompts x 6 picks), 12/12 passed the
+code check first try, ~1.8k tokens a drawing, 33k test tokens in all; review page
+docs/dev/portrait-test/. Keeper's verdict on the look: "cursed, in a very funny way". Whether
+to keep the crude look or raise it is open.
+
+**Letter fixes.** Checker verdicts are strict JSON (`{"verdict": "allow|block", "reason"}`, json_mode,
+`llm.read_verdict`): knight.check fails closed on an unclear reply, the friends' letter screen and
+name screen treat it as "couldn't run" as before. Each visitor reply is checked on its own (one bad
+reply holds back only its letter). A held letter is saved without its words or reply (the Letters
+tab says "This letter wasn't posted"); held letters are left out of his letter history. (Past
+letters stay in git history and world/inbox commits: back burner with open letters.)
+
+**For session 2's audit:** Rooken's own workshop pages render in iframes on the same page and could
+read `document.cookie` (CSP stops fetches, not navigation); his name screen and portrait names go
+through `screen_name`; `who` is validated in the workflow (12 hex or empty).
+
+Tests: selftest (new section), apptest (help + portrait through the page, fingerprint sent, secret
+never sent), a practice wake (regular returns, asks for a portrait, retry, drawn, noted).

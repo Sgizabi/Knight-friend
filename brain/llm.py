@@ -370,6 +370,23 @@ def tests_today(world, models=None):
     return sum(int(n) for m, n in (log.get("by_model") or {}).items() if m in models)
 
 
+VERDICT_FORMAT = ('Reply only with JSON: {"verdict": "allow" or "block", "reason": "a few words"}.')
+
+
+def read_verdict(reply):
+    """A checker's answer, read strictly: (True / False, reason), or (None, why) when the reply has
+    no clear verdict field. (Before 2026-12-11 the first ALLOW or BLOCK word anywhere counted, so a
+    reason that mentioned the other word could flip it.)"""
+    try:
+        data = parse_json(reply)
+    except LLMError:
+        return None, "unclear answer"
+    verdict = str(data.get("verdict") or "").strip().lower() if isinstance(data, dict) else ""
+    if verdict not in ("allow", "block"):
+        return None, "unclear answer"
+    return verdict == "allow", str(data.get("reason") or "").strip()[:200]
+
+
 def parse_json(text):
     """Read a JSON object out of a reply, tolerating chatter around it."""
     text = text.strip()
@@ -409,7 +426,7 @@ class FakeBrain(Brain):
         moods = ["content", "curious", "melancholy", "restless", "absorbed", "proud"]
         emotes = ["music", "question", "dots", "heart", "spark", "sigh"]
         if task == "check":
-            return "ALLOW - harmless test content"
+            return json.dumps({"verdict": "allow", "reason": "harmless test content"})
         if task == "encounter":
             options = re.findall(r"^- \[([a-z_]+)\] ", prompt, re.M) or ["watch"]
             return json.dumps({"thought": "What on earth is that?", "choice": random.choice(options),

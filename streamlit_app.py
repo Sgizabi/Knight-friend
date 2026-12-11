@@ -150,7 +150,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "letterbox", "visitors")
+BRAIN_MODULES = ("llm", "games", "portraits", "letterbox", "visitors")
 
 
 def fresh_brain():
@@ -172,6 +172,7 @@ def fresh_brain():
 
 fresh_brain()
 import games  # noqa: E402
+import portraits  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
 
@@ -198,7 +199,7 @@ def checked(text, sender="a visitor"):
 # ------------------------------------------------------------------ visits (knock, gift, candle, question)
 
 VISITS_PER_DAY = 100          # all visits together; past this the gate is shut until tomorrow
-PER_VISIT = {"knock": 1, "gift": 2, "candle": 1, "question": 1, "answer": 3, "help": 99}   # (help: once per being, see help_section)   # per visitor, per visit (and one answer per question)
+PER_VISIT = {"knock": 1, "gift": 2, "candle": 1, "question": 1, "answer": 3, "help": 99, "portrait": 1}   # (help: once per being, see help_section)   # per visitor, per visit (and one answer per question)
 
 
 def secret(key):
@@ -234,7 +235,7 @@ def todays_visits():
     for run in runs:
         parsed = visitors.parse_title(run.get("display_title"))
         if parsed and run.get("conclusion") not in ("failure", "cancelled"):
-            found.append({"kind": parsed[0], "item": parsed[1],
+            found.append({"kind": parsed[0], "item": parsed[1], "who": parsed[2],
                           "time": run.get("created_at", "").replace("Z", "+00:00")})
     return found
 
@@ -255,10 +256,12 @@ def visit_counts(found):
             "updated": now.replace(microsecond=0).isoformat()}
 
 
-def send_visit(kind, item="-", token=None):
+def send_visit(kind, item="-", token=None, who=""):
     """Press the Visit workflow's button; its run checks the visit and records it.
-    (token: the gate key, handed in when this runs outside a page run, as a finished game does.)"""
-    body = json.dumps({"ref": META.get("branch", "main"), "inputs": {"kind": kind, "item": item}}).encode("utf-8")
+    (token: the gate key, handed in when this runs outside a page run, as a finished game does;
+    who: the visitor's fingerprint, see visitor_who.)"""
+    inputs = {"kind": kind, "item": item, **({"who": who} if who else {})}
+    body = json.dumps({"ref": META.get("branch", "main"), "inputs": inputs}).encode("utf-8")
     request = urllib.request.Request(
         f"https://api.github.com/repos/{META['repo']}/actions/workflows/visit.yml/dispatches",
         data=body, method="POST",
@@ -541,16 +544,54 @@ def name_ok(name):
         return None
 
 
+# Who a visitor is (brain/known.py): a long random secret kept in their cookie, which never leaves
+# this page; every visit carries only a keyed fingerprint of it (12 hex characters). The key is the
+# visitor_key secret, so a fingerprint copied from the public list of visits can't be turned back
+# into a secret, and the page only ever takes a secret, never a fingerprint. Nothing about the
+# person: just a random code. An old 6-character tag (before 2026-12; it was public in the visit
+# titles) is replaced quietly with a new secret on the next visit.
 VISITOR_COOKIE = "keep_visitor"
+SECRET_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
 
 
-def keep_visitor_tag(tag):
-    """Keep this visitor's anonymous tag in a cookie on the home page (a year), so a reload counts
-    as the same visitor. A random code only: nothing about the person. The same tiny same-page
-    script as react_in_keep."""
+def visitor_key():
+    """The fingerprint key: the visitor_key secret (set it in the app's secrets; changing it makes
+    everyone a stranger again). Until it's set, one derived from the gate key, which works the same
+    but changes if the gate key is ever replaced."""
+    import hashlib
+    key = secret("visitor_key")
+    if key:
+        return key.encode("utf-8")
+    gate = secret("github_token")
+    return hmac.new(gate.encode("utf-8"), b"keep-visitor-v1", hashlib.sha256).digest() if gate else b""
+
+
+def visitor_who(state):
+    """This visitor's fingerprint ('' if the page can't make one). Reads (or makes) their secret."""
+    import hashlib
+    import secrets as _secrets
+    if "visitor_secret" not in state:
+        kept = str((st.context.cookies or {}).get(VISITOR_COOKIE, ""))
+        if len(kept) == 32 and set(kept) <= SECRET_CHARS:
+            state.visitor_secret, state.secret_kept = kept, True
+        else:
+            state.visitor_secret, state.secret_kept = _secrets.token_urlsafe(24), False
+    key = visitor_key()
+    if not key:
+        return ""
+    return hmac.new(key, state.visitor_secret.encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+
+
+def remember_visitor(state):
+    """Keep the secret in a cookie on the home page (a year) once they've done something, so a
+    reload, or coming back next week, is the same visitor. The same tiny same-page script as
+    react_in_keep."""
+    if state.get("secret_kept") or "visitor_secret" not in state:
+        return
     st.iframe("<script>try{window.parent.document.cookie="
-              f"'{VISITOR_COOKIE}={tag}; max-age=31536000; path=/; SameSite=Lax'"
+              f"'{VISITOR_COOKIE}={state.visitor_secret}; max-age=31536000; path=/; SameSite=Lax; Secure'"
               "}catch(e){}</script>", height=1)
+    state.secret_kept = True
 
 
 def help_section(name, state, found, visit):
@@ -565,18 +606,14 @@ def help_section(name, state, found, visit):
             and dt.datetime.fromisoformat(a["start"]) - signs <= now < dt.datetime.fromisoformat(a["end"])]
     if not here:
         return
-    if "visitor_tag" not in state:     # the same visitor after a reload: the tag lives in a cookie
-        kept = str((st.context.cookies or {}).get(VISITOR_COOKIE, ""))
-        if len(kept) == 6 and all(ch in "abcdefghijklmnopqrstuvwxyz0123456789" for ch in kept):
-            state.visitor_tag, state.tag_kept = kept, True
-        else:
-            import secrets as _secrets
-            state.visitor_tag = "".join(_secrets.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(6))
+    me = visitor_who(state)            # the same visitor after a reload: the secret lives in a cookie
+    if not me:
+        return
     helped = state.setdefault("helped", [])
     events = [e for e in (found or []) if e["kind"] == "help"]
     for e in events:                   # what this visitor already helped with, before a reload too
         parsed = visitors.parse_help(e.get("item"))
-        if parsed and parsed[1] == state.visitor_tag and parsed[0] not in helped:
+        if parsed and parsed[1] == me and parsed[0] not in helped:
             helped.append(parsed[0])
     for a in here:
         meter = visitors.help_for(a, events)["count"]
@@ -616,13 +653,83 @@ def help_section(name, state, found, visit):
             if who and name_ok(who) is False:
                 st.warning("That name can't be used. Try another, or leave it blank.")
                 continue
-            item = f"{a['id']}:{state.visitor_tag}" + (f":{who}" if who else "")
+            item = f"{a['id']}:{me}" + (f":{who}" if who else "")
             if visit("help", item, f"You shout and clatter from beyond the walls. {name} hears of it "
                                    "within a minute or two."):
                 helped.append(a["id"])
-                if not state.get("tag_kept"):
-                    keep_visitor_tag(state.visitor_tag)
-                    state.tag_kept = True
+
+
+def gallery_cells(items, show_for=False):
+    cells = []
+    for item in reversed(items):
+        svg = read_text(f"docs/{item['file']}")
+        if not svg:
+            continue
+        data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        whom = ""
+        if show_for:
+            whom = f" · for {(item.get('portrait') or {}).get('name') or 'a visitor'}"
+        cells.append(f"<figure><img src='data:image/svg+xml;base64,{data}' alt='{escape(item['title'])}'>"
+                     f"<figcaption>{escape(item['title'])}{escape(whom)} · {escape(when(item['time']))}</figcaption></figure>")
+    return f"<div class='gal'>{''.join(cells)}</div>"
+
+
+def portrait_section(name, state, today, of_kind, visit):
+    """Ask for a portrait (brain/portraits.py): describe yourself from the lists, and it may draw you
+    at the easel when it next wakes, if it wants to. Your own portraits show here once drawn."""
+    me = visitor_who(state) if state.get("secret_kept") else ""
+    st.markdown("#### Ask for a portrait")
+    queue = read_json("world/portraits.json", {"waiting": [], "done": []})
+    mine = [g for g in gallery if me and (g.get("portrait") or {}).get("who") == me]
+    if mine:
+        st.caption(f"{name} drew you:")
+        st.markdown(gallery_cells(mine[-3:]), unsafe_allow_html=True)
+    smeared = [r for r in queue.get("done", []) if me and r.get("who") == me and r.get("outcome") != "drawn"]
+    if smeared and (not mine or smeared[-1].get("time_done", "") > mine[-1].get("time", "")):
+        st.caption(f"{name} tried to draw you, but it didn't come out. You can ask again.")
+    waiting = state.get("portrait_asked") or any(r.get("who") == me for r in queue.get("waiting", [])) or \
+        any(r["kind"] == "portrait" and me and r.get("who") == me for r in today)
+    if waiting:
+        st.caption(f"Your request is waiting by the easel. {name} may draw it when it next wakes and feels "
+                   "like drawing, or may not; it shows here and in the Gallery if it does.")
+        return
+    if of_kind("portrait") >= visitors.DAILY_CAPS["portrait"]:
+        st.caption(f"{name} has had plenty of portrait requests today. Come back tomorrow!")
+        return
+    if len(queue.get("waiting", [])) >= portraits.WAITING_MOST:
+        st.caption("The easel is crowded with requests just now. Come back in a day or two!")
+        return
+    st.caption(f"Describe yourself from the lists and {name} may draw you at the easel when it next wakes, "
+               "if it feels like it. It draws in its own style.")
+    c1, c2, c3 = st.columns(3)
+    picks = {"wear": c1.selectbox("Wearing", range(len(portraits.WEAR)), format_func=lambda i: portraits.WEAR[i], key="pt_wear"),
+             "head": c2.selectbox("Head", range(len(portraits.HEAD)), format_func=lambda i: portraits.HEAD[i], key="pt_head"),
+             "carry": c3.selectbox("Carrying", range(len(portraits.CARRY)), format_func=lambda i: portraits.CARRY[i], key="pt_carry")}
+    c4, c5, c6 = st.columns(3)
+    picks["with"] = c4.selectbox("With you", range(len(portraits.WITH)), format_func=lambda i: portraits.WITH[i], key="pt_with")
+    picks["main"] = c5.selectbox("Main colour", range(len(portraits.COLOURS)), format_func=lambda i: portraits.COLOURS[i][0], key="pt_main")
+    picks["second"] = c6.selectbox("Second colour", range(len(portraits.COLOURS)), index=7,
+                                   format_func=lambda i: portraits.COLOURS[i][0], key="pt_second")
+    swatch = "".join(f"<span style='display:inline-block;width:22px;height:22px;border-radius:4px;margin-right:6px;"
+                     f"vertical-align:middle;border:1px solid #0003;background:{portraits.COLOURS[picks[k]][1]}'></span>"
+                     for k in ("main", "second"))
+    st.markdown(f"<div style='margin:-4px 0 8px'>{swatch}</div>", unsafe_allow_html=True)
+    n1, n2 = st.columns([3, 2])
+    who = n1.text_input("A name to be remembered by (optional)", key="pt_name", max_chars=16,
+                        placeholder="letters only, not your real name",
+                        help=f"{name} may use it in the title, and the Gallery shows 'for' this name.")
+    n2.write("")
+    if n2.button("🖼️ Leave the request at the easel", key="pt_send", use_container_width=True):
+        who = (who or "").strip()
+        if who and not visitors.NAME.fullmatch(who):
+            st.warning("Names are letters only, 2 to 16 of them. Or leave it blank.")
+            return
+        if who and name_ok(who) is False:
+            st.warning("That name can't be used. Try another, or leave it blank.")
+            return
+        if visit("portrait", portraits.encode(picks, who or None),
+                 f"Left by the easel. {name} will find it when it next wakes."):
+            state.portrait_asked = True
 
 
 def helpers_roll(name):
@@ -681,8 +788,9 @@ def visit_tab():
             st.info(f"{escape(name)} has had plenty of those today. Come back tomorrow!")
             return
         with st.spinner("At the gate…"):
-            ok = send_visit(kind, item)
+            ok = send_visit(kind, item, who=visitor_who(state))
         if ok:
+            remember_visitor(state)
             made[kind] = made.get(kind, 0) + 1
             todays_visits.clear()
             st.success(thanks)
@@ -694,6 +802,7 @@ def visit_tab():
     help_section(name, state, found, visit)
     helpers_roll(name)
     ask_section(name, state, today, of_kind, visit)
+    portrait_section(name, state, today, of_kind, visit)
 
     st.markdown("#### Knock, or light a candle")
     left, right = st.columns(2)
@@ -753,18 +862,16 @@ with tabs[1]:
 
 # ------------------------------------------------------------------ gallery
 with tabs[3]:
-    if not gallery:
+    own = [g for g in gallery if not g.get("portrait")]
+    folk = [g for g in gallery if g.get("portrait")]
+    if not own and not folk:
         st.markdown("<p class='muted'>Nothing on the walls yet.</p>", unsafe_allow_html=True)
-    else:
-        cells = []
-        for item in reversed(gallery[-48:]):
-            svg = read_text(f"docs/{item['file']}")
-            if not svg:
-                continue
-            data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-            cells.append(f"<figure><img src='data:image/svg+xml;base64,{data}' alt='{escape(item['title'])}'>"
-                         f"<figcaption>{escape(item['title'])} · {escape(when(item['time']))}</figcaption></figure>")
-        st.markdown(f"<div class='gal'>{''.join(cells)}</div>", unsafe_allow_html=True)
+    if own:
+        st.markdown(gallery_cells(own[-48:]), unsafe_allow_html=True)
+    if folk:
+        st.markdown("#### Folk who came by")
+        st.caption("Visitors asked at the gate for their portrait, and these are the ones it drew.")
+        st.markdown(gallery_cells(folk[-24:], show_for=True), unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ workshop
 with tabs[4]:
@@ -1024,7 +1131,9 @@ with tabs[8]:
         else:
             reply = "<div class='muted' style='margin-top:8px'>It read this, but didn't write back.</div>"
         st.markdown(f"<div class='entry'><div class='when'>{escape(when(item['time']))} · {who}</div>"
-                    f"<pre>{escape(item.get('letter', ''))}</pre>{reply}</div>", unsafe_allow_html=True)
+                    + (f"<pre>{escape(item['letter'])}</pre>" if item.get("letter") else
+                       "<div class='muted' style='margin-top:6px'>This letter wasn't posted.</div>")
+                    + f"{reply}</div>", unsafe_allow_html=True)
     if META.get("repo"):
         st.caption(f"The keeper's own letters: [edit world/letters.md]"
                    f"(https://github.com/{META['repo']}/edit/{META.get('branch', 'main')}/world/letters.md)")
