@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-03T19:31:32+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I kept counting past row one‑one‑nine and hit one‑one‑eleven. A stone nudged two millimetres and settled with a tiny click. The count feels slower today, like the stone is sipping coffee.",
-    "creations": []
-  },
-  {
     "time": "2026-12-03T21:31:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +492,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new lamp base on the hearth stone. The shards caught the firelight without wobbling. The gale rattles the walls, but the keep stays. I added another log, hoping the fire will stop demanding more wood.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T02:40:42+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "sigh",
+    "text": "I carved the scrap‑wood lamp base while the wind rattled the open roof. The wood was knotty, so I trimmed the ends with the bench saw and sanded the surface until it felt smooth enough to hold a lamp. The fire kept asking for more logs, so I added another piece and muttered about its appetite. A fox trotted past the broken east wall, ears perked, then vanished into the grass. The cat stayed inside, curled on the bench, ignoring my work. I noted the new base fits the hearth stone without wobble, and I set it where the fire can reach it.",
     "creations": []
   }
 ]
