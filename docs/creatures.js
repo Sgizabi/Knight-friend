@@ -16399,6 +16399,716 @@ BEASTS.annotator = {
   build(root) { return annotator(root, root.userData.appearance?.variant?.kind || 'book'); },
 };
 
+// ================================================================ THE BETWEEN (mockup: the keeper's draft, built 12-11)
+// A pale, very tall, lanky thing, six metres and more, that walks as if through deep water in still air: every limb lags,
+// floats, settles. Its joints bend the wrong way (the knees backward, then a second joint forward; the elbows forward,
+// and a second elbow). Its head is tiny, smooth and hangs low on a long neck; it has no mouth, and where eyes should be
+// there are two holes with a star in each. Out of the back of its head and all down its spine grow long tendrils that
+// drift upward like hair under water, and each tendril is a window: space inside, slow nebulae, small spiral galaxies
+// flowing along it toward the tips. Some of its tendrils are dead: clotted dark red, swollen, hanging. Acts: it comes out
+// of the gap between two of the barrow's stones (it is thin as paper, then it isn't); it looks at the keep (its head turns
+// over, upside down); a tendril dies (clots from the tip, and it tears it off and drops it on the grass, where it stays);
+// THE DOORWAY: one tendril loops into a ring, and through the ring, and through every tendril for a while, you see the
+// Owner's world: a giant lamp-lit room, a shelf, and on it, tiny, the keep. It leaves the way it came: edge-on, gone.
+// bwBetween is also the parent the Fallen Little Star's search brings (BEASTS.littlestar).
+const BW = { hip: 3.35, th: 1.55, sh: 1.45, pas: 1.05, torso: 1.95, shW: .44, neck: 1.05, up: 1.6, fore: 1.5, wr: .95, fing: [.24, .2, .17] };
+const BW_ROOK = [-7.4, 1.0], BW_GAP = [-21.45, -1.45];   // where Rooken stands in the courtyard; the gap between two of the barrow's stones
+const BW_PATROL = [[-20.6, .9], [-22.4, 5.4], [-17.8, 8.3], [-11.5, 9.0], [-5.5, 9.4]];   // west of the keep and along the road
+const BW_OVER = [-9.6, 6.55], BW_STAR_WELL = [-8.2, 1.56], BW_STAR_DOOR = [-5.75, 1.0];   // where it leans over the low south wall; where the little one curls
+const BW_GLSL = RP_GLSL + `
+uniform vec3 uSkin; uniform sampler2D uRoom; uniform vec2 uRes; uniform float uDim;
+// a few small spiral galaxies, in cells: q along and around the surface (metres times a scale)
+float bwGal(vec2 q) {
+  vec2 c = floor(q); if (rpH(vec3(c, 1.7)) > .3) return 0.;
+  vec3 r = rpH3(vec3(c, 4.2)); vec2 f = fract(q) - .5 - (r.xy - .5) * .3;
+  float a = r.z * 6.283, ca = cos(a), sa = sin(a); f = mat2(ca, -sa, sa, ca) * f; f.y /= .35 + .5 * r.x;   // (tilted: an ellipse)
+  float d = length(f) * 7., th = atan(f.y, f.x), arms = .5 + .5 * cos(2. * th - 3. * log(d + .08) - uTime * .06);
+  return (exp(-d * 1.3) * (.3 + .7 * arms * arms) + exp(-d * 6.) * 1.2) * smoothstep(3.4, 1.2, d);
+}
+// the Owner's room, as seen through it (drawn each frame while the doorway is open; screen-space, so every part of it
+// that is a window looks into the same room from the same place)
+vec3 bwRoom() { vec3 c = texture2D(uRoom, gl_FragCoord.xy / uRes).rgb * 1.15; c = c / (1. + c); return pow(c, vec3(.4545)); }
+`;
+const bwU = () => ({ uTime: { value: 0 }, uCut: { value: 0 }, uHW: { value: 0 }, uBaseY: { value: 0 },
+  uNebA: { value: V(.05, .04, .2) }, uNebB: { value: V(.02, .05, .12) }, uSeam: { value: V(.55, .7, 1) },
+  uSkin: { value: new T.Color('#c4c9d1') }, uRoom: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uDim: { value: .5 } });
+// its tendrils, all in one mesh (world positions written each frame): aK = (dead, doorway, radius)
+const bwTendrilMat = U => new T.ShaderMaterial({ uniforms: U, fog: false,
+  vertexShader: 'attribute vec3 aK; varying vec3 vWP, vK; varying vec2 vUv; void main() { vWP = position; vK = aK; vUv = uv; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }',
+  fragmentShader: BW_GLSL + `varying vec3 vWP, vK; varying vec2 vUv;
+  void main() {
+    vec3 vd = normalize(vWP - cameraPosition), n = normalize(cross(dFdx(vWP), dFdy(vWP))); if (dot(n, vd) > 0.) n = -n;
+    float fr = 1. - abs(dot(n, vd)), rim = fr * fr * fr, lit = max(0., dot(n, normalize(vec3(-.35, .85, .4))));
+    vec3 sp = rpSpace(vWP * 1.6, vd) * 1.3;
+    sp += mix(vec3(.95, .9, 1.), normalize(uNebA + .01) * 1.4, .35) * bwGal(vec2(vUv.x * 1.6 - uTime * .12 * (1. - vK.x), vUv.y * 6.283 * vK.z * 1.6)) * 1.4;
+    sp += mix(vec3(.6, .72, 1.), uSeam, .5) * rim * .65;   // (a cold edge, so it reads against the night)
+    float skin = 1. - smoothstep(0., .35, vUv.x + .14 * (rpN(vWP * 9.) - .5));   // its skin at the root, going over into space, raggedly
+    vec3 col = mix(sp, uSkin * (.3 + .7 * lit) * uDim, skin);
+    if (vK.x > 0.) { vec3 cl = mix(vec3(.13, .012, .016), vec3(.4, .035, .045), rpN(vWP * 6.)) * (.3 + .7 * lit) * uDim + vec3(.35, .05, .05) * rim * .25;   // dead: clotted, no stars
+      cl += pow(max(0., dot(reflect(vd, n), normalize(vec3(-.35, .85, .4)))), 20.) * .3 * uDim; col = mix(col, cl, vK.x); }
+    if (vK.y > 0.) col = mix(col, bwRoom() + vec3(1., .78, .5) * rim * .45, vK.y);
+    gl_FragColor = vec4(col, 1.);
+  }` });
+// many tubes in one mesh: chains of NP points, NS sides
+function bwTubes(parent, U, max, NP, NS = 7) {
+  const nv = max * NP * (NS + 1), pos = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), k = new Float32Array(nv * 3), idx = [];
+  for (let c = 0; c < max; c++) for (let i = 0; i < NP - 1; i++) for (let j = 0; j < NS; j++) { const a = (c * NP + i) * (NS + 1) + j, b = a + NS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); geo.setAttribute('aK', new T.BufferAttribute(k, 3)); geo.setIndex(idx);
+  const mesh = new T.Mesh(geo, bwTendrilMat(U)); mesh.frustumCulled = false; parent.add(mesh);
+  const tn = V(0, 0, 0), nr = V(0, 0, 0), bn = V(0, 0, 0), q = V(0, 0, 0);
+  let used = 0;
+  return { mesh, begin() { used = 0; },
+    // P: points; r(i): radius at point i; kk(i, out3): dead, doorway
+    add(P, r, kk) { if (used >= max) return; const c = used++, kv = [0, 0]; let along = 0;
+      nr.set(0, 0, 0);
+      for (let i = 0; i < NP; i++) {
+        if (i) along += P[i].distanceTo(P[i - 1]);
+        tn.subVectors(P[Math.min(NP - 1, i + 1)], P[Math.max(0, i - 1)]).normalize();
+        if (i === 0 || nr.lengthSq() < .5) { nr.set(0, 1, 0).cross(tn); if (nr.lengthSq() < 1e-4) nr.set(1, 0, 0); }   // (then carried along the tube, so it does not twist)
+        nr.addScaledVector(tn, -nr.dot(tn)).normalize(); bn.crossVectors(tn, nr);
+        const R = r(i); kk(i, kv);
+        for (let j = 0; j <= NS; j++) { const a = j / NS * 6.2832, o = ((c * NP + i) * (NS + 1) + j);
+          q.copy(P[i]).addScaledVector(nr, Math.cos(a) * R).addScaledVector(bn, Math.sin(a) * R);
+          pos[o * 3] = q.x; pos[o * 3 + 1] = q.y; pos[o * 3 + 2] = q.z; uv[o * 2] = along; uv[o * 2 + 1] = j / NS; k[o * 3] = kv[0]; k[o * 3 + 1] = kv[1]; k[o * 3 + 2] = R; } } },
+    end() { geo.setDrawRange(0, used * (NP - 1) * NS * 6); geo.attributes.position.needsUpdate = geo.attributes.uv.needsUpdate = geo.attributes.aK.needsUpdate = true; } };
+}
+// a tendril, simulated: a chain of points with a pinned root, buoyant (it floats up) and dragged (as if under water),
+// pushed about by a slow current; held off the ground, the walls and Rooken by env
+function bwChain(n, len, o = {}) {
+  const P = Array.from({ length: n }, () => V(0, 0, 0)), Q = Array.from({ length: n }, () => V(0, 0, 0));
+  return { n, P, Q, len, rr: o.rr ?? .07, buoy: o.buoy ?? 1.4, drag: o.drag ?? .965, cur: o.cur ?? .8, ph: o.ph ?? 0, dead: new Float32Array(n), portal: new Float32Array(n),
+    bump: o.bump ?? 0, wave: o.wave ?? 0, pinned: true, root: V(0, 0, 0), dir: V(0, 1, 0), tgt: [], stiff: o.stiff ?? .35, tag: o.tag || '', at: o.at, len0: len, lie: 0 };
+}
+let BW_C = null, BW_D = null;   // (scratch vectors: made on first use, once three.js is here)
+function bwSim(c, dt, t, env) {
+  BW_C ??= V(0, 0, 0); BW_D ??= V(0, 0, 0);
+  const n = c.n, rest = c.len / (n - 1), dmp = Math.pow(c.drag, dt * 60);
+  for (let i = c.pinned ? 1 : 0; i < n; i++) { const p = c.P[i], q = c.Q[i], u = i / (n - 1);
+    BW_D.subVectors(p, q).multiplyScalar(dmp); q.copy(p);
+    BW_C.set(Math.sin(t * .31 + p.y * .45 + c.ph) + .5 * Math.sin(t * .53 + p.z * .7 + c.ph * 2), .35 * Math.sin(t * .4 + p.x * .5 + c.ph), Math.cos(t * .27 + p.y * .4 + c.ph * 1.3) + .5 * Math.sin(t * .61 + p.x * .6 + c.ph));
+    const b = c.buoy + (-6 - c.buoy) * c.dead[i];   // (dead parts are heavy and hang)
+    p.add(BW_D).addScaledVector(BW_C, c.cur * (1 - c.dead[i] * .85) * (.4 + .6 * u) * dt * dt); p.y += b * dt * dt;
+    if (c.fan) p.addScaledVector(c.fan, (1 - c.dead[i]) * u * dt * dt);
+    if (c.wave && i > 1) { const w = Math.sin(u * 7.5 - t * 1.15 + c.ph) * c.wave * u * (1 - c.dead[i]); BW_D.subVectors(c.P[Math.min(n - 1, i + 1)], c.P[i - 1]).normalize(); BW_C.set(BW_D.z, 0, -BW_D.x).normalize(); p.addScaledVector(BW_C, w * dt * dt); p.y += Math.cos(u * 6 - t * .9 + c.ph) * c.wave * .35 * u * dt * dt; } }   // (a slow wave runs up it, as in water)   // (and spreads, like a crown of hair in water)
+  for (let it = 0; it < 8; it++) {
+    if (c.pinned) { c.P[0].copy(c.root); c.P[1].copy(c.root).addScaledVector(c.dir, rest); }
+    for (let i = 0; i < n - 1; i++) { const a = c.P[i], b = c.P[i + 1]; BW_D.subVectors(b, a); const d = BW_D.length() || 1e-6, e = (d - rest) / d;
+      if (c.pinned && i < 2) b.addScaledVector(BW_D, -e); else { a.addScaledVector(BW_D, e * .5); b.addScaledVector(BW_D, -e * .5); } }
+    for (let i = 0; i < n - 2; i++) { const a = c.P[i], b = c.P[i + 2]; BW_D.subVectors(b, a); const d = BW_D.length() || 1e-6, want = rest * 1.45;   // (it bends, but never folds sharply)
+      if (d < want) { const e = (d - want) / d * c.stiff * (1 - c.dead[i] * .5); if (c.pinned && i < 2) b.addScaledVector(BW_D, -e); else { a.addScaledVector(BW_D, e * .5); b.addScaledVector(BW_D, -e * .5); } } }
+    for (const [i, p, k] of c.tgt) c.P[i].lerp(p, k);
+    if (env) for (let i = c.pinned ? 2 : 0; i < n; i++) env(c.P[i], c.Q[i], c.rr * (1 - .9 * i / (n - 1)), c, i);
+  }
+}
+const bwTwoBone = (a, c, l1, l2, pole, out) => { const d = (BW_D ??= V(0, 0, 0)).subVectors(c, a), L = d.length() || 1e-6, dir = d.divideScalar(L).clone(), Lc = Math.min(Math.max(L, Math.abs(l1 - l2) + 1e-3), l1 + l2 - 1e-3);
+  const x = (l1 * l1 - l2 * l2 + Lc * Lc) / (2 * Lc), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), pd = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
+  out.copy(a).addScaledVector(dir, x).addScaledVector(pd, h); return L <= l1 + l2; };
+// a damped spring for a vector (slow ones: under water)
+const bwSpring = (v, w = 1.2, z = .85) => ({ x: v.clone(), v: V(0, 0, 0), w, z,
+  to(t, dt) { this.v.addScaledVector(t.clone().sub(this.x).multiplyScalar(this.w * this.w).addScaledVector(this.v, -2 * this.z * this.w), dt); this.x.addScaledVector(this.v, dt); return this.x; } });
+const bwS1 = (x, w = 1, z = .9) => ({ x, v: 0, w, z, to(t, dt) { this.v += (this.w * this.w * (t - this.x) - 2 * this.z * this.w * this.v) * dt; this.x += this.v * dt; return this.x; } });
+
+// THE OWNER'S ROOM (what the doorway shows): a giant room at night, lamp-lit; a long shelf against papered wall; on the
+// shelf, among a guttering candle, a jar of buttons, a spool with its needle and a row of books, a small round diorama:
+// grass, a road, a lake, a few trees and the keep, tiny, with a speck of firelight in its courtyard.
+let bwRoomMade = null;
+function bwRoomScene() {
+  if (bwRoomMade) return bwRoomMade;
+  const sc = new T.Scene(); sc.background = new T.Color('#120d0a');
+  const M = (c, r = .8, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, flatShading: true, ...o });
+  const add = (geo, m, p, r = [0, 0, 0], s = [1, 1, 1]) => { const x = new T.Mesh(geo, m); x.position.set(...p); x.rotation.set(...r); x.scale.set(...s); sc.add(x); return x; };
+  const paper = canvasTex(256, 256, (c, w) => { c.fillStyle = '#3e3229'; c.fillRect(0, 0, w, w);
+    for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(120,96,70,.5)'; c.fillRect(i * w / 4 + 6, 0, 10, w); c.fillStyle = 'rgba(40,30,24,.35)'; c.fillRect(i * w / 4 + 40, 0, 3, w); }
+    for (let i = 0; i < 16; i++) { c.fillStyle = 'rgba(150,120,80,.35)'; const x = (i % 4) * w / 4 + 28, y = Math.floor(i / 4) * w / 4 + 30; c.beginPath(); c.ellipse(x, y, 6, 11, .4, 0, 6.3); c.fill(); c.beginPath(); c.ellipse(x + 8, y + 9, 5, 9, -.5, 0, 6.3); c.fill(); }
+    c.fillStyle = 'rgba(30,22,16,.25)'; for (let i = 0; i < 40; i++) c.fillRect(nz(i) * w, nz(i + 9) * w, 2 + nz(i + 3) * 30, 1 + nz(i + 5) * 3); });
+  paper.wrapS = paper.wrapT = T.RepeatWrapping; paper.repeat.set(6, 4);
+  add(new T.PlaneGeometry(60, 40), M('#ffffff', 1, { map: paper }), [0, 6, -1.4]);
+  const wood = M('#6e4a2c', .75), woodD = M('#4a3020', .8), iron = M('#2a2626', .5, { metalness: .6 });
+  add(new T.BoxGeometry(18, .2, 2.4), wood, [0, -.1, -.2]); add(new T.BoxGeometry(18, .06, .08), woodD, [0, -.03, 1.0]);   // the shelf, its worn front lip
+  for (const x of [-4.5, 4.5]) { add(new T.BoxGeometry(.12, 1.6, .12), iron, [x, -1, -1.3]); add(new T.BoxGeometry(.12, .12, 2.2), iron, [x, -.27, -.3]); add(new T.BoxGeometry(.1, 1.9, .1), iron, [x, -.95, -.6], [.82, 0, 0]); }
+  // the diorama: a round base, chipped paint on its edge, the land on top
+  add(new T.CylinderGeometry(.62, .66, .14, 28), M('#3c2a1c', .7), [0, .07, 0]); add(new T.CylinderGeometry(.61, .61, .02, 28), M('#3d5a2c', 1), [0, .15, 0]);
+  add(new T.CylinderGeometry(.14, .14, .005, 16), M('#2f4a5e', .3), [.32, .162, .22]);   // the lake
+  add(new T.BoxGeometry(1.0, .004, .05), M('#6b5a40', 1), [0, .162, .16], [0, -.08, 0]);   // the road
+  const stone = M('#8a8378', .9), stoneD = M('#5d5850', .9);
+  add(new T.BoxGeometry(.2, .15, .15), stone, [.04, .235, -.08]); add(new T.BoxGeometry(.075, .3, .075), stoneD, [.12, .31, -.13]); add(new T.ConeGeometry(.07, .06, 4), M('#4a3a30', .9), [.04, .34, -.08], [0, .785, 0], [1.1, 1, .8]);   // the keep, its roof and tower
+  for (const [x, z, w, d] of [[-.2, -.08, .003, .15], [-.08, -.004, .24, .009], [-.08, -.156, .24, .009]]) add(new T.BoxGeometry(w + .006, .027, d + .006), stone, [x, .173, z]);   // the courtyard's low walls
+  const fire = add(new T.SphereGeometry(.009, 6, 4), new T.MeshBasicMaterial({ color: '#ffb050' }), [-.02, .168, -.08]);
+  const fl = new T.PointLight('#ff9a40', .35, .5, 2); fl.position.set(-.02, .2, -.08); sc.add(fl);
+  for (let i = 0; i < 14; i++) { const a = nz(i) * 6.28, r = .35 + nz(i + 5) * .22; add(new T.ConeGeometry(.025, .09, 5), M('#2c4426', 1), [Math.cos(a) * r - .15, .2, Math.sin(a) * r * .8 - .1]); }
+  // the things beside it, each far bigger than the keep
+  add(new T.CylinderGeometry(.26, .3, .8, 14), M('#e6dcc4', .6), [1.05, .4, -.45]); add(new T.SphereGeometry(.31, 10, 6, 0, 6.3, 0, 1.2), M('#e6dcc4', .6), [1.05, .55, -.45], [0, 0, 0], [1, .5, 1]);   // the candle, melted down
+  const flame = add(new T.SphereGeometry(.05, 8, 6), new T.MeshBasicMaterial({ color: '#ffd38a' }), [1.05, .93, -.45], [0, 0, 0], [1, 2.2, 1]);
+  const lamp = new T.PointLight('#ffb064', 2.4, 9, 2); lamp.position.set(1.05, 1.1, -.3); sc.add(lamp);
+  const jar = add(new T.CylinderGeometry(.42, .42, 1.1, 18, 1, true), M('#9fb4b0', .1, { transparent: true, opacity: .25, side: T.DoubleSide }), [-1.15, .55, -.6]);
+  add(new T.CylinderGeometry(.44, .44, .12, 18), M('#6a6058', .5, { metalness: .5 }), [-1.15, 1.16, -.6]);
+  for (let i = 0; i < 40; i++) add(new T.CylinderGeometry(.06, .06, .02, 8), M(['#b8402e', '#d6c8a8', '#2f6070', '#c9a24a'][i % 4], .6), [-1.15 + (nz(i) - .5) * .6, .03 + nz(i + 40) * .35, -.6 + (nz(i + 80) - .5) * .6], [nz(i + 3) * 3, 0, nz(i + 7) * 3]);   // buttons
+  add(new T.CylinderGeometry(.22, .22, .5, 14), M('#7a2f2a', .9), [-3.0, .25, .15]); add(new T.CylinderGeometry(.3, .3, .06, 14), wood, [-3.0, .03, .15]); add(new T.CylinderGeometry(.3, .3, .06, 14), wood, [-3.0, .53, .15]);   // a spool
+  add(new T.CylinderGeometry(.012, .012, 1.4, 6), M('#b8b8c0', .3, { metalness: .9 }), [-2.6, .06, .55], [0, 0, 1.45]);   // its needle
+  for (let i = 0; i < 6; i++) add(new T.BoxGeometry(.32, 1.6 + nz(i) * .6, 1.2), M(['#4b2a22', '#2c3a2a', '#5a4a32', '#30283a'][i % 4], .8), [3.6 + i * .34, .85 + nz(i) * .3, -.6], [0, 0, i === 5 ? -.28 : 0]);
+  sc.add(new T.HemisphereLight('#3a2e26', '#0b0806', .28)); const moonW = new T.DirectionalLight('#8090b8', .25); moonW.position.set(-6, 5, 4); sc.add(moonW);   // (and a little cold light, from a window you can't see)
+  const glowM = new T.SpriteMaterial({ map: puff(), color: '#ffb766', transparent: true, opacity: .5, depthWrite: false, blending: T.AdditiveBlending });
+  const g1 = new T.Sprite(glowM); g1.position.copy(flame.position); g1.scale.setScalar(1.6); sc.add(g1);
+  const cam = new T.PerspectiveCamera(50, 1, .01, 200);
+  // where you seem to stand, looking in: a little above the shelf, in front of the diorama
+  const look = V(0, .22, -.05), at = V(.32, .5, 1.2);
+  bwRoomMade = { sc, cam, look, at, rt: null };
+  return bwRoomMade;
+}
+
+function bwBetween(root, o = {}) {
+  const U = bwU(), PI = Math.PI, Y1 = V(0, 1, 0), UP = V(0, 1, 0);
+  const gyM = (x, z) => A.meshGround?.(x, z) ?? A.ground(x, z);
+  const skin = new T.MeshStandardMaterial({ color: '#b4bcc8', roughness: .45, metalness: .05, emissive: '#1a2030', emissiveIntensity: .6, flatShading: true });
+  const knuck = new T.MeshStandardMaterial({ color: '#a4a8b0', roughness: .45, metalness: .05, emissive: '#1b1d23', emissiveIntensity: .5, flatShading: true });
+  const socket = new T.MeshBasicMaterial({ color: '#020306' });
+  const flat = new T.Group(); flat.matrixAutoUpdate = false; root.add(flat);   // (it can go thin as paper: this squashes it along one line)
+  const SEG = new T.CylinderGeometry(.78, 1, 1, 6).translate(0, .5, 0), KN = new T.IcosahedronGeometry(1, 0);
+  const mk = (geo, m) => { const x = new T.Mesh(geo, m); x.castShadow = true; x.frustumCulled = false; flat.add(x); return x; };
+  const tv = V(0, 0, 0);
+  const seg = (x, a, b, r) => { tv.subVectors(b, a); const L = tv.length() || 1e-6; x.position.copy(a); x.quaternion.setFromUnitVectors(Y1, tv.divideScalar(L)); x.scale.set(r, L, r); };
+  const kn = (x, p, r) => { x.position.copy(p); x.scale.setScalar(r); };
+  // the body's parts (posed each frame)
+  const TP = [[.08, 0], [.13, .05], [.14, .12], [.095, .28], [.07, .4], [.085, .52], [.16, .68], [.2, .82], [.17, .93], [.08, 1]];   // (starved: a sunken middle)
+  const torso = mk(new T.LatheGeometry(TP.map(([r, y]) => new T.Vector2(r, y)), 9), skin);
+  const pelvis = mk(KN, knuck);
+  // down the front of its chest, a long slit, and through it the same space as its tendrils: there is nothing inside it
+  const slitM = new T.ShaderMaterial({ uniforms: U, fog: false, vertexShader: 'varying vec3 vWP; varying vec2 vP; void main() { vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: BW_GLSL + 'varying vec3 vWP; varying vec2 vP; void main() { vec3 vd = normalize(vWP - cameraPosition); float e = length(vP); vec3 c = rpSpace(vWP * 2., vd) * 1.6 + uNebA * .6 + bwGal(vWP.xy * 3. + vWP.z) * 1.2; c = mix(c, bwRoom(), uCut); c += mix(vec3(.7, .8, 1.), uSeam, .5) * smoothstep(.75, 1., e) * .5; gl_FragColor = vec4(c, 1.); }' });
+  const slit = mk(new T.CircleGeometry(1, 24), slitM); slit.castShadow = false;
+  const spineK = Array.from({ length: 8 }, () => mk(KN, knuck)), clav = [mk(SEG, skin), mk(SEG, skin)];
+  const neckS = [mk(SEG, skin), mk(SEG, skin), mk(SEG, skin)], neckK = [mk(KN, knuck), mk(KN, knuck)];
+  const headG = new T.SphereGeometry(1, 12, 9); { const p = headG.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), y = p.getY(i); p.setY(i, y - .25 * Math.max(0, z) ** 2 + (y < 0 ? .1 * z : 0)); } headG.computeVertexNormals(); }   // (long, the front dipping like a snout without a mouth)
+  const head = mk(headG, skin);
+  const eyes = [-1, 1].map(s => { const so = mk(new T.SphereGeometry(.016, 8, 6), socket); so.castShadow = false;
+    const st = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#eef3ff', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); flat.add(st); return { so, st, s }; });
+  const EYE = [[-.042, .03, .215], [.038, .046, .22]];   // (a little uneven)
+  const LEG = [-1, 1].map(s => ({ s, segs: [mk(SEG, skin), mk(SEG, skin), mk(SEG, skin)], kn: [mk(KN, knuck), mk(KN, knuck), mk(KN, knuck)], toes: [0, 1, 2].map(() => [mk(SEG, skin), mk(SEG, skin)]),
+    plant: V(0, 0, 0), swing: null, last: -9, lift: 0 }));
+  const ARM = [-1, 1].map(s => ({ s, segs: [mk(SEG, skin), mk(SEG, skin), mk(SEG, skin)], kn: [mk(KN, knuck), mk(KN, knuck), mk(KN, knuck)], fing: [0, 1, 2, 3].map(() => [mk(SEG, skin), mk(SEG, skin), mk(SEG, skin)]),
+    W: null, reached: true, curl: bwS1(.35, 1.4), grip: 0 }));
+  // its tendrils: where each grows from (h: on the head, in its own frame; n: on the neck, how far up; s: on the back), how
+  // long, how thick, and which are dead
+  const TD = [
+    { h: [-.06, .1, -.12], len: 4.2, rr: .07 }, { h: [.06, .11, -.1], len: 3.8, rr: .068 }, { h: [0, .12, -.2], len: 4.6, rr: .078, tag: 'door' },
+    { h: [-.09, .04, -.22], len: 3.0, rr: .066, dead: 1 }, { h: [.085, .05, -.22], len: 3.6, rr: .062 },
+    { n: .35, len: 3.0, rr: .065 }, { n: .6, len: 2.6, rr: .06, dead: 1 }, { n: .82, len: 2.4, rr: .058 },
+    { s: [-.14, -.1], len: 3.3, rr: .075 }, { s: [.15, -.08], len: 3.1, rr: .075 }, { s: [-.34, -.05], len: 2.9, rr: .07, tag: 'clot' }, { s: [.33, -.07], len: 2.7, rr: .068 },
+    { s: [0, -.5], len: 2.2, rr: .07, dead: 1 }, { s: [.05, -.82], len: 2.8, rr: .066 },
+  ];
+  const NP = 30, tub = bwTubes(flat, U, TD.length + 4, NP);
+  const TL = TD.map((d, i) => { const c = bwChain(NP, d.len, { rr: d.rr, ph: i * 1.7, tag: d.tag, wave: d.dead ? 0 : 2.6 + nz(i + 3) * 1.6, buoy: d.dead ? -5 : .55 + nz(i) * .45, cur: d.dead ? .25 : 1.6, stiff: d.dead ? .6 : .2, bump: d.dead ? 1 : 0 }); c.at = d; if (d.dead) c.dead.fill(1); return c; });
+  const corpses = [];
+  const stump = mk(new T.ConeGeometry(1, 1, 7).translate(0, .5, 0), new T.MeshStandardMaterial({ color: '#4a0c0e', roughness: .35, flatShading: true, emissive: '#120203' })); stump.visible = false;
+  // drops (its blood, when a tendril is torn): dark red, they fall
+  const ND = 160, dp = new Float32Array(ND * 3), DR = Array.from({ length: ND }, () => ({ on: false, p: V(0, 0, 0), v: V(0, 0, 0), age: 0 }));
+  const dgeo = new T.BufferGeometry(); dgeo.setAttribute('position', new T.BufferAttribute(dp, 3));
+  const drops = new T.Points(dgeo, new T.PointsMaterial({ color: '#5a0a0c', size: .045 })); drops.frustumCulled = false; root.add(drops);
+  const drip = (p, v) => { const d = DR.find(x => !x.on); if (!d) return; d.on = true; d.age = 0; d.p.copy(p); d.v.copy(v); };
+  // the seam it comes and goes by: a thin line of cold light
+  const seam = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#cfe0ff', transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+  seam.frustumCulled = false; root.add(seam);
+  // the doorway: a disc inside the ring its tendril makes
+  const discM = new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, fog: false, transparent: true,
+    vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: BW_GLSL + 'varying vec2 vP; void main() { float r = length(vP); vec3 c = bwRoom() + vec3(1., .8, .55) * smoothstep(.8, 1., r) * .5; gl_FragColor = vec4(c, smoothstep(1., .94, r)); }' });
+  const disc = new T.Mesh(new T.CircleGeometry(1, 40), discM); disc.visible = false; disc.frustumCulled = false; root.add(disc);
+  // ---------------------------------------------------------------- state
+  const st = { mode: o.start || 'walk', m0: 0, rt: 0, x: 0, z: 0, yaw: 0, wp: 2, wdir: 1, stopUntil: 0, nextStop: 8, speed: 0, look: null, lookNext: 2, lookAt: V(0, 0, 0),
+    flat: 1, flatAx: V(1, 0, 0), queue: null, portal: 0, roll: bwS1(0, .75, 1), bend: bwS1(.32, .7), crouch: bwS1(0, .7), neckF: bwS1(0, .6), visible: true, carry: null, search: null, onDone: null };
+  [st.x, st.z] = o.at || BW_PATROL[2]; st.yaw = o.yaw ?? Math.atan2(BW_PATROL[3][0] - BW_PATROL[2][0], BW_PATROL[3][1] - BW_PATROL[2][1]);
+  const lookS = bwSpring(V(st.x, 2, st.z + 5), .7, 1), armS = { [-1]: null, [1]: null };
+  const F = V(0, 0, 0), RT = V(0, 0, 0), Pv = V(0, 0, 0), Sd = V(0, 0, 0), Ch = V(0, 0, 0), Bk = V(0, 0, 0), Nb = V(0, 0, 0), Hc = V(0, 0, 0), hx = V(0, 0, 0), hy = V(0, 0, 0), hz = V(0, 0, 0);
+  const SH = { [-1]: V(0, 0, 0), [1]: V(0, 0, 0) }, nk = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)];
+  const go = m => { st.mode = m; st.m0 = st.rt; st.ph = 0; };
+  const frame = () => { F.set(Math.sin(st.yaw), 0, Math.cos(st.yaw)); RT.set(Math.cos(st.yaw), 0, -Math.sin(st.yaw)); };
+  frame();
+  for (const L of LEG) L.plant.set(st.x + RT.x * L.s * .42, 0, st.z + RT.z * L.s * .42), L.plant.y = gyM(L.plant.x, L.plant.z);
+  // the ground, walls and well under a point (its tendrils lie on them): the land, or anything standing on it
+  const hMemo = new Map();
+  const heightAt = (x, z) => { const k = Math.round(x * 10) * 10007 + Math.round(z * 10); let h = hMemo.get(k);
+    if (h === undefined) { const g = gyM(x, z); h = Math.max(g, (x > -18.5 && x < -3 && z > -5.5 && z < 5.5) ? (surfaceY(x, z, g + 3.2, 3.4) ?? -99) : -99); hMemo.set(k, h); } return h; };
+  // what its tendrils keep off: the ground, Rooken (they part round him: never touching), the little one (unless it is the one that finds it)
+  const avoid = [];
+  const env = (p, q, r, c) => {
+    const h = (st.search ? heightAt(p.x, p.z) : gyM(p.x, p.z)) + r + .01;
+    if (p.y < h) { p.y = h; q.x += (p.x - q.x) * .5; q.z += (p.z - q.z) * .5; }   // (friction: it lies where it is laid)
+    for (const a of avoid) { if (a.skip === c) continue; const dx = p.x - a.x, dz = p.z - a.z, d = Math.hypot(dx, dz), R = a.r + r;
+      if (d < R && p.y < a.top) { if (d < 1e-4) { p.x += R; continue; } p.x = a.x + dx / d * R; p.z = a.z + dz / d * R; } }
+  };
+  // ---------------------------------------------------------------- triggers
+  const start = name => {
+    if (st.mode === 'gone' && name !== 'arrive' && name !== 'search') { st.queue = name; name = 'arrive'; }
+    if (name === 'arrive') { [st.x, st.z] = BW_GAP; st.yaw = Math.atan2(1, .35); frame(); st.visible = true; resetPose(); go('arrive'); return; }
+    if (name === 'search') { st.search = o.searchPlan?.(); if (!st.search) return; if (st.mode !== 'gone') { go('fade'); st.after = 'search'; return; } beginSearch(); return; }
+    if (!['walk'].includes(st.mode)) { st.queue = name; return; }
+    if (name === 'look') go('look');
+    if (name === 'clot') { st.clot = TL.find(c => c.tag === 'clot' && c.pinned && c.len > 2); st.tearAt = null; st.awayAt = null; if (st.clot) go('clot'); }
+    if (name === 'doorway') go('door');
+    if (name === 'leave') go('leave');
+  };
+  const resetPose = () => { for (const L of LEG) { L.plant.set(st.x + RT.x * L.s * .42, 0, st.z + RT.z * L.s * .42); L.plant.y = gyM(L.plant.x, L.plant.z); L.swing = null; }
+    st.flat = .015; armS[-1] = armS[1] = null; for (const c of TL) c.fresh = true;   // (its arms start where it now is, not where it was)
+    lookS.x.set(st.x + F.x * 6, 2.5, st.z + F.z * 6); };
+  const beginSearch = () => { const S = st.search; [st.x, st.z] = S.from; st.yaw = Math.atan2(BW_OVER[0] - S.from[0], BW_OVER[1] - S.from[1]); frame(); st.visible = true; resetPose(); go('arrive'); st.after = 'toWall'; };
+  // ---------------------------------------------------------------- walking: each foot steps when it is left too far behind
+  const moveTo = (x, z, dt, speed = .5) => { const dx = x - st.x, dz = z - st.z, d = Math.hypot(dx, dz); if (d < .15) { st.speed = 0; return true; }
+    let e = Math.atan2(dx, dz) - st.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); st.yaw += Math.sign(e) * Math.min(Math.abs(e), .3 * dt);
+    st.speed += ((Math.abs(e) < .6 ? Math.min(speed, d * .5) : 0) - st.speed) * Math.min(1, dt * .8);
+    st.x += Math.sin(st.yaw) * st.speed * dt; st.z += Math.cos(st.yaw) * st.speed * dt; return false; };
+  const turnTo = (yaw, dt, rate = .3) => { let e = Math.atan2(Math.sin(yaw - st.yaw), Math.cos(yaw - st.yaw)); st.yaw += Math.sign(e) * Math.min(Math.abs(e), rate * dt); st.speed *= Math.max(0, 1 - dt); st.x += Math.sin(st.yaw) * st.speed * dt; st.z += Math.cos(st.yaw) * st.speed * dt; return Math.abs(e); };
+  const SWING = 1.7;
+  const feet = (dt, wide = .42) => {
+    for (const L of LEG) {
+      const home = V(st.x + RT.x * L.s * wide + F.x * st.speed * 1.5, 0, st.z + RT.z * L.s * wide + F.z * st.speed * 1.5);
+      const other = LEG.find(x => x !== L);
+      if (L.swing) { const k = Math.min(1, (st.rt - L.swing.t0) / SWING), e = k * k * (3 - 2 * k);
+        L.plant.lerpVectors(L.swing.from, L.swing.to, e); L.plant.y = gyM(L.plant.x, L.plant.z); L.lift = Math.sin(Math.PI * Math.min(1, k * 1.05)) * .62;
+        L.swing.to.copy(home).setY(0);   // (it lands where it should be by then: the target moves with it)
+        if (k >= 1) { L.swing = null; L.last = st.rt; L.lift = 0; } }
+      else { L.lift = 0; const far = Math.hypot(L.plant.x - home.x, L.plant.z - home.z);
+        if (!other.swing && st.rt - other.last > .25 && far > (st.speed > .05 ? .45 : .2) && (far > .9 || LEG.every(x => x === L || st.rt - L.last >= st.rt - x.last)))
+          L.swing = { t0: st.rt, from: L.plant.clone(), to: home.clone() }; }
+    }
+  };
+  // ---------------------------------------------------------------- pose: the body from where it stands and what it is doing
+  const pose = (dt, P) => {
+    const rt = st.rt; frame();
+    const bend = st.bend.to(P.bend, dt), crouch = st.crouch.to(P.crouch, dt);
+    const swing = LEG.reduce((a, L) => a + L.lift, 0);
+    const g = (gyM(LEG[0].plant.x, LEG[0].plant.z) + gyM(LEG[1].plant.x, LEG[1].plant.z)) / 2;
+    Pv.set(st.x, g + BW.hip - crouch + swing * .14 + Math.sin(rt * .5) * .035, st.z).addScaledVector(F, -Math.sin(bend) * .45);   // (the hips go back as it bends)
+    Sd.copy(UP).multiplyScalar(Math.cos(bend)).addScaledVector(F, Math.sin(bend)).addScaledVector(RT, Math.sin(rt * .23) * .04).normalize();
+    Bk.copy(UP).multiplyScalar(Math.sin(bend)).addScaledVector(F, -Math.cos(bend)).normalize();
+    Ch.copy(Pv).addScaledVector(Sd, BW.torso);
+    torso.position.copy(Pv); torso.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(RT, Sd, V(0, 0, 0).crossVectors(RT, Sd))); torso.scale.set(1, BW.torso, .72);
+    pelvis.position.copy(Pv).addScaledVector(Sd, .03); pelvis.quaternion.copy(torso.quaternion); pelvis.scale.set(.25, .12, .14);
+    { const fz = V(0, 0, 0).crossVectors(RT, Sd); slit.position.copy(Pv).addScaledVector(Sd, BW.torso * .64).addScaledVector(fz, .135 * .72 + .004); slit.quaternion.copy(torso.quaternion); slit.scale.set(.028 + .006 * Math.sin(rt * .7), BW.torso * .17, 1); }
+    for (let i = 0; i < 8; i++) kn(spineK[i], tv.copy(Pv).addScaledVector(Sd, BW.torso * (.12 + i * .11)).addScaledVector(Bk, .15 + .06 * Math.sin(i / 7 * PI)), .045 + .012 * (i % 2));
+    for (const s of [-1, 1]) { SH[s].copy(Ch).addScaledVector(Sd, -.12).addScaledVector(RT, s * BW.shW).addScaledVector(Bk, .04); seg(clav[s < 0 ? 0 : 1], tv.copy(Ch).addScaledVector(Sd, -.06), SH[s], .05); }
+    // the neck: from the top of its back, bowed forward and down; it reaches toward what it looks at
+    Nb.copy(Ch).addScaledVector(Sd, .03).addScaledVector(Bk, -.04);
+    const look = lookS.to(P.look, dt), toL = look.clone().sub(Nb).normalize();
+    const rest = F.clone().multiplyScalar(.62).addScaledVector(UP, -.55 - .35 * Math.sin(bend)).addScaledVector(Sd, .25).normalize();
+    const nd = rest.clone().lerp(toL, st.neckF.to(P.reach ?? .35, dt)).normalize();
+    Hc.copy(Nb).addScaledVector(nd, BW.neck);
+    const c1 = Nb.clone().addScaledVector(Sd, BW.neck * .55);
+    for (let i = 0; i < 4; i++) { const u = i / 3, iu = 1 - u; nk[i].copy(Nb).multiplyScalar(iu * iu).addScaledVector(c1, 2 * iu * u).addScaledVector(Hc, u * u); }
+    for (let i = 0; i < 3; i++) seg(neckS[i], nk[i], nk[i + 1], .075 - i * .012); kn(neckK[0], nk[1], .07); kn(neckK[1], nk[2], .06);
+    // the head: long, small; it points where it looks, and can turn right over
+    hz.copy(look).sub(Hc).normalize(); if (hz.dot(nd) < .15) hz.lerp(nd, .6).normalize();   // (it never looks back over itself)
+    hx.crossVectors(UP, hz).normalize(); hy.crossVectors(hz, hx);
+    const roll = st.roll.to(P.roll ?? 0, dt), cr = Math.cos(roll), sr = Math.sin(roll), hx2 = hx.clone().multiplyScalar(cr).addScaledVector(hy, sr), hy2 = hy.clone().multiplyScalar(cr).addScaledVector(hx, -sr);
+    hx.copy(hx2); hy.copy(hy2);
+    const hq = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(hx, hy, hz)), hcen = Hc.clone().addScaledVector(hz, .17);
+    head.position.copy(hcen); head.quaternion.copy(hq); head.scale.set(.085, .15, .28);
+    const flare = P.eyes ?? 0;
+    eyes.forEach((e, i) => { const p = hcen.clone().addScaledVector(hx, EYE[i][0]).addScaledVector(hy, EYE[i][1]).addScaledVector(hz, EYE[i][2] - .02);
+      e.so.position.copy(p); e.so.quaternion.copy(hq); e.so.scale.set(1, 1.15, .7); e.st.position.copy(p).addScaledVector(hz, .03);
+      const tw = .85 + .15 * Math.sin(rt * (2.3 + i) + i * 3); e.st.scale.setScalar((.11 + .2 * flare) * tw);
+      e.st.material.color.setRGB(1, 1 - .22 * st.portal, 1 - .5 * st.portal).multiplyScalar(.7 + .6 * flare); });
+    // the legs: knee backward, a second joint forward, a raised heel, three long toes
+    for (const L of LEG) { const s = L.s, hip = Pv.clone().addScaledVector(RT, s * .24).addScaledVector(Sd, -.05);
+      const heel = L.plant.clone().addScaledVector(UP, .34 + L.lift).addScaledVector(F, -.1), k2 = heel.clone().addScaledVector(V(0, 0, 0).addScaledVector(UP, .9).addScaledVector(F, .42).addScaledVector(RT, s * .05).normalize(), BW.pas);
+      const k1 = V(0, 0, 0); L.reached = bwTwoBone(hip, k2, BW.th, BW.sh, F.clone().negate().addScaledVector(RT, s * .3), k1);
+      seg(L.segs[0], hip, k1, .1); seg(L.segs[1], k1, k2, .075); seg(L.segs[2], k2, heel, .055); kn(L.kn[0], k1, .085); kn(L.kn[1], k2, .07); kn(L.kn[2], heel, .05);
+      L.toes.forEach(([a, b], i) => { const sp = (i - 1) * .1, tip = L.plant.clone().addScaledVector(F, .36 - Math.abs(sp) * .4).addScaledVector(RT, s * sp * 1.6 + sp).addScaledVector(UP, .02 + L.lift * .6 - L.lift * .25),
+        mid = heel.clone().lerp(tip, .5).addScaledVector(UP, .08); if (L.lift) tip.addScaledVector(UP, -L.lift * .35).addScaledVector(F, -L.lift * .15);
+        seg(a, heel, mid, .028); seg(b, mid, tip, .02); }); }
+    // the arms: an elbow that bends forward, a second elbow, long hands
+    for (const Ar of ARM) { const s = Ar.s, S = SH[s], want = P.hand?.[s];
+      const hang = S.clone().addScaledVector(RT, s * (.22 + .05 * Math.sin(rt * .4 + s))).addScaledVector(F, .3 + .12 * Math.sin(rt * .33 + s * 2)).addScaledVector(UP, -3.25).addScaledVector(Sd, .25 * Math.sin(bend));
+      armS[s] ??= bwSpring(hang, .9, .9);
+      armS[s].w = want?.W ? 1.7 : .9; const W = armS[s].to(want?.W || hang, dt).clone();   // (it reaches for things a little quicker than it lets its arms drift)
+      const d3 = (want?.d3 || UP.clone().multiplyScalar(.85).addScaledVector(F, -.4).addScaledVector(RT, s * .15)).clone().normalize();
+      const e2 = W.clone().addScaledVector(d3, BW.wr), e1 = V(0, 0, 0);
+      Ar.reached = bwTwoBone(S, e2, BW.up, BW.fore, F.clone().addScaledVector(RT, s * .15).addScaledVector(UP, .2), e1);
+      seg(Ar.segs[0], S, e1, .085); seg(Ar.segs[1], e1, e2, .065); seg(Ar.segs[2], e2, W, .05); kn(Ar.kn[0], e1, .07); kn(Ar.kn[1], e2, .06); kn(Ar.kn[2], W, .045);
+      Ar.W = W;
+      const fd = (want?.fd || W.clone().sub(e2)).clone().normalize(), palm = (want?.palm || RT.clone().multiplyScalar(-s)).clone(), side = V(0, 0, 0).crossVectors(fd, palm).normalize();
+      palm.addScaledVector(fd, -palm.dot(fd)).normalize();
+      const curl = Ar.curl.to(want?.curl ?? (.3 + .08 * Math.sin(rt * .5 + s)), dt);
+      Ar.fing.forEach((sg, i) => { let p = W.clone().addScaledVector(side, (i - 1.5) * .035), d = fd.clone().addScaledVector(side, (i - 1.5) * .18).normalize();
+        for (let k = 0; k < 3; k++) { d.addScaledVector(palm, curl * (.55 + .25 * k)).normalize(); const q = p.clone().addScaledVector(d, BW.fing[k] * (i === 3 ? .8 : 1)); seg(sg[k], p, q, .022 - k * .004); p = q; } });
+    }
+  };
+  // where each tendril grows from, and which way, from the pose just made
+  const roots = () => { for (const c of TL) { const d = c.at; let p, dir;
+      if (d.h) { const [x, y, z] = d.h, hc = head.position; p = hc.clone().addScaledVector(hx, x * 1.0).addScaledVector(hy, y).addScaledVector(hz, z); dir = hx.clone().multiplyScalar(x * 4).addScaledVector(hy, 1).addScaledVector(hz, -1.4).normalize(); }
+      else if (d.n) { const i = Math.min(2, Math.floor(d.n * 3)), u = d.n * 3 - i; p = nk[i].clone().lerp(nk[i + 1], u); dir = Bk.clone().addScaledVector(UP, .8).normalize(); p.addScaledVector(dir, .05); }
+      else { p = Ch.clone().addScaledVector(Bk, .16).addScaledVector(RT, d.s[0]).addScaledVector(Sd, d.s[1]); dir = Bk.clone().multiplyScalar(.8).addScaledVector(Sd, .7).addScaledVector(RT, d.s[0] * 1.2).normalize(); }
+      if (c.held) { p = c.heldBy.W.clone(); dir = c.dir.clone(); }   // (torn out: its root is in its hand)
+      c.root.copy(p); c.dir.copy(dir);
+      c.fan ??= V(0, 0, 0); c.fan.copy(p).sub(Pv).addScaledVector(Sd, -c.fan.copy(p).sub(Pv).dot(Sd)).setY(0).normalize().multiplyScalar(.9).addScaledVector(Bk, .35);
+      if (c.fresh) { for (let i = 0; i < c.n; i++) { c.P[i].copy(p).addScaledVector(dir, c.len * i / (c.n - 1) * .25); c.Q[i].copy(c.P[i]); } c.fresh = false; } } };
+  // ---------------------------------------------------------------- the doorway's room: drawn into a target, seen through it
+  const R = o.renderer ? bwRoomScene() : null;
+  const roomDraw = () => { const rd = o.renderer; if (!rd || !R) return;
+    const size = rd.getDrawingBufferSize(new T.Vector2()); U.uRes.value.copy(size);
+    if (!R.rt || R.rt.width !== Math.ceil(size.x / 2)) { R.rt?.dispose(); R.rt = new T.WebGLRenderTarget(Math.ceil(size.x / 2), Math.ceil(size.y / 2)); }
+    U.uRoom.value = R.rt.texture;
+    const cam = A.camera, c = disc.visible ? disc.position : head.position, n = cam.position.clone().sub(c); n.y = 0; n.normalize();
+    // the disc's frame onto the room's: its centre is where you seem to stand in the room, looking at the diorama
+    const fromM = new T.Matrix4().makeBasis(V(0, 0, 0).crossVectors(UP, n).normalize(), UP, n).setPosition(c);
+    const rz = R.at.clone().sub(R.look).normalize(), rx = V(0, 0, 0).crossVectors(UP, rz).normalize(), ry = V(0, 0, 0).crossVectors(rz, rx);   // (tilted: looking level into it, you look down onto the shelf)
+    const toM = new T.Matrix4().makeBasis(rx, ry, rz).setPosition(R.at);
+    const local = fromM.invert().multiply(cam.matrixWorld), lp = V(0, 0, 0).setFromMatrixPosition(local).multiplyScalar(.32);   // (nearer than you are: the room is that much bigger than us)
+    local.setPosition(lp); const m = toM.multiply(local);
+    R.cam.matrixAutoUpdate = false; R.cam.matrix.copy(m); R.cam.matrixWorld.copy(m); R.cam.matrixWorldNeedsUpdate = false; R.cam.matrixWorldInverse.copy(m).invert();
+    R.cam.fov = cam.fov; R.cam.aspect = cam.aspect; R.cam.updateProjectionMatrix();
+    const was = rd.getRenderTarget(); rd.setRenderTarget(R.rt); rd.clear(); rd.render(R.sc, R.cam); rd.setRenderTarget(was); };
+  // ---------------------------------------------------------------- each frame
+  root.userData.trigger = start;
+  const api = { st, TL, corpses, LEG, ARM, head, eyes, disc, U, start, avoid, heightAt, get Hc() { return Hc; }, get Ch() { return Ch; }, get F() { return F; }, get RT() { return RT; } };
+  if (st.mode === 'gone') { st.visible = false; }
+  api.tick = (t, dt) => {
+    dt = Math.min(dt, .1); st.rt += dt; const rt = st.rt, mk2 = rt - st.m0; U.uTime.value = rt;
+    { const h = (rt + 30) / 45, i = Math.floor(h), k = smooth(0, 1, h - i), [a0, b0] = RP_PAL[i % 6], [a1, b1] = RP_PAL[(i + 1) % 6];   // its colours drift, like the reaper's
+      U.uNebA.value.set(...a0.map((v, j) => (v + (a1[j] - v) * k) * 1.25)); U.uNebB.value.set(...b0.map((v, j) => v + (b1[j] - v) * k)); }
+    U.uDim.value = .32 + .5 * smooth(19, 15, (A.hour ?? 22) % 24) * smooth(5, 9, (A.hour ?? 22) % 24);   // (its fake light on dead parts and skin: dimmer at night)
+    const P = { bend: .32, crouch: 0, look: V(0, 0, 0), reach: .3, roll: 0, eyes: 0, hand: null };
+    frame();
+    if (st.queue && st.mode === 'walk') { const q = st.queue; st.queue = null; start(q); }
+    // the default look: ahead and down, now and then at the keep or the sky
+    if (rt > st.lookNext) { const r = Math.random(); st.lookKind = r < .45 ? 'ahead' : r < .7 ? 'keep' : r < .85 ? 'sky' : 'ground'; st.lookNext = rt + 4 + Math.random() * 5; }
+    const def = { ahead: V(st.x + F.x * 8, 1.2, st.z + F.z * 8), keep: V(-10, 1.2, 0), sky: V(st.x + F.x * 5, 12, st.z + F.z * 5), ground: V(st.x + F.x * 2.5, 0, st.z + F.z * 2.5) }[st.lookKind || 'ahead'];
+    P.look.copy(def);
+    let wide = .42;
+    if (st.mode === 'walk') {
+      if (rt < st.stopUntil) turnTo(st.yaw, dt);
+      else if (rt > st.nextStop) { st.stopUntil = rt + 4 + Math.random() * 3; st.nextStop = st.stopUntil + 12 + Math.random() * 8; }
+      else { const [wx, wz] = BW_PATROL[st.wp]; if (moveTo(wx, wz, dt)) { st.wp += st.wdir; if (st.wp < 0 || st.wp >= BW_PATROL.length) { st.wdir *= -1; st.wp += 2 * st.wdir; } } }
+    }
+    if (st.mode === 'arrive' || st.mode === 'leave' || st.mode === 'fade') {
+      const cam = A.camera.position, ax = V(0, 0, 0).crossVectors(V(st.x - cam.x, 0, st.z - cam.z).normalize(), UP); st.flatAx.copy(ax);   // (thin as paper, edge-on to you)
+      if (st.mode === 'arrive') { st.flat = .015 + .985 * smooth(.4, 3.4, mk2); if (mk2 > .4 && mk2 < 3.6) moveTo(st.x + F.x, st.z + F.z, dt, .35);
+        if (mk2 > 3.8) { st.flat = 1; if (st.after === 'toWall') { st.after = null; go('toWall'); } else go('walk'); } }
+      else { st.flat = 1 - .985 * smooth(.6, 3.2, mk2); turnTo(st.yaw, dt); if (mk2 > 3.4) { st.visible = false; go('gone'); if (st.after === 'search') { st.after = null; beginSearch(); } } }
+      seam.visible = st.flat < .6; seam.material.opacity = (1 - smooth(.08, .6, st.flat)) * .9 * smooth(.008, .05, st.flat);
+      seam.position.set(st.x, gyM(st.x, st.z) + 3.4, st.z); seam.scale.set(.05, 7.4, 1); seam.lookAt(cam.x, seam.position.y, cam.z);
+    } else seam.visible = false;
+    if (st.mode === 'gone' && mk2 > 6 && o.comeBack) start('arrive');   // (the mockup: it comes back by itself)
+    if (st.mode === 'look') {   // it looks at the keep: the neck reaches toward it, the head turns over
+      const tgt = V(-10.5, 1.4, .5); turnTo(Math.atan2(tgt.x - st.x, tgt.z - st.z), dt);
+      P.look.copy(tgt); P.reach = .55 + .25 * smooth(1, 4, mk2) * (1 - smooth(10, 12.5, mk2)); P.roll = 2.7 * smooth(2, 6, mk2) * (1 - smooth(9.5, 13, mk2)); P.eyes = smooth(4, 6, mk2) * (1 - smooth(9, 11, mk2)); P.bend = .45;
+      if (mk2 > 14) go('walk');
+    }
+    if (st.mode === 'clot') { const c = st.clot, s = c.at.s[0] < 0 ? -1 : 1, Ar = ARM.find(a => a.s === s); turnTo(st.yaw, dt);
+      const front = 1 - smooth(0, 6, mk2); for (let i = 0; i < c.n; i++) c.dead[i] = smooth(front + .06, front - .06, i / (c.n - 1)) ;   // the red comes in from the tip to the root
+      c.bump = smooth(1, 6, mk2); c.cur = .75 * (1 - smooth(2, 6, mk2)) + .2;
+      if (mk2 > 2) P.look.copy(c.P[Math.floor(c.n * .45)]); P.reach = .3;
+      const T0 = st.tearAt ?? 99;   // (it tears only once its hand really has the root)
+      if (mk2 > 5.5 && mk2 < T0 + 2.2) { const k = smooth(5.5, 7.5, mk2), pull = smooth(T0, T0 + 1.6, mk2), from = c.root.clone().addScaledVector(UP, .1).addScaledVector(Bk, .12);
+        const away = (st.awayAt ??= null) || from.clone().addScaledVector(RT, s * 1.5).addScaledVector(UP, .3).addScaledVector(F, .4);
+        const W = c.held ? st.from0.clone().lerp(away, pull) : from; P.hand = { [s]: { W, d3: UP.clone().multiplyScalar(.6).addScaledVector(F, -.5).addScaledVector(RT, -s * .4), fd: c.dir.clone(), palm: RT.clone().multiplyScalar(-s), curl: st.tearAt ? .9 : .3 } };
+        if (!c.held && mk2 > 7 && Ar.W && Ar.W.distanceTo(c.root) < .12) { st.tearAt = mk2; c.held = true; c.heldBy = Ar; st.from0 = c.root.clone(); st.awayAt = away.clone();   // it pulls: the root comes out of it, torn
+          stump.visible = true; stump.position.copy(c.root); stump.quaternion.setFromUnitVectors(Y1, c.dir); stump.scale.set(c.rr * 1.1, .07, c.rr * 1.1); st.stumpOf = c; st.stumpAt = c.root.clone();
+          for (let i = 0; i < 26; i++) drip(c.root, V((Math.random() - .5) * .6, .3 + Math.random() * .6, (Math.random() - .5) * .6)); }
+        if (c.held && mk2 > T0 + 1.8 && !c.dropped) { c.dropped = true;   // it lets go: it falls, and stays where it falls
+          const dead = bwChain(c.n, c.len, { rr: c.rr, buoy: -9, drag: .93, cur: 0, stiff: .5, bump: 1 }); dead.at = c.at; dead.dead.fill(1); dead.pinned = false;
+          for (let i = 0; i < c.n; i++) { dead.P[i].copy(c.P[i]); dead.Q[i].copy(c.Q[i]); } dead.born = rt; corpses.push(dead); if (corpses.length > 3) corpses.shift();
+          c.len = .05; c.dead.fill(0); c.bump = 0; c.fresh = true; c.held = false; c.regrow = rt; c.cur = 1.6; }
+      }
+      if (st.stumpOf && mk2 > T0 + 1.8 && Math.random() < dt * 3) drip(st.stumpOf.root, V((Math.random() - .5) * .1, 0, (Math.random() - .5) * .1));
+      if (mk2 > T0 + 2.5 && mk2 < T0 + 5 && corpses.length) P.look.copy(corpses[corpses.length - 1].P[10]);   // a glance at it on the grass; then nothing
+      if (mk2 > T0 + 7.5 || mk2 > 25) { go('walk'); c.dropped = false; c.held = false; st.tearAt = null; st.awayAt = null; }
+    }
+    // a torn tendril grows back from its stump, slowly
+    for (const c of TL) if (c.regrow != null) { c.len = Math.min(c.len0, .05 + (rt - c.regrow) * .08); if (c.len >= c.len0) c.regrow = null; }
+    if (st.stumpOf && !st.stumpOf.held) { stump.visible = st.stumpOf.len < 1.2; stump.position.copy(st.stumpOf.root); stump.quaternion.setFromUnitVectors(Y1, st.stumpOf.dir); }
+    if (st.mode === 'door') { const c = TL.find(x => x.tag === 'door'), cam = A.camera.position;
+      turnTo(Math.atan2(cam.x - st.x, cam.z - st.z), dt, .35);
+      const toCam = cam.clone().sub(Hc); toCam.y = 0; toCam.normalize();
+      const Lc = Hc.clone().addScaledVector(toCam, 1.3).addScaledVector(V(-toCam.z, 0, toCam.x), .75).addScaledVector(UP, -.95), open = smooth(1.5, 4.5, mk2) * (1 - smooth(14, 16.5, mk2)), rad = .12 + .78 * open;
+      const zx = cam.clone().sub(Lc).normalize(), xx = V(0, 0, 0).crossVectors(UP, zx).normalize(), yx = V(0, 0, 0).crossVectors(zx, xx);
+      c.tgt.length = 0; const n0 = Math.floor(c.n * .4);
+      if (open > 0) for (let i = n0; i < c.n; i++) { const u = (i - n0) / (c.n - 1 - n0), a = -PI / 2 + u * PI * 2.15;
+        c.tgt.push([i, Lc.clone().addScaledVector(xx, Math.cos(a) * rad).addScaledVector(yx, Math.sin(a) * rad), .55 * open]); }
+      c.len = c.len0 + 1.6 * open;
+      disc.visible = open > .25; disc.position.copy(Lc); disc.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xx, yx, zx)); disc.scale.setScalar(Math.max(.01, rad * .92) * smooth(.25, .6, open));
+      st.portal = smooth(4, 7, mk2) * (1 - smooth(12, 15, mk2));
+      P.look.copy(Lc); P.reach = .4; P.eyes = .25 * open;
+      const s = 1; P.hand = { [s]: { W: Lc.clone().addScaledVector(xx, rad * 1.05).addScaledVector(UP, -.15), d3: UP.clone().addScaledVector(F, -.6), fd: xx.clone().negate().addScaledVector(UP, .3), palm: zx.clone().negate(), curl: .25 } };
+      if (mk2 > 17) { c.tgt.length = 0; c.len = c.len0; disc.visible = false; st.portal = 0; go('walk'); }
+    }
+    // THE SEARCH (the Little Star's): it comes to the low south wall, leans over, and its tendrils pour into the courtyard
+    const S = st.search;
+    if (st.mode === 'toWall') { P.look.set(-8, .3, 2); P.reach = .45; P.eyes = .3;
+      if (moveTo(BW_OVER[0], BW_OVER[1], dt, .7)) { if (turnTo(PI, dt, .5) < .03) { go('lean'); S.t0 = rt; } } }
+    if (st.mode === 'lean' || st.mode === 'lift' || st.mode === 'rise') {
+      const lean = st.mode === 'rise' ? 1 - smooth(0, 3, mk2) : 1;
+      P.bend = .32 + .78 * lean; P.crouch = .5 * lean; wide = .55; turnTo(PI, dt);
+      P.reach = .25; P.eyes = .35; P.look.copy(S.lookAt || V(-8.4, .2, 1.6));
+      const wallY = s => (surfaceY(st.x + RT.x * s * 1.05, 4.3, 2.2, 2.2) ?? .9);
+      const grip = s => ({ W: V(st.x + RT.x * s * 1.05, wallY(s) + .045, 4.52), d3: UP.clone().multiplyScalar(.75).addScaledVector(F, -.3).addScaledVector(RT, s * .3), fd: V(0, -.25, -1), palm: V(0, -1, 0), curl: .75 });
+      if (st.mode !== 'rise') P.hand = { [-1]: grip(-1), [1]: grip(1) };
+      if (st.mode === 'lift' || st.mode === 'rise') P.hand = { [-1]: st.mode === 'rise' && lean < .5 ? null : grip(-1), [1]: { W: (S.carry ?? S.lift0).clone().addScaledVector(UP, -.32).addScaledVector(F, -.06), d3: UP.clone().addScaledVector(F, -.5), fd: F.clone().addScaledVector(UP, .6), palm: UP.clone().addScaledVector(F, -.4), curl: .7 } };
+    }
+    if (st.mode === 'lean') searchTick(dt, mk2, P);
+    else if (st.mode === 'lift') liftTick(dt, mk2, P);
+    else if (st.mode === 'rise') { liftTick(dt, 99, P); P.look.copy(S.carry); if (mk2 > 3.5) { go('away'); } }   // (one step a frame: each starts its own clock)
+    if (st.mode === 'away') { liftTick(dt, 99, P); P.look.copy(S.carry); P.reach = .55; P.hand = { [1]: { W: S.carry.clone().addScaledVector(UP, -.3), d3: UP.clone().addScaledVector(F, -.5), fd: F.clone().addScaledVector(UP, .6), palm: UP.clone().addScaledVector(F, -.4), curl: .7 } };
+      if (moveTo(S.away[0], S.away[1], dt, .5)) { go('leave'); st.after = null; S.done?.(); } }
+    if (st.mode === 'leave' && S && S.child) { liftTick(dt, 99, P); }
+    // ---- pose it, and its tendrils
+    feet(dt, wide);
+    if (st.visible) pose(dt, P);
+    flat.visible = st.visible;
+    if (st.visible) roots();
+    st.portal = st.mode === 'door' ? st.portal : Math.max(0, st.portal - dt * .3); U.uCut.value = st.portal;   // (the slit in its chest looks into the room too)
+    tub.begin();
+    if (st.visible) for (const c of TL) {
+      bwSim(c, dt, rt, env);
+      tub.add(c.P, i => { const u = i / (c.n - 1), b = c.bump * Math.max(0, Math.sin(u * c.len * 4.7 + c.ph)) ** 3; return c.rr * Math.pow(1 - .9 * u, .85) * (1 + .75 * b * c.dead[i]) * Math.min(1, c.len / .6) ; },
+        (i, k) => { k[0] = c.dead[i]; const u = i / (c.n - 1); k[1] = smooth(0, .25, st.portal * 1.25 - u * .25) * (1 - c.dead[i]); });
+    }
+    for (const c of corpses) { bwSim(c, dt, rt, env); if (rt - c.born > 3.6 && rt - c.born < 3.9) for (let i = 8; i < 16; i++) c.P[i].y += .006;   // (one twitch, after it lands)
+      tub.add(c.P, i => { const u = i / (c.n - 1), b = Math.max(0, Math.sin(u * c.len * 4.7 + c.at.h?.[0] * 9 || 0)) ** 3; return c.rr * Math.pow(1 - .9 * u, .85) * (1 + .75 * b) * (i === 0 ? .7 : 1); }, (i, k) => { k[0] = 1; k[1] = 0; }); }
+    tub.end();
+    tub.mesh.visible = true;
+    for (const d of DR) { if (!d.on) continue; d.age += dt; d.v.y -= 9.8 * dt; d.p.addScaledVector(d.v, dt); const g = gyM(d.p.x, d.p.z) + .01; if (d.p.y < g) { d.p.y = g; d.v.set(0, 0, 0); } if (d.age > 9) d.on = false; }
+    DR.forEach((d, i) => { dp[i * 3] = d.p.x; dp[i * 3 + 1] = d.on ? d.p.y : -99; dp[i * 3 + 2] = d.p.z; }); dgeo.attributes.position.needsUpdate = true;
+    // thin as paper (or not): one squash along the line across your view, about where it stands
+    { const s = st.flat, a = st.flatAx, cx = st.x, cz = st.z, k = 1 - s, m = flat.matrix;
+      m.set(1 - k * a.x * a.x, -k * a.x * a.y, -k * a.x * a.z, 0, -k * a.y * a.x, 1 - k * a.y * a.y, -k * a.y * a.z, 0, -k * a.z * a.x, -k * a.z * a.y, 1 - k * a.z * a.z, 0, 0, 0, 0, 1);
+      const c0 = V(cx, 0, cz), tc = c0.clone().sub(c0.clone().applyMatrix4(m)); m.setPosition(tc); flat.matrixWorldNeedsUpdate = true; }
+    if (st.portal > .01 || disc.visible) roomDraw();
+    st.dbg = { mode: st.mode, t: +mk2.toFixed(1), reachArms: ARM.map(a => a.reached), reachLegs: LEG.map(l => l.reached), x: +st.x.toFixed(2), z: +st.z.toFixed(2) };
+  };
+  // ---- the search, step by step (st.search: { child, at(): where the little one is, route(i), from, away, ... })
+  const searchTick = (dt, mk2, P) => { const S = st.search, live = TL.filter((c, i) => !c.at.dead && c.pinned && (c.tag === 'door' || [0, 4, 5, 9, 11].includes(i)));   // (only some of them go in: the rest stay drifting above it)
+    if (!S.routes) { S.routes = live.map((c, i) => S.route(i, live.length)); S.finder = live.find(c => c.tag === 'door') || live[0]; S.found = null; S.tStart = st.rt;
+      live.forEach((c, i) => { c.sr = { k: 0, d: 0, route: S.routes[i], tip: c.P[c.n - 1].clone(), seg: 0 }; }); }
+    for (const c of live) { const R = c.sr; if (!R) continue;
+      const pour = smooth(.5, 3, mk2), speed = .85;
+      c.buoy = 1.0 - 3.0 * pour; c.cur = .55; c.stiff = .25;   // (heavy enough to pour down and lie, light enough to float in loose curves)
+      if (!R.done) { const to = R.route[R.seg]; if (to) { const dx = to.x - R.tip.x, dy = to.y - R.tip.y, dz = to.z - R.tip.z, d = Math.hypot(dx, dy, dz), step = speed * dt * pour;
+          if (d <= step) { R.tip.copy(to); R.seg++; if (R.seg >= R.route.length) R.done = true; } else { R.tip.x += dx / d * step; R.tip.y += dy / d * step; R.tip.z += dz / d * step; if (R.seg > 0) R.d += step; } } }   // (only the way in over the wall counts as reach)
+      const feel = R.tip.clone(); feel.y += .1 + .22 * Math.max(0, Math.sin(st.rt * 1.3 + c.ph)) ** 4 + .04 * Math.sin(st.rt * 3 + c.ph);   // the tip lifts, now and then, to feel the air
+      c.len = Math.max(c.len0, Math.min(14, c.root.distanceTo(R.route[0]) * 1.1 + R.d + .9));
+      c.tgt = [[c.n - 1, feel, .35 * pour], [c.n - 2, feel.clone().addScaledVector(UP, .02), .12 * pour]];
+    }
+    // the one that finds it: when its tip is at the little one, it winds round it
+    const f = S.finder, ch = S.at();
+    if (!S.found && f.sr.done && f.sr.tip.distanceTo(ch.center) < .5) { S.found = st.rt; S.onFound?.(); }
+    if (S.found) { const k = smooth(0, 2.4, st.rt - S.found); coil(f, ch.center, k * .8); P.look.copy(ch.center); P.eyes = .8;
+      if (st.rt - S.found > 4.5) { go('lift'); S.lift0 = ch.center.clone(); } }
+    P.look.copy(S.found ? ch.center : (S.lookAt = averageTip(live)));
+  };
+  const averageTip = live => { const a = V(0, 0, 0); for (const c of live) a.add(c.sr ? c.sr.tip : c.P[c.n - 1]); return a.divideScalar(live.length || 1).setY(.3); };
+  // the finder's end winds round the little one: a loose spiral, never tight
+  const coil = (c, cen, k) => { const N = 13, R0 = .2; c.tgt = c.tgt.filter(([i]) => i < c.n - N);
+    for (let j = 0; j < N; j++) { const i = c.n - N + j, u = j / (N - 1), a = u * PI * 2 * 2.1 + st.rt * .05;
+      c.tgt.push([i, cen.clone().add(V(Math.cos(a) * (R0 + .03 * Math.sin(u * 9)), -.15 + .34 * u, Math.sin(a) * (R0 + .03 * Math.sin(u * 9)))), .55 * k]); } };
+  const liftTick = (dt, mk2, P) => { const S = st.search, live = TL.filter(c => !c.at.dead && c.pinned), f = S.finder;
+    // where it is carried: from where it was found, up over the wall, to in front of its chest
+    const chest = Ch.clone().addScaledVector(F, .62).addScaledVector(UP, -.55), k = smooth(.5, 5, mk2), e = k * k * (3 - 2 * k);
+    const a = S.lift0, mid = a.clone().lerp(chest, .5); mid.y = Math.max(a.y, chest.y) + 1.2;
+    const p = a.clone().multiplyScalar((1 - e) ** 2).addScaledVector(mid, 2 * (1 - e) * e).addScaledVector(chest, e * e); S.carry = p; S.child?.carry(p, k);
+    coil(f, p, .8); f.buoy = -1; f.len = Math.max(f.len0 + .8, f.root.distanceTo(p) * 1.25 + .6);
+    for (const c of live) if (c !== f) { c.tgt = []; const back = smooth(0, 6, mk2); c.buoy = 1.3 - 5.2 * (1 - back); c.cur = .3 + .45 * back; c.stiff = .35; c.len = Math.max(c.len0, c.len - dt * 1.6); if (back >= 1) c.sr = null; }
+    P.look.copy(p); P.eyes = .6;
+    if (st.mode === 'lift' && mk2 > 6.5) { go('rise'); }
+  };
+  return api;
+}
+BEASTS.between = {
+  name: 'The Between', hour: 22,
+  blurb: 'A pale, very tall thing, six metres and more, that walks as if under deep water. Its joints bend the wrong way; its head is tiny and hangs low, no mouth, a star in each eye. From its head and down its spine grow long tendrils that drift upward like hair in a current, and every tendril is a window onto space, galaxies flowing along it toward the tips. Some of them are dead: swollen, clotted dark red, hanging. Sometimes one of them opens into a door.',
+  triggers: [['arrive', 'comes out of the gap between two stones'], ['look', 'looks at the keep (its head turns over)'], ['clot', 'a tendril dies, and it tears it off'], ['doorway', 'THE DOORWAY: the Owner\'s world'], ['leave', 'goes back between']],
+  view: [[-7.2, 2.4, -2.6], [-16, 4.2, 6.5]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something very tall out on the road' },
+  build(root) { const B = bwBetween(root, { renderer: A.renderer, comeBack: true }); root.userData.bw = B; window.__bw = B; return (t, dt = 1 / 60) => B.tick(t, dt); },
+};
+
+// ================================================================ THE FALLEN LITTLE STAR (mockup: built 12-11 with the Between)
+// A small lost child of the Between, about ninety centimetres standing, made all of space: a window onto deep stars
+// shaped like a child, with a cold soft edge of light, a big head, limbs a little too long and thin, knees that bend
+// backward like its parent's, and a few short tendrils that float up from the back of its head. Two brighter stars
+// are its eyes. It is found curled up by the well, its face on its knees, crying without a sound: its shoulders heave,
+// and its tears are motes of light that rise instead of falling. It gives off a faint cold light of its own. If it is
+// sheltered (Rooken's choice: here only a trigger) it goes to the keep's doorway and curls there, and stops crying, and
+// the colours inside it slowly take the warmth of the fire. Acts: it lifts its head to look at him; it goes to shelter;
+// it calls (a thread of light goes up from it into the sky), and THE SEARCH: the Between comes looking. It leans over
+// the low south wall and its tendrils pour into the courtyard, feeling along the ground, round the well, round Rooken
+// (never touching him), until one finds the little one, winds round it loosely and lifts it out over the wall to its
+// chest. Then it straightens, carrying it, and goes away down the road, and back between. (The mockup then starts over.)
+const LS_L = n => n < 0 ? 'L' : 'R';
+const lsPose = (o) => { const p = {}; for (const [k, v] of Object.entries(o)) { if (k.endsWith('2')) { const b = k.slice(0, -1); p[b + 'L'] = V(-v[0], v[1], v[2]); p[b + 'R'] = V(v[0], v[1], v[2]); } else p[k] = V(...v); } return p; };
+const LS_POSES = () => ({
+  // curled up: sitting, knees to its chest, its face pressed down on its knees, arms round its shins, hands crossed in front
+  curl: lsPose({ pel: [0, .1, 0], chest: [0, .284, .154], neck: [0, .31, .17], head: [0, .385, .26], face: [0, -.62, .78],
+    hip2: [.07, .1, 0], knee2: [.08, .22, .16], ank2: [.07, .03, .07], toe2: [.07, .01, .15], sh2: [.1, .27, .14], elb2: [.18, .17, .24], wr2: [.04, .14, .2],
+    tipL: [.02, .13, .17], tipR: [-.02, .13, .17] }),
+  // still curled, but its head up and its back straighter: looking
+  look: lsPose({ pel: [0, .1, 0], chest: [0, .33, .07], neck: [0, .37, .08], head: [0, .47, .12], face: [0, -.05, 1],
+    hip2: [.07, .1, 0], knee2: [.08, .22, .16], ank2: [.07, .03, .07], toe2: [.07, .01, .15], sh2: [.1, .31, .06], elb2: [.17, .21, .2], wr2: [.05, .16, .2],
+    tipL: [.02, .15, .17], tipR: [-.02, .15, .17] }),
+  // standing: the knees bend backward, the arms held a little out
+  stand: lsPose({ pel: [0, .38, 0], chest: [0, .62, .03], neck: [0, .67, .04], head: [0, .79, .07], face: [0, -.12, 1],
+    hip2: [.07, .38, 0], knee2: [.075, .19, -.07], ank2: [.07, .05, .08], toe2: [.07, .01, .16], sh2: [.11, .6, .02], elb2: [.17, .46, .07], wr2: [.16, .31, .13], tip2: [.15, .24, .17] }),
+  // reaching up, to be lifted
+  reach: lsPose({ pel: [0, .38, 0], chest: [0, .62, 0], neck: [0, .67, 0], head: [0, .78, 0], face: [0, .78, .62],
+    hip2: [.07, .38, 0], knee2: [.075, .19, -.07], ank2: [.07, .05, .08], toe2: [.07, .01, .16], sh2: [.11, .6, 0], elb2: [.14, .74, .08], wr2: [.12, .89, .13], tip2: [.11, .96, .16] }),
+});
+const LS_BONES = [['pel', 'chest', .075, .09], ['chest', 'neck', .05, .045], ['hipL', 'kneeL', .04, .032], ['kneeL', 'ankL', .032, .022], ['ankL', 'toeL', .022, .014], ['hipR', 'kneeR', .04, .032], ['kneeR', 'ankR', .032, .022], ['ankR', 'toeR', .022, .014],
+  ['shL', 'elbL', .032, .026], ['elbL', 'wrL', .026, .02], ['wrL', 'tipL', .02, .01], ['shR', 'elbR', .032, .026], ['elbR', 'wrR', .026, .02], ['wrR', 'tipR', .02, .01], ['chest', 'shL', .045, .035], ['chest', 'shR', .045, .035]];
+function lsStar(root, o = {}) {
+  const U = bwU(); U.uGlow = { value: 1 }; U.uWarm = { value: 0 };
+  const PI = Math.PI, Y1 = V(0, 1, 0), gyM = (x, z) => A.meshGround?.(x, z) ?? A.ground(x, z);
+  const mat = new T.ShaderMaterial({ uniforms: U, fog: false,
+    vertexShader: 'varying vec3 vWP, vN; void main() { vec4 w = modelMatrix * vec4(position, 1.); vWP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: BW_GLSL + `uniform float uGlow, uWarm; varying vec3 vWP, vN;
+    void main() { vec3 vd = normalize(vWP - cameraPosition), n = normalize(vN); float fr = 1. - abs(dot(n, vd));
+      vec3 col = rpSpace(vWP * 3.2, vd) * 1.5 + uNebA * .9 + bwGal(vWP.xy * 4. + vWP.z * 2.5) * .7;
+      col += mix(mix(vec3(.7, .8, 1.), uSeam, .5), vec3(1., .72, .45), uWarm) * pow(fr, 2.2) * (.7 + .5 * uGlow);   // (its edge: cold, or warm once it is sheltered)
+      gl_FragColor = vec4(col, 1.); }` });
+  const g = G(root), body = G(g);
+  const SEG = new T.CylinderGeometry(.85, 1, 1, 10).translate(0, .5, 0), BALL = new T.SphereGeometry(1, 12, 8);
+  const mk = geo => { const x = new T.Mesh(geo, mat); x.frustumCulled = false; body.add(x); return x; };
+  const bones = LS_BONES.map(() => mk(SEG)), balls = ['kneeL', 'kneeR', 'elbL', 'elbR', 'ankL', 'ankR', 'pel', 'shL', 'shR', 'wrL', 'wrR'].map(k => [k, mk(BALL)]);
+  const head = mk(new T.SphereGeometry(1, 16, 12));
+  const eyes = [-1, 1].map(s => { const e = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#f2f6ff', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); body.add(e); return e; });
+  const tv = V(0, 0, 0), seg = (x, a, b, r0, r1) => { tv.subVectors(b, a); const L = tv.length() || 1e-6; x.position.copy(a); x.quaternion.setFromUnitVectors(Y1, tv.divideScalar(L)); x.scale.set(r0, L, r0); };
+  // its own little tendrils (in world space, so they lag when it moves)
+  const tub = bwTubes(root, U, 5, 10, 6), TT = [[-.05, .05, -.1, .14], [.05, .06, -.1, .12], [0, .08, -.11, .16], [-.075, -.01, -.1, .11], [.075, 0, -.1, .12]].map(([x, y, z, len], i) => { const c = bwChain(10, len, { rr: .012, ph: i * 2.1, buoy: .12, cur: .9, stiff: .25, wave: .8 }); c.at = [x, y, z]; c.fresh = true; return c; });
+  tub.mesh.material = new T.ShaderMaterial({ uniforms: U, fog: false, vertexShader: 'varying vec3 vWP; void main() { vWP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }',   // (its little tendrils glow as it does: soft, never dark spikes)
+    fragmentShader: BW_GLSL + `uniform float uGlow, uWarm; varying vec3 vWP; void main() { vec3 vd = normalize(vWP - cameraPosition), n = normalize(cross(dFdx(vWP), dFdy(vWP))); float fr = 1. - abs(dot(n, vd));
+      gl_FragColor = vec4(rpSpace(vWP * 3.2, vd) * 1.5 + uNebA * 1.2 + mix(mix(vec3(.7, .8, 1.), uSeam, .5), vec3(1., .72, .45), uWarm) * (.35 + .9 * fr * fr), 1.); }` });
+  // its tears (and its call): motes of light that rise
+  const NM = 220, mp = new Float32Array(NM * 3), mc = new Float32Array(NM * 3), MO = Array.from({ length: NM }, () => ({ on: false, p: V(0, 0, 0), v: V(0, 0, 0), age: 0, dur: 1 }));
+  const mgeo = new T.BufferGeometry(); mgeo.setAttribute('position', new T.BufferAttribute(mp, 3)); mgeo.setAttribute('color', new T.BufferAttribute(mc, 3));
+  const motes = new T.Points(mgeo, new T.PointsMaterial({ size: .03, map: puff(), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false })); motes.frustumCulled = false; root.add(motes);
+  const mote = (p, v, dur) => { const m = MO.find(x => !x.on); if (!m) return; m.on = true; m.age = 0; m.dur = dur; m.p.copy(p); m.v.copy(v); };
+  const light = new T.PointLight('#9fb8ff', .9, 3.2, 2); light.castShadow = false; root.add(light);
+  const POSES = LS_POSES(), cur = {}, from = {}; for (const k in POSES.curl) { cur[k] = POSES.curl[k].clone(); from[k] = cur[k].clone(); }
+  const st = { mode: 'curl', m0: 0, rt: 0, x: BW_STAR_WELL[0], z: BW_STAR_WELL[1], yaw: Math.PI - .35,   // (its back to the well, turned a little toward him)
+    pose: 'curl', p0: 0, pdur: 1,
+    cry: 1, warm: 0, look: null, sheltered: false, carryP: null, hide: 0, glow: 1 };
+  const setPose = (name, dur = .9) => { if (st.pose === name) return; for (const k in cur) from[k].copy(cur[k]); st.pose = name; st.p0 = st.rt; st.pdur = dur; };
+  const go = m => { st.mode = m; st.m0 = st.rt; };
+  const WALK = [[-8.0, 2.35], [-6.6, 2.25], [-6.15, 1.45], BW_STAR_DOOR];   // (round him, never into him)
+  const api = { st, U, get center() { const c = cur.pel.clone().lerp(cur.chest, .5).applyAxisAngle(Y1, st.yaw); return c.add(g.position); },
+    start(name) {
+      if (st.mode === 'held' || st.mode === 'gone') return;
+      if (name === 'look') { st.look = 'rooken'; st.lookUntil = st.rt + 7; if (st.mode === 'curl') setPose('look', 1.3); }
+      if (name === 'shelter' && !st.sheltered) { go('walk'); st.wi = 0; setPose('stand', 1.2); }
+      if (name === 'call') { go('call'); setPose('look', 1.2); }
+    },
+    found() { go('reach'); setPose('stand', .8); st.cry = 0; },
+    carry(p, k) { if (st.mode !== 'held') { go('held'); setPose('look', 1.4); } st.carryP = p.clone(); },
+    reset() { st.mode = 'curl'; st.m0 = st.rt; st.x = BW_STAR_WELL[0]; st.z = BW_STAR_WELL[1]; st.yaw = Math.PI - .35; st.sheltered = false; st.cry = 1; st.warm = 0; st.hide = 0; st.carryP = null; st.look = null;
+      for (const k in cur) { cur[k].copy(POSES.curl[k]); from[k].copy(cur[k]); } st.pose = 'curl'; for (const c of TT) c.fresh = true; g.visible = true; },
+    hide(k) { st.hide = k; },
+    mote,
+  };
+  api.tick = (t, dt, B) => {
+    dt = Math.min(dt, .1); st.rt += dt; const rt = st.rt, mk2 = rt - st.m0; U.uTime.value = rt;
+    // where it is, what it does
+    if (st.mode === 'walk') { const [wx, wz] = WALK[st.wi], dx = wx - st.x, dz = wz - st.z, d = Math.hypot(dx, dz);
+      if (mk2 > 1.2) { const want = Math.atan2(dx, dz); let e = Math.atan2(Math.sin(want - st.yaw), Math.cos(want - st.yaw)); st.yaw += Math.sign(e) * Math.min(Math.abs(e), 2 * dt);
+        const sp = .32 * Math.min(1, d * 2); st.x += Math.sin(st.yaw) * sp * dt; st.z += Math.cos(st.yaw) * sp * dt;
+        if (d < .06) { st.wi++; if (st.wi >= WALK.length) { go('turnIn'); } } } }
+    if (st.mode === 'turnIn') { let e = Math.atan2(Math.sin(PI / 2 - st.yaw), Math.cos(PI / 2 - st.yaw)); st.yaw += Math.sign(e) * Math.min(Math.abs(e), 1.5 * dt); if (Math.abs(e) < .02) { go('curl'); setPose('curl', 1.6); st.sheltered = true; } }
+    if (st.mode === 'call' && mk2 > 1.2 && mk2 < 4.5) { for (let i = 0; i < 3; i++) mote(api.center.add(V((Math.random() - .5) * .08, .3, (Math.random() - .5) * .08)), V((Math.random() - .5) * .05, 2.6 + Math.random(), (Math.random() - .5) * .05), 4); }
+    if (st.mode === 'call' && mk2 > 5.5) { go('curl'); setPose('curl', 1.5); }
+    if (st.mode === 'reach') {}
+    if (st.mode === 'held' && st.carryP) { const c = cur.pel.clone().lerp(cur.chest, .5).applyAxisAngle(Y1, st.yaw); st.x = st.carryP.x - c.x; st.z = st.carryP.z - c.z; st.y = st.carryP.y - c.y; }
+    // crying: it stops when it is sheltered, or found
+    st.cry += ((st.sheltered || st.mode === 'reach' || st.mode === 'held' || st.mode === 'call') ? -1 : 1) * dt * .25; st.cry = Math.max(0, Math.min(1, st.cry));
+    st.warm += ((st.sheltered ? 1 : 0) - st.warm) * dt * .06; U.uWarm.value = st.warm;
+    // the pose: eased from the last one, then breathing and sobbing on top
+    { const k = smooth(0, 1, (rt - st.p0) / st.pdur), P = POSES[st.pose]; for (const n in cur) cur[n].lerpVectors(from[n], P[n], k); }
+    const sob = st.cry * (Math.max(0, Math.sin(rt * 5.2)) ** 6 * (pulse(rt, 3.6, 1.8) > 0 ? 1 : .15)), br = Math.sin(rt * 1.6) * .004;
+    const J = {}; for (const n in cur) J[n] = cur[n].clone();
+    for (const n of ['chest', 'neck', 'head', 'shL', 'shR', 'elbL', 'elbR']) J[n].y += sob * (n.startsWith('sh') ? .016 : .011) + br;
+    J.head.y -= sob * .006;
+    if (st.mode === 'walk' && mk2 > 1.2) { const ph = rt * 4.2, hop = Math.abs(Math.sin(ph)) * .05;   // a floating toddle: each step a little hop that hangs
+      for (const n in J) if (n !== 'face') J[n].y += hop; for (const s of [-1, 1]) { const sw = Math.sin(ph + (s < 0 ? 0 : PI)) * .06; J['ank' + LS_L(s)].z += sw; J['toe' + LS_L(s)].z += sw; J['ank' + LS_L(s)].y += Math.max(0, sw) * .5; J['toe' + LS_L(s)].y += Math.max(0, sw) * .5; } }
+    // place it
+    const gY = st.mode === 'held' ? st.y : gyM(st.x, st.z);
+    g.position.set(st.x, gY, st.z); g.rotation.y = st.yaw; g.updateMatrixWorld(true);
+    LS_BONES.forEach(([a, b, r0], i) => seg(bones[i], J[a], J[b], r0));
+    for (const [k, m] of balls) { m.position.copy(J[k]); m.scale.setScalar(k === 'pel' ? .085 : k.startsWith('sh') ? .036 : k.startsWith('knee') ? .036 : .026); }
+    // the head: where it looks (its face points there, within reason)
+    let face = cur.face.clone().normalize();
+    const lookW = st.look === 'rooken' && rt < st.lookUntil ? V(BW_ROOK[0], 1.55, BW_ROOK[1]) : st.mode === 'call' ? V(st.x, 30, st.z + 3) : st.mode === 'held' && B ? B.Hc.clone() : null;
+    if (st.look === 'rooken' && rt >= st.lookUntil) { st.look = null; if (st.mode === 'curl') setPose('curl', 1.8); }   // (and back down, onto its knees)
+    st.lookK = (st.lookK ?? 0) + ((lookW ? 1 : 0) - (st.lookK ?? 0)) * Math.min(1, dt * 1.5);
+    if (lookW) st.lw = lookW; if (st.lw) { const loc = g.worldToLocal(st.lw.clone()).sub(J.head).normalize(); face.lerp(loc, st.lookK * (st.pose === 'curl' ? .55 : .85)).normalize();
+      if (st.pose === 'curl') { J.head.addScaledVector(V(0, 1, -.3), .06 * st.lookK); } }
+    const hz = face, hx = V(0, 0, 0).crossVectors(Y1, hz).normalize(), hy = V(0, 0, 0).crossVectors(hz, hx);
+    head.position.copy(J.head); head.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(hx, hy, hz)); head.scale.set(.11, .12, .13); head.updateMatrixWorld(true);
+    eyes.forEach((e, i) => { e.position.copy(J.head).addScaledVector(hx, (i ? 1 : -1) * .045).addScaledVector(hy, .012).addScaledVector(hz, .12); e.scale.setScalar(.075 + .012 * Math.sin(rt * 2 + i)); });
+    // tears: from its eyes, rising
+    if (st.cry > .2 && Math.random() < dt * 5 * st.cry) { const e = eyes[Math.random() < .5 ? 0 : 1].getWorldPosition(V(0, 0, 0)); mote(e, V((Math.random() - .5) * .03, .1 + Math.random() * .06, (Math.random() - .5) * .03), 2.4 + Math.random()); }
+    for (let i = 0; i < NM; i++) { const m = MO[i]; let b = 0; if (m.on) { m.age += dt; const k = m.age / m.dur; if (k >= 1) m.on = false; else { m.p.addScaledVector(m.v, dt); m.p.x += Math.sin(rt * 2 + i) * .02 * dt; b = Math.sin(Math.min(1, k * 4) * PI / 2) * (1 - k); } }
+      mp[i * 3] = m.p.x; mp[i * 3 + 1] = m.on ? m.p.y : -99; mp[i * 3 + 2] = m.p.z; mc[i * 3] = .8 * b; mc[i * 3 + 1] = .88 * b; mc[i * 3 + 2] = b; }
+    mgeo.attributes.position.needsUpdate = mgeo.attributes.color.needsUpdate = true;
+    // its colours: drift, and warm when it is sheltered (toward the fire's)
+    { const COLD = [0, 1, 2, 5], h = (rt + 70) / 50, i = Math.floor(h), k = smooth(0, 1, h - i), [a0, b0] = RP_PAL[COLD[i % 4]], [a1, b1] = RP_PAL[COLD[(i + 1) % 4]];   // (cold colours only: warmth is the fire's, when it is sheltered)
+      U.uNebA.value.set(...a0.map((v, j) => v + (a1[j] - v) * k)).lerp(V(.2, .08, .02), st.warm * .85).multiplyScalar(1.3); U.uNebB.value.set(...b0.map((v, j) => v + (b1[j] - v) * k)); U.uSeam.value.set(.6, .72, 1).lerp(V(1, .7, .4), st.warm); }
+    // its light
+    light.position.copy(api.center).add(V(0, .15, 0)); light.color.setRGB(.62 + .38 * st.warm, .72, 1 - .45 * st.warm);
+    light.intensity = (.75 + .2 * Math.sin(rt * 1.3) - .25 * sob + (st.mode === 'call' ? 1.2 * pulse(mk2, 99, 4.5) : 0)) * (1 - st.hide);
+    U.uGlow.value = 1 + (st.mode === 'call' ? pulse(mk2, 99, 4.5) : 0);
+    // its tendrils
+    tub.begin();
+    const hw = head.getWorldPosition(V(0, 0, 0)), back = head.localToWorld(V(0, 0, -1)).sub(hw).normalize();
+    if (!st.hide) for (const c of TT) { const p = head.localToWorld(V(...c.at).divide(head.scale)), dir = p.clone().sub(hw).normalize().addScaledVector(back, 1.3).add(V(0, .15, 0)).normalize();   // (wisps that stream back from its head, like hair in water)
+      c.root.copy(p); c.dir.copy(dir); if (c.fresh) { for (let i = 0; i < c.n; i++) { c.P[i].copy(p).addScaledVector(dir, c.len * i / (c.n - 1)); c.Q[i].copy(c.P[i]); } c.fresh = false; }
+      bwSim(c, dt, rt, null); tub.add(c.P, i => c.rr * Math.pow(1 - .85 * i / (c.n - 1), .8), (i, k) => { k[0] = 0; k[1] = 0; }); }
+    tub.end();
+    const sc = 1 - st.hide; body.scale.set(Math.max(.01, sc), 1, 1); g.visible = sc > .02;
+    st.dbg = { mode: st.mode, pose: st.pose, cry: +st.cry.toFixed(2), warm: +st.warm.toFixed(2), x: +st.x.toFixed(2), z: +st.z.toFixed(2) };
+  };
+  api.J = () => cur;
+  return api;
+}
+BEASTS.littlestar = {
+  name: 'The Fallen Little Star', hour: 22,
+  blurb: 'A small lost child of the Between, made all of space: stars and slow nebulae in the shape of a child, a big head, limbs a little too long, a few short tendrils floating up from its head, two brighter stars for eyes. Rooken finds it curled up by the well, its face on its knees, crying without a sound; its tears are motes of light, and they rise. If he shelters it, it curls up in his doorway and stops crying, and slowly its colours take the warmth of the fire. It is a visitor, never a pet: sooner or later the Between comes looking.',
+  triggers: [['look', 'lifts its head to look at him'], ['shelter', 'he shelters it: it goes to the doorway'], ['search', 'THE SEARCH: it calls, and the Between comes looking'], ['found', 'start over (curled by the well)']],
+  view: [[-7.6, 1.5, -1.6], [-8.15, .4, 1.5]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something small crying by the well' },
+  build(root) {
+    const S = lsStar(root);
+    const B = bwBetween(root, { renderer: A.renderer, start: 'gone', at: [-3.2, 9.2], searchPlan: () => plan() });
+    const meAvoid = { x: 0, z: 0, r: .42, top: 1.2, skip: null };
+    const core = { x: 0, z: 0, r: .13, top: 1.0 };   // (its body: nothing goes through it, not even the one that finds it)
+    B.avoid.push({ x: BW_ROOK[0], z: BW_ROOK[1], r: .62, top: 2.1 }, meAvoid, core);
+    let resetAt = null;
+    const route = (i, n, finder) => {   // where each tendril feels its way: in over the wall, then round the courtyard
+      const ex = -11.2 + 3.1 * (i + .5) / n, wy = (surfaceY(ex, 4.3, 2.2, 2.2) ?? .9) + .12, R = [V(ex, wy, 4.3)];
+      const POOL = [[-10.6, 2.9], [-12.4, 1.3], [-14.4, 3.0], [-13.0, -1.6], [-10.2, -2.7], [-11.6, .1], [-9.3, -.6], [-6.4, 2.9], [-6.2, -2.1], [-15.6, -.4], [-9.4, 3.5], [-8.0, -2.9], [-15.0, 1.8], [-12.0, -3.3]];
+      if (!finder) for (let k = 0; k < 3; k++) { const [x, z] = POOL[(i * 4 + k * 5) % POOL.length]; R.push(V(x, 0, z)); }
+      else if (!S.st.sheltered) R.push(V(-11.9, 0, 2.6), V(-10.5, 0, .9), V(-9.4, 0, 1.25), S.center.add(V(-.34, .12, -.06)));   // (it ends beside the little one, never through it)
+      else R.push(V(-9.7, 0, 2.7), V(-8.9, 0, 3.3), V(-7.2, 0, 3.1), V(-6.1, 0, 2.1), S.center.add(V(-.05, .12, .34)));
+      // (round Rooken, never through him: a stretch that passes too near him goes out round him)
+      const out = [R[0]]; for (let k = 1; k < R.length; k++) { const a = out[out.length - 1], b = R[k], ab = b.clone().sub(a); ab.y = 0; const L2 = ab.lengthSq() || 1e-6;
+        const u = Math.max(0, Math.min(1, ((BW_ROOK[0] - a.x) * ab.x + (BW_ROOK[1] - a.z) * ab.z) / L2)), cx = a.x + ab.x * u - BW_ROOK[0], cz = a.z + ab.z * u - BW_ROOK[1], d = Math.hypot(cx, cz);
+        if (d < 1.2 && k < R.length - 1 + (finder ? 0 : 1)) { const sx = d > 1e-3 ? cx / d : 1, sz = d > 1e-3 ? cz / d : 0; out.push(V(BW_ROOK[0] + sx * 1.35, 0, BW_ROOK[1] + sz * 1.35)); }
+        out.push(b); }
+      return out; };
+    const plan = () => ({ from: [-5.0, 9.3], away: [-1.2, 9.4], child: S, at: () => ({ center: S.center }),
+      route(i, n) { const live = B.TL.filter((c, k) => !c.at.dead && c.pinned && (c.tag === 'door' || [0, 4, 5, 9, 11].includes(k))); return route(i, n, live[i]?.tag === 'door'); },
+      onFound() { S.found(); }, done() { resetAt = B.st.rt + 9; } });
+    root.userData.trigger = name => {
+      if (name === 'found') { B.st.mode = 'gone'; B.st.visible = false; B.st.search = null; B.corpses.length = 0; S.reset(); return; }
+      if (name === 'search') { if (B.st.mode !== 'gone') return; S.start('call'); setTimeout(() => B.start('search'), 4200);
+        A.view([-3.6, 5.4, -4.2], [-9.4, 1.0, 3.4]); return; }
+      S.start(name);
+    };
+    root.userData.bw = B; root.userData.ls = S; window.__bw = B; window.__ls = S;
+    return (t, dt = 1 / 60) => {
+      const c = S.center; meAvoid.x = core.x = c.x; meAvoid.z = core.z = c.z; meAvoid.skip = B.st.search?.finder || null; core.top = S.st.mode === 'held' ? -99 : c.y + .6;
+      B.tick(t, dt); S.tick(t, dt, B);
+      if (B.st.mode === 'leave' && S.st.mode === 'held') S.hide(smooth(.3, .9, 1 - B.st.flat));
+      if (resetAt != null && B.st.rt > resetAt && B.st.mode === 'gone') { resetAt = null; B.st.search = null; for (const ch of B.TL) { ch.len = ch.len0; ch.tgt = []; ch.sr = null; ch.buoy = ch.at.dead ? -5 : 1.4; ch.cur = ch.at.dead ? .25 : .75; ch.stiff = ch.at.dead ? .6 : .35; } S.reset(); }
+    };
+  },
+};
+
 const ORDER = Object.keys(BEASTS);
 // beings that come young, grown or old, each age its own design (brain/creatures.py AGED: keep the two in step)
 const AGED = ['axolotl', 'bellcrab', 'glassbeak', 'ashwolves', 'dragon', 'dragon2', 'whale', 'thorn', 'basilisk', 'wyrm', 'larva',

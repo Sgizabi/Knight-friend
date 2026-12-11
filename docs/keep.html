@@ -4973,6 +4973,7 @@ const creatureApi = () => ({
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
   hold: { start: f => { held = f; }, end: () => { held = null; }, get on() { return !!held; } },   // (the celestial reaper: the world held still)
   takeMoon(on) { moonTaken = !!on; updateSky(); }, moonAt: moon.position,   // (the celestial reaper: its blade is the moon)
+  renderer,   // (the Between's doorway: it draws the Owner's room into a target of its own, while the doorway is open)
   gate: { get g() { return gate.g; }, get open() { return gate.open; } }, get knightName() { return firstName(); },   // (the Neighbours' tricks: the gate chalked, tied)
   outside: { get pile() { return shed.info?.getWorldPosition(new THREE.Vector3()) || null; } },   // (and the woodpile pulled down)
   sound: (kind, at, k) => beingSound(kind, at, k),   // (a being's own sound: the Parent's cowbell)
