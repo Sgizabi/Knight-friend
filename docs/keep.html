@@ -3611,6 +3611,26 @@ function jingle(at) {
   return true;
 }
 
+// a being's own sound, from where it is (the Parent's cowbell: an old iron bell on a beast, a dull clonk at each
+// step). Faint, quieter with distance; only once the page has been clicked or pressed, and only while someone is here.
+let beingAudio = null;
+function beingSound(kind, at, k = 1) {
+  if (document.hidden || performance.now() - viewerActive > 90e3 || !(navigator.userActivation?.hasBeenActive ?? false)) return false;
+  try { beingAudio ??= new (window.AudioContext || window.webkitAudioContext)(); if (beingAudio.state !== 'running') { beingAudio.resume(); return false; } } catch { return false; }
+  const A = beingAudio, v = at.clone().project(camera), dist = at.distanceTo(camera.position);
+  const out = A.createGain(); out.gain.value = .08 * Math.min(1, k) * Math.min(1, 8 / Math.max(4, dist));
+  if (A.createStereoPanner) { const pan = A.createStereoPanner(); pan.pan.value = Math.max(-.75, Math.min(.75, v.x * (v.z < 1 ? 1 : -1))); out.connect(pan).connect(A.destination); }
+  else out.connect(A.destination);
+  if (kind === 'cowbell') {
+    const t = A.currentTime + .02, f = 405 * (1 + (Math.random() - .5) * .05), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600; lp.connect(out);
+    for (const [r, a, dec] of [[1, 1, .45], [1.51, .6, .3], [2.87, .22, .12], [4.3, .1, .06]]) {
+      const o = A.createOscillator(), g = A.createGain(); o.type = 'triangle'; o.frequency.value = f * r * (1 + (Math.random() - .5) * .01);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dec * (1 + Math.random() * .3));
+      o.connect(g).connect(lp); o.start(t); o.stop(t + dec * 1.4 + .05); }
+  }
+  return true;
+}
+
 // the circus sky: the sky turns into a big top for a few minutes, its panels unfurling from the
 // crown down to a scalloped hem, then rolling back up. Once an evening at most, likelier each night.
 const circusMat = new THREE.ShaderMaterial({
@@ -4802,6 +4822,7 @@ const creatureApi = () => ({
   takeMoon(on) { moonTaken = !!on; updateSky(); }, moonAt: moon.position,   // (the celestial reaper: its blade is the moon)
   gate: { get g() { return gate.g; }, get open() { return gate.open; } }, get knightName() { return firstName(); },   // (the Neighbours' tricks: the gate chalked, tied)
   outside: { get pile() { return shed.info?.getWorldPosition(new THREE.Vector3()) || null; } },   // (and the woodpile pulled down)
+  sound: (kind, at, k) => beingSound(kind, at, k),   // (a being's own sound: the Parent's cowbell)
   meshGround: meshHeight, water: LAKE_LEVEL,   // (the ground as drawn, to stand on exactly; the lake's surface: not to be stood in)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy

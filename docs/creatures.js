@@ -13679,7 +13679,8 @@ function nbThing(parent, name = '', food = false) {
 }
 function nbLive(root, a) {
   const nb0 = a.nb || {}, C = 1800;
-  if (a.kind === 'parent' || !(nb0.members || []).length) return () => {};   // (the Parent's own walks and sits: session C)
+  if (a.kind === 'parent') return npLive(root, a);   // (the Parent's own walks and sits: THE PARENT, LIVE)
+  if (!(nb0.members || []).length) return () => {};
   const clock = visitClock(root, C), LEN = a.start && a.end ? (Date.parse(a.end) - Date.parse(a.start)) / 1000 : C;
   let ap = a; root.userData.update = x => { ap = x; };   // (the page hands on the newest: what he chose, what they did)
   const sinceOf = iso => (Date.parse(iso) - Date.parse(a.start)) / 1000, seed = nbHash(a.id || 'nb');
@@ -13692,6 +13693,7 @@ function nbLive(root, a) {
   for (const x of M) { if (!nb0.sack || x.sib) x.N.sack.visible = false; }
   root.userData.view = [[-12.9, 2.3, 1.4], [-16.3, 1.0, 5.2]];
   root.userData.nbm = M;   // (for testing)
+  const par = nb0.parent && !out ? npLive(root, a, () => M) : null;   // (the Parent, along with them: standing back on the road)
   let meet = null, placed = false;
   root.userData.meetAt = p => { meet = p.clone(); placed = false; };   // out there: the page says where (a little way from him)
   const knightAt = () => A.K?.root ? A.K.root.getWorldPosition(V()) : null;
@@ -13739,6 +13741,7 @@ function nbLive(root, a) {
     const early = (nb0.ambient === 'lights') ? 155 : 0;   // (gone a little early, so the lights are seen after)
     order.forEach((x, j) => { x.tl = Math.max(x.arrive + 5, LEN - early - (x.roam ? 32 : x.outLen / NB_V) - (order.length - 1 - j) * NB_GAP - 2); });
     if (night) nightSchedule();
+    par?.plan({ first: Math.min(...order.map(x => x.t0)), leave: Math.max(...order.map(x => x.tl)) });
   };
   // October 31: who does what, when (all worked out at the start, so a page opened late sees the same night)
   const zoneW = q => q[0] < -17.5, atC = q => Math.hypot(q[0] - NB_CORNER[0], q[1] - NB_CORNER[1]) < .3, route = (a, b) => zoneW(a) === zoneW(b) || atC(a) || atC(b) ? [a, b] : [a, NB_CORNER, b];
@@ -13956,6 +13959,7 @@ function nbLive(root, a) {
         if (tTurn != null && s > tTurn) { pose.freeze = x === turnW; if (x !== turnW) pose.look = atK; }   // (one goes completely still; the others watch him)
       }
       if (p.freeze) pose.freeze = true;
+      if (par?.acting && (p.stay != null || p.act) && !p.leaving && !p.walk) pose.freeze = true;   // (they go still while it moves: counting them, pointing, listening)
       if (calling) pose.look = NB_DOWN;   // a call from below the mountain: every head turns at once
       const fast = uniOn || calling; if (fast !== x.fast) { x.fast = fast; B.R.rate('head', fast ? 40 : headW); B.R.rate('neck', fast ? 40 : headW); }
       const e = Math.atan2(Math.sin(p.yaw - x.yaw), Math.cos(p.yaw - x.yaw)); x.yaw += e * Math.min(1, dt * 5);
@@ -13979,6 +13983,7 @@ function nbLive(root, a) {
       const g = going(u0) - going(l.t0), d = Math.hypot(l.x + 10, l.z), x = l.x - (l.x + 10) / d * g * l.v + Math.sin(g * .09 + l.i) * 1.5, z = l.z - l.z / d * g * l.v;
       l.m.position.set(x, gy(x, z) + 1.4 + Math.sin(g * .7 + l.i) * .15, z);   // (down the face, toward the bowl, wandering; held still at the stops)
       l.m.material.opacity = smooth(0, 4, u) * (1 - smooth(LEN - 6, LEN - 2, s)) * (.75 + .25 * Math.sin(g * 2.3 + l.i * 2)); }
+    par?.tick(t, dt, s);
   };
   // (they stand on the ground as it is drawn: near the shore the smooth land and its mesh differ by a few cm)
   return (t, dt) => { const g0 = A.ground; if (A.meshGround) A.ground = A.meshGround; try { tick(t, dt); } finally { A.ground = g0; } };
@@ -14647,6 +14652,532 @@ function npVisit(root, Pa, N) {
       root.updateMatrixWorld(); Pa.staff.position.copy(root.worldToLocal(G0));
       Pa.staff.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xa, y, za)).premultiply(root.getWorldQuaternion(new T.Quaternion()).invert()); }
   };
+}
+// ------------------------------------------------------------------ THE PARENT, LIVE (session C)
+// The drover (v2) on its live visits, as the brain planned them (appearance.nb, brain/neighbours.py): its own walk
+// along the old road with a child by the hand (kind 'parent', visit 'walk'), stopping by the keep and again by the
+// lake; sitting and watching at the forest edge or by the lake (visit 'sit'); and standing back on the road while the
+// children it brought are at the wall (supervise, a field trip, October 31: drawn by nbLive alongside them). Its
+// moments are the brain's beats: pointing things out (with the crook; sat, with a finger), the count (taps on the
+// head and the empty air beside it, or the crook pointed at each from afar; the number held up in fingers, often
+// wrong, past five a full hand flashed for each five; sometimes one finger more, its eye on the keep: it counts him
+// too), the dawdle and the straightened costume, listening upward, mistaking a thing by the road for one of its
+// children, the long breath, a taken thing in its coat pocket, and at dusk its shadow held from above by hands, like
+// a puppet's. Everything follows from the visit's clock, so a page opened late sees the same moment.
+// (The mockup above, npVisit, is the approved reference; this is its body and moves, driven by a visit.)
+const NP_V = .65, NP_CL = 1.0;      // its pace (m/s); the held child's distance from it
+const NP_WALK = ROAD_PATH.map(([x, z]) => [x, z + 1.0]);   // its side of the road: the child it holds walks on the road's middle, at its left (the keep side)
+const NP_STAND = { keep: { x: -7.4, face: [-6, 0] }, lake: { x: 15, face: [27, 23] }, back: { x: -12.6, face: [-14.6, 5.2] }, night: { x: -6.6, face: [-19, 6.5] } };
+// what it mistakes for one of its children, and where by the road it is (x along its way in; the thing a little ahead, on the keep side)
+const NP_THINGS = { milestone: -20.5, sack: -28.0, stump: -33.4, thorn: -24.2 };
+const npThingKey = s => ['milestone', 'sack', 'stump', 'thorn'].find(k => String(s || '').includes(k)) || null;
+// where it sits (the feet; it faces `face`): at the forest edge, its back to the trees, looking at the keep; by the lake, facing
+// the water with its left side to the keep (its eye on that side holds on it). `via`: off the road to there
+const NP_SITS = { forest: { at: [-31.6, 14.2], face: [-6, 0], via: [[-34.5, 6.2], [-33.2, 10.5]], from: 'west' },
+  lake: { at: [13.2, 26.0], face: [27, 23], via: [[9.5, 13.5], [11.3, 20.5]], from: 'east' } };
+const npPointAt = (name, K) => {   // the things it points out (brain POINTS_AT)
+  if (name === 'you') return K ? K.clone().add(V(0, 1.2, 0)) : V(-8, 1.2, 0);
+  if (name === 'the woodpile') { const p = A.outside?.pile; return p ? p.clone() : V(-14.6, .8, -2.6); }
+  return V(...({ 'the gate': [-17.9, 1.2, 0], 'the lake': [27, .6, 23], 'the tower': [4.35, 7.2, -2.6] }[name] || [-3, 3.2, .5]));
+};
+// distance along a path where it passes x; a piece of a path between two distances (reversed if d1 < d0)
+const npAtX = (pts, x) => { let d = 0; for (let i = 1; i < pts.length; i++) { const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], L = Math.hypot(x1 - x0, z1 - z0); if ((x - x0) * (x - x1) <= 0 && x1 !== x0) return d + L * (x - x0) / (x1 - x0); d += L; } return x < pts[0][0] ? 0 : d; };
+function npCut(pts, d0, d1) {
+  if (d1 < d0) return npCut(pts, d1, d0).reverse();
+  const out = [atDist(pts, d0).slice(0, 2)]; let d = 0;
+  for (let i = 1; i < pts.length; i++) { d += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d > d0 + .01 && d < d1 - .01) out.push(pts[i]); }
+  out.push(atDist(pts, d1).slice(0, 2)); return out;
+}
+// a walk along a path: an eased start and stop (o.dw: the child dawdles, so many seconds in: the drover walks on a few
+// seconds, slows, stops, waits, and goes on). d(u): how far along, u seconds in; amp(u): its stride (0 stood still)
+function npLeg(path, v, o = {}) {
+  const L = pathLen(path), dt = .05, E = .8, ds = [0], amps = [0], fP = r => 1 - smooth(2.4, 5.4, r) + smooth(9.0, 10.2, r);
+  let u = 0, d = 0, stopping = null;
+  while (u < 4000) {
+    u += dt; let sp = smooth(0, E, u);
+    if (o.dw != null && u > o.dw && u < o.dw + 10.2) sp *= fP(u - o.dw);
+    if (stopping == null && d >= L - v * E / 2) stopping = u;
+    if (stopping != null) sp *= 1 - smooth(stopping, stopping + E, u);
+    d += v * sp * dt; ds.push(d); amps.push(sp);
+    if (stopping != null && u >= stopping + E) break;
+  }
+  const f = L / (d || 1); for (let i = 0; i < ds.length; i++) ds[i] *= f;   // (it ends exactly at the end)
+  const at = (arr, u) => { if (u <= 0) return arr[0]; const i = u / dt; if (i >= arr.length - 1) return arr.at(-1); const i0 = Math.floor(i); return arr[i0] + (arr[i0 + 1] - arr[i0]) * (i - i0); };
+  return { path, L, dur: (ds.length - 1) * dt, d: u => at(ds, u), amp: u => at(amps, u), dw: o.dw };
+}
+// the things it mistakes for its children, drawn where they stand by the road
+function npProp(root, key, at, yaw) {
+  const g = G(root, [at[0], gy(at[0], at[1]), at[1]]); g.rotation.y = yaw;
+  if (key === 'milestone') { const st = A.mat('#8c877c', 0, .95); P(g, A.box(.34, .52, .2), st, [0, .26, 0], { jitter: .012 }); P(g, A.cyl(.17, .17, .2, 10), st, [0, .52, 0], { rot: [Math.PI / 2, 0, 0], jitter: .01 });
+    P(g, A.box(.2, .025, .01), A.mat('#5a564e', 0, 1), [0, .36, .1], { jitter: 0 }); P(g, A.ico(.09, 1), A.mat('#4f6a3a', 0, 1), [.13, .05, .06], { scale: [1, .4, 1] }); }
+  else if (key === 'stump') { P(g, A.cyl(.27, .33, .46, 9), tex('#4a3828', 'brushed', .01), [0, .23, 0], { jitter: .02 }); P(g, A.cyl(.255, .255, .02, 9), A.mat('#a8875a', 0, .9), [0, .465, 0], { jitter: .005 });
+    for (const a of [.4, 2.3, 4.4]) bone(g, [Math.sin(a) * .28, .05, Math.cos(a) * .28], [Math.sin(a) * .55, -.02, Math.cos(a) * .55], .07, .04, tex('#4a3828', 'brushed', .01), 6, .01); }
+  else if (key === 'sack') lath(g, [[.04, .74], [.09, .7], [.1, .66], [.19, .6], [.26, .4], [.28, .2], [.25, .05], [0, 0]], nbSide('#b9a37a', 'weave', .2), [0, 0, 0], [0, 0, 0], [1, 1, .85], 12, .015);
+  else { const tw = A.mat('#2c2219', 0, .9), lf = A.mat('#35422a', 0, 1);   // a thorn bush: dark stems, a few leaves
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, l = .45 + nz(i) * .35; bone(g, [0, 0, 0], [Math.sin(a) * l * .55, l, Math.cos(a) * l * .55], .028, .008, tw, 5, .02); }
+    for (let i = 0; i < 6; i++) P(g, A.ico(.13 + nz(i * 3) * .06, 1), lf, [(nz(i) - .5) * .5, .35 + nz(i * 5) * .3, (nz(i * 7) - .5) * .5], { jitter: .04, scale: [1, .7, 1] }); }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+// its shadow: the page's sun casts none, so it is drawn (as the children's): every part of it flattened onto the ground
+// along the light. (And at dusk, sometimes, the hands that hold it: in the shadow only.)
+function npShadow(root, Pa) {
+  const proj = new T.Group(); proj.matrixAutoUpdate = false; root.add(proj);
+  const parts = [], m4 = new T.Matrix4(), inv = new T.Matrix4();
+  for (const src of [Pa.g, Pa.staff]) src?.traverse(o => { if (!o.isMesh || o.material === Pa.M.stumpGlow) return; o.geometry.computeBoundingSphere?.();
+    if ((o.geometry.boundingSphere?.radius ?? 1) < .012) return;   // (the smallest bits: nothing to see in a shadow)
+    const m = new T.Mesh(o.geometry, nbShadowMat()); m.matrixAutoUpdate = false; m.renderOrder = 2; m.frustumCulled = false; proj.add(m); parts.push([o, m]); });
+  // the hands from above: two big hands, fingers down, and strings from the fingertips to its head, wrists and shoulders
+  const hands = G(proj), hand = [], strings = [];
+  for (const sx of [1, -1]) { const h = G(hands), sm = nbShadowMat();
+    P(h, A.box(.5, .14, .62), sm, [0, 0, 0], { jitter: 0 });
+    for (let i = 0; i < 4; i++) P(h, A.cyl(.045, .06, .62, 6), sm, [(i - 1.5) * .15, -.08, .5 + (i === 1 || i === 2 ? .05 : 0)], { rot: [Math.PI / 2 + .55, (i - 1.5) * .22, 0], jitter: 0 });   // (spread, and bent down toward the strings)
+    P(h, A.cyl(.055, .065, .42, 6), sm, [sx * .3, -.06, .05], { rot: [0, 0, sx * 1.1], jitter: 0 });
+    hand.push(h); }
+  for (let i = 0; i < 5; i++) { const s = P(hands, A.cyl(.035, .035, 1, 4), nbShadowMat(), [0, 0, 0], { jitter: 0 }); strings.push(s); }
+  hands.visible = false;
+  const up = V(0, 1, 0), mid = V(), dir = V();
+  return (vis, puppet = 0, ends = null) => {
+    proj.visible = vis; if (!vis) return;
+    root.updateMatrixWorld(true); inv.copy(root.matrixWorld).invert();
+    // its shadow is kept to at most 2.5x its height: a low sun would throw it, and the hands in it, too far off to read
+    const l = (A.sky?.position || V(6, 9, -3)).clone().normalize(), d = Pa.g.position.y + .012, a = l.x / Math.max(.4, l.y), b = l.z / Math.max(.4, l.y);
+    proj.matrix.set(1, -a, 0, a * d, 0, 0, 0, d, 0, -b, 1, b * d, 0, 0, 0, 1); proj.matrixWorldNeedsUpdate = true;
+    for (const [o, m] of parts) { m.visible = o.visible && (o.parent?.visible ?? true); m.matrix.multiplyMatrices(inv, o.matrixWorld); m.matrixWorldNeedsUpdate = true; }
+    hands.visible = puppet > .001 && !!ends;
+    if (!hands.visible) return;
+    // the hands come down from high above, hang over it a while, and go back up (puppet: 0 up out of the way, 1 down);
+    // they lean with its head, a little before it, as if they did the moving
+    const [head, wl, wr, sl, sr] = ends, lift = (1 - puppet) * 9, yaw = Pa.g.rotation.y + Math.sin(performance.now() / 1000 * .4) * .05;
+    hand.forEach((h, i) => { const sx = i ? -1 : 1; h.position.set(head.x + Math.cos(yaw) * sx * 1.3, head.y + 3.4 + lift, head.z - Math.sin(yaw) * sx * 1.3); h.rotation.set(.15, yaw, sx * .1); h.scale.setScalar(2.2); });
+    hands.updateMatrixWorld(true);
+    const tips = [hand[1].localToWorld(V(-.08, -.27, .76)), hand[0].localToWorld(V(-.24, -.27, .74)), hand[1].localToWorld(V(.24, -.27, .74)), hand[0].localToWorld(V(.24, -.27, .74)), hand[1].localToWorld(V(-.24, -.27, .74))];
+    [head, wl, wr, sl, sr].forEach((e, i) => { const s = strings[i], a0 = tips[i]; dir.subVectors(e, a0); const len = dir.length();
+      mid.copy(a0).addScaledVector(dir, .5); s.position.copy(mid); s.scale.set(1, len, 1); s.quaternion.setFromUnitVectors(up, dir.normalize()); });
+  };
+}
+// the thing taken from him, seen in its coat pocket (the left of the coat, in front)
+function npPocket(Pa, name) {
+  const sk = Pa.skirt[1], r = .3, ph = .62, p = G(sk, [Math.sin(ph) * r, -.47, Math.cos(ph) * r * .7]); p.rotation.y = ph * .7;
+  P(p, A.box(.2, .03, .03), Pa.M.wax, [0, .005, .012], { jitter: .003 });   // (the pocket's mouth, a little open)
+  const th = nbThing(p, name); th.position.set(0, -.03, -.005); th.rotation.set(-.5, .3, .25); th.scale.setScalar(1.15);
+  return p;
+}
+// the body, driven: given where it is and what it does this moment (q), every joint, the crook, the bell, the breath
+function npRig(root, Pa) {
+  const PI = Math.PI, SC = Pa.sc, STEP = 1.5 * SC, mist = npMist(root), breath = npBreath(root);
+  const st = { hq: null, sb: null, sw: -1, sfw: null, eye: null, be: 0, clp: 0, clv: 0, bellT: -9 };
+  const restH = NPL.foot + .04 + NPL.th + NPL.kn * Math.cos(.05), NECK = .78, HOME = V(-.64, 0, .8), GRIP_AT = V(0, -.075, .085);
+  const HEAD_W = .7, OFF = .1, NOD_MIN = Math.atan2(-Pa.hd.noseDir.y, Pa.hd.noseDir.z) + OFF - PI / 2;
+  const SIT = { hy: .17, fz: 1.75 };   // sat on the ground: the hips' height, its feet this far in front (body units)
+  const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const holdQ = (D, n0) => { const n = n0.addScaledVector(D, -n0.dot(D)).normalize(); return npHandQ(V().crossVectors(D, n), n); };
+  const CURLS = [[1, 1, 1, 1, 1], [1, 0, 1, 1, 1], [1, 0, 0, 1, 1], [1, 0, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 0, 0, 0]];   // (the fingers up, 0 to 5)
+  const drive = (q, t, dt) => {
+    dt = Math.min(dt, .1);
+    const sit = q.sit || 0, amp = q.amp * (1 - sit), ph = (q.dist || 0) / STEP * PI;
+    Pa.g.position.set(q.x, gy(q.x, q.z), q.z); Pa.g.rotation.y = q.yaw; Pa.g.updateMatrixWorld(true);
+    const dirW = (a, b, c) => V(a, b, c).applyQuaternion(Pa.g.quaternion), dW = (a, b, c) => dirW(a * SC, b * SC, c * SC), inHand = (p, qq) => p.clone().multiplyScalar(SC).applyQuaternion(qq);
+    // the legs: walking (the planted thigh sweeps back evenly so its foot stays put; the other swings through), or sat on the
+    // ground (each leg solved to its foot, set on the ground in front: the hips sink and the knees come up as it goes down)
+    const lg = {}; let bob = 0;
+    if (sit <= 0) {
+      for (const sx of [1, -1]) { const qq = ((ph + (sx > 0 ? 0 : PI)) % (2 * PI) + 2 * PI) % (2 * PI), a = .36 * amp;
+        const sw = qq < PI / 2 ? qq / PI + .5 : qq > 3 * PI / 2 ? (qq - 3 * PI / 2) / PI : -1;
+        const th = sw < 0 ? -a + 2 * a * (qq - PI / 2) / PI : a - 2 * a * smooth(0, 1, sw), kn = .05 + (sw < 0 ? 0 : Math.sin(sw * PI) * .7 * amp);
+        lg[sx] = [th, kn]; const l = Pa.leg[sx]; l.th.rotation.set(th, 0, sx * .02); l.kn.rotation.x = kn; l.an.rotation.x = -(th + kn); Pa.skirt[sx].rotation.set(th * .55, 0, 0); }
+      Pa.hips.position.y = 3; Pa.g.updateMatrixWorld(true); let hy = -9;
+      for (const sx of [1, -1]) { const [th, kn] = lg[sx], w = Pa.leg[sx].an.getWorldPosition(V()); hy = Math.max(hy, NPL.th * Math.cos(th) + NPL.kn * Math.cos(th + kn) + (gy(w.x, w.z) - Pa.g.position.y) / SC); }
+      Pa.hips.position.y = NPL.foot + .04 + hy; bob = Pa.hips.position.y - restH;
+    } else {
+      const e = smooth(0, 1, sit), hY = restH + (SIT.hy - restH) * smooth(.1, 1, sit), fz = SIT.fz * smooth(0, .85, sit);
+      Pa.hips.position.y = hY;
+      for (const sx of [1, -1]) {
+        const fw = Pa.g.localToWorld(V(sx * .17, 0, fz)), gr = (gy(fw.x, fw.z) - Pa.g.position.y) / SC;
+        const dy = gr + NPL.foot - (hY - .04), dz = fz, d = Math.min(Math.hypot(dy, dz), (NPL.th + NPL.kn) * .999), L1 = NPL.th, L2 = NPL.kn;
+        const base = Math.atan2(-dz, -dy), al = Math.acos(Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))), kn = PI - Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2))));
+        const th = base - al, l = Pa.leg[sx]; lg[sx] = [th, kn];
+        l.th.rotation.set(th, 0, sx * (.02 + .12 * e)); l.kn.rotation.x = kn; l.an.rotation.x = -(th + kn); Pa.skirt[sx].rotation.set(th * (.55 + .3 * e), 0, 0);
+      }
+    }
+    // the cowbell swings with each step, its clapper a beat behind; still when it stops (and sat, it lies on its thigh)
+    if (Pa.bell) { const cl = Math.sin(ph * 2 - .5) * .32 * amp; Pa.bell.p.rotation.set(Math.sin(ph * 2 + .5) * .22 * amp - 1.25 * smooth(.3, 1, sit), 0, -.45 + Math.sin(ph + .3) * .05 * amp); Pa.bell.c.rotation.set(cl, 0, 0);
+      const v = (cl - st.clp) / Math.max(dt, 1e-3); if (amp > .3 && Math.sign(v) !== Math.sign(st.clv) && st.clv !== 0 && t - st.bellT > .45) { st.bellT = t; A.sound?.('cowbell', Pa.bell.b.getWorldPosition(V()), amp); }
+      st.clp = cl; st.clv = v || st.clv; }
+    const stoop = .24 + (q.stoop || 0) + .3 * smooth(0, .6, sit) - .24 * smooth(.6, 1, sit);   // (leaning forward as it goes down; sat, nearly upright)
+    const lb = q.lb || 0, twist = (q.twist || 0) + (st.tw || 0);   // (st.tw: the shoulders turning after a look further back than the neck goes)
+    Pa.chest.rotation.set(stoop + .18 * lb + Math.sin(t * .9) * .01, twist, -.16 * (q.lean || 0)); Pa.tail.rotation.x = -stoop;
+    Pa.neck.rotation.set(NECK, 0, 0); Pa.head.position.set(0, Pa.neckLen, 0); Pa.g.updateMatrixWorld(true);
+    // where it looks: the head turned as one rotation at an even slow speed that stops dead; far things side-on (one eye),
+    // near ones face-on; the neck takes half of it
+    const hp = Pa.head.getWorldPosition(V()), lt = (q.look || Pa.g.localToWorld(V(0, 3.2, 8))).clone(), dl = lt.sub(hp), body = q.yaw + twist, rel = wrapA(Math.atan2(dl.x, dl.z) - body);
+    let eyeW = (q.eyeW || 0) * smooth(1.5, 2.3, Math.hypot(dl.x, dl.z));
+    if (eyeW > 0 && (st.eye == null || Math.abs(rel) > .4)) st.eye = rel >= 0 ? -1 : 1;
+    let wantP = Math.max(NOD_MIN, Math.atan2(dl.y, Math.hypot(dl.x, dl.z))), wantR = 0;
+    const relW = rel + (eyeW ? st.eye * .82 * eyeW : 0), wantY = body + clampA(relW, 1.75);
+    // further back than ~85 deg: the shoulders turn too (up to ~30 deg, slowly), and back again
+    const twW = Math.sign(relW) * Math.min(.5, Math.max(0, Math.abs(relW) - 1.5));
+    st.tw = (st.tw || 0) + clampA(twW - (st.tw || 0), .5 * dt);
+    if (eyeW) { wantR += -st.eye * clampA(wantP, .85) * eyeW; wantP *= 1 - eyeW; }
+    const wq = new T.Quaternion().setFromEuler(new T.Euler(-wantP + OFF, wantY, wantR, 'YXZ'));
+    if (!st.hq || q.snap) st.hq = wq.clone();
+    else {   // the head always swings round the front: from one side to the other it goes by a point ahead, never across its back
+      const cur = wrapA(new T.Euler().setFromQuaternion(st.hq, 'YXZ').y - body), to = wantY - body;
+      const via = Math.abs(to - cur) > 1.6 ? new T.Quaternion().setFromEuler(new T.Euler(-wantP + OFF, body + cur + Math.sign(to - cur) * 1.2, wantR, 'YXZ')) : wq;
+      st.hq.rotateTowards(via, HEAD_W * dt); }
+    const he = new T.Euler().setFromQuaternion(st.hq, 'YXZ'), hP = OFF - he.x, hY = wrapA(he.y - body);
+    Pa.neck.rotation.set(NECK - clampA(hP * .5, .55) + lb * .45, clampA(hY * .5, .8), 0); Pa.neck.updateMatrixWorld(true);
+    const nq = Pa.neck.getWorldQuaternion(new T.Quaternion());
+    Pa.head.position.set(0, Pa.neckLen, 0).add(V(0, -bob, 0).applyQuaternion(nq.clone().invert()));   // (level: the walk's rise and fall taken up by the neck)
+    Pa.head.quaternion.copy(nq.invert().multiply(st.hq)); Pa.head.updateMatrixWorld(true);
+    Pa.hd.cap.rotation.set(Math.sin(ph * 2 + 1) * .07 * amp + drift(t * .8, 3) * .03, 0, Math.sin(ph + 2) * .03 * amp);
+    const dark = Math.max(smooth(16.5, 19.5, A.hour ?? 13), 1 - smooth(5, 7.5, A.hour ?? 13));
+    Pa.glow(dark, q.sigh || 0); mist(dt, Pa.head.localToWorld(Pa.hd.mistAt.clone()), dark);
+    // its breath: slow even breaths of mist (held while it listens); or the long sigh, rolling low toward the keep
+    const nose = Pa.head.localToWorld(Pa.hd.nose.clone()), nd = Pa.hd.noseDir.clone().applyQuaternion(Pa.head.getWorldQuaternion(new T.Quaternion()));
+    const bc = (t % 5.4) / 5.4, exh = bc > .58 ? Math.sin((bc - .58) / .42 * PI) : 0, sigh = q.sigh || 0;
+    st.be += dt * (sigh > 0 ? 11 * sigh : q.hush ? 0 : 7 * exh * (1 - lb));
+    while (st.be >= 1) { st.be -= 1; const p = nose.clone().add(dirW((Math.random() - .5) * .06, 0, 0));
+      if (sigh > 0) { const toK = V(-3, 3.2, .5).sub(nose).setY(0).normalize(), side = V(-toK.z, 0, toK.x).multiplyScalar((Math.random() - .5) * .3);
+        breath.emit(p, nd.clone().multiplyScalar(.2).addScaledVector(toK, .32 + Math.random() * .16).add(side).add(V(0, -.08 + Math.random() * .05, 0)), { life: 10 + Math.random() * 3, s0: .15, s1: 2.2 + Math.random() * .8, op: .085 + .06 * dark, sink: .02, drag: .09, floor: gy(p.x, p.z) + .4 }); }
+      else breath.emit(p, nd.clone().multiplyScalar(.2 + Math.random() * .06).add(V(0, .015, 0)), { life: 2.8 + Math.random() * .6, s0: .05, s1: .32, op: .1 + .16 * dark, sink: -.012, drag: .55, floor: -9 }); }
+    breath.tick(dt);
+    // the crook's foot: planted beside it while it walks on; when it falls too far behind (or it turns), lifted and set down
+    // ahead. Sat: set down once beside its right foot. Every step goes through the air (world points: it may move meanwhile)
+    const ground = w => { w.y = gy(w.x, w.z); return w; }, lead = .62 * amp;
+    const want = sit > 0 ? ground(q.crookAt.clone()) : ground(Pa.g.localToWorld(HOME.clone().setZ(HOME.z + lead).multiplyScalar(1)));
+    if (!st.sb) { st.sb = want.clone(); st.sw = -1; }
+    if (st.sw < 0) { const l = Pa.g.worldToLocal(st.sb.clone()).setY(0);
+      if (sit > 0 ? st.sb.distanceTo(want) > .12 : l.z < HOME.z - lead - .03 || Math.hypot(l.x - HOME.x, l.z - HOME.z) > .95) { st.sw = 0; st.sfw = st.sb.clone(); } }
+    if (st.sw >= 0) { st.sw = Math.min(1, st.sw + dt / .8); const u = smooth(0, 1, st.sw);
+      st.sb = st.sfw.clone().lerp(want, u); ground(st.sb); st.sb.y += .2 * SC * Math.sin(u * PI); if (st.sw >= 1) st.sw = -1; }
+    if (q.crookFree) { st.sb = want.clone(); st.sw = -1; }   // (pointing with it: it goes where the hand takes it, set down again where it was)
+    // the arms: each a blend of two poses (wrist point, hand turn, elbow pole, finger curl), the wrist carried on an arc
+    // round the shoulder between them (a raised hand comes up past the body, turning as it goes: not along a straight line)
+    const P0 = q.P || {}, gl = (NP_GRIP + (1.2 - NP_GRIP) * smooth(0, 1, sit)) * SC;
+    const pose = (sx, name) => {
+      const S = Pa.arm[sx].sh.getWorldPosition(V());
+      if (name === 'hang') { const sw = Math.sin(ph + (sx > 0 ? PI : 0)) * .32 * amp;
+        return { W: S.add(dW(sx * .12, -1.7, .25 + sw)), q: npHandQ(dirW(0, -1, .15), dirW(-sx, 0, .1)), pole: dirW(sx * .3, 0, -1), c: [.35, .3, .35, .4, .45] }; }
+      if (name === 'staff') { const gh = Pa.g.localToWorld(sit > 0 ? V(-.56, 0, 1.0 + .2 * sit) : V(-.6, 0, .92)), h = V(gh.x - st.sb.x, 0, gh.z - st.sb.z); if (h.length() > .9 * gl) h.setLength(.9 * gl);
+        const Gp = st.sb.clone().add(h).add(V(0, Math.sqrt(gl * gl - h.lengthSq()), 0)), qq = holdQ(st.sb.clone().sub(Gp).normalize(), dirW(-sx, 0, 0));
+        return { W: Gp.sub(inHand(GRIP_AT, qq)), q: qq, pole: dirW(sx * .25, -1, -.6), c: [.6, 1.23, 1.23, 1.23, 1.23] }; }
+      if (name === 'grip') { const f = dirW(.15, -1, .15).normalize(), n = dirW(1, 0, .2).normalize();
+        return { W: P0.cHand.clone().addScaledVector(f, -.1 * SC).addScaledVector(n, -.045 * SC), q: npHandQ(f, n), pole: dirW(.7, -.2, -.7), c: [.6, .78, .78, .78, .78] }; }
+      if (name === 'low') { const f = dirW(.2, -1, .3), n = dirW(1, 0, .2); return { W: S.add(dW(.45, -1.35, .55)), q: npHandQ(f, n), pole: dirW(.7, -.2, -.7), c: [.5, .5, .5, .5, .5] }; }
+      if (name === 'offer') { const X = P0.offer;   // the big hand held out low and open (to a dawdling child behind it, or to a thing it takes for one)
+        if (!X) { const f = dirW(.25, -.8, -.55), n = dirW(.1, .3, -1); return { W: S.add(dW(.5, -1.45, -.25)), q: npHandQ(f, n), pole: dirW(.8, 0, .3), c: [.2, .15, .15, .2, .25] }; }
+        const to = X.clone().sub(S).setY(0).normalize(), f = to.clone().add(V(0, -.7, 0)).normalize(), n = V(0, 1, 0).addScaledVector(to, -.4).normalize();
+        return { W: X.clone().add(V(0, .55 * SC, 0)).addScaledVector(to, -.3 * SC), q: npHandQ(f, n), pole: dirW(sx * .8, 0, -.3), c: [.2, .12, .12, .18, .22] }; }
+      if (name === 'point' || name === 'pointc') {   // (the crook raised along the line to the thing, its foot first; dip: a small push at each one counted)
+        const X = name === 'pointc' ? P0.pointc : P0.point, d = X.clone().sub(S).normalize(), dip = P0.dip || 0;
+        const qq = holdQ(d.clone().add(V(0, -.18 * dip, 0)).normalize(), V(0, -1, 0));
+        return { W: S.clone().addScaledVector(d.clone().add(V(0, -.5, 0)).normalize(), (1.5 + .08 * dip) * SC), q: qq, pole: V(0, -1, 0).add(dirW(sx * .5, 0, 0)), c: [.6, 1.23, 1.23, 1.23, 1.23] }; }
+      if (name === 'finger') { const d = P0.finger.clone().sub(S).normalize();   // (sat, the crook planted: it points with the other hand, one long finger)
+        return { W: S.clone().addScaledVector(d, 1.55 * SC), q: npHandQ(d, V(0, -1, 0)), pole: V(0, -1, 0).add(dirW(sx * .5, 0, 0)), c: [.9, 0, .95, .95, .95] }; }
+      if (name === 'tap') { const X = P0.tap.clone(); X.y += .14 * (1 - (P0.dip || 0)); const qq = npHandQ(dirW(0, -1, .3), dirW(-sx * .4, 0, -1));
+        return { W: X.sub(inHand(Pa.tip(sx), qq)), q: qq, pole: dirW(sx * .8, .3, -.4), c: [.8, 0, .9, .9, .9] }; }
+      if (name === 'count') { const hd = Pa.head.getWorldPosition(V()), n = Math.max(0, Math.min(5, P0.n ?? 3)), pump = P0.pump || 0, k = P0.toward || 0;
+        const qq = npHandQ(dirW(sx * .25, 1, .1), dirW(-sx * .3, 0, -1)); if (k) qq.premultiply(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), sx * .5 * k));
+        return { W: hd.add(dW(sx * .85, -.2 - .06 * pump, .6)), q: qq, pole: dirW(sx * .6, -1, 0), c: CURLS[n].map((c, i) => Math.min(1, c + .5 * pump * (1 - c))), sp: n >= 3 ? 1 : .4 }; }
+      if (name === 'fix') { const c = P0.cBox.getCenter(V()), hw = (P0.cBox.max.x - P0.cBox.min.x + P0.cBox.max.z - P0.cBox.min.z) / 4, touch = c.add(dirW(-hw - .042, .03, 0));
+        const qq = new T.Quaternion().setFromAxisAngle(dirW(1, 0, 0), -(P0.tilt - .24) * .8).multiply(npHandQ(dirW(.12, -1, .1), dirW(1, 0, 0)));
+        return { W: touch.sub(inHand(V(0, -(NPL.palm + NPL.f1 * .8), .018), qq)), q: qq, pole: dirW(sx * .8, -.2, -.6), c: [.35, .12, .12, .16, .22] }; }
+      if (name === 'knee') {   // sat: the forearm along its thigh, the wrist over the knee, the hand hanging loose
+        const kn = Pa.leg[sx].kn.getWorldPosition(V()).add(dW(0, .1, .2)), f = dirW(0, -1, .35);
+        return { W: kn, q: npHandQ(f, dirW(-sx, 0, 0)), pole: dirW(sx * .6, -.2, -.6), c: [.4, .45, .5, .55, .6] }; }
+      return pose(sx, 'hang');
+    };
+    for (const sx of [1, -1]) {
+      const [a, b, kb] = q[sx > 0 ? 'L' : 'R'], A0 = pose(sx, a), B0 = a === b ? A0 : pose(sx, b);
+      let W = A0.W;
+      if (a !== b) { const S = Pa.arm[sx].sh.getWorldPosition(V()), va = A0.W.clone().sub(S), vb = B0.W.clone().sub(S), la = va.length(), lb2 = vb.length();
+        const rot = new T.Quaternion().setFromUnitVectors(va.clone().normalize(), vb.clone().normalize()), part = new T.Quaternion().slerp(rot, kb);
+        W = S.add(va.normalize().applyQuaternion(part).multiplyScalar(la + (lb2 - la) * kb)); }
+      npArm(Pa.arm[sx], W, A0.pole.clone().lerp(B0.pole, kb), A0.q.clone().slerp(B0.q, kb), SC);
+      Pa.curl(sx, A0.c.map((c, i) => c + (B0.c[i] - c) * kb), (A0.sp || 0) + ((B0.sp || 0) - (A0.sp || 0)) * kb);
+    }
+    // the crook goes where the hand has it: through the fist, along the hand's x (toward its foot), the hook turned forward
+    // (held lower down the shaft when it sits)
+    if (Pa.staff) { const wr = Pa.arm[-1].wr, G0 = wr.localToWorld(GRIP_AT.clone()), D = V(1, 0, 0).applyQuaternion(wr.getWorldQuaternion(new T.Quaternion())).normalize();
+      G0.addScaledVector(D, -(NP_GRIP * SC - gl));
+      const y = D.clone().negate(), x0 = dirW(0, 0, 1), xa = x0.addScaledVector(y, -x0.dot(y)).normalize(), za = V().crossVectors(xa, y);
+      root.updateMatrixWorld(); Pa.staff.position.copy(root.worldToLocal(G0));
+      Pa.staff.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xa, y, za)).premultiply(root.getWorldQuaternion(new T.Quaternion()).invert());
+      // never into the ground (swinging it between a point and the ground): the shaft slides up through the fist instead
+      Pa.staff.updateMatrixWorld(true); const ft = Pa.staff.localToWorld(V(0, -NP_GRIP, 0)), under = gy(ft.x, ft.z) - ft.y;
+      if (under > 0 && D.y < -.2) { G0.addScaledVector(D, under / D.y); Pa.staff.position.copy(root.worldToLocal(G0)); } }
+  };
+  drive.st = st; drive.sitFz = k => SIT.fz * smooth(0, .85, k) * SC;
+  return drive;
+}
+// a live visit with the Parent in it. kind 'parent': its own walk or sit (with its child or two, drawn here); else the
+// children's visit it came along to (nbLive draws the children and calls par.plan with their times, par.tick each frame)
+function npLive(root, a, kidsOf = null) {
+  const nb = a.nb || {}, visit = nb.visit || 'walk', beats = nb.beats || [], beat = k => beats.find(b => b.beat === k), seed = nbHash((a.id || 'np') + 'P');
+  const LEN = a.start && a.end ? (Date.parse(a.end) - Date.parse(a.start)) / 1000 : 1200, own = !kidsOf;
+  const clock = own ? visitClock(root, LEN) : null;
+  const Pa = npBody(root, 2), drive = npRig(root, Pa), shadow = npShadow(root, Pa), SC = Pa.sc, PI = Math.PI;
+  Pa.g.visible = false; Pa.staff.visible = false;
+  root.userData.np = Pa;   // (for testing)
+  const pocket = beat('pocket') ? npPocket(Pa, beat('pocket').thing) : null;
+  // its own children (a walk: the one it holds; sat: one or two with it)
+  const kids = own ? (nb.members || []).filter(m => !m.sib).slice(0, 2).map((m, i) => { const N = nbMember(root, m, seed + i * 7 + 1); N.B.g.visible = false; N.sack.visible = false; N.B.R.rate('sh-1', 7); N.B.R.rate('el-1', 7); return { N, m, i, ph: 0, yaw: 0, cx: null }; }) : [];
+  root.userData.npKids = kids;
+  const sees = (a.seeing ?? 0) >= 2 || !!(a.nbFam || {}).lantern;   // (the children's true shadows: as in nbLive)
+  const held = kids[0] || null, sitting = visit === 'sit', K = () => A.K?.root ? A.K.root.getWorldPosition(V()) : null;
+  const things = [];
+  // ---- the plan: legs (walks) and stands, with its moments
+  let plan = null;
+  const mk = (kt = {}) => {
+    const ph = [], acts = [];
+    let t = own ? 2 : (kt.first ?? 0) + 3;
+    const walkTo = (path, o = {}) => { const leg = npLeg(path, NP_V, o); ph.push({ t0: t, t1: t + leg.dur, leg, held: o.held ?? !!held }); t += leg.dur; return leg; };
+    const stand = (at, face, dur, o = {}) => { const p = { t0: t, t1: t + dur, at, yaw: Math.atan2(face[0] - at[0], face[1] - at[1]), stand: true, ...o }; ph.push(p); t += dur; return p; };
+    const dOf = x => npAtX(NP_WALK, x), end = NP_WALK.length - 1, total = pathLen(NP_WALK);
+    const mis = beat('mistake') ? npThingKey(beat('mistake').thing) : null;
+    // the mistake: on its way in from the west, where the thing stands (left out if its way in doesn't pass there)
+    const misStop = (dFrom, dTo) => { if (!mis) return null; const dm = dOf(NP_THINGS[mis]); return dm > Math.min(dFrom, dTo) + 3 && dm < Math.max(dFrom, dTo) - 3 ? dm : null; };
+    const wayIn = (dFrom, dTo, o = {}) => {   // along its side of the road, stopping at the mistaken thing if it is on the way
+      const dm = misStop(dFrom, dTo);
+      if (dm != null) { walkTo(npCut(NP_WALK, dFrom, dm), o); const [mx, mz, hd] = atDist(NP_WALK, dm), at = [mx, mz], f = [mx + Math.sin(hd) * 4, mz + Math.cos(hd) * 4];
+        const tx = mx + Math.sin(hd) * 1.6 + Math.cos(hd) * .6, tz = mz + Math.cos(hd) * 1.6 - Math.sin(hd) * .6;   // (ahead, a little to its left)
+        things.push(npProp(root, mis, [tx, tz], hd + .4)); stand(at, f, 16, { mistake: V(tx, gy(tx, tz), tz) });
+        walkTo(npCut(NP_WALK, dm, dTo)); }
+      else walkTo(npCut(NP_WALK, dFrom, dTo), o);
+    };
+    let mainStand = null, extra = null;
+    if (visit === 'walk') {
+      // (the child dawdles on the way from the keep to the lake, in front of the keep; its costume is put straight at the lake)
+      const d0 = 0, dK = dOf(NP_STAND.keep.x), dL = dOf(NP_STAND.lake.x);
+      const dw = beat('dawdle') && held ? (dOf(-1) - dK) / NP_V + 1.2 : null;
+      const legsT = [npLeg(npCut(NP_WALK, d0, dK), NP_V).dur + (mis ? 18 : 0), npLeg(npCut(NP_WALK, dK, dL), NP_V, { dw }).dur, npLeg(npCut(NP_WALK, dL, total), NP_V).dur].reduce((s, x) => s + x, 0);
+      const free = Math.max(70, LEN - 4 - legsT), keepT = Math.max(55, free * .62), lakeT = Math.max(15, free - keepT);
+      wayIn(d0, dK); mainStand = stand(atDist(NP_WALK, dK).slice(0, 2), NP_STAND.keep.face, keepT);
+      walkTo(npCut(NP_WALK, dK, dL), { dw }); extra = stand(atDist(NP_WALK, dL).slice(0, 2), NP_STAND.lake.face, lakeT);
+      walkTo(npCut(NP_WALK, dL, total));
+    } else if (sitting) {
+      const S0 = NP_SITS[nb.spot === 'forest' ? 'forest' : 'lake'], west = S0.from === 'west';
+      const road = west ? npCut(NP_WALK, 0, dOf(S0.via[0][0] - 3)) : npCut(NP_WALK, total, dOf(S0.via[0][0] + 1));
+      const inPath = [...road, ...S0.via, S0.at], tIn = npLeg(inPath, NP_V).dur, out = [...inPath].reverse();
+      const seat = Math.max(30, LEN - 4 - 2 * tIn - 16);
+      walkTo(inPath); mainStand = stand(S0.at, S0.face, seat + 16, { sit: [t + 1.5, t + seat + 14.5] }); walkTo(out);
+    } else {   // standing back on the road while the children are at the wall (or, October 31, further along, watching the whole family)
+      const S0 = visit === 'allhallows' ? NP_STAND.night : NP_STAND.back, dS = dOf(S0.x), d0 = dOf(-40);
+      const tin = npLeg(npCut(NP_WALK, d0, dS), NP_V).dur + (misStop(d0, dS) != null ? 18 : 0), tout = npLeg(npCut(NP_WALK, dS, d0), NP_V).dur;
+      const leave = Math.min(Math.max((kt.leave ?? LEN - 60) + 4, t + tin + 30), LEN - tout - 1);
+      wayIn(d0, dS); mainStand = stand(atDist(NP_WALK, dS).slice(0, 2), S0.face, Math.max(20, leave - t - tin)); walkTo(npCut(NP_WALK, dS, d0), { held: false });
+    }
+    // its moments, at the stand they belong to: the first few soon after it arrives, the rest spread over the stand
+    const S = mainStand, len = S.t1 - S.t0, put = (name, dur, o = {}) => acts.push({ name, dur, st: S, ...o });
+    const at0 = S.t0;
+    if (!sitting) put('look', 6.6);
+    const pts = (beat('point')?.at || []);
+    if (pts[0]) put('point', 4.6, { target: pts[0] });
+    const cnt = beat('count');
+    if (cnt) put('count', 0, { really: cnt.really, says: cnt.says, counted: !!beat('counted'), crook: !held || sitting });
+    const later = [];
+    if (beat('listen')) later.push(['listen', 9]);
+    if (beat('breath') && (held || sitting) && kids.length) later.push(['breath', 10.4]);
+    if (pts[1]) later.push(['point', 4.6, { target: pts[1] }]);
+    // (the count's length: each head tapped or pointed at, each empty one, each hand of five flashed, one more for him)
+    for (const x of acts) if (x.name === 'count') { const n = x.crook ? Math.max(x.really, x.says) : 1 + Math.max(0, x.says - x.really), fl = Math.ceil(Math.max(1, x.says) / 5) + (x.counted ? 1 : 0);
+      x.dur = (x.crook ? 1.4 + n * 1.15 : 1.4 + n * 1.45) + .9 + fl * 1.25 + 2.4 + (x.counted ? 1.6 : 0) + 1.2; }
+    let tt = at0 + (sitting ? S.sit[0] - S.t0 + 6 : 0);
+    for (const x of acts) { x.t0 = tt; tt += x.dur + (x.name === 'look' ? 0 : 2.5); }
+    const room = S.t1 - 6 - tt;
+    later.forEach(([name, dur, o], i) => { const t0 = tt + room * (i + 1) / (later.length + 1) - dur / 2; if (t0 > tt) acts.push({ name, dur, t0, st: S, ...(o || {}) }); });
+    if (extra) { acts.push({ name: 'look', dur: 6.6, t0: extra.t0, st: extra });   // (by the lake: it looks that place over too; and puts the child's costume straight)
+      if (beat('dawdle') && held) acts.push({ name: 'straighten', dur: 3.0, t0: extra.t0 + 7.4, st: extra }); }
+    acts.sort((p, q) => p.t0 - q.t0);
+    // the hands in its shadow (dusk): a while, in the middle of its longest stand
+    const pup = beat('puppet') ? { t0: S.t0 + len * .3, t1: Math.min(S.t1 - 5, S.t0 + len * .3 + 45) } : null;
+    return { ph, acts, stand: S, extra, pup, end: ph.at(-1).t1 };
+  };
+  // ---- where it is, s seconds in
+  const where = s => {
+    const p = plan.ph.find(x => s >= x.t0 && s < x.t1) || (s < plan.ph[0].t0 ? null : s >= plan.end ? null : plan.ph.at(-1));
+    if (!p) return null;
+    let dist = 0; for (const x of plan.ph) { if (x === p) break; if (x.leg) dist += x.leg.L; }
+    if (p.leg) { const u = s - p.t0, d = p.leg.d(u), [x, z] = atDist(p.leg.path, d);
+      const hdg = (dd) => { const A0 = atDist(p.leg.path, Math.max(0, dd - 1.3)), B0 = atDist(p.leg.path, Math.min(p.leg.L, dd + 1.3)); return Math.atan2(B0[0] - A0[0], B0[1] - A0[1]); };
+      let yaw = hdg(d); const prev = plan.ph[plan.ph.indexOf(p) - 1];
+      if (prev?.stand && u < 1.6) yaw = lerpA(prev.yaw, yaw, smooth(0, 1.6, u));   // (turned back to its way before it sets off)
+      return { p, x, z, yaw, amp: p.leg.amp(u), dist: dist + d, u };
+    }
+    const u = s - p.t0, prev = plan.ph[plan.ph.indexOf(p) - 1], next = plan.ph[plan.ph.indexOf(p) + 1];
+    let yaw = p.yaw, turn = 0;
+    if (prev?.leg) { const [ax, az] = atDist(prev.leg.path, prev.leg.L - 1.3), yin = Math.atan2(p.at[0] - ax, p.at[1] - az); yaw = lerpA(yin, p.yaw, smooth(0, 1.6, u)); turn = Math.max(turn, .42 * Math.sin(Math.min(1, u / 1.8) * PI)); }
+    if (next?.leg) { const [bx, bz] = atDist(next.leg.path, 1.3), yout = Math.atan2(bx - p.at[0], bz - p.at[1]), w = smooth(p.t1 - 1.8, p.t1, s); yaw = lerpA(yaw, yout, w); turn = Math.max(turn, .42 * Math.sin(Math.max(0, Math.min(1, (s - (p.t1 - 1.8)) / 1.8)) * PI)); }
+    return { p, x: p.at[0], z: p.at[1], yaw, amp: turn, dist: dist + u * NP_V, u };   // (stepping round on the spot: no stride while stood)
+  };
+  const lerpA = (a0, b0, k) => a0 + Math.atan2(Math.sin(b0 - a0), Math.cos(b0 - a0)) * k;
+  const bump = (k, a0, b0) => k > a0 && k < b0 ? Math.sin((k - a0) / (b0 - a0) * PI) : 0;
+  // ---- the moments: what the arms, head and child do, k seconds into each
+  const kidPos = () => (kidsOf?.() || []).filter(x => x.N.B.g.visible).map(x => x.N.B);
+  const act = (x, k, ctx, q, kid) => {
+    const L0 = q.L, R0 = q.R, base = (pairL, pairR) => { if (pairL) q.L = pairL; if (pairR) q.R = pairR; };
+    const into = (a0, b0, k0, d = .9) => [a0, b0, smooth(k0, k0 + d, k)];
+    if (x.name === 'look') {   // it looks the place over: across, up, along, and back
+      const f = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), sd = V(f.z, 0, -f.x), hp = V(q.x, gy(q.x, q.z), q.z);
+      const pts = [f.clone().multiplyScalar(9).addScaledVector(sd, 3).add(V(0, 2, 0)), f.clone().multiplyScalar(8).addScaledVector(sd, -5).add(V(0, 3, 0)), f.clone().multiplyScalar(12).addScaledVector(sd, 2).add(V(0, 5, 0)), f.clone().multiplyScalar(7).add(V(0, 1, 0))];
+      const i = Math.min(3, Math.floor(k / 1.65)); q.look = hp.add(pts[i]); q.eyeW = 1; if (kid) kid.look = [q.look.x, q.look.z];
+    } else if (x.name === 'point') {
+      const X = npPointAt(x.target, K()); q.look = X; q.eyeW = 1; if (kid) kid.look = [X.x, X.z];
+      if (sitting) q.L = k < 2.2 ? into(L0[1], 'finger', 0) : into('finger', L0[1], 3.6); else { q.R = k < 2.2 ? into('staff', 'point', 0) : into('point', 'staff', 3.6); q.crookFree = true; }
+      q.P.point = q.P.finger = X;
+    } else if (x.name === 'count') {
+      // (held: lets go, taps the child's head, then the empty air beside it, once for each it thinks is there; or from afar the
+      // crook pointed at each in turn. Then the number held up by its head: a full hand for every five past five, the rest
+      // after; sometimes one finger more, its eye turned on the keep: it counts him too)
+      const crook = x.crook, n = crook ? Math.max(x.really, x.says) : 1 + Math.max(0, x.says - x.really), hand = sitting ? 'knee' : held ? 'grip' : 'hang';
+      const tapEnd = 1.4 + n * (crook ? 1.15 : 1.45), flashes = []; let left = Math.max(1, x.says); while (left > 5) { flashes.push(5); left -= 5; } flashes.push(left);
+      if (x.counted) flashes.push(Math.min(5, flashes.at(-1) + 1));
+      const fEnd = tapEnd + .9 + flashes.length * 1.25, hold = fEnd + 2.4 + (x.counted ? 1.6 : 0);
+      // (each one in turn: the hand carried from the last to the next, then a small push down on it)
+      const them = crook ? kidPos() : [], tgt = j => crook
+        ? (them.length && j < x.really ? them[j % them.length].g.localToWorld(V(0, 1.0, 0)) : V(q.x, gy(q.x, q.z) + .6, q.z).add(V(Math.sin(q.yaw + .5 * (j - n / 2)) * 5, 0, Math.cos(q.yaw + .5 * (j - n / 2)) * 5)))   // (past the real ones: empty grass)
+        : (() => { const [lx, fz] = [[0, 0], [.75, 0], [.3, .72], [.95, .62], [-.25, .78]][Math.min(j, 4)];   // (the empty ones: round the child on its own side, all within its reach)
+          return ctx.cTop.clone().add(V(Math.cos(q.yaw) * lx + Math.sin(q.yaw) * fz, 0, -Math.sin(q.yaw) * lx + Math.cos(q.yaw) * fz)); })();
+      q.P.tap = q.P.pointc = q.P.finger = tgt(n - 1);
+      if (k < tapEnd) {
+        const step = crook ? 1.15 : 1.45, i = Math.max(0, Math.floor((k - 1.4) / step)), kk = k - 1.4 - i * step;
+        const X = i > 0 ? tgt(i - 1).lerp(tgt(i), smooth(0, .42, kk)) : tgt(0);
+        if (crook) { q.P.pointc = X; q.P.dip = bump(kk, .45, .85); q.R = k < 1.4 ? into('staff', 'pointc', .3) : ['pointc', 'pointc', 1]; q.crookFree = true; q.look = X; q.eyeW = 0;
+          if (sitting) { q.R = ['staff', 'staff', 1]; q.crookFree = false; q.P.finger = X; q.L = k < 1.4 ? into(hand, 'finger', .3) : ['finger', 'finger', 1]; }
+        } else { q.P.tap = X; q.P.dip = bump(kk, .55, .95); q.L = k < 1.4 ? into(hand, 'tap', .2, 1.1) : ['tap', 'tap', 1]; q.look = X; q.eyeW = 0; }
+      } else if (k < hold) {
+        const kf = k - tapEnd - .9, i = Math.max(0, Math.min(flashes.length - 1, Math.floor(kf / 1.25))), kk = kf - i * 1.25;
+        q.P.n = kf < 0 ? 0 : flashes[i]; q.P.pump = kf < 0 ? 0 : i > 0 ? bump(kk, -.25, .3) : 0; q.P.toward = x.counted && i === flashes.length - 1 ? smooth(0, .6, kk) : 0;
+        const from = crook ? (sitting ? 'finger' : hand) : 'tap'; q.L = into(from, 'count', tapEnd, 1.0);
+        if (crook && !sitting) q.R = into('pointc', 'staff', tapEnd - .4, 1.2);
+        const hp = Pa.arm[1].wr.getWorldPosition(V()).add(V(0, .25, 0));
+        q.look = x.counted && kf > (flashes.length - 1) * 1.25 - .6 ? npPointAt('the keep') : hp; q.eyeW = x.counted && kf > (flashes.length - 1) * 1.25 - .6 ? 1 : 0;
+      } else { q.L = into('count', held && !sitting ? 'low' : hand, hold, 1.0); if (k > hold + .8) q.L = into(held && !sitting ? 'low' : hand, hand, hold + .8, .8); }
+      if (kid) { kid.freeze = k > 1.6 && k < hold; kid.hold = held && !sitting ? 1 - smooth(.2, .9, k) + smooth(hold + .9, hold + 1.6, k) : 0; kid.look = null; }
+    } else if (x.name === 'straighten') {   // the child's head, knocked askew on the way, put straight
+      q.L = k < 1.6 ? into('grip', 'fix', 0, 1) : into('fix', 'grip', 2.1, .9); q.look = ctx.cTop.clone(); q.eyeW = 0;
+      if (kid) { kid.tilt = .24 * (1 - smooth(.9, 1.6, k)); kid.hold = 1 - smooth(0, .4, k) + smooth(2.2, 2.9, k); kid.freeze = k > .4 && k < 2.3; }
+    } else if (x.name === 'listen') {   // still, its head tipped to turn one eye up, as if something were said far above; its breath held; the child still too
+      const f = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), up = V(q.x, gy(q.x, q.z), q.z).addScaledVector(f, 2).add(V(-f.z * 3, 14, f.x * 3));
+      if (k > .4 && k < x.dur - .6) { q.look = up; q.eyeW = 1; q.hush = true; }
+      if (kid) { kid.freeze = k > .8 && k < x.dur - .2; }
+    } else if (x.name === 'breath') {   // the long breath: the head down in front of the child, one long sigh rolling toward the keep, the stump's light swelling
+      const lb = smooth(0, 1.4, k) * (1 - smooth(8.6, 10.2, k)); q.lb = lb; q.sigh = bump(k, 2.6, 8.4); q.twist = Math.max(q.twist || 0, .3 * lb);
+      if (ctx.cTop) { q.look = ctx.cTop.clone().add(V(-Math.cos(q.yaw) * .15 + Math.sin(q.yaw) * .55, .2, Math.sin(q.yaw) * .15 + Math.cos(q.yaw) * .55)).lerp(q.look || ctx.cTop, 1 - lb); q.eyeW = (q.eyeW || 0) * (1 - lb); }
+      if (kid) kid.freeze = k > 1 && k < 9.4;
+    }
+  };
+  // what it looks at, standing about (in slow spells: the keep, side-on; the child; along the road; the sky; you, now and then)
+  const idleLook = (s, q, ctx, kid) => {
+    const w = Math.floor((s + seed) / 13), r = nz(w * 7.7 + seed), f = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)), hp = V(q.x, gy(q.x, q.z), q.z);
+    if (r < .38) { q.look = npPointAt('the keep'); q.eyeW = 1; }
+    else if (r < .55 && ctx.cTop) { q.look = ctx.cTop.clone(); q.eyeW = 0; }
+    else if (r < .62 && kidsOf) { const them = kidPos(); if (them.length) { const b = them[Math.floor(nz(w * 3.1) * them.length)]; q.look = b.g.localToWorld(V(0, 1, 0)); q.eyeW = 1; } }   // (the children it brought)
+    else if (r < .7) { q.look = hp.addScaledVector(f, 9).add(V(f.z * (r - .62) * 60, 2, -f.x * (r - .62) * 60)); q.eyeW = 1; }
+    else if (r < .8) { const k0 = K(); q.look = k0 ? k0.add(V(0, 1.2, 0)) : npPointAt('the keep'); q.eyeW = 1; }
+    else if (r < .9 && A.page?.allowed) { q.look = A.camera.position.clone(); q.eyeW = 1; }   // (you: side-on, one eye; not with "No tricks, please")
+    else { q.look = hp.addScaledVector(f, 6).add(V(0, 4, 0)); q.eyeW = 1; }
+    if (kid) { const r2 = nz(Math.floor((s + 5) / 7) * 3.3 + seed); kid.look = r2 < .4 ? [-6, 0] : r2 < .6 ? [q.x, q.z] : null; }
+  };
+  // ---- the child it holds (and, sat, the second one): where, and how
+  const kidTick = (c, s, t, dt, me, q, ctx, kq) => {
+    const N = c.N, B = N.B;
+    let cx, cz, cyaw, walkV = 0;
+    const leftOf = (x, z, yaw, d = NP_CL) => [x + Math.cos(yaw) * d, z - Math.sin(yaw) * d];
+    if (sitting && c.i === 1) {   // the second: behind them on the way, then a few steps off on its own
+      const lag = where(Math.max(plan.ph[0].t0, s - 2.6)) || me; [cx, cz] = leftOf(lag.x, lag.z, lag.yaw, -.9); cyaw = lag.yaw;
+    } else [cx, cz] = leftOf(me.x, me.z, me.yaw), cyaw = me.yaw;
+    // (sat: they go to their places beside it, and come back to its hand when it gets up)
+    if (sitting && plan.stand.sit) { const S = plan.stand, [a0, a1] = S.sit, F = S.at, y = S.yaw, f = [Math.sin(y), Math.cos(y)], l = [Math.cos(y), -Math.sin(y)];
+      const spot = c.i === 0 ? [F[0] + l[0] * 1.9 + f[0] * .9, F[1] + l[1] * 1.9 + f[1] * .9] : [F[0] - l[0] * 2.0 + f[0] * 1.6, F[1] - l[1] * 2.0 + f[1] * 1.6];
+      const k = smooth(a0 - 1.2, a0 + 1.6, s) * (1 - smooth(a1 - 1.5, a1 + .8, s));
+      if (k > 0) { const bx = cx, bz = cz; cx = bx + (spot[0] - bx) * k; cz = bz + (spot[1] - bz) * k;
+        // (there: facing what it watches, the water or the keep, a little turned each their own way)
+        const wx = F[0] + f[0] * 12, wz = F[1] + f[1] * 12;
+        cyaw = k > .995 ? Math.atan2(wx - spot[0], wz - spot[1]) + (c.i === 0 ? .25 : -.3) : s < (a0 + a1) / 2 ? Math.atan2(spot[0] - bx, spot[1] - bz) : Math.atan2(bx - spot[0], bz - spot[1]); } }
+    // (the dawdle, between the keep and the lake: it stops, lets go, wanders a step off the road to look at something; trots up after)
+    let thing = null, tilt = c.tiltK || 0;
+    const L0 = me.p; if (held === c && L0.leg?.dw != null) { const r = me.u - L0.leg.dw;
+      if (r >= 0 && r < 10.2) {
+        const tC = r2 => Math.min(r2, .5) - (r2 > 0 ? Math.min(r2, .5) ** 2 / 1 : 0);   // (it slows to a stop over half a second)
+        const dStop = L0.leg.d(L0.leg.dw) + NP_V * tC(r), dNow = L0.leg.d(me.u), dk = dStop + (dNow - dStop) * smooth(7.0, 8.9, r);
+        const [px, pz, hd] = atDist(L0.leg.path, dk); cyaw = hd; [cx, cz] = leftOf(px, pz, hd);
+        thing = [cx - Math.cos(hd) * 5 - Math.sin(hd) * 2, cz + Math.sin(hd) * 5 - Math.cos(hd) * 2];   // (off the road on the far side from the keep, a little back)
+        const wv = smooth(.7, 2.4, r) * (1 - smooth(7.0, 8.9, r)), tl = Math.hypot(thing[0] - cx, thing[1] - cz) || 1;
+        cx += (thing[0] - cx) / tl * .55 * wv; cz += (thing[1] - cz) / tl * .55 * wv;
+        cyaw = lerpA(cyaw, Math.atan2(thing[0] - cx, thing[1] - cz), smooth(.5, 1.3, r) * (1 - smooth(6.7, 7.3, r)));
+        kq.hold = 1 - smooth(.1, .6, r) + smooth(8.8, 9.4, r); if (r > .4 && r < 6.6) kq.look = thing;
+        c.tiltK = tilt = Math.max(tilt, .24 * smooth(7.6, 8.6, r));
+      }
+    }
+    if (kq.tilt != null) c.tiltK = tilt = kq.tilt;
+    const moved = c.cx == null ? 0 : Math.hypot(cx - c.cx, cz - c.cz); c.cx = cx; c.cz = cz; c.ph += moved / .62 * PI;
+    const e = Math.atan2(Math.sin(cyaw - c.yaw), Math.cos(cyaw - c.yaw)); c.yaw = c.cx0 == null ? cyaw : c.yaw + e * Math.min(1, dt * 5); c.cx0 = 1;
+    B.g.visible = true; B.g.position.set(cx, gy(cx, cz), cz); B.g.rotation.y = c.yaw;
+    const seated = sitting && plan.stand.sit && s > plan.stand.sit[0] + 1.8 && s < plan.stand.sit[1] - 1.6;
+    let look = kq.look !== undefined ? kq.look : [cx + Math.sin(c.yaw) * 6, cz + Math.cos(c.yaw) * 6];
+    let crouch = 0, down = 0;
+    if (seated) { const w = Math.floor((s + c.i * 17) / 40), r = nz(w * 5.1 + seed + c.i);
+      // crouched, looking at the grass in front (the sheets, robes, wraps and tails only bob down a little and look: bent over, the whole costume tips)
+      if (r < .5) { const stiff = NB_NOSIT.has(N.c.costume ?? c.m?.costume); crouch = stiff ? .25 : 1; down = stiff ? .9 : .85; look = null; } else if (r < .8) look = [-6, 0]; else look = [me.x, me.z]; }
+    N.shadowK = sees ? 1 : 0;
+    nbPose(N, { walk: moved / Math.max(dt, 1e-3) > .15 ? c.ph : null, look, hold: c === held ? (kq.hold ?? 0) : undefined, holdSide: -1, splay: N.c.splay, tilt, freeze: !!kq.freeze, crouch, down }, t, dt);
+    B.g.updateMatrixWorld(true);
+  };
+  // ---- each frame
+  const tick = (t, dt, sNow = null) => {
+    dt = Math.min(dt, .1);
+    if (!plan) plan = mk(kidsOf ? par.kt : {});
+    const s = sNow ?? clock(t).since, me = where(s), cam = A.camera.position;
+    const on = !!me; Pa.g.visible = on; Pa.staff.visible = on;
+    for (const c of kids) if (!on) { c.N.B.g.visible = false; c.N.sync(); }
+    if (!on) { shadow(false); return; }
+    const p = me.p, sitP = p.sit ? smooth(p.sit[0], p.sit[0] + 4.5, s) * (1 - smooth(p.sit[1] - 4.5, p.sit[1], s)) : 0;
+    const q = { x: me.x, z: me.z, yaw: me.yaw, amp: me.amp, dist: me.dist, sit: sitP, L: null, R: ['staff', 'staff', 1], P: {}, look: null, eyeW: 0 };
+    if (sitP > 0) { const F = V(p.at[0], 0, p.at[1]), fz = drive.sitFz(sitP); q.x = F.x - Math.sin(q.yaw) * fz; q.z = F.z - Math.cos(q.yaw) * fz;
+      q.crookAt = F.clone().add(V(-Math.cos(q.yaw) * .7, 0, Math.sin(q.yaw) * .7)).add(V(Math.sin(q.yaw) * -.1, 0, Math.cos(q.yaw) * -.1)); }
+    // the child: holding on (its arm straight up into the big hand), or beside it
+    const kq = { hold: held && p.held !== false && !(sitting && p.stand) ? 1 : 0 };
+    if (held && sitting && p.stand) kq.hold = 1 - smooth(p.sit[0] - 1.2, p.sit[0] - .4, s) + smooth(p.sit[1] - .6, p.sit[1] + .2, s);
+    const ctx = {};
+    if (held) { const B = held.N.B; ctx.cHand = B.arm[-1].wr.localToWorld(V(0, -.045, 0)); ctx.cBox = new T.Box3().setFromObject(B.head); ctx.cTop = V(B.g.position.x, ctx.cBox.max.y, B.g.position.z); }
+    q.P.cHand = ctx.cHand; q.P.cBox = ctx.cBox; q.P.tilt = held?.tiltK ?? 0;
+    const holdBase = held && kq.hold > .5 ? 'grip' : sitting && p.stand && sitP > .3 ? 'knee' : 'hang';
+    q.L = [holdBase, holdBase, 1];
+    if (held && kq.hold > 0 && kq.hold < 1) q.L = ['hang', 'grip', kq.hold];
+    q.lean = held && !sitting ? kq.hold : 0;
+    if (!p.stand) { q.look = Pa.g.localToWorld(V(0, 3.2, 8)); if (me.x > -24 && me.x < -11 && p === plan.ph[0]) { q.look = V(-10, 2.5, 0); q.eyeW = 1; } }   // (on its way in: an eye on the keep as it comes up to it)
+    // (the dawdle: it walks on a moment before it notices the empty hand, stops, twists round, one eye back on the child;
+    // its hand loose at its side, held out open only as the child trots up)
+    if (held && p.leg?.dw != null) { const r = me.u - p.leg.dw;
+      if (r >= 0 && r < 10.2) { q.twist = .7 * smooth(.9, 2.6, r) * (1 - smooth(8.4, 9.6, r)); const wl = smooth(1.2, 2.1, r) * (1 - smooth(8.8, 9.6, r));
+        if (ctx.cTop) { q.look = q.look.clone().lerp(ctx.cTop, wl); q.eyeW = wl; }
+        q.L = r < 3 ? ['grip', 'hang', smooth(.2, 1.4, r)] : r < 8.3 ? ['hang', 'offer', smooth(6.9, 8.1, r)] : ['offer', 'grip', smooth(8.5, 9.3, r)]; q.lean = 0; } }
+    // the mistaken thing: it lets go of the child, holds its open hand out low to the thing and waits; taps its top, twice;
+    // looks from the thing to the child and back; takes the child's hand again and goes on
+    if (p.mistake) { const k = s - p.t0, X = p.mistake, top = X.clone().add(V(0, .62, 0)), hand = held ? 'grip' : 'hang';
+      q.P.offer = X.clone().add(V(0, .3, 0)); q.P.tap = top; q.P.dip = bump(k, 7.6, 8.0) + bump(k, 8.4, 8.8);
+      q.L = k < 6.5 ? into0(hand, 'offer', 1.6, 1.4, k) : k < 10 ? into0('offer', 'tap', 6.6, .9, k) : into0('tap', hand, 13.4, 1.3, k);
+      q.look = k < 10.5 || k > 12.6 ? top : ctx.cTop || top; q.eyeW = 0; kq.hold = held ? 1 - smooth(1.0, 1.6, k) + smooth(13.9, 14.6, k) : 0; kq.look = [X.x, X.z]; kq.freeze = k > 2 && k < 13.5; q.lean = held ? kq.hold : 0; }
+    // its moments at this stand, or standing about
+    let busy = false;
+    for (const x of plan.acts) if (x.st === p && s >= x.t0 && s < x.t0 + x.dur) { act(x, s - x.t0, ctx, q, kq); busy = true; break; }
+    if (p.stand && !busy && !p.mistake) { idleLook(s, q, ctx, held ? kq : null); if (p.t1 - s < 2) { q.look = Pa.g.localToWorld(V(0, 3.2, 8)); q.eyeW = 0; } }
+    drive(q, t, dt);
+    // the children it watches over go still whenever it moves (the count, pointing things out, listening)
+    par.acting = busy && x0name(p, s) !== 'look';
+    for (const c of kids) kidTick(c, s, t, dt, me, q, ctx, c === held ? kq : { look: kq.look, freeze: kq.freeze });
+    // its shadow, and the hands in it at dusk
+    const pu = plan.pup ? smooth(plan.pup.t0, plan.pup.t0 + 3.5, s) * (1 - smooth(plan.pup.t1 - 3.5, plan.pup.t1, s)) : 0;
+    shadow(true, pu, pu > 0 ? [Pa.head.getWorldPosition(V()).add(V(0, .3, 0)), Pa.arm[1].wr.getWorldPosition(V()), Pa.arm[-1].wr.getWorldPosition(V()), Pa.arm[1].sh.getWorldPosition(V()), Pa.arm[-1].sh.getWorldPosition(V())] : null);
+  };
+  const into0 = (a0, b0, k0, d, k) => [a0, b0, smooth(k0, k0 + d, k)];
+  const x0name = (p, s) => plan.acts.find(x => x.st === p && s >= x.t0 && s < x.t0 + x.dur)?.name;
+  const par = { tick, kt: {}, acting: false, plan(kt) { par.kt = kt; plan = null; }, get P() { return plan; } };
+  root.userData.npPlan = () => plan;   // (for testing)
+  if (own) return (t, dt) => { const g0 = A.ground; if (A.meshGround) A.ground = A.meshGround; try { tick(t, dt); } finally { A.ground = g0; } };
+  return par;
 }
 BEASTS.neighbours = {
   name: 'The Neighbours', hour: 17,

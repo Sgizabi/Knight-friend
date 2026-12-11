@@ -368,3 +368,61 @@ The preview panel: `keep.html?demo&outdoors=fish&at=0.4&nbtest` opens a dropdown
   twice (about 38 s and 92 s in) every one stops dead at once and hangs there, 10 s, then goes on. How often they
   come is as before (only the cut oddity no longer competes: about twice as often).
 - **The gate chalk** says the knight's own name, misspelt (the demo's "DEMMO" is the demo knight's name): unchanged.
+
+## 13. Session C: the Parent on the page, built (12-10; not live, not committed)
+
+`creatures.js` "THE PARENT, LIVE (session C)" (`npLive`, `npRig`, `npLeg`, `npShadow`, `npPocket`, `npProp`), just
+before `BEASTS.neighbours`; the mockup `npVisit` is left as it was (the approved reference). The brain's `parent`
+visits draw with `npLive` (own visits: `walk`, `sit`); in `supervise`, `trip` and October 31 `nbLive` runs it as a
+companion to the children. Preview: the panel's first 15 scenes (`docs/dev/nb-test.js` `PSCENES`, `parentAt` sets
+the visit so the asked-for moment comes a few seconds after it opens).
+
+What it does, and the defaults picked (keeper may change any):
+- **The walk**: up the old road from the west (x -54) with one or two children by the hand (the second a step behind,
+  2.6 s lagging), stops on the road by the keep (62% of its free time), walks on to a stand by the lake, then out
+  east. Speed 0.65 m/s, eased in and out. Head never turned to him full-on: side-on, one eye (the side-eye rule).
+- **The dawdle** happens between the keep and the lake (x about -1), so the mistake stop can't cut it; the costume
+  knocked askew stays askew until the **straighten** at the lake stand.
+- **Mistakes** (`mistake {thing}`): the thing is drawn only during the visit (milestone, sack, stump, thorn bush) on
+  the way in; it stops 16 s: lets go, offers its open hand low to the thing, taps its top twice, looks from the thing
+  to the child, takes the child's hand again.
+- **The count** {really, says}: lets go, taps each child's head (empty air at reachable spots for the ones that
+  aren't there), raises its hand on an arc past its side (not a straight blend; the wrist turns) and holds up the
+  fingers it says; a full hand flashed for each five. From afar (supervising, October 31) it counts with the crook,
+  a small push at each. **Counted**: one more finger, with an eye on the keep.
+- **Listening upward**: head tips to give one eye to the sky, breath held; the children go still.
+- **The long breath** (rare): head down, one long sigh of mist; the horn light swells and fades. Head drops ~0.4 m.
+- **The pocket** {thing}: the thing sticks out of a pocket on the coat front (small; a close-look detail).
+- **The puppet shadow** (rare): for 45 s (30% into its main stand) two big hands come down from high above in its
+  shadow only, strings to its head, wrists and shoulders; they lean with it, a little before it. No cross bar (no
+  marionette control, nothing that reads as a cross). Its shadow is drawn (the page sun casts none; same stencil as
+  the children's), always on, kept to at most ~2.3x its height (a low sun threw the hands 40 m off, unreadable).
+- **Sitting** (`sit` visits): off the road to the forest edge (-31.6, 14.2) or the lake shore (13.2, 26.0), lets go,
+  sits on the ground knees up (legs solved to the planted feet), crook upright beside it held lower down the shaft,
+  watching the keep (lake: left side to it, one eye). The children about its knees, crouching, looking about.
+- **While it acts** (count, listen, breath...) the children nearby freeze.
+- **The cowbell**: a synthesised bell (four partials near 405 Hz, a low-pass) on each swing of the clapper,
+  quieter with distance, panned; only after the viewer has clicked on the page, while it is visible and someone has
+  used it in the last 90 s (`keep.html` `beingSound`).
+- **Supervising**: stands back on the road (-12.6) behind the wall group; October 31: east of them on the road.
+- The crook never goes into the ground: when a swing would take its foot under, the shaft slides up through the fist.
+
+Measured (scripted, 30 s per scene, 10 samples/s): planted foot within 0.4 to 0.9 cm of the ground walking, within
+0.7 cm sat; crook foot never below the ground (0 of 1,500 samples, five scenes); the child's hand in its palm within
+2.8 to 3.9 cm; head level walking (4.08 to 4.10 m); grip on the crook within 16.5 cm at the worst blend, 8 cm still.
+Cost: 0.95 ms a frame on a walk; October 31 with the Parent 3.9 ms against 3.57 ms without (same machine, same view).
+
+Not done in C: jobs for the Parent (later, book §7), and release (`neighbours` stays out of `creatures.RELEASED`
+until the keeper says).
+
+After the keeper's first look at C (12-10, keeper's calls, built the same day):
+- **The head no longer spins round its back.** In "costume put straight" it went from the keep (behind it on its
+  right, -110 deg) to the child at its hip (+136 deg: the stooped head is forward of the child) by the short way, across
+  its back. Now the head always swings round the front (from one side to the other it goes by a point ahead), stays
+  within 100 deg of its shoulders, and for anything further back the shoulders turn too (up to ~30 deg, slowly).
+  Measured on all 15 scenes, 30 s each: never across the back; head to shoulders at most 100 deg (108 in the dawdle,
+  with the eye's roll).
+- **Sat, the children face what it watches** (the water at the lake, the keep at the forest edge; within 8 to 13 deg,
+  each turned a little its own way), not a fixed 50 deg off. Crouched, they look at the grass in front. The seven that
+  never sit (sheet, wraps, robe, cape, tail, leaves) only bob down a little and look down: bent over, the whole costume
+  tipped.
