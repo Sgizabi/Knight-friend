@@ -1,13 +1,14 @@
 {
-  "date": "2026-12-10",
-  "tokens": 9686,
+  "date": "2026-12-11",
+  "tokens": 16432,
   "by_model": {
-    "qwen/qwen3.8-27b": 9686
+    "openai/gpt-oss-120b": 11004,
+    "openai/gpt-oss-20b": 5428
   },
   "runs": [
     {
-      "note": "neighbours voice test",
-      "tokens": 9686
+      "note": "portrait test (6)",
+      "tokens": 16432
     }
   ]
 }
