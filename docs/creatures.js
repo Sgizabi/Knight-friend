@@ -15862,7 +15862,7 @@ function msBody(parent, o = {}) {
       const tat = G(sk);
       for (let i = 0; i < 8; i++) { const ph = (sx > 0 ? .25 : PI) + (PI - .3) * (i + .5) / 8, l = .06 + A.hash(i, sx + 3, 5) * .14;
         P(tat, A.box(.07, l, .012), M.coatD, [.325 * Math.sin(ph), -1.36 - l / 2 + .015, .325 * Math.cos(ph) * .7], { rot: [0, ph, (A.hash(i, sx, 2) - .5) * .3], jitter: .01 }); }
-      if (sx > 0) P(tat, A.box(.15, .2, .012), M.patch, [.31 * Math.sin(1.9), -.85, .31 * Math.cos(1.9) * .7 - .004], { rot: [0, 1.9, .06], jitter: .008 });   // a patch, sewn on long ago
+      if (sx > 0 && o.trim !== false) P(tat, A.box(.15, .2, .012), M.patch, [.31 * Math.sin(1.9), -.85, .31 * Math.cos(1.9) * .7 - .004], { rot: [0, 1.9, .06], jitter: .008 });   // a patch, sewn on long ago
       merge(tat); skirt[sx] = sk;
     }
   }
@@ -15871,8 +15871,10 @@ function msBody(parent, o = {}) {
   lath(chest, PR, coat ? M.coat : M.skin, [0, 0, 0], [0, 0, 0], [1, 1, .62], 12, .004);
   const rx = rAt(.05) + .013, rz = rAt(.05) * .62 + .013;
   let plumb = null;
-  if (coat) {
+  if (coat) {   // (o.trim false: the collar only, none of the surveyor's things: buttons, chain, patches, plumb bob)
     const col = new T.Mesh(new T.CylinderGeometry(.1, .135, .2, 10, 1, true), M.coatD); col.position.set(0, .975, -.005); col.scale.set(1, 1, .82); col.castShadow = true; chest.add(col);   // the collar, turned up
+  }
+  if (coat && o.trim !== false) {
     const det = G(chest);
     for (let i = 0; i < 6; i++) { const y = .14 + i * .125; P(det, A.cyl(.013, .013, .01, 8), M.brass, [.035, y, rAt(y) * .62 + .004], { rot: [PI / 2, 0, 0], jitter: 0 }); }
     P(det, A.box(.11, .045, .02), M.lapel, [.11, .6, rAt(.6) * .62 - .01], { rot: [-.1, .4, 0], jitter: .004 });   // a pocket flap
@@ -16120,6 +16122,281 @@ BEASTS.measurer = {
   view: [[-5.2, 2.5, 9.6], [-9.4, 1.9, 5.0]],
   knight: { place: 'roadside', action: 'stand', emote: 'question', note: 'being measured, apparently' },
   build(root) { return measurer(root); },
+};
+
+// ================================================================ THE ANNOTATOR (mockup: two heads to compare, kind=book and kind=jaw)
+// One of the Curious, on the Measurer's body kit (msBody, without the surveyor's things): a long clerk's coat stuck all
+// over with loose leaves, fingers longer still, and for a head a thick book bound in hide, two holes bored into its
+// fore-edge where eyes would be. It steps over the low south wall, stands behind Rooken and reads him over his shoulder
+// (head shut, sweeping along lines, a forefinger tracing them in the air above him, never touching). Then its head
+// opens (book: the covers swing apart sideways and the pages fan; jaw: the top cover lifts like a jaw) and with the
+// steel nib its right forefinger ends in, dipped in the wet red gutter of its own head, it writes his day on its own
+// open face, facing him, holding the page open with its other hand. The last line is about whoever is watching.
+// Then it shuts its head and goes back over the wall. (The lines are samples here: the real build would write true
+// lines from his diary, and the line about the watcher needs an opt-out like the jester's 'No tricks, please'.)
+const AN_L = { neck: .44, f: [.19, .15, .11] };
+const AN_ROOK = [-7.4, 1.0];   // (the page's 'courtyard' spot)
+const AN_IN = [[6, 8.6], [-3, 8.4], [-7.4, 8.1], [-8.8, 6.6], [-8.8, 5.15]];
+const AN_YARD = [[-8.8, 3.65], [-8.45, 3.45], [-7.6, 3.35], [-6.45, 3.05], [-6.45, 2.1]];
+const AN_AWAY = [[-8.8, 5.15], [-8.2, 6.8], [-3, 8.4], [4, 8.6], [16, 8.6], [30, 8.0]];
+const AN_FONT = "'Segoe Script', 'Brush Script MT', 'Snell Roundhand', cursive";
+const AN_OLD = [['mended the door. badly.'], ['sang to the fire'], ['slept in his boots'], ['counted the stones twice', 1], ['fed the hen'],
+  ['walked to the lake'], ['caught nothing'], ['came back slower'], ['is afraid of the dark', 1], ['is not afraid of the dark'], ['you were here then too']];
+const AN_PREV = [['the bell. no bell.'], ['slept badly']];
+// two feet standing at (x, z), turned to yaw (as msFeet lays them)
+const anStance = (x, z, yaw) => [1, -1].map(sx => ({ x: x + Math.cos(yaw) * sx * .12, z: z - Math.sin(yaw) * sx * .12, lift: 0, yaw, off: 0 }));
+// a long step over the low wall, one foot then the other: up fast, carried high, down late (hi: height, the foot kept level)
+const anOver = (A0, B0, k) => A0.map((f, i) => { const ki = msE((k - i * .42) / .58), b = B0[i];
+  const kp = msE((ki - .12) / .76); return { x: f.x + (b.x - f.x) * kp, z: f.z + (b.z - f.z) * kp, lift: .04 * Math.sin(Math.PI * ki), hi: .74 * msE(ki / .3) * (1 - msE((ki - .72) / .28)), yaw: msAng(f.yaw, b.yaw, kp), off: 0 }; });
+function anMats() {
+  const M = msMats();
+  return Object.assign(M, {
+    coat: texMat('#23272b', 'weave', { bump: .01 }), coatD: texMat('#23272b', 'weave', { bump: .01, side: T.DoubleSide }), lapel: texMat('#181b1e', 'weave', { bump: .008 }),
+    trou: texMat('#1e1f21', 'weave', { bump: .008 }),
+    hide: texMat('#8d6f5a', 'brushed', { bump: .006 }), hideD: new T.MeshStandardMaterial({ color: '#4c372b', roughness: .8, flatShading: true }),
+    edge: new T.MeshStandardMaterial({ color: '#cbbd98', roughness: .95, flatShading: true }), leaf: new T.MeshStandardMaterial({ color: '#d3c7a6', roughness: .95, flatShading: true, side: T.DoubleSide }),
+    blood: new T.MeshStandardMaterial({ color: '#5e0b08', roughness: .15, metalness: .05, flatShading: true }),
+    stain: new T.MeshStandardMaterial({ color: '#4a1a14', roughness: .7, flatShading: true }),
+    steel: new T.MeshStandardMaterial({ color: '#3a3c42', metalness: .85, roughness: .28, flatShading: true }),
+    ribbon: new T.MeshStandardMaterial({ color: '#4d0d10', roughness: .6, flatShading: true, side: T.DoubleSide }),
+  });
+}
+// a page you can write on: old writing baked in (brown, dried long ago), new lines drawn as far as the nib has gone
+function anPage(wm, hm, old, fresh, seed) {
+  const cw = 400, ch = Math.round(cw * hm / wm), c = document.createElement('canvas'), base = document.createElement('canvas');
+  c.width = base.width = cw; c.height = base.height = ch;
+  const x = c.getContext('2d'), b = base.getContext('2d');
+  b.fillStyle = '#d6caab'; b.fillRect(0, 0, cw, ch);
+  const gr = b.createRadialGradient(cw / 2, ch / 2, ch * .28, cw / 2, ch / 2, ch * .78); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(95,60,30,.4)'); b.fillStyle = gr; b.fillRect(0, 0, cw, ch);
+  for (let i = 0; i < 46; i++) { b.fillStyle = `rgba(110,68,38,${.05 + A.hash(i, seed, 3) * .13})`; b.beginPath(); b.arc(A.hash(i, seed, 1) * cw, A.hash(i, seed, 2) * ch, 1 + A.hash(i, seed, 4) * 5, 0, 7); b.fill(); }
+  b.font = `italic 29px ${AN_FONT}`; b.fillStyle = b.strokeStyle = 'rgba(78,40,26,.78)'; b.lineWidth = 3;
+  old.forEach(([s, crossed], i) => { const y = 50 + i * 46; b.fillText(s, 26, y); if (crossed) { b.beginPath(); b.moveTo(22, y - 8); b.lineTo(30 + b.measureText(s).width, y - 13); b.stroke(); } });
+  const y0 = 50 + old.length * 46 + 30, lines = fresh.map((s, i) => { let sz = 40; x.font = `italic ${sz}px ${AN_FONT}`; let w = x.measureText(s).width;
+    if (w > cw - 60) { sz = Math.floor(sz * (cw - 60) / w); x.font = `italic ${sz}px ${AN_FONT}`; w = x.measureText(s).width; } return { s, sz, w, x0: 28, y: y0 + i * 60 }; });
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+  const pg = { cw, ch, wm, hm, lines, tex, mat: new T.MeshStandardMaterial({ map: tex, roughness: .9 }), key: null };
+  // where the nib is (canvas px) partway along line i
+  pg.at = (i, p) => { const L = lines[i]; return [L.x0 + L.w * p, L.y - L.sz * .3 + Math.sin(p * L.w * .23) * L.sz * .2 * (p > 0 && p < 1)]; };
+  pg.draw = (prog, drips) => {
+    const key = prog.map(p => Math.round(p * 300)).join() + '|' + drips.map(d => Math.round(d)).join(); if (key === pg.key) return; pg.key = key;
+    x.drawImage(base, 0, 0); x.fillStyle = x.strokeStyle = '#9a1209';
+    lines.forEach((L, i) => { const p = prog[i]; if (!(p > 0)) return; x.font = `italic ${L.sz}px ${AN_FONT}`;
+      x.save(); x.beginPath(); x.rect(0, L.y - L.sz * 1.2, L.x0 + L.w * p + 1, L.sz * 2); x.clip(); x.fillText(L.s, L.x0, L.y); x.restore();
+      const d = drips[i]; if (d > 0) { const dx = L.x0 + L.w + 3; x.lineWidth = 3.5; x.beginPath(); x.moveTo(dx, L.y - 6); x.lineTo(dx + .5, L.y + d); x.stroke(); x.beginPath(); x.arc(dx + .5, L.y + d, 4.5, 0, 7); x.fill(); } });
+    pg.tex.needsUpdate = true; };
+  pg.draw(fresh.map(() => 0), fresh.map(() => 0));
+  return pg;
+}
+// the head: a thick book bound in hide. kind 'book' opens sideways (spine at the back, upright), 'jaw' lifts its top
+// cover (lying flat, hinged at the back). Gives set(open, t, riffle), the page it writes on, the gutter, the cover it holds.
+function anHead(head, M, kind, fresh) {
+  const PI = Math.PI, h = { leaves: [], ribbons: [] }, bk = G(head, [0, -.02, 0]); h.bk = bk;
+  const ribbon = (at, n) => { for (let i = 0; i < n; i++) { const r = G(bk, [at[0] + (i - (n - 1) / 2) * .018, at[1], at[2]]), l = .22 + A.hash(i, 7, 3) * .16;
+    P(r, A.box(.011, l, .0025), M.ribbon, [0, -l / 2, 0], { jitter: 0 }); P(r, A.box(.011, .02, .0025), M.ribbon, [.004, -l - .006, 0], { rot: [0, 0, .7], jitter: 0 }); h.ribbons.push({ r, ph: i * 1.7 }); } };
+  const eye = (parent, p) => { P(parent, A.ico(.017, 1), M.void, p, { scale: [1, 1.15, .7], jitter: 0 }); P(parent, A.ico(.021, 1), M.hideD, [p[0], p[1], p[2] - .004], { scale: [1, 1.15, .4], jitter: 0 }); };
+  if (kind === 'book') {
+    const TH = .15, H = .36, D = .26, Zb = -.1, OA = PI / 2 - .2; h.halves = {};
+    for (const s of [1, -1]) {
+      const pv = G(bk, [0, 0, Zb]); h.halves[s] = pv;
+      P(pv, A.box(.009, H, D), M.hide, [s * (TH / 2 - .0045), H / 2, D / 2], { jitter: .002 });
+      P(pv, A.box(.004, H * .86, .006), M.hideD, [s * (TH / 2 + .001), H / 2, D * .56], { jitter: 0 });   // a seam, sewn like skin
+      for (let i = 0; i < 9; i++) P(pv, A.box(.003, .004, .026), M.hideD, [s * (TH / 2 + .0015), H * .1 + i * H * .1, D * .56], { rot: [(i % 2 - .5) * .5, 0, 0], jitter: 0 });
+      for (const y of [.012, H - .012]) P(pv, A.box(.012, .024, .024), M.brass, [s * (TH / 2 - .003), y, D - .012], { jitter: 0 });   // worn brass corners
+      P(pv, A.box(TH / 2 - .012, H - .014, D - .012), M.edge, [s * ((TH / 2 - .012) / 2 + .0025), H / 2, D / 2 + .002], { jitter: 0 });
+      eye(pv, [s * TH * .25, H * .68, D - .003]);
+      const pg = s < 0 ? anPage(D - .012, H - .014, AN_PREV, fresh, 3) : anPage(D - .012, H - .014, AN_OLD, [], 5);
+      const pm = P(pv, new T.PlaneGeometry(D - .012, H - .014), pg.mat, [s * .0015, H / 2, D / 2 + .002], { rot: [0, s > 0 ? -PI / 2 : PI / 2, 0], jitter: 0, cast: false });
+      if (s < 0) { h.pg = pg; h.pm = pm; }
+    }
+    P(bk, A.box(TH + .004, H, .012), M.hide, [0, H / 2, Zb - .004], { jitter: .002 });   // the spine
+    P(bk, A.box(.016, H - .03, .006), M.blood, [0, H / 2, Zb - .002], { jitter: 0 });   // the gutter: wet
+    for (let i = 0; i < 6; i++) { const pv = G(bk, [0, 0, Zb]); P(pv, A.box(.0015, H - .03, D - .022), M.leaf, [0, H / 2, D / 2], { jitter: 0, cast: false }); pv.visible = false; h.leaves.push(pv); }
+    ribbon([0, .005, Zb + .004], 3);
+    h.gutter = () => bk.localToWorld(V(0, H * .32, Zb + .002));
+    h.hold = () => { const pv = h.halves[1]; pv.updateMatrixWorld(true); const q = wq0(pv);
+      return { E: pv.localToWorld(V(TH / 2 + .001, H * .5, D * .85)), along: V(0, 0, -1).applyQuaternion(q), out: V(1, 0, 0).applyQuaternion(q) }; };
+    h.set = (open, t, rif) => {
+      for (const s of [1, -1]) h.halves[s].rotation.y = s * open * (OA + Math.sin(t * .7) * .015);
+      bk.position.z = .12 * open;
+      h.leaves.forEach((lv, i) => { lv.visible = rif > 0 && rif < 1 && open > .3; lv.rotation.y = -OA * open + 2 * OA * open * msE((rif - i * .1) / .38); });
+    };
+  } else {
+    const W = .3, TH = .16, D = .34, Zh = -.13, AJ = 1.66;
+    P(bk, A.box(W, .009, D), M.hide, [0, .0045, Zh + D / 2], { jitter: .002 });
+    P(bk, A.box(W - .014, TH / 2 - .012, D - .012), M.edge, [0, .009 + (TH / 2 - .012) / 2, Zh + D / 2 + .002], { jitter: 0 });
+    const lo = anPage(W - .014, D - .014, AN_OLD, [], 5);
+    P(bk, new T.PlaneGeometry(W - .014, D - .014), lo.mat, [0, TH / 2 - .0015, Zh + D / 2 + .002], { rot: [-PI / 2, 0, 0], jitter: 0, cast: false });
+    const up = G(bk, [0, TH / 2, Zh]); h.up = up;
+    P(up, A.box(W, .009, D), M.hide, [0, TH / 2 - .0045, D / 2], { jitter: .002 });
+    P(up, A.box(.006, .004, D * .86), M.hideD, [.02, TH / 2 + .001, D / 2], { jitter: 0 });   // a seam, sewn like skin
+    for (let i = 0; i < 10; i++) P(up, A.box(.026, .003, .004), M.hideD, [.02, TH / 2 + .0015, D * .09 + i * D * .09], { rot: [0, (i % 2 - .5) * .5, 0], jitter: 0 });
+    for (const x of [-W / 2 + .012, W / 2 - .012]) P(up, A.box(.024, .012, .024), M.brass, [x, TH / 2 - .003, D - .012], { jitter: 0 });
+    P(up, A.box(W - .014, TH / 2 - .012, D - .012), M.edge, [0, (TH / 2 - .012) / 2 + .0025, D / 2 + .002], { jitter: 0 });
+    for (const sx of [1, -1]) eye(up, [sx * W * .2, TH * .26, D - .003]);
+    const pg = anPage(W - .014, D - .014, AN_PREV, fresh, 3);
+    h.pm = P(up, new T.PlaneGeometry(W - .014, D - .014), pg.mat, [0, .0015, D / 2 + .002], { rot: [PI / 2, 0, 0], jitter: 0, cast: false }); h.pg = pg;
+    P(bk, A.box(W, TH, .012), M.hide, [0, TH / 2, Zh - .004], { jitter: .002 });   // the spine
+    P(bk, A.box(W - .03, .008, .006), M.blood, [0, TH / 2, Zh + .001], { jitter: 0 });   // the gutter: wet, a throat
+    for (let i = 0; i < 6; i++) { const pv = G(bk, [0, TH / 2, Zh]); P(pv, A.box(W - .03, .0015, D - .022), M.leaf, [0, 0, D / 2], { jitter: 0, cast: false }); pv.visible = false; h.leaves.push(pv); }
+    ribbon([0, .004, Zh + .006], 3);
+    h.gutter = () => bk.localToWorld(V(-.03, TH / 2, Zh + .002));
+    h.hold = () => { up.updateMatrixWorld(true); const q = wq0(up);
+      return { E: up.localToWorld(V(.07, TH / 2 + .001, D * .85)), along: V(0, 0, -1).applyQuaternion(q), out: V(0, 1, 0).applyQuaternion(q) }; };
+    h.set = (open, t, rif) => {
+      up.rotation.x = -open * (AJ + Math.sin(t * .7) * .015);
+      h.leaves.forEach((lv, i) => { lv.visible = rif > 0 && rif < 1 && open > .3; lv.rotation.x = -AJ * open * msE((rif - i * .1) / .38); });
+    };
+  }
+  h.sway = t => h.ribbons.forEach(({ r, ph }) => { r.quaternion.copy(wq0(r.parent).invert()).multiply(new T.Quaternion().setFromEuler(new T.Euler(Math.sin(t * 1.1 + ph) * .07, 0, Math.sin(t * .8 + ph) * .05))); });
+  return h;
+}
+const wq0 = o => o.getWorldQuaternion(new T.Quaternion());
+
+function annotator(root, kind) {
+  const PI = Math.PI, M = anMats(), Y1 = V(0, 1, 0), gy = (x, z) => A.meshGround?.(x, z) ?? A.ground(x, z);
+  const now = new Date(), hm = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const FRESH = ['woke before the light', 'lay still a long while', 'drew water. twice.', `you came at ${hm}`];
+  let hd = null;
+  const B = msBody(root, { M, L: AN_L, trim: false, head: (head, M2) => (hd = anHead(head, M2, kind, FRESH), { set() {} }) }), L = B.L;
+  // its own things on the kit's coat: a tight row of bone buttons, loose leaves stuck all over, a stained right cuff
+  for (let i = 0; i < 11; i++) { const y = .1 + i * .07; P(B.chest, A.cyl(.009, .009, .006, 6), M.bone, [.028, y, B.rAt(y) * .62 + .003], { rot: [PI / 2, 0, 0], jitter: 0 }); }
+  for (let i = 0; i < 16; i++) { const a = A.hash(i, 2, 9) * 2 * PI, y = .08 + A.hash(i, 3, 9) * .75, r = B.rAt(y);
+    P(B.chest, A.box(.05, .068, .002), M.leaf, [r * Math.sin(a) * 1.01, y, r * .62 * Math.cos(a) * 1.01], { rot: [(A.hash(i, 4, 9) - .5) * .3, a, (A.hash(i, 5, 9) - .5) * .7], jitter: 0 }); }
+  for (const sx of [1, -1]) { const sk = B.skirt[sx]; for (let i = 0; i < 7; i++) { const ph = (sx > 0 ? .3 : PI + .1) + A.hash(i, sx + 4, 8) * 2.7, y = -.2 - A.hash(i, sx + 6, 8) * 1.0, r = .2 + (-y) * .095;
+    P(sk, A.box(.05, .07, .002), M.leaf, [r * Math.sin(ph) * 1.02, y, r * Math.cos(ph) * .7 * 1.02], { rot: [0, ph, (A.hash(i, sx, 7) - .5) * .8], jitter: 0 }); } }
+  P(B.arm[-1].el, A.cyl(.0485, .0485, .03, 8), M.stain, [0, -L.fore * .6 + .006, 0], { jitter: 0 });
+  // the right forefinger: its last joint stained, and for a nail a steel nib (split), wet at the point
+  const nibSeg = B.arm[-1].fing[0][2], l2 = L.f[2] * .94;
+  nibSeg.children.forEach(m => { if (m.isMesh) m.material = m.material === M.nail ? M.steel : M.stain; });
+  nibSeg.children.forEach(m => { if (m.isMesh && m.geometry.type === 'ConeGeometry') m.visible = false; });
+  P(nibSeg, new T.ConeGeometry(.009, .04, 4), M.steel, [0, -l2 - .02, 0], { rot: [PI, PI / 4, 0], scale: [1, 1, .3], jitter: 0 });
+  P(nibSeg, A.box(.0012, .022, .006), M.void, [0, -l2 - .028, 0], { jitter: 0 });
+  P(nibSeg, A.ico(.0035, 0), M.blood, [0, -l2 - .037, 0], { jitter: 0 });
+  const NIB = V(-.029, -(L.palm + .01 + (L.f[0] + L.f[1]) * .94 + l2 + .04), 0), REACH_I = L.palm + .01 + (L.f[0] + L.f[1] + L.f[2]) * .94 + .025;
+
+  // ---- the visit's times
+  const IN = msWalk(AN_IN, .72), YD = msWalk(AN_YARD, .6), BK = msWalk(AN_YARD.slice().reverse(), .6), AW = msWalk(AN_AWAY, .8);
+  const OV = 3.4, TU = 1.6, READ = 11.5, OPEN = 4;
+  const T0 = IN.dur, T1 = T0 + OV, T2 = T1 + YD.dur, T3 = T2 + TU, T4 = T3 + READ, T5 = T4 + OPEN;
+  // the writing: for each line a dip in the gutter (the nib to it, in, out, to the line's start), then the line
+  const sched = []; let tt = 1.4;
+  FRESH.forEach((s, i) => { if (i === 3) tt += 1.2; const dur = 1.2 + hd.pg.lines[i].w / 400 * 3.2; sched.push({ d0: tt, w0: tt + 1.5, w1: tt + 1.5 + dur }); tt += 1.5 + dur + .4; });
+  const WD = tt + .6, T6 = T5 + WD, T7 = T6 + 5, T8 = T7 + BK.dur, T9 = T8 + 1.4, T10 = T9 + OV, T11 = T10 + AW.dur, LOOP = T11 + 6;
+  const JUMP = { arrive: 0, over: T0 - 1.5, read: T3, open: T4 - .2, write: T5, you: T5 + sched[3].d0 - 1.2, leave: T6 + 1 };
+  const st = { s: 0, helm: 1.3 }; root.userData.trigger = k => { if (k in JUMP) st.s = JUMP[k]; };
+  const ROOK = V(AN_ROOK[0], gy(...AN_ROOK), AN_ROOK[1]);
+  const YAW_R = Math.atan2(AN_ROOK[0] - AN_YARD.at(-1)[0], AN_ROOK[1] - AN_YARD.at(-1)[1]);
+  const S_OUT = msFeet(IN, IN.dur), S_IN = anStance(...AN_YARD[0], PI), S_YE = msFeet(YD, YD.dur), S_ST = anStance(...AN_YARD.at(-1), YAW_R);
+  const S_BE = msFeet(BK, BK.dur), S_IN2 = anStance(...AN_YARD[0], 0), S_OUT2 = anStance(...AN_AWAY[0], 0);
+  const ramp = (s, a, b) => msE((s - a) / (b - a)), wp = o => o.getWorldPosition(V());
+  const HQ = (f, n) => npHandQ(f, n), wristFor = (Pt, q, off) => Pt.clone().sub(V(...off).applyQuaternion(q));
+  const pl = (sx, W, q, curl, pole) => ({ sx, W, q, curl, pole });
+  const blendPl = (a, b, k) => k <= 0 ? a : k >= 1 ? b : pl(a.sx, a.W.clone().lerp(b.W, k), a.q.clone().slerp(b.q, k), a.curl.map((c, i) => c + (b.curl[i] - c) * k), a.pole.clone().lerp(b.pole, k).normalize());
+  const pagePt = (u, v, lift = 0) => hd.pm.localToWorld(V((u / hd.pg.cw - .5) * hd.pg.wm, (.5 - v / hd.pg.ch) * hd.pg.hm, .002 + lift));
+
+  return window.__anTick = (t, dt = 1 / 60) => {
+    if (typeof window.__anAt === 'number') st.s = window.__anAt; else { st.s += Math.min(dt, .1); if (st.s > LOOP) st.s = 0; }
+    const s = st.s;
+    if (A.K && !(st.kt > 0)) { st.kt = .5; A.K.root.updateMatrixWorld(true); const bb = new T.Box3(), b1 = new T.Box3();   // (his real place and height: opaque meshes only)
+      A.K.root.traverse(o => { if (!o.isMesh || o.material.transparent || o.material.visible === false) return; for (let v = o; v; v = v.parent) if (!v.visible) return; o.geometry.computeBoundingBox(); bb.union(b1.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); });
+      if (isFinite(bb.max.y) && bb.max.y > .5) { st.helm = bb.max.y - bb.min.y; ROOK.set((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2); st.bb = bb; } } st.kt -= dt;
+    // ---- where it is and how it stands
+    let x, z, yaw, amp = 0, feet, hipH = 1.9, hunch = .42, open = 0, gait = 0, vis = true, phase, gather = 0;
+    const fwd = (W, u) => { const d = W.d(u), [px, pz] = atDist(W.path, d); return [px, pz, msYaw(W.path, d), W.amp(u)]; };
+    const walkFrom = (W, u, S0, yaw0, kk = 1.2) => { [x, z, yaw, amp] = fwd(W, u); const k = ramp(u, 0, kk); yaw = msAng(yaw0, yaw, k); feet = msStep(S0, msFeet(W, u), k); gait = W.d(u) / (2 * W.SL); };
+    const over = (A0, B0, k, yw) => { feet = anOver(A0, B0, k); gather = (yw === 0 ? 1 : ramp(k, 0, .14)) - ramp(k, .88, 1); const c = f => [(f[0].x + f[1].x) / 2, (f[0].z + f[1].z) / 2], a = c(A0), b = c(B0), e = msE(k);
+      x = a[0] + (b[0] - a[0]) * e; z = a[1] + (b[1] - a[1]) * e; yaw = yw; hipH = 1.9 + .05 * Math.sin(PI * k); hunch = .5; };
+    const turn = (A0, B0, k, y0, y1, cx, cz) => { feet = msStep(A0, B0, k); x = cx; z = cz; yaw = msAng(y0, y1, msE(k)); };
+    if (s < T0) { phase = 'in'; [x, z, yaw, amp] = fwd(IN, s); feet = msFeet(IN, s); gait = IN.d(s) / (2 * IN.SL); }
+    else if (s < T1) { phase = 'over'; over(S_OUT, S_IN, (s - T0) / OV, PI); }
+    else if (s < T2) { phase = 'yard'; walkFrom(YD, s - T1, S_IN, PI); }
+    else if (s < T3) { phase = 'turn'; turn(S_YE, S_ST, (s - T2) / TU, msYaw(AN_YARD, YD.L), YAW_R, ...AN_YARD.at(-1)); }
+    else if (s < T7) { phase = s < T4 ? 'read' : s < T5 ? 'open' : s < T6 ? 'write' : 'shut'; [x, z] = AN_YARD.at(-1); yaw = YAW_R; feet = S_ST;
+      const r = ramp(s, T3, T3 + 2.2) - ramp(s, T4, T4 + 2), wr = ramp(s, T4, T4 + 2) - ramp(s, T6 + 2.5, T7);
+      hunch = .42 + .53 * r + .2 * wr; hipH = 1.9 - .16 * r - .08 * wr; open = ramp(s, T4 + .3, T4 + 3.2) - ramp(s, T6 + 2.2, T6 + 4.4); }
+    else if (s < T8) { phase = 'back'; walkFrom(BK, s - T7, S_ST, YAW_R, 1.4); gather = ramp(s, T8 - 1.4, T8); }
+    else if (s < T9) { phase = 'turn2'; turn(S_BE, S_IN2, (s - T8) / 1.4, msYaw(AN_YARD.slice().reverse(), BK.L), 0, ...AN_YARD[0]); gather = 1; }
+    else if (s < T10) { phase = 'over2'; over(S_IN2, S_OUT2, (s - T9) / OV, 0); }
+    else if (s < T11) { phase = 'away'; walkFrom(AW, s - T10, S_OUT2, 0); }
+    else { phase = 'gone'; vis = false; [x, z] = AN_AWAY.at(-1); yaw = PI / 2; feet = msFeet(AW, AW.dur); }
+    B.g.visible = vis;
+    const bob = .045 * amp * (.5 - .5 * Math.cos(4 * PI * gait));
+    B.g.position.set(x, gy(x, z), z); B.g.rotation.y = yaw; B.hips.position.y = hipH - bob; B.hips.rotation.z = .03 * amp * Math.sin(2 * PI * gait);
+    B.chest.rotation.x = hunch + .04 * amp * Math.sin(4 * PI * gait); B.g.updateMatrixWorld(true);
+    const bQ = new T.Quaternion().setFromAxisAngle(Y1, yaw), bX = V(1, 0, 0).applyQuaternion(bQ), bZ = V(0, 0, 1).applyQuaternion(bQ);
+    feet.forEach((f, i) => { const sx = i ? -1 : 1, lg = B.leg[sx], fy = gy(f.x, f.z);
+      msIK(lg.th, lg.kn, L.th, L.sh, V(f.x, fy + L.ft + f.lift + (f.hi || 0), f.z), bZ.clone().addScaledVector(bX, sx * .15));
+      lg.ft.quaternion.copy(wq0(lg.an).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-f.lift * 1.6, f.yaw, 0, 'YXZ')))); });
+    for (const sx of [1, -1]) { const sk = B.skirt[sx], dl = V(0, -1, 0).applyQuaternion(B.leg[sx].th.quaternion); sk.rotation.x = -Math.atan2(dl.z, -dl.y) * .55; sk.scale.y = 1 - .34 * gather; }
+    B.g.updateMatrixWorld(true);
+    // ---- what it looks at: him, along lines as if reading him; its open face toward him (and once at whoever watches)
+    const rookHead = ROOK.clone().setY(ROOK.y + st.helm - .18), toR = ROOK.clone().sub(V(x, ROOK.y, z)).setY(0).normalize(), perp = V(-toR.z, 0, toR.x);
+    let tgt = phase === 'in' ? (z < 7.6 || x < -6 ? rookHead : V(x, 1.6, z).addScaledVector(bZ, 6)) : rookHead.clone();
+    const rv = s - T3 - 1.2, li = Math.floor(rv / 2.5), lp = rv - li * 2.5, reading = phase === 'read' && rv > 0 && li < 4;
+    const sweep = reading ? (lp < 2.0 ? -.2 + .4 * (lp / 2.0) : .2 - .4 * msE((lp - 2.0) / .5)) : 0;
+    if (phase === 'read') tgt.addScaledVector(perp, sweep).add(V(0, -.05 * Math.max(0, li), 0));
+    const faceT = rookHead.clone().addScaledVector(toR, 1.6).add(V(0, .7, 0)), cam = A.camera.getWorldPosition(V());
+    const v = s - T5, kY = phase === 'write' ? ramp(v, sched[3].d0 - 1.2, sched[3].d0) - ramp(v, sched[3].w1 + .6, sched[3].w1 + 1.8) : 0;
+    if (phase === 'open' || phase === 'write' || phase === 'shut') { const k = ramp(s, T4, T4 + 2) - ramp(s, T6 + 2, T7 - .5); tgt = tgt.lerp(faceT.lerp(cam, kY), k); }
+    if (phase === 'back' || phase === 'away') tgt = V(x, 1.6, z).addScaledVector(bZ, 6);
+    if (phase === 'over' || phase === 'over2') tgt = V(x, .3, z).addScaledVector(bZ, 1.6);   // (it watches its feet over the wall)
+    const aim = (o, P0, k) => { o.parent.updateMatrixWorld(true); const pq = wq0(o.parent), rest = pq.clone().multiply(o.quaternion), d = P0.clone().sub(wp(o)).normalize();
+      const q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(V(), d.negate(), Y1)); o.quaternion.copy(pq.invert().multiply(rest.slerp(q, k))); o.updateMatrixWorld(true); };
+    B.neck.quaternion.identity(); B.neck.rotation.x = -hunch * .55; aim(B.neck, tgt, .45); B.head.quaternion.identity(); aim(B.head, tgt, 1);
+    const rif = (s - T4 - .5) / 2.6;
+    hd.set(open, t, rif); hd.sway(t); B.head.updateMatrixWorld(true);
+    // ---- the writing: how far each line has got, and where the nib is
+    const prog = sched.map(q => phase === 'write' || phase === 'shut' ? Math.min(1, Math.max(0, (v - q.w0) / (q.w1 - q.w0))) : 0);
+    const drips = sched.map((q, i) => (i === 1 || i === 3) && prog[i] >= 1 ? Math.min(70, (v - q.w1) * 22) : 0);
+    hd.pg.draw(prog, drips);
+    // ---- the arms
+    const hang = sx => { const S = wp(B.arm[sx].sh), sw2 = feet[sx > 0 ? 0 : 1].off * -.32 * amp;
+      const Wt = S.clone().addScaledVector(bX, sx * .07).addScaledVector(bZ, .1 + sw2).add(V(0, -1.79, 0));
+      return pl(sx, Wt, HQ(V(0, -1, 0).addScaledVector(bZ, .12 + sw2 * .3), bX.clone().multiplyScalar(-sx)), [.2, .25, .3, .35, .42], bZ.clone().negate().addScaledVector(bX, sx * .3)); };
+    let R = hang(-1), Lf = hang(1); st.nib = null;
+    // over the wall: it gathers its coat skirts up in both hands, a hand at each hip
+    if (gather > 0) for (const sx of [1, -1]) { const H0 = wp(B.hips).addScaledVector(bZ, .3).addScaledVector(bX, sx * .2).add(V(0, -.16, 0));
+      const p = pl(sx, H0, HQ(V(0, -1, 0).addScaledVector(bZ, .25), bZ.clone().negate()), [.7, .85, .9, .9, .9], V(0, -.6, 0).addScaledVector(bX, sx * .7).addScaledVector(bZ, -.4)); if (sx > 0) Lf = blendPl(Lf, p, gather); else R = blendPl(R, p, gather); }
+    // reading: its left forefinger traces the lines in the air above him (a hand's breadth over his helm, never touching)
+    if (phase === 'read' || phase === 'open') { const k = ramp(s, T3 + .6, T3 + 1.6) - ramp(s, T4 - .8, T4 + .4);
+      if (k > 0) { const tip = rookHead.clone().add(V(0, .36, 0)).addScaledVector(perp, sweep * 1.1).addScaledVector(toR, -.05);
+        const f = tip.clone().sub(wp(B.arm[1].sh)).normalize(), q = HQ(f, V(0, -1, 0).addScaledVector(f, .3));
+        Lf = blendPl(Lf, pl(1, tip.clone().addScaledVector(f, -REACH_I), q, [.75, 0, .9, .95, 1], V(0, -1, 0).addScaledVector(bZ, -.5).addScaledVector(bX, .25)), k); st.tip = tip; } }
+    if (phase === 'write' || phase === 'shut') {
+      // the page's frame: N out of it, U up it, Rt along its lines
+      const pq = wq0(hd.pm), N = V(0, 0, 1).applyQuaternion(pq), U = V(0, 1, 0).applyQuaternion(pq), Rt = V(1, 0, 0).applyQuaternion(pq);
+      // where the nib is: rest (lifted off the page), to the gutter, dipped, to the line's start, along it
+      let P0 = pagePt(...hd.pg.at(0, 0), .07);
+      for (let i = 0; i < sched.length; i++) { const q = sched[i], from = i ? pagePt(...hd.pg.at(i - 1, 1)) : pagePt(...hd.pg.at(0, 0), .07), gut = hd.gutter().addScaledVector(N, .004), st0 = pagePt(...hd.pg.at(i, 0));
+        if (v < q.d0) break;
+        const arc = (a, b, k, hgt) => a.clone().lerp(b, msE(k)).addScaledVector(N, Math.sin(PI * msE(k)) * hgt);
+        if (v < q.d0 + .6) P0 = arc(from, gut, (v - q.d0) / .6, .04);
+        else if (v < q.d0 + .95) P0 = gut.clone().addScaledVector(N, -.012 * Math.sin(PI * (v - q.d0 - .6) / .35));
+        else if (v < q.w0) P0 = arc(gut, st0, (v - q.d0 - .95) / (q.w0 - q.d0 - .95), .035);
+        else P0 = pagePt(...hd.pg.at(i, prog[i]));
+      }
+      st.nib = P0;
+      const f = U.clone().multiplyScalar(.62).addScaledVector(N, -.55).addScaledVector(Rt, -.22).normalize(), q = HQ(f, Rt.clone().negate().addScaledVector(N, -.4));
+      const kR = ramp(v, 0, 1.3) - ramp(s, T6 + .4, T6 + 2.2);
+      R = blendPl(R, pl(-1, wristFor(P0, q, NIB.toArray()), q, [.6, 0, .85, .92, 1], V(0, -1, 0).addScaledVector(bX, -.5).addScaledVector(bZ, -.2)), kR);
+      // its left hand holds the page open from behind: the hand at its outer edge, the long fingers spread flat behind it
+      const hl = hd.hold(), qh = HQ(hl.along, hl.out.clone().negate()), kL = ramp(v, .2, 1.6) - ramp(s, T6 + .8, T6 + 2.4);
+      Lf = blendPl(Lf, pl(1, wristFor(hl.E.clone().addScaledVector(hl.along, -.03), qh, [0, -(L.palm + .01), .02]), qh, [.4, -.03, -.03, -.03, -.03], V(0, -1, 0).addScaledVector(bX, .6).addScaledVector(bZ, -.2)), kL);
+    }
+    for (const p of [R, Lf]) { const a = B.arm[p.sx]; a.reached = msIK(a.sh, a.el, L.up, L.fore, p.W, p.pole); a.wr.quaternion.copy(wq0(a.el).invert().multiply(p.q)); msCurl(a, p.sx, p.curl); a.wr.updateMatrixWorld(true); }
+    const nibW = nibSeg.localToWorld(V(0, -l2 - .04, 0));
+    st.dbg = { phase, s: +s.toFixed(2), v: +v.toFixed(2), reachedL: B.arm[1].reached, reachedR: B.arm[-1].reached, helm: +st.helm.toFixed(2), nibErr: st.nib ? +nibW.distanceTo(st.nib).toFixed(4) : null, LOOP: +LOOP.toFixed(1), T: [T0, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11].map(a => +a.toFixed(1)) };
+    window.__an = { B, hd, st, sched, JUMP, nibW, M };
+  };
+}
+BEASTS.annotator = {
+  name: 'The Annotator', hour: 16,
+  variants: [['book', 'head opens like a book'], ['jaw', 'head opens like a jaw']],
+  blurb: 'A tall, starved figure in a long clerk\'s coat stuck all over with loose leaves, its fingers far too long, and for a head a thick book bound in hide, two holes bored into its fore-edge. It steps over the low wall and stands behind the knight, reading him over his shoulder, a finger tracing the lines in the air above him. Then its head opens, and with the nib its forefinger ends in, dipped in the wet gutter of its own head, it writes his day on its own face. The last line is about you.',
+  triggers: [['arrive', 'comes along the road'], ['over', 'steps over the wall'], ['read', 'reads him over his shoulder'], ['open', 'its head opens'], ['write', 'writes his day on its face'], ['you', 'writes a line about you'], ['leave', 'shuts its head and leaves']],
+  view: [[-6.9, 2.5, -2.6], [-7.0, 2.1, 1.8]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'going about his day; something is reading him' },
+  build(root) { return annotator(root, root.userData.appearance?.variant?.kind || 'book'); },
 };
 
 const ORDER = Object.keys(BEASTS);
