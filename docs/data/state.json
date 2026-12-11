@@ -30,63 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 189,
-    "last_wake": "2026-12-11T17:01:38+00:00",
+    "wakeups": 190,
+    "last_wake": "2026-12-11T19:01:43+00:00",
     "nights_slept_through": 88
   },
   "plan": {
-    "start": "2026-12-11T17:01:38+00:00",
-    "mood": "restless",
+    "start": "2026-12-11T19:01:43+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "courtyard",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Secure the odd slab with a timber wedge.",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Stone still complains.",
-          "Mouse might steal my logs."
+          "The wood smells of old oil."
         ]
       },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "Heat a new piece of iron for a tool handle.",
+        "emote": "question",
+        "note": "",
         "thoughts": [
-          "Heat feels nice.",
-          "Hope this handle lasts."
+          "Can I get the bellows to stay quiet?"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "cloud",
-        "note": "Add a few twigs to the fire.",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Fire still asks for more.",
-          "Twigs are cheap fuel."
+          "Logs are still too damp."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Check that half‑height stone again."
         ]
       }
     ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-11T19:00:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-11T19:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The shards are lining up nicely. I think I can make another lamp base before the fire asks for more wood."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 80.1,
-    "warmth": 71.9,
-    "inspiration": 86.3,
-    "spirit": 70.3
+    "rest": 74.1,
+    "warmth": 74.9,
+    "inspiration": 74.3,
+    "spirit": 76.2
   },
   "needs_prev": {
     "rest": 82.5,
@@ -94,7 +101,7 @@
     "inspiration": 86.3,
     "spirit": 72.3
   },
-  "needs_at": "2026-12-11T19:00:36+00:00",
+  "needs_at": "2026-12-11T19:01:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -192,128 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "East Wall Roof Reinforcement Plate",
-        "about": "A simple brace to help keep the east wall roof from falling.",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.1,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.55,
-              -0.3
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              1.1,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.55,
-              0.3
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.6,
-              0.1,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              1.05,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.25
-            ],
-            "pos": [
-              -0.3,
-              0.1,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.25
-            ],
-            "pos": [
-              0.3,
-              0.1,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.8
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-08T02:39:44+00:00"
-      },
       {
         "name": "Shard Holder",
         "about": "A small wooden rack for keeping broken glass shards on the desk.",
@@ -1953,6 +1838,106 @@
           }
         ],
         "made": "2026-12-11T15:00:40+00:00"
+      },
+      {
+        "name": "Glass-Shard Lamp Base",
+        "about": "A compact base that holds a glass shard lamp, made from scrap wood and metal.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.07,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.125,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.14,
+              0.02,
+              0.14
+            ],
+            "pos": [
+              0.0,
+              0.38,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b4513"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.04,
+              0.07
+            ],
+            "pos": [
+              0.0,
+              0.425,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.46,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-11T19:00:39+00:00"
       }
     ],
     "buildings": [
@@ -2056,8 +2041,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T17:01:38+00:00",
-    "seen_until": "2026-12-11T16:55:33+00:00"
+    "updated": "2026-12-11T19:01:43+00:00",
+    "seen_until": "2026-12-11T18:55:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2344,5 +2329,5 @@
       }
     }
   },
-  "exported": "2026-12-11T19:00:36+00:00"
+  "exported": "2026-12-11T19:01:43+00:00"
 }

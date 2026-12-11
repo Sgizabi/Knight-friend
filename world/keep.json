@@ -11951,6 +11951,106 @@
         }
       ],
       "made": "2026-12-11T15:00:40+00:00"
+    },
+    {
+      "name": "Glass-Shard Lamp Base",
+      "about": "A compact base that holds a glass shard lamp, made from scrap wood and metal.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.07,
+            0.07,
+            0.25
+          ],
+          "pos": [
+            0.0,
+            0.125,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.05,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.3,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b4513"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.14,
+            0.02,
+            0.14
+          ],
+          "pos": [
+            0.0,
+            0.38,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b4513"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.04,
+            0.07
+          ],
+          "pos": [
+            0.0,
+            0.425,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.46,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#555555"
+        }
+      ],
+      "made": "2026-12-11T19:00:39+00:00"
     }
   ],
   "buildings": [

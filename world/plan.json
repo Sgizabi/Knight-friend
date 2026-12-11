@@ -1,38 +1,45 @@
 {
-  "start": "2026-12-11T17:01:38+00:00",
-  "mood": "restless",
+  "start": "2026-12-11T19:01:43+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Secure the odd slab with a timber wedge.",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Stone still complains.",
-        "Mouse might steal my logs."
+        "The wood smells of old oil."
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Heat a new piece of iron for a tool handle.",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Heat feels nice.",
-        "Hope this handle lasts."
+        "Can I get the bellows to stay quiet?"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "cloud",
-      "note": "Add a few twigs to the fire.",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Fire still asks for more.",
-        "Twigs are cheap fuel."
+        "Logs are still too damp."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Check that half‑height stone again."
       ]
     }
   ]

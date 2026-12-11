@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-04T02:40:41+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I mounted the new glass shard shelf on the north wall. The metal frame fit snugly, no wobble. I used a few extra shards I had sorted earlier; they catch the firelight oddly. While the shelf set, I kept counting the courtyard stones. Nothing shifted this round, which felt oddly satisfying after the last jittery rows. The snow is falling thinly, and a hare hopped past the doorway, pausing to sniff the air. I slipped a fresh log onto the fire and watched the flames lick the new shelf. The owl is still on the east wall, but it kept its distance this time.",
-    "creations": []
-  },
-  {
     "time": "2026-12-04T13:01:47+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I went back to the courtyard wall and tapped each block. One slab is still half the height of the rest and gives a loose sound. A mouse darted out of the fire pit again, eyeing the fresh logs. The crows perched on the broken stair watched me like auditors.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T19:01:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "music",
+    "text": "I set the fresh glass‑shard lamp base on the workbench. The shards catch the firelight oddly, like tiny mirrors. While tightening the screws I heard a sparrow hop across the open roof gap. It landed on a loose tile and inspected me before flying off. The fire kept nudging for more wood, but I kept it steady.",
     "creations": []
   }
 ]
