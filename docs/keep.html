@@ -4739,7 +4739,8 @@ refresh(); setInterval(refresh, 60000);
 refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at most, well within GitHub's limit
 resize();
 requestAnimationFrame(tick);
-if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);   // (a practice stone for trying the games: docs/dev/games-mock.js)
+if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);
+if (DEMO && params.has('nbtest')) setTimeout(() => import(`./dev/nb-test.js?v=${Date.now()}`).then(m => m.panel()).catch(e => console.warn('nbtest', e)), 0);   // (the Neighbours' live visits, one by one: docs/dev/nb-test.js)   // (a practice stone for trying the games: docs/dev/games-mock.js)
 window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
   K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
@@ -4770,7 +4771,7 @@ window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, g
     const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); lookYaw = e.y; lookPitch = e.x; flyVel.set(0, 0, 0);
   },
   updateSky, visitorArrived, gameUpdate, G, gameStone: GAME_STONE, CHIN, TAP, gamePinch,   // (G: the game stone's state, for testing; gameStone: its solid parts, for docs/dev/game-poses.js)
-  setCreatures(list, traces = [], helpers) { state = { ...(state || {}), creatures: { seeing: 4, current: list, traces, ...(helpers ? { helpers } : {}) } }; return showBeings().then(() => beings.size); },   // testing
+  setCreatures(list, traces = [], helpers, seeing = 4) { state = { ...(state || {}), creatures: { seeing, current: list, traces, ...(helpers ? { helpers } : {}) } }; return showBeings().then(() => beings.size); },   // testing
   whoHelped, beingCaption, beingRoot: id => beings.get(id)?.root, get card() { return $('card').innerText; }, get caption() { return $('caption').innerText; },   // testing
   get tracesHere() { return [...traceMarks.keys()]; },
   get glide() { return glide && { pos: glide.pos.toArray().map(v => +v.toFixed(2)), look: glide.look.toArray().map(v => +v.toFixed(2)) }; },   // testing

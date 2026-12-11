@@ -13324,12 +13324,14 @@ function nbPose(N, p, t, dt) {
       let th = 0, kn = .03, sh = 0, el = -.1;
       if (p.walk != null) { const ph = p.walk + (sx > 0 ? 0 : Math.PI), a = .36 + cr * .2; th = -Math.sin(ph) * a; kn = .08 + Math.max(0, Math.cos(ph)) * (.75 + cr * .3); sh = Math.sin(ph) * (.28 - cr * .12) * (cr > .3 ? 1 : N.c.swing ?? 1); el = -.18; }
       th += -.55 * cr + (p.walk == null ? sway * sx : 0); kn += 1.0 * cr;
+      if (p.sit) { const k = p.sit, bag = sx === N.c.bagHand; th += (-1.45 - th) * k; kn += (1.38 + sx * .06 - kn) * k; sh += ((bag ? -.85 : -.22) - sh) * k; el += ((bag ? -.75 : -.3) - el) * k; }   // sat on the wall: thighs along its top, the legs over; a hand on the stones, the sack held out on the knees
       R.want('th' + sx, th, 0, sx * .02); R.want('kn' + sx, kn); R.want('an' + sx, -(th + kn) * .85);
       R.want('sh' + sx, sh - .62 * cr, 0, sx * (.06 + (p.splay || 0) + br * .01)); R.want('el' + sx, el - cr * .25); R.want('wr' + sx, 0);
     }
-    const la = p.laugh || 0, lb = la ? Math.abs(Math.sin(t * 13)) * la : 0;
-    R.want('chest', .04 + .78 * cr + br * .012 - .06 * la + lb * .05, 0, sway * .4); R.want('neck', -.1 * cr, 0, 0);
-    let hx = -.04 - .62 * cr + .5 * (p.down || 0) - .22 * la + lb * .1, hy = 0, hz = p.tilt || 0;
+    const la = p.laugh || 0, lb = la ? Math.abs(Math.sin(t * 11)) * la : 0;   // laughing: thrown back, shaking with it, a hand to the belly
+    R.want('chest', .04 + .78 * cr + br * .012 - .16 * la + lb * .13, 0, sway * .4); R.want('neck', -.1 * cr, 0, 0);
+    let hx = -.04 - .62 * cr + .5 * (p.down || 0) - .45 * la + lb * .2, hy = 0, hz = p.tilt || 0;
+    if (la) { const sx = -(N.c.bagHand || 1); R.want('sh' + sx, -.5 * la, -sx * .75 * la, sx * .04); R.want('el' + sx, -1.65 * la - lb * .15); }
     if (p.look) { const v = B.g.worldToLocal(V(p.look[0], B.g.position.y, p.look[1])), a = clampA(Math.atan2(v.x, v.z), 1.15); hy = a; }
     R.want('neck', -.1 * cr, hy * .35, 0); R.want('head', hx, hy * .65, hz);
     if (p.knock) {   // the right hand at the gate, knocking a rhythm (knock-knock-knock, knock-knock)
@@ -13338,7 +13340,9 @@ function nbPose(N, p, t, dt) {
     }
     if (p.ask) { const sx = N.c.bagHand, k = p.ask; R.want('sh' + sx, -.72 * k, -sx * .15 * k, sx * .1); R.want('el' + sx, -.6 * k); R.want('wr' + sx, .2 * k); }
   }
-  if (p.hand && !p.freeze) { const [sx, k] = p.hand; R.want('sh' + sx, -2.3 * k, -.3 * k * sx, 0); R.want('el' + sx, -1.6 * k); }   // a hand up to the face (to push a slipped mask back; to the mouth hole)
+  if (p.hand && !p.freeze) { const [sx, k, r] = p.hand;   // a hand up to the face (to push a slipped mask back), or to the mouth hole (r: the reach, solved for this costume)
+    if (r) { R.want('sh' + sx, r[0] * k, r[1] * k, r[2] * k + (1 - k) * sx * .06); R.want('el' + sx, r[3] * k - (1 - k) * .1); R.want('wr' + sx, 0); }
+    else { R.want('sh' + sx, -2.3 * k, -.3 * k * sx, 0); R.want('el' + sx, -1.6 * k); } }
   if (p.hold != null && (p.hold || p.freeze)) { const sx = p.holdSide || -1, k = p.hold; R.want('sh' + sx, -2.9 * k, 0, sx * .28 * k); R.want('el' + sx, -.12 * k); R.want('wr' + sx, .15 * k); }   // a hand held up high (the parent holds it); let go, it comes down even while the rest is held still
   R.step(dt); nbPlant(B);
   // the sack hangs straight down whatever the arm does
@@ -13352,6 +13356,30 @@ function nbPose(N, p, t, dt) {
   N.sync();
 }
 
+// the mouth hole on the costume, in the head's own frame: a ray in from in front, at the height of the real mouth
+// under it (so on a big pumpkin it is the carved grin, on a sheet the cloth just over the mouth)
+function nbMouth(N) {
+  if (N.mouthAt) return N.mouthAt;
+  const B = N.B, head = B.R.J.head.obj, ms = [];
+  B.g.updateMatrixWorld(true);
+  head.traverse(o => { if (!o.isMesh) return; for (let v = o; v && v !== head; v = v.parent) if (!v.visible) return; ms.push(o); });
+  const y = head.worldToLocal(B.face.localToWorld(V(0, -.055, 0))).y, from = head.localToWorld(V(0, y, 1.5)), dir = head.localToWorld(V(0, y, 0)).sub(from).normalize();
+  const h = new T.Raycaster(from, dir).intersectObjects(ms, false)[0];
+  return N.mouthAt = head.worldToLocal(h ? h.point.clone().addScaledVector(dir, -.03) : head.localToWorld(V(0, y, .14)));
+}
+// the arm that brings food up to it: solved once (head level, looking ahead), as [shoulder x, y, z, elbow, how far off]
+function nbMouthReach(N, sx) {
+  const B = N.B, J = B.R.J, a = B.arm[sx], head = J.head.obj;
+  const keep = ['neck', 'head', 'sh' + sx, 'el' + sx, 'e2' + sx, 'wr' + sx].map(n => [J[n].obj, J[n].obj.rotation.clone()]);
+  J.neck.obj.rotation.set(0, 0, 0); head.rotation.set(-.04, 0, 0); J['e2' + sx].obj.rotation.set(0, 0, 0); a.wr.rotation.set(0, 0, 0);
+  B.g.updateMatrixWorld(true);
+  const tgt = head.localToWorld(nbMouth(N).clone()), end = a.hp ??= G(a.wr, [0, -.08, .03]);
+  a.sh.rotation.set(-1.6, -sx * .4, 0); a.el.rotation.set(-1.4, 0, 0); a.sh.updateWorldMatrix(false, true);
+  const err = nbReach([[a.sh, -3.2, 1.6], [a.sh, -1.2, 1.2, 'y'], [a.sh, ...(sx > 0 ? [-.5, 1.3] : [-1.3, .5]), 'z'], [a.el, -2.8, -.05]], end, tgt, 3, 10);
+  const out = [a.sh.rotation.x, a.sh.rotation.y, a.sh.rotation.z, a.el.rotation.x, err];
+  keep.forEach(([o, r]) => o.rotation.copy(r)); B.g.updateMatrixWorld(true);
+  return out;
+}
 // reach: turn each joint of a limb (about its x axis, or its z axis: the swing out to the side, or y: the twist; within its
 // limits) to bring the limb's end to a point. First the bend joint (the knee, the elbow) is set so the limb is
 // exactly as long as the reach (bisection), then the others aim it (cyclic coordinate descent, a few passes);
@@ -13575,7 +13603,25 @@ function nbLineup(root) {
 // of its own draws nothing yet, and on the visits it comes along to, only the children are drawn.
 const NB_WIDE = [-14.45, -13.0], NB_FRONT = 5.0, NB_COPE = 4.42, NB_TOP = .435;   // (the longer low stretch; the front row; the coping: z, height)
 const NB_DOWN = [-70, 14];           // "down the mountain": west, the way the road goes down
-const NB_LIGHTS = [[-98, -74], [-104, -79], [-92, -81], [-109, -85]];   // where the lights are seen going down: high on the north-west face, above the trees (no path there)
+const NB_LIGHTS = [-128, -62, -104, -48];   // where the lights are seen going down (x0, x1, z0, z1): the north-west face, high up and in sight of the keep (no path there)
+// October 31 (all 15, keeper 12-10): three at the wall with sacks; the rest each about its own thing outside the walls, a new
+// thing every minute and a half or so; one stands at the lone tree to the west all night, facing the keep, perfectly still
+const NB_CORNER = [-18.6, 5.9];      // (round the wall's south-west corner: the way between the west side and the south field)
+const NB_NIGHT = {
+  road: [[[-23, 3.85], [-30.5, 3.3]], [[-22.5, 4.9], [-29, 4.2]]],   // up and down the road, slowly (from the near end)
+  sit: [[-16.25, 4.95]],               // (where it stands; then up onto the low stretch, sat facing out, legs over: one, the stretch is 80 cm)
+  gate: [[-18.05, -.32], [-18.05, .36]],   // peering in at the west gate
+  chase: [[-11.5, 9.6, 2.3, 0], [-11.5, 9.6, 2.3, 2.5]],   // round a ring in the field, one after the other (centre, radius, where in)
+  crouch: [[-13.6, 7.3], [-20.6, 8.6], [-9.4, 6.9], [-24.2, 7.2], [-17.4, 10.6]],   // crouched, looking at something in the grass
+  watch: [-35.2, 12.2],                // (by the lone tree)
+};
+// can it be seen from the courtyard (the ground nowhere between in the way)? the lights go only where they would be
+function nbInSight(x, z, eye = [-8, 0]) {
+  const ey = gy(eye[0], eye[1]) + 2.5, y = gy(x, z) + 1.4;
+  for (let f = .03; f < .985; f += .015) { const px = eye[0] + (x - eye[0]) * f, pz = eye[1] + (z - eye[1]) * f; if (gy(px, pz) > ey + (y - ey) * f - .4) return false; }
+  return true;
+}
+const NB_SEAT_Z = 4.38, NB_NOSIT = new Set(['ghost', 'mummy', 'witch', 'cat', 'vampire', 'fish', 'bush']);   // (sheets, wraps, robes, capes, tails, leaves would go through the stones: never sat; measured)
 const NB_SIBS = { tallghost: ['ghost', () => ({})], tallmask: ['oldmask', () => ({ shin: nbTex(NB_SKIN, 'fur', .003), fore: nbTex(NB_SKIN, 'fur', .003) })] };
 const NB_V = .85, NB_GAP = 1.7;      // their pace (m/s); seconds between one and the next in a file
 const nbHash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
@@ -13609,6 +13655,9 @@ function nbMember(root, m, seed) {
   nbWear(N, m.wear || 0, seed);
   return N;
 }
+let nbHa = null;   // (drawn the first time one laughs: the page's own lettering by then loaded)
+const nbHaTex = () => nbHa ??= canvasTex(256, 128, (g, w, h) => { g.font = '78px VT323, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = '#1a120c'; g.strokeText('ha ha', w / 2, h / 2 + 4); g.fillStyle = '#f6efe2'; g.fillText('ha ha', w / 2, h / 2 + 4); });
 // a small thing, by its name: a gift left on the wall, what he dropped in the sack
 function nbThing(parent, name = '', food = false) {
   const n = String(name).toLowerCase(), g = G(parent), paper = A.mat('#e2d6bc', 0, .9), wood = tex('#6a4a2e', 'brushed', .004);
@@ -13634,7 +13683,7 @@ function nbLive(root, a) {
   const clock = visitClock(root, C), LEN = a.start && a.end ? (Date.parse(a.end) - Date.parse(a.start)) / 1000 : C;
   let ap = a; root.userData.update = x => { ap = x; };   // (the page hands on the newest: what he chose, what they did)
   const sinceOf = iso => (Date.parse(iso) - Date.parse(a.start)) / 1000, seed = nbHash(a.id || 'nb');
-  const out = nb0.spot === 'forest' || nb0.spot === 'lake', wide = nb0.spot === 'wide';
+  const out = nb0.spot === 'forest' || nb0.spot === 'lake', wide = nb0.spot === 'wide', night = nb0.visit === 'allhallows' && !out;
   const M = nb0.members.map((m, i) => { const N = nbMember(root, m, seed + i * 7 + 1); N.B.g.visible = false; return { N, m, i, sib: !!m.sib, ph: 0, yaw: Math.PI / 2 }; });
   const kids = M.filter(x => !x.sib), sibs = M.filter(x => x.sib), order = [...kids, ...sibs];
   const asker = kids[0] || M[0], knocks = !out && (nb0.beats || []).some(b => b.beat === 'knock');
@@ -13649,7 +13698,8 @@ function nbLive(root, a) {
   const plan = () => {   // where each stands, the way each comes in, and when
     placed = true;
     const lane = NB_IN.slice(0, 5);
-    if (!out) {
+    if (night) nightPlan(lane);
+    else if (!out) {
       kids.forEach((x, j) => {
         let px, pz;
         if (!wide) [px, pz] = [[NB_SPOT[0], NB_SPOT[1]], [-15.6, 5.45], [-16.95, 5.5]][j] || [-16.25 + (j - 3) * .6, 6.1];   // (the low stretch is only 80 cm: one at it, the others just by)
@@ -13678,6 +13728,7 @@ function nbLive(root, a) {
     let t0 = 0;
     order.forEach((x, j) => {
       x.ph = []; x.t0 = t0 + j * NB_GAP + nz(seed + j) * .5; let t = x.t0;
+      if (x.roam) { x.ph.push({ t0: t, t1: t += pathLen(x.path) / NB_V, path: x.path }); x.arrive = t; return; }
       if (knocks && x === asker) {   // the story beat: round to the west gate first, a knock in a rhythm, a wait, and back
         const go = [...NB_IN.slice(0, 5), ...NB_GATE.slice(1)], back = [...NB_GATE].reverse().concat([x.spot.slice(0, 2)]);
         x.ph.push({ t0: t, t1: t += pathLen(go) / NB_V, path: go }, { t0: t, t1: t += 7, knock: true }, { t0: t, t1: t += pathLen(back) / NB_V, path: back });
@@ -13685,16 +13736,121 @@ function nbLive(root, a) {
       } else x.ph.push({ t0: t, t1: t += pathLen(x.path) / NB_V, path: x.path });
       x.arrive = t; x.out = [...x.path].reverse(); x.outLen = pathLen(x.out);
     });
-    const early = (nb0.ambient === 'lights') ? 75 : 0;   // (gone a little early, so the lights are seen after)
-    order.forEach((x, j) => { x.tl = Math.max(x.arrive + 5, LEN - early - x.outLen / NB_V - (order.length - 1 - j) * NB_GAP - 2); });
+    const early = (nb0.ambient === 'lights') ? 155 : 0;   // (gone a little early, so the lights are seen after)
+    order.forEach((x, j) => { x.tl = Math.max(x.arrive + 5, LEN - early - (x.roam ? 32 : x.outLen / NB_V) - (order.length - 1 - j) * NB_GAP - 2); });
+    if (night) nightSchedule();
   };
+  // October 31: who does what, when (all worked out at the start, so a page opened late sees the same night)
+  const zoneW = q => q[0] < -17.5, atC = q => Math.hypot(q[0] - NB_CORNER[0], q[1] - NB_CORNER[1]) < .3, route = (a, b) => zoneW(a) === zoneW(b) || atC(a) || atC(b) ? [a, b] : [a, NB_CORNER, b];
+  const exitFrom = q => q[0] < -21.6 ? [q, NB_IN[0]] : [q, ...(zoneW(q) && q[1] < 4 ? [] : [NB_CORNER]), NB_IN[2], NB_IN[1], NB_IN[0]];
+  function nightPlan(lane) {
+    const ask = kids.slice(0, 3);
+    ask.forEach((x, j) => { const px = NB_WIDE[0] + (NB_WIDE[1] - NB_WIDE[0]) * j / Math.max(1, ask.length - 1); x.spot = [px, NB_FRONT, Math.PI]; x.ask = nb0.sack; x.path = [...lane, [px, NB_FRONT + .7], [px, NB_FRONT]]; });
+    const rest = [...kids.slice(3), ...sibs];
+    const watcher = kids.length > 3 ? kids[3 + Math.floor(nz(seed * 2.9) * (kids.length - 3))] : null;
+    for (const x of rest) {
+      x.roam = true; x.acts = [];
+      const a0 = x === watcher ? { act: 'watch', at: NB_NIGHT.watch } : x.sib ? { act: 'mind', at: [-14, 7.5] } : null;
+      x.first = a0; x.path = [...NB_IN.slice(0, 4), ...(a0 ? route(NB_CORNER, a0.at).slice(1) : [])];
+    }
+    // (each child's first place: dealt out like the others below, so the way in ends there)
+    const free = rest.filter(x => !x.first), slots = nightSlots();
+    free.forEach((x, j) => { const sl = pickSlot(x, slots, j * 7.3); x.first = sl; x.path = [...NB_IN.slice(0, 4), ...route(NB_CORNER, standOf(sl, 0, 0).slice(0, 2)).slice(1)]; });
+    for (const x of rest) x.spot = [...x.path.at(-1), 0];
+  }
+  function nightSlots() {
+    const N0 = NB_NIGHT, sl = [];
+    N0.road.forEach((r, i) => sl.push({ act: 'road', i, a: r[0], b: r[1] }));
+    N0.sit.forEach((q, i) => sl.push({ act: 'sit', i, at: q }));
+    N0.gate.forEach((q, i) => sl.push({ act: 'gate', i, at: q }));
+    N0.chase.forEach((c, i) => sl.push({ act: 'chase', i, c }));
+    N0.crouch.forEach((q, i) => sl.push({ act: 'crouch', i, at: q, yaw: nz(seed + i * 3.3) * 6.28 }));
+    return sl;
+  }
+  function pickSlot(x, slots, salt, fits = () => true) {
+    let ok = slots.filter(q => !q.taken && !(q.act === 'sit' && NB_NOSIT.has(x.m.costume)));
+    if (ok.some(fits)) ok = ok.filter(fits);   // (rather somewhere already free by the time it gets there)
+    const q = ok[Math.floor(nz(seed + salt) * ok.length)] || { act: 'crouch', at: [-12 - nz(salt) * 10, 7 + nz(salt * 3) * 4], yaw: 0 };
+    q.taken = true; return q;
+  }
+  // where one is, doing its thing, `u` seconds in (and the way it faces; how fast it goes)
+  function standOf(a, u, tEnd) {
+    if (a.act === 'road') { const L = Math.hypot(a.b[0] - a.a[0], a.b[1] - a.a[1]), d = (u * .45) % (2 * L), f = (d < L ? d : 2 * L - d) / L, dir = d < L ? 1 : -1;
+      return [a.a[0] + (a.b[0] - a.a[0]) * f, a.a[1] + (a.b[1] - a.a[1]) * f, Math.atan2((a.b[0] - a.a[0]) * dir, (a.b[1] - a.a[1]) * dir), .45]; }
+    if (a.act === 'chase') { const [cx, cz, r, a0] = a.c, w = 1.6 / r, uu = Math.max(0, u), an = a0 + uu * w + (a.i ? Math.sin(uu * .5) * .35 : 0);
+      if (u < 0) return [cx + Math.sin(a0) * r, cz + Math.cos(a0) * r, Math.atan2(Math.cos(a0), -Math.sin(a0)), 0];   // (waiting for the other)
+      return [cx + Math.sin(an) * r, cz + Math.cos(an) * r, Math.atan2(Math.cos(an), -Math.sin(an)), 1.6]; }
+    const yaw = a.act === 'sit' ? 0 : a.act === 'gate' ? Math.PI / 2 : a.act === 'watch' ? Math.atan2(-11 - a.at[0], 0 - a.at[1]) : a.act === 'mind' ? a.yaw ?? 0 : a.yaw ?? 0;
+    return [a.at[0], a.at[1], yaw, 0];
+  }
+  function nightSchedule() {
+    const rest = order.filter(x => x.roam), P = 90, tAll = Math.max(...order.map(x => x.arrive)) + 20;
+    for (const x of rest) x.acts = [{ t0: x.arrive, t1: Infinity, a: x.first, tw: x.arrive }];
+    for (let n = 0, T0 = tAll; T0 < LEN; n++, T0 += P) {
+      const slots = nightSlots(), movers = rest.filter(x => x.first.act !== 'watch' && !x.sib);
+      // who carries on where it is (a quarter of the time; never round the ring), and when the others leave their places
+      const key = q => q.act === 'chase' ? 'chase' : q.act + (q.i ?? ''), freeAt = {},   // (the ring is one place: new ones only once both have left it)
+         plans = movers.map((x, j) => { const cur = x.acts.at(-1), tsw = T0 + nz(seed + j * 11 + n * 7) * 25;
+        return { x, j, cur, tsw, stay: tsw >= x.tl || cur.a.act !== 'chase' && nz(seed * 1.3 + j * 5 + n * 3) < .25 }; });
+      for (const p of plans) { const k0 = key(p.cur.a); if (p.stay) { const q = slots.find(q => key(q) === k0); if (q) q.taken = true; } else freeAt[k0] = Math.max(freeAt[k0] ?? -1e9, p.tsw); }
+      const ring = [];
+      for (const p of plans.filter(p => !p.stay).sort((a, b) => a.tsw - b.tsw)) {
+        const { x, j, cur } = p, from = standOf(cur.a, p.tsw - cur.tw, 0), wk = q => { const t = standOf(q, 0, 0); return pathLen(route([from[0], from[1]], [t[0], t[1]])) / NB_V; };
+        const a = pickSlot(x, slots, j * 7.3 + n * 13.1, q => (freeAt[key(q)] ?? -1e9) + 1.5 <= p.tsw + wk(q)), to = standOf(a, 0, 0);
+        const path = clearWay(route([from[0], from[1]], [to[0], to[1]])), walk = pathLen(path) / NB_V;
+        const tsw = Math.max(p.tsw, (freeAt[key(a)] ?? -1e9) + 1.5 - walk);   // (never there before the last one has gone)
+        cur.t1 = tsw; freeAt[key(cur.a)] = Math.max(freeAt[key(cur.a)] ?? -1e9, tsw); const tw = tsw + walk, q = { t0: tw, t1: Infinity, a, tw };
+        x.acts.push({ t0: tsw, t1: tw, path }, q); if (a.act === 'chase') ring.push(q);
+      }
+      if (ring.length > 1) { const t = Math.max(...ring.map(q => q.tw)); ring.forEach(q => { q.tw = t; }); }   // (round the ring together: the first in waits for the other)
+      for (const x of rest.filter(x => x.sib)) {   // the older one goes from one to another, minding them, a few times a period
+        for (let h = 0; h < 2; h++) { const tsw = T0 + h * 45 + 8, cur = x.acts.at(-1); if (tsw >= x.tl) break;
+          const them = movers.length ? movers[Math.floor(nz(seed + n * 5 + h * 17) * movers.length)] : null; if (!them) break;
+          const ta = actAt(them, tsw + 20), tp = ta ? standOf(ta.a, tsw + 20 - ta.tw, 0) : [-14, 7.5], w0 = ta?.a.act === 'chase' ? [ta.a.c[0], ta.a.c[1] + ta.a.c[2] + 1.6] : ta?.a.act === 'road' ? [tp[0], tp[1] + 1.7] : zoneW(tp) ? [tp[0] - 1.8, tp[1]] : [tp[0], tp[1] + 1.8];
+          const [rx, rz, rr] = NB_NIGHT.chase[0].c ?? NB_NIGHT.chase[0], rd = Math.hypot(w0[0] - rx, w0[1] - rz), w = rd < rr + 1.4 ? [rx + (w0[0] - rx) / (rd || 1) * (rr + 1.6), rz + (w0[1] - rz) / (rd || 1) * (rr + 1.6)] : w0;   // (never on the ring they chase round)
+          const from = cur.a ? standOf(cur.a, tsw - cur.tw, 0) : [-14, 7.5], path = clearWay(route([from[0], from[1]], w));
+          cur.t1 = tsw; const tw = tsw + pathLen(path) / NB_V;
+          x.acts.push({ t0: tsw, t1: tw, path }, { t0: tw, t1: Infinity, a: { act: 'mind', at: w, who: them }, tw }); }
+      }
+    }
+  }
+  // a way across that steps round anyone standing or crouched on it (not through them)
+  const STILL = () => [...[...NB_NIGHT.crouch, ...NB_NIGHT.gate, NB_NIGHT.watch, ...NB_NIGHT.sit, ...kids.slice(0, 3).map(x => x.spot || [0, 0])].map(q => [q[0], q[1], .75, 1.05]),
+    [NB_NIGHT.chase[0][0], NB_NIGHT.chase[0][1], NB_NIGHT.chase[0][2] + .7, NB_NIGHT.chase[0][2] + 1.3]];   // (and round the ring they chase on, not across it)
+  function clearWay(path) {
+    const out = [path[0]];
+    for (let k = 1; k < path.length; k++) { const a = out.at(-1), b = path[k], dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1;
+      let best = null; for (const q of STILL()) { const f = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / L2; if (f < .08 || f > .92) continue;
+        const cx = a[0] + dx * f, cz = a[1] + dz * f, d = Math.hypot(q[0] - cx, q[1] - cz); if (d < q[2] && Math.hypot(b[0] - q[0], b[1] - q[1]) > q[2] && Math.hypot(a[0] - q[0], a[1] - q[1]) > q[2] && (!best || f < best.f)) best = { f, q, cx, cz, d }; }
+      if (best) { const L = Math.sqrt(L2), nx = -dz / L, nz2 = dx / L, sd = (best.cx - best.q[0]) * nx + (best.cz - best.q[1]) * nz2 >= 0 ? 1 : -1, w = [best.q[0] + nx * sd * best.q[3], best.q[1] + nz2 * sd * best.q[3]];
+        if (!(w[0] > -17.6 && w[1] < 4.75 && w[0] < 5.8 && w[1] > -4.75)) out.push(w); }   // (never a step that would be inside the walls)
+      out.push(b); }
+    return out;
+  }
+  const actAt = (x, s) => { if (!x.acts) return null; for (let i = x.acts.length - 1; i >= 0; i--) if (s >= x.acts[i].t0) return x.acts[i].a ? x.acts[i] : null; return null; };
   const posAt = (x, s) => {   // coming, or there
     if (s < x.t0) return null;
+    if (x.roam && s >= x.arrive) {   // (October 31: about its own thing)
+      let i = x.ai || 0; if (!(x.acts[i] && x.acts[i].t0 <= s)) i = 0;
+      while (i < x.acts.length - 1 && s >= x.acts[i].t1) i++; x.ai = i; const q = x.acts[i];
+      if (q.path) { const [px, pz, yaw] = atDist(q.path, (s - q.t0) * NB_V); return { x: px, z: pz, yaw, walk: NB_V }; }
+      const u = s - q.tw, [px, pz, yaw, v] = standOf(q.a, u, q.t1);
+      return { x: px, z: pz, yaw, walk: v || null, act: q.a.act, a: q.a, u, left: q.t1 - s };
+    }
     for (const p of x.ph) if (s < p.t1) { if (p.knock) return { x: NB_GATE.at(-1)[0], z: NB_GATE.at(-1)[1], yaw: Math.PI / 2, knock: s - p.t0 };
       const [px, pz, yaw] = atDist(p.path, (s - p.t0) * NB_V); return { x: px, z: pz, yaw, walk: NB_V }; }
     return { x: x.spot[0], z: x.spot[1], yaw: x.spot[2], stay: s - x.arrive };
   };
   const leaveAt = (x, s, L) => {   // going: the way they came (backwards, still facing him, if caught)
+    if (x.roam) {   // (October 31: from wherever it is, round and away down the road)
+      if (x.lk !== L.t) { x.lk = L.t; const p0 = L.t < x.arrive ? posAt(x, L.t) : posAt(x, L.t); x.lp = p0 && { ...p0, walk: null, act: p0.act === 'watch' ? 'watch' : null, stay: 0 };
+        x.lout = p0 ? exitFrom([p0.x, p0.z]) : null; x.loutLen = x.lout ? pathLen(x.lout) : 0; }
+      if (!x.lp) return { gone: true };
+      const d = (s - L.t - (L.freeze || 0)) * L.v;
+      if (d < 0) return { ...x.lp, freeze: true };
+      if (d >= x.loutLen) return { gone: true };
+      const [px, pz, yaw] = atDist(x.lout, d); return { x: px, z: pz, yaw: L.back ? yaw + Math.PI : yaw, walk: L.back ? -L.v : L.v, leaving: true };
+    }
     const d = (s - L.t - (L.freeze || 0)) * L.v;
     if (d < 0) return { x: x.spot[0], z: x.spot[1], yaw: x.spot[2], stay: s - x.arrive, freeze: true };
     if (d >= x.outLen) return { gone: true };
@@ -13705,10 +13861,26 @@ function nbLive(root, a) {
   const call = (nb0.beats || []).find(b => b.beat === 'call'), tCall = call ? call.at * LEN : null;
   const turnW = out && nb0.turn ? M[nb0.turn.who] : null;
   // the lights going down the mountain where there is no path, after they have gone
-  const lights = nb0.ambient === 'lights' ? NB_LIGHTS.map(([x, z], i) => { const m = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#ffaa4a', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
-    m.scale.setScalar(3.4); m.visible = false; root.add(m); return { m, x, z, i }; }) : [];   // (soft points of light: far off, a mesh would be a pixel)
+  const lights = nb0.ambient === 'lights' ? Array.from({ length: 24 + Math.floor(nz(seed * 9.1) * 15) }, (_, i) => {   // (24 to 38 of them)
+    const m = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: nz(seed + i * 5.3) > .7 ? '#ffc477' : '#ffaa4a', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+    m.scale.setScalar(2.3 + nz(seed + i * 3.1) * 1.5); m.visible = false; root.add(m);   // (soft points of light: far off, a mesh would be a pixel)
+    const [x0, x1, z0, z1] = NB_LIGHTS; let x = 0, z = 0;
+    for (let n = 0; n < 40; n++) { x = x0 + (x1 - x0) * nz(seed + i * 7.13 + n * 31.7); z = z0 + (z1 - z0) * nz(seed * 3 + i * 2.37 + n * 17.3); if (gy(x, z) > 9 && nbInSight(x, z)) break; }
+    return { m, i, x, z, v: .16 + nz(seed + i * 1.71) * .18, t0: nz(seed + i * 4.31) * 30 };
+  }) : [];
+  root.userData.lights = lights;   // (for testing)
+  const STOPS = [[38, 48], [92, 103]];   // (every light stops dead at once, and hangs there, as if they were looking)
+  const going = u => u - STOPS.reduce((m, [a, b]) => m + Math.min(b - a, Math.max(0, u - a)), 0);
   // what he gave (dropped in the sack), a gift or something left on the wall, handed back
   let given = null, left = null, back = null;
+  // a laugh shows: a small "ha ha" over the one laughing, rising and gone as it stops
+  const laughMark = (x, k, t) => {
+    if (!x.ha && k < .05) return;
+    const m = x.ha ??= (() => { const sp = new T.Sprite(new T.SpriteMaterial({ map: nbHaTex(), transparent: true, depthWrite: false, sizeAttenuation: false })); sp.scale.set(.085, .0425, 1); sp.renderOrder = 5; root.add(sp); return sp; })();
+    m.visible = k > .02; if (!m.visible) { x.haT = null; return; }
+    x.haT ??= t; const B = x.N.B, q = B.R.J.head.obj.getWorldPosition(V());
+    m.position.set(q.x, q.y + .38 * B.g.scale.y + (t - x.haT) * .1, q.z); m.material.opacity = Math.min(1, k * 1.6);
+  };
   const wallAt = (x0, z0) => out ? [x0, gy(x0, z0), z0] : [x0, gy(x0, NB_COPE) + NB_TOP, NB_COPE];
   const tick = (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
@@ -13728,12 +13900,19 @@ function nbLive(root, a) {
       if (x === turnW && tTurn != null && s >= tTurn + 1.3) { turnTick(x, s - tTurn, t, dt, K); continue; }
       let L;
       const j = order.indexOf(x);   // (going, one after another, as they came: the ways in meet in the lane)
-      if (tBack != null) L = { t: Math.max(tBack, x.arrive), v: .55, back: true, freeze: 2.2 + (out ? 0 : j * 2) };
+      if (tBack != null) L = { t: Math.max(tBack, x.arrive), v: .55, back: true, freeze: 2.2 + (out ? 0 : (x.roam ? j * .4 : j * 2)) };
       else if (tTurn != null) L = { t: Math.max(tTurn + 8, LEN - x.outLen / .55 - 3 - j * 2), v: .55, back: true };
       else if (tCall != null && s >= tCall + 1.4) L = { t: Math.max(tCall + 1.4 + (out ? 0 : j * .7), x.arrive), v: 1.5 };
       else L = { t: x.tl, v: NB_V };
       const p = s < L.t ? posAt(x, s) : leaveAt(x, s, L);
       if (!p || p.gone) { B.g.visible = false; N.sync(); continue; }
+      if (x.roam) {   // (October 31: walking, a step aside round anyone near, each to its own right, so no one walks through another)
+        let px = 0, pz = 0;
+        if (p.walk && p.act !== 'chase') for (const o of M) { if (o === x || !o.N.B.g.visible) continue; const q = o.N.B.g.position, dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz);
+          if (d < .8 && d > 1e-4) { const f = (.8 - d) / .8; px += (dx + dz * .9) / d * f; pz += (dz - dx * .9) / d * f; } }
+        const pv = x.pv ??= [0, 0], e = Math.min(1, dt * 3), cap = Math.hypot(px, pz) > 1 ? 1 / Math.hypot(px, pz) : 1;
+        pv[0] += (px * cap * .45 - pv[0]) * e; pv[1] += (pz * cap * .45 - pv[1]) * e; p.x += pv[0]; p.z += pv[1];
+      }
       B.g.visible = true;
       const pose = { walk: null, look: null, tilt: 0, splay: N.c.splay };
       if (p.walk) { x.ph2 = (x.ph2 || 0) + Math.abs(p.walk) * dt / (.62 * (1 + B.u) * B.S) * Math.PI * Math.sign(p.walk); pose.walk = x.ph2; }
@@ -13757,13 +13936,23 @@ function nbLive(root, a) {
           if (e > .8 && e < 2.6) pose.down = 1;
           given.visible = e >= 0 && e < .45 || (food && e > 2.7 && e < 3.9);
           if (e >= 0 && e < .45) { const q = N.sack.getWorldPosition(V()); given.position.set(q.x, q.y + .3 * (1 - (e / .45) ** 2) - .02, q.z); }
-          else if (food && e > 2.7 && e < 3.9) { const q = B.arm[-N.c.bagHand].wr.localToWorld(V(0, -.08, .03)); given.position.copy(q); }
-          if (food && e > 2.6 && e < 4.4) { const kk = smooth(2.6, 3.1, e) * (1 - smooth(3.9, 4.4, e)), sx = -N.c.bagHand; pose.hand = [sx, kk]; }
+          else if (food && e > 2.7 && e < 3.9) { const sx = -N.c.bagHand, a = B.arm[sx]; (a.hp ??= G(a.wr, [0, -.08, .03])).getWorldPosition(given.position); }
+          if (food && e > 2.5 && e < 4.4) { const kk = smooth(2.6, 3.1, e) * (1 - smooth(3.9, 4.4, e)), sx = -N.c.bagHand; x.reach ??= nbMouthReach(N, sx); pose.hand = [sx, kk, x.reach]; pose.look = null; pose.tilt = 0; }   // (up to the mouth hole, wherever this costume has it)
           if (!gave && e > 8 && !back) back = nbThing(root, 'sweet', true);   // (handed back over the wall: there it stays)
         }
+      }
+      if (p.act && !p.leaving) {   // October 31, about its own thing
+        const w = Math.floor((s + x.i * 1.3) / 7), r = nz(w * 13 + seed + x.i * 3);
+        if (p.act === 'sit') { pose.sit = smooth(0, .9, p.u) * (1 - smooth(.9, 0, p.left)); pose.look = [p.x + (r - .5) * 10, p.z + 6]; pose.tilt = r > .75 ? .22 : 0; }
+        else if (p.act === 'gate') { pose.crouch = .3; pose.look = [-16.4, p.z + (r - .5) * 1.5]; pose.tilt = r > .7 ? .25 : 0; }
+        else if (p.act === 'crouch') { pose.crouch = 1; pose.down = .85; pose.look = null; }
+        else if (p.act === 'watch') { pose.look = [-11, 0]; if (p.u > 1.5) pose.freeze = true; }
+        else if (p.act === 'mind') { const o = p.a.who?.N.B.g.position; pose.look = o && p.a.who.N.B.g.visible ? [o.x, o.z] : null; }
+      }
+      if ((p.stay != null || p.act) && !p.leaving) {   // the warning signs, at their moments
         if (uniOn) { pose.look = tricks ? lookYou : atK; pose.tilt = .3; }
         if (still && s > still.t + .25 && s < still.t + 20) pose.freeze = true;
-        if (late) { const l0 = x === lateOne ? late.t + 1.1 : late.t; if (s > l0 && s < l0 + 1.4) pose.laugh = smooth(0, .2, s - l0) * (1 - smooth(1.1, 1.4, s - l0)); }
+        if (late) { const l0 = x === lateOne ? late.t + 2.1 : late.t; if (s > l0 && s < l0 + 1.7) pose.laugh = smooth(0, .2, s - l0) * (1 - smooth(1.35, 1.7, s - l0)); }   // (the late one: once the others have stopped)
         if (tTurn != null && s > tTurn) { pose.freeze = x === turnW; if (x !== turnW) pose.look = atK; }   // (one goes completely still; the others watch him)
       }
       if (p.freeze) pose.freeze = true;
@@ -13771,21 +13960,25 @@ function nbLive(root, a) {
       const fast = uniOn || calling; if (fast !== x.fast) { x.fast = fast; B.R.rate('head', fast ? 40 : headW); B.R.rate('neck', fast ? 40 : headW); }
       const e = Math.atan2(Math.sin(p.yaw - x.yaw), Math.cos(p.yaw - x.yaw)); x.yaw += e * Math.min(1, dt * 5);
       B.g.position.set(p.x, gy(p.x, p.z), p.z); B.g.rotation.y = x.yaw;
-      if (nb0.ambient === 'downhill' && p.leaving && p.walk > 0) {   // walking away downhill, never any smaller
-        x.d0 ??= cam.distanceTo(B.g.position); B.g.scale.setScalar(B.S * Math.min(3, Math.max(1, cam.distanceTo(B.g.position) / x.d0))); }
       const sl = x === slipper ? s - tell('slip').t : -9; if (sl > .45 && sl < 1.7) pose.hand = [-1, smooth(.45, .85, sl) * (1 - smooth(1.25, 1.7, sl))];   // (the hand pushes the mask back)
       N.shadowK = sees ? 1 : sh && (sh.who == null || sh.who === x.i) ? smooth(sh.t, sh.t + 2.5, s) * (1 - smooth(sh.t + 20, sh.t + 23, s)) : 0;
       nbPose(N, pose, t, dt);
+      if (pose.sit) {   // up on the low stretch: the seat on its top stones, the legs over the outside
+        const k = pose.sit, top = gy(p.x, NB_COPE) + NB_TOP + .155 * B.g.scale.y - B.hips.position.y * B.g.scale.y;   // (the seat of the trousers just on the stones: measured)
+        B.g.position.set(p.x, B.g.position.y + (top - B.g.position.y) * k, p.z + (NB_SEAT_Z - p.z) * k); N.sync();
+      }
       if (x === slipper) nbSlip(N, nbSlipK(sl));
+      laughMark(x, pose.laugh || 0, t);
     }
     // on the wall top by them: what one of them left after a good meeting, or (if he gave nothing) a wrong little gift
     if (nb.gift && !left && chT != null && s > chT + (tTreat != null ? 10 : 6)) { const q = asker.spot; left = nbThing(root, nb.gift); left.position.set(...wallAt(q[0] + (out ? Math.sin(q[2]) * .7 : .1), q[1] + (out ? Math.cos(q[2]) * .7 : 0))); left.rotation.y = nz(seed) * 3; }
     if (nb.left && !left && s > asker.tl + 2) { const q = asker.spot; left = nbThing(root, nb.left); left.position.set(...wallAt(q[0] + (out ? Math.sin(q[2]) * .7 : .1), q[1] + (out ? Math.cos(q[2]) * .7 : 0))); left.rotation.y = nz(seed) * 3; }
     if (back && !back.userData.put) { back.userData.put = true; const q = asker.spot; back.position.set(...wallAt(q[0] - .12, q[1])); }
-    for (const l of lights) {   // (a minute or so, after they've gone: slow, going down, off any path)
-      const u = s - (LEN - 70) - l.i * 3, on = u > 0 && s < LEN - 2; l.m.visible = on; if (!on) continue;
-      const d = Math.hypot(l.x + 10, l.z), x = l.x - (l.x + 10) / d * u * .3 + Math.sin(u * .09 + l.i) * 1.5, z = l.z - l.z / d * u * .3; l.m.position.set(x, gy(x, z) + 1.4, z);   // (down the face, toward the bowl, wandering)
-      l.m.material.opacity = smooth(0, 4, u) * (1 - smooth(LEN - 6, LEN - 2, s)) * (.75 + .25 * Math.sin(t * 2.3 + l.i * 2)); }
+    for (const l of lights) {   // (two and a half minutes, after they've gone: slow, going down, off any path)
+      const u0 = s - (LEN - 150), u = u0 - l.t0, on = u > 0 && s < LEN - 2; l.m.visible = on; if (!on) continue;
+      const g = going(u0) - going(l.t0), d = Math.hypot(l.x + 10, l.z), x = l.x - (l.x + 10) / d * g * l.v + Math.sin(g * .09 + l.i) * 1.5, z = l.z - l.z / d * g * l.v;
+      l.m.position.set(x, gy(x, z) + 1.4 + Math.sin(g * .7 + l.i) * .15, z);   // (down the face, toward the bowl, wandering; held still at the stops)
+      l.m.material.opacity = smooth(0, 4, u) * (1 - smooth(LEN - 6, LEN - 2, s)) * (.75 + .25 * Math.sin(g * 2.3 + l.i * 2)); }
   };
   // (they stand on the ground as it is drawn: near the shore the smooth land and its mesh differ by a few cm)
   return (t, dt) => { const g0 = A.ground; if (A.meshGround) A.ground = A.meshGround; try { tick(t, dt); } finally { A.ground = g0; } };

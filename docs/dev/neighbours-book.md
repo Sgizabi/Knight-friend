@@ -334,3 +334,37 @@ coping; 0.6 ms a frame with 7, 0.86 ms with 9 (Oct 31); closest pair 48 cm; back
 **Defaults picked in B (the keeper may change any):** "down the mountain" = west along the road (heads, the call)
 and the north-west face (the lights); the sack held out 40 s at a time; the turned one approaches him, never the
 camera; trick marks fade over the 4 h (logs back by ~95%, buckets righted at 80%, chalk faded from 60%).
+
+## 12. After the keeper saw B in the preview panel (12-10; keeper's calls, built the same day)
+
+The preview panel: `keep.html?demo&outdoors=fish&at=0.4&nbtest` opens a dropdown of every part of the live visits
+(`docs/dev/nb-test.js` `SCENES`; "Again" replays). The keeper's calls after watching it, and what was built:
+
+- **October 31 is all 15** (brain `ALLHALLOWS` kids 15, every costume, plus the older sibling; the Parent in C).
+  They don't stand in rows: three at the longer low stretch with sacks (the treat works as before); the rest each
+  about its own thing outside the walls, a new thing about every 90 s (staggered up to 25 s; a quarter carry on):
+  up and down the road (slowly); sat on the west low stretch, facing out, legs over, the sack on the knees (one at a
+  time: the stretch is 80 cm); peering in at the west gate (two); round a ring in the south field, one after the
+  other (two, starting together); crouched looking at something in the grass (five places). One of them stands at
+  the lone tree to the west (-35.2, 12.2) all night, facing the keep, perfectly still. The sibling goes from one to
+  another, minding them. All worked out at the start (`nightPlan` / `nightSchedule`), so a page opened late sees the
+  same night. Never inside the walls (measured: 0 in 3 nights x 20 min); round the south-west corner between the west
+  side and the field; a new one never reaches a place before the last has left it (the ring counts as one place);
+  ways step round anyone standing, crouched or chasing; walkers step aside (each to its own right). Brushes left:
+  0 to 2 a night, closest 20 cm between centres. Feet: within 1.3 cm, except the witch's robe hem on the sloping road
+  (3.9 cm in). Seven never sit (their sheet, wraps, robe, cape, tail or leaves would go into the stones: measured):
+  ghost, mummy, witch, cat, vampire, fish, bush. The sitters' seat is on the stones (within 2 mm), feet 2 to 4 cm off
+  the grass. Cost: 3.9 ms a frame with all 16 against 2.3 ms with a group of seven (same machine, same view).
+- **Food goes to the mouth hole**: the arm is now solved per costume (`nbMouth`: a ray in at the real mouth's height
+  finds the costume's mouth; `nbMouthReach` solves the arm with `nbReach`), not one fixed pose (which put the hand
+  over the pumpkin's head). Measured on all 15: the food meets the mouth to within 1 mm; the mouth is 18 to 39% up the
+  head (counting hats and ears). Checked in a close-up on the pumpkin: in at the carved grin.
+- **The laugh shows**: heads thrown back, shaking with it, a hand to the belly, and a small "ha ha" (the page's
+  lettering, cream on dark) rising over each one. The late one laughs alone, once the others have stopped (2.1 s
+  after them, not 1.1 s, overlapping).
+- **"Never any smaller" is cut** (the page's scaling, and the brain's `downhill` oddity; selftest asserts it's gone).
+- **Plentiful lights**: 24 to 38 warm lights scattered over the north-west face (only where they can be seen from the
+  courtyard: `nbInSight`), each coming slowly down (0.16 to 0.34 m/s) for about two and a half minutes after they go;
+  twice (about 38 s and 92 s in) every one stops dead at once and hangs there, 10 s, then goes on. How often they
+  come is as before (only the cut oddity no longer competes: about twice as often).
+- **The gate chalk** says the knight's own name, misspelt (the demo's "DEMMO" is the demo knight's name): unchanged.

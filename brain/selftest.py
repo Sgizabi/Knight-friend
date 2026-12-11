@@ -967,6 +967,9 @@ assert all(_a["nb"]["stage"] == 1 for _a in _nbs[:6]) and all(_a["nb"]["visit"] 
                                                               for _a in _nbs if _a["nb"]["stage"] == 1)   # early: plain
 assert all(not _a["nb"]["tells"] for _a in _nbs if _a["nb"]["stage"] < 2)          # no warning signs while plain
 assert any(_a["nb"]["visit"] == "allhallows" and _a["day"].endswith("-10-31") for _a in _nbs)   # the October 31 night
+assert all(len([m for m in _a["nb"]["members"] if not m.get("sib")]) == 15 and {m["costume"] for m in _a["nb"]["members"] if not m.get("sib")} == set(neighbours.COSTUMES)
+           for _a in _nbs if _a["nb"]["visit"] == "allhallows")   # all 15, every costume
+assert "downhill" not in neighbours.AMBIENT                          # (cut: keeper 12-10)
 _names = {}
 for _a in sorted(_nbs, key=lambda x: x["start"]):                       # a new name every visit, never last visit's
     for _m in _a["nb"]["members"]:

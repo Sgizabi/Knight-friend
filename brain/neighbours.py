@@ -61,7 +61,7 @@ VISITS = {
     "minding":   dict(w=6, stage=2, kids=(1, 3), minutes=(25, 45), spot="wall", sibling=1.0),
     "trip":      dict(w=6, stage=3, kids=(3, 6), minutes=(35, 60), spot="wall", parent=True, sibling=.5),
 }
-ALLHALLOWS = dict(kids=(8, 8), minutes=(60, 90), spot="wall", parent=True, sibling=1.0)   # October 31: the whole family
+ALLHALLOWS = dict(kids=(15, 15), minutes=(60, 90), spot="wall", parent=True, sibling=1.0)   # October 31: the whole family (all 15, each about its own thing; keeper 12-10)
 OUT_VISIT = dict(kids=(1, 3), minutes=(20, 40))
 WALL_MOST = 3                     # more than this many at the wall stand along the longer low stretch ("wide")
 
@@ -126,7 +126,6 @@ AMBIENT = {
     "footprints": "they leave no footprints at all in the wet grass",
     "dry": "the rain falls on them, and they stay perfectly dry",
     "grin": "the pumpkin's carved grin is a little wider than you remember",
-    "downhill": "walking away down the road, they never seem to get any smaller",
     "lights": "later, lights move down the mountainside where there is no path",
 }
 AMBIENT_CHANCE = {1: .1, 2: .35, 3: .45, 4: .45}
@@ -428,7 +427,7 @@ def make(state, visit, t, rng, sched=None, step=0, keep=None, place=None, turn=F
         sib = rng.choice(list(SIBLINGS))
         members.append(_member(fam, SIBLINGS[sib][0], rng, used, sib))
     for c in _costumes(fam, n, rng, spot if spot in ("lake", "forest") else None,
-                       avoid={SIBLINGS[sib][0]} if sib else ()):
+                       avoid={SIBLINGS[sib][0]} if sib and visit != "allhallows" else ()):
         members.append(_member(fam, c, rng, used))
     if spot == "wall" and len(members) > WALL_MOST:
         spot = "wide"                                 # the longer low stretch (x -14.85..-12.85), or standing back
@@ -483,10 +482,8 @@ def _ambient(fam, members, t, sched, st, rng):
         options["dry"] = 2
     if any(m["costume"] == "pumpkin" and costume_state(fam, "pumpkin").get("visits", 0) >= 2 for m in members):
         options["grin"] = 2
-    if st >= 2:
-        options["downhill"] = 1
-        if _keeper_hour(t) >= 17:
-            options["lights"] = 1
+    if st >= 2 and _keeper_hour(t) >= 17:
+        options["lights"] = 1                         # (walking away "never any smaller": cut, keeper 12-10)
     return rng.choices(list(options), list(options.values()))[0] if options else None
 
 
