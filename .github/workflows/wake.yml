@@ -46,8 +46,8 @@ jobs:
       KNIGHT_SCHEDULED: ${{ (github.event_name == 'schedule' || inputs.check_in == true || inputs.check_in == 'true') && '1' || '' }}
       KNIGHT_SESSION: ${{ (github.event.schedule == '37 2 * * *' || github.event.schedule == '17 3 * * *' || github.event.schedule == '57 3 * * *') && 'long' || inputs.session || 'short' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Is it time?
