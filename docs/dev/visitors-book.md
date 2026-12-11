@@ -586,7 +586,7 @@ random draws in the same order). Plain words, no picture.
   lantern, still): the falls stay 2.2-2.4 cm from every vertex of the body, cloak and hands (at first they reached the
   collar, 2-10 mm: shortened to the jaw).
 - **Seen, for the keeper:** in the fire's own light the cloaks warm a lot on the near side: plum reads red-pink, ochre and
-  charcoal orange, deep blue brownish. The names are right; the light shifts them. Not changed (open: whether to keep plum).
+  charcoal orange, deep blue brownish. The names are right; the light shifts them. Keeper, 2026-12-11: keep plum as it is.
 - Tests: selftest (lists match the page, bad cookie values are chance, nothing chosen = the old look, the code's place);
   apptest (choose shaved + plum, the seat gets (4, 0, 5) at the gate, the record sent has no look in it).
 
