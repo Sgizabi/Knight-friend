@@ -30,79 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 187,
-    "last_wake": "2026-12-11T13:01:40+00:00",
+    "wakeups": 188,
+    "last_wake": "2026-12-11T15:01:43+00:00",
     "nights_slept_through": 88
   },
   "plan": {
-    "start": "2026-12-11T13:01:40+00:00",
+    "start": "2026-12-11T15:01:43+00:00",
     "mood": "restless",
     "steps": [
       {
-        "place": "courtyard",
-        "action": "stand",
+        "place": "fire",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Why does this stone feel out of place?",
-          "The wind is louder than a tavern crowd."
+          "Stone's still cold, need more logs."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need a wedge for that loose stone.",
-          "The bench saw is ready for another cut."
+          "That tile will bite later if I ignore it."
         ]
       },
       {
-        "place": "forge",
-        "action": "work",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Forge heat will melt the metal for a new wedge.",
-          "Hope the bellows hold up in this gale."
+          "Better note the new base location."
         ]
       },
       {
-        "place": "fire",
+        "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Fire needs more wood, but I’m low on twigs.",
-          "Maybe the woodshed will have a spare log soon."
+          "Gale's loud, but I can still think."
         ]
       }
-    ],
-    "applied_until": "2026-12-11T14:30:30+00:00",
-    "live_thought": {
-      "text": "Wind rattles the stones, fire keeps the cold at bay",
-      "time": "2026-12-11T14:30:30+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-11T15:00:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-11T15:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The gale keeps the fire hungry. I have a few shards left and could make another lamp base while the wind rattles the roof."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 93.9,
-    "warmth": 67.4,
-    "inspiration": 92.4,
-    "spirit": 68.3
+    "rest": 87.9,
+    "warmth": 70.8,
+    "inspiration": 80.4,
+    "spirit": 74.6
   },
   "needs_prev": {
     "rest": 93.6,
@@ -110,7 +101,7 @@
     "inspiration": 92.4,
     "spirit": 68.7
   },
-  "needs_at": "2026-12-11T15:00:36+00:00",
+  "needs_at": "2026-12-11T15:01:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -208,128 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "East Wall Roof Reinforcement Plate",
-        "about": "A simple metal brace to catch falling stones",
-        "placement": "wall",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              1.2,
-              0.1,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              0.8
-            ],
-            "pos": [
-              -0.55,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.1,
-              0.1,
-              0.8
-            ],
-            "pos": [
-              0.55,
-              0.55,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.4,
-              0.1
-            ],
-            "pos": [
-              -0.55,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.4,
-              0.1
-            ],
-            "pos": [
-              0.55,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.2,
-              0.1,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.9,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          }
-        ],
-        "made": "2026-12-08T02:36:39+00:00"
-      },
       {
         "name": "East Wall Roof Reinforcement Plate",
         "about": "A simple brace to help keep the east wall roof from falling.",
@@ -1974,6 +1843,123 @@
           }
         ],
         "made": "2026-12-11T02:39:39+00:00"
+      },
+      {
+        "name": "Glass Shard Lamp Base",
+        "about": "A low base for a lamp made from off‑cuts and glass pieces",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.08,
+              0.08,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.06,
+              0.12,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              -0.06,
+              0.12,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.15,
+              0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0c8ff"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.15,
+              -0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0c8ff"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.02,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          }
+        ],
+        "made": "2026-12-11T15:00:40+00:00"
       }
     ],
     "buildings": [
@@ -2077,8 +2063,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T14:30:30+00:00",
-    "seen_until": "2026-12-11T12:55:35+00:00"
+    "updated": "2026-12-11T15:01:43+00:00",
+    "seen_until": "2026-12-11T14:55:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2353,5 +2339,5 @@
       }
     }
   },
-  "exported": "2026-12-11T15:00:36+00:00"
+  "exported": "2026-12-11T15:01:43+00:00"
 }

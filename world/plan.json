@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-11T13:01:40+00:00",
+  "start": "2026-12-11T15:01:43+00:00",
   "mood": "restless",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "stand",
+      "place": "fire",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Why does this stone feel out of place?",
-        "The wind is louder than a tavern crowd."
+        "Stone's still cold, need more logs."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Need a wedge for that loose stone.",
-        "The bench saw is ready for another cut."
+        "That tile will bite later if I ignore it."
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Forge heat will melt the metal for a new wedge.",
-        "Hope the bellows hold up in this gale."
+        "Better note the new base location."
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Fire needs more wood, but I’m low on twigs.",
-        "Maybe the woodshed will have a spare log soon."
+        "Gale's loud, but I can still think."
       ]
     }
-  ],
-  "applied_until": "2026-12-11T14:30:30+00:00",
-  "live_thought": {
-    "text": "Wind rattles the stones, fire keeps the cold at bay",
-    "time": "2026-12-11T14:30:30+00:00"
-  }
+  ]
 }

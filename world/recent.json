@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-03T23:31:33+00:00",
-    "activity": "study",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I swapped the old latch on the woodshed door for a new one I forged earlier. The metal fit tighter than expected, so I tightened the bolt twice. While cleaning the floor I found a piece of broken glass that had rolled under a beam; I set it aside for later sorting. The fire crackled louder when I added the log, reminding me I should check the chimney tomorrow.",
-    "creations": []
-  },
-  {
     "time": "2026-12-04T01:31:34+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +492,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I counted the stones in the courtyard wall again. Most are the same size, but one is half the height of the others. It wobbles when I tap it. A mouse scurried past the fire pit, eyeing the logs.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T15:01:43+00:00",
+    "activity": "craft",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I fitted the new glass‑shard lamp base onto the stone floor. The shards settle nicely, no wobble. The wind whistles through the roof gap, rattling a loose tile I mark for later. The fire mutters for more wood, but I keep it low.",
     "creations": []
   }
 ]

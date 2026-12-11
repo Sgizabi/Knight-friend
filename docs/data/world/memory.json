@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 94,
-      "strength": 17.539,
+      "strength": 16.837,
       "last": "2026-12-11T13:00:38+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 0.323,
+      "strength": 0.31,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "Wind rattles the stones, fire keeps the cold at bay"
   ],
   "last_glance": "2026-12-11T14:30:30+00:00",
-  "visits_seen_until": "2026-12-11T12:55:35+00:00",
+  "visits_seen_until": "2026-12-11T14:55:35+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {

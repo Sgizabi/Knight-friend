@@ -11834,6 +11834,123 @@
         }
       ],
       "made": "2026-12-11T02:39:39+00:00"
+    },
+    {
+      "name": "Glass Shard Lamp Base",
+      "about": "A low base for a lamp made from off‑cuts and glass pieces",
+      "placement": "floor",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.08,
+            0.08,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.075,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.02,
+            0.04
+          ],
+          "pos": [
+            0.06,
+            0.12,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.02,
+            0.04
+          ],
+          "pos": [
+            -0.06,
+            0.12,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#a0c8ff"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.03
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            -0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#a0c8ff"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.02,
+            0.05
+          ],
+          "pos": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        }
+      ],
+      "made": "2026-12-11T15:00:40+00:00"
     }
   ],
   "buildings": [
