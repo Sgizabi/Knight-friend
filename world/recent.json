@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-03T21:31:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I finished the row I was on and a tiny stone shifted a half‑millimetre before settling. A mouse darted across the courtyard and disappeared behind the forge. The fire cracked louder than usual, so I added another log. I noted the new glass shard I slipped into a crack earlier is still there, catching the light.",
-    "creations": []
-  },
-  {
     "time": "2026-12-03T23:31:33+00:00",
     "activity": "study",
     "mood": "content",
@@ -500,6 +491,15 @@
     "mood": "restless",
     "emote": "sigh",
     "text": "I carved the scrap‑wood lamp base while the wind rattled the open roof. The wood was knotty, so I trimmed the ends with the bench saw and sanded the surface until it felt smooth enough to hold a lamp. The fire kept asking for more logs, so I added another piece and muttered about its appetite. A fox trotted past the broken east wall, ears perked, then vanished into the grass. The cat stayed inside, curled on the bench, ignoring my work. I noted the new base fits the hearth stone without wobble, and I set it where the fire can reach it.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T13:01:40+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I counted the stones in the courtyard wall again. Most are the same size, but one is half the height of the others. It wobbles when I tap it. A mouse scurried past the fire pit, eyeing the logs.",
     "creations": []
   }
 ]

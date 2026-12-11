@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261209",
-      "items": [
-        {
-          "id": "t20261209-0",
-          "text": "How's the new ShardDisplayStand holding up?"
-        },
-        {
-          "id": "t20261209-1",
-          "text": "Did the lamp's hum calm the owl?"
-        },
-        {
-          "id": "t20261209-2",
-          "text": "Why does the fog feel like a blanket?"
-        },
-        {
-          "id": "t20261209-3",
-          "text": "Did the fox stare at your forge long?"
-        },
-        {
-          "id": "t20261209-4",
-          "text": "What do you think of that glowing skin?"
-        },
-        {
-          "id": "t20261209-5",
-          "text": "Any plans for the cracked courtyard stone?"
-        }
-      ]
-    },
-    {
       "date": "20261210",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261210-5",
           "text": "How’s the new bathhouse soak treating you?"
+        }
+      ]
+    },
+    {
+      "date": "20261211",
+      "items": [
+        {
+          "id": "t20261211-0",
+          "text": "Did that stray cat finally help with the lamp?"
+        },
+        {
+          "id": "t20261211-1",
+          "text": "Why does the fire always want more wood?"
+        },
+        {
+          "id": "t20261211-2",
+          "text": "Is the half‑height stone still wobbling?"
+        },
+        {
+          "id": "t20261211-3",
+          "text": "How's the new bathhouse verification going?"
+        },
+        {
+          "id": "t20261211-4",
+          "text": "Did the fox ever return after that night?"
+        },
+        {
+          "id": "t20261211-5",
+          "text": "Do you ever miss the sound of the broken window?"
         }
       ]
     }
