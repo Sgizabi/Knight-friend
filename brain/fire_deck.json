@@ -9,31 +9,38 @@
    "replies": [
     {
      "say": "From the coast.",
-     "known": "came from the coast"
+     "known": "came from the coast",
+     "back": "still"
     },
     {
      "say": "Over the hills.",
-     "known": "came over the hills"
+     "known": "came over the hills",
+     "back": "still"
     },
     {
      "say": "From the city. Too loud there.",
-     "known": "came from a loud city"
+     "known": "came from a loud city",
+     "back": "still"
     },
     {
      "say": "From the woods.",
-     "known": "came through the woods"
+     "known": "came through the woods",
+     "back": "still"
     },
     {
      "say": "From a town a long way off.",
-     "known": "came from a far town"
+     "known": "came from a far town",
+     "back": "still"
     },
     {
      "say": "Just down the road.",
-     "known": "lives close by"
+     "known": "lives close by",
+     "back": "still"
     },
     {
      "say": "Somewhere flat and windy.",
-     "known": "came from flat, windy country"
+     "known": "came from flat, windy country",
+     "back": "still"
     },
     {
      "say": "I've lost track, honestly.",
@@ -49,31 +56,38 @@
    "replies": [
     {
      "say": "Long enough. My feet say so.",
-     "known": "had sore feet from the walk"
+     "known": "had sore feet from the walk",
+     "back": "again"
     },
     {
      "say": "Short. I wasn't far.",
-     "known": "had a short walk"
+     "known": "had a short walk",
+     "back": "again"
     },
     {
      "say": "I took the slow way on purpose.",
-     "known": "took the slow way on purpose"
+     "known": "took the slow way on purpose",
+     "back": "again"
     },
     {
      "say": "I got lost twice.",
-     "known": "got lost twice on the way"
+     "known": "got lost twice on the way",
+     "back": "again"
     },
     {
      "say": "I ran the last bit.",
-     "known": "ran the last stretch"
+     "known": "ran the last stretch",
+     "back": "again"
     },
     {
      "say": "I rode most of it on a cart.",
-     "known": "rode in on a cart"
+     "known": "rode in on a cart",
+     "back": "again"
     },
     {
      "say": "It felt short. I was thinking.",
-     "known": "walked in thinking"
+     "known": "walked in thinking",
+     "back": "again"
     }
    ]
   },
@@ -85,31 +99,38 @@
    "replies": [
     {
      "say": "A hare, sitting very still.",
-     "known": "saw a hare on the road"
+     "known": "saw a hare on the road",
+     "back": "again"
     },
     {
      "say": "A cart with one wheel missing.",
-     "known": "saw a cart missing a wheel"
+     "known": "saw a cart missing a wheel",
+     "back": "again"
     },
     {
      "say": "Nothing but fog.",
-     "known": "walked through fog"
+     "known": "walked through fog",
+     "back": "again"
     },
     {
      "say": "Crows arguing on a fence.",
-     "known": "saw crows arguing"
+     "known": "saw crows arguing",
+     "back": "again"
     },
     {
      "say": "A stone shaped like a boot.",
-     "known": "found a boot-shaped stone"
+     "known": "found a boot-shaped stone",
+     "back": "again"
     },
     {
      "say": "Your tower, from very far off.",
-     "known": "saw his tower from far off"
+     "known": "saw his tower from far off",
+     "back": "again"
     },
     {
      "say": "A lost glove on a post.",
-     "known": "saw a lost glove on a post"
+     "known": "saw a lost glove on a post",
+     "back": "again"
     }
    ]
   },
@@ -121,7 +142,8 @@
    "replies": [
     {
      "say": "Just this lantern.",
-     "known": "carries only their lantern"
+     "known": "carries only their lantern",
+     "back": "still"
     },
     {
      "say": "Bread, mostly.",
@@ -129,19 +151,23 @@
     },
     {
      "say": "A book I keep not reading.",
-     "known": "carries a book they never read"
+     "known": "carries a book they never read",
+     "back": "since"
     },
     {
      "say": "Too many pebbles.",
-     "known": "carries too many pebbles"
+     "known": "carries too many pebbles",
+     "back": "still"
     },
     {
      "say": "A letter I haven't sent.",
-     "known": "carries a letter they haven't sent"
+     "known": "carries a letter they haven't sent",
+     "back": "since"
     },
     {
      "say": "Nothing. I travel light.",
-     "known": "travels light"
+     "known": "travels light",
+     "back": "still"
     },
     {
      "say": "My own feet, it feels like.",
@@ -169,15 +195,18 @@
     },
     {
      "say": "I come by when I can.",
-     "known": "comes by when they can"
+     "known": "comes by when they can",
+     "back": "still"
     },
     {
      "say": "I needed somewhere quiet.",
-     "known": "wanted somewhere quiet"
+     "known": "wanted somewhere quiet",
+     "back": "still"
     },
     {
      "say": "I followed the fox, honestly.",
-     "known": "followed the fox here"
+     "known": "followed the fox here",
+     "back": "again"
     },
     {
      "say": "No reason. My feet chose.",
@@ -193,27 +222,33 @@
    "replies": [
     {
      "say": "Made it myself.",
-     "known": "made their own lantern"
+     "known": "made their own lantern",
+     "back": "still"
     },
     {
      "say": "It was my grandmother's.",
-     "known": "carries their grandmother's lantern"
+     "known": "carries their grandmother's lantern",
+     "back": "still"
     },
     {
      "say": "Found it in a ditch. Still works.",
-     "known": "found their lantern in a ditch"
+     "known": "found their lantern in a ditch",
+     "back": "still"
     },
     {
      "say": "Traded a good knife for it.",
-     "known": "traded a knife for their lantern"
+     "known": "traded a knife for their lantern",
+     "back": "still"
     },
     {
      "say": "It came with the cloak.",
-     "known": "got their lantern with the cloak"
+     "known": "got their lantern with the cloak",
+     "back": "still"
     },
     {
      "say": "A pedlar sold it to me.",
-     "known": "bought their lantern from a pedlar"
+     "known": "bought their lantern from a pedlar",
+     "back": "still"
     }
    ]
   },
@@ -231,7 +266,8 @@
     },
     {
      "say": "I count the trees.",
-     "known": "counts trees to find the way"
+     "known": "counts trees to find the way",
+     "back": "still"
     },
     {
      "say": "Not really. I'll manage.",
@@ -239,11 +275,13 @@
     },
     {
      "say": "The lantern knows.",
-     "known": "trusts their lantern"
+     "known": "trusts their lantern",
+     "back": "still"
     },
     {
      "say": "I'll wait for the moon.",
-     "known": "waits for the moon to walk"
+     "known": "waits for the moon to walk",
+     "back": "still"
     },
     {
      "say": "I've done it a hundred times.",
@@ -261,27 +299,33 @@
    "replies": [
     {
      "say": "Soaked through.",
-     "known": "got soaked on the way"
+     "known": "got soaked on the way",
+     "back": "again"
     },
     {
      "say": "I hid under a tree for a while.",
-     "known": "sheltered under a tree"
+     "known": "sheltered under a tree",
+     "back": "again"
     },
     {
      "say": "Only the last mile.",
-     "known": "got caught at the end"
+     "known": "got caught at the end",
+     "back": "again"
     },
     {
      "say": "I like walking in rain.",
-     "known": "likes walking in rain"
+     "known": "likes walking in rain",
+     "back": "still"
     },
     {
      "say": "My boots are full of it.",
-     "known": "had boots full of rain"
+     "known": "had boots full of rain",
+     "back": "again"
     },
     {
      "say": "It missed me. Lucky.",
-     "known": "stayed dry"
+     "known": "stayed dry",
+     "back": "again"
     }
    ]
   },
@@ -295,27 +339,33 @@
    "replies": [
     {
      "say": "Up to my knees.",
-     "known": "waded through knee-deep snow"
+     "known": "waded through knee-deep snow",
+     "back": "again"
     },
     {
      "say": "Just a dusting.",
-     "known": "found only a dusting"
+     "known": "found only a dusting",
+     "back": "again"
     },
     {
      "say": "I made one snowball. Only one.",
-     "known": "made one snowball"
+     "known": "made one snowball",
+     "back": "again"
     },
     {
      "say": "I followed someone's old footprints.",
-     "known": "followed old footprints in the snow"
+     "known": "followed old footprints in the snow",
+     "back": "again"
     },
     {
      "say": "I slipped on the hill. Twice.",
-     "known": "slipped twice on the hill"
+     "known": "slipped twice on the hill",
+     "back": "again"
     },
     {
      "say": "It squeaked under my boots.",
-     "known": "heard the snow squeak"
+     "known": "heard the snow squeak",
+     "back": "again"
     }
    ]
   },
@@ -329,27 +379,33 @@
    "replies": [
     {
      "say": "It did. I chased it down.",
-     "known": "chased their hood in the wind"
+     "known": "chased their hood in the wind",
+     "back": "again"
     },
     {
      "say": "I held on with both hands.",
-     "known": "held on to their hood"
+     "known": "held on to their hood",
+     "back": "again"
     },
     {
      "say": "I walked backwards half the way.",
-     "known": "walked backwards into the wind"
+     "known": "walked backwards into the wind",
+     "back": "again"
     },
     {
      "say": "It pushed me here faster.",
-     "known": "got pushed along by the wind"
+     "known": "got pushed along by the wind",
+     "back": "again"
     },
     {
      "say": "I don't mind wind.",
-     "known": "doesn't mind wind"
+     "known": "doesn't mind wind",
+     "back": "still"
     },
     {
      "say": "My lantern nearly went out.",
-     "known": "nearly lost their light"
+     "known": "nearly lost their light",
+     "back": "again"
     }
    ]
   },
@@ -361,27 +417,33 @@
    "replies": [
     {
      "say": "A big flat rock.",
-     "known": "rests on a flat rock"
+     "known": "rests on a flat rock",
+     "back": "still"
     },
     {
      "say": "Under an old oak.",
-     "known": "rests under an oak"
+     "known": "rests under an oak",
+     "back": "still"
     },
     {
      "say": "I don't stop.",
-     "known": "never stops on the road"
+     "known": "never stops on the road",
+     "back": "still"
     },
     {
      "say": "A bridge, to watch the water.",
-     "known": "rests on bridges"
+     "known": "rests on bridges",
+     "back": "still"
     },
     {
      "say": "Wherever my feet give up.",
-     "known": "rests where their feet give up"
+     "known": "rests where their feet give up",
+     "back": "still"
     },
     {
      "say": "Here, it seems.",
-     "known": "rests at the keep"
+     "known": "rests at the keep",
+     "back": "still"
     }
    ]
   },
@@ -393,31 +455,38 @@
    "replies": [
     {
      "say": "A bigger one. Sorry.",
-     "known": "has a bigger fire at home"
+     "known": "has a bigger fire at home",
+     "back": "still"
     },
     {
      "say": "A smaller one.",
-     "known": "has a smaller fire at home"
+     "known": "has a smaller fire at home",
+     "back": "still"
     },
     {
      "say": "Just a stove.",
-     "known": "has a stove at home"
+     "known": "has a stove at home",
+     "back": "still"
     },
     {
      "say": "No fire. Lots of blankets.",
-     "known": "has blankets instead of a fire"
+     "known": "has blankets instead of a fire",
+     "back": "still"
     },
     {
      "say": "Ours smokes. A lot.",
-     "known": "has a smoky fire at home"
+     "known": "has a smoky fire at home",
+     "back": "still"
     },
     {
      "say": "Ours never stays lit.",
-     "known": "can't keep their fire lit"
+     "known": "can't keep their fire lit",
+     "back": "since"
     },
     {
      "say": "About the same. Older stones.",
-     "known": "has a fire much like his"
+     "known": "has a fire much like his",
+     "back": "still"
     }
    ]
   },
@@ -429,31 +498,38 @@
    "replies": [
     {
      "say": "Small and warm.",
-     "known": "has a small, warm home"
+     "known": "has a small, warm home",
+     "back": "still"
     },
     {
      "say": "Full of people. Loud.",
-     "known": "has a full, loud home"
+     "known": "has a full, loud home",
+     "back": "still"
     },
     {
      "say": "Quiet.",
-     "known": "has a quiet home"
+     "known": "has a quiet home",
+     "back": "still"
     },
     {
      "say": "High up. Lots of stairs.",
-     "known": "lives up a lot of stairs"
+     "known": "lives up a lot of stairs",
+     "back": "still"
     },
     {
      "say": "Near water. You hear it at night.",
-     "known": "lives near water"
+     "known": "lives near water",
+     "back": "still"
     },
     {
      "say": "Messier than this.",
-     "known": "has a home messier than the keep"
+     "known": "has a home messier than the keep",
+     "back": "still"
     },
     {
      "say": "It has a leaky roof too.",
-     "known": "has a leaky roof too"
+     "known": "has a leaky roof too",
+     "back": "still"
     }
    ]
   },
@@ -465,31 +541,38 @@
    "replies": [
     {
      "say": "A crooked tree.",
-     "known": "has a crooked tree outside"
+     "known": "has a crooked tree outside",
+     "back": "still"
     },
     {
      "say": "A puddle that never dries.",
-     "known": "has a puddle that never dries"
+     "known": "has a puddle that never dries",
+     "back": "still"
     },
     {
      "say": "Other doors.",
-     "known": "lives among other doors"
+     "known": "lives among other doors",
+     "back": "still"
     },
     {
      "say": "A field of nothing much.",
-     "known": "has a field outside"
+     "known": "has a field outside",
+     "back": "still"
     },
     {
      "say": "A wall. Like yours, but whole.",
-     "known": "has a whole wall outside"
+     "known": "has a whole wall outside",
+     "back": "still"
     },
     {
      "say": "A road, going somewhere.",
-     "known": "lives by a road"
+     "known": "lives by a road",
+     "back": "still"
     },
     {
      "say": "A bench I never sit on.",
-     "known": "has a bench they never use"
+     "known": "has a bench they never use",
+     "back": "still"
     }
    ]
   },
@@ -501,19 +584,23 @@
    "replies": [
     {
      "say": "A cat.",
-     "known": "has a cat at home"
+     "known": "has a cat at home",
+     "back": "still"
     },
     {
      "say": "A dog who'll be cross I'm late.",
-     "known": "has a dog at home"
+     "known": "has a dog at home",
+     "back": "still"
     },
     {
      "say": "My family.",
-     "known": "has family at home"
+     "known": "has family at home",
+     "back": "still"
     },
     {
      "say": "Nobody. I like coming back to quiet.",
-     "known": "likes coming home to quiet"
+     "known": "likes coming home to quiet",
+     "back": "still"
     },
     {
      "say": "A pot of soup, I hope.",
@@ -521,11 +608,13 @@
     },
     {
      "say": "Plants. They don't say much.",
-     "known": "has plants at home"
+     "known": "has plants at home",
+     "back": "still"
     },
     {
      "say": "A kettle that shrieks.",
-     "known": "has a shrieking kettle"
+     "known": "has a shrieking kettle",
+     "back": "still"
     }
    ]
   },
@@ -537,19 +626,23 @@
    "replies": [
     {
      "say": "Soup. Always soup.",
-     "known": "always has soup"
+     "known": "always has soup",
+     "back": "still"
     },
     {
      "say": "Bread and cheese.",
-     "known": "has bread and cheese for supper"
+     "known": "has bread and cheese for supper",
+     "back": "still"
     },
     {
      "say": "Whatever's left.",
-     "known": "eats whatever's left"
+     "known": "eats whatever's left",
+     "back": "still"
     },
     {
      "say": "Something burnt, probably.",
-     "known": "tends to burn supper"
+     "known": "tends to burn supper",
+     "back": "still"
     },
     {
      "say": "I'll be too tired to eat.",
@@ -557,11 +650,13 @@
     },
     {
      "say": "Porridge. Don't judge.",
-     "known": "has porridge for supper"
+     "known": "has porridge for supper",
+     "back": "still"
     },
     {
      "say": "Someone else is cooking. Lucky me.",
-     "known": "has someone cooking for them"
+     "known": "has someone cooking for them",
+     "back": "still"
     }
    ]
   },
@@ -573,23 +668,28 @@
    "replies": [
     {
      "say": "A chair with three good legs.",
-     "known": "has a chair with three good legs"
+     "known": "has a chair with three good legs",
+     "back": "still"
     },
     {
      "say": "The door sticks.",
-     "known": "has a sticking door"
+     "known": "has a sticking door",
+     "back": "still"
     },
     {
      "say": "A cracked cup I still use.",
-     "known": "still uses a cracked cup"
+     "known": "still uses a cracked cup",
+     "back": "still"
     },
     {
      "say": "The clock. It's been four o'clock for years.",
-     "known": "has a clock stuck at four"
+     "known": "has a clock stuck at four",
+     "back": "still"
     },
     {
      "say": "The roof, a bit.",
-     "known": "has a roof that leaks a bit"
+     "known": "has a roof that leaks a bit",
+     "back": "still"
     },
     {
      "say": "Nothing. Suspicious, isn't it?",
@@ -597,7 +697,8 @@
     },
     {
      "say": "My patience, some days.",
-     "known": "runs short of patience"
+     "known": "runs short of patience",
+     "back": "still"
     }
    ]
   },
@@ -609,31 +710,38 @@
    "replies": [
     {
      "say": "Rain on the roof.",
-     "known": "falls asleep to rain"
+     "known": "falls asleep to rain",
+     "back": "still"
     },
     {
      "say": "Someone snoring.",
-     "known": "sleeps through snoring"
+     "known": "sleeps through snoring",
+     "back": "still"
     },
     {
      "say": "The sea.",
-     "known": "falls asleep to the sea"
+     "known": "falls asleep to the sea",
+     "back": "still"
     },
     {
      "say": "Nothing. Total quiet.",
-     "known": "sleeps in quiet"
+     "known": "sleeps in quiet",
+     "back": "still"
     },
     {
      "say": "A ticking clock.",
-     "known": "falls asleep to a clock"
+     "known": "falls asleep to a clock",
+     "back": "still"
     },
     {
      "say": "Wind in the trees.",
-     "known": "falls asleep to the wind"
+     "known": "falls asleep to the wind",
+     "back": "still"
     },
     {
      "say": "My own humming.",
-     "known": "hums themselves to sleep"
+     "known": "hums themselves to sleep",
+     "back": "still"
     }
    ]
   },
@@ -645,35 +753,43 @@
    "replies": [
     {
      "say": "Bread. Does that count?",
-     "known": "bakes bread"
+     "known": "bakes bread",
+     "back": "since"
     },
     {
      "say": "I knit. Badly.",
-     "known": "knits, badly"
+     "known": "knits, badly",
+     "back": "since"
     },
     {
      "say": "I carve little animals.",
-     "known": "carves little animals"
+     "known": "carves little animals",
+     "back": "since"
     },
     {
      "say": "I draw.",
-     "known": "draws"
+     "known": "draws",
+     "back": "since"
     },
     {
      "say": "I fix things, mostly.",
-     "known": "fixes things"
+     "known": "fixes things",
+     "back": "since"
     },
     {
      "say": "Not yet. I'd like to.",
-     "known": "wants to start making things"
+     "known": "wants to start making things",
+     "back": "since"
     },
     {
      "say": "I make a mess. Reliably.",
-     "known": "makes a mess"
+     "known": "makes a mess",
+     "back": "still"
     },
     {
      "say": "Songs, sometimes.",
-     "known": "makes up songs"
+     "known": "makes up songs",
+     "back": "since"
     }
    ]
   },
@@ -701,7 +817,8 @@
     },
     {
      "say": "A chair leg. It still wobbles.",
-     "known": "mended a chair leg that still wobbles"
+     "known": "mended a chair leg that still wobbles",
+     "back": "still"
     },
     {
      "say": "Nothing. I glue things and hope.",
@@ -709,7 +826,8 @@
     },
     {
      "say": "A cup. Gold in the cracks.",
-     "known": "mended a cup with gold"
+     "known": "mended a cup with gold",
+     "back": "still"
     }
    ]
   },
@@ -753,31 +871,38 @@
    "replies": [
     {
      "say": "Holding warm cups.",
-     "known": "is good at holding warm cups"
+     "known": "is good at holding warm cups",
+     "back": "still"
     },
     {
      "say": "Knots.",
-     "known": "is good at knots"
+     "known": "is good at knots",
+     "back": "still"
     },
     {
      "say": "Climbing trees.",
-     "known": "is good at climbing trees"
+     "known": "is good at climbing trees",
+     "back": "still"
     },
     {
      "say": "Kneading dough.",
-     "known": "is good at kneading dough"
+     "known": "is good at kneading dough",
+     "back": "still"
     },
     {
      "say": "Drawing straight lines.",
-     "known": "draws straight lines"
+     "known": "draws straight lines",
+     "back": "still"
     },
     {
      "say": "Catching things before they fall.",
-     "known": "catches things before they fall"
+     "known": "catches things before they fall",
+     "back": "still"
     },
     {
      "say": "Nothing yet. They're learning.",
-     "known": "has hands still learning"
+     "known": "has hands still learning",
+     "back": "since"
     }
    ]
   },
@@ -789,27 +914,33 @@
    "replies": [
     {
      "say": "Slow and careful.",
-     "known": "works slow and careful"
+     "known": "works slow and careful",
+     "back": "still"
     },
     {
      "say": "Quick, then I fix it after.",
-     "known": "works fast and fixes after"
+     "known": "works fast and fixes after",
+     "back": "still"
     },
     {
      "say": "Depends on the day.",
-     "known": "works by the day"
+     "known": "works by the day",
+     "back": "still"
     },
     {
      "say": "I start lots. Finish few.",
-     "known": "starts more than they finish"
+     "known": "starts more than they finish",
+     "back": "still"
     },
     {
      "say": "Patient, but only with wood.",
-     "known": "is patient with wood"
+     "known": "is patient with wood",
+     "back": "still"
     },
     {
      "say": "I hum until it's done.",
-     "known": "hums while working"
+     "known": "hums while working",
+     "back": "still"
     }
    ]
   },
@@ -821,31 +952,38 @@
    "replies": [
     {
      "say": "To cook. Slowly.",
-     "known": "is learning to cook"
+     "known": "is learning to cook",
+     "back": "since"
     },
     {
      "say": "To read better.",
-     "known": "is learning to read better"
+     "known": "is learning to read better",
+     "back": "since"
     },
     {
      "say": "To play a whistle.",
-     "known": "is learning the whistle"
+     "known": "is learning the whistle",
+     "back": "since"
     },
     {
      "say": "Patience.",
-     "known": "is learning patience"
+     "known": "is learning patience",
+     "back": "since"
     },
     {
      "say": "Knots.",
-     "known": "is learning knots"
+     "known": "is learning knots",
+     "back": "since"
     },
     {
      "say": "To draw horses. They're hard.",
-     "known": "is learning to draw horses"
+     "known": "is learning to draw horses",
+     "back": "since"
     },
     {
      "say": "The paths up to your keep.",
-     "known": "is learning the paths to the keep"
+     "known": "is learning the paths to the keep",
+     "back": "since"
     }
    ]
   },
@@ -1063,27 +1201,33 @@
    "replies": [
     {
      "say": "Little cities.",
-     "known": "sees cities in a fire"
+     "known": "sees cities in a fire",
+     "back": "still"
     },
     {
      "say": "Faces. Friendly ones.",
-     "known": "sees friendly faces in a fire"
+     "known": "sees friendly faces in a fire",
+     "back": "still"
     },
     {
      "say": "Nothing. It's just nice.",
-     "known": "sees nothing, just likes it"
+     "known": "sees nothing, just likes it",
+     "back": "still"
     },
     {
      "say": "Dragons, obviously.",
-     "known": "sees dragons in a fire"
+     "known": "sees dragons in a fire",
+     "back": "still"
     },
     {
      "say": "Old days.",
-     "known": "sees old days in a fire"
+     "known": "sees old days in a fire",
+     "back": "still"
     },
     {
      "say": "Tomorrow's chores.",
-     "known": "sees chores in a fire"
+     "known": "sees chores in a fire",
+     "back": "still"
     }
    ]
   },
@@ -1127,27 +1271,33 @@
    "replies": [
     {
      "say": "My plants.",
-     "known": "talks to plants"
+     "known": "talks to plants",
+     "back": "still"
     },
     {
      "say": "My cooking pot.",
-     "known": "talks to their cooking pot"
+     "known": "talks to their cooking pot",
+     "back": "still"
     },
     {
      "say": "The moon.",
-     "known": "talks to the moon"
+     "known": "talks to the moon",
+     "back": "still"
     },
     {
      "say": "The road, when it's long.",
-     "known": "talks to the road"
+     "known": "talks to the road",
+     "back": "still"
     },
     {
      "say": "Never. Well. Sometimes.",
-     "known": "admits to talking to things"
+     "known": "admits to talking to things",
+     "back": "still"
     },
     {
      "say": "My shoes, when they hurt.",
-     "known": "scolds their shoes"
+     "known": "scolds their shoes",
+     "back": "still"
     }
    ]
   },
@@ -1193,23 +1343,28 @@
    "replies": [
     {
      "say": "Every night.",
-     "known": "looks at the moon every night"
+     "known": "looks at the moon every night",
+     "back": "still"
     },
     {
      "say": "Only when it's full.",
-     "known": "watches the full moon"
+     "known": "watches the full moon",
+     "back": "still"
     },
     {
      "say": "I talk to it.",
-     "known": "talks to the moon"
+     "known": "talks to the moon",
+     "back": "still"
     },
     {
      "say": "Never thought to.",
-     "known": "rarely looks at the moon"
+     "known": "rarely looks at the moon",
+     "back": "still"
     },
     {
      "say": "It followed me here.",
-     "known": "was followed by the moon"
+     "known": "was followed by the moon",
+     "back": "again"
     },
     {
      "say": "Tonight it looks like a cracked plate.",
@@ -1225,27 +1380,33 @@
    "replies": [
     {
      "say": "Rain.",
-     "known": "would walk in rain"
+     "known": "would walk in rain",
+     "back": "still"
     },
     {
      "say": "Snow.",
-     "known": "would walk in snow"
+     "known": "would walk in snow",
+     "back": "still"
     },
     {
      "say": "Neither. I'd stay in.",
-     "known": "would stay in"
+     "known": "would stay in",
+     "back": "still"
     },
     {
      "say": "Fog. Is fog allowed?",
-     "known": "would pick fog"
+     "known": "would pick fog",
+     "back": "still"
     },
     {
      "say": "Hail, for the noise.",
-     "known": "would pick hail"
+     "known": "would pick hail",
+     "back": "still"
     },
     {
      "say": "Snow, but only the first hour.",
-     "known": "likes fresh snow"
+     "known": "likes fresh snow",
+     "back": "still"
     }
    ]
   },
@@ -1257,27 +1418,33 @@
    "replies": [
     {
      "say": "Not with a lantern.",
-     "known": "is fine in the dark with a lantern"
+     "known": "is fine in the dark with a lantern",
+     "back": "still"
     },
     {
      "say": "A little.",
-     "known": "is a bit wary of the dark"
+     "known": "is a bit wary of the dark",
+     "back": "still"
     },
     {
      "say": "I like it. Things are quieter.",
-     "known": "likes the dark"
+     "known": "likes the dark",
+     "back": "still"
     },
     {
      "say": "Only on the hill road.",
-     "known": "dislikes the hill road at night"
+     "known": "dislikes the hill road at night",
+     "back": "still"
     },
     {
      "say": "It used to.",
-     "known": "used to fear the dark"
+     "known": "used to fear the dark",
+     "back": "still"
     },
     {
      "say": "The dark's fine. It's the noises.",
-     "known": "minds night noises"
+     "known": "minds night noises",
+     "back": "still"
     }
    ]
   },
@@ -1297,15 +1464,18 @@
     },
     {
      "say": "Not yet. Someday.",
-     "known": "hopes to travel far"
+     "known": "hopes to travel far",
+     "back": "since"
     },
     {
      "say": "Here feels far enough.",
-     "known": "finds the keep far enough"
+     "known": "finds the keep far enough",
+     "back": "still"
     },
     {
      "say": "In my head, all the time.",
-     "known": "travels in their head"
+     "known": "travels in their head",
+     "back": "still"
     },
     {
      "say": "Across a lake, on a raft.",
@@ -1321,27 +1491,33 @@
    "replies": [
     {
      "say": "The top of a mountain.",
-     "known": "wants to climb a mountain"
+     "known": "wants to climb a mountain",
+     "back": "since"
     },
     {
      "say": "A castle. A whole one.",
-     "known": "wants to see a whole castle"
+     "known": "wants to see a whole castle",
+     "back": "since"
     },
     {
      "say": "The far north, where it's light at night.",
-     "known": "wants to see the far north"
+     "known": "wants to see the far north",
+     "back": "since"
     },
     {
      "say": "A desert.",
-     "known": "wants to see a desert"
+     "known": "wants to see a desert",
+     "back": "since"
     },
     {
      "say": "The bottom of the sea.",
-     "known": "wants to see the sea floor"
+     "known": "wants to see the sea floor",
+     "back": "since"
     },
     {
      "say": "I'm happy here.",
-     "known": "is content where they are"
+     "known": "is content where they are",
+     "back": "still"
     }
    ]
   },
@@ -1355,27 +1531,33 @@
    "replies": [
     {
      "say": "I got to forty.",
-     "known": "counted forty stars"
+     "known": "counted forty stars",
+     "back": "since"
     },
     {
      "say": "I fell asleep trying.",
-     "known": "fell asleep counting stars"
+     "known": "fell asleep counting stars",
+     "back": "still"
     },
     {
      "say": "I count the dark bits instead.",
-     "known": "counts the dark between stars"
+     "known": "counts the dark between stars",
+     "back": "still"
     },
     {
      "say": "No. Too many.",
-     "known": "won't count stars"
+     "known": "won't count stars",
+     "back": "still"
     },
     {
      "say": "I name them instead.",
-     "known": "names stars"
+     "known": "names stars",
+     "back": "still"
     },
     {
      "say": "Only from a roof.",
-     "known": "counts stars from a roof"
+     "known": "counts stars from a roof",
+     "back": "still"
     }
    ]
   },
@@ -1387,27 +1569,33 @@
    "replies": [
     {
      "say": "A smooth pebble.",
-     "known": "keeps a lucky pebble"
+     "known": "keeps a lucky pebble",
+     "back": "still"
     },
     {
      "say": "A button.",
-     "known": "keeps a lucky button"
+     "known": "keeps a lucky button",
+     "back": "still"
     },
     {
      "say": "A bent nail.",
-     "known": "keeps a lucky bent nail"
+     "known": "keeps a lucky bent nail",
+     "back": "still"
     },
     {
      "say": "No. Luck finds me.",
-     "known": "keeps nothing for luck"
+     "known": "keeps nothing for luck",
+     "back": "still"
     },
     {
      "say": "A feather.",
-     "known": "keeps a lucky feather"
+     "known": "keeps a lucky feather",
+     "back": "still"
     },
     {
      "say": "A bit of blue glass.",
-     "known": "keeps blue glass for luck"
+     "known": "keeps blue glass for luck",
+     "back": "still"
     }
    ]
   },
@@ -1455,27 +1643,33 @@
    "replies": [
     {
      "say": "A cat, for a bit.",
-     "known": "was followed by a cat"
+     "known": "was followed by a cat",
+     "back": "again"
     },
     {
      "say": "A goose. It was angry.",
-     "known": "was followed by an angry goose"
+     "known": "was followed by an angry goose",
+     "back": "again"
     },
     {
      "say": "Only my shadow.",
-     "known": "was followed by their shadow"
+     "known": "was followed by their shadow",
+     "back": "again"
     },
     {
      "say": "A moth, for the lantern.",
-     "known": "was followed by a moth"
+     "known": "was followed by a moth",
+     "back": "again"
     },
     {
      "say": "The fox, I think.",
-     "known": "was followed by the fox"
+     "known": "was followed by the fox",
+     "back": "again"
     },
     {
      "say": "Nothing. I checked.",
-     "known": "checked nothing followed"
+     "known": "checked nothing followed",
+     "back": "again"
     }
    ]
   },
@@ -1487,27 +1681,33 @@
    "replies": [
     {
      "say": "Mostly. I like it.",
-     "known": "walks alone by choice"
+     "known": "walks alone by choice",
+     "back": "still"
     },
     {
      "say": "With a dog, usually.",
-     "known": "walks with a dog"
+     "known": "walks with a dog",
+     "back": "still"
     },
     {
      "say": "With friends, but not tonight.",
-     "known": "usually walks with friends"
+     "known": "usually walks with friends",
+     "back": "still"
     },
     {
      "say": "I talk to myself, so not really.",
-     "known": "talks to themselves on the road"
+     "known": "talks to themselves on the road",
+     "back": "still"
     },
     {
      "say": "Always.",
-     "known": "always walks alone"
+     "known": "always walks alone",
+     "back": "still"
     },
     {
      "say": "I'd rather not.",
-     "known": "prefers company on the road"
+     "known": "prefers company on the road",
+     "back": "still"
     }
    ]
   },
@@ -1521,27 +1721,33 @@
    "replies": [
     {
      "say": "They love me.",
-     "known": "is loved by cats"
+     "known": "is loved by cats",
+     "back": "still"
     },
     {
      "say": "They put up with me.",
-     "known": "is put up with by cats"
+     "known": "is put up with by cats",
+     "back": "still"
     },
     {
      "say": "Not even a little.",
-     "known": "is avoided by cats"
+     "known": "is avoided by cats",
+     "back": "still"
     },
     {
      "say": "I'm more of a dog person.",
-     "known": "prefers dogs"
+     "known": "prefers dogs",
+     "back": "still"
     },
     {
      "say": "This one will come round.",
-     "known": "thinks the cat will come round"
+     "known": "thinks the cat will come round",
+     "back": "still"
     },
     {
      "say": "I'll ignore it back.",
-     "known": "ignores cats back"
+     "known": "ignores cats back",
+     "back": "still"
     }
    ]
   },
@@ -1553,27 +1759,33 @@
    "replies": [
     {
      "say": "I saw it!",
-     "known": "saw the fox"
+     "known": "saw the fox",
+     "back": "again"
     },
     {
      "say": "Only its tail.",
-     "known": "saw the fox's tail"
+     "known": "saw the fox's tail",
+     "back": "again"
     },
     {
      "say": "I heard it bark.",
-     "known": "heard the fox bark"
+     "known": "heard the fox bark",
+     "back": "again"
     },
     {
      "say": "No. Is it friendly?",
-     "known": "hasn't seen the fox"
+     "known": "hasn't seen the fox",
+     "back": "since"
     },
     {
      "say": "It looked at me like I owed it something.",
-     "known": "got a look from the fox"
+     "known": "got a look from the fox",
+     "back": "again"
     },
     {
      "say": "I think one lives near me.",
-     "known": "has a fox near them"
+     "known": "has a fox near them",
+     "back": "still"
     }
    ]
   },
@@ -1585,27 +1797,33 @@
    "replies": [
     {
      "say": "Just this one.",
-     "known": "visits only the keep"
+     "known": "visits only the keep",
+     "back": "still"
     },
     {
      "say": "Lots. This is the best one.",
-     "known": "likes the keep best of many"
+     "known": "likes the keep best of many",
+     "back": "still"
     },
     {
      "say": "A few.",
-     "known": "visits a few places"
+     "known": "visits a few places",
+     "back": "still"
     },
     {
      "say": "You and the baker.",
-     "known": "visits him and the baker"
+     "known": "visits him and the baker",
+     "back": "still"
     },
     {
      "say": "I'm usually the one visited.",
-     "known": "usually has visitors"
+     "known": "usually has visitors",
+     "back": "still"
     },
     {
      "say": "First visit anywhere in ages.",
-     "known": "rarely goes visiting"
+     "known": "rarely goes visiting",
+     "back": "still"
     }
    ]
   },
@@ -1617,27 +1835,33 @@
    "replies": [
     {
      "say": "Like a stone.",
-     "known": "sleeps like a stone"
+     "known": "sleeps like a stone",
+     "back": "still"
     },
     {
      "say": "Badly. I count things.",
-     "known": "sleeps badly, counting things"
+     "known": "sleeps badly, counting things",
+     "back": "still"
     },
     {
      "say": "Only after midnight.",
-     "known": "sleeps late"
+     "known": "sleeps late",
+     "back": "still"
     },
     {
      "say": "I wake up early. Every day.",
-     "known": "wakes early every day"
+     "known": "wakes early every day",
+     "back": "still"
     },
     {
      "say": "Depends on the wind.",
-     "known": "sleeps by the wind"
+     "known": "sleeps by the wind",
+     "back": "still"
     },
     {
      "say": "I nap more than I sleep.",
-     "known": "naps more than sleeps"
+     "known": "naps more than sleeps",
+     "back": "still"
     }
    ]
   },
@@ -1649,27 +1873,33 @@
    "replies": [
     {
      "say": "Almost never.",
-     "known": "rarely remembers dreams"
+     "known": "rarely remembers dreams",
+     "back": "still"
     },
     {
      "say": "Every one. Too well.",
-     "known": "remembers every dream"
+     "known": "remembers every dream",
+     "back": "still"
     },
     {
      "say": "Only the falling ones.",
-     "known": "remembers falling dreams"
+     "known": "remembers falling dreams",
+     "back": "still"
     },
     {
      "say": "I dreamed of a keep like this once.",
-     "known": "once dreamed of a keep like this"
+     "known": "once dreamed of a keep like this",
+     "back": "again"
     },
     {
      "say": "Just bits. Colours.",
-     "known": "remembers colours from dreams"
+     "known": "remembers colours from dreams",
+     "back": "still"
     },
     {
      "say": "I dream about food.",
-     "known": "dreams about food"
+     "known": "dreams about food",
+     "back": "still"
     }
    ]
   },
@@ -1683,11 +1913,13 @@
    "replies": [
     {
      "say": "I like the road at night.",
-     "known": "likes the road at night"
+     "known": "likes the road at night",
+     "back": "still"
     },
     {
      "say": "I couldn't sleep.",
-     "known": "couldn't sleep"
+     "known": "couldn't sleep",
+     "back": "again"
     },
     {
      "say": "I lost track of time.",
@@ -1695,7 +1927,8 @@
     },
     {
      "say": "It's early for me.",
-     "known": "keeps late hours"
+     "known": "keeps late hours",
+     "back": "still"
     },
     {
      "say": "I wanted to see the fire in the dark.",
@@ -1717,27 +1950,33 @@
    "replies": [
     {
      "say": "The birds.",
-     "known": "was woken by birds"
+     "known": "was woken by birds",
+     "back": "again"
     },
     {
      "say": "Hunger.",
-     "known": "was woken by hunger"
+     "known": "was woken by hunger",
+     "back": "again"
     },
     {
      "say": "I always wake this early.",
-     "known": "always wakes early"
+     "known": "always wakes early",
+     "back": "still"
     },
     {
      "say": "I haven't slept yet.",
-     "known": "hadn't slept yet"
+     "known": "hadn't slept yet",
+     "back": "again"
     },
     {
      "say": "I wanted the road to myself.",
-     "known": "wanted the road to themselves"
+     "known": "wanted the road to themselves",
+     "back": "still"
     },
     {
      "say": "A cold foot out of the blanket.",
-     "known": "was woken by a cold foot"
+     "known": "was woken by a cold foot",
+     "back": "again"
     }
    ]
   },
@@ -1749,27 +1988,33 @@
    "replies": [
     {
      "say": "Morning.",
-     "known": "is a morning person"
+     "known": "is a morning person",
+     "back": "still"
     },
     {
      "say": "Night.",
-     "known": "is a night person"
+     "known": "is a night person",
+     "back": "still"
     },
     {
      "say": "The bit between. Dusk.",
-     "known": "likes dusk best"
+     "known": "likes dusk best",
+     "back": "still"
     },
     {
      "say": "Afternoon, actually.",
-     "known": "is an afternoon person"
+     "known": "is an afternoon person",
+     "back": "still"
     },
     {
      "say": "Whichever has breakfast.",
-     "known": "follows breakfast"
+     "known": "follows breakfast",
+     "back": "still"
     },
     {
      "say": "Night, but I pretend I'm morning.",
-     "known": "is secretly a night person"
+     "known": "is secretly a night person",
+     "back": "still"
     }
    ]
   },
@@ -1781,27 +2026,33 @@
    "replies": [
     {
      "say": "A terrible one.",
-     "known": "has a sweet tooth"
+     "known": "has a sweet tooth",
+     "back": "still"
     },
     {
      "say": "Honey on everything.",
-     "known": "puts honey on everything"
+     "known": "puts honey on everything",
+     "back": "still"
     },
     {
      "say": "I prefer salty.",
-     "known": "prefers salty"
+     "known": "prefers salty",
+     "back": "still"
     },
     {
      "say": "Only apples.",
-     "known": "likes apples best"
+     "known": "likes apples best",
+     "back": "still"
     },
     {
      "say": "Cake, any day.",
-     "known": "loves cake"
+     "known": "loves cake",
+     "back": "still"
     },
     {
      "say": "Sour, all the way.",
-     "known": "likes sour things"
+     "known": "likes sour things",
+     "back": "still"
     }
    ]
   },
@@ -1813,31 +2064,38 @@
    "replies": [
     {
      "say": "String.",
-     "known": "keeps string"
+     "known": "keeps string",
+     "back": "still"
     },
     {
      "say": "Jars.",
-     "known": "keeps jars"
+     "known": "keeps jars",
+     "back": "still"
     },
     {
      "say": "Buttons.",
-     "known": "keeps buttons"
+     "known": "keeps buttons",
+     "back": "still"
     },
     {
      "say": "Odd socks.",
-     "known": "keeps odd socks"
+     "known": "keeps odd socks",
+     "back": "still"
     },
     {
      "say": "Bent nails.",
-     "known": "keeps bent nails"
+     "known": "keeps bent nails",
+     "back": "still"
     },
     {
      "say": "Pretty stones. Sorry.",
-     "known": "keeps stones too"
+     "known": "keeps stones too",
+     "back": "still"
     },
     {
      "say": "Nothing. I'm ruthless.",
-     "known": "keeps nothing"
+     "known": "keeps nothing",
+     "back": "still"
     }
    ]
   },
@@ -1849,27 +2107,33 @@
    "replies": [
     {
      "say": "One. Over and over.",
-     "known": "knows one walking song"
+     "known": "knows one walking song",
+     "back": "still"
     },
     {
      "say": "I hum, no words.",
-     "known": "hums on the road"
+     "known": "hums on the road",
+     "back": "still"
     },
     {
      "say": "Only sad ones.",
-     "known": "knows only sad songs"
+     "known": "knows only sad songs",
+     "back": "still"
     },
     {
      "say": "I whistle. Badly.",
-     "known": "whistles badly"
+     "known": "whistles badly",
+     "back": "still"
     },
     {
      "say": "I make them up.",
-     "known": "makes up walking songs"
+     "known": "makes up walking songs",
+     "back": "still"
     },
     {
      "say": "No. I count steps.",
-     "known": "counts steps when walking"
+     "known": "counts steps when walking",
+     "back": "still"
     }
    ]
   },
@@ -1881,27 +2145,33 @@
    "replies": [
     {
      "say": "Crust.",
-     "known": "eats the crust"
+     "known": "eats the crust",
+     "back": "still"
     },
     {
      "say": "The soft middle.",
-     "known": "likes the soft middle"
+     "known": "likes the soft middle",
+     "back": "still"
     },
     {
      "say": "Both at once.",
-     "known": "eats both at once"
+     "known": "eats both at once",
+     "back": "still"
     },
     {
      "say": "The crust goes to the birds.",
-     "known": "gives crusts to birds"
+     "known": "gives crusts to birds",
+     "back": "still"
     },
     {
      "say": "Depends on the bread.",
-     "known": "decides by the bread"
+     "known": "decides by the bread",
+     "back": "still"
     },
     {
      "say": "Toast. All of it.",
-     "known": "toasts it all"
+     "known": "toasts it all",
+     "back": "still"
     }
    ]
   },
@@ -1913,27 +2183,33 @@
    "replies": [
     {
      "say": "Old. They know the way.",
-     "known": "wears old boots"
+     "known": "wears old boots",
+     "back": "still"
     },
     {
      "say": "New. They pinch.",
-     "known": "wears new boots that pinch"
+     "known": "wears new boots that pinch",
+     "back": "since"
     },
     {
      "say": "Borrowed.",
-     "known": "wears borrowed boots"
+     "known": "wears borrowed boots",
+     "back": "still"
     },
     {
      "say": "One of each, honestly.",
-     "known": "wears mismatched boots"
+     "known": "wears mismatched boots",
+     "back": "still"
     },
     {
      "say": "Patched more than once.",
-     "known": "wears patched boots"
+     "known": "wears patched boots",
+     "back": "still"
     },
     {
      "say": "I'd rather be barefoot.",
-     "known": "would rather go barefoot"
+     "known": "would rather go barefoot",
+     "back": "still"
     }
    ]
   },
@@ -1977,19 +2253,23 @@
    "replies": [
     {
      "say": "Very. It's a problem.",
-     "known": "is very tidy"
+     "known": "is very tidy",
+     "back": "still"
     },
     {
      "say": "Piles. I know where everything is.",
-     "known": "keeps piles"
+     "known": "keeps piles",
+     "back": "still"
     },
     {
      "say": "Not at all.",
-     "known": "isn't tidy"
+     "known": "isn't tidy",
+     "back": "still"
     },
     {
      "say": "Only when guests come.",
-     "known": "tidies for guests"
+     "known": "tidies for guests",
+     "back": "still"
     },
     {
      "say": "Tidier than your bench.",
@@ -1997,7 +2277,8 @@
     },
     {
      "say": "I'm trying.",
-     "known": "is trying to be tidy"
+     "known": "is trying to be tidy",
+     "back": "since"
     }
    ]
   },
@@ -2009,27 +2290,33 @@
    "replies": [
     {
      "say": "Very brave.",
-     "known": "is brave about spiders"
+     "known": "is brave about spiders",
+     "back": "still"
     },
     {
      "say": "I carry them outside.",
-     "known": "carries spiders outside"
+     "known": "carries spiders outside",
+     "back": "still"
     },
     {
      "say": "I scream. Quietly.",
-     "known": "screams at spiders, quietly"
+     "known": "screams at spiders, quietly",
+     "back": "still"
     },
     {
      "say": "Spiders are fine. Moths, no.",
-     "known": "minds moths, not spiders"
+     "known": "minds moths, not spiders",
+     "back": "still"
     },
     {
      "say": "We have an understanding.",
-     "known": "has an understanding with spiders"
+     "known": "has an understanding with spiders",
+     "back": "still"
     },
     {
      "say": "Depends how many legs.",
-     "known": "counts the legs first"
+     "known": "counts the legs first",
+     "back": "still"
     }
    ]
   },
@@ -2745,6 +3032,631 @@
      1
     ]
    }
+  },
+  {
+   "id": "follow2.seasound",
+   "kind": "follow2",
+   "ask": "No sea up here. Do you miss the sound, this far inland?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A bit. Your fire does something like it.",
+     "known": "hears the sea in his fire"
+    },
+    {
+     "say": "I hear it anyway, at night.",
+     "known": "hears the sea even away from it"
+    },
+    {
+     "say": "Not yet. Ask me in a week.",
+     "known": "doesn't miss the sea yet"
+    },
+    {
+     "say": "Your wind sounds close enough.",
+     "known": "finds his wind like the sea"
+    },
+    {
+     "say": "I carry a shell for that.",
+     "known": "carries a sea shell"
+    },
+    {
+     "say": "I like a rest from it.",
+     "known": "likes a rest from the sea"
+    }
+   ],
+   "after": {
+    "q": "follow.sea",
+    "replies": [
+     1,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "follow2.shortcut",
+   "kind": "follow2",
+   "ask": "This shortcut of yours over the hills. A real path, or a goat's idea?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A goat's idea. I trust the goat.",
+     "known": "follows a goat's path over the hills"
+    },
+    {
+     "say": "A real path. Old stones on it.",
+     "known": "found an old stony path"
+    },
+    {
+     "say": "It goes through a stream.",
+     "known": "crosses a stream on their shortcut"
+    },
+    {
+     "say": "It's longer, but nicer.",
+     "known": "took a longer, nicer way"
+    },
+    {
+     "say": "I'm keeping it secret a while.",
+     "known": "keeps their shortcut secret"
+    },
+    {
+     "say": "I got lost on it once.",
+     "known": "got lost on their shortcut"
+    }
+   ],
+   "after": {
+    "q": "follow.hills",
+    "replies": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "follow2.tree",
+   "kind": "follow2",
+   "ask": "That tree across the hill road. Anyone cleared it yet?",
+   "when": [],
+   "replies": [
+    {
+     "say": "Still there. I climb over.",
+     "known": "climbs over the fallen tree"
+    },
+    {
+     "say": "Someone sawed a gap in it.",
+     "known": "saw a gap sawn in the fallen tree"
+    },
+    {
+     "say": "I go round now.",
+     "known": "goes round the fallen tree"
+    },
+    {
+     "say": "The goats use it as a bench.",
+     "known": "saw goats on the fallen tree"
+    },
+    {
+     "say": "It's sprouting, lying down.",
+     "known": "saw the fallen tree sprouting"
+    },
+    {
+     "say": "Gone. Like it never fell.",
+     "known": "found the fallen tree gone"
+    }
+   ],
+   "after": {
+    "q": "follow.hills",
+    "replies": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "follow2.corner",
+   "kind": "follow2",
+   "ask": "Your quiet corner in the city. What's there?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A well nobody uses.",
+     "known": "has a quiet well in the city"
+    },
+    {
+     "say": "A roof, if you climb.",
+     "known": "has a quiet roof in the city"
+    },
+    {
+     "say": "A bench by a dry fountain.",
+     "known": "sits by a dry fountain"
+    },
+    {
+     "say": "A library's back step.",
+     "known": "sits on a library step"
+    },
+    {
+     "say": "One tree in a yard.",
+     "known": "has a quiet tree in the city"
+    },
+    {
+     "say": "My room, shutters shut.",
+     "known": "shuts the city out"
+    },
+    {
+     "say": "A wall a bit like yours.",
+     "known": "has a wall like his in the city"
+    }
+   ],
+   "after": {
+    "q": "follow.city",
+    "replies": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "follow2.chimney",
+   "kind": "follow2",
+   "ask": "A clean chimney. What came out of it?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A bird's nest. Empty, luckily.",
+     "known": "found a nest in their chimney"
+    },
+    {
+     "say": "Soot. A whole bucket.",
+     "known": "swept a bucket of soot"
+    },
+    {
+     "say": "A very cross bird.",
+     "known": "let a cross bird out of the chimney"
+    },
+    {
+     "say": "A lost spoon. Don't ask.",
+     "known": "found a spoon in their chimney"
+    },
+    {
+     "say": "Years of old leaves.",
+     "known": "cleared years of leaves"
+    },
+    {
+     "say": "Me, black all over.",
+     "known": "came out of it covered in soot"
+    }
+   ],
+   "after": {
+    "q": "follow.smoke",
+    "replies": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "follow2.chairnow",
+   "kind": "follow2",
+   "ask": "Your chair. Where does it stand, now it's done being a chair?",
+   "when": [],
+   "replies": [
+    {
+     "say": "By the window, catching light.",
+     "known": "keeps the old chair by the window"
+    },
+    {
+     "say": "In a corner, being admired.",
+     "known": "keeps the old chair in a corner"
+    },
+    {
+     "say": "The cat sleeps on it.",
+     "known": "has a cat sleeping on the old chair"
+    },
+    {
+     "say": "Outside, holding up plants.",
+     "known": "uses the old chair for plants"
+    },
+    {
+     "say": "Under the table. Hiding.",
+     "known": "keeps the old chair under the table"
+    },
+    {
+     "say": "I sit on it anyway. Carefully.",
+     "known": "still sits on the old chair, carefully"
+    }
+   ],
+   "after": {
+    "q": "follow.chair",
+    "replies": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "id": "follow2.springs",
+   "kind": "follow2",
+   "ask": "All those springs. Did they go back in?",
+   "when": [],
+   "replies": [
+    {
+     "say": "All but one.",
+     "known": "had one clock spring left over"
+    },
+    {
+     "say": "None. It's a box now.",
+     "known": "turned the clock into a box"
+    },
+    {
+     "say": "Yes. Now it runs backwards.",
+     "known": "has a clock running backwards"
+    },
+    {
+     "say": "I keep them in a jar.",
+     "known": "keeps clock springs in a jar"
+    },
+    {
+     "say": "One's under the bed. Still.",
+     "known": "lost a clock spring under the bed"
+    },
+    {
+     "say": "It's four o'clock again.",
+     "known": "has the clock at four again"
+    }
+   ],
+   "after": {
+    "q": "follow.clock",
+    "replies": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "follow2.tinyknight",
+   "kind": "follow2",
+   "ask": "Your tiny knight. I won't ask who. Does he hold anything?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A tiny hammer.",
+     "known": "carved the tiny knight a hammer"
+    },
+    {
+     "say": "A bit of glass, painted on.",
+     "known": "gave the tiny knight a glass shard"
+    },
+    {
+     "say": "Nothing. He's resting.",
+     "known": "carved the tiny knight resting"
+    },
+    {
+     "say": "A lantern, like mine.",
+     "known": "carved the tiny knight a lantern"
+    },
+    {
+     "say": "A cat, under one arm.",
+     "known": "carved the tiny knight holding a cat"
+    },
+    {
+     "say": "His helmet. He took it off.",
+     "known": "carved the tiny knight with his helmet off"
+    }
+   ],
+   "after": {
+    "q": "follow.carve",
+    "replies": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "follow2.scarf",
+   "kind": "follow2",
+   "ask": "A whole scarf. How long did it come out?",
+   "when": [],
+   "replies": [
+    {
+     "say": "Long enough to trip on.",
+     "known": "knitted a scarf long enough to trip on"
+    },
+    {
+     "say": "Twice round the neck.",
+     "known": "knitted a scarf that goes twice round"
+    },
+    {
+     "say": "Shorter at one end. Somehow.",
+     "known": "knitted a lopsided scarf"
+    },
+    {
+     "say": "I'm wearing it. Look.",
+     "known": "wears the scarf they knitted"
+    },
+    {
+     "say": "I gave it away.",
+     "known": "gave their scarf away"
+    },
+    {
+     "say": "The cat has it now.",
+     "known": "lost their scarf to a cat"
+    }
+   ],
+   "after": {
+    "q": "follow.knit",
+    "replies": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "follow2.stoneanswer",
+   "kind": "follow2",
+   "ask": "Your stone in my wall. Has it ever answered you back?",
+   "when": [],
+   "replies": [
+    {
+     "say": "No. Stones are slow.",
+     "known": "says stones are slow to answer"
+    },
+    {
+     "say": "Once. Very quietly.",
+     "known": "says their stone answered once"
+    },
+    {
+     "say": "Give it a few years.",
+     "known": "gives their stone time"
+    },
+    {
+     "say": "Tap it twice. That means yes.",
+     "known": "taught him a stone signal"
+    },
+    {
+     "say": "It's shy. Like me.",
+     "known": "calls their stone shy, like them"
+    },
+    {
+     "say": "It doesn't need to.",
+     "known": "doesn't need the stone to answer"
+    }
+   ],
+   "after": {
+    "q": "follow.stone",
+    "replies": [
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "follow2.wick",
+   "kind": "follow2",
+   "ask": "That wick on your grandmother's lantern. Found a new one?",
+   "when": [],
+   "replies": [
+    {
+     "say": "Not yet. It still burns.",
+     "known": "hasn't replaced the wick yet"
+    },
+    {
+     "say": "I made one from string.",
+     "known": "made a wick from string"
+    },
+    {
+     "say": "A pedlar had one.",
+     "known": "bought a new wick"
+    },
+    {
+     "say": "I trimmed the old one. Good as new.",
+     "known": "trimmed the old wick"
+    },
+    {
+     "say": "It went out on the hill. I came anyway.",
+     "known": "walked here with the lantern out"
+    },
+    {
+     "say": "Grandmother would know what to do.",
+     "known": "misses their grandmother's knack"
+    }
+   ],
+   "after": {
+    "q": "follow.lantern",
+    "replies": [
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "id": "follow2.cattouch",
+   "kind": "follow2",
+   "ask": "The cat, coming round. Has it let you touch it yet?",
+   "when": [],
+   "replies": [
+    {
+     "say": "One finger. On the ear.",
+     "known": "got to touch the cat's ear"
+    },
+    {
+     "say": "No. I'm not rushing it.",
+     "known": "isn't rushing the cat"
+    },
+    {
+     "say": "It touched me. With its tail.",
+     "known": "got brushed by the cat's tail"
+    },
+    {
+     "say": "It sat on my foot.",
+     "known": "had the cat sit on their foot"
+    },
+    {
+     "say": "It left when I tried.",
+     "known": "had the cat leave when they reached"
+    },
+    {
+     "say": "It purred. I think.",
+     "known": "maybe heard the cat purr"
+    }
+   ],
+   "after": {
+    "q": "follow.cat",
+    "replies": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "follow2.dogname",
+   "kind": "follow2",
+   "ask": "This dog of yours. What's it called?",
+   "when": [],
+   "replies": [
+    {
+     "say": "Crumb.",
+     "known": "has a dog called Crumb"
+    },
+    {
+     "say": "Pepper.",
+     "known": "has a dog called Pepper"
+    },
+    {
+     "say": "Bramble.",
+     "known": "has a dog called Bramble"
+    },
+    {
+     "say": "Sir Woof. Not my idea.",
+     "known": "has a dog called Sir Woof"
+    },
+    {
+     "say": "It doesn't come to names.",
+     "known": "has a dog that ignores names"
+    },
+    {
+     "say": "Dog. Just Dog.",
+     "known": "has a dog called Dog"
+    }
+   ],
+   "after": {
+    "q": "follow.dog",
+    "replies": [
+     2,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "follow2.horseme",
+   "kind": "follow2",
+   "ask": "A horse that looks like me. Is that good, for the horse?",
+   "when": [],
+   "replies": [
+    {
+     "say": "The horse doesn't mind.",
+     "known": "says the horse doesn't mind"
+    },
+    {
+     "say": "It has your shoulders.",
+     "known": "drew a horse with his shoulders"
+    },
+    {
+     "say": "It's the best one I've done.",
+     "known": "calls that horse their best"
+    },
+    {
+     "say": "It looks a bit worried.",
+     "known": "drew a worried-looking horse"
+    },
+    {
+     "say": "It's guarding a little keep.",
+     "known": "drew the horse guarding a keep"
+    },
+    {
+     "say": "It's on my wall at home.",
+     "known": "hung that horse on their wall"
+    }
+   ],
+   "after": {
+    "q": "follow.horses",
+    "replies": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "follow2.bluelight",
+   "kind": "follow2",
+   "ask": "When your blue glass catches the sun, what does it throw on the wall?",
+   "when": [],
+   "replies": [
+    {
+     "say": "A little blue pool.",
+     "known": "sees a pool of blue light"
+    },
+    {
+     "say": "Blue, with a green edge.",
+     "known": "sees blue with a green edge"
+    },
+    {
+     "say": "It makes the wall look like water.",
+     "known": "sees water on the wall"
+    },
+    {
+     "say": "Something like your shards.",
+     "known": "likens it to his shards"
+    },
+    {
+     "say": "Only in the morning.",
+     "known": "gets the blue light only in the morning"
+    },
+    {
+     "say": "The cat chases it.",
+     "known": "has a cat chasing the blue light"
+    }
+   ],
+   "after": {
+    "q": "follow.glass",
+    "replies": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "id": "follow2.lighter",
+   "kind": "follow2",
+   "ask": "Sleeping lighter, you said. Just the nights, or something on your mind?",
+   "when": [],
+   "replies": [
+    {
+     "say": "Just the nights. Long ones.",
+     "known": "sleeps lighter in the long nights"
+    },
+    {
+     "say": "A bit on my mind. It'll pass.",
+     "known": "had something on their mind"
+    },
+    {
+     "say": "The wind keeps me up.",
+     "known": "is kept up by the wind"
+    },
+    {
+     "say": "Better since I sat here last.",
+     "known": "slept better after sitting here"
+    },
+    {
+     "say": "A neighbour's dog. All night.",
+     "known": "is kept up by a neighbour's dog"
+    },
+    {
+     "say": "Your fire helps. I'll sit longer.",
+     "known": "finds his fire helps"
+    }
+   ],
+   "after": {
+    "q": "follow.stonesleep",
+    "replies": [
+     2,
+     3
+    ]
+   }
   }
  ],
  "things_you_do": [
@@ -3098,5 +4010,120 @@
    "id": "bye",
    "button": "Say goodnight / goodbye"
   }
- ]
+ ],
+ "callbacks": {
+  "_note": "Callbacks (visitors' book §11, depth 2): he brings back one of their past notes. He words the opening line himself in the sitting's one call (told the note and its family); the replies are fixed per family. {note} = the old note being known kept.",
+  "families": {
+   "still": {
+    "about": "something lasting about them: home, habits, things they keep, what they're like",
+    "he_might_say": [
+     "Still just down the road, are you?",
+     "That smoky fire of yours. Still at it?",
+     "You still a morning person?"
+    ],
+    "replies": [
+     {
+      "say": "Still true.",
+      "known": "{note}, still"
+     },
+     {
+      "say": "More than ever.",
+      "known": "{note}, more than ever"
+     },
+     {
+      "say": "Less than before.",
+      "known": "{note}, less so now"
+     },
+     {
+      "say": "Not any more.",
+      "known": "{note} once, not any more"
+     },
+     {
+      "say": "Mostly. Some days not.",
+      "known": "{note}, most days"
+     },
+     {
+      "say": "It changed. That's a long story.",
+      "known": "{note}, but it changed since"
+     },
+     {
+      "say": "You remembered that?",
+      "known": "was surprised he remembered: {note}"
+     }
+    ]
+   },
+   "since": {
+    "about": "something they're working at, learning, hoping for, or haven't done yet",
+    "he_might_say": [
+     "The bread. Any good yet?",
+     "That letter you were carrying. Sent it?",
+     "Still meaning to see a desert?"
+    ],
+    "replies": [
+     {
+      "say": "Getting there.",
+      "known": "{note}: getting there"
+     },
+     {
+      "say": "Better than last time.",
+      "known": "{note}: better now"
+     },
+     {
+      "say": "I did it!",
+      "known": "{note}: done it"
+     },
+     {
+      "say": "Not started yet.",
+      "known": "{note}: not started yet"
+     },
+     {
+      "say": "Worse, somehow.",
+      "known": "{note}: going worse"
+     },
+     {
+      "say": "I gave up. For now.",
+      "known": "{note}: gave up for now"
+     },
+     {
+      "say": "You remembered!",
+      "known": "was glad he remembered: {note}"
+     }
+    ]
+   },
+   "again": {
+    "about": "something that happened to them on the way here once",
+    "he_might_say": [
+     "Any hares on the road this time?",
+     "Get lost on the way again?",
+     "That goose follow you up again?"
+    ],
+    "replies": [
+     {
+      "say": "Again! Nearly the same.",
+      "known": "{note}, and again later"
+     },
+     {
+      "say": "Not this time.",
+      "known": "{note} once, not since"
+     },
+     {
+      "say": "I looked for it all the way.",
+      "known": "looked out for it again: {note}"
+     },
+     {
+      "say": "I tell people about that.",
+      "known": "tells people: {note}"
+     },
+     {
+      "say": "I'd forgotten that!",
+      "known": "had forgotten: {note}"
+     },
+     {
+      "say": "Something stranger, this time.",
+      "known": "{note}, and something stranger since"
+     }
+    ]
+   }
+  }
+ }
 }
