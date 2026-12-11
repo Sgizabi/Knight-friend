@@ -509,4 +509,4 @@ leave him ~6k of his 160k for the rest of the day. **Keeper 2026-12-11: YES, kee
 **Keeper 2026-12-11: ALL of 1-5 APPROVED, and C settled:** at most ONE fresh deck question a sitting; a SECOND question only if (1) it is a callback or a follow-up (so only for someone who has answered him before), (2) the sitting has gone on a while and the visitor has done a few things, never straight after the first, and (3) he chooses to ask it ('Just smile' always there). Budget: ~+300 tokens for a second question, +100-200 for his notes on a regular; worst case ~27k of the 40k. Still to write for the keeper's review before the build: the callback patterns (2) and the second-level follow-ups (3).
 
 **Order:** fresh chat: test budget check -> write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
-(on the keeper's say; open: release sessions 1 + 2 now, or wait and release with this round).
+(keeper 2026-12-11: sessions 1 + 2 are released TOGETHER WITH this round, not before).
