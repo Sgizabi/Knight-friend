@@ -160,8 +160,8 @@ def run(years, policy, seed=1, detail=False):
                 for step in range(1, encounters.STEPS_MOST + 1):
                     choice, how = decide(policy, kind, nature, mem, rng)
                     if nb and nb.get("sack") and not nb.get("treated") and rng.random() < .5:
-                        choice, how = "treat", rng.choice(["I give them some bread.", "I put an apple in the sack.",
-                                                           f"I put {keep['objects'][-1]['name']} in their sack."])
+                        choice, how = "treat", rng.choice(["I give them some bread.", "I put an apple in the sack."]
+                                                          + ([f"I put {keep['objects'][-1]['name']} in their sack."] if keep["objects"] else []))
                     known = (choice, how) in mem["worked"]
                     out = encounters.resolve(a, choice, how, {
                         "needs": needs, "body": body, "keep": keep, "entry": entry, "prepared": prepared, "step": step,

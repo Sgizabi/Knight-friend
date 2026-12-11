@@ -204,7 +204,8 @@ RELEASED = {"fog", "axolotl", "bellcrab", "glassbeak", "ashwolves", "dragon", "l
             "burrow1", "burrow2", "burrow3", "burrow4",                                             #   the Burrowfolk
             "kite1", "kite2", "kite3", "kite4",                                                     #   the Kitemakers
             "traveller", "pedlar", "knight",                                                         # people on the road
-            "jester"}                                                                                # the showpiece (keeper released him 2026-12-06)
+            "jester",                                                                                # the showpiece (keeper released him 2026-12-06)
+            "neighbours", "parent"}                                                                  # the Neighbours and their Parent (keeper released them 2026-12-10)
 
 
 def nature_of(a):

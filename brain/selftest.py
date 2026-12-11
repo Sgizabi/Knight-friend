@@ -918,7 +918,7 @@ finally:
 # THE NEIGHBOURS (neighbours.py; the keeper's decisions: docs/dev/neighbours-book.md). Not live until the keeper adds them.
 import neighbours  # noqa: E402
 import random as _nr  # noqa: E402
-assert "neighbours" not in creatures.RELEASED and "parent" not in creatures.RELEASED   # (keeper releases them; flip this then)
+assert "neighbours" in creatures.RELEASED and "parent" in creatures.RELEASED   # (released by the keeper 2026-12-10)
 assert set(neighbours.COSTUMES) == set(neighbours.REGULARS) | set(neighbours.RARE) and len(neighbours.REGULARS) == 8 \
     and len(neighbours.RARE) == 7 and {"fish", "bush"} <= set(neighbours.RARE)    # 8 close regulars + 7 rare
 assert all(creatures.KINDS[k]["lane"] == "neighbours" for k in neighbours.KINDS)  # their own lane: never a wild being's day
