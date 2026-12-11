@@ -15742,6 +15742,386 @@ BEASTS.reaper = {
   exit() { A.hold?.end(); A.takeMoon?.(false); },
 };
 
+// ================================================================ THE MEASURER (mockup: the first of the Curious)
+// A tall, starved figure in an old surveyor's coat, about 3.3 m standing. Its skull is shut in folds of bone; when it
+// studies something they open outward, wet within, and inside is a nest of fine glass instruments (rods, lenses, a
+// dial, a spirit vial, a sighting tube, a loupe that swings down before one empty socket). It comes along the road to
+// the low south wall and measures Rooken without touching him: his height against a graduated rod, his shadow (it
+// brings its own lamp and holds it up, so his shadow lies long across the courtyard), the fire through a lens it takes
+// out of its own head. Then it leaves, and stops on the road to write it down. Indifferent, never hostile.
+// msBody is the Curious body kit: sizes in MSL (o.L to change them), o.coat false for a bare body, o.head another head.
+const MSL = { th: 1.02, sh: 1.0, ft: .066, torso: .9, neck: .34, up: .97, fore: .95, palm: .17, f: [.15, .12, .09] };
+const MS_AT = [-9.55, 5.62], MS_ROOK = [-9.6, 3.5], MS_ROD = [-9.02, 3.74], MS_ROD_L = 2.2, MS_FIRE = [0, .75, 0];
+const MS_IN = [[16, 8.6], [4, 8.6], [-3, 8.4], [-8.2, 8.0], [-9.55, 6.8], [-9.55, 5.62]];
+const MS_OUT1 = [[-9.55, 5.62], [-9.35, 6.8], [-7.8, 8.05], [-2, 8.4], [1.2, 8.5]];
+const MS_OUT2 = [[1.2, 8.5], [10, 8.6], [26, 7.4], [48, 9.4]];
+const MS_LENS = [.07, .06, -.01];   // where the big lens sits in the nest: upright, at its left side (never flat on top: that would read as a halo)
+// a pinch (measured: the index tip comes within 3.6 cm of the thumb's, centre to centre): its point in the hand, x mirrored by the side
+const MS_PINCH = [.2, 1.8, 1.0], MS_PP = sx => V(sx * .047, -.168, .146);
+// a turn that carries two hand-local directions onto two world ones (the first exactly, the second as near as it can)
+const msFrame = (la, lh, wa, wh) => { const F = (a, h) => { const e1 = a.clone().normalize(), e2 = h.clone().addScaledVector(e1, -h.dot(e1)).normalize(); return new T.Matrix4().makeBasis(e1, e2, V().crossVectors(e1, e2)); };
+  return new T.Quaternion().setFromRotationMatrix(F(wa, wh).multiply(F(la, lh).invert())); };
+const MS_HOOK = [0, -1.571, -2.18], MS_PINKY = [.3, -.25, -.15];   // a finger hooked round a rod: straight past it, across under it, back over it (the little finger held off it)
+const msE = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
+function msMats() {
+  const glass = new T.MeshStandardMaterial({ color: '#d6ecf4', transparent: true, opacity: .4, roughness: .05, metalness: .3, emissive: '#9fd6ff', emissiveIntensity: 0, depthWrite: false, flatShading: true });
+  return {
+    coat: texMat('#37302a', 'weave', { bump: .01 }), coatD: texMat('#37302a', 'weave', { bump: .01, side: T.DoubleSide }), lapel: texMat('#28221e', 'weave', { bump: .008 }),
+    patch: texMat('#4d4335', 'weave', { bump: .014 }), trou: texMat('#2b2926', 'weave', { bump: .008 }),
+    skin: new T.MeshStandardMaterial({ color: '#a7a59b', roughness: .75, flatShading: true }),
+    bone: new T.MeshStandardMaterial({ color: '#d9d1bd', roughness: .6, flatShading: true }),
+    wet: new T.MeshStandardMaterial({ color: '#5e2420', roughness: .28, metalness: .05, flatShading: true, side: T.BackSide }),
+    void: new T.MeshStandardMaterial({ color: '#020202', roughness: 1 }),
+    nail: A.mat('#1f1c1a', .1, .45), iron: A.mat('#2c2c30', .6, .5), pale: A.mat('#d8d2c0', 0, .7), paper: A.mat('#e0d8c2', 0, .9), ink: A.mat('#1a1820', 0, .8),
+    brass: new T.MeshStandardMaterial({ color: '#8c6c34', metalness: .8, roughness: .35, flatShading: true }),
+    wood: texMat('#3a2c20', 'bark', { bump: .004 }), leather: texMat('#4a2c1e', 'brushed', { bump: .004 }),
+    glass, lens: glass.clone(), bubble: new T.MeshBasicMaterial({ color: '#bff4ff' }), flame: new T.MeshBasicMaterial({ color: '#d6ecff' }),
+  };
+}
+// a hand: palm, four long fingers of three joints with dark pointed nails, a thumb. Palm faces hand-local +z, fingers -y
+function msHand(el, L, M, sx) {
+  const wr = G(el, [0, -L.fore, 0]);
+  P(wr, A.ico(.025, 1), M.skin, [0, -.008, 0]);
+  P(wr, A.box(.078, L.palm, .026), M.skin, [0, -L.palm / 2 - .01, 0], { jitter: .004 });
+  const fing = [], ox = [.029, .01, -.01, -.029], ln = [.94, 1, .96, .8];
+  for (let i = 0; i < 4; i++) {
+    let at = G(wr, [sx * ox[i], -L.palm - .01, 0]); const segs = [at];
+    L.f.forEach((l0, k) => { const l = l0 * ln[i], r = .0105 - k * .0018;
+      P(at, A.cyl(r, r * .85, l, 5), M.skin, [0, -l / 2, 0], { jitter: .002 }); P(at, A.ico(r * 1.15, 0), M.skin, [0, 0, 0], { jitter: 0 });
+      if (k < 2) { at = G(at, [0, -l, 0]); segs.push(at); } else P(at, new T.ConeGeometry(r * .8, .03, 4), M.nail, [0, -l - .012, 0], { rot: [Math.PI, 0, 0], jitter: 0 }); });
+    fing.push(segs);
+  }
+  const t1 = G(wr, [sx * .04, -.035, .014]), t2 = G(t1, [0, -.1, 0]);
+  P(t1, A.cyl(.012, .011, .1, 5), M.skin, [0, -.05, 0]); P(t2, A.cyl(.0105, .008, .085, 5), M.skin, [0, -.0425, 0]);
+  P(t2, new T.ConeGeometry(.007, .025, 4), M.nail, [0, -.095, 0], { rot: [Math.PI, 0, 0], jitter: 0 });
+  return { wr, fing, thumb: [t1, t2] };
+}
+// c: [thumb, index, middle, ring, little], 0 straight to 1 closed
+function msCurl(a, sx, c, spread = 0) {
+  a.fing.forEach((segs, i) => segs.forEach((s, k) => s.rotation.set(-c[i + 1] * [1.15, 1.35, 1.05][k], 0, k ? 0 : sx * (1.5 - i) * .1 * spread)));
+  a.thumb[0].rotation.set(-c[0] * .55, 0, sx * (.5 - c[0] * .45)); a.thumb[1].rotation.x = -c[0] * .85;
+}
+function msHead(head, M) {
+  const PI = Math.PI, h = { petals: [] };
+  // the face: smooth bone, no mouth, a long narrow jaw; two sockets with nothing in them
+  P(head, A.ico(.072, 1), M.bone, [0, .035, .01], { scale: [.84, 1.05, 1], jitter: .006 });
+  P(head, A.cyl(.044, .026, .075, 7), M.bone, [0, -.02, .028], { rot: [.25, 0, 0], jitter: .004 });
+  for (const sx of [1, -1]) P(head, A.ico(.021, 1), M.void, [sx * .031, .06, .066], { scale: [1, .8, .5], jitter: 0 });
+  // the crown: two layers of folds (bone without, wet within) that shut into a tall skull and open outward
+  const ring = G(head, [0, .085, 0]); h.ring = ring;
+  for (const [layer, r, n, sy, off] of [[0, .082, 6, 1.75, 0], [1, .066, 6, 2.0, .5]]) for (let i = 0; i < n; i++) {
+    const w = 2 * PI / n * 1.05, geo = new T.SphereGeometry(r, 3, 5, PI / 2 - w / 2, w, 0, PI / 2); geo.scale(1, sy, 1);
+    const rot = G(ring, [0, 0, 0], [0, (i + off) / n * 2 * PI, 0]), piv = G(rot, [0, 0, r]);
+    for (const m of [new T.Mesh(geo, M.bone), new T.Mesh(geo, M.wet)]) { m.position.z = -r; m.castShadow = m.receiveShadow = true; piv.add(m); }
+    h.petals.push({ piv, layer, ph: A.hash(i, layer, 9) });
+  }
+  // the nest of glass inside: rods with brass beads, lenses on rings, a dial and its needle, a spirit vial, a sighting tube
+  const nest = G(ring); h.nest = nest;
+  P(nest, A.cyl(.005, .006, .13, 5), M.brass, [0, .065, 0], { jitter: 0 });
+  for (let i = 0; i < 6; i++) { const a = i * 2.4, e = .3 + A.hash(i, 4, 1) * .6, l = .045 + A.hash(i, 5, 1) * .05, d = V(Math.cos(a) * Math.sin(e), Math.cos(e), Math.sin(a) * Math.sin(e));
+    const b0 = d.clone().multiplyScalar(.012).add(V(0, .03 + i * .008, 0)), b1 = b0.clone().addScaledVector(d, l);
+    bone(nest, b0.toArray(), b1.toArray(), .003, .003, M.glass, 5, 0); P(nest, A.ico(.0055, 0), M.brass, b1.toArray(), { jitter: 0 }); }
+  for (const [y, r, rx, rz] of [[.055, .025, .4, .2], [.095, .02, -.6, .5], [.13, .015, .2, -.7]]) { const lg = G(nest, [0, y, 0], [rx, 0, rz]);
+    P(lg, new T.TorusGeometry(r, .0026, 4, 14), M.brass, [0, 0, 0], { rot: [PI / 2, 0, 0], jitter: 0 }); P(lg, A.cyl(r, r, .004, 12), M.glass, [0, 0, 0], { jitter: 0 }); }
+  const dial = G(nest, [.028, .08, .022], [0, .55, 0]);
+  P(dial, A.cyl(.021, .021, .004, 14), M.pale, [0, 0, 0], { rot: [PI / 2, 0, 0], jitter: 0 });
+  P(dial, new T.TorusGeometry(.021, .0028, 4, 14), M.brass, [0, 0, .001], { jitter: 0 });
+  h.needle = G(dial, [0, 0, .004]); P(h.needle, A.box(.0022, .019, .0015), M.ink, [0, .008, 0], { jitter: 0 });
+  const vial = G(nest, [-.03, .05, .012], [0, -.4, PI / 2]); P(vial, A.cyl(.0075, .0075, .06, 8), M.glass, [0, 0, 0], { jitter: 0 });
+  h.bubble = P(vial, A.ico(.0052, 1), M.bubble, [0, 0, 0], { jitter: 0, cast: false });
+  h.tube = G(nest, [0, .115, -.005]); P(h.tube, A.cyl(.0095, .011, .14, 8), M.brass, [0, 0, 0], { rot: [PI / 2, 0, 0], jitter: 0 });
+  for (const z of [-.07, .07]) P(h.tube, A.cyl(.0085, .0085, .003, 8), M.glass, [0, 0, z], { rot: [PI / 2, 0, 0], jitter: 0 });
+  // the loupe, on a brass arm: flipped up on the brow, swung down before the right socket
+  h.loupe = G(head, [-.031, .125, .082]); bone(h.loupe, [0, 0, 0], [0, -.065, .03], .0028, .0028, M.brass, 4, 0);
+  const le = G(h.loupe, [0, -.065, .03]); P(le, new T.TorusGeometry(.016, .0028, 4, 12), M.brass, [0, 0, 0], { jitter: 0 }); P(le, A.cyl(.015, .015, .005, 12), M.glass, [0, 0, 0], { rot: [PI / 2, 0, 0], jitter: 0 });
+  h.set = (open, t, look = 0) => {
+    for (const p of h.petals) p.piv.rotation.x = open * (p.layer ? .95 : 1.35) * (.92 + p.ph * .16) + Math.sin(t * .6 + p.ph * 6) * .035 * open;
+    nest.scale.setScalar(.3 + .7 * open); nest.position.y = -.035 + .045 * open;
+    h.loupe.rotation.x = -1.75 * (1 - look);
+  };
+  return h;
+}
+function msBody(parent, o = {}) {
+  const M = o.M || msMats(), L = { ...MSL, ...o.L }, PI = Math.PI, coat = o.coat !== false, g = G(parent), hips = G(g), leg = {}, arm = {}, skirt = {};
+  P(hips, A.ico(.14, 1), M.trou, [0, -.03, 0], { scale: [1.1, .6, .75] });
+  for (const sx of [1, -1]) {
+    const th = G(hips, [sx * .095, -.04, 0]), kn = G(th, [0, -L.th, 0]), an = G(kn, [0, -L.sh, 0]), ft = G(an);
+    P(th, A.cyl(.06, .04, L.th, 7), M.trou, [0, -L.th / 2, 0]);
+    P(kn, A.ico(.052, 1), M.trou, [0, 0, .012]);
+    P(kn, A.cyl(.042, .032, L.sh * .78, 7), M.trou, [0, -L.sh * .39, 0]);
+    P(kn, A.cyl(.034, .034, .035, 7), M.lapel, [0, -L.sh * .78, 0]);   // the frayed turn-up: trousers far too short
+    P(kn, A.cyl(.017, .022, L.sh * .24, 6), M.skin, [0, -L.sh * .89, 0]);   // a bare bony shin
+    P(ft, A.ico(.03, 1), M.skin, [0, -.01, 0]);
+    bone(ft, [0, -.03, -.05], [0, -.062, .14], .028, .02, M.skin, 6, .003);
+    for (const tx of [-1, 0, 1]) bone(ft, [tx * .016, -.062, .13], [tx * .03, -.074, .27 - Math.abs(tx) * .035], .012, .008, M.skin, 5, .002);
+    leg[sx] = { th, kn, an, ft };
+    if (coat) {   // the coat's skirt, in two halves (open a little at the front), each swinging with its thigh; the hem gone to rags
+      const prof = [[.33, -1.36], [.31, -1.1], [.26, -.7], [.21, -.3], [.18, 0]], sk = G(hips, [0, .02, 0]);
+      const me = new T.Mesh(new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 9, sx > 0 ? .2 : PI, PI - .2), M.coatD);
+      me.scale.set(1, 1, .7); me.castShadow = me.receiveShadow = true; sk.add(me);
+      const tat = G(sk);
+      for (let i = 0; i < 8; i++) { const ph = (sx > 0 ? .25 : PI) + (PI - .3) * (i + .5) / 8, l = .06 + A.hash(i, sx + 3, 5) * .14;
+        P(tat, A.box(.07, l, .012), M.coatD, [.325 * Math.sin(ph), -1.36 - l / 2 + .015, .325 * Math.cos(ph) * .7], { rot: [0, ph, (A.hash(i, sx, 2) - .5) * .3], jitter: .01 }); }
+      if (sx > 0) P(tat, A.box(.15, .2, .012), M.patch, [.31 * Math.sin(1.9), -.85, .31 * Math.cos(1.9) * .7 - .004], { rot: [0, 1.9, .06], jitter: .008 });   // a patch, sewn on long ago
+      merge(tat); skirt[sx] = sk;
+    }
+  }
+  const chest = G(hips, [0, .02, 0]), PR = [[.17, 0], [.18, .25], [.2, .55], [.24, .76], [.26, .84], [.19, .9], [.07, .93]];
+  const rAt = y => { for (let i = 1; i < PR.length; i++) if (y <= PR[i][1]) { const [r0, y0] = PR[i - 1], [r1, y1] = PR[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return .07; };
+  lath(chest, PR, coat ? M.coat : M.skin, [0, 0, 0], [0, 0, 0], [1, 1, .62], 12, .004);
+  const rx = rAt(.05) + .013, rz = rAt(.05) * .62 + .013;
+  let plumb = null;
+  if (coat) {
+    const col = new T.Mesh(new T.CylinderGeometry(.1, .135, .2, 10, 1, true), M.coatD); col.position.set(0, .975, -.005); col.scale.set(1, 1, .82); col.castShadow = true; chest.add(col);   // the collar, turned up
+    const det = G(chest);
+    for (let i = 0; i < 6; i++) { const y = .14 + i * .125; P(det, A.cyl(.013, .013, .01, 8), M.brass, [.035, y, rAt(y) * .62 + .004], { rot: [PI / 2, 0, 0], jitter: 0 }); }
+    P(det, A.box(.11, .045, .02), M.lapel, [.11, .6, rAt(.6) * .62 - .01], { rot: [-.1, .4, 0], jitter: .004 });   // a pocket flap
+    P(det, A.box(.17, .22, .012), M.patch, [-.05, .45, -rAt(.45) * .62 - .004], { rot: [0, 0, -.05], jitter: .006 });   // a patch on the back
+    // a surveyor's chain wound round the waist for a belt: brass links, three tally tags
+    for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * PI, m = P(det, new T.TorusGeometry(.016, .0034, 4, 8), M.brass, [rx * Math.sin(a), .05, rz * Math.cos(a)], { rot: [i % 2 ? 0 : PI / 2, Math.atan2(rz * Math.sin(a), rx * Math.cos(a)), 0], scale: [1.5, 1, 1], jitter: 0 }); m.rotation.order = 'YXZ'; }
+    for (const a of [.45, .62, .8]) P(det, A.cyl(.011, .011, .004, 8), M.brass, [rx * Math.sin(a) * 1.04, .02 - a * .03, rz * Math.cos(a) * 1.04], { rot: [PI / 2, 0, a], jitter: 0 });
+    merge(det);
+    plumb = G(chest, [-rx * .96, .04, .05]);   // a plumb bob on a thread at the right hip
+    P(plumb, A.cyl(.0016, .0016, .22, 4), M.iron, [0, -.11, 0], { jitter: 0 }); P(plumb, A.ico(.012, 1), M.brass, [0, -.225, 0], { jitter: 0 });
+    P(plumb, new T.ConeGeometry(.02, .055, 6), M.brass, [0, -.26, 0], { rot: [PI, 0, 0], jitter: 0 });
+  }
+  const neck = G(chest, [0, .93, .02]), head = G(neck, [0, L.neck, 0]);
+  P(neck, A.cyl(.026, .036, L.neck, 6), M.skin, [0, L.neck / 2, 0]);
+  for (const sx of [1, -1]) bone(neck, [sx * .02, .02, .028], [sx * .012, L.neck - .02, .018], .008, .006, M.skin, 4, .002);   // tendons
+  const hd = (o.head || msHead)(head, M);
+  for (const sx of [1, -1]) {
+    const sh = G(chest, [sx * .25, .83, -.02]), el = G(sh, [0, -L.up, 0]);
+    P(sh, A.ico(.07, 1), coat ? M.coat : M.skin); P(sh, A.cyl(.06, .05, L.up, 8), coat ? M.coat : M.skin, [0, -L.up / 2, 0]);
+    P(el, A.ico(.05, 1), coat ? M.coat : M.skin);
+    if (coat) { P(el, A.cyl(.05, .045, L.fore * .6, 8), M.coat, [0, -L.fore * .3, 0]); P(el, A.cyl(.047, .047, .035, 8), M.lapel, [0, -L.fore * .6, 0]); }   // the cuff: far too short
+    P(el, A.cyl(.02, .017, L.fore * (coat ? .42 : 1), 6), M.skin, [0, -L.fore * (coat ? .79 : .5), 0]);
+    bone(el, [sx * .012, -L.fore * .62, .012], [sx * .008, -L.fore * .97, .008], .006, .005, M.skin, 4, .001);   // a tendon on the bare wrist
+    arm[sx] = { sh, el, ...msHand(el, L, M, sx) };
+  }
+  return { M, L, g, hips, chest, neck, head, hd, leg, arm, skirt, plumb, lampAt: V(rx * .97, -.02, .06), rAt };
+}
+// two bones solved exactly (they point -y): a's root to W, the middle joint bent toward pole. True if it reached
+function msIK(a, b, A1, B1, W, pole) {
+  a.parent.updateMatrixWorld(true);
+  const S = a.getWorldPosition(V()), d = W.clone().sub(S), dl = d.length(), D = Math.min(Math.max(dl, .2), (A1 + B1) * .9995), n = d.normalize();
+  const ca = (A1 * A1 + D * D - B1 * B1) / (2 * A1 * D), sa = Math.sqrt(Math.max(0, 1 - ca * ca)), pp = pole.clone().addScaledVector(n, -pole.dot(n)).normalize();
+  const E = S.clone().addScaledVector(n, A1 * ca).addScaledVector(pp, A1 * sa);
+  npDir(a, E.clone().sub(S)); npDir(b, S.clone().addScaledVector(n, D).sub(E));
+  return dl <= A1 + B1;
+}
+function msRod(parent, M) {   // the graduated rod: bands a tenth of a metre, bone-white and dark; origin at its iron shoe, +y up
+  const r = G(parent);
+  for (let i = 0; i < 22; i++) P(r, A.cyl(.019, .019, .1, 6), i % 2 ? M.pale : M.wood, [0, .05 + i * .1, 0], { jitter: 0 });
+  P(r, A.cyl(.02, .013, .05, 6), M.iron, [0, -.02, 0], { jitter: 0 });
+  P(r, A.cyl(.023, .023, .02, 6), M.brass, [0, MS_ROD_L + .01, 0], { jitter: 0 });
+  merge(r); return r;
+}
+function msLamp(parent, M) {   // a small lamp of glass and brass with a cold flame; origin: the ring it hangs by
+  const g = G(parent), PI = Math.PI;
+  P(g, new T.TorusGeometry(.016, .003, 4, 10), M.brass, [0, -.016, 0], { jitter: 0 });
+  P(g, A.cyl(.03, .042, .025, 6), M.brass, [0, -.045, 0], { jitter: 0 });
+  P(g, A.cyl(.034, .034, .1, 6), M.glass, [0, -.107, 0], { jitter: 0 });
+  for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * 2 * PI; P(g, A.box(.004, .1, .004), M.brass, [.035 * Math.cos(a), -.107, .035 * Math.sin(a)], { jitter: 0 }); }
+  P(g, A.cyl(.043, .038, .02, 6), M.brass, [0, -.166, 0], { jitter: 0 });
+  const fl = P(g, A.ico(.015, 1), M.flame, [0, -.11, 0], { scale: [1, 1.7, 1], jitter: 0, cast: false });
+  const halo = softLight('#cfe6ff', 0, .9); halo.position.y = -.11; g.add(halo);
+  return { g, fl, halo };
+}
+function msLedger(parent, M) {   // a thin ledger, opening about its spine (local y); its pages face +z; origin: the spine's middle
+  const g = G(parent), cov = [];
+  for (const sx of [1, -1]) { const c = G(g); P(c, A.box(.12, .19, .007), M.leather, [sx * .06, 0, -.004], { jitter: .002 }); P(c, A.box(.112, .18, .01), M.paper, [sx * .058, 0, .005], { jitter: .001 });
+    for (let i = 0; i < 5; i++) P(c, A.box(.08 - (i % 2) * .02, .003, .001), M.ink, [sx * .058 - .004, .06 - i * .025, .0105], { jitter: 0 });   // lines of figures
+    cov.push(c); }
+  const pencil = G(parent); P(pencil, A.cyl(.004, .004, .1, 6), M.wood, [0, .05, 0], { jitter: 0 }); P(pencil, new T.ConeGeometry(.004, .014, 6), M.ink, [0, -.007, 0], { rot: [Math.PI, 0, 0], jitter: 0 });   // (origin: its point; +y up the pencil)
+  return { g, cov, pencil, set(open) { cov[0].rotation.y = -(1 - open) * 1.45; cov[1].rotation.y = (1 - open) * 1.45; } };
+}
+// a walk: npLeg's eased start and stop, with a step length that ends it with both feet down
+function msWalk(path, v) { const W = npLeg(path, v); W.SL = W.L / (2 * (Math.max(1, Math.round(W.L / 2.1)) + .06)); return W; }
+const msYaw = (path, d) => { const L = pathLen(path), a = atDist(path, Math.max(0, d - .6)), b = atDist(path, Math.min(L, d + .6)); return Math.atan2(b[0] - a[0], b[1] - a[1]); };
+// the two feet (x, z, lift, yaw), u seconds into a walk: each planted while the body passes over it, then swung to its next
+function msFeet(W, u, lift = .13) {
+  const d = W.d(u), c = d / (2 * W.SL), out = [];
+  for (const i of [0, 1]) { const q = c + i * .5, n = Math.floor(q), p = q - n, sx = i ? -1 : 1;
+    const dA = Math.min(W.L, Math.max(0, (n - i * .5 + .31) * 2 * W.SL)), dB = Math.min(W.L, Math.max(0, (n + 1 - i * .5 + .31) * 2 * W.SL));
+    const k = p < .62 ? 0 : msE((p - .62) / .38), dd = dA + (dB - dA) * k, [x, z] = atDist(W.path, dd), yw = msYaw(W.path, dd);
+    out.push({ x: x + Math.cos(yw) * sx * .12, z: z - Math.sin(yw) * sx * .12, lift: Math.sin(Math.PI * k) * lift * (dB > dA + .01 ? 1 : 0), yaw: yw, off: dd - d }); }
+  return out;
+}
+const msAng = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * k; };
+// a turn or a first step: from one stance to another, one foot after the other
+const msStep = (A0, B0, k) => A0.map((f, i) => { const ki = msE((k - i * .42) / .58); return { x: f.x + (B0[i].x - f.x) * ki, z: f.z + (B0[i].z - f.z) * ki,
+  lift: Math.sin(Math.PI * ki) * .1 * Math.min(1, Math.hypot(B0[i].x - f.x, B0[i].z - f.z) * 6) + B0[i].lift * ki, yaw: msAng(f.yaw, B0[i].yaw, ki), off: B0[i].off * ki }; });
+// a planar shadow: points onto the plane y = h, away from a light at Lp
+function msShadowM(m, Lp, h) { const d = Lp.y - h; return m.set(d, -Lp.x, 0, Lp.x * h, 0, d - Lp.y, 0, Lp.y * h, 0, -Lp.z, d, Lp.z * h, 0, -1, 0, d + h); }
+
+function measurer(root) {
+  const PI = Math.PI, M = msMats(), B = msBody(root, { M }), L = B.L, gy = (x, z) => A.meshGround?.(x, z) ?? A.ground(x, z), Y1 = V(0, 1, 0);
+  const rod = msRod(root, M), lamp = msLamp(root, M), led = msLedger(root, M), lens = G(root);
+  P(lens, new T.TorusGeometry(.04, .004, 4, 18), M.brass, [0, 0, 0], { jitter: 0 }); P(lens, A.cyl(.039, .039, .006, 16), M.lens, [0, 0, 0], { rot: [PI / 2, 0, 0], jitter: 0 });   // (its face: local +z)
+  M.lens.emissive = new T.Color('#ff9a4a');
+  const lampLight = new T.PointLight('#cfe2ff', 0, 12, 1.3); root.add(lampLight);
+  const IN = msWalk(MS_IN, .72), O1 = msWalk(MS_OUT1, .72), O2 = msWalk(MS_OUT2, .8);
+  const T0 = IN.dur, TL = T0 + 49, T1 = TL + O1.dur, T2 = T1 + 11, T3 = T2 + O2.dur, LOOP = T3 + 6;
+  const JUMP = { arrive: 0, height: T0 + 3, shadow: T0 + 15, fire: T0 + 32, leave: T0 + 45 };
+  const st = { s: 0, helm: 1.85, shadows: null };
+  root.userData.trigger = k => { if (k in JUMP) st.s = JUMP[k]; };
+  const wallFeet = msFeet(IN, IN.dur), writeFeet = msFeet(O1, O1.dur), ROOK = V(MS_ROOK[0], 0, MS_ROOK[1]); ROOK.y = gy(...MS_ROOK);
+  const RODF = V(MS_ROD[0], gy(...MS_ROD), MS_ROD[1]), FIRE = V(...MS_FIRE), GH = landY(MS_ROOK[0], MS_ROOK[1] - 1) + .012;   // (the courtyard's grass: its shadows lie on it)
+  const ramp = (s, a, b) => msE((s - a) / (b - a)), qv = new T.Quaternion(), mv = new T.Matrix4(), SM = new T.Matrix4();
+  const wq = o => o.getWorldQuaternion(new T.Quaternion()), wp = o => o.getWorldPosition(V());
+  const ticks = (s, list) => list.reduce((a, [t0, step]) => s < t0 ? a : a + step * (1 - Math.exp(-(s - t0) * 5) * Math.cos((s - t0) * 22)), 0);
+  // the hand's frame from where its fingers point (f) and which way its palm faces (n); its wrist so hand-local off lands on P
+  const HQ = (f, n) => npHandQ(f, n), wristFor = (Pt, q, off) => Pt.clone().sub(V(...off).applyQuaternion(q));
+  const GRIP_OFF = [0, -(L.palm + .01 + L.f[0] - .03), .03];   // (held in the hook of its long fingers: the rod lies past the first joints, not in the palm)
+  // the rod's pose: slung across its back (from the chest), or planted in the courtyard by him; k between, lifted over the wall
+  const rodPose = k => { const fS = B.chest.localToWorld(V(.2, .12, -.17)), qS = wq(B.chest).multiply(new T.Quaternion().setFromUnitVectors(Y1, V(-.42, 1.1, -.05).normalize()));
+    if (k <= 0) return { p: fS, q: qS, grip: 1.75 };
+    const qP = new T.Quaternion().setFromEuler(new T.Euler(.03, 0, -.02)), p = fS.clone().lerp(RODF, k); p.y += Math.sin(PI * k) * 1.25;
+    return { p, q: qS.clone().slerp(qP, k), grip: 1.75 + .25 * k }; };
+  const pl = (sx, W, q, curl, pole, hook = 0, pinch = 0) => ({ sx, W, q, curl, pole, hook, pinch });
+  const blendPl = (a, b, k) => k <= 0 ? a : k >= 1 ? b : pl(a.sx, a.W.clone().lerp(b.W, k), a.q.clone().slerp(b.q, k), a.curl.map((c, i) => c + (b.curl[i] - c) * k), a.pole.clone().lerp(b.pole, k).normalize(), a.hook + (b.hook - a.hook) * k, a.pinch + (b.pinch - a.pinch) * k);
+  const say = (o, on) => { o.visible = on; };
+
+  return (t, dt = 1 / 60) => {
+    if (typeof window.__msAt === 'number') st.s = window.__msAt; else { st.s += Math.min(dt, .1); if (st.s > LOOP) st.s = 0; }
+    const s = st.s, w = s - T0, dark = Math.max(1 - msE((A.hour - 5.5) / 1.5), msE((A.hour - 17.5) / 2));
+    if (A.K && !(st.kt > 0)) { st.kt = .5; A.K.root.updateMatrixWorld(true); const bb = new T.Box3(), b1 = new T.Box3();   // (his real place and height, every half second: opaque meshes only, not his thought bubble)
+      A.K.root.traverse(o => { if (!o.isMesh || o.material.transparent) return; for (let v = o; v; v = v.parent) if (!v.visible) return; o.geometry.computeBoundingBox(); bb.union(b1.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); });
+      if (isFinite(bb.max.y) && bb.max.y > .5) { st.helm = bb.max.y - bb.min.y; ROOK.set((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2); } } st.kt -= dt;
+    // ---- where it is and how it stands
+    let x, z, yaw, amp = 0, feet, hipH, hunch, open = 0, look = 0, gait = 0, vis = true, phase;
+    const fwd = (W, u) => { const d = W.d(u), [px, pz] = atDist(W.path, d); return [px, pz, msYaw(W.path, d), W.amp(u)]; };
+    if (s < T0) { phase = 'in'; [x, z, yaw, amp] = fwd(IN, s); feet = msFeet(IN, s); hipH = 1.9; hunch = .42; open = .12 * ramp(s, T0 - 8, T0 - 3); gait = IN.d(s) / (2 * IN.SL); }
+    else if (w < 49) { phase = 'wall'; [x, z] = MS_AT; yaw = PI; feet = wallFeet;
+      const r = ramp(w, 0, 2.5) - ramp(w, 46.5, 49), lean = ramp(w, 2.5, 5) - ramp(w, 44.5, 47.5);
+      hipH = 1.9 + .13 * r; hunch = .42 - .24 * r + .42 * lean; open = Math.max(.12 * (1 - ramp(w, 46.5, 48.5)), ramp(w, .5, 3) - ramp(w, 46.5, 48.5)); }
+    else if (s < T1) { phase = 'out'; const u = s - TL; [x, z, yaw, amp] = fwd(O1, u); const k = ramp(u, 0, 1.4); yaw = msAng(PI, yaw, k);
+      feet = msStep(wallFeet, msFeet(O1, u), k); hipH = 1.9 + .02 * (1 - k); hunch = .42; gait = O1.d(u) / (2 * O1.SL); }
+    else if (s < T2) { phase = 'write'; const v = s - T1; [x, z] = MS_OUT1.at(-1); yaw = msYaw(MS_OUT1, O1.L); feet = writeFeet; hipH = 1.9; hunch = .42 + .2 * (ramp(v, .5, 2) - ramp(v, 9.5, 11)); open = .45 * (ramp(v, 1, 2.5) - ramp(v, 9, 10.5)); }
+    else if (s < T3) { phase = 'away'; const u = s - T2; [x, z, yaw, amp] = fwd(O2, u); feet = msStep(writeFeet, msFeet(O2, u), ramp(u, 0, 1.2)); hipH = 1.9; hunch = .42; gait = O2.d(u) / (2 * O2.SL); }
+    else { phase = 'gone'; vis = false; [x, z] = MS_OUT2.at(-1); yaw = PI / 2; feet = msFeet(O2, O2.dur); hipH = 1.9; hunch = .42; }
+    say(B.g, vis); say(rod, vis);
+    const bob = .045 * amp * (.5 - .5 * Math.cos(4 * PI * gait));
+    B.g.position.set(x, gy(x, z), z); B.g.rotation.y = yaw; B.hips.position.y = hipH - bob; B.hips.rotation.z = .03 * amp * Math.sin(2 * PI * gait);
+    B.chest.rotation.x = hunch + .04 * amp * Math.sin(4 * PI * gait); B.g.updateMatrixWorld(true);
+    const bQ = new T.Quaternion().setFromAxisAngle(Y1, yaw), bX = V(1, 0, 0).applyQuaternion(bQ), bZ = V(0, 0, 1).applyQuaternion(bQ);
+    // ---- legs: each ankle to its foot, knees forward; feet flat and turned with the walk
+    feet.forEach((f, i) => { const sx = i ? -1 : 1, lg = B.leg[sx], fy = gy(f.x, f.z);
+      msIK(lg.th, lg.kn, L.th, L.sh, V(f.x, fy + L.ft + f.lift, f.z), bZ.clone().addScaledVector(bX, sx * .15));
+      lg.ft.quaternion.copy(wq(lg.an).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-f.lift * 1.6, f.yaw, 0, 'YXZ')))); });
+    for (const sx of [1, -1]) { const sk = B.skirt[sx]; if (!sk) continue; const dl = V(0, -1, 0).applyQuaternion(B.leg[sx].th.quaternion); sk.rotation.x = -Math.atan2(dl.z, -dl.y) * .55; }
+    if (B.plumb) B.plumb.rotation.set(-hunch + Math.sin(t * 2.6) * .06 * (1 + amp), 0, Math.sin(t * 1.9 + 1) * .05 * (1 + amp));
+    B.g.updateMatrixWorld(true);
+    // ---- what it looks at
+    const rookHead = ROOK.clone().setY(ROOK.y + st.helm - .18);
+    let tgt = phase === 'in' ? (z < 8.2 || x < -6 ? rookHead : V(x, 1.6, z).addScaledVector(bZ, 6)) : rookHead;
+    const away = V(x, 1.5, z).addScaledVector(bZ, 6);
+    // the shadow: his head's shadow, from where the lamp will be held
+    const LAMP_UP = V(-9.64, 2.78, 4.38), tip = LAMP_UP.clone().add(rookHead.clone().setY(ROOK.y + st.helm).sub(LAMP_UP).multiplyScalar(-(LAMP_UP.y - GH) / (ROOK.y + st.helm - LAMP_UP.y)));
+    const sweep = w < 19.5 ? 0 : w < 23.5 ? ramp(w, 19.5, 23.5) : w < 25 ? 1 : 1 - ramp(w, 25, 27.5), sw = ROOK.clone().setY(GH).lerp(tip.setY(GH), sweep);
+    const fingT = V(MS_ROD[0] - .03, ROOK.y + 2.12 - (2.12 - st.helm) * ramp(w, 7.2, 9.5), MS_ROD[1] - .005);
+    if (phase === 'wall') {
+      const kH = ramp(w, 6.5, 7.5) - ramp(w, 12.5, 14), kS = ramp(w, 18, 19.5) - ramp(w, 28, 29.5), kF = ramp(w, 33.5, 35) - ramp(w, 40.5, 42);
+      if (kH) tgt = tgt.lerp(fingT, kH); if (kS) tgt = tgt.lerp(sw, kS); if (kF) tgt = tgt.lerp(FIRE, kF);
+      look = ramp(w, 8, 8.8) - ramp(w, 12.3, 13) + ramp(w, 35.5, 36.3) - ramp(w, 40.5, 41.2);
+    } else if (phase === 'out') tgt = rookHead.lerp(away, ramp(s - TL, .8, 2.6));
+    else if (phase === 'away') tgt = away;
+    // the ledger, held before the chest (body frame), when writing
+    const LEDG = V(x, 0, z).add(bX.clone().multiplyScalar(.05)).addScaledVector(bZ, .5).setY(gy(x, z) + 2.05);
+    if (phase === 'write') tgt = LEDG.clone();
+    // neck takes part of the turn, the head the rest; the face is the head's +z
+    const aim = (o, P0, k) => { o.parent.updateMatrixWorld(true); const pq = wq(o.parent), rest = pq.clone().multiply(o.quaternion), d = P0.clone().sub(wp(o)).normalize();
+      const q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(V(), d.negate(), Y1)); o.quaternion.copy(pq.invert().multiply(rest.slerp(q, k))); o.updateMatrixWorld(true); };
+    B.neck.quaternion.identity(); B.neck.rotation.x = -hunch * .55; aim(B.neck, tgt, .45); B.head.quaternion.identity(); aim(B.head, tgt, 1);
+    B.hd.set(open, t, look);
+    // ---- the instruments in the head
+    B.hd.needle.rotation.z = Math.sin(t * .3) * .05 + ticks(w, [[10.3, -1.1], [21.4, .5], [23.6, .7], [26.2, -.4], [38.5, 1.3], [44, -1]]);
+    B.hd.bubble.position.y = Math.max(-.022, Math.min(.022, Math.sin(t * .5) * .01 + B.head.rotation.z * .1));
+    if (phase === 'wall' && w > 18 && w < 29.5) B.hd.tube.lookAt(sw); else B.hd.tube.rotation.set(0, 0, 0);
+    const flash = phase === 'wall' ? Math.max(...[10.3, 23.6, 38.5].map(a => w >= a ? Math.exp(-(w - a) * 3) : 0)) : 0;
+    M.glass.emissiveIntensity = (.05 + .45 * dark) * open + 1.2 * flash;
+    // ---- the rod
+    const rk = phase === 'wall' ? ramp(w, 3, 6) - ramp(w, 45, 48) : 0, RP = rodPose(rk);
+    rod.position.copy(RP.p); rod.quaternion.copy(RP.q); rod.updateMatrixWorld(true);
+    const rodAx = Y1.clone().applyQuaternion(RP.q), G0 = RP.p.clone().addScaledVector(rodAx, RP.grip);
+    // ---- the arms: each from a plan, blended
+    const hang = sx => { const S = wp(B.arm[sx].sh), sw2 = feet[sx > 0 ? 0 : 1].off * -.32 * amp;
+      const Wt = S.clone().addScaledVector(bX, sx * .07).addScaledVector(bZ, .1 + sw2).add(V(0, -1.79, 0));
+      return pl(sx, Wt, HQ(V(0, -1, 0).addScaledVector(bZ, .12 + sw2 * .3), bX.clone().multiplyScalar(-sx)), [.2, .25, .3, .35, .42], bZ.clone().negate().addScaledVector(bX, sx * .3)); };
+    const gripPl = (sx, Gp, ax) => { const S = wp(B.arm[sx].sh), fd = Gp.clone().sub(S).setY(0).normalize(), med = V().crossVectors(ax, fd).multiplyScalar(-sx).normalize();
+      const n = fd.clone().multiplyScalar(.5).addScaledVector(med, .86); n.addScaledVector(ax, -n.dot(ax)).normalize();
+      const x0 = ax.clone().multiplyScalar(sx), y0 = V().crossVectors(n, x0), q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x0, y0, n));
+      return pl(sx, wristFor(Gp, q, GRIP_OFF), q, [.1, 0, 0, 0, 0], V(0, -.4, 0).addScaledVector(bX, sx * .8).addScaledVector(bZ, -.4), 1); };
+    // right arm (sx -1): the rod
+    let R = hang(-1);
+    if (phase === 'wall') { const k = ramp(w, 2, 3) - ramp(w, 48, 49); if (k > 0) R = blendPl(R, gripPl(-1, G0, rodAx), k); }
+    // left arm (sx 1): a finger along the rod, the lamp, the lens, the ledger
+    let Lf = hang(1); const lampHip = B.chest.localToWorld(B.lampAt.clone());
+    let lampHeld = 0, lensHeld = 0, lampAtP = lampHip, ledOn = false, pencilOn = false;
+    const LAMP_OFF = [0, -(L.palm + .11), .028], LENS_OFF = MS_PP(1).addScaledVector(V(0, -.6, .8), .044).toArray(), XL = V(1, 0, 0), DN = V(0, -1, 0);
+    const lampQ = (P0) => HQ(P0.clone().sub(wp(B.arm[1].sh)).setY(0).normalize().add(V(0, -.6, 0)), V(0, -1, 0).addScaledVector(bX, -.3));
+    if (phase === 'wall') {
+      const kH = ramp(w, 6, 7.2) - ramp(w, 12.5, 14);
+      if (kH > 0) { const S = wp(B.arm[1].sh), f = fingT.clone().sub(S).normalize(), q = HQ(f, V(0, -1, 0).addScaledVector(f, .3)),
+        reachI = L.palm + .01 + (L.f[0] + L.f[1] + L.f[2]) * .94 + .025;
+        Lf = blendPl(Lf, pl(1, fingT.clone().addScaledVector(f, -reachI), q, [.75, 0, .9, .95, 1], V(0, -.5, 0).addScaledVector(bX, .8)), kH); }
+      // the lamp: from its hip, up over the wall, lit, held, put out, back
+      const kL = ramp(w, 15, 16.2) - ramp(w, 30, 31.2), up = ramp(w, 16.2, 18.2) - ramp(w, 28.5, 30);
+      if (kL > 0) { lampHeld = w > 16.2 && w < 30 ? 1 : 0;
+        const ring = lampHip.clone().lerp(LAMP_UP.clone().add(V(Math.sin(t * 1.3) * .012, Math.sin(t * 2.1) * .01, 0)), up);
+        const q = lampQ(ring); Lf = blendPl(Lf, pl(1, wristFor(ring, q, LAMP_OFF), q, [.6, .85, .9, .92, .95], V(0, -.6, 0).addScaledVector(bX, .8)), kL); }
+      // the lens: taken out of its own head, held up to the fire, put back
+      const kE = ramp(w, 32, 33.3) - ramp(w, 42.3, 43.6), out = ramp(w, 33.3, 35.3) - ramp(w, 40.5, 42.3);
+      if (kE > 0) { lensHeld = w > 33.3 && w < 42.3 ? 1 : 0;
+        const seat = B.hd.nest.localToWorld(V(...MS_LENS)), S = wp(B.arm[1].sh), toF = FIRE.clone().sub(wp(B.head)).normalize(), hX = V(1, 0, 0).applyQuaternion(wq(B.head));
+        const hold = wp(B.head).addScaledVector(toF, .42).add(V(0, .02, 0));
+        const qa = msFrame(XL, DN, hX, V(0, -1, 0).addScaledVector(seat.clone().sub(S).setY(0).normalize(), -.6)), qb = msFrame(XL, DN, toF, V(0, -1, 0));
+        const q = qa.clone().slerp(qb, out), Pn = seat.clone().lerp(hold, out);
+        Lf = blendPl(Lf, pl(1, wristFor(Pn, q, LENS_OFF), q, [.8, .2, .75, .85, .9], V(0, -.7, 0).addScaledVector(bX, .7), 0, 1), kE); }
+    }
+    if (phase === 'write') { const v = s - T1, kL = ramp(v, .3, 1.3) - ramp(v, 9.6, 10.8), outk = ramp(v, 1.3, 2.5) - ramp(v, 8.8, 9.8);
+      ledOn = v > 1.2 && v < 9.9; pencilOn = v > 3 && v < 9;
+      const coatFront = B.chest.localToWorld(V(.05, .62, .2)), Pl = coatFront.clone().lerp(LEDG, outk), toHead = wp(B.head).sub(LEDG).normalize();
+      const q = HQ(bZ.clone().addScaledVector(bX, -.4), toHead);
+      if (kL > 0) Lf = blendPl(Lf, pl(1, wristFor(Pl, q, [0, -L.palm * .8, .025]), q, [.3, .2, .25, .3, .35], V(0, -.7, 0).addScaledVector(bX, .7)), kL);
+      led.g.position.copy(Pl); led.g.quaternion.copy(q); led.g.updateMatrixWorld(true); led.set(ramp(v, 2.3, 3) - ramp(v, 8.5, 9.2));
+      const kR = ramp(v, 2.5, 3.5) - ramp(v, 8.5, 9.5), page = led.g.localToWorld(V(-.058 + .035 * Math.sin(v * 7.1) * ramp(v, 3.5, 4), .04 - ((v * .9) % .12) * ramp(v, 3.5, 4), .014));
+      const PPr = MS_PP(-1), Dl = PPr.clone().normalize(), Dw = toHead.clone().multiplyScalar(-.8).addScaledVector(bZ, .45).add(V(0, -.2, 0)).normalize(), rq = msFrame(Dl, V(-1, 0, 0), Dw, V(0, 1, 0));
+      if (kR > 0) R = blendPl(R, pl(-1, wristFor(page, rq, PPr.clone().addScaledVector(Dl, .06).toArray()), rq, [.8, .2, .8, .9, .95], V(0, -.7, 0).addScaledVector(bX, -.7), 0, 1), kR);
+      if (pencilOn) { led.pencil.position.copy(page); led.pencil.quaternion.setFromUnitVectors(Y1, Dw.clone().negate()); }
+    }
+    say(led.g, vis && ledOn); say(led.pencil, vis && pencilOn);
+    for (const p of [R, Lf]) { const a = B.arm[p.sx]; a.reached = msIK(a.sh, a.el, L.up, L.fore, p.W, p.pole); a.wr.quaternion.copy(wq(a.el).invert().multiply(p.q)); msCurl(a, p.sx, p.curl); if (p.hook) a.fing.forEach((segs, i) => segs.forEach((sg, k) => { sg.rotation.x += ((i === 3 ? MS_PINKY : MS_HOOK)[k] - sg.rotation.x) * p.hook; })); if (p.pinch) { const f = a.fing[0]; f.forEach((sg, k) => { sg.rotation.x += (-MS_PINCH[k] - sg.rotation.x) * p.pinch; }); a.thumb[0].rotation.x += (-.44 - a.thumb[0].rotation.x) * p.pinch; a.thumb[0].rotation.z += (p.sx * .14 - a.thumb[0].rotation.z) * p.pinch; a.thumb[1].rotation.x += (-.68 - a.thumb[1].rotation.x) * p.pinch; }
+      a.wr.updateMatrixWorld(true); }
+    // ---- the held things follow the hand
+    const Lq = wq(B.arm[1].wr), Lw = wp(B.arm[1].wr);
+    if (lampHeld) lampAtP = B.arm[1].fing[0][2].localToWorld(V(0, -.04, 0)).add(V(0, -.012, 0));   // (its ring hung on the crooked forefinger)
+    lamp.g.position.copy(lampAtP); lamp.g.quaternion.setFromAxisAngle(Y1, yaw + (lampHeld ? Math.sin(t * 1.7) * .1 : 0)); say(lamp.g, vis);
+    if (lensHeld) { lens.position.copy(Lw).add(V(...LENS_OFF).applyQuaternion(Lq)); lens.quaternion.copy(Lq).multiply(new T.Quaternion().setFromEuler(new T.Euler(0, PI / 2, 0))); }
+    else { lens.position.copy(B.hd.nest.localToWorld(V(...MS_LENS))); lens.quaternion.copy(wq(B.hd.nest)).multiply(new T.Quaternion().setFromEuler(new T.Euler(0, PI / 2, 0))); }
+    say(lens, vis && (lensHeld || open > .5)); lens.scale.setScalar(lensHeld ? 1 : Math.max(.01, B.hd.nest.scale.x));
+    M.lens.emissiveIntensity = 1.6 * (phase === 'wall' ? ramp(w, 35.5, 39) - ramp(w, 40.5, 42) : 0);
+    // ---- the lamp's light, and the shadows it throws (his, and the rod's), laid on the ground
+    const lit = phase === 'wall' ? ramp(w, 17.5, 18.8) - ramp(w, 28, 29.3) : 0, fl = lamp.fl.getWorldPosition(V());
+    lamp.fl.scale.set(lit, lit * 1.7, lit).addScalar(.001); lamp.halo.intensity = 6 * lit; lampLight.position.copy(fl); lampLight.intensity = 4 * lit * (.92 + .08 * Math.sin(t * 9));
+    // (the flattened copies are never culled: their bounds mean nothing once flattened)
+    if (lit > 0 && !st.shadows && A.K) { const sm = new T.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .5, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp, polygonOffset: true, polygonOffsetFactor: -2 });
+      st.shadows = []; st.sm = sm; for (const src of [A.K.root, rod]) src.traverse(o => { if (o.isMesh && !o.material.transparent) { const m = new T.Mesh(o.geometry, sm); m.matrixAutoUpdate = false; m.frustumCulled = false; m.userData.src = o; m.castShadow = m.receiveShadow = false; root.add(m); st.shadows.push(m); } }); }
+    if (st.shadows) { st.sm.opacity = .78 * lit; msShadowM(SM, fl, GH);
+      for (const m of st.shadows) { let on = lit > .01; for (let o = m.userData.src; o && on; o = o.parent) if (!o.visible) on = false; m.visible = on; if (on) { m.matrix.multiplyMatrices(SM, m.userData.src.matrixWorld); m.matrixWorld.copy(m.matrix); } } }
+    st.dbg = { phase, w: +w.toFixed(2), s: +s.toFixed(2), reachedL: B.arm[1].reached, reachedR: B.arm[-1].reached, helm: +st.helm.toFixed(2), T0: +T0.toFixed(1), LOOP: +LOOP.toFixed(1), tip: tip.toArray().map(v => +v.toFixed(2)) };
+    window.__ms = { B, rod, lamp, lens, led, st, RODF, G0, rodAx };
+  };
+}
+BEASTS.measurer = {
+  name: 'The Measurer', hour: 18.5,
+  blurb: 'A tall, starved figure in an old surveyor\'s coat, more than three metres high, walking bent. Its skull is shut in folds of bone. At the low wall it straightens, the folds open, and inside is a nest of fine glass instruments. It measures the knight (his height against a rod, his shadow by a lamp of its own, the fire through a lens from its own head) and never touches him. Then it leaves, and stops on the road to write it down.',
+  triggers: [['arrive', 'comes along the road to the wall'], ['height', 'measures his height (the rod)'], ['shadow', 'measures his shadow (its lamp)'], ['fire', 'measures the fire (a lens from its head)'], ['leave', 'leaves, and stops on the road to write']],
+  view: [[-5.2, 2.5, 9.6], [-9.4, 1.9, 5.0]],
+  knight: { place: 'roadside', action: 'stand', emote: 'question', note: 'being measured, apparently' },
+  build(root) { return measurer(root); },
+};
+
 const ORDER = Object.keys(BEASTS);
 // beings that come young, grown or old, each age its own design (brain/creatures.py AGED: keep the two in step)
 const AGED = ['axolotl', 'bellcrab', 'glassbeak', 'ashwolves', 'dragon', 'dragon2', 'whale', 'thorn', 'basilisk', 'wyrm', 'larva',
