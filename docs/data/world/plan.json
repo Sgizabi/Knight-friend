@@ -1,7 +1,7 @@
 {
   "start": "2026-12-11T11:00:42+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-11T12:00:34+00:00",
+  "applied_until": "2026-12-11T12:30:28+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Stone's cold bite reminds me to move.",
-    "time": "2026-12-11T12:00:34+00:00"
+    "text": "The stone is cold, but the fire still cracks softly.",
+    "time": "2026-12-11T12:30:28+00:00"
   }
 }
