@@ -380,3 +380,71 @@ plans, if he ever picks it). If he draws a horror being, it hangs (keeper: leave
 testimony fits "glimpsed, never shown"). The Gallery tab now shows only once there is a drawing
 (`GALLERY_SHOWN`, like the Games tab); the keep's easel and walls show drawings as before.
 **Not done (keeper: bloat):** Quiet Sketch stays diary-only.
+
+## 10. Session 2 BUILT (2026-12-11): sit by the fire, and the audit
+
+Committed, **not pushed, not released** (the switches `fireside.OPEN` and `FIRE_OPEN` in docs/keep.html are off;
+preview with `?fire` on the home page, or `keep.html?demo&fire&outdoors` plus `__keep.fire.update(...)`).
+
+**Keeper's calls (2026-12-11):** inside, by his own hearth (the rule "visitors never come in" now reads "they come
+in only if you let one sit by your fire", in his visit news and the game stone's setting); one AI call per sitting.
+
+**How it works (`brain/fireside.py`, `Hearth`, one seat shared by everyone on the home page, like the game stone):**
+- The visitor asks on the Visit tab (optional screened name). World limits first, no call: asleep, a being about,
+  worn out (rest < 12), out beyond the walls, at the game stone with someone. Then ONE call in his voice
+  (~1k tokens, ~1 s): `sit` (his choice), what he says as they sit (or calls back through the gate), an answer
+  ready for each of three things they might ask, a line after a long quiet (or nothing), goodbye. Then the
+  public check (`llm.PUBLIC_POLICY`, now shared with knight.check) on all of it: anything it won't pass, or a
+  check that can't run, and there is no sitting (fails closed). A yes with missing answers is treated as no answer.
+- The three things to ask come from a fixed deck (`PICKS`): two of day / making / on your mind / anything
+  strange / who you were before, and one small one that fits (the fire; out beyond the walls if he went today;
+  the dark; wind, rain or snow). Plus "Sit quietly a while" and "Say goodnight / goodbye". No typing at all.
+- Timing is the server's: 20 s to walk in from the road through the west gate and his doorway (the gate swings
+  open for them), his first line 1.5 s after they sit, each answer 2.5 s after the question, the next pick
+  only once his answer has had time to be read. Lines not yet said when they leave are dropped.
+- It ends on goodbye, when the sitter's page goes quiet for 45 s, or after 8 minutes (he sees them off).
+  Then a visit of kind `sit` (`asked ids:bye|left|long:name`, with the fingerprint) goes to him: his next
+  wake's news says who sat and what they asked; being known counts it ("sat with you by the fire"); spirit
+  lifts a little (3 a sitting, at most 8).
+- Caps: one seat; 14 asks a day for everyone; 2 a day per visitor (fingerprint, or the page session).
+  Tokens: his talk with visitors now shares one allowance with the game stone (`games.GAMES_BUDGET`, main
+  25k as before, the checker's model raised 25k -> 45k: it has plenty of room under Groq's limit).
+- What he's told: time, weather, what he's doing ("they can see you from the gate; whatever you say stays
+  true to that"), mood and needs, his last two diary entries if from today, where he went out today, how many
+  sat with him today, and for a visitor seen on 2+ days only plain facts (days, what they did). **Not** his
+  private note or what he calls them (that is still the open being-known call: show visitors his name for them?).
+- On the page: the guest is one of the road's people built from a number derived from their fingerprint (the
+  same visitor always looks the same), in a long travelling cloak (never red, his cape's colour), carrying a
+  small lantern they set down by the log. A sawn log stands across the hearth from his stone seat (only when
+  the switch is on). The sitter's keep flies to a view from beside the hearth; watchers get a "🔥 … · watch"
+  chip. His lines over him, theirs over them (italic). A trip starting mid-sitting now waits (also for games).
+
+**Real-model test (docs/dev/fireside-voice-test.md, -round2.md; 13.6k test tokens, recorded and pushed alone):**
+6 sittings then 3 after fixes. In his voice, short, true to his day (the glass-shard lamp, the wobbly stone).
+He declined 2 of 6 the first round. Fixed after round 1: declining with a made-up "I'm asleep" (the prompt now
+says they can see him); "the river" for the lake (the prompt now says where he went); "What's on your mind
+tonight?" offered in the morning (now "What's on your mind?"). After a long quiet he chose to say nothing in
+9 of 9 (left as his choice: the visitor sees the quiet). Call-per-turn measured for comparison: ~0.3 s and
+~570 tokens an answer.
+
+**Measured on the page:** feet 2-8 mm above the floor, thighs on the log with 0 vertices inside it, the
+gathered tunic 0 inside, lantern on the floor; the path keeps ≥1.0 m from the fire's centre and 1.3 m from
+his seat; +0.3 ms a frame with a guest; no console errors.
+
+**Audit (session 2: every visitor input path the three new features add):**
+- Picks: only ids from the offered list are taken, server side (a typed or forged id is refused; selftest).
+  Words are the deck's. The visit item is matched by a strict pattern (known ids, no repeats, letters-only name).
+- Names: letters only, 2-16 (page and server), screened by the checker on the page and again in the Visit run.
+- The visitor ID: the fingerprint goes in the run title as before; the page sends only it, never the secret
+  (apptest). Watchers get a look number derived from it (20 bits, no more than the sitting's public run reveals).
+- Everything shown: escaped on the home page (every raw-HTML value checked), `textContent` / `esc()` on the keep.
+- Session 1's open worry, tested: a page framed as the Workshop tab frames his pages (`sandbox="allow-scripts"`)
+  cannot read `document.cookie`, reach the home page, read or write the fire bridge, or navigate it (all
+  SecurityError). No change needed.
+- Workflow: visit.yml still passes inputs as env only; `sit` added to its kinds.
+- Known limits: someone clearing cookies gets a new fingerprint (the 14-a-day cap still holds the budget);
+  the seat can be held up to 8 minutes a sitting; if Groq is busy (his own wake using the per-minute limit),
+  an answer can take up to a minute and an ask expires after 60 s with no sitting.
+
+**Tests:** selftest (new fireside section), apptest step 7 (a whole sitting through the home page: let in,
+one question answered, goodbye, the sit visit sent with the fingerprint and never the secret). Both pass.

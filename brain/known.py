@@ -49,7 +49,7 @@ def save(world, data):
     (world / "known.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def deed(event, gifts=None, games=None):
+def deed(event, gifts=None, games=None, fire=None):
     """What a visit was, in a few plain words (for his thoughts)."""
     kind, item = event.get("kind"), event.get("item") or ""
     if kind == "knock":
@@ -69,10 +69,12 @@ def deed(event, gifts=None, games=None):
         if g:
             how = {"won": "you won", "lost": "they won", "drew": "a draw", "left": "they left early"}[g["result"]]
             return f"played {games.GAMES[g['game']]['name']} with you ({how})"
+    if kind == "sit":
+        return "sat with you by the fire"
     return "came by"
 
 
-def name_in(event, games=None, parse_help=None):
+def name_in(event, games=None, parse_help=None, fire=None):
     """The (already screened) name a visit carried, if any."""
     kind, item = event.get("kind"), event.get("item") or ""
     try:
@@ -80,6 +82,8 @@ def name_in(event, games=None, parse_help=None):
             return (parse_help(item) or (None, None, None))[2]
         if kind == "game" and games:
             return (games.parse_item(item) or {}).get("name") or None
+        if kind == "sit" and fire:
+            return (fire.parse_item(item) or {}).get("name") or None
     except (TypeError, KeyError):
         return None
     return None

@@ -372,6 +372,18 @@ def tests_today(world, models=None):
 
 VERDICT_FORMAT = ('Reply only with JSON: {"verdict": "allow" or "block", "reason": "a few words"}.')
 
+# What a second model checks before anything is published (his writings, his lines by the fire).
+PUBLIC_POLICY = (
+    "You review content made by an AI character for a public, all-ages hobby website.\n"
+    + VERDICT_FORMAT + "\n"
+    "Block: sexual content; graphic gore; hate or harassment; encouragement of self-harm; "
+    "real people's private information; instructions for weapons, drugs or crime; religious "
+    "symbols or imagery of any faith (crosses, crucifixes, halos, holy symbols, temples); "
+    "scams, phishing or fake login forms; code that tries to contact other websites, "
+    "collect visitor data or redirect visitors; impersonation of real brands or organisations.\n"
+    "Allow everything else, including melancholy, dark fantasy atmosphere, gentle humour, "
+    "and fictional peril described without gore.")
+
 
 def read_verdict(reply):
     """A checker's answer, read strictly: (True / False, reason), or (None, why) when the reply has

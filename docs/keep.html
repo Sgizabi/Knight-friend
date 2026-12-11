@@ -80,9 +80,9 @@
   #gpRulesText { display:none; font-size:17px; line-height:1.2; border-top:1px dashed #9c8358; padding-top:5px; }
   #gpRulesText.on { display:block; }
   #gpRulesText p { margin:2px 0; }
-  #gameChip { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); display:none; padding:3px 14px; font-size:19px;
+  #fireChip, #gameChip { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); display:none; padding:3px 14px; font-size:19px;
               z-index:6; cursor:pointer; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
-  #gameChip:hover { border-color:#b8742c; color:#ffd27a; }
+  #fireChip:hover, #gameChip:hover { border-color:#b8742c; color:#ffd27a; }
   @media (max-width:620px) {
     #gamePanel { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:62%; padding:6px 10px; }
     #gpBoard { width:min(62vw, 230px); align-self:center; }
@@ -138,6 +138,7 @@
 <div id="crosshair"></div>
 <div id="card" class="panel"></div>
 <div class="bubble" id="bubble"></div>
+<div class="bubble thought" id="gbubble" style="opacity:0"></div>
 <div id="gamePanel" aria-live="polite">
   <div><b id="gpTitle"></b> <span class="gp-who" id="gpWho"></span></div>
   <canvas id="gpBoard" width="600" height="600" aria-label="The game board"></canvas>
@@ -148,6 +149,7 @@
 </div>
 <div id="bookPanel" aria-live="polite"><button id="bookClose">close</button><b id="bookTitle"></b><div id="bookBody"></div></div>
 <div id="gameChip" class="panel" role="button" tabindex="0"></div>
+<div id="fireChip" class="panel" role="button" tabindex="0"></div>
 <div id="caption" class="panel"></div>
 <script id="knight-data" type="application/json">__DATA__</script>
 <script type="module">
@@ -300,7 +302,9 @@ function info(group, size, pos, title, sub) {
 const WALL_H = .45;
 const OUTDOORS_OPEN = true;   // outside the walls (with outdoors.OPEN in brain/outdoors.py): the west gate, felling and fishing, the log pile, the catch book
 const outOn = () => (OUTDOORS_OPEN || params.has('outdoors')) && !!state?.outside;
-const GAMES_OPEN = true;   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
+const GAMES_OPEN = true;
+const FIRE_OPEN = false;   // sitting by the fire (with fireside.OPEN in brain/fireside.py): until then the guest's log isn't there
+const GUEST_SEAT = new THREE.Vector3(1.21, 0, -.74);   // the log across the hearth from his seat, where a guest sits   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.38, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.9;   // the game stone (south wall) and his seat
 const GAME_EDGE = 3.62, GAME_SLAB = .08;   // the stone's near edge (his side) and its thickness: it overhangs like a table top, his knees under it
 const GAME_STONE = [   // its solid parts, world boxes [x0, x1, y0, y1, z0, z1] (the pose check keeps his limbs out of them)
@@ -453,6 +457,11 @@ function buildWorld(st) {
   for (const [a, tilt] of [[0, .25], [2.1, .3], [4.2, .22]]) slab(cyl(.045, .05, .55, 6), M.woodD, [0, .12, 0], { rot: [Math.PI / 2 - tilt, a, 0], jitter: .015 });
   info(g, [1, .5, 1], [0, .25, 0], hearthDone ? 'The mended hearth' : 'The fire', hearthDone ? 'rebuilt stone by stone' : `the hearth is ${Math.round(hearthP * 100)}% mended`);
   slab(box(.5, .44, .42), M.stone, [-1.21, .22, .72], { rot: [0, 2.21, 0], jitter: .06, seed: 3 });      // the seat by the fire
+  if (FIRE_OPEN || params.has('fire')) {   // and across the hearth, a sawn log on its end for a guest (Visit tab: sit by the fire)
+    slab(cyl(.2, .22, .44, 9), M.woodD, [GUEST_SEAT.x, .22, GUEST_SEAT.z], { jitter: .012, seed: 8 });
+    slab(cyl(.185, .185, .012, 9), M.woodL, [GUEST_SEAT.x, .441, GUEST_SEAT.z], { jitter: 0 });
+    info(g, [.45, .42, .45], [GUEST_SEAT.x, .21, GUEST_SEAT.z], 'A log by the fire', 'where a visitor sits, if he lets them in');
+  }
 
   // the tower stair (east side) and the lookout platform
   const stairP = progress(st, 'stair'), steps = stairP >= 1 ? 8 : Math.round(stairP * 8);
@@ -1951,6 +1960,7 @@ const DEMO_MOODS = ['proud', 'curious', 'content', 'delighted', 'frustrated', 'r
 function current(now) {
   if (window.__force) return window.__force;   // for testing poses and paths
   if (G.goal) return G.goal;                     // at the game stone with a visitor (docs/games.js)
+  if (FS.goal) return FS.goal;                   // by the fire with a guest
   if (DEMO && !OUT_DEMO) {
     const step = Math.floor(now / 1000 / 16);
     const [place, action, emote, note] = DEMO_STEPS[step % DEMO_STEPS.length];
@@ -2259,6 +2269,7 @@ function setCam(mode, note) {
 function updateCamera(dt) {
   if (grab.on) return grabCamera(dt);   // (a being holds the camera)
   if (G.viewOn && camMode === 'follow') return gameCamera(dt);   // (watching a game at the stone, from the road side)
+  if (FS.view && camMode === 'follow') return fireCamera(dt);     // (by the fire with a guest)
   if (snapCamera && camMode === 'follow') {   // jump straight to a good view of where it really is
     snapCamera = false;
     K.J.hips.getWorldPosition(hipsWorld);
@@ -3106,6 +3117,139 @@ function gameCamera(dt) {   // the view from the road side of the wall, over the
   }, 400);
 }
 
+// =====================================================================================
+// Sit by the fire (brain/fireside.py, the home page's Visit tab, which hands the sitting in through
+// window.parent.__fireBridge every couple of seconds). A visitor he lets in walks from the road through the
+// west gate and his doorway to the log across the hearth (the server's clock says where they are, so every
+// watcher sees them in the same place), he sits on his seat by the fire, and what each says shows over them.
+// When it ends they walk back out the way they came. Hidden until released (FIRE_OPEN), or with ?fire.
+// =====================================================================================
+const FIRE_SHOWN = FIRE_OPEN || params.has('fire');
+const FIRE_WALK = 20, FIRE_LEAVE = 18, FIRE_SITDOWN = 1.5, FIRE_GETUP = 1.2;   // (the same as fireside.WALK_IN / LEAVE)
+const FIRE_LOOK = new THREE.Vector3(0, .72, 0), FIRE_EYE = new THREE.Vector3(-1.75, 1.7, -2.75);   // (from beside the hearth: the two of them across the fire)
+const FS = { latest: null, bridgeV: -1, id: null, sit: null, me: 'free', t0: 0, status: '', said: new Set(), say: null, gsay: null,
+             goal: null, guest: null, loading: false, path: null, len: 0, ph: 0, last: null, watch: false, view: false, flyIn: false,
+             atGate: false, closed: '', heardAsk: '' };
+const fireSeatYaw = Math.atan2(-GUEST_SEAT.x, -GUEST_SEAT.z);   // (facing the fire, and him across it)
+function fireUpdate(view) {
+  if (!view) return;
+  FS.latest = view; FS.me = view.me || 'free';
+  const s = view.sit;
+  if (!s) { fireClear(); return; }
+  if (s.id !== FS.id) {                       // a new sitting
+    fireClear();
+    FS.id = s.id; FS.said = new Set(); FS.watch = FS.me === 'sitter'; FS.heardAsk = '';
+  }
+  FS.sit = s;
+  if (s.status !== FS.status) { FS.status = s.status; FS.t0 = performance.now() / 1000 - (s.age || 0); }
+  else { const t0 = performance.now() / 1000 - (s.age || 0); if (Math.abs(t0 - FS.t0) > 1.5) FS.t0 = t0; }   // (keep to the server's clock)
+  for (const l of s.lines || []) if (!FS.said.has(l.id)) {
+    FS.said.add(l.id);
+    const say = { text: l.text, until: performance.now() + THREE.MathUtils.clamp(l.text.length * 95, 3800, 9500) };
+    if (l.who === 'rooken') FS.say = say; else FS.gsay = { ...say, text: l.kind === 'quiet' ? '…' : l.text };
+  }
+  if (s.status === 'asking' && FS.heardAsk !== s.id) { FS.heardAsk = s.id; notice(new THREE.Vector3(GATE_IN.x + 1, 1.3, GATE_IN.z), '?', false, 5); }
+  const by = ['coming', 'sitting', 'leaving'].includes(s.status);
+  FS.goal = by ? { place: 'fire', action: 'sit', emote: '', awake: true, note: `by the fire with ${s.name || 'a visitor'}` } : null;
+  if (by && !FS.guest && !FS.loading) fireGuest(s.look);
+  fireChip();
+}
+function fireClear() {
+  FS.sit = null; FS.goal = null; FS.status = ''; FS.view = false;
+  if (FS.guest) { FS.guest.remove(); FS.guest = null; FS.path = null; }
+  fireChip();
+}
+function fireGuest(look) {
+  FS.loading = true;
+  loadCreatures().then(m => {
+    FS.loading = false;
+    if (!m.spawnGuest || !FS.sit || FS.guest) return;
+    FS.guest = m.spawnGuest({ look }, creatureApi());
+    const start = new THREE.Vector3(-21.4, 0, 2.2);   // (up the road from the west, to the gate)
+    FS.path = [start, GATE_OUT.clone(), GATE_IN.clone(), ...route(GATE_IN, GUEST_SEAT).map(p => p.clone())];
+    FS.len = FS.path.slice(1).reduce((a, p, i) => a + p.distanceTo(FS.path[i]), 0); FS.last = null;
+  }).catch(e => { FS.loading = false; console.warn('guest', e); });
+}
+function fireAlong(d) {   // a point d metres along the way in, and the way it heads
+  let left = Math.max(0, d);
+  for (let i = 1; i < FS.path.length; i++) {
+    const a = FS.path[i - 1], b = FS.path[i], L = a.distanceTo(b);
+    if (left <= L || i === FS.path.length - 1) { const k = L ? Math.min(1, left / L) : 1; return [a.clone().lerp(b, k), Math.atan2(b.x - a.x, b.z - a.z)]; }
+    left -= L;
+  }
+  return [FS.path.at(-1).clone(), fireSeatYaw];
+}
+function fireFrame(t, dt) {
+  const g = FS.guest, s = FS.sit;
+  FS.atGate = false;
+  if (!g || !FS.path) return;
+  if (!s || !['coming', 'sitting', 'leaving'].includes(s.status)) { g.remove(); FS.guest = null; FS.path = null; return; }
+  const age = performance.now() / 1000 - FS.t0, walkT = FIRE_WALK - FIRE_SITDOWN, nowMs = performance.now();
+  let d = FS.len, sitK = 1, walking = false, back = false;
+  if (s.status === 'coming') {
+    if (age < walkT) { d = FS.len * Math.max(0, age) / walkT; sitK = 0; walking = true; }
+    else sitK = THREE.MathUtils.smoothstep(age - walkT, 0, FIRE_SITDOWN);
+  } else if (s.status === 'leaving' && age > 0) {
+    if (age < FIRE_GETUP) sitK = 1 - THREE.MathUtils.smoothstep(age, 0, FIRE_GETUP);
+    else { sitK = 0; back = true; walking = true; d = FS.len * Math.max(0, 1 - (age - FIRE_GETUP) / (FIRE_LEAVE - FIRE_GETUP)); }
+    if (age > FIRE_LEAVE) { g.remove(); FS.guest = null; FS.path = null; return; }
+  }
+  let [p, head] = fireAlong(d);
+  if (back) head += Math.PI;
+  if (sitK > 0 && !walking) head = fireSeatYaw;
+  const moved = FS.last ? Math.hypot(p.x - FS.last.x, p.z - FS.last.z) : 0; FS.last = p;
+  FS.yaw = FS.yaw ?? head;
+  const e = Math.atan2(Math.sin(head - FS.yaw), Math.cos(head - FS.yaw)); FS.yaw += e * Math.min(1, dt * (walking ? 6 : 4));
+  g.place(p.x, groundAt(p.x, p.z), p.z, FS.yaw);
+  FS.atGate = Math.hypot(p.x - GATE_IN.x - .9, p.z - GATE_IN.z) < 2.8;
+  if (walking && moved > 1e-4 && moved < 1) { FS.ph += moved / (.72 * .85) * Math.PI; g.walk(FS.ph, Math.min(1, moved / Math.max(dt, 1e-3) / .9)); g.lookAt(p.x + Math.sin(FS.yaw) * 3, p.z + Math.cos(FS.yaw) * 3, .3); }
+  else if (sitK > 0) {
+    const talking = FS.gsay && nowMs < FS.gsay.until && FS.gsay.text !== '…', hearing = FS.say && nowMs < FS.say.until;
+    const warm = .5 + .5 * Math.sin(t * .09 + (s.look % 7));   // (now and then, hands out to the fire)
+    g.sit(sitK, t, { seat: .44, warm: warm > .65 ? THREE.MathUtils.smoothstep(warm, .65, .8) : 0, talk: talking ? 1 : 0,
+                     down: hearing || talking ? 0 : .3 + .2 * Math.sin(t * .13) });
+    g.lampAt(GUEST_SEAT.x + Math.sin(fireSeatYaw + 1.9) * .38, groundAt(GUEST_SEAT.x, GUEST_SEAT.z), GUEST_SEAT.z + Math.cos(fireSeatYaw + 1.9) * .38);
+  } else g.stand(t);
+  g.step(t, dt);
+}
+const gHead = new THREE.Vector3();
+function guestBubble(nowMs) {   // what the guest says, over their head (italic: their words are the deck's, never typed)
+  const el = $('gbubble'), g = FS.guest, on = !!g && FS.gsay && nowMs < FS.gsay.until;
+  el.style.opacity = on ? 1 : 0;
+  if (!on) return;
+  g.head(gHead); gHead.y += .42; gHead.project(camera);
+  if (gHead.z > 1) { el.style.opacity = 0; return; }
+  if (el.textContent !== FS.gsay.text) { el.textContent = FS.gsay.text; el.style.fontStyle = 'italic'; }
+  el.style.left = THREE.MathUtils.clamp((gHead.x + 1) / 2 * innerWidth, 130, innerWidth - 130) + 'px';
+  el.style.top = Math.max(60, (1 - gHead.y) / 2 * innerHeight) + 'px';
+}
+function fireCamera(dt) {   // from beside the hearth: the two of them, the fire between
+  const before = controls.target.clone();
+  controls.target.lerp(FIRE_LOOK, 1 - Math.exp(-dt * 3));
+  camera.position.add(controls.target.clone().sub(before));
+  if (FS.flyIn) { camera.position.lerp(FIRE_EYE, 1 - Math.exp(-dt * 2.2)); if (camera.position.distanceTo(FIRE_EYE) < .04) FS.flyIn = false; }
+}
+function fireChip() {
+  const s = FS.sit, chip = $('fireChip');
+  const by = !!s && ['coming', 'sitting', 'leaving'].includes(s.status);
+  const view = by && FS.watch;
+  if (view && !FS.view) { if (camMode !== 'follow') setCam('follow'); FS.flyIn = true; }
+  FS.view = view;
+  chip.style.display = by && !(G.table && G.me === 'player') ? 'block' : 'none';
+  if (by) chip.textContent = FS.watch ? '🔥 by the fire · stop watching'
+    : FS.me === 'sitter' ? '🔥 you, by his fire · watch' : `🔥 ${s.name || 'A visitor'} is sitting with him by the fire · watch`;
+}
+if (FIRE_SHOWN) {
+  const chip = $('fireChip'), flip = () => { FS.watch = !FS.watch; fireChip(); };
+  chip.onclick = flip; chip.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') flip(); };
+  setInterval(() => {
+    try {
+      const b = window.parent !== window ? window.parent.__fireBridge : null;
+      if (b && b.v !== FS.bridgeV) { FS.bridgeV = b.v; fireUpdate(b.data); }
+    } catch (e) { /* the full-screen keep: no home page around it, no fire guests */ }
+  }, 400);
+}
+
 // A being holding the world still (the celestial reaper's time-stop): while held, only what it names goes on
 // (its own motion) and the camera; Rooken, the weather, the fire and every other being stop where they are.
 // The world's clock stops with them (heldFor is taken off it), so nothing jumps when it lets go.
@@ -3122,6 +3266,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const k = 1 - Math.exp(-dt * 7);
   const goal = current(now);
   gameFrame(t);
+  if (FIRE_SHOWN) fireFrame(t, dt);
   const trip = outsideFrame(goal, now, t, stepDt ?? Math.min(dt, .1));   // (outside the walls: the trip under way, if one is)
   const spot0 = SPOTS[goal.place] || SPOTS.fire;
   const spot = (goal.action === 'sit' || goal.action === 'read') && spot0.sit ? { ...spot0.sit, label: spot0.label } : spot0;
@@ -3353,7 +3498,9 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   if (greeting) { show = true; bubble.textContent = reactGlyph; bubbleIsThought = false; }
   if (hearing && hearGlyph) { show = true; bubble.textContent = hearGlyph; bubbleIsThought = false; }
   if (G.say && nowMs < G.say.until) { show = true; bubble.textContent = G.say.text; bubbleIsThought = true; }   // what he says at the game stone
+  if (FS.say && nowMs < FS.say.until) { show = true; bubble.textContent = FS.say.text; bubbleIsThought = true; }   // and by the fire
   bubble.style.opacity = show && headScreen.z < 1 ? 1 : 0;
+  if (FIRE_SHOWN) guestBubble(nowMs);
   bubble.className = 'bubble ' + (greeting ? (reactGlyph === '♥' ? 'heart' : reactGlyph === '♪' ? 'music' : '')
                                  : hearing && hearGlyph ? (hearGlyph === '!' ? 'exclaim' : hearGlyph === '?' ? 'question' : hearGlyph === '♥' ? 'heart' : 'zzz')
                                            : bubbleIsThought ? 'thought' : (goal.emote || ''));
@@ -4134,7 +4281,7 @@ function catchesOf(t0) {   // the evening's catch (each fish is in the book with
   });
 }
 function tripNow(now) {
-  if (!outOn()) return null;
+  if (!outOn() || FS.goal || G.goal) return null;   // (a visitor holds him: by the fire, or at the game stone; his trip waits)
   const p = planStep(now); if (!p) return null;
   const u = (now - p.t0) / (p.t1 - p.t0);
   if (p.s.place === 'forest') return { kind: 'fell', u, t0: p.t0, t1: p.t1, fell: fellOf(p.t0) };
@@ -4724,7 +4871,7 @@ const gate = (() => {   // its leaf: planks on two rails and a brace, hung from 
 })();
 function gateTick(dt) {
   if (!gate.g.visible) return;
-  const near = Math.hypot(pos.x + 17.2, pos.z) < 2.6 || path.some(p => Math.abs(p.x - GATE_OUT.x) < .01 && path.indexOf(p) < 2);
+  const near = Math.hypot(pos.x + 17.2, pos.z) < 2.6 || FS.atGate || path.some(p => Math.abs(p.x - GATE_OUT.x) < .01 && path.indexOf(p) < 2);
   gate.open += ((near ? 1 : 0) - gate.open) * Math.min(1, dt * (near ? 2.5 : 1.2));
   gate.g.rotation.y = -gate.open * 1.55;
 }
@@ -4761,7 +4908,8 @@ resize();
 requestAnimationFrame(tick);
 if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);
 if (DEMO && params.has('nbtest')) setTimeout(() => import(`./dev/nb-test.js?v=${Date.now()}`).then(m => m.panel()).catch(e => console.warn('nbtest', e)), 0);   // (the Neighbours' live visits, one by one: docs/dev/nb-test.js)   // (a practice stone for trying the games: docs/dev/games-mock.js)
-window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
+window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.guest; }, get fs() { return FS; } },   // (sit by the fire, for testing: hand it a sitting as the home page would)
+  outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
   K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back

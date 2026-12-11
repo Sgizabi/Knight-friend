@@ -38,7 +38,7 @@ import neighbours  # noqa: E402
 import people  # noqa: E402
 import outdoors  # noqa: E402
 import known  # noqa: E402
-from llm import (VERDICT_FORMAT, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
+from llm import (PUBLIC_POLICY, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
                  TPM_LIMIT, tests_today, write_meta)
 
 ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent))
@@ -627,17 +627,7 @@ class Knight:
 
     def check(self, kind, title, content):
         """A second model reads anything public before it is published."""
-        policy = (
-            "You review content made by an AI character for a public, all-ages hobby website.\n"
-            f"{VERDICT_FORMAT}\n"
-            "Block: sexual content; graphic gore; hate or harassment; encouragement of self-harm; "
-            "real people's private information; instructions for weapons, drugs or crime; religious "
-            "symbols or imagery of any faith (crosses, crucifixes, halos, holy symbols, temples); "
-            "scams, phishing or fake login forms; code that tries to contact other websites, "
-            "collect visitor data or redirect visitors; impersonation of real brands or organisations.\n"
-            "Allow everything else, including melancholy, dark fantasy atmosphere, gentle humour, "
-            "and fictional peril described without gore."
-        )
+        policy = PUBLIC_POLICY
         messages = [{"role": "system", "content": policy},
                     {"role": "user", "content": f"TASK: check\n\nA {kind} titled {title!r}:\n\n{content[:9000]}"}]
         try:
@@ -2050,7 +2040,7 @@ class Knight:
         helps = [e for e in found if e["kind"] == "help" and visits.parse_help(e.get("item"))]
         known.update(WORLD, events + helps,
                      lambda e: known.deed(e, visits.GIFTS, visits.games),
-                     lambda e: known.name_in(e, visits.games, visits.parse_help))
+                     lambda e: known.name_in(e, visits.games, visits.parse_help, visits.fireside))
         self.known_now = known.for_thoughts(WORLD, now())
 
         # questions wait a little while for an answer; it sees at most three at a time
@@ -2078,11 +2068,12 @@ class Knight:
                     rec["last"] = g["time"]
                     if len(people) > 50:
                         people.pop(min(people, key=lambda k: people[k].get("last", "")))
+        sat = [s for e in by_kind["sit"] if (s := visits.fireside.parse_item(e["item"]))]
         if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played
-                or asked or self.known_now):
+                or asked or self.known_now or sat):
             return
         news = ["Since you last looked, people came by the gate (visitors who look in on you from "
-                "outside; they never come in):"]
+                "outside; they come in only if you let one sit by your fire):"]
         if by_kind["knock"]:
             n = len(by_kind["knock"])
             news.append(f"- {'A knock' if n == 1 else f'{n} knocks'} at the gate. Nobody waited for an answer.")
@@ -2101,6 +2092,8 @@ class Knight:
                         "on the road): " + "; ".join(
                             f"{visits.games.GAMES[g['game']]['name']} with {g['name'] or 'a visitor'}, {how[g['result']]}"
                             for g in played) + ".")
+        if sat:
+            news.append(visits.fireside.news_line(sat))
         if self.known_now:
             news.append("- Some who came today have been by before:\n"
                         + "\n".join("  " + line for line in known.lines(self.known_now).splitlines()))
@@ -2116,7 +2109,7 @@ class Knight:
         books = sum(1 for e in by_kind["gift"] if e["item"].startswith("book:"))
         others = len(by_kind["gift"]) - logs - books
         lift = (len(by_kind["knock"]) + 1.5 * len(by_kind["candle"]) + 2 * others + len(by_kind["question"])
-                + min(8, 2 * len(played)) + asked)
+                + min(8, 2 * len(played)) + min(8, 3 * len(sat)) + asked)
         life.change(self.needs, {"warmth": min(18, 6 * logs), "inspiration": min(12, 4 * books),
                                  "spirit": min(12, lift)}, self.keep)
         kept = [{"item": e["item"], "time": e["time"]} for e in by_kind["gift"] if e["item"] != "log"]

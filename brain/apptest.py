@@ -52,6 +52,12 @@ def fake_urlopen(request, timeout=0):
     calls.append(url)
     if getattr(request, "data", None):
         sent.append(request.data.decode("utf-8", "replace"))
+    if "groq.com" in url and "asks to sit by your fire" in (sent[-1] if sent else ""):   # his one call by the fire
+        import re as _r
+        ids = _r.findall(r'\\n\[([a-z]+)\] ', sent[-1])
+        said = {"sit": True, "open": "Come in, sit.", "answers": {p: f"About {p}, then." for p in ids}, "quiet": "", "bye": "Mind the step."}
+        return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps(said)}, "finish_reason": "stop"}],
+                                  "usage": {"total_tokens": 10}}).encode())
     if "groq.com" in url:
         return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps({"verdict": "allow", "reason": "fine"})}, "finish_reason": "stop"}],
                                   "usage": {"total_tokens": 10}}).encode())
@@ -158,5 +164,49 @@ assert not at.exception, at.exception
 _labels = [x.label for x in at.tabs]
 assert _labels.index("Gallery") == _labels.index("Workshop") - 1
 assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
+
+# 7. sitting by the fire (?fire): he lets them in, they ask one thing and say goodbye; it goes to him as a visit
+_state["creatures"] = {"current": [], "seeing": 0, "traces": []}
+_state["status"] = {"awake": True, "since": _now.isoformat(), "place": "fire", "action": "read", "note": "reading by the fire"}
+(T / "docs" / "data" / "state.json").write_text(json.dumps(_state), encoding="utf-8")
+_st.cache_data.clear()
+at = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
+at.secrets["github_token"] = "test-token"
+at.secrets["groq_api_key"] = "test-key"
+at.query_params["fire"] = "1"
+at.run()
+assert not at.exception, at.exception
+_fs = sys.modules["fireside"]
+_fs.WALK_IN, _fs.THINK, _fs.LEAVE = .3, .1, .3
+_fs.Hearth._read_time = staticmethod(lambda text: 0)
+at.text_input(key="fire_name").input("Wren")
+next(b for b in at.button if b.key == "fire_ask").click()
+at.run()
+assert not at.exception, at.exception
+
+
+def _until(test, what):
+    for _ in range(40):
+        time.sleep(.15)
+        at.run()
+        assert not at.exception, at.exception
+        if test():
+            return
+    raise AssertionError(f"never {what}: " + " | ".join(m.value for m in at.info + at.success))
+
+
+_until(lambda: any(b.key and b.key.startswith("fire_") and b.key not in ("fire_ask", "fire_quiet", "fire_bye") and not b.disabled
+                   for b in at.button), "let in")
+_pick = next(b for b in at.button if b.key and b.key.startswith("fire_") and b.key not in ("fire_ask", "fire_quiet", "fire_bye"))
+_pick.click()
+at.run()
+_until(lambda: any(f"About {_pick.key[5:]}, then." in m.value for m in at.markdown), "answered")
+assert all("&lt;" not in m.value for m in at.markdown if "About" in m.value)
+next(b for b in at.button if b.key == "fire_bye").click()
+at.run()
+_until(lambda: any('"kind": "sit"' in b for b in sent), "sent the sitting")
+_sit = [b for b in sent if '"kind": "sit"' in b][-1]
+assert f'"item": "{_pick.key[5:]}:bye:Wren"' in _sit and _re.search(r'"who": "[0-9a-f]{12}"', _sit), _sit
+assert at.session_state["visitor_secret"] not in " ".join(sent)
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")

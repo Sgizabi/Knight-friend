@@ -9718,6 +9718,75 @@ function horseNew(parent, o) {
 // a rider. Near the keep they glance over at it; if he is out in the courtyard, some raise a hand.
 const PASS_SAYS = { minstrel: 'A minstrel', woodcutter: 'A woodcutter', herbalist: 'A herb-gatherer', messenger: 'A messenger', scholar: 'A wandering scholar' };
 const MULE_COATS = [['#8c8984', '#d6d0c6'], ['#5e4434', '#c8b496'], ['#cfc4b0', '#efe8da'], ['#4a3a30', '#b8a488']];
+// ================================================================ A GUEST BY THE FIRE (brain/fireside.py, the Visit tab)
+// The visitor he lets in to sit across the hearth: one of the road's own people in a long hooded travelling cloak (never red, his cape's colour; hood
+// down, indoors), carrying a small lantern they set down by the log. Built from `look` (a number from their fingerprint),
+// so the same visitor always comes as the same person: face, hair, height, cloak and tunic. Never Rooken's shape: no
+// plate, no helm, no plume. The page (keep.html) moves them along the way in and says when they sit, talk or go;
+// this only poses them.
+const GUEST_CLOAKS = ['#3e5a3a', '#4a5a6a', '#34465e', '#8a6a2e', '#553a5c', '#3a3a3a', '#5e4a32', '#2e5458'];
+const GUEST_TUNICS = ['#8a7a5a', '#5a4a3a', '#6a5a4a', '#4a5a5a', '#7a6a52', '#5a5a4a'];
+export function spawnGuest(o, api) {
+  T = api.THREE; A = api; A.mat = api.mat;
+  const r = A.rand(1 + (o.look || 1) % 99991); r(); r();
+  const pick = list => list[Math.floor(r() * list.length)], fem = r() < .5;
+  const root = new T.Group(); A.scene.add(root);
+  const p = roadFolk(root, { seed: 3 + (o.look || 0) % 9973, root, fem, height: (fem ? 1.58 : 1.66) + r() * .16,
+    tunic: pick(GUEST_TUNICS), hose: [pick(['#3a3028', '#2e2a26', '#4a3a2e'])], hem: 'knee', cloak: pick(GUEST_CLOAKS), cloakLen: .98,
+    hairStyle: fem ? pick(['long', 'tied']) : pick(['short', 'short', 'bald']), boot: pick(['#3a281c', '#2a1e16']) });
+  // the lantern: an iron frame round a warm horn pane, a ring to carry it by
+  const iron = A.mat('#3a3430', .55, .45), lamp = new T.Group();
+  for (const [y, s] of [[0, 1], [.15, .85]]) { const m = new T.Mesh(new T.CylinderGeometry(.052 * s, .056 * s, .016, 8), iron); m.position.y = y; lamp.add(m); }
+  const pane = new T.Mesh(new T.CylinderGeometry(.046, .05, .13, 8, 1, true), new T.MeshStandardMaterial({ color: '#e8b878', emissive: '#ffb050', emissiveIntensity: 1.4, roughness: .5, side: T.DoubleSide }));
+  pane.position.y = .075; lamp.add(pane);
+  const cap = new T.Mesh(new T.ConeGeometry(.055, .05, 8), iron); cap.position.y = .18; lamp.add(cap);
+  const ring = new T.Mesh(new T.TorusGeometry(.024, .005, 4, 10), iron); ring.position.y = .225; lamp.add(ring);
+  lamp.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  const scale = p.g.scale.x, SHIN = .5 * scale;   // (knee to sole, as built)
+  const g0 = p.g, hips = p.hips, hipH = .92, HEM = .5;
+  const skirt = hips.children.find(m => m.isMesh);   // (the tunic's skirt: the first thing hung on the hips; sat down, it gathers on the lap)
+  let carried = true;
+  const holdLamp = on => {   // in the left hand walking; on the floor by the log while they sit
+    if (on === carried) return; carried = on;
+    if (on) { p.hand(1).add(lamp); lamp.position.set(0, -.25, .02); } else { root.add(lamp); }
+  };
+  p.hand(1).add(lamp); lamp.position.set(0, -.25, .02); p.upright.push(lamp);
+  const me = V();
+  const api2 = {
+    root, p, lamp,
+    // where they are and which way they face (the page works it out)
+    place(x, y, z, yaw) { g0.position.set(x, y, z); g0.rotation.y = yaw; },
+    walk(ph, amp = 1) { holdLamp(true); skirt.scale.y = 1; skirt.position.y = .02 - HEM / 2; p.walk(ph, amp, .85); p.R.want('sh1', -.1, 0, .12); p.R.want('el1', -.75); },   // (the lantern held out a little)
+    stand(t) { holdLamp(true); skirt.scale.y = 1; skirt.position.y = .02 - HEM / 2; p.stand(t); p.R.want('sh1', -.1, 0, .12); p.R.want('el1', -.75); },
+    // sat on the log (k: how far down), the lantern by their feet; warm: hands out to the fire; talk: a hand as they speak
+    sit(k, t, o2 = {}) {
+      if (k > .6) holdLamp(false);
+      const seat = o2.seat ?? .44, want = (seat + .103) / scale;   // (the thighs' underside just on the log: measured)
+      hips.position.set(0, hipH + (want - hipH) * k, -.04 * k);
+      const sy = 1 - .8 * k; skirt.scale.y = sy; skirt.position.y = .02 - HEM * sy / 2;
+      for (const L of p.legs) { p.R.want('th' + L.sx, -1.5 * k, 0, L.sx * .09 * k); p.R.want('kn' + L.sx, 1.52 * k); p.R.want('an' + L.sx, .02 * k); }
+      const warm = (o2.warm || 0) * k, lean = .18 + warm * .14;
+      p.R.want('hips', .06 * k, 0, 0); p.R.want('chest', lean * k + Math.sin(t * 1.4) * .01, 0, 0);
+      for (const a of p.arms) {   // forearms resting on the thighs; warming: hands out over the fire, palms toward it
+        p.R.want('sh' + a.sx, (-.55 - warm * .55) * k, 0, a.sx * (.12 - warm * .05) * k);
+        p.R.want('el' + a.sx, (-1.2 + warm * .65) * k);
+      }
+      if (o2.talk) p.talk(t, -1, o2.talk);
+      const look = o2.look ?? 0;
+      p.R.want('neck', (-.08 - warm * .05) * k, look * .4, 0); p.R.want('head', (-.04 + (o2.down || 0) * .35) * k, look * .5 + Math.sin(t * .23) * .05, 0);
+      chest.scale.set(1, 1 + Math.sin(t * 1.4) * .008, 1);
+    },
+    lampAt(x, y, z) { lamp.position.set(x, y + .009, z); },   // (set down by the log: where, in the world)
+    lookAt(x, z, k = 1) { p.lookAt(x, z, k); },
+    step(t, dt) { p.step(t, dt); },
+    head(v) { return p.head.getWorldPosition(v || me); },
+    set lampOn(v) { pane.material.emissiveIntensity = v ? 1.4 : .1; },
+    remove() { A.scene.remove(root); root.traverse(m => { if (m.isMesh) m.geometry?.dispose(); }); },
+  };
+  const chest = p.chest;
+  return api2;
+}
+
 export function spawnPasser(spec, api) {
   T = api.THREE; A = api; A.mat = api.mat;
   const root = new T.Group(); root.userData.appearance = { id: spec.id }; A.scene.add(root);

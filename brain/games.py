@@ -229,7 +229,9 @@ def moment_text(game, key):
 
 LOUD = {"win", "draw", "fork", "missed_block", "missed_win", "mill", "three", "missed_mill", "multi", "crown",
         "cornered", "venus", "dog_big", "bust_big", "sweep", "great", "reach", "queen", "hang", "promote", "missed_mate", "road", "two_roads", "hemmed"}   # always worth a line (if he wants one)
-GAMES_BUDGET = {"main": 25000, "check": 25000}   # tokens a day for game talk, per model
+GAMES_BUDGET = {"main": 25000, "check": 45000}   # tokens a day for his talk with visitors (the game stone and the fire
+                                                 # share it, see fireside.py), per model: his own model fits in the room his
+                                                 # self-cap leaves under Groq's limit; the checker's model has plenty more room
 LINE_TOKENS = 700          # room for a short line (his model thinks a little first; that counts too)
 CHOICE_TOKENS = 900
 MIN_GAP = 6                # seconds between his lines
@@ -537,7 +539,7 @@ def persona(identity):
 
 def setting(name, game):
     who = name or "a visitor"
-    return (f"Visitors never come into the keep; they look in from outside. {who} is standing on the road "
+    return (f"Visitors stay outside your walls (unless you let one in to sit by your fire); they look in from outside. {who} is standing on the road "
             f"side of your courtyard's low south wall. Between you, on the wall, is the flat game stone "
             f"where you play visitors. You sit on an upturned bucket on your side. The game is "
             f"{GAMES[game]['name']}.")
@@ -909,6 +911,13 @@ class Allowance:
                 if self.used[job] < GAMES_BUDGET[job]:
                     return job
             return None
+
+    def has(self, job):
+        """Room left today on this one model job."""
+        with self.lock:
+            if self.date != keeper_date():
+                self.date, self.used = keeper_date(), {"main": 0, "check": 0}
+            return self.used.get(job, 0) < GAMES_BUDGET.get(job, 0)
 
     def spend(self, job, tokens):
         with self.lock:

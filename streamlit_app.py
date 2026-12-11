@@ -150,7 +150,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "letterbox", "visitors")
+BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors")
 
 
 def fresh_brain():
@@ -171,6 +171,7 @@ def fresh_brain():
 
 
 fresh_brain()
+import fireside  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
@@ -356,26 +357,41 @@ def game_bridge():
 
 
 @st.cache_resource(show_spinner=False)
-def game_stone():
-    """The one game stone, shared by everyone on this page. His lines come from his own model with
-    a daily allowance of their own (games.GAMES_BUDGET); a finished game goes to him as a visit."""
-    allowance, key, token = games.Allowance(), secret("groq_api_key"), secret("github_token")
+def talk_allowance():
+    """His talk with visitors at the keep (the game stone and the fire) shares one daily allowance
+    (games.GAMES_BUDGET), apart from his own."""
+    return games.Allowance()
 
-    def speak(system, prompt, max_tokens, json_mode):
-        job = allowance.pick() if key else None
-        if not job:
+
+def talker(tag):
+    """speak(system, prompt, max_tokens, json_mode, job=None): one call in his voice, from the talk
+    allowance (his own model first, then the checker's), or None."""
+    allowance, key = talk_allowance(), secret("groq_api_key")
+
+    def speak(system, prompt, max_tokens, json_mode, job=None, temperature=.9):
+        job = (job if job and allowance.has(job) else None) if job else allowance.pick()
+        if not (key and job):
             return None
         from llm import Brain
         brain = Brain(key, world=ROOT / "world", remember=False)
         try:
             return brain.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                              max_tokens=max_tokens, model=job, json_mode=json_mode, effort="low", temperature=.9)
+                              max_tokens=max_tokens, model=job, json_mode=json_mode, effort="low", temperature=temperature)
         except Exception as err:     # never the prompt in the logs
-            print(f"[games] no words this time: {type(err).__name__}", file=sys.stderr)
+            print(f"[{tag}] no words this time: {type(err).__name__}", file=sys.stderr)
             return None
         finally:
             allowance.spend(job, brain.tokens_used)
-            print(f"[games] {job}: {brain.tokens_used} tokens (today {allowance.used[job]})", file=sys.stderr)
+            print(f"[{tag}] {job}: {brain.tokens_used} tokens (today {allowance.used[job]})", file=sys.stderr)
+    return speak
+
+
+@st.cache_resource(show_spinner=False)
+def game_stone():
+    """The one game stone, shared by everyone on this page. His lines come from his own model with
+    the talk allowance (talk_allowance); a finished game goes to him as a visit."""
+    token = secret("github_token")
+    speak = talker("games")
 
     def record(snapshot):
         item = games.visit_item(snapshot)
@@ -386,6 +402,48 @@ def game_stone():
             print("[games] a finished game could not be sent", file=sys.stderr)
 
     return games.Table(speak=speak, record=record)
+
+
+# ------------------------------------------------------------------ sit by the fire (brain/fireside.py)
+# One seat across his hearth, shared by everyone on this page like the game stone: the Visit tab hands the
+# sitting to the keep above every two seconds (window.__fireBridge); the keep walks the guest in and shows
+# what is said. Hidden until released (fireside.OPEN), or with ?fire in the address (a preview).
+FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params
+FIRE_BRIDGE_JS = """
+export default function (component) {
+  const { data } = component;
+  const before = window.__fireBridge;
+  window.__fireBridge = { v: ((before && before.v) || 0) + 1, data };
+}
+"""
+
+
+@st.cache_resource(show_spinner=False)
+def fire_bridge():
+    return st.components.v2.component("fire_bridge", js=FIRE_BRIDGE_JS)
+
+
+@st.cache_resource(show_spinner=False)
+def hearth():
+    """The seat across his hearth. His one call per sitting and its public check come from the talk
+    allowance; a finished sitting goes to him as a visit (with the sitter's fingerprint)."""
+    import llm
+    token, speak = secret("github_token"), talker("fire")
+
+    def check(text):
+        reply = speak(llm.PUBLIC_POLICY, "TASK: check\n\nLines a character says to a visitor:\n\n" + text,
+                      fireside.CHECK_TOKENS, True, job="check", temperature=.2)
+        return llm.read_verdict(reply)[0] if reply else None
+
+    def record(snapshot):
+        item = fireside.visit_item(snapshot)
+        if not (token and META.get("repo")):
+            print(f"[fire] a sitting ended (no gate key here, so not sent): {item}", file=sys.stderr)
+            return
+        if not send_visit("sit", item, token=token, who=snapshot.get("who") or ""):
+            print("[fire] a finished sitting could not be sent", file=sys.stderr)
+
+    return fireside.Hearth(speak=speak, check=check, record=record)
 
 
 @st.fragment(run_every=2)   # the table, every two seconds (just this part reruns; the keep above stays)
@@ -399,6 +457,9 @@ def games_tab():
     stone.seen(sid)
 
     def ask(name, game):
+        if FIRE_SHOWN and hearth().busy():
+            state.game_note = "He's sitting by the fire with someone just now. Try again after."
+            return False
         ok, said = stone.invite(sid, name, game, now_state, identity, memory.get("games"))
         state.game_note = said
         return ok
@@ -463,6 +524,100 @@ def games_tab():
         with st.expander(g["name"].capitalize()):
             st.markdown(games.RULES[gid])
     st.caption(f"Coming to the stone later: {SOON}.")
+
+
+@st.fragment(run_every=2)   # the seat by the fire, every two seconds (just this part reruns; the keep above stays)
+def fire_section():
+    state = st.session_state
+    sid = state.setdefault("fire_sid", uuid.uuid4().hex)
+    seat, stone = hearth(), game_stone()
+    seat.seen(sid)
+    view = seat.view(sid)
+    fire_bridge()(data=view, key="fire_bridge")
+    sitting, me = view["sit"], view["me"]
+    knight = identity.get("name") or "The knight"
+    st.markdown("#### Sit by the fire")
+
+    def say_lines(lines):
+        for l in lines[-6:]:
+            if l["who"] == "rooken":
+                st.markdown(f"<div class='entry'><div class='when'>{escape(knight.split()[0])}</div>{escape(l['text'])}</div>",
+                            unsafe_allow_html=True)
+            else:
+                st.markdown(f"<p class='muted'><i>{escape(sitting.get('name') or ('You' if me == 'sitter' else 'The visitor'))}: "
+                            f"{escape(l['text'])}</i></p>", unsafe_allow_html=True)
+
+    if sitting and me == "sitter":
+        status = sitting["status"]
+        if status == "asking":
+            st.info("You've asked at the gate. He's thinking about it…")
+        elif status == "declined":
+            say_lines(sitting["lines"])
+            st.info("Not this time." if sitting["lines"] else "No answer from the hall this time. You can try again later.")
+        elif status in ("coming", "sitting"):
+            st.success("He lets you in. You're on the log across the hearth from him: watch the keep above."
+                       if status == "sitting" else "He lets you in. You walk in through the gate and his doorway…")
+            say_lines(sitting["lines"])
+            if status == "sitting":
+                ready = sitting.get("can_pick")
+                picks = sitting.get("picks") or []
+                cols = st.columns(max(1, len(picks)))
+                for col, (pid, words) in zip(cols, picks):   # (clicks run before the section is drawn again: on_click)
+                    col.button(words, key=f"fire_{pid}", disabled=not ready, use_container_width=True,
+                               on_click=seat.pick, args=(sid, pid))
+                q, b = st.columns(2)
+                q.button("Sit quietly a while", key="fire_quiet", use_container_width=True,
+                         disabled=not ready or sitting.get("quiet_done"), on_click=seat.pick, args=(sid, fireside.QUIET))
+                b.button("Say goodnight" if fireside.dark() else "Say goodbye", key="fire_bye", use_container_width=True,
+                         on_click=seat.pick, args=(sid, fireside.BYE))
+                if not ready:
+                    st.caption("…")
+        else:
+            say_lines(sitting["lines"])
+            st.info("You've gone back out through the gate.")
+        return
+    if sitting and sitting["status"] not in ("declined",):
+        who = escape(sitting.get("name") or "A visitor")
+        st.info(f"{who} is sitting with him by the fire. Watch it in the keep above; the seat is free again when they've gone.")
+        say_lines(sitting["lines"])
+        return
+    st.markdown(f"Ask at the gate to come in and sit with {escape(knight)} by his fire a while. Whether he lets you "
+                "in is up to him. You won't type anything: you choose what to say from a few things. Everyone here "
+                "sees the two of you by the fire in the keep above.")
+    c1, c2 = st.columns([3, 2])
+    c1.text_input("A name he may call you (optional)", key="fire_name", max_chars=16, placeholder="letters only",
+                        help=f"{knight} may say it, and hear of your visit later.")
+    c2.markdown("<div style='height:1.75rem'></div>", unsafe_allow_html=True)
+
+    def ask():
+        name = (state.get("fire_name") or "").strip()
+        if name and not fireside.NAME.fullmatch(name):
+            state.fire_note = "Names are letters only, 2 to 16 of them. Or leave it blank."
+            return
+        if name and name_ok(name) is False:
+            state.fire_note = "That name can't be used. Try another, or leave it blank."
+            return
+        now_state = read_json("docs/data/state.json", {}) or keep_state
+        fingerprint = visitor_who(state)
+        table = stone.view(sid)["table"]
+        ok, state.fire_note = seat.invite(sid, fingerprint, name, now_state, identity, fire_context(fingerprint),
+                                          game_busy=bool(table and table["status"] in ("asking", "playing")))
+        state.fire_keep_cookie = ok
+    c2.button("🔥 Ask to sit by his fire", key="fire_ask", use_container_width=True, on_click=ask)
+    if state.pop("fire_keep_cookie", False):
+        remember_visitor(state)
+    if state.get("fire_note"):
+        st.caption(state.fire_note)
+
+
+def fire_context(fingerprint):
+    """What he knows going in: his diary today (the last two entries), and plain facts about a visitor he
+    has seen before (never his own private note on them)."""
+    today = fireside.keeper_date()
+    recent = [e.get("text", "")[:300] for e in diary[-2:]
+              if e.get("time") and fireside.keeper_date(dt.datetime.fromisoformat(e["time"])) == today]
+    rec = (read_json("world/known.json", {}).get("people") or {}).get(fingerprint) if fingerprint else None
+    return {"recent": recent, "known": fireside.known_line(rec)}
 
 
 # ------------------------------------------------------------------ visit
@@ -703,13 +858,18 @@ def visit_tab():
     found = todays_visits()
     counts = visit_counts(found) or keep_state.get("visits") or {}
     pile = keep_state.get("gifts") or []
-    st.markdown(f"Stop by the gate. You can't go in, and {escape(name)} won't come out to chat, but it "
+    st.markdown(f"Stop by the gate. You can't go in (unless {escape(name)} lets you sit by its fire), but it "
+                "notices who came by when it next wakes (usually within two hours). No passcode needed, "
+                "and nothing you do here can change who it is." if FIRE_SHOWN else
+                f"Stop by the gate. You can't go in, and {escape(name)} won't come out to chat, but it "
                 "notices who came by when it next wakes (usually within two hours). No passcode needed, "
                 "and nothing you do here can change who it is.")
     cols = st.columns(3)
     cols[0].metric("Knocks today", counts.get("knocks_today", 0))
     cols[1].metric("Candles in the window", counts.get("candles_tonight", 0))
     cols[2].metric("Gifts it has kept", len(pile))
+    if FIRE_SHOWN:
+        fire_section()
 
     if not (secret("github_token") and META.get("repo")):
         st.markdown("<p class='muted'>The gate isn't open yet.</p>", unsafe_allow_html=True)
