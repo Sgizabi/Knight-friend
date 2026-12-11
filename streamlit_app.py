@@ -150,7 +150,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "portraits", "letterbox", "visitors")
+BRAIN_MODULES = ("llm", "games", "letterbox", "visitors")
 
 
 def fresh_brain():
@@ -172,7 +172,6 @@ def fresh_brain():
 
 fresh_brain()
 import games  # noqa: E402
-import portraits  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
 
@@ -199,7 +198,7 @@ def checked(text, sender="a visitor"):
 # ------------------------------------------------------------------ visits (knock, gift, candle, question)
 
 VISITS_PER_DAY = 100          # all visits together; past this the gate is shut until tomorrow
-PER_VISIT = {"knock": 1, "gift": 2, "candle": 1, "question": 1, "answer": 3, "help": 99, "portrait": 1}   # (help: once per being, see help_section)   # per visitor, per visit (and one answer per question)
+PER_VISIT = {"knock": 1, "gift": 2, "candle": 1, "question": 1, "answer": 3, "help": 99}   # (help: once per being, see help_section)   # per visitor, per visit (and one answer per question)
 
 
 def secret(key):
@@ -318,9 +317,13 @@ st.markdown(f"<p class='muted' style='text-align:center'>{escape(fresh)} · Clic
 
 # the Games tab only once it's released (games.OPEN), or with ?games in the address (a preview)
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
-tabs = list(st.tabs(["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + ["Gallery", "Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"]))
+# the Gallery tab only once there's something in it (he draws only if he chooses to; often he doesn't)
+GALLERY_SHOWN = bool(gallery)
+tabs = list(st.tabs(["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + (["Gallery"] if GALLERY_SHOWN else []) + ["Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"]))
 if not GAMES_SHOWN:
     tabs.insert(2, None)   # (keeps the numbering below the same)
+if not GALLERY_SHOWN:
+    tabs.insert(3, None)
 
 # ------------------------------------------------------------------ diary
 with tabs[0]:
@@ -659,77 +662,16 @@ def help_section(name, state, found, visit):
                 helped.append(a["id"])
 
 
-def gallery_cells(items, show_for=False):
+def gallery_cells(items):
     cells = []
     for item in reversed(items):
         svg = read_text(f"docs/{item['file']}")
         if not svg:
             continue
         data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-        whom = ""
-        if show_for:
-            whom = f" · for {(item.get('portrait') or {}).get('name') or 'a visitor'}"
         cells.append(f"<figure><img src='data:image/svg+xml;base64,{data}' alt='{escape(item['title'])}'>"
-                     f"<figcaption>{escape(item['title'])}{escape(whom)} · {escape(when(item['time']))}</figcaption></figure>")
+                     f"<figcaption>{escape(item['title'])} · {escape(when(item['time']))}</figcaption></figure>")
     return f"<div class='gal'>{''.join(cells)}</div>"
-
-
-def portrait_section(name, state, today, of_kind, visit):
-    """Ask for a portrait (brain/portraits.py): describe yourself from the lists, and it may draw you
-    at the easel when it next wakes, if it wants to. Your own portraits show here once drawn."""
-    me = visitor_who(state) if state.get("secret_kept") else ""
-    st.markdown("#### Ask for a portrait")
-    queue = read_json("world/portraits.json", {"waiting": [], "done": []})
-    mine = [g for g in gallery if me and (g.get("portrait") or {}).get("who") == me]
-    if mine:
-        st.caption(f"{name} drew you:")
-        st.markdown(gallery_cells(mine[-3:]), unsafe_allow_html=True)
-    smeared = [r for r in queue.get("done", []) if me and r.get("who") == me and r.get("outcome") != "drawn"]
-    if smeared and (not mine or smeared[-1].get("time_done", "") > mine[-1].get("time", "")):
-        st.caption(f"{name} tried to draw you, but it didn't come out. You can ask again.")
-    waiting = state.get("portrait_asked") or any(r.get("who") == me for r in queue.get("waiting", [])) or \
-        any(r["kind"] == "portrait" and me and r.get("who") == me for r in today)
-    if waiting:
-        st.caption(f"Your request is waiting by the easel. {name} may draw it when it next wakes and feels "
-                   "like drawing, or may not; it shows here and in the Gallery if it does.")
-        return
-    if of_kind("portrait") >= visitors.DAILY_CAPS["portrait"]:
-        st.caption(f"{name} has had plenty of portrait requests today. Come back tomorrow!")
-        return
-    if len(queue.get("waiting", [])) >= portraits.WAITING_MOST:
-        st.caption("The easel is crowded with requests just now. Come back in a day or two!")
-        return
-    st.caption(f"Describe yourself from the lists and {name} may draw you at the easel when it next wakes, "
-               "if it feels like it. It draws in its own style.")
-    c1, c2, c3 = st.columns(3)
-    picks = {"wear": c1.selectbox("Wearing", range(len(portraits.WEAR)), format_func=lambda i: portraits.WEAR[i], key="pt_wear"),
-             "head": c2.selectbox("Head", range(len(portraits.HEAD)), format_func=lambda i: portraits.HEAD[i], key="pt_head"),
-             "carry": c3.selectbox("Carrying", range(len(portraits.CARRY)), format_func=lambda i: portraits.CARRY[i], key="pt_carry")}
-    c4, c5, c6 = st.columns(3)
-    picks["with"] = c4.selectbox("With you", range(len(portraits.WITH)), format_func=lambda i: portraits.WITH[i], key="pt_with")
-    picks["main"] = c5.selectbox("Main colour", range(len(portraits.COLOURS)), format_func=lambda i: portraits.COLOURS[i][0], key="pt_main")
-    picks["second"] = c6.selectbox("Second colour", range(len(portraits.COLOURS)), index=7,
-                                   format_func=lambda i: portraits.COLOURS[i][0], key="pt_second")
-    swatch = "".join(f"<span style='display:inline-block;width:22px;height:22px;border-radius:4px;margin-right:6px;"
-                     f"vertical-align:middle;border:1px solid #0003;background:{portraits.COLOURS[picks[k]][1]}'></span>"
-                     for k in ("main", "second"))
-    st.markdown(f"<div style='margin:-4px 0 8px'>{swatch}</div>", unsafe_allow_html=True)
-    n1, n2 = st.columns([3, 2])
-    who = n1.text_input("A name to be remembered by (optional)", key="pt_name", max_chars=16,
-                        placeholder="letters only, not your real name",
-                        help=f"{name} may use it in the title, and the Gallery shows 'for' this name.")
-    n2.write("")
-    if n2.button("🖼️ Leave the request at the easel", key="pt_send", use_container_width=True):
-        who = (who or "").strip()
-        if who and not visitors.NAME.fullmatch(who):
-            st.warning("Names are letters only, 2 to 16 of them. Or leave it blank.")
-            return
-        if who and name_ok(who) is False:
-            st.warning("That name can't be used. Try another, or leave it blank.")
-            return
-        if visit("portrait", portraits.encode(picks, who or None),
-                 f"Left by the easel. {name} will find it when it next wakes."):
-            state.portrait_asked = True
 
 
 def helpers_roll(name):
@@ -802,7 +744,6 @@ def visit_tab():
     help_section(name, state, found, visit)
     helpers_roll(name)
     ask_section(name, state, today, of_kind, visit)
-    portrait_section(name, state, today, of_kind, visit)
 
     st.markdown("#### Knock, or light a candle")
     left, right = st.columns(2)
@@ -861,17 +802,9 @@ with tabs[1]:
     visit_tab()
 
 # ------------------------------------------------------------------ gallery
-with tabs[3]:
-    own = [g for g in gallery if not g.get("portrait")]
-    folk = [g for g in gallery if g.get("portrait")]
-    if not own and not folk:
-        st.markdown("<p class='muted'>Nothing on the walls yet.</p>", unsafe_allow_html=True)
-    if own:
-        st.markdown(gallery_cells(own[-48:]), unsafe_allow_html=True)
-    if folk:
-        st.markdown("#### Folk who came by")
-        st.caption("Visitors asked at the gate for their portrait, and these are the ones it drew.")
-        st.markdown(gallery_cells(folk[-24:], show_for=True), unsafe_allow_html=True)
+if GALLERY_SHOWN:
+    with tabs[3]:
+        st.markdown(gallery_cells(gallery[-48:]), unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ workshop
 with tabs[4]:

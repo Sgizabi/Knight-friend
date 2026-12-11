@@ -13,7 +13,7 @@ on:
         description: "What the visitor did"
         required: true
         type: choice
-        options: [knock, gift, candle, question, answer, help, game, portrait]
+        options: [knock, gift, candle, question, answer, help, game]
       item:
         description: "Which gift, which question card, an answer to Rooken's question, which being you help drive off, or a finished game ('-' for none)"
         required: false

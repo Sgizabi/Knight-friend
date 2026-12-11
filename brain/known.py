@@ -49,7 +49,7 @@ def save(world, data):
     (world / "known.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def deed(event, gifts=None, games=None, portraits=None):
+def deed(event, gifts=None, games=None):
     """What a visit was, in a few plain words (for his thoughts)."""
     kind, item = event.get("kind"), event.get("item") or ""
     if kind == "knock":
@@ -69,13 +69,10 @@ def deed(event, gifts=None, games=None, portraits=None):
         if g:
             how = {"won": "you won", "lost": "they won", "drew": "a draw", "left": "they left early"}[g["result"]]
             return f"played {games.GAMES[g['game']]['name']} with you ({how})"
-    if kind == "portrait" and portraits:
-        p = portraits.parse(":".join(item.split(":")[:2]))    # (the picks; a name is told apart)
-        return "asked for their portrait" + (f" ({portraits.short(p)})" if p else "")
     return "came by"
 
 
-def name_in(event, games=None, portraits=None, parse_help=None, name_ok=None):
+def name_in(event, games=None, parse_help=None):
     """The (already screened) name a visit carried, if any."""
     kind, item = event.get("kind"), event.get("item") or ""
     try:
@@ -83,8 +80,6 @@ def name_in(event, games=None, portraits=None, parse_help=None, name_ok=None):
             return (parse_help(item) or (None, None, None))[2]
         if kind == "game" and games:
             return (games.parse_item(item) or {}).get("name") or None
-        if kind == "portrait" and portraits:
-            return (portraits.parse(item, name_ok) or {}).get("name")
     except (TypeError, KeyError):
         return None
     return None

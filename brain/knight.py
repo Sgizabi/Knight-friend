@@ -38,7 +38,6 @@ import neighbours  # noqa: E402
 import people  # noqa: E402
 import outdoors  # noqa: E402
 import known  # noqa: E402
-import portraits  # noqa: E402
 from llm import (VERDICT_FORMAT, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
                  TPM_LIMIT, tests_today, write_meta)
 
@@ -89,7 +88,6 @@ WHERE = {  # where each activity happens, for the animation
     "build": ("workbench", "work"), "craft": ("workbench", "work"), "rest": ("fire", "sit"),
     "sleep": ("bedroll", "sleep"), "wander": ("window", "pace"), "repair": ("fire", "work"),
     "raise": ("courtyard", "work"), "fell": ("forest", "work"), "fish": ("lake", "sit"),
-    "portrait": ("easel", "draw"),     # (offered only when a visitor's request waits: see decide)
 }
 
 SEED = """You are a knight. You woke, some time ago, beside a small fire in a ruined stone keep,
@@ -837,12 +835,6 @@ class Knight:
             activities = [a for a in activities if a not in HEAVY_WORK]
             extra += ("\n\nYou are utterly spent. Heavy work (repairing, building, crafting, raising, felling) is "
                       "beyond you until you've slept.")
-        waiting = portraits.load(WORLD).get("waiting") or []
-        first = portraits.parse(waiting[0]["item"], visits.NAME) if waiting else None
-        if first:
-            activities.append("portrait")
-            extra += (f"\n\nPortrait requests from visitors wait by your easel ({len(waiting)}; the oldest: "
-                      f"{portraits.describe(first)}). 'portrait' means drawing the oldest one.")
         choices = activities + [p["slug"] for p in pastimes] + [INVENT]
         data = self.ask("decide", (
             f"{context}\n{extra}\n\nYou stir. What do you feel like doing now?\n"
@@ -893,7 +885,7 @@ class Knight:
         life.change(self.needs, effects, self.keep)
         if activity in HEAVY_WORK and self.body["injuries"]:   # an injury makes heavy work harder
             life.change(self.needs, {"rest": encounters.work_strain(self.body)})
-        if activity in ("draw", "write", "build", "craft", "portrait"):
+        if activity in ("draw", "write", "build", "craft"):
             life.change(self.needs, {"spirit": 8 if result.get("creation") or result.get("ok") else -6})
         result["activity"] = activity
         if pastime:
@@ -1170,41 +1162,6 @@ class Knight:
         gallery.append({"file": f"gallery/{name}", "title": title, "time": iso(), "subject": subject, **more})
         save("gallery.json", gallery)
         return f"gallery/{name}"
-
-    def do_portrait(self, decision):
-        """A visitor's portrait, from what they picked at the gate (portraits.py). A code check looks
-        at what he drew before anything else: if it isn't a portrait of them (too bare, their colours
-        missing, them tiny in the frame) he has one more go, told what was off; a second miss ends as
-        the easel does ("the ink smeared"), so a muddle never hangs. Then the usual content check."""
-        waiting = portraits.load(WORLD).get("waiting") or []
-        if not waiting:
-            return {"summary": "went to the easel for a portrait, but nobody's request was waiting"}
-        request = waiting[0]
-        p = portraits.parse(request["item"], visits.NAME)
-        if not p:
-            portraits.finish(WORLD, request, "smeared", when=iso())
-            return {"summary": "found a portrait request too smudged to read"}
-        who = p["name"] or "a visitor"
-        problem, svg, title = None, None, ""
-        for attempt in range(portraits.TRIES):
-            reply = self.ask("portrait", portraits.prompt(p, problem), max_tokens=3500, json_mode=False)
-            title = craft.header_value(reply, "TITLE") or f"Portrait of {who}"
-            svg = craft.sanitize_svg(reply)
-            ok, problem = portraits.judge(svg, p)
-            if ok:
-                break
-            print(f"  [portrait, try {attempt + 1}: {problem}]")
-        else:
-            portraits.finish(WORLD, request, "smeared", when=iso())
-            return {"summary": f"tried twice to draw {who}'s portrait, but the ink smeared into nothing usable"}
-        allowed, why = self.check("drawing (SVG code)", title, svg)
-        if not allowed:
-            print(f"  [portrait held back: {why}]")
-            portraits.finish(WORLD, request, "held", when=iso())
-            return {"summary": f"drew {who}'s portrait but, looking at it, put it face down by the fire"}
-        file = self.hang(svg, title, portraits.short(p), portrait={"who": request.get("who") or "", "name": p["name"]})
-        portraits.finish(WORLD, request, "drawn", file=file, title=title, when=iso())
-        return {"summary": f"drew a portrait of {who} ('{title}') and hung it with the others", "creation": file}
 
     def do_write(self, decision):
         data = self.ask("write", (
@@ -2092,10 +2049,9 @@ class Knight:
         # being known (known.py): each visit against its visitor, then the few who came again
         helps = [e for e in found if e["kind"] == "help" and visits.parse_help(e.get("item"))]
         known.update(WORLD, events + helps,
-                     lambda e: known.deed(e, visits.GIFTS, visits.games, portraits),
-                     lambda e: known.name_in(e, visits.games, portraits, visits.parse_help, visits.NAME))
+                     lambda e: known.deed(e, visits.GIFTS, visits.games),
+                     lambda e: known.name_in(e, visits.games, visits.parse_help))
         self.known_now = known.for_thoughts(WORLD, now())
-        queue, asked = portraits.take_requests(WORLD, by_kind["portrait"], now(), visits.NAME)
 
         # questions wait a little while for an answer; it sees at most three at a time
         fresh_after = iso(now() - dt.timedelta(days=2))
@@ -2145,10 +2101,6 @@ class Knight:
                         "on the road): " + "; ".join(
                             f"{visits.games.GAMES[g['game']]['name']} with {g['name'] or 'a visitor'}, {how[g['result']]}"
                             for g in played) + ".")
-        if asked:
-            news.append(f"- {'Someone' if asked == 1 else f'{asked} people'} asked for a portrait (they picked "
-                        "how they look from a list at the gate). Requests wait by your easel; "
-                        f"{len(queue['waiting'])} waiting in all.")
         if self.known_now:
             news.append("- Some who came today have been by before:\n"
                         + "\n".join("  " + line for line in known.lines(self.known_now).splitlines()))

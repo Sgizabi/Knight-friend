@@ -42,7 +42,6 @@ ACTIVITY_EFFECTS = {
     "study":  {"inspiration": 16, "rest": -5},
     "wander": {"inspiration": 10, "spirit": 4, "rest": -3},
     "draw":   {"inspiration": -14, "rest": -5},
-    "portrait": {"inspiration": -14, "rest": -5},   # (a visitor's portrait: drawing, the same as any)
     "write":  {"inspiration": -12, "rest": -4},
     "build":  {"inspiration": -16, "rest": -7},
     "craft":  {"inspiration": -12, "rest": -8, "warmth": 3},

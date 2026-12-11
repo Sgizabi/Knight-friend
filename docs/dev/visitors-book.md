@@ -353,3 +353,30 @@ through `screen_name`; `who` is validated in the workflow (12 hex or empty).
 
 Tests: selftest (new section), apptest (help + portrait through the page, fingerprint sent, secret
 never sent), a practice wake (regular returns, asks for a portrait, retry, drawn, noted).
+
+## 9. The drawing side cut back (keeper, 2026-12-11)
+
+**His eyes: built, tested, then removed** (commit 32b49157, reverted in df0c1e8e; restore with a
+revert of the revert). Headless Chrome drew each drawing, Gemini looked, he chose to hang it or redraw
+once, and kept a drawing notebook. Findings worth keeping: gemini-3.5-flash-lite reads pictures
+honestly but over-calls "floating" parts and parrots prompt examples; gemini-3.5-flash read them the
+way a person does (Moth = "a guitar pick or map pin", the crow = "a bowtie"), ~1.7k tokens a look.
+Chrome's `--blink-settings=scriptEnabled=false` stops its own screenshot (use the page's CSP).
+Removed because with portraits gone he would rarely or never draw (0 draws in 3+ weeks): idle code,
+an unverified Chrome on the runner, and a small security surface for nothing.
+
+**Portraits: cut completely.** The keeper found them reading "very wrong" (a head in a torso, a
+raindrop with a smile). Gone: his portrait choice and news, `do_portrait`, `brain/portraits.py`, the
+Visit tab picker, the Gallery's "Folk who came by", the `portrait` visit kind (visit.yml, visitors.py,
+keep.html), being known's "asked for a portrait", the tests and docs/dev/portrait-test. Never released,
+so no live data to clean. Selftest asserts they stay gone.
+
+**Coats of arms: tested, dropped** (6 on the real model, ~1.8k tokens each): no faces or smiles,
+mottos very his own ("Steady as Stone", "In quiet we keep"), but the charges unreadable (Gemini
+recognised 0 of 12; animals were blobs). The keeper: drawing as a visitor experience is scrapped.
+
+**Kept:** his own `draw` activity, any subject (his choice; realistically stones, walls, repair
+plans, if he ever picks it). If he draws a horror being, it hangs (keeper: leave it; his crude
+testimony fits "glimpsed, never shown"). The Gallery tab now shows only once there is a drawing
+(`GALLERY_SHOWN`, like the Games tab); the keep's easel and walls show drawings as before.
+**Not done (keeper: bloat):** Quiet Sketch stays diary-only.

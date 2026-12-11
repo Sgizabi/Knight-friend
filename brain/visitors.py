@@ -24,7 +24,6 @@ import urllib.request
 from pathlib import Path
 
 import games
-import portraits
 
 ROOT = Path(os.environ.get("KNIGHT_ROOT", Path(__file__).resolve().parent.parent))
 WORLD = ROOT / "world"
@@ -42,11 +41,10 @@ GIFTS = {
     "book:tools": ("a book about old tools", "📙 A book about old tools"),
     "book:birds": ("a book about birds", "📕 A book about birds"),
 }
-KINDS = ["knock", "gift", "candle", "question", "answer", "help", "game", "portrait"]
-DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60, "game": 40,
-              "portrait": portraits.DAILY}   # per day, all visitors
+KINDS = ["knock", "gift", "candle", "question", "answer", "help", "game"]
+DAILY_CAPS = {"knock": 30, "gift": 12, "candle": 20, "question": 10, "answer": 40, "help": 60, "game": 40}   # per day, all visitors
 GIFT_EACH = 3                                                           # of any one gift, per day
-TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help|game|portrait) · (.*)$")
+TITLE = re.compile(r"^Visit · (knock|gift|candle|question|answer|help|game) · (.*)$")
 # Who came: the page sends a keyed fingerprint of the secret in the visitor's cookie (see known.py),
 # and the run title puts it first: "Visit · knock · @3f9a0c1d2e4b · -". Older titles have none.
 WHO = re.compile(r"^[0-9a-f]{12}$")
@@ -407,8 +405,6 @@ def valid(kind, item, world=WORLD, at=None):
         return item in GIFTS
     if kind == "question":
         return question_text(item, world) is not None
-    if kind == "portrait":
-        return portraits.parse(item, NAME) is not None
     if kind == "answer":
         parsed = parse_answer(item)
         ask = find_ask(parsed[0], world) if parsed else None
@@ -536,10 +532,6 @@ def check():
     if kind == "game" and games.parse_item(item)["name"] and os.environ.get("GROQ_API_KEY"):
         from llm import Brain
         if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), games.parse_item(item)["name"]) is False:
-            sys.exit("the checker held this name back")
-    if kind == "portrait" and portraits.parse(item, NAME)["name"] and os.environ.get("GROQ_API_KEY"):
-        from llm import Brain
-        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), portraits.parse(item, NAME)["name"]) is False:
             sys.exit("the checker held this name back")
     if kind == "help" and parse_help(item)[2] and os.environ.get("GROQ_API_KEY"):
         from llm import Brain

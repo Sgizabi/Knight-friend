@@ -120,19 +120,6 @@ assert _who and f":{_who.group(1)}:Kitty" in helps[-1], helps[-1]          # the
 assert "secret_kept" in at.session_state and len(at.session_state["visitor_secret"]) == 32
 assert at.session_state["visitor_secret"] not in " ".join(sent)
 
-# 4b. a portrait request: picks from the lists and a name, sent with the same fingerprint
-at.selectbox(key="pt_carry").set_value(1)
-at.selectbox(key="pt_with").set_value(4)
-at.text_input(key="pt_name").input("Moth")
-next(b for b in at.button if b.label == "🖼️ Leave the request at the easel").click()
-at.run()
-assert not at.exception, at.exception
-asks = [b for b in sent if '"kind": "portrait"' in b]
-assert asks and _re.search(r'"item": "p:0014\d\d:Moth"', asks[-1]) and f'"who": "{_who.group(1)}"' in asks[-1], asks
-assert any("Left by the easel" in m.value for m in at.success)
-at.run()
-assert any("waiting by the easel" in c.value for c in at.caption)
-
 # 5. help opens when the signs begin; past the weekly send-away, and for a nuisance, help only
 # improves his odds (and the page says so); the roll of helpers shows screened names only
 COMING = {**HOSTILE, "id": "basilisk-209901010010", "kind": "basilisk", "start": (_now + _dt.timedelta(minutes=10)).isoformat(),
@@ -156,5 +143,20 @@ assert "already sent one away this week" in page and "can't send a nuisance away
 assert "Something troublesome is at the keep" in page and "wyrm" not in page.lower()
 assert "Kitty (2), cc and one other helped drive off the Ashwolves" in page
 assert len([b for b in at.button if b.label == "📣 Help drive it off"]) == 2
+assert "Gallery" not in [x.label for x in at.tabs] and "Workshop" in [x.label for x in at.tabs]   # nothing drawn: no Gallery tab
+assert "portrait" not in " ".join(m.value for m in at.markdown).lower()
+
+# 6. the Gallery tab appears with his first drawing, and shows it
+(T / "docs" / "gallery").mkdir(parents=True, exist_ok=True)
+(T / "docs" / "gallery" / "x.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'><rect width='9' height='9'/></svg>", encoding="utf-8")
+(T / "world" / "gallery.json").write_text(json.dumps([{"file": "gallery/x.svg", "title": "Stair stones", "time": "2026-01-01T09:00:00+00:00", "subject": "stones"}]), encoding="utf-8")
+_st.cache_data.clear()
+at = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
+at.secrets["github_token"] = "test-token"
+at.run()
+assert not at.exception, at.exception
+_labels = [x.label for x in at.tabs]
+assert _labels.index("Gallery") == _labels.index("Workshop") - 1
+assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")
