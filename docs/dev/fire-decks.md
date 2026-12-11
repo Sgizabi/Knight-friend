@@ -25,7 +25,12 @@ matches a question card; the conditions (night, rain, the cat being in...) are r
 - **A. He picks the question: YES.** The code offers him 3 he hasn't asked this visitor (an unlocked
   follow-up always among them); he chooses one, or none.
 - **B. "Just smile" always there: YES.** A 5th reply under the 4; nothing is remembered; he reacts to the quiet.
-- **C. How many questions a sitting: OPEN** (being weighed: one, or up to two at his choice in longer sittings).
+- **C. At most one fresh question a sitting.** A second only if it's a callback or a follow-up (so only for
+  someone who has answered him before), after the visitor has stayed a while and done a few things, and he
+  chooses to ask it.
+- **Depth (keeper, 2026-12-11):** he calls regulars by his own name for them; he's told the notes from their
+  past replies; callback questions that fit any past reply; second-level follow-ups; he remembers what he told
+  them; callbacks and follow-ups only for someone who has come on 3+ days.
 - **D. When a regular has had every question: YES, the old ones come back** with their past reply in view
   ("You said you came from the coast. Still true?").
 
