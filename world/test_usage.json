@@ -1,9 +1,9 @@
 {
   "date": "2026-12-11",
-  "tokens": 33331,
+  "tokens": 83149,
   "by_model": {
-    "openai/gpt-oss-120b": 22267,
-    "openai/gpt-oss-20b": 11064
+    "openai/gpt-oss-120b": 64981,
+    "openai/gpt-oss-20b": 18168
   },
   "runs": [
     {
@@ -13,6 +13,18 @@
     {
       "note": "portrait test (6)",
       "tokens": 16899
+    },
+    {
+      "note": "eyes test",
+      "tokens": 19945
+    },
+    {
+      "note": "eyes test",
+      "tokens": 19337
+    },
+    {
+      "note": "arms test",
+      "tokens": 10536
     }
   ]
 }
