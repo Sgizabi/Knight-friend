@@ -382,6 +382,7 @@ def tests_today(world, models=None):
 
 LIVE = os.environ.get("GITHUB_ACTIONS") == "true"   # his runs and the visit runs (the live app sets it too)
 GROQ_DAY = 200000                  # each model's free daily allowance (a limit Groq told him about wins)
+HIS_TYPICAL_DAY = 112000           # his heaviest real day in the two weeks to 2026-12-11 (87k-112k): his evening is kept at this pace
 TEST_PASS = "KNIGHT_TEST_ROOM"     # env: a passed check, handed to a child process (a local run of the app)
 _test_plan = {}                    # model -> tokens this test may spend (set by test_room)
 _test_spent = {}                   # model -> tokens every Brain in this process has spent
@@ -471,13 +472,16 @@ def _read_today(world):
     return his, tests
 
 
-def test_room(planned, note="test", world=None, read=None):
+def test_room(planned, note="test", world=None, read=None, now=None):
     """Call before a test makes any real Groq call. planned: the most this test will spend, as a number
     (all on his own model) or {"main": n, "check": n, "beings": n, or a model's name: n}. For each model:
     today's use (his + recorded tests) + the room kept for his talk with visitors (games.GAMES_BUDGET)
     + planned must fit the day's allowance; if not, it says so and raises TestBudget: the test waits for
     another day (or a smaller plan). If it fits, real calls are allowed up to the plan, in this process and
-    in any it starts (the plan goes in the environment). read: a stand-in for _read_today (selftest)."""
+    in any it starts (the plan goes in the environment). read: a stand-in for _read_today (selftest).
+    His evening too (keeper, 2026-12-11): a test on his model must also leave him what he usually uses
+    in the hours left of his day (UTC, so until 7 PM US Eastern), under his own cap, which counts tests,
+    so a test never sends him to bed early. now: a stand-in for the time (selftest)."""
     from pathlib import Path
     world = Path(world or Path(__file__).resolve().parent.parent / "world")
     models = chosen_models(world)
@@ -504,15 +508,26 @@ def test_room(planned, note="test", world=None, read=None):
             short.append(f"{model} is {total - limit} over")
     print(f"[test room for '{note}', today {_utc_day()} (UTC)]")
     print("\n".join(lines))
-    if short:
-        raise TestBudget(f"No room for this test today ({'; '.join(short)}): it waits for another day, or a smaller plan.")
-    if models["main"] in plan:
+    if models["main"] in plan and not short:
+        import datetime
+        now = now or datetime.datetime.now(datetime.timezone.utc)
+        hours_left = (24 - now.hour - now.minute / 60)
+        hours_gone = 24 - hours_left
+        mine = his.get(models["main"], 0)
+        pace = max(HIS_TYPICAL_DAY / 24, mine / hours_gone if hours_gone >= 3 else 0)   # (his own pace once the day has some length)
+        evening = int(pace * hours_left)
         try:
             import knight
-            left = knight.DAILY_BUDGET - his.get(models["main"], 0) - tests.get(models["main"], 0) - plan[models["main"]]
-            print(f"  (that leaves Rooken {max(0, left)} of his own {knight.DAILY_BUDGET} for the rest of today)")
-        except Exception:
-            pass
+            cap = knight.daily_budget()
+        except Exception:      # (knight can't load: his cap as set in knight.py)
+            cap = 160000
+        total = mine + tests.get(models["main"], 0) + plan[models["main"]] + evening
+        print(f"  his own day: Rooken {mine} + tests {tests.get(models['main'], 0)} + this test {plan[models['main']]}"
+              f" + his evening {evening} (~{int(pace)} an hour x {hours_left:.1f} h left) = {total} of his {cap}")
+        if total > cap:
+            short.append(f"it would leave him {total - cap} short for the rest of today; his day starts again at 00:00 UTC (7 PM Eastern)")
+    if short:
+        raise TestBudget(f"No room for this test now ({'; '.join(short)}): it waits, or a smaller plan.")
     _test_plan.clear()
     _test_plan.update(plan)
     os.environ[TEST_PASS] = _utc_day() + ":" + ",".join(f"{m}={n}" for m, n in plan.items())

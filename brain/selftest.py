@@ -1227,7 +1227,22 @@ try:
         raise AssertionError("Groq said no more today, but a test went ahead")
     except llm.TestBudget:
         pass
-    assert llm.test_room({"main": 9000, "check": 1000}, "selftest", _tw, read=_busy) == {_tm["main"]: 9000, _tm["check"]: 1000}
+    _noon, _late = _dt.datetime(2026, 1, 5, 12, tzinfo=_dt.timezone.utc), _dt.datetime(2026, 1, 5, 23, tzinfo=_dt.timezone.utc)
+    _cap = _kn_mod.daily_budget()
+    assert _cap <= 160000
+    # his evening: at noon a heavy day (100k his + 30k tests, ~8.3k an hour) leaves no room under his own cap ...
+    try:
+        llm.test_room(9000, "selftest", _tw, read=lambda w: ({_tm["main"]: 100000}, {_tm["main"]: 30000}), now=_noon)
+        raise AssertionError("a test went ahead that would send him to bed early")
+    except llm.TestBudget:
+        pass
+    # ... but at 23:00 UTC an hour is left, and the same kind of day has room again
+    assert llm.test_room(9000, "selftest", _tw, read=lambda w: ({_tm["main"]: 120000}, {_tm["main"]: 10000}), now=_late)
+    llm._test_plan.clear()
+    _os.environ.pop(llm.TEST_PASS, None)
+    # a quiet day at noon: 40k his, 12 h left at his usual pace (~4.7k an hour), room for the test
+    _calm = (lambda w: ({_tm["main"]: 40000, _tm["check"]: 2000}, {}))
+    assert llm.test_room({"main": 9000, "check": 1000}, "selftest", _tw, read=_calm, now=_noon) == {_tm["main"]: 9000, _tm["check"]: 1000}
     assert _os.environ[llm.TEST_PASS].endswith(f"{_tm['main']}=9000,{_tm['check']}=1000")
     llm._test_plan.clear()
     assert llm._plan_now() == {_tm["main"]: 9000, _tm["check"]: 1000}                                 # a child process reads it
