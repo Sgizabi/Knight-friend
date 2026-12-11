@@ -479,8 +479,8 @@ brain/question_deck.json.
 his own cap (`knight.DAILY_BUDGET`) 175k -> 160k so the two still fit Groq's 200k a day for his model (selftest
 checks the sum). His real use is 87k-112k a day over the last two weeks, so 160k leaves ~48k spare. Trade-off:
 on a heavy test day (today's tests used 75k on his model) late calls could hit Groq's limit; tests should
-check usage first. If a repo variable KNIGHT_DAILY_BUDGET is set on GitHub it overrides the 160k and must be
-lowered too (couldn't check from here: no gh).
+check usage first. Keeper checked 2026-12-11: no KNIGHT_DAILY_BUDGET repo variable on GitHub (only the creatures one),
+so the 160k in the code is what he runs on.
 
 **No standalone call-per-turn test** (keeper agreed): fixed replies don't need per-turn calls. Folded into the
 build at no Groq cost: the edge cases (check rejects mid-sitting, Groq error, visitor leaves while waiting,
