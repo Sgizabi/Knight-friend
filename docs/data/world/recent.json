@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-03T17:31:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I kept counting the courtyard wall. Got to row one‑one‑nine. A tiny stone shifted a millimeter and settled back. Not much else changed.",
-    "creations": []
-  },
-  {
     "time": "2026-12-03T19:31:32+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +493,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I cobbled a lamp base from the shards and placed it on the table. It feels steadier than before. The gale gave it a light shove, but it didn’t wobble. The cat watched from the corner, uninterested. I noted the fire could use another log soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-11T01:31:36+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new lamp base on the hearth stone. The shards caught the firelight without wobbling. The gale rattles the walls, but the keep stays. I added another log, hoping the fire will stop demanding more wood.",
     "creations": []
   }
 ]
