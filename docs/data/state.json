@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-11T16:00:39+00:00",
+    "applied_until": "2026-12-11T16:30:34+00:00",
     "live_thought": {
-      "text": "Stone under hand feels warm, like a lazy cat.",
-      "time": "2026-12-11T16:00:39+00:00"
+      "text": "The fire crackles, but my mind wanders to the next repair.",
+      "time": "2026-12-11T16:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-11T16:00:39+00:00",
+    "since": "2026-12-11T16:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 85.1,
+    "warmth": 70.6,
+    "inspiration": 80.4,
+    "spirit": 72.8
+  },
+  "needs_prev": {
     "rest": 85.8,
     "warmth": 72.0,
     "inspiration": 80.4,
     "spirit": 73.4
   },
-  "needs_prev": {
-    "rest": 87.4,
-    "warmth": 74.4,
-    "inspiration": 80.4,
-    "spirit": 74.0
-  },
-  "needs_at": "2026-12-11T16:00:39+00:00",
+  "needs_at": "2026-12-11T16:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2068,7 +2068,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T16:00:39+00:00",
+    "updated": "2026-12-11T16:30:34+00:00",
     "seen_until": "2026-12-11T14:55:35+00:00"
   },
   "gifts": [
@@ -2353,5 +2353,5 @@
       }
     }
   },
-  "exported": "2026-12-11T16:00:39+00:00"
+  "exported": "2026-12-11T16:30:34+00:00"
 }
