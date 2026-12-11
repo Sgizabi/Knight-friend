@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-11T02:36:33+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "since": "2026-12-11T02:39:36+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "record stone sizes for upcoming repairs",
-  "thought": "The wind keeps shaking the walls. I should count the courtyard stones again to see what fits where."
+  "note": "finish the lamp base and attach the brass shade",
+  "thought": "The wind keeps shaking the walls, but the lamp base feels steady now. I could finish the lamp or step back and count stones for the next repair."
 }
