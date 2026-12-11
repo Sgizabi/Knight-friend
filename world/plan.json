@@ -42,5 +42,10 @@
         "Gale's loud, but I can still think."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-11T15:30:30+00:00",
+  "live_thought": {
+    "text": "Stone under my hands feels warm, like a lazy cat.",
+    "time": "2026-12-11T15:30:30+00:00"
+  }
 }
