@@ -46,5 +46,10 @@
         "Maybe the woodshed will have a spare log soon."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-11T13:30:33+00:00",
+  "live_thought": {
+    "text": "The stone under my hand feels warm, like a lazy cat.",
+    "time": "2026-12-11T13:30:33+00:00"
+  }
 }
