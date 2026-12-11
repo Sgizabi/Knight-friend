@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-11T14:00:32+00:00",
+    "applied_until": "2026-12-11T14:30:30+00:00",
     "live_thought": {
-      "text": "The forge's heat fights the gale, but the metal stays cold enough to shape.",
-      "time": "2026-12-11T14:00:32+00:00"
+      "text": "Wind rattles the stones, fire keeps the cold at bay",
+      "time": "2026-12-11T14:30:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-11T14:00:32+00:00",
+    "since": "2026-12-11T14:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 93.6,
+    "warmth": 66.3,
+    "inspiration": 92.4,
+    "spirit": 68.7
+  },
+  "needs_prev": {
     "rest": 93.4,
     "warmth": 59.9,
     "inspiration": 92.4,
     "spirit": 69.1
   },
-  "needs_prev": {
-    "rest": 95.5,
-    "warmth": 57.6,
-    "inspiration": 92.4,
-    "spirit": 69.5
-  },
-  "needs_at": "2026-12-11T14:00:32+00:00",
+  "needs_at": "2026-12-11T14:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2077,7 +2077,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T14:00:32+00:00",
+    "updated": "2026-12-11T14:30:30+00:00",
     "seen_until": "2026-12-11T12:55:35+00:00"
   },
   "gifts": [
@@ -2352,5 +2352,5 @@
       }
     }
   },
-  "exported": "2026-12-11T14:00:32+00:00"
+  "exported": "2026-12-11T14:30:30+00:00"
 }
