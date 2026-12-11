@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-11T02:33:31+00:00",
+  "since": "2026-12-11T02:36:33+00:00",
   "place": "courtyard",
   "action": "pace",
   "emote": "dots",
-  "note": "Count and record the sizes of the remaining stones in the courtyard wall to plan the next repair.",
-  "thought": "I’ve been at lamp bases all evening. The wind keeps nudging them and the fire still wants more wood. I’m restless and want to step back from craft."
+  "note": "record stone sizes for upcoming repairs",
+  "thought": "The wind keeps shaking the walls. I should count the courtyard stones again to see what fits where."
 }
