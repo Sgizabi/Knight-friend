@@ -95,7 +95,18 @@ def checklist(p):
     return ", ".join(bits)
 
 
-def prompt(p, problem=None):
+def seen_as(p):
+    """What his eyes are told he meant (eyes.py): the picks without the hex or any name."""
+    return "a portrait of " + re.sub(r" \(about #[0-9a-fA-F]{6}\)", "", describe(p))
+
+
+def pieces(p):
+    """The pieces the look goes through one by one: what the visitor will look for, and their colours."""
+    main, second = COLOURS[p["main"]][0], COLOURS[p["second"]][0]
+    return checklist(p).split(", ") + [f"their colours, {main}" + ("" if main == second else f" and {second}")]
+
+
+def prompt(p, problem=None, notes=""):
     name = f" They gave the name {p['name']}." if p.get("name") else ""
     again = (f"\nYour first try didn't come out as a portrait of them: {problem}. Draw them again."
              if problem else "")
@@ -108,7 +119,7 @@ def prompt(p, problem=None):
         "the frame's height, head and shoulders or the whole figure, as you like, with the whole head "
         f"(and any hat) inside the frame. They'll look for: {checklist(p)}. Each should be easy to "
         "spot, in their colours; an animal with them big enough to see what it is. A little background "
-        f"is fine. Your own style; it can be clumsy, odd or lovely.{again}\n"
+        f"is fine. Your own style; it can be clumsy, odd or lovely.{again}\n{notes}"
         "Reply with a line 'TITLE: <title>' and then the SVG in a ```svg code block.")
 
 

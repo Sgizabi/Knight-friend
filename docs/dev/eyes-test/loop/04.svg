@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  
+  <rect width="480" height="360" fill="url(#skyGrad)" />
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b3b5a" />
+      <stop offset="100%" stop-color="#0c1b33" />
+    </linearGradient>
+    <radialGradient id="waterGrad" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0%" stop-color="#1e3d6b" />
+      <stop offset="100%" stop-color="#0a1a2e" />
+    </radialGradient>
+  </defs>
+  
+  <ellipse cx="240" cy="300" rx="240" ry="80" fill="url(#waterGrad)" />
+  
+  <g stroke="#2c5c34" stroke-width="2">
+    <line x1="70" y1="250" x2="70" y2="320" />
+    <line x1="78" y1="250" x2="78" y2="315" />
+    <line x1="86" y1="250" x2="86" y2="322" />
+    <line x1="94" y1="250" x2="94" y2="318" />
+    <line x1="380" y1="250" x2="380" y2="322" />
+    <line x1="388" y1="250" x2="388" y2="315" />
+    <line x1="396" y1="250" x2="396" y2="320" />
+  </g>
+  
+  <g fill="#5b5b5b">
+    <ellipse cx="240" cy="250" rx="20" ry="12" />
+    <ellipse cx="240" cy="230" rx="8" ry="12" />
+  </g>
+  
+  <path d="M240,230 C260,190 260,150 240,130" stroke="#5b5b5b" stroke-width="6" fill="none" />
+  
+  <circle cx="240" cy="120" r="8" fill="#5b5b5b" />
+  
+  <polygon points="248,120 258,124 258,116" fill="#cfa15b" />
+  
+  <g stroke="#5b5b5b" stroke-width="3">
+    <line x1="235" y1="262" x2="225" y2="272" />
+    <line x1="245" y1="262" x2="255" y2="272" />
+  </g>
+  
+  <circle cx="380" cy="80" r="30" fill="#f2e5c5" opacity="0.7" />
+  
+  <ellipse cx="380" cy="300" rx="25" ry="8" fill="#f2e5c5" opacity="0.4" />
+</svg>

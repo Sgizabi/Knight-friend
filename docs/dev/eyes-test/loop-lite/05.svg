@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  
+  <rect width="480" height="360" fill="#1e3a5f" />
+  
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b5d8c" />
+      <stop offset="100%" stop-color="#1e3a5f" />
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b4a73" />
+      <stop offset="100%" stop-color="#1e3a5f" />
+    </linearGradient>
+  </defs>
+  <rect y="0" width="480" height="180" fill="url(#skyGrad)" />
+  <rect y="180" width="480" height="180" fill="url(#waterGrad)" />
+  
+  <circle cx="380" cy="140" r="30" fill="#f4a460" />
+  
+  <g stroke="#2b3d4f" stroke-width="2">
+    <line x1="100" y1="260" x2="100" y2="180" />
+    <line x1="115" y1="260" x2="115" y2="185" />
+    <line x1="130" y1="260" x2="130" y2="190" />
+    <line x1="145" y1="260" x2="145" y2="195" />
+    <line x1="160" y1="260" x2="160" y2="200" />
+    <line x1="175" y1="260" x2="175" y2="205" />
+  </g>
+  
+  <path d="M200 230            C190 210, 190 170, 210 150            C230 130, 260 130, 270 150            C280 170, 280 210, 270 230            Z" fill="#c0c0c0" stroke="#808080" stroke-width="2" />
+  
+  <path d="M260 150            L300 100            C305 95, 315 95, 320 100            L330 110            C335 115, 335 125, 330 130            L310 150            Z" fill="#c0c0c0" stroke="#808080" stroke-width="2" />
+  
+  <polygon points="330,130 340,135 330,140" fill="#e0a060" stroke="#805020" stroke-width="1" />
+  
+  <circle cx="318" cy="115" r="3" fill="#000" />
+  
+  <ellipse cx="250" cy="260" rx="40" ry="8" fill="#3b5d8c" opacity="0.4" />
+</svg>

@@ -39,6 +39,7 @@ import people  # noqa: E402
 import outdoors  # noqa: E402
 import known  # noqa: E402
 import portraits  # noqa: E402
+import eyes  # noqa: E402
 from llm import (VERDICT_FORMAT, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
                  TPM_LIMIT, tests_today, write_meta)
 
@@ -1145,18 +1146,63 @@ class Knight:
             "Draw it as one SVG image: viewBox '0 0 480 360', simple shapes (rect, circle, "
             "ellipse, path, polygon, line, text, gradients). Under 5000 characters. No images, "
             "links or scripts. Your own style; it can be clumsy, odd or lovely.\n"
+            f"{eyes.notebook(eyes.load_lessons(WORLD))}"
             "Reply with a line 'TITLE: <title>' and then the SVG in a ```svg code block."
         ), max_tokens=3500, json_mode=False)
         title = craft.header_value(reply, "TITLE") or decision["subject"] or "Untitled"
         svg = craft.sanitize_svg(reply)
         if not svg:
             return {"summary": f"tried to draw '{title}' but the ink smeared into nothing usable"}
+        svg, title, look = self.look_back("draw", f"'{decision['subject']}'", title, svg, str(decision["subject"] or title))
         allowed, why = self.check("drawing (SVG code)", title, svg)
         if not allowed:
             print(f"  [drawing held back: {why}]")
             return {"summary": f"drew '{title}' but, looking at it, put it face down by the fire"}
-        file = self.hang(svg, title, decision["subject"])
-        return {"summary": f"drew '{title}' and hung it on the wall", "creation": file}
+        file = self.hang(svg, title, decision["subject"], **({"look": look} if look else {}))
+        return {"summary": f"drew '{title}' and hung it on the wall." + eyes.summary(look), "creation": file}
+
+    def look_back(self, task, what, title, svg, meant, items=None, fits=None):
+        """His eyes (eyes.py). A browser draws the SVG and a model that can see describes it plainly:
+        what's there, what a stranger would call it, which of the pieces he meant can be made out.
+        He reads that and chooses: hang it as it is, or draw it once more (then the new one hangs,
+        if it comes out; `fits` is the portrait's code check). He may write a line in his drawing
+        notebook. No browser, no Gemini left, or any failure: he hangs it unseen, as before.
+        Returns (svg, title, a note for the gallery or None)."""
+        if not self.brain.can_look(eyes.ROOM_LEFT):
+            return svg, title, None
+        png = eyes.render(svg)
+        if not png:
+            print("  [eyes: no picture to look at (no browser?)]")
+            return svg, title, None
+        try:
+            look = eyes.read_look(self.brain.look(png, eyes.see_prompt(meant, items), max_tokens=eyes.LOOK_TOKENS))
+            if not look:
+                return svg, title, None
+            choice = eyes.read_choice(self.ask(task + "_look", eyes.choice_prompt(what, title, look, svg, eyes.load_lessons(WORLD)),
+                                               max_tokens=3500, json_mode=False))
+        except (LLMError, ValueError) as err:
+            print(f"  [eyes: {err}]")
+            return svg, title, None
+        if choice["lesson"]:
+            eyes.add_lesson(WORLD, choice["lesson"], iso())
+        note = {"seen": look["first_glance"], "thought": choice["thought"], "tries": 1}
+        if choice["again"]:
+            if choice["svg"] and (fits is None or fits(choice["svg"])):
+                svg, title, note["tries"] = choice["svg"], choice["title"] or title, 2
+                png = eyes.render(svg)
+                try:
+                    again = (eyes.read_look(self.brain.look(png, eyes.see_prompt(meant, items), max_tokens=eyes.LOOK_TOKENS))
+                             if png and self.brain.can_look(eyes.ROOM_LEFT) else None)
+                except (LLMError, ValueError):
+                    again = None
+                if again:
+                    note["seen_after"] = again["first_glance"]
+            else:
+                note["redraw_failed"] = True
+        if choice["lesson"]:
+            note["lesson"] = choice["lesson"]
+        print(f"  [eyes: saw '{note['seen']}'; {'drew it again' if note['tries'] == 2 else 'kept it' if not choice['again'] else 'the second try smeared'}]")
+        return svg, title, note
 
     def hang(self, svg, title, subject, **more):
         """Put a finished drawing in the gallery (and so on the keep's walls). Returns its file."""
@@ -1187,7 +1233,8 @@ class Knight:
         who = p["name"] or "a visitor"
         problem, svg, title = None, None, ""
         for attempt in range(portraits.TRIES):
-            reply = self.ask("portrait", portraits.prompt(p, problem), max_tokens=3500, json_mode=False)
+            reply = self.ask("portrait", portraits.prompt(p, problem, eyes.notebook(eyes.load_lessons(WORLD))),
+                             max_tokens=3500, json_mode=False)
             title = craft.header_value(reply, "TITLE") or f"Portrait of {who}"
             svg = craft.sanitize_svg(reply)
             ok, problem = portraits.judge(svg, p)
@@ -1197,14 +1244,18 @@ class Knight:
         else:
             portraits.finish(WORLD, request, "smeared", when=iso())
             return {"summary": f"tried twice to draw {who}'s portrait, but the ink smeared into nothing usable"}
+        svg, title, look = self.look_back("portrait", f"{who}'s portrait", title, svg, portraits.seen_as(p),
+                                          portraits.pieces(p), fits=lambda s: portraits.judge(s, p)[0])
         allowed, why = self.check("drawing (SVG code)", title, svg)
         if not allowed:
             print(f"  [portrait held back: {why}]")
             portraits.finish(WORLD, request, "held", when=iso())
             return {"summary": f"drew {who}'s portrait but, looking at it, put it face down by the fire"}
-        file = self.hang(svg, title, portraits.short(p), portrait={"who": request.get("who") or "", "name": p["name"]})
+        file = self.hang(svg, title, portraits.short(p), portrait={"who": request.get("who") or "", "name": p["name"]},
+                         **({"look": look} if look else {}))
         portraits.finish(WORLD, request, "drawn", file=file, title=title, when=iso())
-        return {"summary": f"drew a portrait of {who} ('{title}') and hung it with the others", "creation": file}
+        return {"summary": f"drew a portrait of {who} ('{title}') and hung it with the others." + eyes.summary(look),
+                "creation": file}
 
     def do_write(self, decision):
         data = self.ask("write", (

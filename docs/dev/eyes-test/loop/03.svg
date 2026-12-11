@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  
+  <rect width="480" height="360" fill="#f0f0f0" />
+  
+  
+  <path d="M150 80 L330 80 L350 260 L130 260 Z" fill="#2f7a74" />
+  
+  <path d="M150 80 Q130 130 150 180" fill="#2f7a74" />
+  <path d="M330 80 Q350 130 330 180" fill="#2f7a74" />
+  
+  
+  <ellipse cx="240" cy="50" rx="70" ry="30" fill="#c9962e" />
+  <circle cx="240" cy="45" r="20" fill="#c9962e" />
+  
+  
+  <circle cx="240" cy="115" r="30" fill="#ffdab9" />
+  
+  
+  <circle cx="230" cy="108" r="4" fill="#000" />
+  <circle cx="250" cy="108" r="4" fill="#000" />
+  <path d="M230 130 Q240 140 250 130" stroke="#000" stroke-width="2" fill="none" />
+  
+  
+  <line x1="340" y1="150" x2="420" y2="70" stroke="#555" stroke-width="6" />
+  <circle cx="420" cy="70" r="8" fill="#555" />
+  <line x1="420" y1="70" x2="440" y2="90" stroke="#555" stroke-width="4" />
+  
+  
+  <g transform="translate(165,200) scale(0.6)">
+    <ellipse cx="0" cy="0" rx="20" ry="12" fill="#2f7a74" />
+    <circle cx="-8" cy="-2" r="2" fill="#000" />
+    <circle cx="8" cy="-2" r="2" fill="#000" />
+    <path d="M-5 6 Q0 10 5 6" stroke="#000" stroke-width="1" fill="none" />
+  </g>
+  
+  
+  <rect x="150" y="190" width="80" height="50" fill="none" stroke="#555" stroke-width="2" />
+  
+  
+  <text x="240" y="340" font-family="sans-serif" font-size="24" text-anchor="middle" fill="#333">Pip</text>
+</svg>

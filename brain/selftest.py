@@ -1139,4 +1139,47 @@ assert len(_mia) == 2                                                           
 import inspect as _insp  # noqa: E402
 import knight as _kn_mod  # noqa: E402
 assert "known" not in _insp.getsource(_kn_mod.Knight.condense)                                        # guard 1: condense never reads them
+# his eyes (eyes.py): the look read safely, his choice read from his reply, the notebook apart from his sheet
+import eyes  # noqa: E402
+assert eyes.read_look({"see": ""}) is None and eyes.read_look("junk") is None
+_el = eyes.read_look({"see": "a blue arch", "first_glance": "a hooded figure", "odd": ["", "the crow floats"],
+                      "pieces": [{"meant": "the crow", "recognisable": "NO", "looks_like": "a black bean"}, "junk", {"meant": "the lantern", "recognisable": "maybe"}]})
+assert [x["recognisable"] for x in _el["pieces"]] == ["no", "partly"] and _el["odd"] == ["the crow floats"]
+assert "not there to a stranger; it looks like a black bean" in eyes.tell(_el) and "would say it's: a hooded figure" in eyes.tell(_el)
+_ec = eyes.read_choice("CHOICE: hang\nTHOUGHT: It looks like a bean. Good bean.\nLESSON: empty\n```svg\n<svg viewBox='0 0 1 1'><rect/></svg>\n```")
+assert not _ec["again"] and _ec["svg"] is None and _ec["lesson"] == "" and _ec["thought"].startswith("It looks like a bean")
+_ec = eyes.read_choice("**CHOICE:** again\nLESSON: hats sit on heads.\nTITLE: Moth again\n```svg\n<svg viewBox='0 0 480 360'><rect width='9' height='9' onclick='x()'/><script>x()</script></svg>\n```")
+assert _ec["again"] and "script" not in _ec["svg"] and "onclick" not in _ec["svg"] and _ec["lesson"] == "hats sit on heads" and _ec["title"] == "Moth again"
+_ew = Path(tempfile.mkdtemp())
+for _i in range(eyes.LESSONS_KEPT + 3):
+    assert eyes.add_lesson(_ew, f"lesson {_i}", "t")
+assert not eyes.add_lesson(_ew, "Lesson 10", "t") and not eyes.add_lesson(_ew, " none ", "t")             # no repeats, no empties
+assert [x["text"] for x in eyes.load_lessons(_ew)][0] == "lesson 3" and len(eyes.load_lessons(_ew)) == eyes.LESSONS_KEPT
+assert "lesson 10" in eyes.notebook(eyes.load_lessons(_ew)) and eyes.notebook([]) == ""
+assert eyes.add_lesson(_ew, "Keep connected parts touching their main shape; a small gap looks detached", "t")
+assert eyes.add_lesson(_ew, "Connect every part directly to its main shape; no gaps", "t")                 # says the same: takes its place
+assert sum("shape" in x["text"] for x in eyes.load_lessons(_ew)) == 1 and eyes.add_lesson(_ew, "a dog needs a body, not just a face", "t")
+assert eyes.read_choice("CHOICE: hang\nLESSON: \x00 \nTHOUGHT: fine\x07").get("lesson") == "" and "\x07" not in eyes.read_choice("THOUGHT: a\x07b")["thought"]
+assert eyes.read_look({"see": "x", "first_glance": "A hat."})["first_glance"] == "a hat"
+assert "drawing_notes" not in _insp.getsource(_kn_mod.Knight.condense) and "eyes" not in _insp.getsource(_kn_mod.Knight.condense)
+assert "Notes you've kept" in portraits.prompt(_pp, None, eyes.notebook(eyes.load_lessons(_ew)))
+assert "#" not in portraits.seen_as(_pp) and portraits.pieces(_pp)[-1].startswith("their colours")
+assert eyes.summary(None) == "" and "drew it once more" in eyes.summary({"seen": "a post", "thought": "Hm", "tries": 2, "seen_after": "a lighthouse"})
+# a whole look on the stand-in brain: it looks, he draws it again, the notebook gets his line (in a scratch world)
+_kk = object.__new__(_kn_mod.Knight)
+_kk.brain, _kk.identity = FakeBrain(), {}
+_real_world, _kn_mod.WORLD = _kn_mod.WORLD, Path(tempfile.mkdtemp())
+_real_render = eyes.render
+eyes.render = lambda svg, *a, **k: b"\x89PNG" + b"0" * 600          # (the real browser is tried in the practice wake)
+try:
+    _svg0 = craft.sanitize_svg("<svg viewBox='0 0 480 360'><rect width='480' height='360'/></svg>")
+    _s, _t, _n = _kk.look_back("draw", "'a lighthouse'", "Light", _svg0, "a lighthouse")
+    assert _n["tries"] == 2 and _n["seen_after"] == "a lighthouse at night" and _t == "A small lighthouse, again" and _s != _svg0
+    assert eyes.load_lessons(_kn_mod.WORLD)[0]["text"].startswith("a light sits on its tower")
+    _s, _t, _n = _kk.look_back("portrait", "Moth's portrait", "Moth", _svg0, "x", ["y"], fits=lambda s: False)
+    assert _s == _svg0 and _n["redraw_failed"] and _n["tries"] == 1                                    # a redraw that fails the check: the first hangs
+    eyes.render = lambda svg, *a, **k: None
+    assert _kk.look_back("draw", "'x'", "X", _svg0, "x") == (_svg0, "X", None)                         # no browser: hung unseen
+finally:
+    eyes.render, _kn_mod.WORLD = _real_render, _real_world
 print("all checks passed")
