@@ -35,68 +35,41 @@
     "nights_slept_through": 84
   },
   "plan": {
-    "start": "2026-12-11T02:40:42+00:00",
+    "start": "2026-12-11T05:00:30+00:00",
     "mood": "restless",
+    "applied_until": "2026-12-11T05:00:30+00:00",
     "steps": [
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need a tighter wedge for the next stone"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Twigs are scarce, fire still hungry"
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the gale"
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-11T04:30:29+00:00",
-    "live_thought": {
-      "text": "The fire's glow holds the wind at bay.",
-      "time": "2026-12-11T04:30:29+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-11T04:30:29+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-11T05:00:30+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 49.6,
+    "warmth": 85.4,
+    "inspiration": 72.0,
+    "spirit": 79.5
+  },
+  "needs_prev": {
     "rest": 48.4,
     "warmth": 84.9,
     "inspiration": 72.0,
     "spirit": 80.3
   },
-  "needs_prev": {
-    "rest": 47.2,
-    "warmth": 84.4,
-    "inspiration": 72.0,
-    "spirit": 81.1
-  },
-  "needs_at": "2026-12-11T04:30:29+00:00",
+  "needs_at": "2026-12-11T05:00:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -154,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2063,7 +2036,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T04:30:29+00:00",
+    "updated": "2026-12-11T05:00:30+00:00",
     "seen_until": "2026-12-11T02:25:28+00:00"
   },
   "gifts": [
@@ -2227,13 +2200,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-11T04:00:00+00:00",
-      "end": "2026-12-11T05:00:00+00:00",
-      "kinds": [
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-11T05:00:00+00:00",
       "end": "2026-12-11T06:00:00+00:00",
       "kinds": [
@@ -2280,6 +2246,11 @@
       "start": "2026-12-11T11:00:00+00:00",
       "end": "2026-12-11T12:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-11T12:00:00+00:00",
+      "end": "2026-12-11T13:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -2319,5 +2290,5 @@
       }
     }
   },
-  "exported": "2026-12-11T04:30:29+00:00"
+  "exported": "2026-12-11T05:00:30+00:00"
 }

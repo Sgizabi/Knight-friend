@@ -1,41 +1,14 @@
 {
-  "start": "2026-12-11T02:40:42+00:00",
+  "start": "2026-12-11T05:00:30+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-11T05:00:30+00:00",
   "steps": [
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need a tighter wedge for the next stone"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Twigs are scarce, fire still hungry"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the gale"
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-11T04:30:29+00:00",
-  "live_thought": {
-    "text": "The fire's glow holds the wind at bay.",
-    "time": "2026-12-11T04:30:29+00:00"
-  }
+  ]
 }
