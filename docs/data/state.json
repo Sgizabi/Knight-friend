@@ -78,11 +78,16 @@
           "Need to update the inventory list"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-11T00:00:38+00:00",
+    "live_thought": {
+      "text": "The lamp base feels solid, the wind just rattles the stones.",
+      "time": "2026-12-11T00:00:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-10T23:32:34+00:00",
+    "since": "2026-12-11T00:00:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 63.3,
+    "warmth": 83.2,
+    "inspiration": 64.0,
+    "spirit": 78.0
+  },
+  "needs_prev": {
     "rest": 63.0,
     "warmth": 81.1,
     "inspiration": 64.0,
     "spirit": 78.7
   },
-  "needs_prev": {
-    "rest": 68.0,
-    "warmth": 78.2,
-    "inspiration": 76.0,
-    "spirit": 74.0
-  },
-  "needs_at": "2026-12-10T23:32:35+00:00",
+  "needs_at": "2026-12-11T00:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2070,7 +2075,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-10T23:32:34+00:00",
+    "updated": "2026-12-11T00:00:38+00:00",
     "seen_until": "2026-12-10T23:25:24+00:00"
   },
   "gifts": [
@@ -2240,11 +2245,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-10T23:00:00+00:00",
-      "end": "2026-12-11T00:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-11T00:00:00+00:00",
       "end": "2026-12-11T01:00:00+00:00",
       "kinds": []
@@ -2289,6 +2289,13 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-11T07:00:00+00:00",
+      "end": "2026-12-11T08:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -2329,5 +2336,5 @@
       }
     }
   },
-  "exported": "2026-12-10T23:32:35+00:00"
+  "exported": "2026-12-11T00:00:38+00:00"
 }
