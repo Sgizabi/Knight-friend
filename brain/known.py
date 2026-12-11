@@ -89,9 +89,43 @@ def name_in(event, games=None, parse_help=None, fire=None):
     return None
 
 
-def update(world, events, describe, name_of):
+FIRE_NOTES, FIRE_TOLD = 40, 5      # their answers at his fire kept per person; sittings remembered
+
+
+def fire_update(rec, item, at, fire):
+    """A sitting by his fire (fireside.parse_item): the questions he asked them, what they answered (a plain
+    note each; a callback's new note goes beside the old one, which is marked as brought back), and what
+    they did there. Only ids and the deck's own words: nothing they typed, nothing he said."""
+    s = fire.parse_item(item) if fire else None
+    if not s:
+        return
+    day = _day(at)
+    f = rec.setdefault("fire", {"asked": {}, "notes": [], "told": []})
+    for a in s["answers"]:
+        if a["q"] == "cb":
+            old = next((n for n in f["notes"] if n.get("q") == a["of"] and n.get("r") == a["or"]), None)
+            f["asked"][f"cb:{a['of']}-{a['or']}"] = day
+            if old:
+                old["cb"] = True
+            note = fire.note_of(a, (old or {}).get("note", ""))
+            if note:
+                f["notes"].append({"q": "cb", "of": a["of"], "r": a["r"], "day": day, "note": note[:NOTE_CHARS]})
+        else:
+            f["asked"][a["q"]] = day
+            note = fire.note_of(a)
+            if note:
+                f["notes"] = [n for n in f["notes"] if not (n.get("q") == a["q"] and n.get("r") == a["r"])]
+                f["notes"].append({"q": a["q"], "r": a["r"], "day": day, "note": note[:NOTE_CHARS]})
+    f["notes"] = f["notes"][-FIRE_NOTES:]
+    did = [p for p in s["asked"] if p != "quiet"]
+    if did:
+        f["told"] = (f["told"] + [{"day": day, "did": did}])[-FIRE_TOLD:]
+
+
+def update(world, events, describe, name_of, fire=None):
     """Note each visit against its visitor. describe(event) -> a few words; name_of(event) -> a
-    name or None. Visits with no fingerprint (old pages, the game stone's own runs) are skipped."""
+    name or None. Visits with no fingerprint (old pages, the game stone's own runs) are skipped.
+    fire: the fireside module, so a sitting's answers are kept (fire_update)."""
     data = load(world)
     people = data.setdefault("people", {})
     for e in events:
@@ -115,6 +149,8 @@ def update(world, events, describe, name_of):
             rec["names"] = (rec["names"] + [name])[-3:]
         rec["since"] = (rec["since"] + [what])[-6:]
         rec["pending"] = e["time"]
+        if e.get("kind") == "sit":
+            fire_update(rec, e.get("item"), at, fire)
     if len(people) > KEEP_MOST:
         for who in sorted(people, key=lambda w: people[w]["last"])[:len(people) - KEEP_MOST]:
             del people[who]
@@ -160,6 +196,9 @@ def lines(chosen):
         before = {k: v - (rec.get("since") or []).count(k) for k, v in (rec.get("did") or {}).items()}
         before = [f"{k}" + (f" (x{v})" if v > 1 else "") for k, v in sorted(before.items(), key=lambda kv: -kv[1]) if v > 0][:5]
         note = f"\n  Your note on them: \"{rec['note']}\"" if rec.get("note") else ""
+        told = [n["note"] for n in ((rec.get("fire") or {}).get("notes") or [])[-3:] if n.get("note")]
+        if told:
+            note = f"\n  By your fire they told you: {'; '.join(told)}." + note
         out.append(f"- [{label}] ({called}{given}): came on {len(rec['days'])} different days since "
                    f"{first.strftime('%b %d').replace(' 0', ' ')}{_when(rec)}. This time they "
                    f"{', '.join(now_did) or 'came by'}." + (f" Before: {'; '.join(before)}." if before else "")

@@ -3138,7 +3138,7 @@ function fireUpdate(view) {
   if (!s) { fireClear(); return; }
   if (s.id !== FS.id) {                       // a new sitting
     fireClear();
-    FS.id = s.id; FS.said = new Set(); FS.watch = FS.me === 'sitter'; FS.heardAsk = '';
+    FS.id = s.id; FS.said = new Set(); FS.watch = FS.me === 'sitter'; FS.heardAsk = ''; FS.act = null;
   }
   FS.sit = s;
   if (s.status !== FS.status) { FS.status = s.status; FS.t0 = performance.now() / 1000 - (s.age || 0); }
@@ -3146,7 +3146,10 @@ function fireUpdate(view) {
   for (const l of s.lines || []) if (!FS.said.has(l.id)) {
     FS.said.add(l.id);
     const say = { text: l.text, until: performance.now() + THREE.MathUtils.clamp(l.text.length * 95, 3800, 9500) };
-    if (l.who === 'rooken') FS.say = say; else FS.gsay = { ...say, text: l.kind === 'quiet' ? '…' : l.text };
+    if (l.act) FS.act = { id: l.act, t0: performance.now() / 1000, until: performance.now() / 1000 + (l.act === 'quiet' ? 20 : l.act === 'eyes' ? 9 : 6.5) };   // (a thing they do: a gesture)
+    if (l.who === 'rooken') FS.say = say;
+    else if (l.kind === 'do') { if (l.act === 'hum') FS.gsay = { ...say, text: '♪ ♫', until: performance.now() + 6000 }; }   // (things done, not said: no words over them)
+    else FS.gsay = { ...say, text: l.kind === 'quiet' ? '…' : l.act === 'smile' ? '🙂' : l.text };
   }
   if (s.status === 'asking' && FS.heardAsk !== s.id) { FS.heardAsk = s.id; notice(new THREE.Vector3(GATE_IN.x + 1, 1.3, GATE_IN.z), '?', false, 5); }
   const by = ['coming', 'sitting', 'leaving'].includes(s.status);
@@ -3206,8 +3209,10 @@ function fireFrame(t, dt) {
   else if (sitK > 0) {
     const talking = FS.gsay && nowMs < FS.gsay.until && FS.gsay.text !== '…', hearing = FS.say && nowMs < FS.say.until;
     const warm = .5 + .5 * Math.sin(t * .09 + (s.look % 7));   // (now and then, hands out to the fire)
-    g.sit(sitK, t, { seat: .44, warm: warm > .65 ? THREE.MathUtils.smoothstep(warm, .65, .8) : 0, talk: talking ? 1 : 0,
-                     down: hearing || talking ? 0 : .3 + .2 * Math.sin(t * .13) });
+    const now = performance.now() / 1000, a = FS.act && now < FS.act.until ? FS.act : null;
+    const act = a ? { id: a.id, s: now - a.t0, k: Math.min(1, (now - a.t0) / .4, (a.until - now) / .6) } : null;
+    g.sit(sitK, t, { seat: .44, warm: act ? 0 : warm > .65 ? THREE.MathUtils.smoothstep(warm, .65, .8) : 0, talk: talking ? 1 : 0,
+                     down: act || hearing || talking ? 0 : .3 + .2 * Math.sin(t * .13), act });
     g.lampAt(GUEST_SEAT.x + Math.sin(fireSeatYaw + 1.9) * .38, groundAt(GUEST_SEAT.x, GUEST_SEAT.z), GUEST_SEAT.z + Math.cos(fireSeatYaw + 1.9) * .38);
   } else g.stand(t);
   g.step(t, dt);

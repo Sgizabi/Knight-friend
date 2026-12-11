@@ -9752,6 +9752,24 @@ export function spawnGuest(o, api) {
   };
   p.hand(1).add(lamp); lamp.position.set(0, -.25, .02); p.upright.push(lamp);
   const me = V();
+  // what they might hold out by the fire (round 2: things you do): placed in the world each frame at the right hand
+  const wood = A.mat('#6a4a2e', 0, .85), props = {
+    stick: new T.Mesh(new T.CylinderGeometry(.009, .012, .46, 5), wood),
+    pebble: new T.Mesh(new T.DodecahedronGeometry(.022, 0), A.mat('#8a8478', 0, .9)),
+    glass: new T.Mesh(new T.OctahedronGeometry(.02, 0), new T.MeshStandardMaterial({ color: '#4a8ad8', emissive: '#2a6ad0', emissiveIntensity: .9, roughness: .15, transparent: true, opacity: .85 })),
+  };
+  const bread = new T.Mesh(new T.BoxGeometry(.05, .035, .04), A.mat('#c89a5a', 0, .9)); bread.position.y = .25; props.stick.add(bread);
+  for (const m of Object.values(props)) { m.visible = false; m.castShadow = true; root.add(m); }
+  // each thing you do, as a gesture: [kind, prop]. Sat on the log facing the fire, the guest's own frame: +z toward the fire, +x their left
+  const DOES = { stick: ['offer', 'stick'], toast: ['toast', 'stick'], pebble: ['offer', 'pebble'], glass: ['offer', 'glass'], lantern: ['lamp'],
+    hands: ['warm'], feet: ['feet'], shake: ['shake'], eyes: ['eyes'], hum: ['hum'], sparks: ['point'], shape: ['lean'], moon: ['up'],
+    snow: ['up'], rain: ['tilt'], wind: ['tilt'], cat: ['wave'], made: ['nod'], help: ['lean'], story: ['settle'], thumb: ['thumb'],
+    list: ['lean'], firework: ['nod'], knock: ['knock'], stair: ['side'], ash: ['ash', 'stick'], roof: ['up'], moonshape: ['up'],
+    newthing: ['nod'], smile: ['nod'], quiet: ['eyes'],
+    being: ['lean'], lake: ['lean'], fish: ['lean'], trees: ['lean'], fox: ['side'], candles: ['lean'], gift: ['lean'], game: ['lean'],
+    sitters: ['lean'], tired: ['lean'], weather: ['up'] };
+  let held = null, heldPitch = 0, heldYaw = 0;
+  const _hp = V(), _hq = new T.Quaternion(), _he = new T.Euler();
   const api2 = {
     root, p, lamp,
     // where they are and which way they face (the page works it out)
@@ -9775,10 +9793,51 @@ export function spawnGuest(o, api) {
       const look = o2.look ?? 0;
       p.R.want('neck', (-.08 - warm * .05) * k, look * .4, 0); p.R.want('head', (-.04 + (o2.down || 0) * .35) * k, look * .5 + Math.sin(t * .23) * .05, 0);
       chest.scale.set(1, 1 + Math.sin(t * 1.4) * .008, 1);
+      api2.does(o2.act && k > .9 ? o2.act : null, t);
     },
-    lampAt(x, y, z) { lamp.position.set(x, y + .009, z); },   // (set down by the log: where, in the world)
+    // a thing they do by the fire (act: { id, s: seconds since, k: 0-1 in and out }); null: nothing (props away)
+    does(act, t) {
+      const [kind, prop] = act ? DOES[act.id] || ['lean'] : [];
+      for (const [n, m] of Object.entries(props)) m.visible = !!act && act.k > .5 && n === prop;
+      held = act && prop && act.k > .5 ? props[prop] : null;
+      bread.visible = act?.id === 'toast';
+      props.stick.scale.y = act?.id === 'toast' ? 1.6 : 1; bread.scale.y = 1 / props.stick.scale.y;
+      if (!act || act.k < .3) { if (!carried) return; holdLamp(false); return; }
+      const s2 = act.s, R = (x, y, z) => reachFolk(p, -1, [x, y, z]), L = (x, y, z) => reachFolk(p, 1, [x, y, z]);
+      const neck = (x, y = 0, z = 0) => { p.R.want('neck', x * .45, y * .45, z * .5); p.R.want('head', x * .55, y * .55, z * .5); };
+      if (kind === 'offer') { R(-.06, .9, .58); heldPitch = Math.PI / 2; heldYaw = Math.PI / 2; neck(.12); }                          // a hand held out to him, palm up
+      else if (kind === 'toast') { R(-.1, .8, .56); heldPitch = 1.42; heldYaw = 0; neck(.22); p.R.want('chest', .32, 0, 0); }   // a crust on a stick, out over the flames
+      else if (kind === 'lamp') { holdLamp(true); L(.1, .98, .34); neck(-.05); }                                          // the lantern lifted for him to see
+      else if (kind === 'warm') { for (const sx of [1, -1]) reachFolk(p, sx, [sx * .09, .8, .58]); neck(.1); p.R.want('chest', .3, 0, 0); }
+      else if (kind === 'feet') { for (const L2 of p.legs) { p.R.want('th' + L2.sx, -1.38, 0, L2.sx * .05); p.R.want('kn' + L2.sx, .82); p.R.want('an' + L2.sx, -.25); } p.R.want('chest', .02, 0, 0); }
+      else if (kind === 'shake') { const w = s2 < 1.6 ? Math.sin(s2 * 15) * (1 - s2 / 1.6) : 0; p.R.want('chest', .16, w * .25, w * .12); neck(0, -w * .3); }
+      else if (kind === 'eyes') { neck(.5); }
+      else if (kind === 'hum') { neck(.05, Math.sin(t * 1.9) * .12, Math.sin(t * 1.9) * .06); }
+      else if (kind === 'point') { R(-.12, 1.18, .5); neck(-.3); }                                                         // up at the sparks over the fire
+      else if (kind === 'up') { neck(-.75); p.R.want('chest', -.04, 0, 0); }                                              // through the hole in the roof
+      else if (kind === 'tilt') { neck(-.1, .2, .3); }
+      else if (kind === 'wave') { R(-.3 + Math.sin(t * 9) * .06, 1.08, .26); neck(-.05, -.35); }
+      else if (kind === 'lean') { p.R.want('chest', .38, 0, 0); neck(-.12); }
+      else if (kind === 'nod') { neck(.1 + (s2 < 2 ? Math.max(0, Math.sin(s2 * 7)) * .22 : 0)); }
+      else if (kind === 'settle') { p.R.want('chest', -.03, 0, 0); neck(-.02); }
+      else if (kind === 'thumb') { R(-.12, 1.06, .54); neck(.02); }                                                       // a thumb held up at arm's length
+      else if (kind === 'knock') { R(-.36, .86 + (s2 < 2.4 ? Math.max(0, Math.sin(s2 * 11)) * .03 : 0), -.22); neck(0, -.9); p.R.want('chest', .05, -.25, 0); }
+      else if (kind === 'side') { neck(.05, .85); }                                                                       // over at the broken stair, counting
+      else if (kind === 'ash') { R(-.13 + Math.sin(t * 5) * .04, .5, .56); heldPitch = 2.62; heldYaw = 0; neck(.45); p.R.want('chest', .8, 0, 0); }
+    },
+    lampAt(x, y, z) { if (!carried) lamp.position.set(x, y + .009, z); },   // (set down by the log: where, in the world)
     lookAt(x, z, k = 1) { p.lookAt(x, z, k); },
-    step(t, dt) { p.step(t, dt); },
+    step(t, dt) {
+      p.step(t, dt);
+      if (held) {   // the thing in their right hand: at the hand, turned as the gesture wants (in the guest's own frame)
+        p.hand(-1).getWorldPosition(_hp); held.position.copy(_hp);
+        _he.set(heldPitch, g0.rotation.y + heldYaw, 0, 'YXZ'); held.quaternion.setFromEuler(_he);
+        if (held === props.stick) held.translateY(.23 * held.scale.y - .07);   // (gripped near its end, the rest out from the hand)
+      }
+    },
+    hand(sx, v) { return p.hand(sx).getWorldPosition(v || me); },
+    get held() { return held; },
+    get tip() { return held === props.stick ? held.localToWorld(V(0, .23, 0)) : null; },   // (for testing: the stick's far end)
     head(v) { return p.head.getWorldPosition(v || me); },
     set lampOn(v) { pane.material.emissiveIntensity = v ? 1.4 : .1; },
     remove() { A.scene.remove(root); root.traverse(m => { if (m.isMesh) m.geometry?.dispose(); }); },

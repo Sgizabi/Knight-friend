@@ -829,12 +829,41 @@ assert "options: [knock, gift, candle, question, answer, help, game, sit]" in (P
 assert fireside.world_says_no({**_awake, "status": {}, "plan": {"start": _now.isoformat(), "steps": [{"place": "lake", "action": "fish", "minutes": 90}]}}) == "out"
 assert fireside.world_says_no(_awake, game_busy=True) == "game" and fireside.world_says_no(_awake) is None
 _fc = [1000.0]
+# the decks (keeper-reviewed words): 6-8 replies each, follow-ups point at real replies, a fair spread of kinds,
+# nothing that is a question card, every condition one the live world can say, every callback family real
+_FQ = fireside.QUESTIONS
+assert len(_FQ) == len(fireside.DECK["his_questions"])
+_cards = {c.strip().lower() for c in _json.loads((Path(__file__).parent / "question_deck.json").read_text(encoding="utf-8"))}
+_flags_all = {"night", "evening", "morning", "winter", "spring", "summer", "autumn", "rain", "rain_now", "wet", "snow", "snow_now",
+              "wind", "wind_now", "weather_now", "moon", "cat_in", "fox_today", "went_lake", "went_trees", "caught_fish",
+              "made_recent", "made_today", "project", "high_fire", "tired", "being_today", "candles_today", "gift_today",
+              "game_today", "sat_today"}
+for _q in _FQ.values():
+    assert 6 <= len(_q["replies"]) <= 8 and _q["ask"].lower() not in _cards and set(_q["when"]) <= _flags_all, _q["id"]
+    assert all(r.get("back", "still") in fireside.FAMILIES for r in _q["replies"]), _q["id"]
+    if _q["kind"] in fireside.DEEP:
+        _af = _FQ[_q["after"]["q"]]
+        assert _af["kind"] == ("follow" if _q["kind"] == "follow2" else _af["kind"]) and _af["kind"] not in (("follow2",) if _q["kind"] == "follow2" else fireside.DEEP), _q["id"]
+        assert all(0 < r <= len(_af["replies"]) for r in _q["after"]["replies"]), _q["id"]
+_fk = __import__("collections").Counter(q["kind"] for q in _FQ.values() if q["kind"] not in fireside.DEEP)
+assert sum(_fk.values()) >= 60 and min(_fk.values()) >= 4, _fk
+assert all(set(e.get("when") or []) <= _flags_all for e in fireside.THINGS.values()) and len(fireside.THINGS) == 40
+assert all(3 <= len(f["replies"]) <= 8 for f in fireside.FAMILIES.values())
+_fw, _ff = fireside.world_now({**_awake, "weather": {}}, {"being": "Low Crawl", "gifts": 2}, 1)
+assert {"being_today", "gift_today", "sat_today"} <= _fw and _ff["being"] == "Low Crawl"
+assert "being_today" not in fireside.world_now(_awake, {"being": "<b>x</b>"})[0]                      # (his own words on a button: plain ones only)
+assert fireside.moon_phase(_dt.datetime(2026, 12, 24, 1, tzinfo=_dt.timezone.utc)) == "full" and fireside.moon_phase(_dt.datetime(2026, 12, 9, 1, tzinfo=_dt.timezone.utc)) == ""
 def _fsay(system, prompt, *a, **k):
-    ids = __import__("re").findall(r'^\[([a-z]+)\] "', prompt, __import__("re").M)
+    import re as _r
     assert "never his own private note" not in prompt and "TASK: a visitor asks to sit by your fire" in prompt
-    return _json.dumps({"sit": True, "open": "Come in.", "answers": {p: f"About {p}." for p in ids}, "quiet": "", "bye": "Mind the step."})
+    things = _r.findall(r'^\[([a-z]+)\] (?!")(?!\()', prompt, _r.M)
+    keys = _r.findall(r'^\[([a-f])\] ', prompt, _r.M)
+    ask = {"pick": keys[0], "say": "Tell me, then?", **{str(i): f"Reply {i}." for i in range(1, 5)}, "smile": "A smile will do."} if keys else {}
+    ask2 = dict(ask, pick=keys[-1]) if "you may ask ONE more" in prompt and len(set(keys)) > 1 else {"pick": ""}
+    return _json.dumps({"sit": True, "open": "Come in.", "things": {t: f"About {t}." for t in things}, "ask": ask, "ask2": ask2,
+                        "quiet": "", "bye": "Mind the step."})
 _fsent = []
-_hs = fireside.Hearth(speak=_fsay, check=lambda t: True, record=_fsent.append, clock=lambda: _fc[0])
+_hs = fireside.Hearth(speak=_fsay, check=lambda t: True, record=_fsent.append, clock=lambda: _fc[0], rng=__import__("random").Random(5))
 def _fwait(h, sid, want):
     for _ in range(100):
         if (h.view(sid)["sit"] or {}).get("status") == want:
@@ -845,43 +874,109 @@ assert _hs.invite("v1", "aaaaaaaaaaaa", "Wren", _awake, {"name": "Rooken"})[0]
 assert _hs.invite("v2", "bbbbbbbbbbbb", "", _awake, {})[1] == fireside.NO_LINES["busy"]          # one seat
 _v = _fwait(_hs, "v1", "coming")
 assert "picks" not in _hs.view("v2")["sit"] and _hs.view("v2")["me"] == "watcher"                 # (only the sitter gets the picks)
-assert not _hs.pick("v1", _v["picks"][0][0])                                                         # not sat down yet
+assert len(_v["picks"]) == fireside.SHOWN and not _hs.pick("v1", _v["picks"][0][0])               # three at a time; not sat down yet
 _fc[0] += fireside.WALK_IN + 1.5 + 20
 _v = _fwait(_hs, "v1", "sitting")
-assert _v["can_pick"] and not _hs.pick("v2", _v["picks"][0][0])                                      # a watcher can't ask
-assert not _hs.pick("v1", "anything you like") and not _hs.pick("v1", "strange" if "strange" not in [p for p, _ in _v["picks"]] else "fire" if "fire" not in [p for p, _ in _v["picks"]] else "dark")   # fixed picks only, and only those offered
-_p0 = _v["picks"][0][0]
-assert _hs.pick("v1", _p0) and not _hs.pick("v1", _v["picks"][1][0])                                 # one at a time: he answers first
+_shown = [p for p, _ in _v["picks"]]
+assert _v["can_pick"] and not _hs.pick("v2", _shown[0])                                              # a watcher can't pick
+assert not _hs.pick("v1", "anything you like") and not _hs.pick("v1", _hs.s["queue"][0]) and not _hs.pick("v1", "r1")   # only what's on offer
+_p0 = _shown[0]
+assert _hs.pick("v1", _p0) and not _hs.pick("v1", _shown[1])                                         # one at a time: he answers first
 _fc[0] += 30
-assert [l["text"] for l in _hs.view("v1")["sit"]["lines"]][-2:] == [fireside.PICKS[_p0][0], f"About {_p0}."]
+_v = _hs.view("v1")["sit"]
+assert [(l["text"], l["kind"], l["act"]) for l in _v["lines"]][1:3] == [(fireside.button(_p0, _hs.s["plan"]["fill"]), "do", _p0), (f"About {_p0}.", "answer", "")]
+assert _p0 not in [p for p, _ in _v["picks"]] and len(_v["picks"]) == fireside.SHOWN                 # a used pick is replaced
+_fc[0] += 2; _v = _hs.view("v1")["sit"]                                                              # his question, after their first thing
+assert _v["lines"][-1]["kind"] == "ask" and _v["picks"] == [] and [r[0] for r in _v["replies"]] == ["r1", "r2", "r3", "r4", "smile"], _v
+_q1 = _hs.s["question"]["opt"]
+assert not _hs.pick("v1", _shown[1]) and not _hs.pick("v1", fireside.QUIET)                         # an answer first (or goodbye)
+assert _hs.pick("v1", "r2") and _hs.view("v1")["sit"]["lines"][-1]["text"] == _q1["replies"][1][1]
+_fc[0] += 30
+assert _hs.view("v1")["sit"]["lines"][-1]["text"] == "Reply 2." and _hs.s["asked_q"] == 1           # he reacts; no second question for a newcomer
 assert _hs.pick("v1", fireside.BYE) and _hs.view("v1")["sit"]["status"] == "leaving"
 for _ in range(100):
     if _fsent: break
     _time.sleep(.01)
-assert fireside.visit_item(_fsent[0]) == f"{_p0}:bye:Wren" and _fsent[0]["who"] == "aaaaaaaaaaaa", _fsent
+_fitem = fireside.visit_item(_fsent[0])
+assert _fitem == f"{_p0}:bye:Wren:{_q1['id']}-{_q1['replies'][1][0]}" and _fsent[0]["who"] == "aaaaaaaaaaaa", _fsent
+assert fireside.parse_item(_fitem)["answers"] == [{"q": _q1["id"], "r": _q1["replies"][1][0]}]
 _fc[0] += fireside.LEAVE + 10; _hs.view("v1"); _fc[0] += 10
 assert _hs.view("v1")["sit"] is None                                                                  # the seat is free again
-assert _hs.invite("v1", "aaaaaaaaaaaa", "", _awake, {})[0]; _fwait(_hs, "v1", "coming"); _hs.pick("v1", fireside.BYE); _fc[0] += 60; _hs.view("v1"); _fc[0] += 10
+assert _hs.invite("v1", "aaaaaaaaaaaa", "", _awake, {})[0]; _fwait(_hs, "v1", "coming")
+assert _q1["id"] not in [o["id"] for o in _hs.s["plan"]["q1"]]                                       # never the same question twice (same day too)
+_hs.pick("v1", fireside.BYE); _fc[0] += 60; _hs.view("v1"); _fc[0] += 10
 assert _hs.invite("v1", "aaaaaaaaaaaa", "", _awake, {})[1] == fireside.NO_LINES["you"]               # two asks a day each
+# being known keeps the answer; a regular's next sittings build on it
+_krec = {"days": ["20261201", "20261202", "20261203"]}
+known.fire_update(_krec, "stick.quiet:bye:-:road.from-1+home.fire-5", _dt.datetime(2026, 12, 3, 20, tzinfo=_dt.timezone.utc), fireside)
+assert [n["note"] for n in _krec["fire"]["notes"]] == ["came from the coast", _FQ["home.fire"]["replies"][4]["known"]]
+assert _krec["fire"]["asked"] == {"road.from": "20261203", "home.fire": "20261203"} and _krec["fire"]["told"] == [{"day": "20261203", "did": ["stick"]}]
+known.fire_update(_krec, "-:bye:-:tastes.boots-0", _dt.datetime(2026, 12, 3, 21, tzinfo=_dt.timezone.utc), fireside)
+assert len(_krec["fire"]["notes"]) == 2 and "tastes.boots" in _krec["fire"]["asked"]                # a smile: asked, nothing remembered
+_ctx = {"days": 3, "fire": _krec["fire"], "call": "the coast one"}
+_day = _dt.datetime(2026, 12, 6, 23, tzinfo=_dt.timezone.utc)
+_pl = fireside.plan_sitting({**_awake, "weather": {}}, _ctx, set(), 0, __import__("random").Random(1), _day)
+assert _pl["q1"][0]["id"] in ("follow.sea", "follow.smoke") and {o["id"] for o in _pl["q2"]} == {"follow.sea", "follow.smoke"}   # follow-ups first
+assert not {"road.from", "home.fire", "tastes.boots"} & {o["id"] for o in _pl["q1"]}
+assert "the coast one" in fireside.past_lines(_ctx) and "came from the coast" in fireside.past_lines(_ctx) and "handed you a stick" in fireside.past_lines(_ctx)
+assert fireside.plan_sitting({**_awake, "weather": {}}, dict(_ctx, days=2), set(), 0, __import__("random").Random(1), _day)["q2"] == []   # depth: 3+ days only
+_krec2 = {"fire": {"asked": {"road.from": "20261203", "follow.sea": "20261204"}, "told": [],
+                   "notes": [{"q": "road.from", "r": 1, "day": "20261203", "note": "came from the coast"},
+                             {"q": "home.fire", "r": 1, "day": "20261205", "note": _FQ["home.fire"]["replies"][0]["known"]}]}}
+_deep = fireside.deep_questions(fireside.history({"fire": _krec2["fire"]}), set(), set(), _dt.date(2026, 12, 6))
+assert [(d["kind"], d.get("of")) for d in _deep] == [("callback", "road.from")] and _deep[0]["family"] == "still"   # 2+ days old only, follow-up asked
+_ccb = dict(_deep[0], key="a", replies=fireside.replies_for(_deep[0], __import__("random").Random(2)))
+_tok = fireside.answer_token(_ccb, 1)
+assert _tok == "cb-road.from-1-1" and fireside.parse_item(f"-:bye:-:{_tok}")["answers"][0]["family"] == "still"
+known.fire_update(_krec2, f"-:left:-:{_tok}", _dt.datetime(2026, 12, 6, 20, tzinfo=_dt.timezone.utc), fireside)
+assert _krec2["fire"]["notes"][0]["cb"] and _krec2["fire"]["notes"][-1]["note"] == "came from the coast, still"   # the new note beside the old
+assert [d["of"] for d in fireside.deep_questions(fireside.history({"fire": _krec2["fire"]}), set(), set(), _dt.date(2026, 12, 20))] == ["home.fire"]   # each called back once
+_all = {q: "20261201" for q in _FQ}
+_old = fireside.fresh_questions({"asked": _all, "notes": [{"q": "road.from", "r": 2, "day": "20261201"}], "told": []}, set(), set(), __import__("random").Random(1))
+assert [(o["id"], o["kind"]) for o in _old] == [("road.from", "again")]                              # D: asked everything, the old ones come back
+assert "Over the hills." in fireside._option_text(dict(_old[0], key="a", replies=fireside.replies_for(_old[0], __import__("random").Random(1))))
+# a second question: a regular, a callback or follow-up, after a while and a few things done, his choice
+_hr = fireside.Hearth(speak=_fsay, check=lambda t: True, clock=lambda: _fc[0], rng=__import__("random").Random(4))
+assert _hr.invite("v6", "cccccccccccc", "", {**_awake, "weather": {}}, {}, _ctx)[0]
+_fwait(_hr, "v6", "coming"); _fc[0] += fireside.WALK_IN + 1; _fwait(_hr, "v6", "sitting")
+def _fpass(secs, sid="v6"):   # (time going by, the sitter's page still there)
+    for _ in range(int(secs // 20) + 1):
+        _fc[0] += min(20, secs); _hr.seen(sid); _hr.view(sid)
+_fpass(fireside.FIRST_ASK + 30); _fc[0] += 2; _v = _hr.view("v6")["sit"]
+assert _v["replies"] and _hr.pick("v6", "smile") and _hr.view("v6")["sit"]["lines"][-1]["text"] == fireside.PICK_WORDS["smile"]   # asked with nothing done, after a while
+for _i in range(fireside.SECOND_GAP):
+    _fpass(30); _v = _hr.view("v6")["sit"]; assert not _v.get("replies"); assert _hr.pick("v6", _v["picks"][0][0])
+_fpass(fireside.SECOND_ASK); _fc[0] += 2; _v = _hr.view("v6")["sit"]
+assert _v.get("replies") and _hr.s["question"]["opt"]["kind"] == "follow" and _hr.s["question"]["opt"] is not _hr.s["said"]["ask"]["opt"]
 for _chk in (lambda t: False, lambda t: None):                                                       # the check says no, or can't run: no sitting
     _h2 = fireside.Hearth(speak=_fsay, check=_chk, clock=lambda: _fc[0])
     assert _h2.invite("v3", "", "", _awake, {})[0] and _fwait(_h2, "v3", "declined")["lines"] == []
-_h3 = fireside.Hearth(speak=lambda *a: _json.dumps({"sit": True, "open": "Come in.", "answers": {}}), check=lambda t: True, clock=lambda: _fc[0])
-assert _h3.invite("v4", "", "", _awake, {})[0] and _fwait(_h3, "v4", "declined")                    # a yes with no answers: no half a sitting
+_h3 = fireside.Hearth(speak=lambda *a: _json.dumps({"sit": True, "open": "Come in.", "things": {}}), check=lambda t: True, clock=lambda: _fc[0])
+assert _h3.invite("v4", "", "", _awake, {})[0] and _fwait(_h3, "v4", "declined")                    # a yes with nothing ready: no half a sitting
 _h4 = fireside.Hearth(speak=lambda *a: _json.dumps({"sit": False, "open": "Not tonight."}), check=lambda t: True, clock=lambda: _fc[0])
 assert _h4.invite("v5", "", "", _awake, {})[0] and [l["text"] for l in _fwait(_h4, "v5", "declined")["lines"]] == ["Not tonight."]
+_pl2 = fireside.plan_sitting(_awake, {}, set(), 0, __import__("random").Random(3))
+assert fireside.read_reply(_json.dumps({"sit": True, "open": "Hi.", "things": {t: "Mm." for t in _pl2["things"]},
+                                        "ask": {"pick": _pl2["q1"][0]["key"], "1": "a", "2": "b", "3": "c"}}), _pl2)[1]["ask"] is None   # half a question: none
 assert fireside.clean("*pokes the fire* Sit down — please.") == "Sit down, please." and fireside.clean("(quiet)") == ""
-for _bad in ("day.day:bye:-", "nope:bye:-", "day:gone:-", "day:bye:R2D2", "day:bye:a", "-:bye:" + "x" * 17):
+for _bad in ("stick.stick:bye:-:-", "nope:bye:-:-", "stick:gone:-:-", "stick:bye:R2D2:-", "stick:bye:a:-", "-:bye:" + "x" * 17 + ":-",
+             "stick:bye:-", "-:bye:-:road.from-9", "-:bye:-:nope.no-1", "-:bye:-:road.from-1+road.from-2", "-:bye:-:cb-road.from-8-1",
+             "-:bye:-:cb-road.why-1-1", "-:bye:-:road.from-1+home.fire-1+tastes.boots-1", "a.b.c.d.e.f.g.h:bye:-:-"):
     assert fireside.parse_item(_bad) is None, _bad
-assert fireside.parse_item("day.quiet.fire:left:Wren") == {"asked": ["day", "quiet", "fire"], "ending": "left", "name": "Wren"}
-assert visitors.valid("sit", "day.quiet:bye:-") and not visitors.valid("sit", "day:bye:<b>")
-assert visitors.parse_title("Visit · sit · @aaaaaaaaaaaa · day:bye:-") == ("sit", "day:bye:-", "aaaaaaaaaaaa")
-assert known.deed({"kind": "sit", "item": "day:bye:-"}) == "sat with you by the fire"
-assert known.name_in({"kind": "sit", "item": "day:bye:Wren"}, fire=fireside) == "Wren"
+assert fireside.parse_item("stick.quiet.fish:left:Wren:-") == {"asked": ["stick", "quiet", "fish"], "ending": "left", "name": "Wren", "answers": []}
+assert visitors.valid("sit", "hands.quiet:bye:-:road.from-0") and not visitors.valid("sit", "hands:bye:<b>:-")
+assert visitors.parse_title("Visit · sit · @aaaaaaaaaaaa · hands:bye:-:-") == ("sit", "hands:bye:-:-", "aaaaaaaaaaaa")
+_longest = "firework.moonshape.candles.newthing.sitters.lantern.quiet:long:" + "W" * 16 + ":cb-company.followed-1-6+follow2.stoneanswer-6"
+assert fireside.parse_item(_longest) and len("Visit · sit · @aaaaaaaaaaaa · " + _longest) <= 160, len(_longest)   # (the longest a title can get)
+assert known.deed({"kind": "sit", "item": "hands:bye:-:-"}) == "sat with you by the fire"
+assert known.name_in({"kind": "sit", "item": "hands:bye:Wren:-"}, fire=fireside) == "Wren"
 assert "private" not in fireside.known_line({"days": ["a", "b"], "did": {"knocked": 2}, "note": "private", "call": "private"})
 assert fireside.known_line({"days": ["a"], "did": {}}) == ""                                          # (once isn't someone he knows)
-assert "Wren sat with you by the fire and asked" in fireside.news_line([fireside.parse_item("day:bye:Wren")])
-assert set(fireside.choose_picks(_awake)) <= set(fireside.PICKS) and len(set(fireside.choose_picks(_awake))) == 3
+_cjs = (Path(__file__).resolve().parent.parent / "docs/creatures.js").read_text(encoding="utf-8")
+_does = _cjs[_cjs.index("const DOES = {"):_cjs.index("};", _cjs.index("const DOES = {"))]
+assert all(__import__("re").search(r"\b%s: \[" % t, _does) for t in list(fireside.THINGS) + ["quiet", "smile"])   # every pick has a gesture on the page
+_nl = fireside.news_line([fireside.parse_item("stick.quiet:bye:Wren:road.from-1+cb-home.fire-5-0")])
+assert "Wren sat with you by the fire (they handed you a stick for the fire)" in _nl and '"Where did you walk in from?" and they said "From the coast."' in _nl and "they just smiled" in _nl, _nl
 print("  fireside: ok")
 # outside the walls (outdoors.py): the log pile, felling, the catch book, the risk, who meets him out there
 import outdoors  # noqa: E402

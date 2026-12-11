@@ -54,8 +54,10 @@ def fake_urlopen(request, timeout=0):
         sent.append(request.data.decode("utf-8", "replace"))
     if "groq.com" in url and "asks to sit by your fire" in (sent[-1] if sent else ""):   # his one call by the fire
         import re as _r
-        ids = _r.findall(r'\\n\[([a-z]+)\] ', sent[-1])
-        said = {"sit": True, "open": "Come in, sit.", "answers": {p: f"About {p}, then." for p in ids}, "quiet": "", "bye": "Mind the step."}
+        ids = [i for i in _r.findall(r'\\n\[([a-z]+)\] ', sent[-1]) if len(i) > 1]
+        ask = {"pick": "a", "say": "", **{str(i): f"Glad you said {i}." for i in range(1, 5)}, "smile": "A smile, then."}
+        said = {"sit": True, "open": "Come in, sit.", "things": {p: f"About {p}, then." for p in ids}, "ask": ask,
+                "quiet": "", "bye": "Mind the step."}
         return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps(said)}, "finish_reason": "stop"}],
                                   "usage": {"total_tokens": 10}}).encode())
     if "groq.com" in url:
@@ -192,7 +194,7 @@ def _until(test, what):
         assert not at.exception, at.exception
         if test():
             return
-    raise AssertionError(f"never {what}: " + " | ".join(m.value for m in at.info + at.success))
+    raise AssertionError(f"never {what}: " + " | ".join(m.value for m in list(at.info) + list(at.success)))
 
 
 _until(lambda: any(b.key and b.key.startswith("fire_") and b.key not in ("fire_ask", "fire_quiet", "fire_bye") and not b.disabled
@@ -202,11 +204,19 @@ _pick.click()
 at.run()
 _until(lambda: any(f"About {_pick.key[5:]}, then." in m.value for m in at.markdown), "answered")
 assert all("&lt;" not in m.value for m in at.markdown if "About" in m.value)
+_until(lambda: any(b.key == "fire_r1" and not b.disabled for b in at.button), "asked the visitor something")   # he asks them back
+assert any(b.key == "fire_smile" for b in at.button) and not any(b.key == _pick.key for b in at.button)
+next(b for b in at.button if b.key == "fire_r1").click()
+at.run()
+_until(lambda: any("Glad you said 1." in m.value for m in at.markdown), "reacted to the answer")
 next(b for b in at.button if b.key == "fire_bye").click()
 at.run()
 _until(lambda: any('"kind": "sit"' in b for b in sent), "sent the sitting")
 _sit = [b for b in sent if '"kind": "sit"' in b][-1]
-assert f'"item": "{_pick.key[5:]}:bye:Wren"' in _sit and _re.search(r'"who": "[0-9a-f]{12}"', _sit), _sit
+_item = _re.search(r'"item": "([^"]+)"', _sit).group(1)
+_parsed = _fs.parse_item(_item)
+assert _parsed and _parsed["asked"] == [_pick.key[5:]] and _parsed["name"] == "Wren" and len(_parsed["answers"]) == 1 and _parsed["answers"][0]["r"] > 0, _item
+assert _re.search(r'"who": "[0-9a-f]{12}"', _sit), _sit
 assert at.session_state["visitor_secret"] not in " ".join(sent)
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")

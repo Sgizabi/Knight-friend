@@ -2040,7 +2040,8 @@ class Knight:
         helps = [e for e in found if e["kind"] == "help" and visits.parse_help(e.get("item"))]
         known.update(WORLD, events + helps,
                      lambda e: known.deed(e, visits.GIFTS, visits.games),
-                     lambda e: known.name_in(e, visits.games, visits.parse_help, visits.fireside))
+                     lambda e: known.name_in(e, visits.games, visits.parse_help, visits.fireside),
+                     fire=visits.fireside)
         self.known_now = known.for_thoughts(WORLD, now())
 
         # questions wait a little while for an answer; it sees at most three at a time

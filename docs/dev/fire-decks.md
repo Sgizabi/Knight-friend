@@ -1,8 +1,8 @@
-# The fire, round 2: the decks (DRAFT for the keeper's review)
+# The fire, round 2: the decks (approved; BUILT 2026-12-11)
 
 The approved plan is in the visitors' book §11. These are the hand-written words for it: **his questions**
 for the visitor (each with the fixed replies they can pick), **things you do**, and **what's in the room now**.
-Nothing here is built yet. The words live in `brain/fire_deck.json`; this page is made from it.
+Built 2026-12-11 (visitors' book §12). The words live in `brain/fire_deck.json`; this page is made from it.
 
 ## How a sitting would go (still one AI call)
 
@@ -953,7 +953,7 @@ Built from the live world each sitting; only the ones that are true right now ar
 | Ask about the fox that went by | the fox went by today | asked about the fox |
 | Look at the {phase} moon | moon up | looked at the {phase} moon with him |
 | Look up at the hole in the roof | any time | looked at the hole in his roof |
-| Look at the {thing} by the hearth | he made something today | looked at his {thing} |
+| Look at the {thing} he made today | he made something today | looked at his {thing} |
 | Ask about the candles at the gate | candles at the gate today | asked about the candles at the gate |
 | Ask about what was left at the gate today | a gift was left today | asked about a gift at the gate |
 | Ask who won at the game stone today | a game at the stone today | asked about the game stone |

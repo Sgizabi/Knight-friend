@@ -547,6 +547,8 @@ def fire_section():
             if l["who"] == "rooken":
                 st.markdown(f"<div class='entry'><div class='when'>{escape(knight.split()[0])}</div>{escape(l['text'])}</div>",
                             unsafe_allow_html=True)
+            elif l.get("kind") == "do":     # (something they do, not words: the deck's button, as it happened)
+                st.markdown(f"<p class='muted'><i>↳ {escape(l['text'])}</i></p>", unsafe_allow_html=True)
             else:
                 st.markdown(f"<p class='muted'><i>{escape(sitting.get('name') or ('You' if me == 'sitter' else 'The visitor'))}: "
                             f"{escape(l['text'])}</i></p>", unsafe_allow_html=True)
@@ -564,14 +566,21 @@ def fire_section():
             say_lines(sitting["lines"])
             if status == "sitting":
                 ready = sitting.get("can_pick")
+                replies = sitting.get("replies") or []
+                if replies:                                   # he has asked you something: answer, or just smile
+                    st.caption("He's asked you something. Answer with one of these, or just smile.")
+                    for pid, words in replies:                # (clicks run before the section is drawn again: on_click)
+                        st.button(words, key=f"fire_{pid}", disabled=not ready, use_container_width=True,
+                                  on_click=seat.pick, args=(sid, pid))
                 picks = sitting.get("picks") or []
-                cols = st.columns(max(1, len(picks)))
-                for col, (pid, words) in zip(cols, picks):   # (clicks run before the section is drawn again: on_click)
-                    col.button(words, key=f"fire_{pid}", disabled=not ready, use_container_width=True,
-                               on_click=seat.pick, args=(sid, pid))
+                if picks:
+                    cols = st.columns(len(picks))
+                    for col, (pid, words) in zip(cols, picks):
+                        col.button(words, key=f"fire_{pid}", disabled=not ready, use_container_width=True,
+                                   on_click=seat.pick, args=(sid, pid))
                 q, b = st.columns(2)
                 q.button("Sit quietly a while", key="fire_quiet", use_container_width=True,
-                         disabled=not ready or sitting.get("quiet_done"), on_click=seat.pick, args=(sid, fireside.QUIET))
+                         disabled=not ready or bool(replies) or sitting.get("quiet_done"), on_click=seat.pick, args=(sid, fireside.QUIET))
                 b.button("Say goodnight" if fireside.dark() else "Say goodbye", key="fire_bye", use_container_width=True,
                          on_click=seat.pick, args=(sid, fireside.BYE))
                 if not ready:
@@ -615,13 +624,27 @@ def fire_section():
 
 
 def fire_context(fingerprint):
-    """What he knows going in: his diary today (the last two entries), and plain facts about a visitor he
-    has seen before (never his own private note on them)."""
+    """What he knows going in: his diary today (the last two entries); plain facts about a visitor he has
+    seen before, his own name for them and what they told him at his fire (never his private note on them);
+    and what's happened today that the room-now picks can touch on (the being that came, today's visits)."""
     today = fireside.keeper_date()
     recent = [e.get("text", "")[:300] for e in diary[-2:]
               if e.get("time") and fireside.keeper_date(dt.datetime.fromisoformat(e["time"])) == today]
-    rec = (read_json("world/known.json", {}).get("people") or {}).get(fingerprint) if fingerprint else None
-    return {"recent": recent, "known": fireside.known_line(rec)}
+    rec = ((read_json("world/known.json", {}).get("people") or {}).get(fingerprint) if fingerprint else None) or {}
+    being = ""
+    last = (read_text("world/encounters.jsonl") or "").strip().splitlines()[-1:]
+    try:
+        met = json.loads(last[0]) if last else {}
+        if met.get("time") and fireside.keeper_date(dt.datetime.fromisoformat(met["time"])) == today:
+            being = ((read_json("world/bestiary.json", {}).get("kinds") or {}).get(met.get("kind")) or {}).get("name") or ""
+    except (ValueError, TypeError, AttributeError):
+        being = ""
+    start = keeper_day_start().isoformat()
+    visits = [v for v in todays_visits() or [] if v["time"] >= start]
+    count = lambda kind: sum(1 for v in visits if v["kind"] == kind)
+    return {"recent": recent, "known": fireside.known_line(rec), "call": rec.get("call") or "",
+            "days": len(rec.get("days") or []), "fire": rec.get("fire") or {}, "being": being,
+            "candles": count("candle"), "gifts": count("gift"), "games": count("game")}
 
 
 # ------------------------------------------------------------------ visit

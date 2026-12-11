@@ -113,6 +113,9 @@ or his own pace today if higher) under his own cap, which counts tests, so a tes
 bed early. His day is UTC: it starts again at 7 PM US Eastern, so a test refused late in the day
 usually only waits until then. Once it passes, the test's calls stop when they reach the plan. A program the
 test starts (the local app in `docs/dev/games_local.py`) inherits the plan. `--fake` needs no check.
+Ready-made tests that already do this: `brain/voicetest.py` (beings' voices) and `brain/firetest.py`
+(six sittings by the fire, round 2: `py -X utf8 brain/firetest.py`, ~18k on his model + ~6k check; writes
+docs/dev/fireside-round2-test.md).
 
 Then record what it spent, so Rooken's daily cap counts it too. Add one line at the end of the
 test script:

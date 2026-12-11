@@ -511,3 +511,69 @@ leave him ~6k of his 160k for the rest of the day. **Keeper 2026-12-11: YES, kee
 
 **Order:** fresh chat: test budget check -> write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
 (keeper 2026-12-11: sessions 1 + 2 are released TOGETHER WITH this round, not before).
+
+## 12. The fire, round 2: BUILT (2026-12-11), not released
+
+Committed locally with sessions 1 and 2 (the switches `fireside.OPEN` / `FIRE_OPEN` still off). **The real-model test
+gates the release** (keeper 2026-12-11: build first, test after the budget reset at 7 PM US Eastern):
+`py -X utf8 brain/firetest.py` (six sittings, ~18k on his model + ~6k check, through `llm.test_room`; it refused
+today, 306 over). Then the keeper reads docs/dev/fireside-round2-test.md.
+
+**How it works now (brain/fireside.py; the words are brain/fire_deck.json, unchanged but one button):**
+- At the gate the code fixes the sitting's **plan** before his one call: a pool of 6 things (3 on offer at a time, a used
+  one replaced; at most 3 "room now", one of them among the first three), only those whose conditions the live world
+  meets (`world_now`: night/morning/season, the sky, the real moon's phase, the cat/fox from the animals schedule, where he
+  went, a fish today, the last thing he made, a project in progress, the wood pile, rest, the being that came today
+  from encounters.jsonl named as in his bestiary, today's candles/gifts/games from the Visit runs, someone sat today).
+- **His questions:** 3 offered (call A); for a regular (came on 3+ days) the first is a waiting follow-up, else a callback.
+  Fresh ones he hasn't asked this visitor, kinds varied; once every one has been asked, the old ones come back with the
+  past reply in view (call D; he words those, and callbacks, himself). Each shows 4 of its replies at random + "Just smile".
+  The **second question** (call C): only offered for a regular, only follow-ups/callbacks, never the first one again; asked
+  only if he chose one, after their answer to the first, 2 more things done and 150 s sat down.
+- He asks the first after their first thing (or 45 s of nothing). While his question waits, the only picks are the
+  replies (or goodbye). Never the same question twice: being known's record, plus the seat's own memory for today (his
+  wake hasn't read today's sittings yet).
+- **What he's told:** his name for them (`call`), their last 6 answers at the fire (dated), and what they did and asked
+  about the last 2 times (**"remembers what he told them"**, built from the ids: "asked you for a story", "asked about
+  the fish you caught". Not his exact words: those would have to ride in the public visit title as free text; the
+  trade-off is he remembers the topics, not what he said). Never his private note.
+- **His one call** returns: sit, open, a line for each of the 6 things, `ask` (pick + reactions to 1-4 + smile), `ask2`,
+  quiet, bye. A question with any piece missing is dropped (no half question); a yes with fewer than 3 things ready is no
+  sitting. All of it goes through the public check together (fails closed).
+- **The record** (visit kind `sit`): `<did>:<ending>:<name>:<answers>`, e.g. `stick.hands:bye:Wren:road.from-1+cb-home.fire-5-2`
+  (ids only; 0 = smiled; at most 7 things, 2 answers; the longest possible title is 155 characters). GitHub documents no
+  limit on run titles; the reader is strict, so a title ever cut short is dropped, never misread. **Check the first live
+  sitting's run title in full.**
+- **Being known** (`known.fire_update`, on his wake): `fire.asked` (question -> day), `fire.notes` (their answers as the
+  deck's notes, 40 kept; a callback's new note goes beside the old, which is marked as brought back), `fire.told` (the
+  last 5 sittings' things). His wake thoughts on a regular now include "By your fire they told you: ...". His news says
+  what they did and how they answered ("you asked them "Where did you walk in from?" and they said "From the coast."").
+- **On the page:** each thing they do is a gesture (`DOES` in docs/creatures.js; selftest checks every pick has one),
+  with a stick, bread, pebble or blue glass as props; no words over them for things done (hum shows ♪ ♫), a reply shows
+  as their line, a smile as 🙂. The Visit tab shows things done as "↳ Hand him a stick for the fire".
+
+**Measured (settled, by stepping the scene):** holding out a hand: 0.52 m out at 0.84 m; the toast stick's tip 0.26 m
+from the fire's centre at 0.84 m (over the flames); warming hands both 0.54 m out at 0.74 m; the lantern lifted to
+1.04 m; looking up 42° above level, resting eyes 43° below; feet slide 0.2 m toward the fire; to the stair 50° round;
+the ash stick's tip 1 cm above the hearth slab's lip, 0.71-0.72 m from the centre (outside the ring of stones at
+0.53-0.67) through the whole scratching. No console errors. Known small mismatch: "Knock on a wall stone" reaches
+back-and-right into the air (no wall that close behind the log).
+
+**Budget (estimate until the real test):** one sitting ~1.45k tokens in (persona + prompt, worst case: a regular with
+notes, 6 things, two questions) + ~0.4k out + his low thinking = ~2.0-2.5k on his model, + ~0.6k for the check on the
+checker's allowance. A full day of 14 sittings: ~32k of the 40k his talk with visitors has (shared with the game stone),
+~9k of the checker's 45k. On such a day the game stone could run short late; both fail closed (no answer from the hall,
+nothing half-said). Round 1 was ~1k a sitting.
+
+**Changed in the decks:** "Look at the {thing} by the hearth" -> "Look at the {thing} he made today" (what he makes goes
+on walls and floors, not always by the hearth).
+
+**Tests:** selftest (deck rules: 6-8 replies, follow-ups point at real replies, ≥60 for anyone and ≥4 per kind, no question
+card, every condition one the world can say; the whole sitting flow; follow-ups first for regulars; depth only at 3+ days;
+callbacks 2+ days old, once each, never over a waiting follow-up; call D; the second question's rules; never the same
+question twice the same day; half answers dropped; the record's strict reader incl. the longest title; being known's
+notes; every pick has a gesture). apptest: a whole sitting on the home page (a pick, his answer, he asks back, a reply,
+his reaction, goodbye, the record parses, the fingerprint and never the secret).
+
+**Release (after the test and the keeper's look):** set `fireside.OPEN = True` and `FIRE_OPEN = true` together, rebase onto
+his wake commits, push (sessions 1 + 2 + round 2 go out together).

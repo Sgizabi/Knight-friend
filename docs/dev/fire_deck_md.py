@@ -21,11 +21,11 @@ KINDS = {"road": "The road here", "home": "Home", "hands": "Hands and making", "
          "follow2": "Second-level follow-ups (only after a follow-up reply)",
          "give": "Give or show", "warm": "Warm up, settle", "look": "Look and listen", "ask": "Ask him"}
 
-INTRO = """# The fire, round 2: the decks (DRAFT for the keeper's review)
+INTRO = """# The fire, round 2: the decks (approved; BUILT 2026-12-11)
 
 The approved plan is in the visitors' book §11. These are the hand-written words for it: **his questions**
 for the visitor (each with the fixed replies they can pick), **things you do**, and **what's in the room now**.
-Nothing here is built yet. The words live in `brain/fire_deck.json`; this page is made from it.
+Built 2026-12-11 (visitors' book §12). The words live in `brain/fire_deck.json`; this page is made from it.
 
 ## How a sitting would go (still one AI call)
 

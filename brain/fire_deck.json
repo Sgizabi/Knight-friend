@@ -1,5 +1,5 @@
 {
- "_note": "The fire, round 2 (docs/dev/visitors-book.md §11): DRAFT for the keeper's review, not used by code yet. Edit here; docs/dev/fire_deck_md.py writes the review page docs/dev/fire-decks.md.",
+ "_note": "The fire, round 2 (docs/dev/visitors-book.md §11): approved by the keeper 2026-12-11, used by brain/fireside.py (round 2 BUILT 2026-12-11). Edit here; docs/dev/fire_deck_md.py writes the review page docs/dev/fire-decks.md.",
  "his_questions": [
   {
    "id": "road.from",
@@ -3949,7 +3949,7 @@
    "when": [
     "made_today"
    ],
-   "button": "Look at the {thing} by the hearth",
+   "button": "Look at the {thing} he made today",
    "known": "looked at his {thing}"
   },
   {
