@@ -42,17 +42,14 @@ Nothing here is built yet. The words live in `brain/fire_deck.json`; this page i
 after their reply; every question has 6-8 replies, of which 4 are shown, picked at random; no question
 matches a question card; the conditions (night, rain, the cat being in...) are read from the live world.
 
-## Four small calls for you
+## The keeper's calls (2026-12-11)
 
-- **A. Who picks the question?** My proposal: the code offers him 3 he hasn't asked this visitor
-  (an unlocked follow-up always among them) and he chooses one, or none. That keeps it his choice, and
-  costs ~100 tokens. The alternative: the code picks one, and he just asks it.
-- **B. "Just smile" always there:** a 5th reply under the 4, so nobody has to answer. Nothing is remembered
-  and he reacts to the quiet. My proposal: yes.
-- **C. One question per sitting.** A second one would mean another ~300 tokens a sitting. My proposal: one.
-- **D. When a regular has had every question** (~64 at the most, so after a month or more of daily
-  sittings): no question, or the old ones come back with a past reply in view ("You said you came from
-  the coast. Still true?"). My proposal: the old ones come back.
+- **A. He picks the question: YES.** The code offers him 3 he hasn't asked this visitor (an unlocked
+  follow-up always among them); he chooses one, or none.
+- **B. "Just smile" always there: YES.** A 5th reply under the 4; nothing is remembered; he reacts to the quiet.
+- **C. How many questions a sitting: OPEN** (being weighed: one, or up to two at his choice in longer sittings).
+- **D. When a regular has had every question: YES, the old ones come back** with their past reply in view
+  ("You said you came from the coast. Still true?").
 
 """
 
