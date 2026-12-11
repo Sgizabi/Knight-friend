@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-11T15:00:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-11T15:00:36+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The gale keeps the fire hungry. I have a few shards left and could make another lamp base while the wind rattles the roof."
   },
   "needs": {
-    "rest": 93.6,
-    "warmth": 66.3,
+    "rest": 93.9,
+    "warmth": 67.4,
     "inspiration": 92.4,
-    "spirit": 68.7
+    "spirit": 68.3
   },
   "needs_prev": {
     "rest": 93.6,
@@ -110,7 +110,7 @@
     "inspiration": 92.4,
     "spirit": 68.7
   },
-  "needs_at": "2026-12-11T15:00:33+00:00",
+  "needs_at": "2026-12-11T15:00:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2353,5 +2353,5 @@
       }
     }
   },
-  "exported": "2026-12-11T15:00:33+00:00"
+  "exported": "2026-12-11T15:00:36+00:00"
 }
