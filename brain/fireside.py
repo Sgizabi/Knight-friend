@@ -555,10 +555,39 @@ def public_lines(said):
     return [t for t in out if t]
 
 
-def look_of(who, sid):
+# How a visitor chooses to look by the fire (the Visit tab, before they ask; kept only in their own cookie, never in the
+# visit's record or on GitHub). Not asked as man or woman: hair, build, cloak colour, each may be left to chance. The
+# page (docs/creatures.js GUEST_HAIR / GUEST_CLOAKS / guestChoice) has the same lists in the same order.
+LOOK_HAIR = ("long", "tied back", "short", "shaved")
+LOOK_BUILD = ("slighter", "taller")
+LOOK_CLOAK = ("moss green", "slate grey", "deep blue", "ochre", "plum", "charcoal", "brown", "teal")
+CHANCE = "left to chance"
+
+
+def look_choice(raw):
+    """A choice as (hair, build, cloak), each 0 = left to chance or 1.. = that option, from anything (a cookie, a
+    tuple): only the listed options pass; anything else is chance. '' when nothing was chosen."""
+    if isinstance(raw, str):
+        raw = raw.split(".") if re.fullmatch(r"[0-9]\.[0-9]\.[0-9]", raw) else ()
+    try:
+        vals = [int(v) for v in raw][:3] if raw and len(raw) == 3 else [0, 0, 0]
+    except (TypeError, ValueError):
+        vals = [0, 0, 0]
+    return tuple(v if 0 <= v <= len(opts) else 0 for v, opts in zip(vals, (LOOK_HAIR, LOOK_BUILD, LOOK_CLOAK)))
+
+
+def look_cookie(choice):
+    """The choice as its cookie value ('h.b.c')."""
+    return ".".join(str(v) for v in look_choice(choice))
+
+
+def look_of(who, sid, choice=None):
     """A number the page builds the guest from (face, cloak): the same visitor always looks the same.
-    Never the fingerprint itself (every watcher's page gets it)."""
-    return int(hashlib.sha256(f"fire-look:{who or sid}".encode()).hexdigest()[:8], 16) % 1000000
+    Never the fingerprint itself (every watcher's page gets it). What they chose (look_choice) rides above
+    the random part: look = random (< 1e6) + 1e6 * ((hair * 3 + build) * 9 + cloak); nothing chosen = random alone."""
+    hair, build, cloak = look_choice(choice)
+    base = int(hashlib.sha256(f"fire-look:{who or sid}".encode()).hexdigest()[:8], 16) % 1000000
+    return base + 1000000 * ((hair * 3 + build) * 9 + cloak)
 
 
 class Hearth:
@@ -609,8 +638,8 @@ class Hearth:
             return self.s is not None
 
     # ---------------------------------------------------------------- asking
-    def invite(self, sid, who, name, state, identity, context=None, game_busy=False):
-        """A visitor asks to sit with him. Returns (ok, message for the visitor)."""
+    def invite(self, sid, who, name, state, identity, context=None, game_busy=False, look=None):
+        """A visitor asks to sit with him (look: how they chose to look, look_choice). Returns (ok, message for the visitor)."""
         name = name if name and NAME.fullmatch(name) else ""
         no = world_says_no(state, game_busy)
         with self.lock:
@@ -628,7 +657,7 @@ class Hearth:
             now = self.clock()
             plan = plan_sitting(state, context, self.today.get(who or sid, set()), self.sat, self.rng)
             self.s = {"id": uuid.uuid4().hex[:10], "sid": sid, "who": who, "name": name, "status": "asking",
-                      "look": look_of(who, sid), "since": now, "seen": now, "lines": [], "asked": [], "plan": plan,
+                      "look": look_of(who, sid, look), "since": now, "seen": now, "lines": [], "asked": [], "plan": plan,
                       "shown": [], "queue": [], "said": {}, "ready_at": 0, "ending": "", "recorded": False,
                       "question": None, "answers": [], "asked_q": 0, "since_answer": 0}
             sitting_id, today = self.s["id"], self.sat

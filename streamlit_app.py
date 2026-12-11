@@ -597,6 +597,7 @@ def fire_section():
     st.markdown(f"Ask at the gate to come in and sit with {escape(knight)} by his fire a while. Whether he lets you "
                 "in is up to him. You won't type anything: you choose what to say from a few things. Everyone here "
                 "sees the two of you by the fire in the keep above.")
+    look_section(state)
     c1, c2 = st.columns([3, 2])
     c1.text_input("A name he may call you (optional)", key="fire_name", max_chars=16, placeholder="letters only",
                         help=f"{knight} may say it, and hear of your visit later.")
@@ -614,13 +615,51 @@ def fire_section():
         fingerprint = visitor_who(state)
         table = stone.view(sid)["table"]
         ok, state.fire_note = seat.invite(sid, fingerprint, name, now_state, identity, fire_context(fingerprint),
-                                          game_busy=bool(table and table["status"] in ("asking", "playing")))
+                                          game_busy=bool(table and table["status"] in ("asking", "playing")),
+                                          look=chosen_look(state))
         state.fire_keep_cookie = ok
     c2.button("🔥 Ask to sit by his fire", key="fire_ask", use_container_width=True, on_click=ask)
     if state.pop("fire_keep_cookie", False):
         remember_visitor(state)
     if state.get("fire_note"):
         st.caption(state.fire_note)
+
+
+# How a visitor looks by the fire (fireside.LOOK_*): chosen here before they ask (the seat takes it at the gate, so
+# never swapped mid-sitting), in plain words with no picture. Kept only in their own cookie on this page, beside
+# their secret: never in the visit's record, its run title or anywhere on GitHub. Left to chance, the fingerprint
+# picks, as before.
+LOOK_COOKIE = "keep_look"
+LOOK_PARTS = (("fire_hair", "Hair", fireside.LOOK_HAIR), ("fire_build", "Build", fireside.LOOK_BUILD),
+              ("fire_cloak", "Cloak", fireside.LOOK_CLOAK))
+
+
+def chosen_look(state):
+    """This visitor's choice as fireside.look_choice gives it: what they set on this page (fire_look, which outlives
+    the boxes while they sit), else what their cookie remembered when the page opened."""
+    if "fire_look" in state:
+        return state.fire_look
+    return fireside.look_choice(str((st.context.cookies or {}).get(LOOK_COOKIE, "")))
+
+
+def look_section(state):
+    if "fire_hair" not in state:                     # (the boxes start at what they chose before)
+        for (key, _, opts), v in zip(LOOK_PARTS, chosen_look(state)):
+            state[key] = opts[v - 1] if v else fireside.CHANCE
+
+    def changed():
+        state.fire_look = fireside.look_choice([(opts.index(state[key]) + 1) if state.get(key) in opts else 0
+                                                for key, _, opts in LOOK_PARTS])
+        state.fire_look_changed = True
+    with st.expander("How you look by the fire"):
+        st.caption("If he lets you in, this is how you'll look walking in and sitting across the hearth from him. "
+                   "Anything left to chance stays as it would have been.")
+        for col, (key, label, opts) in zip(st.columns(3), LOOK_PARTS):
+            col.selectbox(label, (fireside.CHANCE,) + opts, key=key, on_change=changed)
+    if state.pop("fire_look_changed", False):          # (kept for next time: their own cookie, a year)
+        st.iframe("<script>try{window.parent.document.cookie="
+                  f"'{LOOK_COOKIE}={fireside.look_cookie(chosen_look(state))}; max-age=31536000; path=/; SameSite=Lax; Secure'"
+                  "}catch(e){}</script>", height=1)
 
 
 def fire_context(fingerprint):

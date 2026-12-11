@@ -181,6 +181,15 @@ assert not at.exception, at.exception
 _fs = sys.modules["fireside"]
 _fs.WALK_IN, _fs.THINK, _fs.LEAVE = .3, .1, .3
 _fs.Hearth._read_time = staticmethod(lambda text: 0)
+_looks = []
+_look_of = _fs.look_of
+_fs.look_of = lambda who, sid, choice=None: _looks.append(choice) or _look_of(who, sid, choice)
+assert at.selectbox(key="fire_hair").value == _fs.CHANCE                 # (nothing chosen before: all left to chance)
+at.selectbox(key="fire_hair").select("shaved")
+at.selectbox(key="fire_cloak").select("plum")
+at.run()
+assert not at.exception, at.exception
+assert at.session_state["fire_look"] == (4, 0, 5)
 at.text_input(key="fire_name").input("Wren")
 next(b for b in at.button if b.key == "fire_ask").click()
 at.run()
@@ -218,5 +227,8 @@ _parsed = _fs.parse_item(_item)
 assert _parsed and _parsed["asked"] == [_pick.key[5:]] and _parsed["name"] == "Wren" and len(_parsed["answers"]) == 1 and _parsed["answers"][0]["r"] > 0, _item
 assert _re.search(r'"who": "[0-9a-f]{12}"', _sit), _sit
 assert at.session_state["visitor_secret"] not in " ".join(sent)
+assert _looks == [(4, 0, 5)], _looks                                      # how they chose to look reached the seat at the gate,
+assert all(w not in _sit for w in ("shaved", "plum", "4.0.5", "look"))    # and never the record sent to GitHub
+_fs.look_of = _look_of
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")

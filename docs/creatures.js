@@ -9206,6 +9206,8 @@ function roadFolk(parent, o = {}) {
     cap.position.set(0, .115, -.012); cap.rotation.x = -.42; cap.scale.set(.9, 1, 1); cap.castShadow = true; head.add(cap);
   } else P(head, new T.TorusGeometry(.085, .018, 5, 12, Math.PI * 1.3), hairM, [0, .09, -.01], { rot: [Math.PI / 2, 0, Math.PI * .85], jitter: .002 });
   if (hairStyle === 'long') { lath(head, [[0, -.02], [.08, 0], [.095, .08], [.09, .18], [.06, .22]], hairM, [0, -.04, -.04], [0, 0, 0], [.95, 1, .55], 10); }
+  if (hairStyle === 'long' && o.longFront)   // (a fall of hair down each side of the face too, so long reads as long from the front: the fire's guest)
+    for (const sx of [-1, 1]) P(head, A.box(.026, .17, .075), hairM, [sx * .098, .075, -.015], { rot: [.1, 0, sx * .07], jitter: .003 });
   if (hairStyle === 'tied') P(head, A.ico(.04, 1), hairM, [0, .1, -.11], { jitter: .002 });
   if (o.beard) {
     const long = o.beard === 'long' ? 2.2 : o.beard === 'full' ? 1.2 : .8;
@@ -9726,22 +9728,26 @@ const MULE_COATS = [['#8c8984', '#d6d0c6'], ['#5e4434', '#c8b496'], ['#cfc4b0', 
 // this only poses them.
 const GUEST_CLOAKS = ['#3e5a3a', '#4a5a6a', '#34465e', '#8a6a2e', '#553a5c', '#3a3a3a', '#5e4a32', '#2e5458'];
 const GUEST_TUNICS = ['#8a7a5a', '#5a4a3a', '#6a5a4a', '#4a5a5a', '#7a6a52', '#5a5a4a'];
+// How a visitor chose to look by the fire (the Visit tab, kept in their own cookie; brain/fireside.py LOOK_* has the same
+// lists in the same order, and folds the choice into the look number: look = (random part < 1e6) + 1e6 * choice code,
+// code = (hair * 3 + build) * 9 + cloak, each 0 = left to chance). Not asked as man or woman: hair, build, cloak.
+const GUEST_HAIR = ['long', 'tied', 'short', 'none'];   // (shaved is 'none', no hair at all: roadFolk's 'bald' keeps a fringe)
+export const guestChoice = look => {
+  const c = Math.floor((look || 0) / 1e6);
+  return { hair: Math.floor(c / 27) % 5, build: Math.floor(c / 9) % 3, cloak: c % 9 };
+};
 export function spawnGuest(o, api) {
   T = api.THREE; A = api; A.mat = api.mat;
-  const r = A.rand(1 + (o.look || 1) % 99991); r(); r();
-  const pick = list => list[Math.floor(r() * list.length)], fem = r() < .5;
-  let cloakC = null;
+  const base = (o.look || 0) % 1e6, ch = guestChoice(o.look);   // (the same random draws in the same order either way, so
+  const r = A.rand(1 + (base || 1) % 99991); r(); r();             // a visitor who chose nothing looks as they always did)
+  const pick = list => list[Math.floor(r() * list.length)], fem = ch.build ? ch.build === 1 : r() < .5;
+  if (ch.build) r();
+  const height = (fem ? 1.58 : 1.66) + r() * .16, tunic = pick(GUEST_TUNICS), hose = [pick(['#3a3028', '#2e2a26', '#4a3a2e'])];
+  const cloak = pick(GUEST_CLOAKS), hair = fem ? pick(['long', 'tied']) : pick(['short', 'short', 'bald']), boot = pick(['#3a281c', '#2a1e16']);
   const root = new T.Group(); A.scene.add(root);
-  const p = roadFolk(root, { seed: 3 + (o.look || 0) % 9973, root, fem, height: (fem ? 1.58 : 1.66) + r() * .16,
-    tunic: pick(GUEST_TUNICS), hose: [pick(['#3a3028', '#2e2a26', '#4a3a2e'])], hem: 'knee', cloak: (cloakC = pick(GUEST_CLOAKS)), cloakLen: .98, hood: false,
-    hairStyle: fem ? pick(['long', 'tied']) : pick(['short', 'short', 'bald']), boot: pick(['#3a281c', '#2a1e16']) });
-  // the hood, up for the whole visit (keeper, 2026-12-11): deep enough that the face sits back in it, mostly in shadow, so a
-  // visitor isn't handed a stranger's face; only the firelight catches the cheek and nose. The cloak's own cloth.
-  const hood = new T.Mesh(A.facet(new T.SphereGeometry(.136, 12, 9, Math.PI / 2 + .62, Math.PI * 2 - 1.24, 0, 2.55), .005, 2), tex(cloakC));
-  hood.position.set(0, .105, .005); hood.scale.set(1.02, 1.04, 1.5); hood.rotation.x = .25;   // (measured: the face 0-11 cm behind its edge, nothing through it)
-  hood.castShadow = true; hood.material.side = T.DoubleSide; hood.userData.keep = true; p.head.add(hood);
-  const tail = new T.Mesh(A.facet(new T.ConeGeometry(.055, .15, 7, 1, true), .004, 2), hood.material);   // its point, drooping at the back: cloth, not a helmet
-  tail.position.set(0, .2, -.14); tail.rotation.x = -1.95; tail.castShadow = true; tail.userData.keep = true; p.head.add(tail);
+  // the hood is down (keeper, 2026-12-11: roadFolk's fold of cloth at the neck, as road folk wear it), the face their own
+  const p = roadFolk(root, { seed: 3 + base % 9973, root, fem, height, tunic, hose, hem: 'knee', cloakLen: .98, boot, longFront: true,
+    cloak: ch.cloak ? GUEST_CLOAKS[ch.cloak - 1] : cloak, hairStyle: ch.hair ? GUEST_HAIR[ch.hair - 1] : hair });
   // the lantern: an iron frame round a warm horn pane, a ring to carry it by
   const iron = A.mat('#3a3430', .55, .45), lamp = new T.Group();
   for (const [y, s] of [[0, 1], [.15, .85]]) { const m = new T.Mesh(new T.CylinderGeometry(.052 * s, .056 * s, .016, 8), iron); m.position.y = y; lamp.add(m); }
@@ -9780,7 +9786,7 @@ export function spawnGuest(o, api) {
   let held = null, heldPitch = 0, heldYaw = 0;
   const _hp = V(), _hq = new T.Quaternion(), _he = new T.Euler();
   const api2 = {
-    root, p, lamp, hood,
+    root, p, lamp, choice: ch,
     // where they are and which way they face (the page works it out)
     place(x, y, z, yaw) { g0.position.set(x, y, z); g0.rotation.y = yaw; },
     walk(ph, amp = 1) { holdLamp(true); skirt.scale.y = 1; skirt.position.y = .02 - HEM / 2; p.walk(ph, amp, .85); p.R.want('sh1', -.1, 0, .12); p.R.want('el1', -.75); },   // (the lantern held out a little)

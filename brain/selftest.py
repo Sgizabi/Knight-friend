@@ -824,6 +824,23 @@ import known  # noqa: E402
 import json as _json  # noqa: E402
 _kh = (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8")
 assert fireside.OPEN == ("const FIRE_OPEN = true;" in _kh)   # (the two switches go together)
+# how a visitor chose to look by the fire: only listed options pass, nothing chosen = the old random look, the choice
+# rides above the random part, and the page's lists match fireside's in the same order
+_cjs = (Path(__file__).resolve().parent.parent / "docs/creatures.js").read_text(encoding="utf-8")
+_m = __import__("re").search(r"const GUEST_CLOAKS = \[([^\]]*)\]", _cjs)
+assert _m and _m.group(1).count("'#") == len(fireside.LOOK_CLOAK) == 8
+assert "const GUEST_HAIR = ['long', 'tied', 'short', 'none'];" in _cjs and fireside.LOOK_HAIR == ("long", "tied back", "short", "shaved")
+assert fireside.LOOK_BUILD == ("slighter", "taller") and "fem = ch.build ? ch.build === 1" in _cjs
+assert "return { hair: Math.floor(c / 27) % 5, build: Math.floor(c / 9) % 3, cloak: c % 9 };" in _cjs
+assert fireside.look_choice("4.0.5") == (4, 0, 5) and fireside.look_choice([1, 2, 8]) == (1, 2, 8)
+for _bad in ("5.0.0", "0.3.0", "0.0.9", "1.2", "a.b.c", "1.1.1.1", " ", None, 7, ["x", 1, 2], {"h": 1}, "1.1.1;x", "１.1.1"):
+    assert fireside.look_choice(_bad) == (0, 0, 0), _bad
+assert fireside.look_choice([-1, 0, 3]) == (0, 0, 3) and fireside.look_choice([4, 2, 9]) == (4, 2, 0)
+assert fireside.look_cookie((4, 0, 5)) == "4.0.5" and fireside.look_cookie("junk") == "0.0.0"
+_base = fireside.look_of("abc123abc123", "s")
+assert _base < 1000000 and fireside.look_of("abc123abc123", "s", (0, 0, 0)) == _base == fireside.look_of("abc123abc123", "s", "9.9.9")
+_lk = fireside.look_of("abc123abc123", "s", (4, 1, 5))
+assert _lk % 1000000 == _base and _lk // 1000000 == (4 * 3 + 1) * 9 + 5 and fireside.look_of("x", "s", (4, 2, 8)) < 2 ** 31
 assert _kn.DAILY_BUDGET + fireside.games.GAMES_BUDGET["main"] <= 200000   # his cap + his talk with visitors fit Groq's daily limit
 assert "options: [knock, gift, candle, question, answer, help, game, sit]" in (Path(__file__).resolve().parent.parent / ".github/workflows/visit.yml").read_text(encoding="utf-8")
 assert fireside.world_says_no({**_awake, "status": {}, "plan": {"start": _now.isoformat(), "steps": [{"place": "lake", "action": "fish", "minutes": 90}]}}) == "out"
