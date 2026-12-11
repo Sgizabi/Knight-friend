@@ -787,8 +787,9 @@ assert len(_r6) == 6 and all(1 <= f <= 6 for f in _r6)
 if games.hd_best(_r6):
     _junk = [i for i, f in enumerate(_r6) if not games.hd_score([f])]
     assert not _junk or not _tb6.move("me", 1, {"a": "throw", "keep": _junk[:1]}, _t6["first"])   # a die that doesn't score
-    _good = next(i for i, f in enumerate(_r6) if games.hd_score([f]) or games.hd_score([g for g in _r6 if g == f]))
-    _keep = [i for i, f in enumerate(_r6) if f == _r6[_good]] if not games.hd_score([_r6[_good]]) else [_good]
+    _good = next((i for i, f in enumerate(_r6) if games.hd_score([f]) or games.hd_score([g for g in _r6 if g == f])), None)
+    _keep = (list(range(6)) if _good is None                                                   # (three pairs, no 1 or 5: only all six score)
+             else [i for i, f in enumerate(_r6) if f == _r6[_good]] if not games.hd_score([_r6[_good]]) else [_good])
     if games.hd_score([_r6[i] for i in _keep]):
         assert _tb6.move("me", 1, {"a": "throw", "keep": _keep}, _t6["first"])
         assert len(_tb6.view("me")["table"]["moves"][1]["r"]) == (6 - len(_keep) or 6)
