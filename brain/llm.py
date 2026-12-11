@@ -32,7 +32,6 @@ KIND_MODELS = {"jester": "gemini",
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 GEMINI_MODEL = os.environ.get("KNIGHT_GEMINI_MODEL") or "gemini-3.5-flash-lite"
 GEMINI_BUDGET = int(os.environ.get("KNIGHT_GEMINI_BUDGET") or "60000")   # tokens a day (its thinking included)
-EYES_MODEL = os.environ.get("KNIGHT_EYES_MODEL") or "gemini-3.5-flash"   # his eyes (eyes.py): read pictures far better than flash-lite
 GEMINI_ROOM = 400   # its (low) thinking counts inside max_tokens: room for it, so the line itself is never cut off
 # The keeper can name a model outright (GitHub repo variables KNIGHT_MODEL / KNIGHT_CHECK_MODEL);
 # an empty value means "use the list above".
@@ -276,11 +275,11 @@ class Brain:
         with urllib.request.urlopen(req, timeout=60) as response:
             return json.load(response)
 
-    def chat_gemini(self, messages, max_tokens=400, json_mode=False, temperature=1.0, model=None):
+    def chat_gemini(self, messages, max_tokens=400, json_mode=False, temperature=1.0):
         """One reply from Gemini (low thinking). Raises LLMError for anything at all, so the caller falls back."""
         if not self.gemini_ok():
             raise LLMError("gemini not available")
-        body = {"model": model or GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens + GEMINI_ROOM,
+        body = {"model": GEMINI_MODEL, "messages": messages, "max_tokens": max_tokens + GEMINI_ROOM,
                 "temperature": temperature, "reasoning_effort": "low"}   # ("none" is refused by this model)
         if json_mode:
             body["response_format"] = {"type": "json_object"}
@@ -302,22 +301,6 @@ class Brain:
         if choice.get("finish_reason") == "length" or not text.strip():
             raise LLMError("gemini: reply cut off")
         return text
-
-
-    def can_look(self, room=0):
-        """Gemini is there and at least `room` of its day is left (eyes.ROOM_LEFT)."""
-        return self.gemini_ok() and self.gemini_before + self.gemini_tokens + room < GEMINI_BUDGET
-
-    def look(self, png, prompt, max_tokens=900):
-        """A model that can see looks at a picture (his eyes: eyes.py): Gemini, its reply as JSON.
-        Raises LLMError for anything at all (then he simply doesn't look)."""
-        import eyes
-        was_off = self.gemini_off
-        try:
-            return parse_json(self.chat_gemini([{"role": "user", "content": [{"type": "text", "text": prompt}, eyes.image_part(png)]}],
-                                               max_tokens=max_tokens, json_mode=True, temperature=0.4, model=EYES_MODEL))
-        finally:
-            self.gemini_off = was_off    # the eyes model's own daily limit says nothing about the beings' model
 
 
 def record_test_usage(brain, note="test", push=True, repo=None):
@@ -434,17 +417,6 @@ class FakeBrain(Brain):
     def __init__(self):
         super().__init__("fake")
 
-    def look(self, png, prompt, max_tokens=900):
-        if not png:
-            raise LLMError("nothing to look at")
-        self.gemini_tokens += 300      # (practice runs never reach the internet; a token count to see it add up)
-        return {"see": "A dark square with a tall pale tower in the middle and a yellow circle near its top.",
-                "first_glance": "a lighthouse at night", "odd": ["the light floats a little above the tower"],
-                "pieces": [{"meant": "a small lighthouse", "recognisable": "partly", "looks_like": "a pale post with a ball"}]}
-
-    def can_look(self, room=0):
-        return True
-
     def chat(self, messages, max_tokens=1500, model=None, json_mode=False,
              effort="low", temperature=1.0):
         prompt = messages[-1]["content"]
@@ -519,11 +491,6 @@ class FakeBrain(Brain):
                     "<rect x='220' y='120' width='40' height='200' fill='#ddd'/>"
                     "<circle cx='240' cy='110' r='18' fill='#ffd36b' onclick='alert(1)'/>"
                     "<script>alert(1)</script></svg>\n```")
-        if task.endswith("_look"):
-            return ("CHOICE: again\nTHOUGHT: The light floats off the tower; I'll set it down where it belongs.\n"
-                    "LESSON: a light sits on its tower, touching it\nTITLE: A small lighthouse, again\n```svg\n"
-                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'><rect width='480' height='360' fill='#1b2233'/>"
-                    "<rect x='220' y='120' width='40' height='200' fill='#ddd'/><circle cx='240' cy='120' r='18' fill='#ffd36b'/></svg>\n```")
         if task == "write":
             return json.dumps({"title": "Ode to a Candle", "form": "poem",
                                "text": "Small flame, you keep\nthe dark polite."})

@@ -353,39 +353,3 @@ through `screen_name`; `who` is validated in the workflow (12 hex or empty).
 
 Tests: selftest (new section), apptest (help + portrait through the page, fingerprint sent, secret
 never sent), a practice wake (regular returns, asks for a portrait, retry, drawn, noted).
-
-## 9. His eyes BUILT (2026-12-11)
-
-Committed, **not pushed, not released** (goes out with session 2's release).
-
-**How it works.** After he draws (his own `draw`, or a visitor's portrait once it passes the code
-check), `brain/eyes.py` has headless Chrome draw the SVG (768x576; the page's CSP lets nothing run or
-load; Chrome is on GitHub's runners already, no new dependency) and sends the picture to
-**gemini-3.5-flash** (`llm.EYES_MODEL`). The look returns: what is there, what a stranger would call
-it, each piece he meant (for portraits: what the visitor will look for + their colours) as
-yes/partly/no with what it looks like instead, and up to 3 things a stranger would find odd. It is
-told to be neither kind nor harsh and to say nothing about skill. The visitor's name is never sent.
-
-**His choice.** He reads it as "what you see" (plus his drawing's code) and picks: hang it as it is,
-or draw it once more (only once). A redraw hangs only if it comes out (portraits: passes the code
-check again); otherwise the first hangs. After a redraw, a second look tells him how the new one
-reads. Then the usual content check, then it hangs. Wording is neutral: "It's your drawing. You can
-hang it as it is, or draw it once more."
-
-**His drawing notebook** (`world/drawing_notes.json`): after a look he may write one line he wants to
-keep; the newest 8 stay; a line that says what an older note says takes its place. Shown back to him
-only when he draws or paints a portrait, "yours, to use or not". Kept apart from his sheet;
-`condense` never reads it (selftest checks).
-
-**Where it shows.** The activity summary (so his diary) says what it looked like to him, his thought,
-any redraw and any notebook line. The gallery entry keeps `look: {seen, thought, tries, seen_after,
-lesson}`; not shown on the page (keeper's call).
-
-**Cost.** A look is ~1.7k Gemini tokens (its own daily budget, shared with the jester and
-neighbours; looks stop while less than 6k of it is left so the beings keep their voices; Flash's
-own limit failing never silences them). His choice is ~2-2.7k of his Groq tokens. Worst case per
-drawing: 2 looks + 1 choice + the redraw. With portraits capped at 3 a day: under ~10k Gemini and
-~8k Groq a day. No browser, no Gemini, any failure: he hangs it unseen, as before.
-
-**Not verified yet:** Chrome on the GitHub runner (only fails soft if missing: "[eyes: no picture]");
-watch the first live drawing's log. Tests: docs/dev/eyes-test/README.md; selftest section "his eyes".
