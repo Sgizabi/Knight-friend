@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-11T02:30:26+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-11T02:30:29+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count and record stone sizes to plan future repairs",
+  "thought": "The wind keeps rattling the walls. I should see what stones are shifting before I get back to lamps."
 }
