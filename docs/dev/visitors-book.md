@@ -565,12 +565,30 @@ log's foot, so every height hits the wood. The hand goes out round the thigh and
 (looks 4242, 17, 90001, 555, 31337): knuckles 3-4 mm from the wood at each tap, 11-12 mm between taps, never in it; the
 hand at least 20 mm clear of the legs all the way.
 
-**The hood (keeper, 2026-12-11):** the guest keeps their own look (their fingerprint picks it, so the same person always
-looks the same), but at the fire their hood is up: the face sits back in the hood and the firelight catches only the cheek
-and nose. It is cloth in the cloak's colour with a drooping point at the back (without the point it read as a helmet).
-Measured on 5 looks: nothing of the head or hair comes through it; the face sits 0-11 cm behind its front edge; the point
-stays 15-25 cm above the neck in every gesture (looking up, eyes closed, the knock lean, humming). The hood is kept apart
-when the head's meshes are merged (`userData.keep`), or the merge moves it off the head.
+**The hood: replaced by a chosen look (keeper, 2026-12-11, later the same day).** The hood-up mesh and its point are gone;
+the guest wears the cloak's hood down (roadFolk's fold of cloth at the neck, as road folk wear it) and shows their own face.
+Instead, a visitor may choose **how they look by the fire** on the Visit tab, in an expander above the name box, before they
+ask (the seat takes it at the gate, so there is no swap mid-sitting). Not asked as man or woman: **hair** (long, tied back,
+short, shaved), **build** (slighter, taller: roadFolk's slighter frame 1.58-1.74 m or the broader one 1.66-1.82 m), **cloak**
+(moss green, slate grey, deep blue, ochre, plum, charcoal, brown, teal: the same 8 colours as before, never red). Each may be
+left to chance, which is the default, and anything left to chance is exactly what their fingerprint gave before (the same
+random draws in the same order). Plain words, no picture.
+- **Where it's kept:** only in the visitor's own cookie on the home page (`keep_look`, a year, written when they change a box,
+  value `h.b.c` digits), beside their secret. Never in the visit's record, its run title or GitHub (apptest checks the sent
+  record holds none of it).
+- **How it reaches the page:** `fireside.look_choice` lets only the listed options through (ASCII digits in range; anything
+  else is chance) and `look_of(who, sid, choice)` folds it above the random part: look = random (< 1e6) + 1e6 x ((hair x 3 +
+  build) x 9 + cloak). `creatures.js guestChoice(look)` reads it back. Selftest checks the two lists match.
+- **Fixed on the way:** roadFolk's `bald` keeps a fringe round the back, so "shaved" draws `none` (no hair at all; random
+  guests keep the fringe). Long hair was only a curtain behind the head and read as short from the front, so the guest's long
+  hair also falls down each side of the face to the jaw (`longFront`, guest only; random long-haired guests get it too).
+  Measured on 4 guests through 15 gestures (knock, stair, moon, eyes, shake, hum, toast, ash, hands, cat, thumb, smile, rain,
+  lantern, still): the falls stay 2.2-2.4 cm from every vertex of the body, cloak and hands (at first they reached the
+  collar, 2-10 mm: shortened to the jaw).
+- **Seen, for the keeper:** in the fire's own light the cloaks warm a lot on the near side: plum reads red-pink, ochre and
+  charcoal orange, deep blue brownish. The names are right; the light shifts them. Not changed (open: whether to keep plum).
+- Tests: selftest (lists match the page, bad cookie values are chance, nothing chosen = the old look, the code's place);
+  apptest (choose shaved + plum, the seat gets (4, 0, 5) at the gate, the record sent has no look in it).
 
 **Budget (estimate until the real test):** one sitting ~1.45k tokens in (persona + prompt, worst case: a regular with
 notes, 6 things, two questions) + ~0.4k out + his low thinking = ~2.0-2.5k on his model, + ~0.6k for the check on the
