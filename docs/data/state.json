@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-11T13:00:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-11T13:00:36+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count the stones in the courtyard walls and note their sizes",
+    "thought": "The gale keeps the forge noisy, but I have a few minutes before the fire asks for more wood."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 62.9,
-    "inspiration": 88.6,
-    "spirit": 70.4
+    "warmth": 61.4,
+    "inspiration": 89.2,
+    "spirit": 69.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 88.6,
     "spirit": 70.4
   },
-  "needs_at": "2026-12-11T13:00:33+00:00",
+  "needs_at": "2026-12-11T13:00:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2308,5 +2308,5 @@
       }
     }
   },
-  "exported": "2026-12-11T13:00:33+00:00"
+  "exported": "2026-12-11T13:00:36+00:00"
 }

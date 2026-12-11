@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-11T13:00:33+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-11T13:00:36+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count the stones in the courtyard walls and note their sizes",
+  "thought": "The gale keeps the forge noisy, but I have a few minutes before the fire asks for more wood."
 }
