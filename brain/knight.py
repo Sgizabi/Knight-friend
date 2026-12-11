@@ -1842,7 +1842,9 @@ class Knight:
                 if given:
                     out["text"] = (out["text"] + f" (You gave {outdoors.fish_name(given)}.)").strip()
             if a.get("mind") and minds.can_think(self.brain, today_usage(), WORLD):   # its answer, within the outcome
-                t = minds.turn(self.brain, a, choice, how, out)
+                t = minds.turn(self.brain, a, choice, how, out,      # (the time, the sky and where, as at its arrival)
+                               f"It is {part_of_day()}. {weather.describe(self.sky)}"
+                               + (" You meet him out there, away from his keep." if where in outdoors.OUT else ""))
                 if t:
                     out["text"] = " ".join([out["said"], minds.told(t["does"], t["says"], people.short(a["person"]) if person else "It")] + out["extra"]).strip()
             if out["turned_back"]:

@@ -127,6 +127,14 @@ Each session in its own fresh chat; nothing is live until the keeper adds `neigh
   sibling minding, Parent walk / supervising / sitting at trees or lake, field trip, Oct 31), the treat choice and
   tricks, gifts into his things, tells by seeing level, the turn under the hostile caps and outdoor rules, minds voice
   (wrong names, unison, the village name), diary = plain facts, bestiary corrections, selftest + 5-year sim.
+- **A2. Voice test (short; keeper 12-10).** Their real mind prompt on both models, qwen (today) and Gemini (as the
+  jester), about 10 cases with rule traps; both sides written to `docs/dev/neighbours-voice-test.md`; the keeper
+  picks from the real lines. Gemini would mean `llm.KIND_MODELS` + the selftest line that says only the jester uses it.
+  Open: does the Parent speak at all?
+  **Done 12-10:** the keeper picked GEMINI for both kinds (qwen 4 rule breaks in 14, Gemini 1; after four prompt
+  fixes Gemini 0 in 14). The Parent keeps a mind but never speaks: body language only.
+  Then every being's answer was given the time, weather and place (`minds.turn` setting, `neighbours.STANDS`):
+  time/weather slips 6 -> 1 in 14. Keeper 12-10: slips in their *speech* suit them; leave those.
 - **B. Page: the children (high).** Live visits from the export: up the road to the wall spot, sacks, gifts on the
   wall, the tells, the knock, the turn outside the walls, costume wear, "No tricks" opt-out for the viewer look.
 - **C. Page: the Parent (high).** Walks (one child, several, field trip), count, dawdle, long breath, puppet shadow,
@@ -134,7 +142,7 @@ Each session in its own fresh chat; nothing is live until the keeper adds `neigh
 - **D. Later.** Story beats (empty costume, hide-and-seek, mask offer, the invitation once designed), then the
   Parent's jobs (fishing / felling, with a sim check).
 
-## 9. Session A: the brain, built (12-10; not live, not committed)
+## 9. Session A: the brain, built (12-10; committed c397dd2, not live)
 
 All in `brain/neighbours.py` (pure rules, no AI), hooked into creatures / encounters / minds / knight / simulate.
 Two kinds: `neighbours` (the children, with the Parent along when the visit has one) and `parent` (the tall drover on
@@ -201,3 +209,128 @@ lie 17 times.
 **For page sessions B/C:** `creatures.export` gives each item `nb` (visit, spot, members with costume / name / wear /
 grin / sib / worn, parent, tells with who/at, ambient, beats, sack, turn) and `glance`. The top-level `neighbours` gives
 soon, stage, and costumes (wear, grin).
+
+## 10. Session B: the children on the page (plan, keeper 12-10; BUILT 12-10, see §11)
+
+Planned in a chat that ran short of the 5-hour limit; build it in a fresh chat straight from this section, without
+re-reading the whole code. The Parent (kind `parent`, and the Parent along on supervise / trip / Oct 31) is session C:
+in B those visits show the children only.
+
+**Keeper's calls (12-10):**
+- **Shadow:** the true long shadow shows only from his seeing step 2, or once he has the sibling's lantern; before
+  that it matches the costume (visitors see what he sees). `N.setShadow(on)` already switches it.
+- **Tricks are shown on the page, in B:** each trick leaves its mess for a few hours after they go.
+- **Invited in:** not in B. Invited ones just stay calm at the wall; the climb-over and the row by the fire wait for
+  the invitation's design (D).
+
+**Where things are (as of c397dd2):**
+- `docs/creatures.js` ~12771-13562: NEIGHBOURS mockup (`nbMake` builds one in a costume with its sack and shadow twin;
+  `nbPose`, `nbSlip`/`nbSlipK`, `nbDrop`/`nbFall` (empty costume), `nbFling`/`nbFly`/`nbBeast` (the turn), `nbVisit`
+  (mockup visit loop: road in `NB_IN` -> `NB_SPOT`, knock via `NB_GATE`, backwards, empty, turn), `nbLineup`).
+  `BEASTS.neighbours.build` (~14138) picks `variant.kind`; live it must read `appearance.nb` instead.
+- `spawn()` (~14624) builds any being live; `visitClock(root, C)` (~344) gives `since`/`left` on the real visit times.
+  The road folk (`BEASTS` road traveller, ~5785) are the pattern for a live walk-in / stay / walk-out.
+- `docs/keep.html` `showBeings()` (~4810): spawns `state.creatures.current`; out-there meetings are moved by
+  `meetOffset` (`where` forest/lake). `noTricks()` is the viewer's "No tricks, please" switch (`api.takeover.allowed`
+  etc. read it); the page passes `seeing` in the appearance.
+- Live item (brain `creatures.export`): `id, kind, start, end, variant.kind (= visit), nb, glance, chose, met, where,
+  nature, seeing`. `nb` = `visit, spot (wall|wide|road|forest|lake), members[{costume, name, wear, grin?, sib?, worn?,
+  not_them?}], parent, stage, village, tells[{tell, who, at}], ambient, beats[{beat, ...}], sack, asks_in, turn{who,
+  at, friend?}`; after his choice (knight.py writes it back live): `treated, given{kind,name}, invited, caught,
+  averted, turned, trick, gift, left, knock_inside`. Top level `creatures.neighbours`: `soon, stage, costumes{wear,
+  grin}`.
+
+**Brain changes B needs (small):**
+1. `neighbours.export`: add `lantern: true` when he holds `LANTERN` (for the shadow rule).
+2. Trick marks after they go: a trace `{kind: 'trick', id, since: end, trick}` in `creatures.export` traces for
+   `TRICK_HOURS` (default 4 h; `loss` and `fire` leave nothing to draw), and `spawnTrace` draws it. Selftest both.
+
+**The page, in order of build:**
+1. **Live build:** `BEASTS.neighbours.build` reads `appearance.nb` when there is an id (mockup stays for previews).
+   One `nbMake` per member: costume from `costume`, older siblings from `sib` (tallghost / tallmask as the mockup),
+   `seed` from the visit id + index. Clock = `visitClock`.
+2. **Where they stand:** `wall`: 1 at `NB_SPOT`, a pair side by side along the west low stretch (measure: wall
+   x -16.65..-15.85 is only 80 cm, so the 2nd may stand just behind/east on the grass); `wide`: spaced along
+   x -14.85..-12.85 (42-44 cm wall), extras a step back; siblings stand back ~1.5 m behind the children (minding).
+   Walk in along `NB_IN` in a loose file (staggered starts), out the same way. `forest`/`lake`: a little way from him
+   (the page's `meetOffset` moves the root; check they don't stand in the trunk/water).
+3. **Costume wear + grin:** `wear` 0..1 dulls and greys the costume colours, frays hems and adds a patch or two
+   past `WORN_AT` .5 (`worn` true: said in the diary, show the same); pumpkin `grin` widens the carved mouth.
+4. **The sack and the treat:** `sack` -> held out over the wall (`pose.ask`); `chose.choice === 'treat'` and
+   `treated` -> a small thing drops into it, sack lowered; `given.kind === 'food'` -> brought to the mouth hole and
+   gone; refused (`treated` with `given` null) -> sack handed back.
+5. **On the wall top:** `gift` / `left` -> a small object laid on the wall coping by them, stays until the visit ends.
+6. **Tells** at `at` x visit length (only when he can see them = the brain already filtered by seeing): `still`
+   (freeze, existing), `late` (one shakes with a laugh a beat after the others), `slip` (existing, on member `who`),
+   `unison` (all heads to the same point at once, `nbLineup`'s way), `shadow` (true shadow fades in for ~20 s, even
+   below seeing 2: it is the tell), `village`/`voice` (speech only: nothing).
+7. **Beats:** `knock` -> the visit starts with the gate knock (mockup `NB_GATE`), then to the wall; `call` -> at
+   `at`, all heads turn downhill together, then they leave at once (fast walk); ambient `downhill` -> walking away
+   they scale up with distance so they never look smaller; `lights` -> after they go, a few slow lights moving down
+   the mountainside with no path, ~1 min; `grass`/`bush_left` -> leave for D unless cheap.
+8. **Endings:** `caught` / `averted` -> very still, then away backwards (mockup `backwards`). `turned` (out there
+   only) -> the mockup turn from its own spot; the `ok()` keep-limits become "keep a distance from him" out there; the
+   head-snap-to-viewer and approach look at the camera only if `!noTricks()`, else at Rooken.
+9. **Shadow rule** (keeper): `setShadow(seeing >= 2 || neighbours.lantern)`, plus the shadow tell.
+10. **Tricks shown (trace):** `woodpile` logs rolled across the grass by the pile; `buckets` courtyard buckets upside
+    down, one full of pinecones; `chalk` his name chalked on the gate, spelled wrong (canvas texture on the gate's
+    outer face); `tied` costume string knotted across the gate. Fade at the end of `TRICK_HOURS`.
+11. **Not in B:** the Parent (C), invited-in row by the fire (D), hide-and-seek, empty costume, mask offer, `worn`
+    gifts drawn on a child (D), sounds.
+
+**Checks (lean):** numbers first (feet on ground, sack over the wall clear of the coping, nothing through the wall,
+distances out there, ms per sim-second with 6 + sibling), then a few big pictures: wall pair at dusk, a group wide,
+a tell, the turn out at the lake, each trick mark. Preview hooks: `?demo&appear=neighbours` + a way to pass a test
+`nb` (e.g. `__keep.setCreatures([...])`).
+
+## 11. Session B: built (12-10; not live: `neighbours` is not in `creatures.RELEASED`)
+
+**Brain:** `neighbours.export` adds `lantern: true` while he holds the sibling's lantern (`has_lantern`: his finds;
+the family's record if no keep is given). `neighbours.traces` gives a `trick` trace for `TRICK_HOURS` (4) after they
+go, for the four drawn tricks (`DRAWN_TRICKS`: woodpile, buckets, chalk, tied; `fire` and `loss` draw nothing);
+`creatures.export` adds them to its traces. Selftest covers both.
+
+**Page (`docs/creatures.js`, "THE NEIGHBOURS, LIVE"):** `BEASTS.neighbours.build` runs `nbLive` when the item has
+`nb` (the mockup is unchanged for previews). The page passes the newest item each half-minute
+(`root.userData.update`), so his choice and what they did show up mid-visit; out there the page tells it where to
+stand (`root.userData.meetAt`) instead of moving it whole. They stand on the ground as drawn (`meshGround`).
+- **Where:** one at `NB_SPOT`; a pair or three: one at the 80 cm low stretch, the others just beside it on the grass;
+  `wide`: up to 4 along the longer low stretch (x -14.45..-13.0, so every sack is over the low stones: measured), the
+  rest a step back; siblings 1.6 m back. In along the road in a file (1.7 s apart), out the same way, kids first.
+  Out there: side by side 3.4 m+ from him, facing him, in from behind them (never from the water); the whole group
+  moves uphill if any of them would stand within 20 cm of the lake's surface.
+- **Wear:** colours dulled and greyed with `wear`; past .5 two patches (three past .75), found by a ray at the
+  costume's front. Pumpkin grin from `grin`. (Frayed hems: not done.)
+- **Sack and treat:** the front row holds sacks out (40 s out, 25 s rest) until his meeting ends. A treat drops into
+  the asker's sack; they look into it; food goes up to the mouth hole and is gone; refused: the sack is held out again
+  and the thing is left on the wall. A gift (after a good meeting) or a wrong little thing (`left`, as they go) is laid
+  on the coping by them (on the ground out there): `nbThing` draws it by name.
+- **Tells** at their moments: still (20 s), late (one laughs a beat after the others), slip (the hand pushes the mask
+  back), unison (every head to one point at once), shadow (the true shadow fades in for ~20 s). Shadow rule: the true
+  shape only from seeing 2 or with the lantern.
+- **Beats:** knock (the first walks round to the west gate and knocks; the others set off once it's on its way back);
+  call (every head turns west, down the road, then they go at once, quick). Ambient `downhill` (walking away, scaled
+  with distance from you so they never look smaller) and `lights` (they go 75 s early; then warm lights move slowly
+  down the high north-west face, above the trees, for about a minute).
+- **Endings:** caught or averted: very still 2.2 s, then away backwards one after another, facing the keep. The turn
+  (out there only): the planned one goes still, the costume is flung away from him, the mockup's unfolding and
+  rearing; its head snaps to you (to him if "No tricks, please"); it comes toward HIM slowly but never nearer than
+  ~2.9 m; in the last 40 s it scuttles off and is gone. The others go still, watch him, then back away.
+- **Trick marks:** logs rolled out onto open ground by the pile (probed for: nothing overhead, both ends clear),
+  fewer as the hours go; three buckets upside down by the well and one full of pinecones; his name chalked on the
+  gate's outside, misspelt, one letter backwards, fading; orange costume string knotted gate-to-post, gone if the gate
+  opens.
+- **Not drawn (C/D):** the Parent (a `parent` item draws nothing yet: release only after C), the invited row by the
+  fire, hide-and-seek, the empty costume, `worn` gifts on a child, grass/bush_left, sounds.
+
+**Fixed in passing (mockup too):** a hand raised after `nbPose` was overwritten the next frame, so the slip's
+push-back never moved: `pose.hand` now does it inside `nbPose`. The witch's broom went 20 cm into the ground: a held
+broom now slides up its shaft to rest on it. The scarecrow's ankle straw sat 1 cm into the ground: raised.
+
+**Numbers (checks 12-10):** feet 0 to 1 cm on the ground at the wall and at the lake; sacks 47 cm clear of the
+coping; 0.6 ms a frame with 7, 0.86 ms with 9 (Oct 31); closest pair 48 cm; backing away 0.53 m/s; the turn stops
+~4.7 m from him. Test helper: `docs/dev/nb-test.js` (`visit`, `choose`, `measure`).
+
+**Defaults picked in B (the keeper may change any):** "down the mountain" = west along the road (heads, the call)
+and the north-west face (the lights); the sack held out 40 s at a time; the turned one approaches him, never the
+camera; trick marks fade over the 4 h (logs back by ~95%, buckets righted at 80%, chalk faded from 60%).

@@ -630,9 +630,11 @@ _src = open(creatures.__file__, encoding="utf-8").read()
 assert 'item["met"] = True' in _src and 'item["times"]' in _src
 assert 'x["chose"] = {"choice": choice, "at": iso()}' in open(_kn.__file__, encoding="utf-8").read()
 assert _kn.POSE["prepare"][:2] == ("courtyard", "stand") and _kn.POSE["watch"][0] == "window" and _kn.POSE["hide"][:2] == ("fire", "sit")
-# the jester thinks on Gemini (llm.KIND_MODELS): its tokens apart from his, its own cap, and anything wrong -> the beings model
+# the jester and the Neighbours (and their Parent) think on Gemini (llm.KIND_MODELS): their tokens apart from his, its own
+# cap, and anything wrong -> the beings model
 import json as _js  # noqa: E402
-assert llm.KIND_MODELS.get("jester") == "gemini" and not any(llm.KIND_MODELS.get(k) for k in creatures.KINDS if k != "jester")
+_on_gemini = {"jester", "neighbours", "parent"}
+assert all(llm.KIND_MODELS.get(k) == "gemini" for k in _on_gemini) and not any(llm.KIND_MODELS.get(k) for k in creatures.KINDS if k not in _on_gemini)
 _jm = creatures._appearance("jester", _t0.date(), _t0, __import__("random").Random(2), {"appearances": []})
 _gb = FakeBrain()
 _gb.gemini_key, _gem_calls = "test", []
@@ -920,6 +922,28 @@ assert "neighbours" not in creatures.RELEASED and "parent" not in creatures.RELE
 assert set(neighbours.COSTUMES) == set(neighbours.REGULARS) | set(neighbours.RARE) and len(neighbours.REGULARS) == 8 \
     and len(neighbours.RARE) == 7 and {"fish", "bush"} <= set(neighbours.RARE)    # 8 close regulars + 7 rare
 assert all(creatures.KINDS[k]["lane"] == "neighbours" for k in neighbours.KINDS)  # their own lane: never a wild being's day
+# their mind prompt, after the voice test (12-10): outside the wall unless invited, one speaker a line, "dressed as"
+assert set(neighbours.DRESSED) == set(neighbours.COSTUMES)
+_wa = {"kind": "neighbours", "nature": "gentle", "drive": "to see", "nb": {"spot": "wall", "village": "Underbarrow", "tells": [],
+       "members": [{"costume": "witch", "name": "Mabel"}, {"costume": "ghost", "name": "Kit"}]}}
+_wt = neighbours.mind_who(_wa)
+assert "Mabel, dressed as a witch" in _wt and "stay outside his wall" in _wt and "no name or label" in _wt and "together" not in _wt.split("no name or label")[1]
+assert "stay outside his wall" not in neighbours.mind_who({**_wa, "nb": {**_wa["nb"], "spot": "lake"}})   # (no wall out there)
+assert "copy the outcome's" in open(minds.__file__, encoding="utf-8").read()                 # no echo of the settled line
+assert neighbours.STANDS["wall"] in _wt and neighbours.STANDS["lake"] in neighbours.mind_who({**_wa, "nb": {**_wa["nb"], "spot": "lake"}})
+# every being's answer is told the time, the sky and where (as at its arrival), so it doesn't guess dusk and mist
+class _Cap:
+    def __init__(self):
+        self.seen = []
+    def chat(self, messages, **k):
+        self.seen.append(messages[-1]["content"])
+        return '{"does": "It waits.", "says": ""}'
+_cp = _Cap()
+minds.turn(_cp, {"kind": "dragon", "drive": "rest"}, "watch", "I watch.", {"result": "good", "said": "", "extra": []},
+           "It is afternoon. Clear and still.")
+minds.turn(_cp, {"kind": "dragon", "drive": "rest"}, "watch", "I watch.", {"result": "good", "said": "", "extra": []})
+assert "It is afternoon. Clear and still. " + minds.SCENE_NOTE in _cp.seen[0] and minds.SCENE_NOTE not in _cp.seen[1]
+assert "minds.turn(self.brain, a, choice, how, out,      # (the time, the sky and where" in open(_kn.__file__, encoding="utf-8").read()
 _nw = Path(tempfile.mkdtemp())                                         # years of them, planned for real (with the rest)
 _nk = life.load_keep(_nw)
 _nk["objects"] = [{"name": f"Lantern Guard {_i}"} for _i in range(4)]
@@ -958,6 +982,12 @@ __import__("os").environ["KNIGHT_CREATURES"] = "on"
 _ex = creatures.export(_nw, creatures._parse(_nbs[-1]["start"]) + _dt.timedelta(minutes=1))
 __import__("os").environ.pop("KNIGHT_CREATURES")
 assert any(_x.get("nb") for _x in _ex["current"]) and "neighbours" in _ex and "costumes" in _ex["neighbours"]
+_ts = {"appearances": [{"id": "nb-t", "kind": "neighbours", "end": "2026-12-01T15:00:00+00:00", "nb": {"trick": "chalk"}},
+                       {"id": "nb-f", "kind": "neighbours", "end": "2026-12-01T15:00:00+00:00", "nb": {"trick": "fire"}}]}
+_tat = lambda h: neighbours.traces(_ts, creatures._parse("2026-12-01T15:00:00+00:00") + _dt.timedelta(hours=h))
+assert [_t["trick"] for _t in _tat(1)] == ["chalk"] and not _tat(-.1) and not _tat(neighbours.TRICK_HOURS)   # a trick's mess, for a few hours
+assert neighbours.has_lantern({}, {"finds": [{"what": neighbours.LANTERN}]}) and not neighbours.has_lantern({"lantern": "x"}, {"finds": []})
+assert neighbours.export({"neighbours": {"lantern": "x"}}, _nt0).get("lantern") and "lantern" not in neighbours.export({}, _nt0, {})
 assert not any(a.get("day") == b.get("day") and creatures.KINDS[b["kind"]].get("arc") in ("tidekin", "burrow", "kite")
                for a in _nbs for b in creatures.load(_nw)["appearances"] if not a["nb"]["visit"] == "allhallows")   # peoples keep away
 

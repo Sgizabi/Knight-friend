@@ -916,6 +916,9 @@ def export(world: Path, now=None):
                        "since": p["since"], "grown": p["grown"], "leaving": p["leaving"]})
     helpers = visitors.roll(world, now)            # the roll of helpers (recent deeds, screened names only)
     import neighbours
-    nb = neighbours.export(state, now) if neighbours.released() else None
+    nb = None
+    if neighbours.released():
+        nb = neighbours.export(state, now, _load(world / "keep.json", {}))
+        traces += neighbours.traces(state, now)    # a trick's mess, for a few hours after they go
     return {"current": shown, "seeing": best["step"], "traces": traces,
             **({"helpers": helpers} if helpers["deeds"] else {}), **({"neighbours": nb} if nb else {})}

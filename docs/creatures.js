@@ -13040,7 +13040,7 @@ const NB_COSTUMES = {
       P(hat, A.cyl(.101, .101, .022, 10), nbMat('#6a2a22', .9), [0, .015, 0]);
       const tuft = (j, y, n, r, down = 1) => { const p = nbPiece(B, j); for (let i = 0; i < n; i++) { const a = i / n * 6.283;
         P(p, A.cyl(.004, .012, .09 + nz(i) * .05, 3), straw, [Math.cos(a) * r, y - down * .03, Math.sin(a) * r], { rot: [Math.sin(a) * .6 * down + (down < 0 ? Math.PI : 0), 0, -Math.cos(a) * .6 * down] }); } };
-      for (const sx of [1, -1]) { tuft(B.arm[sx].el, -.25, 6, .025); tuft(B.leg[sx].kn, -.39, 7, .035); }
+      for (const sx of [1, -1]) { tuft(B.arm[sx].el, -.25, 6, .025); tuft(B.leg[sx].kn, -.375, 7, .035); }   // (the ankle straw's tips just clear of the ground: measured)
       tuft(B.neck, .03, 8, .05, -1);
       P(nbPiece(B, B.neck), new T.TorusGeometry(.05, .008, 4, 12), nbMat('#7a6040', .95), [0, .07, 0], { rot: [Math.PI / 2, 0, 0] });
       P(nbPiece(B, B.leg[1].th), A.box(.07, .07, .01), nbTex('#7a5a3a'), [0, -.33, .056], { rot: [0, 0, .2] });
@@ -13230,7 +13230,7 @@ function nbMake(root, key, o = {}) {
   const N = { B, twin, c, sack, key, seed: o.seed || 1, trueShadow: true, crawl: false,
     setShadow(on) { N.trueShadow = on; },   // the true shape (unfolded), or the shape it shows (as folded as the body is)
     sync() { if (!B.g.visible) { proj.visible = false; return; } proj.visible = true;
-      twin.setFold(N.trueShadow ? Math.max(1, B.u) : B.u); twin.g.position.copy(B.g.position); twin.g.quaternion.copy(B.g.quaternion); twin.g.scale.copy(B.g.scale);
+      const sk = N.shadowK ?? (N.trueShadow ? 1 : 0); twin.setFold(B.u + (Math.max(1, B.u) - B.u) * sk); twin.g.position.copy(B.g.position); twin.g.quaternion.copy(B.g.quaternion); twin.g.scale.copy(B.g.scale);   // (live: shadowK fades the true shape in and out)
       for (const k in B.R.J) twin.R.J[k].obj.rotation.copy(B.R.J[k].obj.rotation);
       if (N.crawl) twin.hips.position.copy(B.hips.position); else nbPlant(twin);
       // flatten onto the ground under it, along the light (sun, low sun, moon): p' = p - l (p.y - d) / l.y
@@ -13314,7 +13314,8 @@ function nbSlip(N, k) {
   m.position.copy(u.p0).sub(piv).applyQuaternion(q).add(piv); m.quaternion.copy(q).multiply(u.q0); u.ln.visible = k > .01; u.cr.visible = k > .15;
 }
 const nbSlipK = ls => ls < 0 || ls > 1.3 ? 0 : smooth(0, .12, ls) * (1 - smooth(.95, 1.15, ls));   // (sudden; held a moment; pushed back)
-// the whole body's pose, in its costume. p: { walk (phase) | null, crouch, knock, ask, look: [x, z] | null, tilt, freeze, splay }
+// the whole body's pose, in its costume. p: { walk (phase) | null, crouch, knock, ask, look: [x, z] | null, tilt, freeze, splay,
+// laugh (0 to 1: shaking with it), down (0 to 1: looking down into the sack), hand: [side, 0 to 1] up to the face }
 function nbPose(N, p, t, dt) {
   const { B } = N, R = B.R, s = N.seed;
   if (!p.freeze) {
@@ -13326,8 +13327,9 @@ function nbPose(N, p, t, dt) {
       R.want('th' + sx, th, 0, sx * .02); R.want('kn' + sx, kn); R.want('an' + sx, -(th + kn) * .85);
       R.want('sh' + sx, sh - .62 * cr, 0, sx * (.06 + (p.splay || 0) + br * .01)); R.want('el' + sx, el - cr * .25); R.want('wr' + sx, 0);
     }
-    R.want('chest', .04 + .78 * cr + br * .012, 0, sway * .4); R.want('neck', -.1 * cr, 0, 0);
-    let hx = -.04 - .62 * cr, hy = 0, hz = p.tilt || 0;
+    const la = p.laugh || 0, lb = la ? Math.abs(Math.sin(t * 13)) * la : 0;
+    R.want('chest', .04 + .78 * cr + br * .012 - .06 * la + lb * .05, 0, sway * .4); R.want('neck', -.1 * cr, 0, 0);
+    let hx = -.04 - .62 * cr + .5 * (p.down || 0) - .22 * la + lb * .1, hy = 0, hz = p.tilt || 0;
     if (p.look) { const v = B.g.worldToLocal(V(p.look[0], B.g.position.y, p.look[1])), a = clampA(Math.atan2(v.x, v.z), 1.15); hy = a; }
     R.want('neck', -.1 * cr, hy * .35, 0); R.want('head', hx, hy * .65, hz);
     if (p.knock) {   // the right hand at the gate, knocking a rhythm (knock-knock-knock, knock-knock)
@@ -13336,6 +13338,7 @@ function nbPose(N, p, t, dt) {
     }
     if (p.ask) { const sx = N.c.bagHand, k = p.ask; R.want('sh' + sx, -.72 * k, -sx * .15 * k, sx * .1); R.want('el' + sx, -.6 * k); R.want('wr' + sx, .2 * k); }
   }
+  if (p.hand && !p.freeze) { const [sx, k] = p.hand; R.want('sh' + sx, -2.3 * k, -.3 * k * sx, 0); R.want('el' + sx, -1.6 * k); }   // a hand up to the face (to push a slipped mask back; to the mouth hole)
   if (p.hold != null && (p.hold || p.freeze)) { const sx = p.holdSide || -1, k = p.hold; R.want('sh' + sx, -2.9 * k, 0, sx * .28 * k); R.want('el' + sx, -.12 * k); R.want('wr' + sx, .15 * k); }   // a hand held up high (the parent holds it); let go, it comes down even while the rest is held still
   R.step(dt); nbPlant(B);
   // the sack hangs straight down whatever the arm does
@@ -13343,6 +13346,9 @@ function nbPose(N, p, t, dt) {
   N.sack.quaternion.copy(q.multiply(qb));
   B.voidTick(t);
   for (const f of N.c.ticks) f(t);
+  const bm = N.c.broom;   // a broom held low rests its bristles on the ground (slid up its shaft), never through it
+  if (bm && B.g.visible) { bm.userData.y0 ??= bm.position.y; bm.position.y = bm.userData.y0;
+    for (let i = 0; i < 2; i++) { bm.updateMatrixWorld(true); const q = bm.localToWorld(V(0, -1.01, 0)), d = gy(q.x, q.z) + .005 - q.y; if (d <= 0) break; bm.position.y += d / Math.max(.3, bm.parent.matrixWorld.elements[5]); } }   // (along its holder's up: how far that lifts it)
   N.sync();
 }
 
@@ -13531,9 +13537,9 @@ function nbVisit(root, N, kind) {
     const e = Math.atan2(Math.sin(yaw - st.yaw), Math.cos(yaw - st.yaw)); st.yaw += e * Math.min(1, dt * 5);
     st.x = x; st.z = z; B.g.position.set(x, gy(x, z), z); B.g.rotation.y = st.yaw;
     pose.splay = N.c.splay;
-    nbPose(N, pose, t, dt);
-    const ls = t - st.slip, sk = nbSlipK(ls); nbSlip(N, sk);
-    if (ls > .45 && ls < 1.7) { const k = smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls)); B.R.want('sh-1', -2.3 * k, .3 * k, 0); B.R.want('el-1', -1.6 * k); }   // the right hand comes up and pushes it back
+    const ls = t - st.slip, sk = nbSlipK(ls);
+    if (ls > .45 && ls < 1.7) pose.hand = [-1, smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls))];   // the right hand comes up and pushes it back
+    nbPose(N, pose, t, dt); nbSlip(N, sk);
   };
 }
 // all fifteen in a row on the grass south of the road, for comparing the costumes (and their shadows)
@@ -13553,12 +13559,333 @@ function nbLineup(root) {
       pose.tilt = uni ? .3 : nz(w * 5 + i) > .8 ? .22 : 0; pose.freeze = t - st.still > .2 && t - st.still < 8;
       if (uni) { N.B.R.rate('head', 40); N.B.R.rate('neck', 40); } else { N.B.R.rate('head', 8); N.B.R.rate('neck', 8); }   // all at once, all the same
       N.B.g.rotation.y = 0;
-      nbPose(N, pose, t, dt);
-      const ls = t - st.slip; nbSlip(N, i === st.who ? nbSlipK(ls) : 0);
-      if (i === st.who && ls > .45 && ls < 1.7) { const k = smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls)); N.B.R.want('sh-1', -2.3 * k, .3 * k, 0); N.B.R.want('el-1', -1.6 * k); }
+      const ls = t - st.slip; if (i === st.who && ls > .45 && ls < 1.7) pose.hand = [-1, smooth(.45, .85, ls) * (1 - smooth(1.25, 1.7, ls))];
+      nbPose(N, pose, t, dt); nbSlip(N, i === st.who ? nbSlipK(ls) : 0);
     });
   };
 }
+// ------------------------------------------------------------------ THE NEIGHBOURS, LIVE (session B: the children)
+// A visit as the brain planned it (appearance.nb, from brain/neighbours.py): who comes (each costume worn as far as
+// it has worn, the pumpkin's grin as wide as it has grown, an older sibling minding them), where they stand, the sack
+// held out over the wall and what he gave, a gift left on the wall, the warning signs at their moments (only ones he
+// can see: the brain chose them by his seeing), the story beats (the knock at the west gate first; the call from
+// below the mountain), and how it ends: back the way they came; caught in their lie, very still and then away
+// backwards; out at the forest or the lake only, the turn. Their shadow shows the true shape only once he can see
+// it (seeing 2, or the sibling's lantern), and while the shadow tell lasts. The Parent is session C: a walk or a sit
+// of its own draws nothing yet, and on the visits it comes along to, only the children are drawn.
+const NB_WIDE = [-14.45, -13.0], NB_FRONT = 5.0, NB_COPE = 4.42, NB_TOP = .435;   // (the longer low stretch; the front row; the coping: z, height)
+const NB_DOWN = [-70, 14];           // "down the mountain": west, the way the road goes down
+const NB_LIGHTS = [[-98, -74], [-104, -79], [-92, -81], [-109, -85]];   // where the lights are seen going down: high on the north-west face, above the trees (no path there)
+const NB_SIBS = { tallghost: ['ghost', () => ({})], tallmask: ['oldmask', () => ({ shin: nbTex(NB_SKIN, 'fur', .003), fore: nbTex(NB_SKIN, 'fur', .003) })] };
+const NB_V = .85, NB_GAP = 1.7;      // their pace (m/s); seconds between one and the next in a file
+const nbHash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
+// a costume worn as far as it has worn (0 to 1): the colours dulled and greyed; past half, a patch or two sewn on
+// (found by a ray at the costume's front, so they sit on whatever it is: a sheet, a suit, a box)
+function nbWear(N, w, seed) {
+  if (w < .03) return;
+  const B = N.B, done = new Map(), hsl = {};
+  B.g.traverse(o => {
+    if (!o.isMesh || !o.material?.isMeshStandardMaterial || o.material === B.skin) return;
+    const m0 = o.material; if (m0.emissiveIntensity > 0 && m0.emissive.getHex()) return;   // (a glow: the pumpkin's lit grin stays lit)
+    let m = done.get(m0);
+    if (!m) { m = m0.clone(); m.color.getHSL(hsl); m.color.setHSL(hsl.h, hsl.s * (1 - .55 * w), hsl.l + (.42 - hsl.l) * .3 * w); m.roughness = Math.min(1, m.roughness + .1 * w); done.set(m0, m); }
+    o.material = m;
+  });
+  if (w < .5) return;
+  B.g.updateMatrixWorld(true);
+  const ray = new T.Raycaster(), hits = [], S = B.S || 1; B.g.traverse(o => { if (o.isMesh && o.material !== B.skin) hits.push(o); });
+  for (let i = 0; i < (w > .75 ? 3 : 2); i++) {
+    const from = B.g.localToWorld(V((nz(seed * 3 + i) - .5) * .16, (i === 2 ? .55 : .95 + nz(seed + i * 5) * .28) * S, .9)), dir = V(0, 0, -1).transformDirection(B.g.matrixWorld);
+    ray.set(from, dir); const h = ray.intersectObjects(hits, false)[0]; if (!h?.face) continue;
+    const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
+    const p = new T.Mesh(A.box(.06 + nz(seed + i) * .03, .055 + nz(seed + i * 9) * .03, .008), nbTex(['#6a5a48', '#4a5a6a', '#7a4a3a', '#5a6a4a'][Math.floor(nz(seed * 7 + i) * 4)], 'weave', .004));
+    p.position.copy(h.point).addScaledVector(n, .004); p.lookAt(p.position.clone().add(n)); p.rotateZ((nz(seed + i * 2) - .5) * .7); p.updateMatrixWorld();
+    h.object.attach(p);
+  }
+}
+function nbMember(root, m, seed) {
+  const sib = NB_SIBS[m.sib], key = sib ? sib[0] : NB_COSTUMES[m.costume] ? m.costume : 'ghost';
+  const N = nbMake(root, key, sib ? { fold: .35, mats: sib[1](), perch: .03, seed, scale: 1.35 } : { seed, grin: 1 + .45 * (m.grin || 0) });
+  nbWear(N, m.wear || 0, seed);
+  return N;
+}
+// a small thing, by its name: a gift left on the wall, what he dropped in the sack
+function nbThing(parent, name = '', food = false) {
+  const n = String(name).toLowerCase(), g = G(parent), paper = A.mat('#e2d6bc', 0, .9), wood = tex('#6a4a2e', 'brushed', .004);
+  if (n.includes('logs')) for (let i = 0; i < 3; i++) P(g, A.cyl(.045, .045, .36, 7), wood, [(i - 1) * .09, .045 + (i === 1 ? .075 : 0), 0], { rot: [Math.PI / 2, 0, 0] });
+  else if (n.includes('fish') && !n.includes('lure')) { P(g, A.ico(.045, 1), A.mat('#9a7a4a', .1, .5), [0, .03, 0], { scale: [2.4, .7, .9] }); P(g, new T.ConeGeometry(.035, .06, 4), A.mat('#8a6a3a', .1, .6), [-.13, .03, 0], { rot: [0, 0, Math.PI / 2] }); }
+  else if (n.includes('candle')) { P(g, A.cyl(.018, .02, .12, 8), A.mat('#e6e2da', 0, .7), [0, .06, 0]); P(g, new T.ConeGeometry(.008, .025, 6), A.mat('#a8c8ff', 0, .3, { emissive: '#6a9ae0', emissiveIntensity: 1.2 }), [0, .135, 0]); }   // (it burns cold: blue)
+  else if (n.includes('key')) { const iron = A.mat('#6e6250', .8, .4); P(g, new T.TorusGeometry(.018, .005, 4, 10), iron, [-.05, .005, 0], { rot: [Math.PI / 2, 0, 0] }); P(g, A.box(.07, .007, .007), iron, [0, .005, 0]); P(g, A.box(.008, .007, .018), iron, [.03, .005, .01]); }
+  else if (n.includes('drawing')) P(g, A.box(.21, .003, .15), paper, [0, .002, 0], { rot: [0, .25, 0] });
+  else if (n.includes('model')) { const st = A.mat('#8a8478', 0, .9); P(g, A.box(.12, .05, .1), st, [0, .025, 0]); P(g, A.box(.035, .08, .035), st, [.04, .04, .03]); P(g, A.box(.006, .014, .006), A.mat('#5a5a60', .5, .5), [-.02, .057, -.02]); }   // (the tiny figure where he stands)
+  else if (n.includes('teeth')) { P(g, A.cyl(.035, .035, .08, 9), A.mat('#b8c8c8', .1, .15, { transparent: true, opacity: .55 }), [0, .04, 0]); for (let i = 0; i < 9; i++) P(g, A.cyl(.004, .006, .014, 4), A.mat('#e8e0c8', 0, .5), [(nz(i) - .5) * .045, .008 + (i % 3) * .012, (nz(i * 3) - .5) * .045], { rot: [nz(i * 5) * 2, 0, nz(i * 7)] }); }
+  else if (n.includes('sock')) P(g, A.box(.05, .02, .13), tex('#8a3a3a', 'weave', .004), [0, .01, 0], { rot: [0, .4, 0] });
+  else if (n.includes('conker')) { P(g, A.ico(.022, 1), A.mat('#6a3a1e', 0, .35), [0, .022, 0]); bone(g, [0, .04, 0], [.08, .004, .03], .002, .002, A.mat('#d8ccb0', 0, .9), 4, 0); }
+  else if (n.includes('sweet') || n.includes('pebbles')) { P(g, A.ico(.022, 1), paper, [0, .018, 0], { scale: [1.4, .8, 1] }); for (const sx of [1, -1]) P(g, new T.ConeGeometry(.014, .03, 5), paper, [sx * .042, .018, 0], { rot: [0, 0, sx * Math.PI / 2] }); }   // (a twist of paper)
+  else if (n.includes('lure')) P(g, A.ico(.015, 1), A.mat('#c8b060', .7, .3), [0, .015, 0], { scale: [2.2, 1, 1] });
+  else if (food) P(g, A.ico(.035, 1), A.mat('#b8442e', 0, .5), [0, .035, 0]);   // (something to eat: as an apple)
+  else wareModel(g, n);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+function nbLive(root, a) {
+  const nb0 = a.nb || {}, C = 1800;
+  if (a.kind === 'parent' || !(nb0.members || []).length) return () => {};   // (the Parent's own walks and sits: session C)
+  const clock = visitClock(root, C), LEN = a.start && a.end ? (Date.parse(a.end) - Date.parse(a.start)) / 1000 : C;
+  let ap = a; root.userData.update = x => { ap = x; };   // (the page hands on the newest: what he chose, what they did)
+  const sinceOf = iso => (Date.parse(iso) - Date.parse(a.start)) / 1000, seed = nbHash(a.id || 'nb');
+  const out = nb0.spot === 'forest' || nb0.spot === 'lake', wide = nb0.spot === 'wide';
+  const M = nb0.members.map((m, i) => { const N = nbMember(root, m, seed + i * 7 + 1); N.B.g.visible = false; return { N, m, i, sib: !!m.sib, ph: 0, yaw: Math.PI / 2 }; });
+  const kids = M.filter(x => !x.sib), sibs = M.filter(x => x.sib), order = [...kids, ...sibs];
+  const asker = kids[0] || M[0], knocks = !out && (nb0.beats || []).some(b => b.beat === 'knock');
+  const fam = a.nbFam || {}, sees = (a.seeing ?? 0) >= 2 || !!fam.lantern;   // (his seeing, or the sibling's lantern: their true shadows)
+  const headW = M[0].N.B.R.J.head.w, seen = {};
+  for (const x of M) { if (!nb0.sack || x.sib) x.N.sack.visible = false; }
+  root.userData.view = [[-12.9, 2.3, 1.4], [-16.3, 1.0, 5.2]];
+  root.userData.nbm = M;   // (for testing)
+  let meet = null, placed = false;
+  root.userData.meetAt = p => { meet = p.clone(); placed = false; };   // out there: the page says where (a little way from him)
+  const knightAt = () => A.K?.root ? A.K.root.getWorldPosition(V()) : null;
+  const plan = () => {   // where each stands, the way each comes in, and when
+    placed = true;
+    const lane = NB_IN.slice(0, 5);
+    if (!out) {
+      kids.forEach((x, j) => {
+        let px, pz;
+        if (!wide) [px, pz] = [[NB_SPOT[0], NB_SPOT[1]], [-15.6, 5.45], [-16.95, 5.5]][j] || [-16.25 + (j - 3) * .6, 6.1];   // (the low stretch is only 80 cm: one at it, the others just by)
+        else { const row = j < 4 ? 0 : 1, q = row ? j - 4 : j, cnt = row ? kids.length - 4 : Math.min(4, kids.length);
+          px = row ? -14.2 + q * .8 : cnt > 1 ? NB_WIDE[0] + (NB_WIDE[1] - NB_WIDE[0]) * q / (cnt - 1) : -13.85; pz = NB_FRONT + (row ? .85 : 0); }
+        x.spot = [px, pz, Math.PI]; x.ask = nb0.sack && (wide ? j < 4 : j === 0);
+        x.path = [...lane, ...(wide ? [[px, pz + .7]] : []), [px, pz]];
+      });
+      const cx = kids.length ? kids.reduce((s, x) => s + x.spot[0], 0) / kids.length : NB_SPOT[0];
+      sibs.forEach((x, j) => { const px = cx + (j - (sibs.length - 1) / 2) * 1.1, pz = NB_FRONT + 1.6; x.spot = [px, pz, Math.PI]; x.path = [...lane, [px, pz]]; });   // (minding: a step back)
+    } else {   // out at the forest edge or the lake: a little way off from him, facing him; in from behind them
+      const K = knightAt(), T0 = meet || V(NB_SPOT[0], 0, NB_SPOT[1]), k = K || T0.clone().add(V(0, 0, -3));
+      let ux = T0.x - k.x, uz = T0.z - k.z, d = Math.hypot(ux, uz) || 1; ux /= d; uz /= d;
+      let cx = k.x + ux * Math.max(d, 3.4), cz = k.z + uz * Math.max(d, 3.4); const g0 = gy(cx, cz);
+      let ang = Math.atan2(ux, uz);
+      for (const da of [0, .9, -.9, 1.8, -1.8]) {   // (not in from the water: the ground along the way no lower than where they stand)
+        const a2 = Math.atan2(ux, uz) + da; if ([3, 6, 9, 12].every(r => gy(cx + Math.sin(a2) * r, cz + Math.cos(a2) * r) > g0 - .25)) { ang = a2; break; } }
+      const px = Math.cos(Math.atan2(ux, uz)), pz = -Math.sin(Math.atan2(ux, uz));   // (across: side by side)
+      const at = (x, c0, c1) => { const q = x.sib ? sibs.indexOf(x) - (sibs.length - 1) / 2 : kids.indexOf(x) - (kids.length - 1) / 2, back = x.sib ? 1.5 : 0; return [c0 + px * q * .85 + ux * back, c1 + pz * q * .85 + uz * back]; };
+      const wet = (A.water ?? -9) + .2;   // never in the water: the whole group a step uphill from it, until all are dry
+      for (let n = 0; n < 16; n++) { const w = order.map(x => at(x, cx, cz)).sort((p, q) => gy(...p) - gy(...q))[0]; if (gy(...w) >= wet) break;
+        const e = .2, gx = gy(w[0] + e, w[1]) - gy(w[0] - e, w[1]), gz = gy(w[0], w[1] + e) - gy(w[0], w[1] - e), gl = Math.hypot(gx, gz) || 1; cx += gx / gl * .3; cz += gz / gl * .3; }
+      order.forEach((x, j) => { const [sx, sz] = at(x, cx, cz);
+        x.spot = [sx, sz, Math.atan2(k.x - sx, k.z - sz)]; x.path = [[sx + Math.sin(ang) * 13, sz + Math.cos(ang) * 13], [sx, sz]]; });
+    }
+    let t0 = 0;
+    order.forEach((x, j) => {
+      x.ph = []; x.t0 = t0 + j * NB_GAP + nz(seed + j) * .5; let t = x.t0;
+      if (knocks && x === asker) {   // the story beat: round to the west gate first, a knock in a rhythm, a wait, and back
+        const go = [...NB_IN.slice(0, 5), ...NB_GATE.slice(1)], back = [...NB_GATE].reverse().concat([x.spot.slice(0, 2)]);
+        x.ph.push({ t0: t, t1: t += pathLen(go) / NB_V, path: go }, { t0: t, t1: t += 7, knock: true }, { t0: t, t1: t += pathLen(back) / NB_V, path: back });
+        t0 = x.ph[1].t1 - NB_GAP;   // (the others come once it has knocked, and is on its way back)
+      } else x.ph.push({ t0: t, t1: t += pathLen(x.path) / NB_V, path: x.path });
+      x.arrive = t; x.out = [...x.path].reverse(); x.outLen = pathLen(x.out);
+    });
+    const early = (nb0.ambient === 'lights') ? 75 : 0;   // (gone a little early, so the lights are seen after)
+    order.forEach((x, j) => { x.tl = Math.max(x.arrive + 5, LEN - early - x.outLen / NB_V - (order.length - 1 - j) * NB_GAP - 2); });
+  };
+  const posAt = (x, s) => {   // coming, or there
+    if (s < x.t0) return null;
+    for (const p of x.ph) if (s < p.t1) { if (p.knock) return { x: NB_GATE.at(-1)[0], z: NB_GATE.at(-1)[1], yaw: Math.PI / 2, knock: s - p.t0 };
+      const [px, pz, yaw] = atDist(p.path, (s - p.t0) * NB_V); return { x: px, z: pz, yaw, walk: NB_V }; }
+    return { x: x.spot[0], z: x.spot[1], yaw: x.spot[2], stay: s - x.arrive };
+  };
+  const leaveAt = (x, s, L) => {   // going: the way they came (backwards, still facing him, if caught)
+    const d = (s - L.t - (L.freeze || 0)) * L.v;
+    if (d < 0) return { x: x.spot[0], z: x.spot[1], yaw: x.spot[2], stay: s - x.arrive, freeze: true };
+    if (d >= x.outLen) return { gone: true };
+    const [px, pz, yaw] = atDist(x.out, d); return { x: px, z: pz, yaw: L.back ? yaw + Math.PI : yaw, walk: L.back ? -L.v : L.v, leaving: true };
+  };
+  const tells = (nb0.tells || []).map(x => ({ ...x, t: x.at * LEN })), tell = k => tells.find(x => x.tell === k);
+  const lateOne = M[M.length > 1 ? 1 + Math.floor(nz(seed * 5) * (M.length - 1)) : 0], slipper = tell('slip') && (() => { const w = tell('slip').who; const c = M[w ?? -1]; return c && (c.N.c.mask || c.N.c.slip) ? c : M.find(x => x.N.c.mask || x.N.c.slip); })();
+  const call = (nb0.beats || []).find(b => b.beat === 'call'), tCall = call ? call.at * LEN : null;
+  const turnW = out && nb0.turn ? M[nb0.turn.who] : null;
+  // the lights going down the mountain where there is no path, after they have gone
+  const lights = nb0.ambient === 'lights' ? NB_LIGHTS.map(([x, z], i) => { const m = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#ffaa4a', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+    m.scale.setScalar(3.4); m.visible = false; root.add(m); return { m, x, z, i }; }) : [];   // (soft points of light: far off, a mesh would be a pixel)
+  // what he gave (dropped in the sack), a gift or something left on the wall, handed back
+  let given = null, left = null, back = null;
+  const wallAt = (x0, z0) => out ? [x0, gy(x0, z0), z0] : [x0, gy(x0, NB_COPE) + NB_TOP, NB_COPE];
+  const tick = (t, dt = 1 / 60) => {
+    dt = Math.min(dt, .1);
+    if (!placed) plan();
+    const s = clock(t).since, nb = ap.nb || nb0, cam = A.camera.position, K = knightAt();
+    const chT = ap.chose?.at ? sinceOf(ap.chose.at) : null;
+    const flag = f => nb[f] ? (seen[f] ??= chT != null && chT <= s + 1 ? chT : s) : null;   // (when it happened: his choice, or when the page first heard)
+    const tBack = flag('caught') ?? flag('averted');
+    const tTurn = turnW && nb.turned ? Math.max(flag('turned'), (nb.turn?.at ?? nb0.turn.at) * LEN) : null;
+    const tTreat = ap.chose?.choice === 'treat' && nb.treated ? flag('treated') : null, gave = nb.given, food = gave?.kind === 'food';
+    const tricks = !!A.page?.allowed;   // (the viewer's "No tricks, please": no looks out at you)
+    const atK = K ? [K.x, K.z] : [-10, 0], lookYou = [cam.x, cam.z];
+    const uni = tell('unison'), uniOn = uni && s > uni.t && s < uni.t + 6, still = tell('still'), late = tell('late'), sh = tell('shadow');
+    const calling = tCall != null && s > tCall && s < tCall + 1.6;
+    for (const x of M) {
+      const N = x.N, B = N.B;
+      if (x === turnW && tTurn != null && s >= tTurn + 1.3) { turnTick(x, s - tTurn, t, dt, K); continue; }
+      let L;
+      const j = order.indexOf(x);   // (going, one after another, as they came: the ways in meet in the lane)
+      if (tBack != null) L = { t: Math.max(tBack, x.arrive), v: .55, back: true, freeze: 2.2 + (out ? 0 : j * 2) };
+      else if (tTurn != null) L = { t: Math.max(tTurn + 8, LEN - x.outLen / .55 - 3 - j * 2), v: .55, back: true };
+      else if (tCall != null && s >= tCall + 1.4) L = { t: Math.max(tCall + 1.4 + (out ? 0 : j * .7), x.arrive), v: 1.5 };
+      else L = { t: x.tl, v: NB_V };
+      const p = s < L.t ? posAt(x, s) : leaveAt(x, s, L);
+      if (!p || p.gone) { B.g.visible = false; N.sync(); continue; }
+      B.g.visible = true;
+      const pose = { walk: null, look: null, tilt: 0, splay: N.c.splay };
+      if (p.walk) { x.ph2 = (x.ph2 || 0) + Math.abs(p.walk) * dt / (.62 * (1 + B.u) * B.S) * Math.PI * Math.sign(p.walk); pose.walk = x.ph2; }
+      if (p.knock != null) { const k = p.knock;   // knock-knock-knock, knock-knock; a wait; a look your way
+        if (k < 3.6) { pose.knock = smooth(0, .5, k) * (1 - smooth(3.1, 3.6, k)); pose.knockT = t - k + .4; pose.look = [-16.5, 0]; }
+        else { pose.look = k < 5.4 ? [-16.5, 0] : atK; pose.tilt = k > 4.4 ? .25 : 0; } }
+      if (p.stay != null && !p.leaving) {   // there: looking about, at him, at each other; the sack held out over the wall
+        const k = p.stay, w = Math.floor((s + x.i * 1.3) / 6), r = nz(w * 13 + seed + x.i * 3);
+        pose.look = out ? atK : k < 1.4 ? [x.spot[0], 1.5] : r < .45 ? atK : r < .62 && M.length > 1 ? (() => { const o = M[(x.i + 1 + Math.floor(r * 7)) % M.length].N.B.g.position; return [o.x, o.z]; })()
+          : r < .9 || !tricks || nz(w * 7 + x.i) < .5 ? [x.spot[0] + (nz(w * 3 + x.i) - .5) * 7, out ? x.spot[1] : 1 + (nz(w * 5) - .5) * 5] : lookYou;
+        pose.tilt = nz(w * 7 + x.i) > .7 ? .26 : 0;
+        if (x.ask) {
+          let want = ((k - 1.4) % 65) < 40 && k > 1.4 ? 1 : 0;   // (out for a while, rested a while)
+          if (tTreat != null && x === asker) want = s < tTreat + .9 ? 1 : !gave && s > tTreat + 5 && s < tTreat + 8 ? 1 : 0;   // (refused: held out again, to hand it back)
+          else if (ap.met && chT != null && s > chT) want = 0;
+          x.askK = (x.askK || 0) + (want - (x.askK || 0)) * Math.min(1, dt * 1.6); pose.ask = x.askK;
+        }
+        if (x === asker && tTreat != null) {   // the treat: it drops in; they look into the sack; food goes in at the mouth hole and is gone
+          const e = s - tTreat;
+          if (!given) { given = nbThing(root, gave?.name || 'sweet', food || !gave); given.visible = false; }
+          if (e > .8 && e < 2.6) pose.down = 1;
+          given.visible = e >= 0 && e < .45 || (food && e > 2.7 && e < 3.9);
+          if (e >= 0 && e < .45) { const q = N.sack.getWorldPosition(V()); given.position.set(q.x, q.y + .3 * (1 - (e / .45) ** 2) - .02, q.z); }
+          else if (food && e > 2.7 && e < 3.9) { const q = B.arm[-N.c.bagHand].wr.localToWorld(V(0, -.08, .03)); given.position.copy(q); }
+          if (food && e > 2.6 && e < 4.4) { const kk = smooth(2.6, 3.1, e) * (1 - smooth(3.9, 4.4, e)), sx = -N.c.bagHand; pose.hand = [sx, kk]; }
+          if (!gave && e > 8 && !back) back = nbThing(root, 'sweet', true);   // (handed back over the wall: there it stays)
+        }
+        if (uniOn) { pose.look = tricks ? lookYou : atK; pose.tilt = .3; }
+        if (still && s > still.t + .25 && s < still.t + 20) pose.freeze = true;
+        if (late) { const l0 = x === lateOne ? late.t + 1.1 : late.t; if (s > l0 && s < l0 + 1.4) pose.laugh = smooth(0, .2, s - l0) * (1 - smooth(1.1, 1.4, s - l0)); }
+        if (tTurn != null && s > tTurn) { pose.freeze = x === turnW; if (x !== turnW) pose.look = atK; }   // (one goes completely still; the others watch him)
+      }
+      if (p.freeze) pose.freeze = true;
+      if (calling) pose.look = NB_DOWN;   // a call from below the mountain: every head turns at once
+      const fast = uniOn || calling; if (fast !== x.fast) { x.fast = fast; B.R.rate('head', fast ? 40 : headW); B.R.rate('neck', fast ? 40 : headW); }
+      const e = Math.atan2(Math.sin(p.yaw - x.yaw), Math.cos(p.yaw - x.yaw)); x.yaw += e * Math.min(1, dt * 5);
+      B.g.position.set(p.x, gy(p.x, p.z), p.z); B.g.rotation.y = x.yaw;
+      if (nb0.ambient === 'downhill' && p.leaving && p.walk > 0) {   // walking away downhill, never any smaller
+        x.d0 ??= cam.distanceTo(B.g.position); B.g.scale.setScalar(B.S * Math.min(3, Math.max(1, cam.distanceTo(B.g.position) / x.d0))); }
+      const sl = x === slipper ? s - tell('slip').t : -9; if (sl > .45 && sl < 1.7) pose.hand = [-1, smooth(.45, .85, sl) * (1 - smooth(1.25, 1.7, sl))];   // (the hand pushes the mask back)
+      N.shadowK = sees ? 1 : sh && (sh.who == null || sh.who === x.i) ? smooth(sh.t, sh.t + 2.5, s) * (1 - smooth(sh.t + 20, sh.t + 23, s)) : 0;
+      nbPose(N, pose, t, dt);
+      if (x === slipper) nbSlip(N, nbSlipK(sl));
+    }
+    // on the wall top by them: what one of them left after a good meeting, or (if he gave nothing) a wrong little gift
+    if (nb.gift && !left && chT != null && s > chT + (tTreat != null ? 10 : 6)) { const q = asker.spot; left = nbThing(root, nb.gift); left.position.set(...wallAt(q[0] + (out ? Math.sin(q[2]) * .7 : .1), q[1] + (out ? Math.cos(q[2]) * .7 : 0))); left.rotation.y = nz(seed) * 3; }
+    if (nb.left && !left && s > asker.tl + 2) { const q = asker.spot; left = nbThing(root, nb.left); left.position.set(...wallAt(q[0] + (out ? Math.sin(q[2]) * .7 : .1), q[1] + (out ? Math.cos(q[2]) * .7 : 0))); left.rotation.y = nz(seed) * 3; }
+    if (back && !back.userData.put) { back.userData.put = true; const q = asker.spot; back.position.set(...wallAt(q[0] - .12, q[1])); }
+    for (const l of lights) {   // (a minute or so, after they've gone: slow, going down, off any path)
+      const u = s - (LEN - 70) - l.i * 3, on = u > 0 && s < LEN - 2; l.m.visible = on; if (!on) continue;
+      const d = Math.hypot(l.x + 10, l.z), x = l.x - (l.x + 10) / d * u * .3 + Math.sin(u * .09 + l.i) * 1.5, z = l.z - l.z / d * u * .3; l.m.position.set(x, gy(x, z) + 1.4, z);   // (down the face, toward the bowl, wandering)
+      l.m.material.opacity = smooth(0, 4, u) * (1 - smooth(LEN - 6, LEN - 2, s)) * (.75 + .25 * Math.sin(t * 2.3 + l.i * 2)); }
+  };
+  // (they stand on the ground as it is drawn: near the shore the smooth land and its mesh differ by a few cm)
+  return (t, dt) => { const g0 = A.ground; if (A.meshGround) A.ground = A.meshGround; try { tick(t, dt); } finally { A.ground = g0; } };
+  // the turn (out there only): held stillness (above); the costume flung off, away from him; it unfolds (fast, a
+  // little past its size and back), rears up, its head snaps round (to you, unless "No tricks"; else to him) and the
+  // teeth show; then low and wide, and it comes toward him, slowly, as if under water, never nearer than a few metres;
+  // near the end it scuttles off and is gone
+  function turnTick(x, el, t, dt, K) {
+    const N = x.N, B = N.B, S = B.S, st = x.tn ??= { x: B.g.position.x, z: B.g.position.z, yaw: x.yaw, vx: 0, vz: 0, r: 1, fold0: B.u };
+    const k0 = K || V(st.x, 0, st.z - 4), viewer = A.page?.allowed ? A.camera.position.clone() : V(k0.x, k0.y + 1.2, k0.z);
+    if (!st.drops) { const aw = V(st.x - k0.x, 0, st.z - k0.z).normalize(); st.drops = nbFling(N, root, aw); B.reveal(); N.twin.reveal(true); B.setFaces(nz(seed) > .5 ? 'many' : 'few');
+      N.crawl = true; st.beast = nbBeast(N); for (const j in B.R.J) B.R.rate(j, 26); N.sack.visible = false;
+      if (el > 6) for (let i = 0; i < 200; i++) nbFly(st.drops, .05); }   // (the page opened after it happened: the rags have landed)
+    nbFly(st.drops, dt);
+    const k = Math.min(1, Math.max(0, (el - 1.3) / .4)), c1 = 1.3; B.setFold(st.fold0 + (1 - st.fold0) * (1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2));
+    B.teeth.visible = el > 1.75; B.teeth.scale.setScalar(Math.max(.001, smooth(1.75, 1.85, el)) * (1 + Math.sin(t * .9) * .05));
+    if (el > 2.4 && !st.calm) { st.calm = true; for (const j in B.R.J) B.R.rate(j, /^(sh|el|e2|wr)/.test(j) ? 6 : 4.5); }
+    const Dm = 2.9 * S, s = clock(t).since, going = s > LEN - 40;   // (never nearer him than this; near the end, away)
+    const ok = (px, pz) => Math.hypot(px - k0.x, pz - k0.z) >= Dm, proj = (px, pz) => { if (ok(px, pz)) return [px, pz]; const d = Math.hypot(px - k0.x, pz - k0.z) || 1; return [k0.x + (px - k0.x) / d * Dm, k0.z + (pz - k0.z) / d * Dm]; };
+    const dx = k0.x - st.x, dz = k0.z - st.z, d = Math.hypot(dx, dz) || 1;
+    let wx = 0, wz = 0, rate = el < 3.4 ? 9 : 1.3;
+    if (!ok(st.x, st.z)) { const [px, pz] = proj(st.x, st.z), q = Math.hypot(px - st.x, pz - st.z) || 1; wx = (px - st.x) / q * 2.4; wz = (pz - st.z) / q * 2.4; rate = 9; }
+    else if (going) { wx = -dx / d * .9 * S; wz = -dz / d * .9 * S; rate = 3; }
+    else if (el > 3.4) {
+      if (st.go ? d < 3.4 * S : d > 4.4 * S) st.go = !st.go;
+      if (st.go) { const sp = (1 - smooth(.15, .5, st.r)) * .3 * S; wx = dx / d * sp; wz = dz / d * sp; }
+    }
+    const e = 1 - Math.exp(-rate * dt); st.vx += (wx - st.vx) * e; st.vz += (wz - st.vz) * e;
+    [st.x, st.z] = proj(st.x + st.vx * dt, st.z + st.vz * dt);
+    const sp = Math.hypot(st.vx, st.vz), rt = el < 3.4 || !(st.go || sp > .04) || going ? (going ? 0 : 1) : 0;
+    st.r += (rt - st.r) * (1 - Math.exp(-(rt > st.r ? 1.5 : 3) * dt));
+    const yw = el > 3.4 && sp > .05 ? Math.atan2(st.vx, st.vz) : el > 2.4 ? Math.atan2(dx, dz) : st.yaw, ye = Math.atan2(Math.sin(yw - st.yaw), Math.cos(yw - st.yaw));
+    st.yaw += ye * Math.min(1, dt * (going ? 3 : 1.2));
+    B.g.visible = !(going && d > 22);
+    B.g.position.set(st.x, gy(st.x, st.z), st.z); B.g.rotation.y = st.yaw;
+    const fw = V(st.x + Math.sin(st.yaw) * 3, 1.4, st.z + Math.cos(st.yaw) * 3);
+    st.beast.tick({ quick: (rate > 5 || going) && sp > .3, r: st.r, yaw: st.yaw, vx: st.vx, vz: st.vz, look: going ? fw : el > 1.75 ? viewer : fw, snap: el < 2.6 ? 40 : 3, roll: Math.sin(el * .4) * .3 * smooth(4, 6, el) }, t, dt);
+    B.voidTick(t); N.sync();
+  }
+}
+// what a trick of theirs left (a trace for a few hours after they went: brain/neighbours.traces), put right as the
+// hours go: the logs back on the pile, the buckets the right way up and away, the chalk rubbed off, the string cut
+function nbMisspell(name, s) {
+  const u = String(name || 'Rooken').toUpperCase(), i = 1 + Math.floor(nz(s) * Math.max(1, u.length - 2)), k = Math.floor(nz(s * 3) * 3);
+  let w = k === 0 ? u.slice(0, i) + (u[i + 1] || '') + u[i] + u.slice(i + 2) : k === 1 ? u.slice(0, i) + u.slice(i + 1) : u.slice(0, i) + u[i] + u.slice(i);
+  if (w === u) w = u.slice(0, i) + u.slice(i + 1);
+  return w;
+}
+function nbTrickTrace(root, tr) {
+  const since = Date.parse(tr.since), H = (tr.hours || 4) * 3600, seed = nbHash(tr.id);
+  const f = () => Math.min(1, Math.max(0, (Date.now() - since) / 1000 / H));
+  const gate = A.gate?.g;
+  if (tr.trick === 'woodpile') {   // the top of the woodpile pulled down, the logs rolled all over the grass
+    let logs = null;   // (the pile is furnished a little after the page starts: the logs once it is there)
+    return () => { if (!logs) { const pile = A.outside?.pile; if (!pile) return; logs = [];
+        // where they can lie: open ground round the pile (nothing overhead, nothing in the way at either end), found
+        // once by rays down through what is near (every keep's buildings stand in their own places)
+        const near = [], ray = new T.Raycaster(), dn = V(0, -1, 0), sp = new T.Sphere();
+        A.scene.traverse(m => { if (!m.isMesh || m.isSprite || m.isInstancedMesh) return; for (let v = m; v; v = v.parent) if (!v.visible) return;
+          if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); sp.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
+          if (Math.hypot(sp.center.x - pile.x, sp.center.z - pile.z) < 7 + sp.radius && sp.radius < 40) near.push(m); });
+        const open = (x, z) => { ray.set(V(x, 5, z), dn); const h = ray.intersectObjects(near, false)[0]; return !h || h.point.y < gy(x, z) + .1; };
+        const spots = [];
+        for (let k = 0; k < 60 && spots.length < 8; k++) { const a = nz(seed + k * 3) * 6.283, d = 1 + nz(seed + k * 5) * 2.4, x = pile.x + Math.sin(a) * d, z = pile.z + Math.cos(a) * d, yaw = nz(seed + k) * 6.28;
+          const ex = Math.cos(yaw) * .27, ez = -Math.sin(yaw) * .27;   // (its two ends)
+          if (open(x, z) && open(x + ex, z + ez) && open(x - ex, z - ez) && spots.every(q => Math.hypot(q[0] - x, q[1] - z) > .4)) spots.push([x, z, yaw]); }
+        for (const [x, z, yaw] of spots) logs.push(P(root, A.cyl(.085, .085, .5, 7), A.M.wood, [x, gy(x, z) + .085, z], { rot: [0, yaw, Math.PI / 2] })); }
+      const n = Math.ceil(logs.length * (1 - smooth(.55, .95, f()))); logs.forEach((l, i) => { l.visible = i < n; }); };
+  }
+  if (tr.trick === 'buckets') {   // every bucket turned upside down, and one full of pinecones
+    const wood = tex('#7a5a3a', 'brushed', .004), iron = A.mat('#4a4c50', .6, .5), all = G(root);
+    [[-9.6, 3.25, 1], [-9.35, 1.9, 1], [-7.3, 2.9, 1], [-9.75, .85, 0]].forEach(([x, z, down], i) => {   // (round the well, on open ground: probed)
+      const b = G(all, [x, gy(x, z), z], [0, nz(seed + i) * 6, 0]);
+      P(b, A.cyl(down ? .135 : .17, down ? .17 : .135, .36, 12), wood, [0, .18, 0]);
+      for (const y of [.07, .28]) P(b, A.cyl(.17 - (down ? .3 - y : y) * .1 + .004, .17 - (down ? .3 - y : y) * .1 + .006, .025, 12), iron, [0, y, 0], { jitter: 0 });
+      if (!down) { P(b, A.cyl(.155, .155, .01, 12), A.mat('#1a140e', 0, 1), [0, .33, 0], { jitter: 0 });
+        for (let k = 0; k < 9; k++) { const a = k * 2.4, r = k ? .045 + (k % 3) * .03 : 0; P(b, new T.ConeGeometry(.028, .07, 6), tex('#6a4a2a', 'brushed', .006), [Math.cos(a) * r, .36 + (k % 2) * .03, Math.sin(a) * r], { rot: [nz(k) * 1.4 - .7, 0, nz(k * 3) * 1.4 - .7] }); } }
+    });
+    return () => { all.visible = f() < .8; };
+  }
+  if (tr.trick === 'chalk' && gate) {   // his name chalked on the gate, spelled wrong (one letter the wrong way round)
+    const word = nbMisspell(A.knightName, seed), flip = Math.floor(nz(seed * 7) * word.length);
+    const mat = new T.MeshStandardMaterial({ map: canvasTex(512, 128, (c, w, h) => {
+      c.font = '700 74px "Trebuchet MS", sans-serif'; c.textBaseline = 'middle'; const cw = Math.min(70, (w - 40) / word.length);
+      for (let i = 0; i < word.length; i++) { c.save(); c.translate(26 + cw * (i + .5), h / 2 + (nz(seed + i) - .5) * 18); c.rotate((nz(seed + i * 3) - .5) * .35); if (i === flip) c.scale(-1, 1);
+        for (let p = 0; p < 3; p++) { c.fillStyle = `rgba(236,232,220,${.5 - p * .1})`; c.fillText(word[i], -cw * .4 + (nz(i + p) - .5) * 3, (nz(i * 2 + p) - .5) * 3); } c.restore(); }
+      c.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 1400; k++) { c.fillStyle = `rgba(0,0,0,${.3 + nz(k) * .5})`; c.fillRect(nz(k * 1.3) * w, nz(k * 2.7) * h, 2, 2); } }),
+      transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
+    const pl = new T.Mesh(new T.PlaneGeometry(1.1, .275), mat); pl.position.set(-.028, .64, .77); pl.rotation.y = -Math.PI / 2; gate.add(pl);
+    return Object.assign(() => { mat.opacity = .92 * (1 - smooth(.6, 1, f())); }, { dispose: () => gate.remove(pl) });
+  }
+  if (tr.trick === 'tied' && gate) {   // tied shut from the outside with costume string, in knots (cut when he opens it)
+    const str = A.mat('#d8742a', 0, .9), knots = G(gate);
+    for (const [a, b] of [[[-.06, .45, 1.25], [-.375, .6, 1.75]], [[-.06, .75, 1.3], [-.375, .5, 1.82]], [[-.06, .92, 1.2], [-.375, 1.05, 1.7]], [[-.06, .58, 1.33], [-.375, .85, 1.66]]]) {
+      bone(knots, a, b, .006, .006, str, 4, 0); for (const q of [a, b]) P(knots, A.ico(.014, 0), str, q, { jitter: .004 }); }
+    return Object.assign(() => { knots.visible = (A.gate?.open ?? 0) < .05 && f() < .9; }, { dispose: () => gate.remove(knots) });
+  }
+  return () => {};
+}
+
 // ------------------------------------------------------------------ THE PARENT (mockup: two versions to compare)
 // The Neighbours' head of family. Not one of them: no void, no folding; its face is its own. The Hand's owner simply
 // decided it is their parent, so its parenting is an imitation, a little wrong. Dressed as an ordinary neighbour: a
@@ -14136,6 +14463,7 @@ BEASTS.neighbours = {
   view: [[-12.9, 2.3, 1.4], [-16.3, 1.0, 5.2]],
   knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'someone at the low wall' },
   build(root) {
+    if (root.userData.appearance?.nb) return nbLive(root, root.userData.appearance);   // (live: the visit the brain planned)
     const kind = root.userData.appearance?.variant?.kind || 'ghost';
     if (kind === 'all') return nbLineup(root);
     if (kind === 'parent' || kind === 'parent2') { const Pa = npBody(root, kind === 'parent2' ? 2 : 1), N = nbMake(root, 'pumpkin', { seed: 11 }); root.userData.np = Pa; root.userData.nb = N;
@@ -14650,10 +14978,11 @@ export function spawnTrace(tr, api) {
   const tick = tr.kind === 'village' ? reedVillage(root, tr.grown ?? 1, !!tr.leaving) :   // (what the lake folk built: it stays)
     tr.kind === 'hollow' ? mushroomHollow(root, tr.grown ?? 1, !!tr.leaving) :   // (the Burrowfolk's hollow: it stays)
     tr.kind === 'silk' ? silkTrace(root, of, age / 86400) :   // (silk the Kitemakers left snagged on the stones)
+    tr.kind === 'trick' ? nbTrickTrace(root, tr) :   // (the Neighbours' tricks: the mess, for a few hours)
     tr.kind === 'hole' ? holeTrace(root, age / 86400) : tr.kind === 'mounds' ? moundsTrace(root, age / 86400) :   // (the youngster's hole, the diggers' mounds: they settle)
     tr.kind === 'meteor' ? meteorScene(root, ...(METEOR_AT[of] || [9.5, 19]), { age: age < 90 ? 0 : age }) : shipScorch(root, SHIP_AT[of] || [], age / 86400);   // (fell in the last minute or so: seen falling, from the start)
   A.onTick.push(tick);
-  return { root, remove() { const i = A.onTick.indexOf(tick); if (i >= 0) A.onTick.splice(i, 1); A.scene.remove(root); root.traverse(o => { if (o.isMesh) o.geometry?.dispose(); }); } };
+  return { root, remove() { const i = A.onTick.indexOf(tick); if (i >= 0) A.onTick.splice(i, 1); tick.dispose?.(); A.scene.remove(root); root.traverse(o => { if (o.isMesh) o.geometry?.dispose(); }); } };
 }
 
 export function start(key, api) {

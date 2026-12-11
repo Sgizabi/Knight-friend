@@ -186,6 +186,8 @@ TRICKS = {   # (what he finds, effects); never harm to the keep; "loss" takes on
     "tied": ("the gate tied shut from the outside with costume string, in knots you have to cut", {"spirit": -3, "rest": -2}),
     "loss": ("one of the things you made gone from its place", {"spirit": -4}),
 }
+TRICK_HOURS = 4                   # how long a trick's mess shows on the page after they go ("fire" and "loss": nothing to draw)
+DRAWN_TRICKS = ("woodpile", "buckets", "chalk", "tied")
 CAUGHT = "They go very still. Then they leave, walking backwards, without once turning round."
 
 # --- the turn (outside the walls only) ----------------------------------------------------------------
@@ -605,6 +607,18 @@ def _short(c):
     return COSTUMES[c][2]
 
 
+DRESSED = {"ghost": "under a sheet", "skeleton": "in a skeleton suit", "pumpkin": "in a pumpkin head",
+           "mummy": "wrapped as a mummy", "scarecrow": "dressed as a scarecrow", "witch": "dressed as a witch",
+           "cat": "in a cat mask", "robot": "dressed as a cardboard-box robot", "vampire": "in a vampire cape",
+           "paperbag": "with a paper bag over its head", "bunny": "in a bunny suit", "oldmask": "in a rubber old-person mask",
+           "spider": "dressed as a spider", "fish": "dressed as a fish", "bush": "dressed as a bush"}
+
+
+def dressed(c):
+    """A child in its costume, as it reads after a name or 'a child': 'dressed as a witch', 'under a sheet'."""
+    return DRESSED[c]
+
+
 def _a(name):
     return ("an " if name[0] in "aeiou" else "a ") + name
 
@@ -708,7 +722,7 @@ def scene(a, entry, seeing, ph, history, best=None):
         if nb["spot"] in ("forest", "lake"):
             lines.append(f"{'At the forest edge' if nb['spot'] == 'forest' else 'By the lake'}, something very tall sits "
                          f"watching the keep, {parent_looks(seeing)}."
-                         + (f" Beside it sits a child in {_a(_short(kids[0]['costume']))}." if len(kids) == 1 else
+                         + (f" Beside it sits a child {dressed(kids[0]['costume'])}." if len(kids) == 1 else
                             f" Beside it sit children in costumes: {_list(_a(_short(m['costume'])) for m in kids)}." if kids else ""))
         else:
             lines.append(f"Out on the old road something very tall is walking by, {parent_looks(seeing)}."
@@ -1111,10 +1125,18 @@ CORRECT = (" If anything today doesn't fit what you wrote before, correct it: wr
 
 
 # --- their minds -------------------------------------------------------------------------------------
+STANDS = {"wall": "You stand outside the knight's keep, at the west end of its low south wall.",
+          "wide": "You stand outside the knight's keep, along the low stretch of its south wall, or a little way back from it.",
+          "road": "You are on the old road that runs past the south side of the knight's keep.",
+          "lake": "You are by the lake, a walk from the knight's keep, where he fishes.",
+          "forest": "You are at the edge of the forest, west of the knight's keep, where he fells trees."}
+
+
 def mind_who(a):
     """Who they are, for their own mind (minds._who). The children speak; the Parent never does."""
     nb = a.get("nb") or {}
     ms = nb.get("members", [])
+    where = STANDS.get(nb.get("spot"), "")
     if a["kind"] == "parent":
         kids = [m for m in ms if not m.get("sib")]
         lines = [f"You are something very tall: {PARENT_LOOKS}.",
@@ -1126,6 +1148,8 @@ def mind_who(a):
                  "You are curious about the keep and the knight in it, the way a grown-up looks a house over and weighs its worth."]
         if kids:
             lines.append(f"With you: a child in {_cost(kids[0]['costume'])}" + (" and others" if len(kids) > 1 else "") + ".")
+        if where:
+            lines.append(where)
         lines.append(f"Your nature: {creatures.nature_of(a)}. This time you came: {a.get('drive', '')}.")
         lines.append("You cannot talk.")
         return "\n".join(lines)
@@ -1135,6 +1159,7 @@ def mind_who(a):
             "You were one of the Neighbours, in a costume, and now you have stopped pretending: the costume is flung off "
             f"({_cost(who.get('costume', 'ghost'))}), and you are unfolded: long, pale and thin, wide and low on long arms, a "
             "bowed spine, your head hung low on a long neck, faces pressed up under your skin. You rear up when you stop.",
+            *([where] if where else []),
             "Your nature now: hostile. You come on slowly, as if through water. You do not speak. Peril, never gore.",
             "You cannot talk."])
     kids = [m for m in ms if not m.get("sib")]
@@ -1142,7 +1167,7 @@ def mind_who(a):
     lines = [("You are one of the Neighbours: " if len(ms) == 1 else
               f"You are {['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][min(len(ms), 9)]} of the "
               "Neighbours, together: ")
-             + _list(f"{m['name']}, in {_a(_short(m['costume']))}" if not m.get("sib") else
+             + _list(f"{m['name']}, {dressed(m['costume'])}" if not m.get("sib") else
                      f"{m['name']}, an older one, far taller than the knight, {_sib_look(m)}" for m in ms) + ".",
              "You look like children in Halloween costumes, about the knight's height. You are not children, and you never "
              "say so or show it. You have done this countless times, to other people in other worlds.",
@@ -1155,6 +1180,10 @@ def mind_who(a):
         lines.append(f"{sib['name']} minds the little ones: it pulls a younger one back by the collar if it goes too far.")
     if nb.get("parent"):
         lines.append("Your Parent stands back on the road. When it moves, you go still.")
+    if where:
+        lines.append(where)
+    if nb.get("spot") in ("wall", "wide"):
+        lines.append("You stay outside his wall: you never climb over it or come in at the gate unless he invites you in.")
     if nb.get("sack"):
         lines.append("You hold a sack over the wall and ask the knight for a treat (the other way round from what he'd expect).")
     if nb.get("asks_in"):
@@ -1174,8 +1203,9 @@ def mind_who(a):
     lines.append(f"Your nature this time: {creatures.nature_of(a)}. This time you came: {a.get('drive', '')}.")
     lines.append("You care for: treats, sweets, small made things, games, stories. You never eat what you're given where "
                  "he can see it go down.")
-    lines.append("You can talk, in your own manner; you need not. One speaks at a time, and says who in the line (by costume), "
-                 "unless you all speak together.")
+    lines.append("You can talk, in your own manner; you need not. Only one of you speaks in a line: say which one in what "
+                 "you do (by costume: 'the sheet ghost says'), and put only its words in says, with no name or label in front "
+                 "of them" + (" (or, when you all speak together, the words you all say)." if any(t["tell"] == "unison" for t in nb.get("tells", [])) else "."))
     return "\n".join(lines)
 
 
@@ -1201,13 +1231,32 @@ def about(state, now):
 
 
 # --- what the page reads ------------------------------------------------------------------------------
-def export(state, now):
+def has_lantern(fam, keep):
+    """The sibling's lantern: in its light their true shadows show (while he still has it)."""
+    finds = (keep or {}).get("finds")
+    if finds is not None:
+        return any(f.get("what") == LANTERN for f in finds)
+    return bool(fam.get("lantern"))
+
+
+def traces(state, now):
+    """The mess a trick leaves, for the page to draw for a few hours after they have gone."""
+    out = []
+    for a in state.get("appearances", []):
+        nb = a.get("nb") or {}
+        end = _parse(a.get("end"))
+        if nb.get("trick") in DRAWN_TRICKS and not a.get("cancelled") and end and end <= now < end + dt.timedelta(hours=TRICK_HOURS):
+            out.append({"kind": "trick", "id": a["id"], "since": a["end"], "trick": nb["trick"], "hours": TRICK_HOURS})
+    return out
+
+
+def export(state, now, keep=None):
     """For the keep page: whether they come soon (animals stare at the woodline the day before), and each
-    costume's wear and the pumpkin's grin (also in each visit's members)."""
+    costume's wear and the pumpkin's grin (also in each visit's members); whether he has the lantern."""
     fam = state.get("neighbours") or {}
     soon = any(is_nb(a) and not a.get("cancelled") and now < _parse(a["start"]) <= now + dt.timedelta(hours=30)
                for a in state.get("appearances", []))
-    return {"soon": soon, "stage": stage(fam) if fam else 1,
+    return {"soon": soon, "stage": stage(fam) if fam else 1, **({"lantern": True} if has_lantern(fam, keep) else {}),
             "costumes": {c: {"wear": round(v.get("wear", 0), 2), **({"grin": round(min(1.0, v.get("visits", 0) * GRIN_STEP), 2)}
                                                                       if c == "pumpkin" else {})}
                          for c, v in (fam.get("costumes") or {}).items()}}

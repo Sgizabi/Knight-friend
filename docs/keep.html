@@ -4740,7 +4740,7 @@ refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at m
 resize();
 requestAnimationFrame(tick);
 if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);   // (a practice stone for trying the games: docs/dev/games-mock.js)
-window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
+window.__keep = { outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
   K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back
@@ -4799,6 +4799,9 @@ const creatureApi = () => ({
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
   hold: { start: f => { held = f; }, end: () => { held = null; }, get on() { return !!held; } },   // (the celestial reaper: the world held still)
   takeMoon(on) { moonTaken = !!on; updateSky(); }, moonAt: moon.position,   // (the celestial reaper: its blade is the moon)
+  gate: { get g() { return gate.g; }, get open() { return gate.open; } }, get knightName() { return firstName(); },   // (the Neighbours' tricks: the gate chalked, tied)
+  outside: { get pile() { return shed.info?.getWorldPosition(new THREE.Vector3()) || null; } },   // (and the woodpile pulled down)
+  meshGround: meshHeight, water: LAKE_LEVEL,   // (the ground as drawn, to stand on exactly; the lake's surface: not to be stood in)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy
 if (CREATURE) loadCreatures().then(m => m.start(CREATURE, creatureApi())).catch(e => console.error('creature preview', e));
@@ -4816,10 +4819,12 @@ async function showBeings() {
   const traces = state?.creatures?.traces || [];
   for (const [id, m] of traceMarks) if (!traces.some(tr => tr.id === id)) { m?.remove(); traceMarks.delete(id); }
   for (const tr of traces) if (!traceMarks.has(tr.id) && creatureMod.spawnTrace) traceMarks.set(tr.id, creatureMod.spawnTrace(tr, creatureApi()));
+  for (const a of here) beings.get(a.id)?.root?.userData.update?.(a);   // (what has happened since: what he chose, what they did)
   for (const a of here) if (!beings.has(a.id)) {
-    const b = creatureMod.spawn(a.render || a.kind, creatureApi(), { ...a, seeing: state?.creatures?.seeing ?? 0 });   // (it shows what he can see)
+    const b = creatureMod.spawn(a.render || a.kind, creatureApi(), { ...a, seeing: state?.creatures?.seeing ?? 0, ...(a.nb ? { nbFam: state?.creatures?.neighbours || {} } : {}) });   // (it shows what he can see)
     if (b && (a.where === 'forest' || a.where === 'lake') && !MEET_STAY.has(a.kind)) {   // it came upon him out there (outside the walls)
-      const off = meetOffset(b, a); if (off) b.root.position.copy(off);
+      const off = meetOffset(b, a);   // (a being that places itself out there is told where; the rest are moved there whole)
+      if (off) { if (b.root.userData.meetAt) b.root.userData.meetAt(off.add(new THREE.Vector3(...b.anchor))); else b.root.position.copy(off); }
     }
     if (b) b.where = a.where || '';
     beings.set(a.id, b);

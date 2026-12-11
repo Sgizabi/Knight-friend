@@ -270,8 +270,12 @@ def settle_in(a, m, entry):
         a["avoid"] = max(wise, key=lambda k: wise[k].get("at", ""))
 
 
-def turn(brain, a, choice, how, out):
-    """Its answer to what he just did, within the outcome the rules settled. Returns {does, says} or None."""
+SCENE_NOTE = "(That is how it is now: you needn't mention the time or the weather, but nothing you say or do goes against them.)"
+
+
+def turn(brain, a, choice, how, out, setting=""):
+    """Its answer to what he just did, within the outcome the rules settled. Returns {does, says} or None.
+    setting: the time, the weather and where they meet, as at its arrival, so its answer fits the sky he sees."""
     m = a.get("mind") or {}
     settled = {"good": "it goes well for the knight: you are won over, put off or driven back, as fits",
                "bad": "it goes badly for the knight: you are displeased, or press on, or have your way, as fits",
@@ -282,6 +286,7 @@ def turn(brain, a, choice, how, out):
                    "neutral": "an even bout: neither of you touched the other, and you both ended it winded"}[out["result"]]
     facts = " ".join([out.get("said", "")] + out.get("extra", []))
     prompt = (f"{_who(a)}\nWhy you came: {m.get('why', '')}. Your approach: {m.get('approach', '')}.\n\n"
+              + (f"{setting.strip()} {SCENE_NOTE}\n\n" if setting.strip() else "") +
               f"The knight chose to {choice.replace('_', ' ')}: \"{how[:200]}\"\n"
               f"The outcome is already settled ({settled}): {facts}\n"
               + ("(In those words, 'you' is him, the knight who lives in the keep, and 'they' is you.)\n" if a.get("person") else "")
@@ -289,7 +294,8 @@ def turn(brain, a, choice, how, out):
               + (f"Write it in the third person, as a line of a story told to him: begin with {people.short(a['person'])} or "
                  f"{'She' if a['person'].get('they') == 'she' else 'He'}; never 'you' or 'it' for yourself.\n" if a.get("person") else "") +
               "Describe what you do now, as he would see it, in one or two short sentences that fit that outcome "
-              "exactly: add no harm, gift or loss beyond it, and don't repeat what you did before. says: only the "
+              "exactly: add no harm, gift or loss beyond it, and don't repeat what you did before, or copy the outcome's "
+              "own words (he has been told those already). says: only the "
               "words you speak aloud, if you can talk and want to (no actions, no quotation marks); otherwise empty.\n"
               'Reply as JSON: {"does": "", "says": ""}')
     try:
