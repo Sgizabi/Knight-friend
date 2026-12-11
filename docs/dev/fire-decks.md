@@ -1,0 +1,778 @@
+# The fire, round 2: the decks (DRAFT for the keeper's review)
+
+The approved plan is in the visitors' book §11. These are the hand-written words for it: **his questions**
+for the visitor (each with the fixed replies they can pick), **things you do**, and **what's in the room now**.
+Nothing here is built yet. The words live in `brain/fire_deck.json`; this page is made from it.
+
+## How a sitting would go (still one AI call)
+
+1. He lets them in or not (his choice) and says something as they sit.
+2. The visitor sees **3 picks** at a time, drawn from *things you do* and *what's in the room now*, plus
+   *Sit quietly a while* and *Say goodnight*. A used pick is replaced by a fresh one.
+3. Partway through, **he asks them one question**. They see 4 of its replies, pick one, and he reacts.
+   His reaction to each of the 4 is written in the same call (~60 tokens each), so there's no wait and no
+   second call.
+4. The reply goes to being known as a plain note on what they told him (in italics below),
+   e.g. "by the fire: came from the coast". Next time he can bring it up himself, and some
+   replies unlock a **follow-up** question for that visitor only.
+
+**What the code guarantees (selftest):** never the same question twice to one visitor; follow-ups only
+after their reply; every question has 6-8 replies, of which 4 are shown, picked at random; no question
+matches a question card; the conditions (night, rain, the cat being in...) are read from the live world.
+
+## Four small calls for you
+
+- **A. Who picks the question?** My proposal: the code offers him 3 he hasn't asked this visitor
+  (an unlocked follow-up always among them) and he chooses one, or none. That keeps it his choice, and
+  costs ~100 tokens. The alternative: the code picks one, and he just asks it.
+- **B. "Just smile" always there:** a 5th reply under the 4, so nobody has to answer. Nothing is remembered
+  and he reacts to the quiet. My proposal: yes.
+- **C. One question per sitting.** A second one would mean another ~300 tokens a sitting. My proposal: one.
+- **D. When a regular has had every question** (~64 at the most, so after a month or more of daily
+  sittings): no question, or the old ones come back with a past reply in view ("You said you came from
+  the coast. Still true?"). My proposal: the old ones come back.
+
+
+## His questions (79: 64 for anyone, 15 follow-ups; 497 replies)
+
+Each reply: what the visitor says → *what being known keeps of it*.
+
+### The road here
+
+**Where did you walk in from?**
+- From the coast. → *came from the coast*
+- Over the hills. → *came over the hills*
+- From the city. Too loud there. → *came from a loud city*
+- From the woods. → *came through the woods*
+- From a town a long way off. → *came from a far town*
+- Just down the road. → *lives close by*
+- Somewhere flat and windy. → *came from flat, windy country*
+- I've lost track, honestly. → *lost track of where they came from*
+
+**Long walk?**
+- Long enough. My feet say so. → *had sore feet from the walk*
+- Short. I wasn't far. → *had a short walk*
+- I took the slow way on purpose. → *took the slow way on purpose*
+- I got lost twice. → *got lost twice on the way*
+- I ran the last bit. → *ran the last stretch*
+- I rode most of it on a cart. → *rode in on a cart*
+- It felt short. I was thinking. → *walked in thinking*
+
+**See anything on the road worth telling?**
+- A hare, sitting very still. → *saw a hare on the road*
+- A cart with one wheel missing. → *saw a cart missing a wheel*
+- Nothing but fog. → *walked through fog*
+- Crows arguing on a fence. → *saw crows arguing*
+- A stone shaped like a boot. → *found a boot-shaped stone*
+- Your tower, from very far off. → *saw his tower from far off*
+- A lost glove on a post. → *saw a lost glove on a post*
+
+**What's the heaviest thing you're carrying?**
+- Just this lantern. → *carries only their lantern*
+- Bread, mostly. → *carries bread*
+- A book I keep not reading. → *carries a book they never read*
+- Too many pebbles. → *carries too many pebbles*
+- A letter I haven't sent. → *carries a letter they haven't sent*
+- Nothing. I travel light. → *travels light*
+- My own feet, it feels like. → *was tired from the road*
+
+**What brings you up this way?**
+- I heard there was a knight. → *came because they'd heard of him*
+- I was passing and saw the light. → *saw his light while passing*
+- I wanted to see the keep. → *came to see the keep*
+- I come by when I can. → *comes by when they can*
+- I needed somewhere quiet. → *wanted somewhere quiet*
+- I followed the fox, honestly. → *followed the fox here*
+- No reason. My feet chose. → *came for no reason*
+
+**That lantern of yours. Where'd you get it?**
+- Made it myself. → *made their own lantern*
+- It was my grandmother's. → *carries their grandmother's lantern*
+- Found it in a ditch. Still works. → *found their lantern in a ditch*
+- Traded a good knife for it. → *traded a knife for their lantern*
+- It came with the cloak. → *got their lantern with the cloak*
+- A pedlar sold it to me. → *bought their lantern from a pedlar*
+
+**Do you know your way back in the dark?** *(at night)*
+- I'll follow the road. → *will follow the road home*
+- I count the trees. → *counts trees to find the way*
+- Not really. I'll manage. → *wasn't sure of the way back*
+- The lantern knows. → *trusts their lantern*
+- I'll wait for the moon. → *waits for the moon to walk*
+- I've done it a hundred times. → *knows the way well*
+
+**Did the rain catch you?** *(after rain today)*
+- Soaked through. → *got soaked on the way*
+- I hid under a tree for a while. → *sheltered under a tree*
+- Only the last mile. → *got caught at the end*
+- I like walking in rain. → *likes walking in rain*
+- My boots are full of it. → *had boots full of rain*
+- It missed me. Lucky. → *stayed dry*
+
+**Snow on the road?** *(after snow today)*
+- Up to my knees. → *waded through knee-deep snow*
+- Just a dusting. → *found only a dusting*
+- I made one snowball. Only one. → *made one snowball*
+- I followed someone's old footprints. → *followed old footprints in the snow*
+- I slipped on the hill. Twice. → *slipped twice on the hill*
+- It squeaked under my boots. → *heard the snow squeak*
+
+**That wind try to take your hood?** *(on a windy day)*
+- It did. I chased it down. → *chased their hood in the wind*
+- I held on with both hands. → *held on to their hood*
+- I walked backwards half the way. → *walked backwards into the wind*
+- It pushed me here faster. → *got pushed along by the wind*
+- I don't mind wind. → *doesn't mind wind*
+- My lantern nearly went out. → *nearly lost their light*
+
+**Where do you stop to rest, on a long road?**
+- A big flat rock. → *rests on a flat rock*
+- Under an old oak. → *rests under an oak*
+- I don't stop. → *never stops on the road*
+- A bridge, to watch the water. → *rests on bridges*
+- Wherever my feet give up. → *rests where their feet give up*
+- Here, it seems. → *rests at the keep*
+
+### Home
+
+**Do you have a fire like this at home?**
+- A bigger one. Sorry. → *has a bigger fire at home*
+- A smaller one. → *has a smaller fire at home*
+- Just a stove. → *has a stove at home*
+- No fire. Lots of blankets. → *has blankets instead of a fire*
+- Ours smokes. A lot. → *has a smoky fire at home*
+- Ours never stays lit. → *can't keep their fire lit*
+- About the same. Older stones. → *has a fire much like his*
+
+**What's your place like?**
+- Small and warm. → *has a small, warm home*
+- Full of people. Loud. → *has a full, loud home*
+- Quiet. → *has a quiet home*
+- High up. Lots of stairs. → *lives up a lot of stairs*
+- Near water. You hear it at night. → *lives near water*
+- Messier than this. → *has a home messier than the keep*
+- It has a leaky roof too. → *has a leaky roof too*
+
+**Anything good just outside your door?**
+- A crooked tree. → *has a crooked tree outside*
+- A puddle that never dries. → *has a puddle that never dries*
+- Other doors. → *lives among other doors*
+- A field of nothing much. → *has a field outside*
+- A wall. Like yours, but whole. → *has a whole wall outside*
+- A road, going somewhere. → *lives by a road*
+- A bench I never sit on. → *has a bench they never use*
+
+**Anyone keeping your place warm while you're out?**
+- A cat. → *has a cat at home*
+- A dog who'll be cross I'm late. → *has a dog at home*
+- My family. → *has family at home*
+- Nobody. I like coming back to quiet. → *likes coming home to quiet*
+- A pot of soup, I hope. → *left soup on at home*
+- Plants. They don't say much. → *has plants at home*
+- A kettle that shrieks. → *has a shrieking kettle*
+
+**What's for supper, where you're going?**
+- Soup. Always soup. → *always has soup*
+- Bread and cheese. → *has bread and cheese for supper*
+- Whatever's left. → *eats whatever's left*
+- Something burnt, probably. → *tends to burn supper*
+- I'll be too tired to eat. → *will be too tired for supper*
+- Porridge. Don't judge. → *has porridge for supper*
+- Someone else is cooking. Lucky me. → *has someone cooking for them*
+
+**Anything broken at your place?**
+- A chair with three good legs. → *has a chair with three good legs*
+- The door sticks. → *has a sticking door*
+- A cracked cup I still use. → *still uses a cracked cup*
+- The clock. It's been four o'clock for years. → *has a clock stuck at four*
+- The roof, a bit. → *has a roof that leaks a bit*
+- Nothing. Suspicious, isn't it? → *has nothing broken at home*
+- My patience, some days. → *runs short of patience*
+
+**What do you fall asleep to?**
+- Rain on the roof. → *falls asleep to rain*
+- Someone snoring. → *sleeps through snoring*
+- The sea. → *falls asleep to the sea*
+- Nothing. Total quiet. → *sleeps in quiet*
+- A ticking clock. → *falls asleep to a clock*
+- Wind in the trees. → *falls asleep to the wind*
+- My own humming. → *hums themselves to sleep*
+
+### Hands and making
+
+**Do you make things?**
+- Bread. Does that count? → *bakes bread*
+- I knit. Badly. → *knits, badly*
+- I carve little animals. → *carves little animals*
+- I draw. → *draws*
+- I fix things, mostly. → *fixes things*
+- Not yet. I'd like to. → *wants to start making things*
+- I make a mess. Reliably. → *makes a mess*
+- Songs, sometimes. → *makes up songs*
+
+**Last thing you mended?**
+- A sock. → *mended a sock*
+- A fence. → *mended a fence*
+- A friend's cart wheel. → *mended a cart wheel*
+- A torn page. → *mended a torn page*
+- A chair leg. It still wobbles. → *mended a chair leg that still wobbles*
+- Nothing. I glue things and hope. → *glues things and hopes*
+- A cup. Gold in the cracks. → *mended a cup with gold*
+
+**If you could borrow one thing off my bench, what would it be?**
+- The little hammer. → *wanted his little hammer*
+- The saw. → *wanted his saw*
+- A glass shard. Just one. → *wanted one of his glass shards*
+- Nothing. I'd break it. → *wouldn't borrow anything*
+- The measuring string. → *wanted his measuring string*
+- Your thumb, for measuring. → *wanted his measuring thumb*
+
+**What are your hands good at?**
+- Holding warm cups. → *is good at holding warm cups*
+- Knots. → *is good at knots*
+- Climbing trees. → *is good at climbing trees*
+- Kneading dough. → *is good at kneading dough*
+- Drawing straight lines. → *draws straight lines*
+- Catching things before they fall. → *catches things before they fall*
+- Nothing yet. They're learning. → *has hands still learning*
+
+**Are you a slow, careful worker, or a quick one?**
+- Slow and careful. → *works slow and careful*
+- Quick, then I fix it after. → *works fast and fixes after*
+- Depends on the day. → *works by the day*
+- I start lots. Finish few. → *starts more than they finish*
+- Patient, but only with wood. → *is patient with wood*
+- I hum until it's done. → *hums while working*
+
+**Anything you're learning these days?**
+- To cook. Slowly. → *is learning to cook*
+- To read better. → *is learning to read better*
+- To play a whistle. → *is learning the whistle*
+- Patience. → *is learning patience*
+- Knots. → *is learning knots*
+- To draw horses. They're hard. → *is learning to draw horses*
+- The paths up to your keep. → *is learning the paths to the keep*
+
+### The keep, through your eyes
+
+**What did you notice first, coming in?**
+- The fire. → *noticed the fire first*
+- The hole in the roof. → *noticed the roof first*
+- How quiet it is. → *noticed the quiet*
+- The tower. → *noticed the tower*
+- The glass on the table. → *noticed his glass*
+- The cold. → *noticed the cold*
+- You. Sorry. → *noticed him first*
+
+**If you had one afternoon here, what would you fix?**
+- The roof. Obviously. → *would fix the roof*
+- The east wall. → *would fix the east wall*
+- The broken stair. → *would fix the broken stair*
+- Nothing. I like it cracked. → *likes the keep cracked*
+- The door hinge. It squeals. → *would fix the door hinge*
+- The shelf. It's in your name. → *would fix the broken shelf*
+- I'd just sweep. → *would sweep*
+
+**Does the keep feel cold to you, or just old?**
+- Just old. Kindly old. → *finds the keep kindly old*
+- Cold. Very cold. → *finds the keep cold*
+- Neither. It feels lived in. → *finds the keep lived in*
+- A bit lonely. → *finds the keep a bit lonely*
+- Safe, somehow. → *finds the keep safe*
+- Draughty. Sorry. → *finds the keep draughty*
+
+**Pick a stone in that wall. Any one. What would you call it?**
+- Old Grey. → *named a stone Old Grey*
+- The Lumpy One. → *named a stone The Lumpy One*
+- Wobble. → *named a stone Wobble*
+- Biscuit. → *named a stone Biscuit*
+- Sir Stone. → *named a stone Sir Stone*
+- Stone. It's a stone. → *wouldn't name a stone*
+- The Brave One. → *named a stone The Brave One*
+
+**There's a new thing on the bench. What do you make of it?** *(he made something today)*
+- It's lovely. → *liked his new work*
+- What is it? → *asked what his new work was*
+- It looks sturdy. → *found his new work sturdy*
+- It's a bit wonky. → *found his new work wonky*
+- I'd trade for that. → *would trade for his work*
+- Can I hold it? → *wanted to hold his new work*
+
+**Hear that creak? What do you think it is?**
+- The roof settling. → *blamed the roof for a creak*
+- The fox on the wall. → *blamed the fox for a creak*
+- The cold in the beams. → *blamed the cold for a creak*
+- Something old, stretching. → *thought something old was stretching*
+- Your knees. → *blamed his knees for a creak*
+- I didn't hear anything. → *didn't hear the creak*
+
+### The fire
+
+**What do you see when you stare into a fire?**
+- Little cities. → *sees cities in a fire*
+- Faces. Friendly ones. → *sees friendly faces in a fire*
+- Nothing. It's just nice. → *sees nothing, just likes it*
+- Dragons, obviously. → *sees dragons in a fire*
+- Old days. → *sees old days in a fire*
+- Tomorrow's chores. → *sees chores in a fire*
+
+**If you were feeding this fire, what would you give it?**
+- Pine. It crackles. → *would feed it pine*
+- Oak. It lasts. → *would feed it oak*
+- Old letters. → *would feed it old letters*
+- Nothing. It's had enough. → *would let the fire rest*
+- Whatever's driest. → *would feed it the driest wood*
+- A pine cone, for the smell. → *would feed it a pine cone*
+
+**I talk to the fire sometimes. Do you talk to anything that can't answer?**
+- My plants. → *talks to plants*
+- My cooking pot. → *talks to their cooking pot*
+- The moon. → *talks to the moon*
+- The road, when it's long. → *talks to the road*
+- Never. Well. Sometimes. → *admits to talking to things*
+- My shoes, when they hurt. → *scolds their shoes*
+
+**Warm enough?**
+- Toasty. → *was warm enough*
+- My front is. My back isn't. → *had a warm front and a cold back*
+- Getting there. → *was warming up*
+- Too warm, actually. → *was too warm*
+- My feet are still out on the road. → *still had cold feet*
+- I could sit here all night. → *could sit by the fire all night*
+
+### Sky, dark and far places
+
+**Moon's out. Do you look at it much?** *(moon up)*
+- Every night. → *looks at the moon every night*
+- Only when it's full. → *watches the full moon*
+- I talk to it. → *talks to the moon*
+- Never thought to. → *rarely looks at the moon*
+- It followed me here. → *was followed by the moon*
+- Tonight it looks like a cracked plate. → *thought the moon looked like a cracked plate*
+
+**If you had to walk all day in rain or in snow, which one?**
+- Rain. → *would walk in rain*
+- Snow. → *would walk in snow*
+- Neither. I'd stay in. → *would stay in*
+- Fog. Is fog allowed? → *would pick fog*
+- Hail, for the noise. → *would pick hail*
+- Snow, but only the first hour. → *likes fresh snow*
+
+**Does the dark bother you?**
+- Not with a lantern. → *is fine in the dark with a lantern*
+- A little. → *is a bit wary of the dark*
+- I like it. Things are quieter. → *likes the dark*
+- Only on the hill road. → *dislikes the hill road at night*
+- It used to. → *used to fear the dark*
+- The dark's fine. It's the noises. → *minds night noises*
+
+**Ever been somewhere really far?**
+- Once, to the sea. → *went to the sea once*
+- Over the mountains. → *crossed the mountains*
+- Not yet. Someday. → *hopes to travel far*
+- Here feels far enough. → *finds the keep far enough*
+- In my head, all the time. → *travels in their head*
+- Across a lake, on a raft. → *crossed a lake on a raft*
+
+**Is there a place you'd like to see someday?**
+- The top of a mountain. → *wants to climb a mountain*
+- A castle. A whole one. → *wants to see a whole castle*
+- The far north, where it's light at night. → *wants to see the far north*
+- A desert. → *wants to see a desert*
+- The bottom of the sea. → *wants to see the sea floor*
+- I'm happy here. → *is content where they are*
+
+**Ever tried counting stars?** *(at night)*
+- I got to forty. → *counted forty stars*
+- I fell asleep trying. → *fell asleep counting stars*
+- I count the dark bits instead. → *counts the dark between stars*
+- No. Too many. → *won't count stars*
+- I name them instead. → *names stars*
+- Only from a roof. → *counts stars from a roof*
+
+**Do you keep anything for luck?**
+- A smooth pebble. → *keeps a lucky pebble*
+- A button. → *keeps a lucky button*
+- A bent nail. → *keeps a lucky bent nail*
+- No. Luck finds me. → *keeps nothing for luck*
+- A feather. → *keeps a lucky feather*
+- A bit of blue glass. → *keeps blue glass for luck*
+
+**Smell that? Woodsmoke. What smell would you keep in a jar, if you could?**
+- Bread baking. → *would keep the smell of bread*
+- Rain on dry ground. → *would keep the smell of rain*
+- Pine trees. → *would keep the smell of pine*
+- This. Woodsmoke. → *would keep woodsmoke*
+- Oranges. → *would keep the smell of oranges*
+- Old books. → *would keep the smell of old books*
+- Snow. If snow smells. → *would keep the smell of snow*
+
+### Company on the road
+
+**Did anything follow you up the road?**
+- A cat, for a bit. → *was followed by a cat*
+- A goose. It was angry. → *was followed by an angry goose*
+- Only my shadow. → *was followed by their shadow*
+- A moth, for the lantern. → *was followed by a moth*
+- The fox, I think. → *was followed by the fox*
+- Nothing. I checked. → *checked nothing followed*
+
+**Do you walk alone, mostly?**
+- Mostly. I like it. → *walks alone by choice*
+- With a dog, usually. → *walks with a dog*
+- With friends, but not tonight. → *usually walks with friends*
+- I talk to myself, so not really. → *talks to themselves on the road*
+- Always. → *always walks alone*
+- I'd rather not. → *prefers company on the road*
+
+**The cat's ignoring you. Don't take it personally. Do cats like you?** *(the cat is in)*
+- They love me. → *is loved by cats*
+- They put up with me. → *is put up with by cats*
+- Not even a little. → *is avoided by cats*
+- I'm more of a dog person. → *prefers dogs*
+- This one will come round. → *thinks the cat will come round*
+- I'll ignore it back. → *ignores cats back*
+
+**Seen the fox? It trots past the east wall most evenings.**
+- I saw it! → *saw the fox*
+- Only its tail. → *saw the fox's tail*
+- I heard it bark. → *heard the fox bark*
+- No. Is it friendly? → *hasn't seen the fox*
+- It looked at me like I owed it something. → *got a look from the fox*
+- I think one lives near me. → *has a fox near them*
+
+**Do you visit many places, or just this one?**
+- Just this one. → *visits only the keep*
+- Lots. This is the best one. → *likes the keep best of many*
+- A few. → *visits a few places*
+- You and the baker. → *visits him and the baker*
+- I'm usually the one visited. → *usually has visitors*
+- First visit anywhere in ages. → *rarely goes visiting*
+
+### Sleep and waking
+
+**Do you sleep well?**
+- Like a stone. → *sleeps like a stone*
+- Badly. I count things. → *sleeps badly, counting things*
+- Only after midnight. → *sleeps late*
+- I wake up early. Every day. → *wakes early every day*
+- Depends on the wind. → *sleeps by the wind*
+- I nap more than I sleep. → *naps more than sleeps*
+
+**Do you remember your dreams?**
+- Almost never. → *rarely remembers dreams*
+- Every one. Too well. → *remembers every dream*
+- Only the falling ones. → *remembers falling dreams*
+- I dreamed of a keep like this once. → *once dreamed of a keep like this*
+- Just bits. Colours. → *remembers colours from dreams*
+- I dream about food. → *dreams about food*
+
+**Bit late for walking, isn't it?** *(at night)*
+- I like the road at night. → *likes the road at night*
+- I couldn't sleep. → *couldn't sleep*
+- I lost track of time. → *lost track of time*
+- It's early for me. → *keeps late hours*
+- I wanted to see the fire in the dark. → *came to see the fire in the dark*
+- Says the knight who's awake. → *teased him for being awake*
+
+**Early one. What got you up?** *(in the morning)*
+- The birds. → *was woken by birds*
+- Hunger. → *was woken by hunger*
+- I always wake this early. → *always wakes early*
+- I haven't slept yet. → *hadn't slept yet*
+- I wanted the road to myself. → *wanted the road to themselves*
+- A cold foot out of the blanket. → *was woken by a cold foot*
+
+### Small tastes
+
+**Morning person, or night person?**
+- Morning. → *is a morning person*
+- Night. → *is a night person*
+- The bit between. Dusk. → *likes dusk best*
+- Afternoon, actually. → *is an afternoon person*
+- Whichever has breakfast. → *follows breakfast*
+- Night, but I pretend I'm morning. → *is secretly a night person*
+
+**Sweet tooth?**
+- A terrible one. → *has a sweet tooth*
+- Honey on everything. → *puts honey on everything*
+- I prefer salty. → *prefers salty*
+- Only apples. → *likes apples best*
+- Cake, any day. → *loves cake*
+- Sour, all the way. → *likes sour things*
+
+**I keep broken glass. What do you keep that others throw away?**
+- String. → *keeps string*
+- Jars. → *keeps jars*
+- Buttons. → *keeps buttons*
+- Odd socks. → *keeps odd socks*
+- Bent nails. → *keeps bent nails*
+- Pretty stones. Sorry. → *keeps stones too*
+- Nothing. I'm ruthless. → *keeps nothing*
+
+**Know any songs for walking?**
+- One. Over and over. → *knows one walking song*
+- I hum, no words. → *hums on the road*
+- Only sad ones. → *knows only sad songs*
+- I whistle. Badly. → *whistles badly*
+- I make them up. → *makes up walking songs*
+- No. I count steps. → *counts steps when walking*
+
+**Crust, or the soft middle?**
+- Crust. → *eats the crust*
+- The soft middle. → *likes the soft middle*
+- Both at once. → *eats both at once*
+- The crust goes to the birds. → *gives crusts to birds*
+- Depends on the bread. → *decides by the bread*
+- Toast. All of it. → *toasts it all*
+
+**Your boots. Old or new?**
+- Old. They know the way. → *wears old boots*
+- New. They pinch. → *wears new boots that pinch*
+- Borrowed. → *wears borrowed boots*
+- One of each, honestly. → *wears mismatched boots*
+- Patched more than once. → *wears patched boots*
+- I'd rather be barefoot. → *would rather go barefoot*
+
+**If you were a knight, what would you guard?**
+- A bakery. → *would guard a bakery*
+- A bridge. → *would guard a bridge*
+- Your keep, while you nap. → *would guard his keep*
+- A very old tree. → *would guard an old tree*
+- Nothing. I'd just polish things. → *would just polish things*
+- The road, so people get home. → *would guard the road*
+
+**Are you a tidy one?**
+- Very. It's a problem. → *is very tidy*
+- Piles. I know where everything is. → *keeps piles*
+- Not at all. → *isn't tidy*
+- Only when guests come. → *tidies for guests*
+- Tidier than your bench. → *teased him about his bench*
+- I'm trying. → *is trying to be tidy*
+
+**Are you brave about spiders?**
+- Very brave. → *is brave about spiders*
+- I carry them outside. → *carries spiders outside*
+- I scream. Quietly. → *screams at spiders, quietly*
+- Spiders are fine. Moths, no. → *minds moths, not spiders*
+- We have an understanding. → *has an understanding with spiders*
+- Depends how many legs. → *counts the legs first*
+
+### The season
+
+**What's the best thing about winter, if anything?** *(Dec-Feb)*
+- Snow days. → *likes snow days*
+- Hot soup. → *likes winter soup*
+- Long nights. → *likes long nights*
+- Nothing. I'm waiting for spring. → *waits for spring*
+- Frost on the windows. → *likes frost on windows*
+- Fires like this one. → *likes winter fires*
+
+**Spring's coming in. What do you notice first?** *(Mar-May)*
+- The mud. → *notices the mud*
+- Birds, early. → *notices the birds*
+- The light staying longer. → *notices the longer light*
+- Green bits everywhere. → *notices the green*
+- I sneeze. → *sneezes in spring*
+- Lambs, if I'm lucky. → *notices the lambs*
+
+**Summer road. Too hot for walking?** *(Jun-Aug)*
+- Far too hot. → *finds summer too hot*
+- I walk at dusk instead. → *walks at dusk in summer*
+- I love it. → *loves summer walking*
+- Only uphill. → *minds summer hills*
+- I stop at every stream. → *stops at every stream*
+- I bring a big hat. → *wears a big hat*
+
+**Leaves coming down. Do you kick through them?** *(Sep-Nov)*
+- Every pile. → *kicks every pile*
+- Only the dry ones. → *kicks only dry leaves*
+- I collect the red ones. → *collects red leaves*
+- No. They hide puddles. → *avoids leaf piles*
+- I rake. Somebody has to. → *rakes leaves*
+- I listen to them crunch. → *likes the crunch*
+
+### Follow-ups (only after an earlier reply)
+
+**You came from the coast, you said. Is the sea loud there?** *(after "Where did you walk in from?" → From the coast.)*
+- Loud as anything. → *has a loud sea at home*
+- Only in storms. → *has a sea loud only in storms*
+- Like breathing. → *hears the sea like breathing*
+- I stopped hearing it years ago. → *stopped hearing the sea*
+- Loud, and full of gulls. → *lives with noisy gulls*
+- Quiet today, I hope. → *hoped the sea was calm*
+
+**Over the hills again? How's the hill road holding up?** *(after "Where did you walk in from?" → Over the hills.)*
+- Muddy. → *found the hill road muddy*
+- Steeper every time. → *finds the hill road steeper*
+- Someone fixed a step. → *saw a step fixed on the hill road*
+- Still there. Mostly. → *found the hill road holding*
+- I found a shortcut. → *found a shortcut over the hills*
+- A tree came down across it. → *saw a fallen tree on the hill road*
+
+**Still the city? Is it as loud as you said?** *(after "Where did you walk in from?" → From the city. Too loud there.)*
+- Louder. → *finds the city louder*
+- Quieter at night. → *finds the city quieter at night*
+- I found a quiet corner. → *found a quiet corner in the city*
+- I miss it, now I'm here. → *misses the city*
+- Carts, all day long. → *hears carts all day*
+- I'm getting used to it. → *is getting used to the city*
+
+**Your fire at home. Still smoking you out?** *(after "Do you have a fire like this at home?" → Ours smokes. A lot.)*
+- Worse. → *has a smokier fire than ever*
+- I cleaned the chimney. Better. → *cleaned their chimney*
+- I opened a window. Now it's cold. → *traded smoke for cold*
+- I gave up. Blankets. → *gave up on their fire*
+- I smell like a kipper. → *smells of smoke*
+- Someone fixed it for me. → *had their fire fixed*
+
+**That chair with three good legs. Still standing?** *(after "Anything broken at your place?" → A chair with three good legs.)*
+- Leaning. → *has a leaning chair*
+- It fell. I sat on the floor. → *had their chair fall*
+- I gave it a fourth leg. Wrong length. → *gave their chair a wrong-length leg*
+- It's a stool now. → *turned their chair into a stool*
+- I propped it with a stone. → *propped their chair with a stone*
+- Nobody sits on it. It's art. → *keeps their chair as art*
+
+**Your clock. Still four o'clock?** *(after "Anything broken at your place?" → The clock. It's been four o'clock for years.)*
+- Still four. → *still has a clock at four*
+- It's five now. Progress. → *has a clock at five now*
+- I stopped looking at it. → *stopped looking at their clock*
+- I opened it. Springs everywhere. → *opened their clock*
+- I like it at four. → *likes their clock at four*
+- It ticks, but goes nowhere. → *has a clock that ticks and goes nowhere*
+
+**Carved any more little animals?** *(after "Do you make things?" → I carve little animals.)*
+- A hedgehog. → *carved a hedgehog*
+- A fox. It looks like a dog. → *carved a fox that looks like a dog*
+- A cat. Yours, sort of. → *carved a cat like his*
+- An owl with one eye. → *carved a one-eyed owl*
+- A tiny knight. Don't ask who. → *carved a tiny knight*
+- Nothing. I lost my knife. → *lost their carving knife*
+
+**Still knitting badly?** *(after "Do you make things?" → I knit. Badly.)*
+- Worse than ever. → *knits worse than ever*
+- Better! A whole scarf. → *knitted a whole scarf*
+- A sock with three holes. → *knitted a sock with three holes*
+- The cat took the wool. → *lost their wool to a cat*
+- I've moved on to string. → *moved on to string*
+- Badly, but faster. → *knits badly but faster*
+
+**That stone you named. Still in the wall. Anything you want me to tell it?** *(after "Pick a stone in that wall. Any one. What would you call it?" → Old Grey. / The Lumpy One. / Wobble. / Biscuit. / Sir Stone. / The Brave One.)*
+- Hold steady. → *told their stone to hold steady*
+- Sorry about the moss. → *apologised to their stone about the moss*
+- Nothing. Stones know. → *left their stone be*
+- Good work. → *praised their stone*
+- Goodnight, from me. → *said goodnight to their stone*
+- Don't let him wobble you. → *warned their stone about him*
+
+**Your grandmother's lantern. Still burning well?** *(after "That lantern of yours. Where'd you get it?" → It was my grandmother's.)*
+- Every night. → *keeps the lantern burning every night*
+- It needs a new wick. → *needs a new wick*
+- I polished it for the walk. → *polished the lantern for the walk*
+- It flickers in the wind. → *has a lantern that flickers*
+- I nearly dropped it on the hill. → *nearly dropped the lantern*
+- Brighter than ever. → *has a lantern brighter than ever*
+
+**The cat. Come round to you yet?** *(the cat is in)* *(after "The cat's ignoring you. Don't take it personally. Do cats like you?" → This one will come round.)*
+- It blinked at me. Progress. → *got a blink from the cat*
+- No. It's plotting. → *thinks the cat is plotting*
+- It sat a bit closer. → *had the cat sit closer*
+- It still ignores me. → *is still ignored by the cat*
+- It yawned at me. → *got a yawn from the cat*
+- I'll try again next time. → *keeps trying with the cat*
+
+**Was the dog cross you were late, last time?** *(after "Anyone keeping your place warm while you're out?" → A dog who'll be cross I'm late.)*
+- Very. It sulked. → *had a sulking dog*
+- It forgave me for a biscuit. → *was forgiven by the dog for a biscuit*
+- It didn't notice. → *wasn't noticed by the dog*
+- It chewed my boot. → *had a boot chewed*
+- It's by the door, waiting now. → *has a dog waiting by the door*
+- It sends its regards. → *brought the dog's regards*
+
+**How are the horses coming along?** *(after "Anything you're learning these days?" → To draw horses. They're hard.)*
+- Better legs now. → *draws better horse legs*
+- They still look like dogs. → *draws horses that look like dogs*
+- I drew one that looks like you. → *drew a horse that looks like him*
+- I've moved on to cows. → *moved on to drawing cows*
+- I gave up. The horses won. → *gave up on horses*
+- One good one. Out of fifty. → *drew one good horse in fifty*
+
+**That blue glass you keep. Bring you any luck?** *(after "Do you keep anything for luck?" → A bit of blue glass.)*
+- I found a coin the next day. → *found a coin after*
+- Hard to say. → *can't tell about the luck*
+- I lost it. Unlucky. → *lost their blue glass*
+- It caught the sun. That was enough. → *had the glass catch the sun*
+- It brought me here, maybe. → *thinks the glass brought them here*
+- I gave a bit to a friend. → *shared the glass with a friend*
+
+**Still sleeping like a stone?** *(after "Do you sleep well?" → Like a stone.)*
+- Like a heavy one. → *sleeps like a heavy stone*
+- More like a pebble lately. → *sleeps lighter lately*
+- Like a stone in a river. Rolling. → *sleeps restlessly*
+- Like a wall. → *sleeps like a wall*
+- Like your east wall. Badly. → *sleeps like his east wall*
+- Better than ever. → *sleeps better than ever*
+
+## Things you do (26)
+
+He sees what they did and answers in his own way. He can say no (the bench), or take the stick and set it aside. Each needs a small motion for the guest on the page (the *shows* column).
+
+| Button | When | Shows | Remembers |
+|---|---|---|---|
+| **Give or show** | | | |
+| Hand him a stick for the fire | any time | the guest takes a stick from the pile and holds it out; if he takes it, it goes on the fire | handed him a stick for the fire |
+| Toast a bit of bread on the fire | any time | the guest holds a crust on a stick over the flames | toasted bread on his fire |
+| Hold up your lantern for him to see | any time | the guest lifts the lantern; its light brightens | showed him their lantern |
+| Show him a pebble from the road | any time | the guest holds out a small stone on an open hand | showed him a pebble from the road |
+| Show him a bit of blue glass you found | any time | a small blue glint in the guest's hand | showed him a bit of blue glass |
+| **Warm up, settle** | | | |
+| Warm your hands | any time | the guest holds both hands toward the fire | warmed their hands |
+| Stretch your feet out to the fire | any time | the guest's boots slide toward the hearth | stretched their feet to the fire |
+| Shake the wet off your cloak | rain or snow now | the guest shakes the cloak; a few drops fall | shook the wet off their cloak |
+| Close your eyes a while | any time | the guest's head tips down a little | rested their eyes |
+| Hum something quiet | any time | small notes drift up from the guest | hummed by the fire |
+| **Look and listen** | | | |
+| Point at the sparks | the fire is high | the guest points; a few extra sparks rise | pointed at the sparks |
+| Ask what shape the fire is making | any time | the guest leans in to look | asked what shape the fire was making |
+| Look up at the moon through the roof | moon up | the guest's head turns up to the gap | looked at the moon with him |
+| Watch the snow drift in through the roof | snowing now | the guest looks up; a few flakes fall near the hearth | watched the snow fall in |
+| Listen to the rain on the roof | raining now | the guest tilts their head | listened to the rain with him |
+| Listen to the wind with him | windy now | the guest's hood stirs | listened to the wind with him |
+| Wave at the cat | the cat is in | the guest gives a small wave toward the cat | waved at the cat |
+| **Ask him** | | | |
+| Ask to see the last thing he made | he made something lately | the guest nods toward the bench | asked to see his work |
+| Offer to help at the bench | a project on his bench | the guest half stands, nodding at the bench (he may say no) | offered to help at the bench |
+| Ask him for a story | evening or night | the guest settles back on the log | asked him for a story |
+| Ask how he measures stone with his thumb | any time | the guest holds up a thumb | asked about measuring with a thumb |
+| Ask what's on his list today | any time | the guest leans in | asked about his list |
+| Tell him the fire's doing good work | any time | the guest nods at the fire | praised the fire |
+| Knock on a wall stone, to hear if it's hollow | any time | the guest reaches back and taps the wall | knocked on his wall |
+| Count the steps on the broken stair with him | any time | the guest looks over at the stair, counting | counted the stair steps with him |
+| Draw something in the ash with a stick | any time | the guest scratches a shape at the hearth's edge | drew in the ash |
+
+## What's in the room now (14)
+
+Built from the live world each sitting; only the ones that are true right now are offered. {braces} are filled in (the jester, full moon, the glass-shard lamp, the gale...).
+
+| Button | When | Remembers |
+|---|---|---|
+| Ask about the {being} that came today | a being came today | asked about the {being} |
+| Ask how the lake was | he went to the lake today | asked about the lake |
+| Ask about the fish he caught | he caught a fish today | asked about his fish |
+| Ask about the trees beyond the walls | he went to the trees today | asked about the trees |
+| Ask about the fox that went by | the fox went by today | asked about the fox |
+| Look at the {phase} moon | moon up | looked at the {phase} moon with him |
+| Look up at the hole in the roof | any time | looked at the hole in his roof |
+| Look at the {thing} by the hearth | he made something today | looked at his {thing} |
+| Ask about the candles at the gate | candles at the gate today | asked about the candles at the gate |
+| Ask about what was left at the gate today | a gift was left today | asked about a gift at the gate |
+| Ask who won at the game stone today | a game at the stone today | asked about the game stone |
+| Ask if anyone else sat here today | someone else sat today | asked who else sat by the fire |
+| Ask if he's tired | he's tired | asked if he was tired |
+| Say something about the {weather} | rain, snow or wind now | talked about the {weather} |
+
+## Kept from session 2
+
+- Sit quietly a while
+- Say goodnight / goodbye

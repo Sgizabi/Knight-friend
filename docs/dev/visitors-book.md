@@ -503,5 +503,7 @@ games_local.py (`--plan`) use it; selftest checks the arithmetic, the refusals, 
 record_test_usage also calls test_room. Dry run 2026-12-11 17:22 UTC: a 20k test fit (194k of 200k) but would
 leave him ~6k of his 160k for the rest of the day. **Open for the keeper:** also keep room for his own evening?
 
+**Decks DRAFTED (2026-12-11), waiting for the keeper's review:** docs/dev/fire-decks.md (made from brain/fire_deck.json by docs/dev/fire_deck_md.py; edit the JSON, then re-run it). 79 questions (64 for anyone, 15 follow-ups), 6-8 replies each (497), each reply with what being known keeps; 26 things you do (with the motion each needs); 14 room-now picks from the live world. Four small calls for the keeper on that page: A he picks 1 of 3 questions (or none)? B a 'Just smile' reply always there? C one question a sitting? D old questions come back once a regular has had them all?
+
 **Order:** fresh chat: test budget check -> write his-questions deck + things-you-do deck -> keeper reviews -> build + tests -> release
 (on the keeper's say; open: release sessions 1 + 2 now, or wait and release with this round).
