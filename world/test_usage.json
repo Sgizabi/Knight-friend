@@ -1,9 +1,9 @@
 {
   "date": "2026-12-11",
-  "tokens": 83149,
+  "tokens": 96723,
   "by_model": {
-    "openai/gpt-oss-120b": 64981,
-    "openai/gpt-oss-20b": 18168
+    "openai/gpt-oss-120b": 75204,
+    "openai/gpt-oss-20b": 21519
   },
   "runs": [
     {
@@ -25,6 +25,14 @@
     {
       "note": "arms test",
       "tokens": 10536
+    },
+    {
+      "note": "fireside voice test",
+      "tokens": 9294
+    },
+    {
+      "note": "fireside voice test r2",
+      "tokens": 4280
     }
   ]
 }
