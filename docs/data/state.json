@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-12T11:30:29+00:00",
     "mood": "content",
-    "applied_until": "2026-12-12T12:30:31+00:00",
+    "applied_until": "2026-12-12T13:00:39+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "The fire's glow feels like a stone joke, warm and flat.",
-      "time": "2026-12-12T12:30:31+00:00"
+      "text": "Stone wall feels like a cold bench, but the fire calls.",
+      "time": "2026-12-12T13:00:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T12:30:32+00:00",
+    "since": "2026-12-12T13:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 73.4,
+    "inspiration": 45.0,
+    "spirit": 74.5
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 74.9,
     "inspiration": 42.8,
     "spirit": 75.1
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 76.4,
-    "inspiration": 40.6,
-    "spirit": 75.7
-  },
-  "needs_at": "2026-12-12T12:30:32+00:00",
+  "needs_at": "2026-12-12T13:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -131,14 +131,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2058,7 +2058,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T12:30:31+00:00",
+    "updated": "2026-12-12T13:00:39+00:00",
     "seen_until": "2026-12-12T02:25:34+00:00"
   },
   "gifts": [
@@ -2204,17 +2204,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-12T12:00:00+00:00",
-      "end": "2026-12-12T13:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-12T13:00:00+00:00",
       "end": "2026-12-12T14:00:00+00:00",
       "kinds": [
@@ -2298,6 +2287,17 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-12T20:00:00+00:00",
+      "end": "2026-12-12T21:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "flock",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2337,5 +2337,5 @@
       }
     }
   },
-  "exported": "2026-12-12T12:30:32+00:00"
+  "exported": "2026-12-12T13:00:39+00:00"
 }
