@@ -79,22 +79,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-12T00:00:41+00:00"
+    "applied_until": "2026-12-12T00:00:41+00:00",
+    "live_thought": {
+      "text": "Petals and broth, a quiet trade.",
+      "time": "2026-12-12T00:02:07+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-12T00:02:03+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I lean forward and say the broth is still warm. I ask if it needs anything else.",
-    "thought": "It looks like it just wants warmth, maybe a chat."
+    "awake": false,
+    "since": "2026-12-12T00:02:07+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 76.3,
     "warmth": 78.1,
-    "inspiration": 74.3,
-    "spirit": 76.5
+    "inspiration": 77.4,
+    "spirit": 80.0
   },
   "needs_prev": {
     "rest": 74.1,
@@ -102,7 +106,7 @@
     "inspiration": 74.3,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-12T00:02:03+00:00",
+  "needs_at": "2026-12-12T00:02:07+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2042,7 +2046,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-11T19:01:43+00:00",
+    "updated": "2026-12-12T00:02:07+00:00",
     "seen_until": "2026-12-11T18:55:35+00:00"
   },
   "gifts": [
@@ -2284,6 +2288,7 @@
         "where": "keep",
         "render": "bloom",
         "nature": "courteous",
+        "met": true,
         "times": 1
       }
     ],
@@ -2322,5 +2327,5 @@
       }
     }
   },
-  "exported": "2026-12-12T00:02:05+00:00"
+  "exported": "2026-12-12T00:02:07+00:00"
 }

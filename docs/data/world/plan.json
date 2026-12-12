@@ -43,5 +43,9 @@
       ]
     }
   ],
-  "applied_until": "2026-12-12T00:00:41+00:00"
+  "applied_until": "2026-12-12T00:00:41+00:00",
+  "live_thought": {
+    "text": "Petals and broth, a quiet trade.",
+    "time": "2026-12-12T00:02:07+00:00"
+  }
 }

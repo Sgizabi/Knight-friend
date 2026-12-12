@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-11T02:30:26+00:00",
   "recent_thoughts": [
-    "The bolt bites, wind hums, stone holds.",
     "The wind hammers the stone, but the fire stays steady.",
     "The fire's glow keeps the wind at bay",
     "The fire's glow holds the wind at bay.",
@@ -67,7 +66,8 @@
     "Wind rattles the stones, fire keeps the cold at bay",
     "Stone under my hands feels warm, like a lazy cat.",
     "Stone under hand feels warm, like a lazy cat.",
-    "The fire crackles, but my mind wanders to the next repair."
+    "The fire crackles, but my mind wanders to the next repair.",
+    "Petals and broth, a quiet trade."
   ],
   "last_glance": "2026-12-11T16:30:34+00:00",
   "visits_seen_until": "2026-12-11T18:55:35+00:00",
@@ -83,8 +83,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261211",
-  "beings_since": [],
-  "last_encounter": "2026-12-10T15:03:22+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-12T00:00:41+00:00",
+      "kind": "bloom",
+      "text": "A sweet smell, like too many flowers. Footsteps on the road, unhurried. Then you see it: a traveller whose head is a great slow-opening flower, petals curling as it speaks. This one has an old scar. It looks as if it could talk. You chose to offer (I set the stew bowl on the table. I tell it the broth is warm.). It seems to accept what you offer. The petals unfurl slowly over the bowl, and the body lowers itself into the chair. It says: \"The warmth is a good answer to the grey.\" You chose to speak (I lean forward and say the broth is still warm. I ask if it needs anything else.). It seems to listen. The petals unfurl in a slow, patient nod. It sets the single seed upon the table between them and turns its stem away into the grey evening. It says: \"The broth suits the mood. Carry this small growth with you.\" It leaves you something: a seed that grows fast in the glasshouse."
+    }
+  ],
+  "last_encounter": "2026-12-12T00:02:07+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

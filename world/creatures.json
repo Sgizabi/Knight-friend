@@ -537,7 +537,19 @@
       },
       "where": "keep",
       "caption": "It seems to listen. The petals unfurl in a slow, patient nod. It sets the single seed upon the table between them and turns its stem away into the grey evening. It says: \"The broth suits the mood. Carry this small growth with you.\" It leave",
-      "caption_at": "2026-12-12T00:02:05+00:00"
+      "caption_at": "2026-12-12T00:02:05+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-12T00:02:07+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The path to the northern valley is lost in the grey, and the flower-head needs direction.",
+        "approach": "curious",
+        "doing": "It halts just past the firelight, petals unfurling slowly to reveal a face of pale petals. One hand lifts in a small, rigid wave.",
+        "says": "The sky is heavy, sir. My petals cannot find the north. Which way does the road turn?"
+      }
     },
     {
       "id": "crawl-202612121906",

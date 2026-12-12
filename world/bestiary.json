@@ -15,12 +15,14 @@
       "last": "2026-11-22T06:14:00+00:00"
     },
     "bloom": {
-      "regard": 1,
+      "regard": 3,
       "worked": [
-        "I set a bowl of stew on the table and tell the figure I have warm broth."
+        "I set a bowl of stew on the table and tell the figure I have warm broth.",
+        "I set the stew bowl on the table. I tell it the broth is warm.",
+        "I lean forward and say the broth is still warm. I ask if it needs anything else."
       ],
       "name": "Coated Wanderer",
-      "note": "It sat by the hearth, drank broth, and said the warmth was adequate. It seemed harmless and just needed a break.",
+      "note": "It accepted the warm broth, unfurled its flower, and gave a fast‑growing seed. It said the warmth fit the grey mood.",
       "first": "2026-11-24T00:41:00+00:00",
       "count": 1,
       "last": "2026-11-24T00:41:00+00:00"
