@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261210",
-      "items": [
-        {
-          "id": "t20261210-0",
-          "text": "Did that brass L‑brace finally stop the lamp wobbling?"
-        },
-        {
-          "id": "t20261210-1",
-          "text": "What’s the crow’s favorite perch these days?"
-        },
-        {
-          "id": "t20261210-2",
-          "text": "Did the wind finally loosen any roof boards yet?"
-        },
-        {
-          "id": "t20261210-3",
-          "text": "Why keep a spare lute string on you?"
-        },
-        {
-          "id": "t20261210-4",
-          "text": "Did the fox ever return after it stared?"
-        },
-        {
-          "id": "t20261210-5",
-          "text": "How’s the new bathhouse soak treating you?"
-        }
-      ]
-    },
-    {
       "date": "20261211",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261211-5",
           "text": "Do you ever miss the sound of the broken window?"
+        }
+      ]
+    },
+    {
+      "date": "20261212",
+      "items": [
+        {
+          "id": "t20261212-0",
+          "text": "Why the new glass‑shard lamp keeps wobbling?"
+        },
+        {
+          "id": "t20261212-1",
+          "text": "Did the sparrow judge your work?"
+        },
+        {
+          "id": "t20261212-2",
+          "text": "What’s the story behind that glowing skin?"
+        },
+        {
+          "id": "t20261212-3",
+          "text": "Do the crows ever bring you news?"
+        },
+        {
+          "id": "t20261212-4",
+          "text": "How many logs do you need before the fire quits?"
+        },
+        {
+          "id": "t20261212-5",
+          "text": "Is the bathhouse warm enough for a night‑watch?"
         }
       ]
     }

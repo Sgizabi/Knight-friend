@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-12T11:30:29+00:00",
+  "start": "2026-12-12T13:31:39+00:00",
   "mood": "content",
-  "applied_until": "2026-12-12T13:00:39+00:00",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "let the fire settle",
+      "thoughts": [
+        "The fire is still asking for wood"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "tighten the lamp base bolts",
+      "thoughts": [
+        "Better tighten these before the wind rattles"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "collect twigs for kindling",
+      "thoughts": [
+        "Twigs are hiding behind the logs"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "check the repaired wall",
+      "thoughts": [
+        "Stone still feels stubborn"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Stone wall feels like a cold bench, but the fire calls.",
-    "time": "2026-12-12T13:00:39+00:00"
-  }
+  ]
 }
