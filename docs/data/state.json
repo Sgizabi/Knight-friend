@@ -72,15 +72,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-12T16:30:30+00:00",
+    "applied_until": "2026-12-12T17:00:37+00:00",
     "live_thought": {
-      "text": "The shard holder feels like a stone joke waiting for finish.",
-      "time": "2026-12-12T16:30:30+00:00"
+      "text": "The fire crackles, stone jokes drift, I stare at the sparks.",
+      "time": "2026-12-12T17:00:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T16:30:31+00:00",
+    "since": "2026-12-12T17:00:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -88,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 87.1,
+    "warmth": 75.6,
+    "inspiration": 47.1,
+    "spirit": 74.5
+  },
+  "needs_prev": {
     "rest": 86.7,
     "warmth": 74.9,
     "inspiration": 47.1,
     "spirit": 75.1
   },
-  "needs_prev": {
-    "rest": 87.3,
-    "warmth": 74.3,
-    "inspiration": 47.1,
-    "spirit": 75.7
-  },
-  "needs_at": "2026-12-12T16:30:31+00:00",
+  "needs_at": "2026-12-12T17:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2100,7 +2100,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T16:30:30+00:00",
+    "updated": "2026-12-12T17:00:37+00:00",
     "seen_until": "2026-12-12T15:25:38+00:00"
   },
   "gifts": [
@@ -2246,19 +2246,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-12T16:00:00+00:00",
-      "end": "2026-12-12T17:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-12T17:00:00+00:00",
       "end": "2026-12-12T18:00:00+00:00",
       "kinds": [
@@ -2337,6 +2324,17 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-13T00:00:00+00:00",
+      "end": "2026-12-13T01:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2376,5 +2374,5 @@
       }
     }
   },
-  "exported": "2026-12-12T16:30:31+00:00"
+  "exported": "2026-12-12T17:00:38+00:00"
 }
