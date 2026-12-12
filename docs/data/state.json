@@ -83,18 +83,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-12T00:00:43+00:00",
+    "since": "2026-12-12T00:02:03+00:00",
     "place": "courtyard",
     "action": "stand",
-    "emote": "heart",
-    "note": "I set the stew bowl on the table. I tell it the broth is warm.",
-    "thought": "He smells like a garden that forgot the bees"
+    "emote": "question",
+    "note": "I lean forward and say the broth is still warm. I ask if it needs anything else.",
+    "thought": "It looks like it just wants warmth, maybe a chat."
   },
   "needs": {
     "rest": 76.3,
     "warmth": 78.1,
     "inspiration": 74.3,
-    "spirit": 70.6
+    "spirit": 76.5
   },
   "needs_prev": {
     "rest": 74.1,
@@ -102,7 +102,7 @@
     "inspiration": 74.3,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-12T00:00:43+00:00",
+  "needs_at": "2026-12-12T00:02:03+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2278,8 +2278,8 @@
         "caption": "It seems to accept what you offer. The petals unfurl slowly over the bowl, and the body lowers itself into the chair. It says: \"The warmth is a good answer to the grey.\"",
         "caption_at": "2026-12-12T00:00:46+00:00",
         "chose": {
-          "choice": "offer",
-          "at": "2026-12-12T00:00:43+00:00"
+          "choice": "speak",
+          "at": "2026-12-12T00:02:03+00:00"
         },
         "where": "keep",
         "render": "bloom",
@@ -2322,5 +2322,5 @@
       }
     }
   },
-  "exported": "2026-12-12T00:00:46+00:00"
+  "exported": "2026-12-12T00:02:03+00:00"
 }
