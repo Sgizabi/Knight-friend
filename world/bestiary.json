@@ -1,5 +1,5 @@
 {
-  "points": 58,
+  "points": 62,
   "step": 2,
   "kinds": {
     "fog": {
@@ -93,8 +93,8 @@
       "name": "Low Crawl",
       "note": "It stopped at the tree line and folded its legs. It turned and went back into the grass.",
       "first": "2026-12-08T13:11:00+00:00",
-      "count": 2,
-      "last": "2026-12-10T15:10:00+00:00"
+      "count": 3,
+      "last": "2026-12-12T19:06:00+00:00"
     },
     "brood": {
       "regard": 0,
