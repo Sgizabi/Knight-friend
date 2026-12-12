@@ -1,44 +1,61 @@
 {
-  "start": "2026-12-12T15:31:43+00:00",
-  "mood": "restless",
+  "start": "2026-12-12T17:31:40+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "secure the loose stair step",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Stone feels softer than yesterday",
-        "Hope this scrap holds"
+        "Does this balance hold?",
+        "Stone still stubborn"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Kindling looks dry",
+        "Need more twigs"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Bellows need oil",
+        "Heat will be useful"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Update inventory list",
+        "Forgot the spare string"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "collect kindling",
+      "emote": "heart",
+      "note": "",
       "thoughts": [
-        "Need more than twigs",
-        "Fire seems less demanding now"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "finish a small glass shard holder",
-      "thoughts": [
-        "Maybe use a tighter screw",
-        "Should I try a different shape"
+        "Fire is finally calm",
+        "Stone jokes keep me busy"
       ]
     }
-  ],
-  "applied_until": "2026-12-12T17:00:37+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone jokes drift, I stare at the sparks.",
-    "time": "2026-12-12T17:00:37+00:00"
-  }
+  ]
 }

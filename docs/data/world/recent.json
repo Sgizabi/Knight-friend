@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-04T21:01:35+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "exclaim",
-    "text": "I counted the courtyard stones again, but this time a robin landed on the low wall and stared. I nudged a loose slab back into place and wondered if the roof boards will hold through the night. The fire kept its heat while I worked.",
-    "creations": []
-  },
-  {
     "time": "2026-12-04T23:01:36+00:00",
     "activity": "quiet-sketch",
     "label": "Quiet Sketch",
@@ -501,6 +492,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I walked the broken stair again, counting each step out loud. One step felt looser than before, so I wedged a scrap of wood under it. The fire crackled, impatient for more wood. A hawk circled above the roof gap and disappeared.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-12T17:31:40+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I set the new lamp stand on the workbench and gave it a gentle tap. The shards rattled against each other. A mouse nosed around the wood pile. I noted the kindling stock is low, so I’ll have to gather more soon.",
     "creations": []
   }
 ]
