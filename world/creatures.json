@@ -549,7 +549,8 @@
         "approach": "curious",
         "doing": "It halts just past the firelight, petals unfurling slowly to reveal a face of pale petals. One hand lifts in a small, rigid wave.",
         "says": "The sky is heavy, sir. My petals cannot find the north. Which way does the road turn?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "crawl-202612121906",

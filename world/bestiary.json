@@ -1,5 +1,5 @@
 {
-  "points": 56,
+  "points": 58,
   "step": 2,
   "kinds": {
     "fog": {
@@ -24,8 +24,8 @@
       "name": "Coated Wanderer",
       "note": "It accepted the warm broth, unfurled its flower, and gave a fast‑growing seed. It said the warmth fit the grey mood.",
       "first": "2026-11-24T00:41:00+00:00",
-      "count": 1,
-      "last": "2026-11-24T00:41:00+00:00"
+      "count": 2,
+      "last": "2026-12-12T00:10:00+00:00"
     },
     "golem": {
       "first": "2026-11-24T00:41:00+00:00",
