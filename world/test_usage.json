@@ -1,14 +1,18 @@
 {
   "date": "2026-12-12",
-  "tokens": 11966,
+  "tokens": 20685,
   "by_model": {
-    "openai/gpt-oss-120b": 9297,
-    "openai/gpt-oss-20b": 2669
+    "openai/gpt-oss-120b": 15998,
+    "openai/gpt-oss-20b": 4687
   },
   "runs": [
     {
       "note": "fire round 2 test",
       "tokens": 11966
+    },
+    {
+      "note": "fire round 2 test",
+      "tokens": 8719
     }
   ]
 }

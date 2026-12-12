@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -97,6 +98,10 @@ def main():
                            max_tokens=fireside.SIT_TOKENS, model="main", json_mode=True, effort="low", temperature=.9)
         main_cost = sum(brain.tokens_by_model.values()) - before
         sit, said = fireside.read_reply(reply, plan)
+        try:                       # (his raw answer, to show why a question didn't come through)
+            raw = json.loads(re.search(r"\{[\s\S]*\}", reply or "").group(0))
+        except (AttributeError, ValueError):
+            raw = {}
         verdict = None
         if said is not None:
             text = "\n".join(f"- {t}" for t in fireside.public_lines(said))
@@ -125,6 +130,8 @@ def main():
                     out += [f"  - \"{fireside.reply_words(a['opt'], n)}\" → {r}" for n, r in a["reacts"].items()]
                 else:
                     out.append(f"- {'his question' if k == 'ask' else 'a second'}: none" + (" (or a piece missing)" if plan['q1' if k == 'ask' else 'q2'] else " offered"))
+                    if plan['q1' if k == 'ask' else 'q2'] and (k == "ask" or said.get("ask")):
+                        out.append(f"  - ✗ what he sent: `{json.dumps(raw.get(k), ensure_ascii=False)[:700]}`")
             out += [f"- *after a long quiet:* {said['quiet'] or '(says nothing)'}", f"- *goodbye:* {said['bye']}", ""]
     out.append(f"Spent: {sum(totals)} tokens in all; per sitting {', '.join(map(str, totals))}.")
     path = ROOT / "docs" / "dev" / args.out

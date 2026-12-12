@@ -976,6 +976,19 @@ _pl2 = fireside.plan_sitting(_awake, {}, set(), 0, __import__("random").Random(3
 assert fireside.read_reply(_json.dumps({"sit": True, "open": "Hi.", "things": {t: "Mm." for t in _pl2["things"]},
                                         "ask": {"pick": _pl2["q1"][0]["key"], "1": "a", "2": "b", "3": "c"}}), _pl2)[1]["ask"] is None   # half a question: none
 assert fireside.clean("*pokes the fire* Sit down — please.") == "Sit down, please." and fireside.clean("(quiet)") == ""
+# his question read leniently ('(A)', reactions nested), but a reaction that only says their reply back drops it
+_o = _pl2["q1"][0]
+_says = [s for _, s in _o["replies"]]
+_full = lambda pick, **k: _json.dumps({"sit": True, "open": "Hi.", "things": {t: "Mm." for t in _pl2["things"]},
+                                       "ask": {"pick": pick, "say": "So?", **k}})
+_r4 = {"1": "Ah, I see.", "2": "Is that so.", "3": "Hm, fair.", "4": "Good, then.", "smile": "Quiet suits you."}
+assert fireside.read_reply(_full("(" + _o["key"].upper() + ")", **_r4), _pl2)[1]["ask"]["opt"] is _o
+assert fireside.read_reply(_full(_o["key"] + ")", reacts=_r4), _pl2)[1]["ask"]["opt"] is _o
+assert fireside.read_reply(_full(_o["key"], **dict(_r4, **{"2": _says[1].upper()})), _pl2)[1]["ask"] is None   # a parrot
+assert fireside.read_reply(_full(_o["key"], **dict(_r4, **{"2": _says[1] + " Well, well."})), _pl2)[1]["ask"]   # their words and his own
+assert fireside.echoes("Only in storms.", "Only in storms") and not fireside.echoes("Night, huh? The dark's honest.", "Night.")
+assert fireside.read_reply(_full("ab", **_r4), _pl2)[1]["ask"] is None and fireside.read_reply(_full("", **_r4), _pl2)[1]["ask"] is None
+assert "nobody else has sat" in fireside.sit_prompt(_awake, "", _pl2, 0) and "1 visitor sat by your fire today" in fireside.sit_prompt(_awake, "", _pl2, 1)
 for _bad in ("stick.stick:bye:-:-", "nope:bye:-:-", "stick:gone:-:-", "stick:bye:R2D2:-", "stick:bye:a:-", "-:bye:" + "x" * 17 + ":-",
              "stick:bye:-", "-:bye:-:road.from-9", "-:bye:-:nope.no-1", "-:bye:-:road.from-1+road.from-2", "-:bye:-:cb-road.from-8-1",
              "-:bye:-:cb-road.why-1-1", "-:bye:-:road.from-1+home.fire-1+tastes.boots-1", "a.b.c.d.e.f.g.h:bye:-:-"):

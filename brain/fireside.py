@@ -473,7 +473,9 @@ def sit_prompt(state, name, plan, today, context=None, now=None):
     past = past_lines(context)
     if past:
         lines.append(past)
-    lines.append(f"Visitors who sat by your fire today before this one: {today}.")
+    lines.append("Before this one, " + (f"{today} visitor{'s' if today != 1 else ''} sat by your fire today"
+                                        if today else "nobody else has sat by your fire today")
+                 + ". That is how it is: if asked, keep to it, and don't make up what anyone did or left.")
     things = plan["things"]
     lines.append("While they sit, they may do or ask one of these at a time (most won't happen; have a short answer "
                  "or reaction ready for each, one or two short sentences, written for that one alone):\n"
@@ -481,11 +483,12 @@ def sit_prompt(state, name, plan, today, context=None, now=None):
     shape = {}
     if plan["q1"]:
         lines.append("Partway through, you may ask them something of your own: choose ONE of these, or none. "
-                     "Then they answer with one of the replies shown (or just smile), and you react:\n"
+                     "Then they answer with one of the replies shown (or just smile), and you react to that "
+                     "answer in your own words (what it makes you think or say back, never just their words again):\n"
                      + "\n".join(_option_text(o) for o in plan["q1"]))
         shape["ask"] = ('{"pick": "the letter you chose, or \\"\\" for none", "say": "the question as you ask it '
-                        '(for a question in quotes, those words)", "1": "what you say if they answer 1", "2": "...", '
-                        '"3": "...", "4": "...", "smile": "what you say if they just smile"}')
+                        '(for a question in quotes, those words)", "1": "your reaction if they answer 1", "2": "...", '
+                        '"3": "...", "4": "...", "smile": "your reaction if they just smile"}')
     if plan["q2"]:
         lines.append("If they stay a good while and you want to, you may ask ONE more later, only one of these "
                      "(not the one you asked first), or none:\n"
@@ -493,7 +496,7 @@ def sit_prompt(state, name, plan, today, context=None, now=None):
         shape["ask2"] = '{the same as "ask", or {"pick": ""}}'
     lines.append("Whether you let them in is up to you; either is fine. Answer as JSON:\n"
                  '{"sit": true or false,\n'
-                 ' "open": "if you let them in: what you say as they sit down; if not: what you call back through the gate (one or two short sentences)",\n'
+                 ' "open": "if you let them in: what you say as they sit down, in your own words for this visitor and this moment, not a stock greeting; if not: what you call back through the gate (one or two short sentences)",\n'
                  ' "things": {' + ", ".join(f'"{t}": "..."' for t in things) + '} (leave out if you don\'t let them in),\n'
                  + "".join(f' "{k}": {v},\n' for k, v in shape.items()) +
                  ' "quiet": "if you both sit a long while without talking: what you say when the quiet ends (\\"\\" if you\'d say nothing)",\n'
@@ -516,16 +519,31 @@ def _read_ask(raw, options, exclude=None):
     then no question this sitting rather than half of one)."""
     if not isinstance(raw, dict):
         return None
-    pick = str(raw.get("pick") or "").strip().strip("[]").lower()
-    opt = next((o for o in options if o["key"] == pick), None)
+    m = re.match(r"\W*([a-z])(?![a-z])", str(raw.get("pick") or "").strip().lower())   # ('a', '[a]', 'a)', '(A)')
+    opt = next((o for o in options if m and o["key"] == m.group(1)), None)
     if not opt or (exclude and opt is exclude):
         return None
     say = ask_words(opt) or clean(raw.get("say"), 200)
-    reacts = {n: clean(raw.get(str(i))) for i, (n, _) in enumerate(opt["replies"], 1)}
-    reacts[0] = clean(raw.get(SMILE))
+    nested = next((raw[k] for k in ("reacts", "reactions", "replies") if isinstance(raw.get(k), dict)), {})
+    got = {**nested, **raw}
+    reacts = {n: clean(got.get(str(i))) for i, (n, _) in enumerate(opt["replies"], 1)}
+    reacts[0] = clean(got.get(SMILE))
     if not say or not all(reacts.values()):
         return None
+    if any(echoes(r, say_r) for (n, say_r), r in zip(opt["replies"], [reacts[n] for n, _ in opt["replies"]])):
+        return None                # a reaction that only says their words back: no question rather than a parrot
     return {"opt": opt, "say": say, "reacts": reacts}
+
+
+def echoes(react, reply):
+    """True if his reaction is nothing but their reply said back (case and punctuation aside)."""
+    words = lambda t: re.findall(r"[a-z0-9']+", str(t).lower())
+    left, theirs = words(react), words(reply)
+    for i in range(len(left) - len(theirs) + 1):          # (their words, in order, taken out once)
+        if theirs and left[i:i + len(theirs)] == theirs:
+            left = left[:i] + left[i + len(theirs):]
+            break
+    return not left
 
 
 def read_reply(reply, plan):

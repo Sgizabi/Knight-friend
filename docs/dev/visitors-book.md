@@ -590,6 +590,20 @@ random draws in the same order). Plain words, no picture.
 - Tests: selftest (lists match the page, bad cookie values are chance, nothing chosen = the old look, the code's place);
   apptest (choose shaved + plum, the seat gets (4, 0, 5) at the gate, the record sent has no look in it).
 
+**The real-model test (2026-12-11, 22:05 and 22:11 EST).** Run 1 (all six, docs/dev/fireside-round2-test.md, 11,966
+tokens): he asked nothing in 3 of 6 (newcomer, call D, the lantern one); a regular's reactions only said their replies
+back; "anyone sat today" was wrong in 2 and invented things left behind in 2; greetings repeated word for word. Fixed:
+the reactions are asked for in his own words ("never just their words again") and `echoes()` drops a question whose
+reaction is only their reply said back; his pick is read leniently ('(A)', 'a)') and reactions may come nested; the
+visitor count is said as a fact he keeps to, "don't make up what anyone did or left"; the greeting asks for his own
+words, not a stock one. The test now shows his raw answer when a question is missing. Run 2 (the four that went wrong,
+docs/dev/fireside-round2-test-b.md, 8,719 tokens): all four asked (both callbacks and call D worded well: "Your hills, do
+they still feel like home?"), no echoes, the count right in all four; the one question not asked was his own choice
+(`{"pick": ""}`). Left: "Come in, the fire's warm enough for two" opens 3 of 4 (the nudge didn't take); one invented
+"broken glass shard"; a few reactions misread the answer ("Not any more." about staying up late -> "Sleep's a rare guest").
+Also: `llm.test_room` now uses his own pace only after 8 hours of his day (two early wake-ups read as 270k and refused
+every test).
+
 **Budget (estimate until the real test):** one sitting ~1.45k tokens in (persona + prompt, worst case: a regular with
 notes, 6 things, two questions) + ~0.4k out + his low thinking = ~2.0-2.5k on his model, + ~0.6k for the check on the
 checker's allowance. A full day of 14 sittings: ~32k of the 40k his talk with visitors has (shared with the game stone),
