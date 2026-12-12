@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-11T19:01:43+00:00",
+  "start": "2026-12-12T00:31:43+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
       "emote": "dots",
-      "note": "",
+      "note": "add a few logs",
       "thoughts": [
-        "The wood smells of old oil."
+        "the wood is getting picky"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Can I get the bellows to stay quiet?"
-      ]
-    },
-    {
-      "place": "woodshed",
+      "place": "workbench",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "question",
+      "note": "inspect the new base",
       "thoughts": [
-        "Logs are still too damp."
+        "does it wobble enough?"
       ]
     },
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
+      "emote": "sigh",
+      "note": "place the seed on a tray",
       "thoughts": [
-        "Check that half‑height stone again."
+        "hope it sprouts soon"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "catch some rest",
+      "thoughts": [
+        "the roof creaks less tonight"
       ]
     }
-  ],
-  "applied_until": "2026-12-12T00:00:41+00:00",
-  "live_thought": {
-    "text": "Petals and broth, a quiet trade.",
-    "time": "2026-12-12T00:02:07+00:00"
-  }
+  ]
 }
