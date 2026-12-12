@@ -259,11 +259,11 @@ CHARACTERS = {
     "crawl": B(
         traits=["slow", "relentless", "patient"],
         drives=["toward the keep", "toward warmth"],
-        signs=["a dark line on the plain that is a little closer each day"],
-        looks="a long, low, many-legged shape crawling across the plain toward the keep, slow and steady",
-        tell="it pauses whenever the fire is bright", likes=[],
+        signs=["a dark shape on the plain that is a little closer each time", "a glittering line across the grass, pointing at the keep"],
+        looks="a vast, slow, shelled thing with a spiral of stone and stars on its back, creeping across the plain toward the keep and leaving a glittering trail",
+        tell="it draws into its shell whenever the fire is bright", likes=[],
         weakness=B(words=["fire", "torch", "light", "bright", "wall", "drive", "turn it back", "blaze"], note="bright fire turns it back"),
-        danger=1, hurts=[], damages=["wall"], trace="a flattened trail across the plain"),
+        danger=1, hurts=[], damages=["wall"], trace="a glittering trail across the plain, drying in the sun"),
     "axolotl": B(
         traits=["gentle", "slow", "warmth-loving", "trusting"],
         drives=["warmth", "the puddles after the rain", "it is curious about the fire"],
