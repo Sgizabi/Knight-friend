@@ -567,10 +567,55 @@
       "drive": "toward the keep",
       "temper": "wary",
       "chain": 3
+    },
+    {
+      "id": "glassbeak-202612131714",
+      "kind": "glassbeak",
+      "day": "2026-12-13",
+      "start": "2026-12-13T17:14:00+00:00",
+      "end": "2026-12-13T18:05:00+00:00",
+      "variant": {
+        "size": 1.03,
+        "hue": -0.012,
+        "mark": "",
+        "age": "old"
+      },
+      "drive": "his glass most of all",
+      "temper": "calm"
+    },
+    {
+      "id": "pedlar-202612131848",
+      "kind": "pedlar",
+      "day": "2026-12-13",
+      "start": "2026-12-13T18:48:00+00:00",
+      "end": "2026-12-13T19:50:00+00:00",
+      "variant": {
+        "size": 0.93,
+        "hue": -0.026,
+        "mark": "",
+        "age": "",
+        "kind": "curios"
+      },
+      "drive": "their round of the villages along the old road",
+      "temper": "calm",
+      "person": {
+        "id": "pedlar-curios",
+        "kind": "pedlar",
+        "form": "curios",
+        "name": "Wim Asherby",
+        "who": "a dealer in odd things",
+        "mule": "Quill",
+        "manner": "old and dreamy, with a story about where every single thing came from",
+        "they": "he"
+      },
+      "wares": [
+        "a packet of flower seeds",
+        "a carved wooden whistle",
+        "an old map of the hills, inked by hand"
+      ]
     }
   ],
   "planned": [
-    "2026-12-03",
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
@@ -579,7 +624,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -588,12 +634,13 @@
     "warden": "2026-12-10T03:10:00+00:00",
     "hill": "2027-02-01T20:32:00+00:00",
     "thorn": "2026-12-24T16:25:00+00:00",
-    "pedlar": "2026-12-12T14:03:00+00:00",
+    "pedlar": "2026-12-20T18:48:00+00:00",
     "larva": "2026-12-14T03:23:00+00:00",
     "knight": "2026-12-13T17:26:00+00:00",
     "traveller": "2026-12-11T18:34:00+00:00",
     "crawl": "2027-01-01T19:06:00+00:00",
-    "brood": "2026-12-14T04:36:00+00:00"
+    "brood": "2026-12-14T04:36:00+00:00",
+    "glassbeak": "2027-01-02T17:14:00+00:00"
   },
   "chains": {
     "crawl": {
@@ -652,6 +699,16 @@
       "they": "she",
       "visits": 1,
       "last": "2026-12-07T18:34:00+00:00"
+    },
+    "pedlar-curios": {
+      "id": "pedlar-curios",
+      "kind": "pedlar",
+      "form": "curios",
+      "name": "Wim Asherby",
+      "who": "a dealer in odd things",
+      "mule": "Quill",
+      "manner": "old and dreamy, with a story about where every single thing came from",
+      "they": "he"
     }
   },
   "neighbours": {
