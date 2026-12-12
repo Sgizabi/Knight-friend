@@ -528,7 +528,14 @@
         "age": ""
       },
       "drive": "to ask the way",
-      "temper": "calm"
+      "temper": "calm",
+      "queued": true,
+      "queued_at": "2026-12-12T00:00:36+00:00",
+      "chose": {
+        "choice": "offer",
+        "at": "2026-12-12T00:00:43+00:00"
+      },
+      "where": "keep"
     },
     {
       "id": "crawl-202612121906",

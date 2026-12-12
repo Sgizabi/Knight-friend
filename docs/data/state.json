@@ -78,30 +78,31 @@
           "Check that half‑height stone again."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-12T00:00:41+00:00"
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-11T19:01:43+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-12T00:00:43+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "heart",
+    "note": "I set the stew bowl on the table. I tell it the broth is warm.",
+    "thought": "He smells like a garden that forgot the bees"
   },
   "needs": {
+    "rest": 76.3,
+    "warmth": 78.1,
+    "inspiration": 74.3,
+    "spirit": 70.6
+  },
+  "needs_prev": {
     "rest": 74.1,
     "warmth": 74.9,
     "inspiration": 74.3,
     "spirit": 76.2
   },
-  "needs_prev": {
-    "rest": 82.5,
-    "warmth": 71.5,
-    "inspiration": 86.3,
-    "spirit": 72.3
-  },
-  "needs_at": "2026-12-11T19:01:43+00:00",
+  "needs_at": "2026-12-12T00:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +160,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2059,12 +2060,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-12-10T12:52:43+00:00",
-        "end": "2026-12-10T17:04:14+00:00",
-        "kind": "wind",
-        "intensity": 0.8
-      },
-      {
         "start": "2026-12-10T17:04:14+00:00",
         "end": "2026-12-10T22:17:54+00:00",
         "kind": "wind",
@@ -2205,65 +2200,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-11T19:00:00+00:00",
-      "end": "2026-12-11T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd"
-      ]
-    },
-    {
-      "start": "2026-12-11T20:00:00+00:00",
-      "end": "2026-12-11T21:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
-      "start": "2026-12-11T21:00:00+00:00",
-      "end": "2026-12-11T22:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
-      "start": "2026-12-11T22:00:00+00:00",
-      "end": "2026-12-11T23:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
-      "start": "2026-12-11T23:00:00+00:00",
-      "end": "2026-12-12T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-12T00:00:00+00:00",
       "end": "2026-12-12T01:00:00+00:00",
       "kinds": [
@@ -2290,10 +2226,65 @@
         "hares",
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-12T03:00:00+00:00",
+      "end": "2026-12-12T04:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
+    },
+    {
+      "start": "2026-12-12T04:00:00+00:00",
+      "end": "2026-12-12T05:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
+    },
+    {
+      "start": "2026-12-12T05:00:00+00:00",
+      "end": "2026-12-12T06:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
+    },
+    {
+      "start": "2026-12-12T06:00:00+00:00",
+      "end": "2026-12-12T07:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
+    },
+    {
+      "start": "2026-12-12T07:00:00+00:00",
+      "end": "2026-12-12T08:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "bloom-202612120010",
+        "kind": "bloom",
+        "start": "2026-12-12T00:10:00+00:00",
+        "end": "2026-12-12T00:51:00+00:00",
+        "variant": {
+          "size": 1.01,
+          "hue": 0.047,
+          "mark": "scarred",
+          "age": ""
+        },
+        "chose": {
+          "choice": "offer",
+          "at": "2026-12-12T00:00:43+00:00"
+        },
+        "where": "keep",
+        "render": "bloom",
+        "nature": "courteous",
+        "times": 1
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2329,5 +2320,5 @@
       }
     }
   },
-  "exported": "2026-12-11T19:01:43+00:00"
+  "exported": "2026-12-12T00:00:43+00:00"
 }
