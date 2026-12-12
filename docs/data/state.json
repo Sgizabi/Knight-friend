@@ -101,12 +101,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-12T19:01:44+00:00",
+    "awake": true,
+    "since": "2026-12-12T19:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -117,11 +117,11 @@
   },
   "needs_prev": {
     "rest": 77.4,
-    "warmth": 77.0,
+    "warmth": 77.2,
     "inspiration": 44.7,
     "spirit": 79.3
   },
-  "needs_at": "2026-12-12T19:01:44+00:00",
+  "needs_at": "2026-12-12T19:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -179,14 +179,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2413,8 +2413,7 @@
         "help": 0,
         "help_full": 5,
         "help_open": false,
-        "help_sends": true,
-        "sign": "a dark line on the plain that is a little closer each day"
+        "help_sends": true
       }
     ],
     "seeing": 2,
@@ -2452,5 +2451,5 @@
       }
     }
   },
-  "exported": "2026-12-12T19:01:44+00:00"
+  "exported": "2026-12-12T19:30:34+00:00"
 }
