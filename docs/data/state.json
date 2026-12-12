@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 192,
-    "last_wake": "2026-12-12T09:30:31+00:00",
-    "nights_slept_through": 90
+    "last_wake": "2026-12-12T11:30:29+00:00",
+    "nights_slept_through": 91
   },
   "plan": {
     "start": "2026-12-12T11:30:29+00:00",
     "mood": "content",
-    "applied_until": "2026-12-12T11:30:29+00:00",
+    "applied_until": "2026-12-12T12:00:36+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -46,30 +46,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "The crows are gossiping on the stone wall.",
+      "time": "2026-12-12T12:00:36+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T11:30:29+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-12T12:00:36+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 76.4,
+    "inspiration": 40.6,
+    "spirit": 75.7
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 77.9,
     "inspiration": 38.4,
     "spirit": 76.4
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 83.9,
-    "inspiration": 29.8,
-    "spirit": 79.2
-  },
-  "needs_at": "2026-12-12T11:30:29+00:00",
+  "needs_at": "2026-12-12T12:00:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -127,14 +131,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2054,7 +2058,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T11:30:29+00:00",
+    "updated": "2026-12-12T12:00:36+00:00",
     "seen_until": "2026-12-12T02:25:34+00:00"
   },
   "gifts": [
@@ -2071,12 +2075,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-11T05:04:25+00:00",
-        "end": "2026-12-11T09:59:22+00:00",
-        "kind": "wind",
-        "intensity": 0.32
-      },
       {
         "start": "2026-12-11T09:59:22+00:00",
         "end": "2026-12-11T12:44:16+00:00",
@@ -2206,20 +2204,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-12T11:00:00+00:00",
-      "end": "2026-12-12T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-12T12:00:00+00:00",
       "end": "2026-12-12T13:00:00+00:00",
       "kinds": [
@@ -2303,6 +2287,17 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-12T19:00:00+00:00",
+      "end": "2026-12-12T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2342,5 +2337,5 @@
       }
     }
   },
-  "exported": "2026-12-12T11:30:29+00:00"
+  "exported": "2026-12-12T12:00:36+00:00"
 }
