@@ -2071,7 +2071,7 @@ class Knight:
                         people.pop(min(people, key=lambda k: people[k].get("last", "")))
         sat = [s for e in by_kind["sit"] if (s := visits.fireside.parse_item(e["item"]))]
         if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played
-                or asked or self.known_now or sat):
+                or self.known_now or sat):
             return
         news = ["Since you last looked, people came by the gate (visitors who look in on you from "
                 "outside; they come in only if you let one sit by your fire):"]
@@ -2110,7 +2110,7 @@ class Knight:
         books = sum(1 for e in by_kind["gift"] if e["item"].startswith("book:"))
         others = len(by_kind["gift"]) - logs - books
         lift = (len(by_kind["knock"]) + 1.5 * len(by_kind["candle"]) + 2 * others + len(by_kind["question"])
-                + min(8, 2 * len(played)) + min(8, 3 * len(sat)) + asked)
+                + min(8, 2 * len(played)) + min(8, 3 * len(sat)))
         life.change(self.needs, {"warmth": min(18, 6 * logs), "inspiration": min(12, 4 * books),
                                  "spirit": min(12, lift)}, self.keep)
         kept = [{"item": e["item"], "time": e["time"]} for e in by_kind["gift"] if e["item"] != "log"]
