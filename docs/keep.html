@@ -303,7 +303,7 @@ const WALL_H = .45;
 const OUTDOORS_OPEN = true;   // outside the walls (with outdoors.OPEN in brain/outdoors.py): the west gate, felling and fishing, the log pile, the catch book
 const outOn = () => (OUTDOORS_OPEN || params.has('outdoors')) && !!state?.outside;
 const GAMES_OPEN = true;
-const FIRE_OPEN = false;   // sitting by the fire (with fireside.OPEN in brain/fireside.py): until then the guest's log isn't there
+const FIRE_OPEN = true;   // sitting by the fire (with fireside.OPEN in brain/fireside.py): until then the guest's log isn't there
 const GUEST_SEAT = new THREE.Vector3(1.21, 0, -.74);   // the log across the hearth from his seat, where a guest sits   // the Games tab released (with games.OPEN in brain/games.py): until then the stone is just a stone
 const GAME_X = -7.3, GAME_Z = 3.38, GAME_TOP = .65, GAME_SEAT = .4, GAME_BOARD_Z = 3.9;   // the game stone (south wall) and his seat
 const GAME_EDGE = 3.62, GAME_SLAB = .08;   // the stone's near edge (his side) and its thickness: it overhangs like a table top, his knees under it

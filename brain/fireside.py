@@ -47,7 +47,7 @@ import weather
 
 # The switch: the Visit tab's fire section (and the keep's guest) stay hidden until released (keeper's say).
 # Until then it shows with ?fire in the home page's address. Release: True here and FIRE_OPEN in docs/keep.html.
-OPEN = False
+OPEN = True
 
 # ---------------------------------------------------------------- the decks (hand-written, keeper-reviewed)
 DECK = json.loads((Path(__file__).resolve().parent / "fire_deck.json").read_text(encoding="utf-8"))
