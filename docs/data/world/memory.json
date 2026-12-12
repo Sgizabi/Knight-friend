@@ -44,7 +44,6 @@
   ],
   "last_long": "2026-12-12T02:30:33+00:00",
   "recent_thoughts": [
-    "The seed on the desk waits for light.",
     "The crows are gossiping on the stone wall.",
     "The fire's glow feels like a stone joke, warm and flat.",
     "Stone wall feels like a cold bench, but the fire calls.",
@@ -55,7 +54,8 @@
     "The shard holder feels like a stone joke waiting for finish.",
     "The fire crackles, stone jokes drift, I stare at the sparks.",
     "The old axe leans, waiting for me.",
-    "The iron glows, stone jokes wait for a spark."
+    "The iron glows, stone jokes wait for a spark.",
+    "It left like a reluctant tide."
   ],
   "last_glance": "2026-12-12T18:28:02+00:00",
   "visits_seen_until": "2026-12-12T17:25:32+00:00",
@@ -71,8 +71,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261212",
-  "beings_since": [],
-  "last_encounter": "2026-12-12T00:02:07+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-12T19:00:35+00:00",
+      "kind": "crawl",
+      "text": "A dark line on the plain that is a little closer each day. Then you see it: a long, low, many-legged shape crawling across the plain toward the keep, slow and steady. It is the third time; closer than before. You chose to watch (I keep my eyes on the line. I stay by the fire.). It stops short: whatever you did, it works on it. It halts at the tree line, its many legs folding beneath a low, dark body. The shape turns slowly and begins to retreat back into the tall grass."
+    }
+  ],
+  "last_encounter": "2026-12-12T19:00:42+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

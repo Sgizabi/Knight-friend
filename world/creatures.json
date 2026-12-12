@@ -580,7 +580,19 @@
       },
       "where": "keep",
       "caption": "It stops short: whatever you did, it works on it. It halts at the tree line, its many legs folding beneath a low, dark body. The shape turns slowly and begins to retreat back into the tall grass.",
-      "caption_at": "2026-12-12T19:00:39+00:00"
+      "caption_at": "2026-12-12T19:00:39+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 1,
+        "time": "2026-12-12T19:00:42+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The walls hum with warmth, and the cold plain offers nothing but silence.",
+        "approach": "careful",
+        "doing": "The long shape drags itself over the dry grass, legs clicking softly against the stones. It stops at the edge of the light, facing the fire.",
+        "says": ""
+      }
     },
     {
       "id": "glassbeak-202612131714",

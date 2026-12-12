@@ -87,10 +87,11 @@
         "it pauses whenever the fire is bright"
       ],
       "worked": [
-        "I stay where I am, eyes on the line. The fire crackles beside me."
+        "I stay where I am, eyes on the line. The fire crackles beside me.",
+        "I keep my eyes on the line. I stay by the fire."
       ],
       "name": "Low Crawl",
-      "note": "It moved deliberately, avoiding stones. It seems to head for the keep without reacting to fire.",
+      "note": "It stopped at the tree line and folded its legs. It turned and went back into the grass.",
       "first": "2026-12-08T13:11:00+00:00",
       "count": 2,
       "last": "2026-12-10T15:10:00+00:00"
