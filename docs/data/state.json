@@ -93,11 +93,16 @@
           "Stone jokes keep me busy"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-12T18:00:38+00:00",
+    "live_thought": {
+      "text": "The old axe leans, waiting for me.",
+      "time": "2026-12-12T18:00:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T17:31:40+00:00",
+    "since": "2026-12-12T18:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -105,18 +110,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 79.7,
+    "warmth": 76.2,
+    "inspiration": 35.1,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 81.5,
     "warmth": 78.9,
     "inspiration": 35.1,
     "spirit": 79.1
   },
-  "needs_prev": {
-    "rest": 87.1,
-    "warmth": 75.6,
-    "inspiration": 47.1,
-    "spirit": 74.5
-  },
-  "needs_at": "2026-12-12T17:31:40+00:00",
+  "needs_at": "2026-12-12T18:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -174,14 +179,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2148,7 +2153,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T17:31:40+00:00",
+    "updated": "2026-12-12T18:00:38+00:00",
     "seen_until": "2026-12-12T17:25:32+00:00"
   },
   "gifts": [
@@ -2165,12 +2170,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-11T12:44:16+00:00",
-        "end": "2026-12-11T15:41:42+00:00",
-        "kind": "gale",
-        "intensity": 0.61
-      },
       {
         "start": "2026-12-11T15:41:42+00:00",
         "end": "2026-12-11T20:52:13+00:00",
@@ -2294,16 +2293,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-12T17:00:00+00:00",
-      "end": "2026-12-12T18:00:00+00:00",
-      "kinds": [
-        "songbirds",
-        "cat",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-12T18:00:00+00:00",
       "end": "2026-12-12T19:00:00+00:00",
       "kinds": [
@@ -2383,6 +2372,18 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-13T01:00:00+00:00",
+      "end": "2026-12-13T02:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "fox",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2444,5 +2445,5 @@
       }
     }
   },
-  "exported": "2026-12-12T17:31:40+00:00"
+  "exported": "2026-12-12T18:00:39+00:00"
 }
