@@ -290,7 +290,11 @@ def turn(brain, a, choice, how, out, setting=""):
               f"The knight chose to {choice.replace('_', ' ')}: \"{how[:200]}\"\n"
               f"The outcome is already settled ({settled}): {facts}\n"
               + ("(In those words, 'you' is him, the knight who lives in the keep, and 'they' is you.)\n" if a.get("person") else "")
-              + ("This ends the meeting: you leave, or stop, or are gone.\n" if out.get("ends") else "")
+              + (("This turns you back: you go back the way you came, and your long approach to the keep is over, for now.\n"
+                  if out.get("turned_back") else
+                  "You are on a slow approach to the keep, a little nearer each time you come. Nothing here turned you back: "
+                  "you may pause, stop, watch or wait, but you do not turn back, go away or leave; you stay where you are, on your way.\n")
+                 if a.get("chain") else "This ends the meeting: you leave, or stop, or are gone.\n" if out.get("ends") else "")
               + (f"Write it in the third person, as a line of a story told to him: begin with {people.short(a['person'])} or "
                  f"{'She' if a['person'].get('they') == 'she' else 'He'}; never 'you' or 'it' for yourself.\n" if a.get("person") else "") +
               "Describe what you do now, as he would see it, in one or two short sentences that fit that outcome "

@@ -3710,16 +3710,22 @@ const BEASTS = {
       const trailM = new T.MeshBasicMaterial({ color: '#b8c8ff', transparent: true, opacity: .35, depthWrite: false });
       const trail = new T.Mesh(new T.PlaneGeometry(1.6, 1), trailM); trail.rotation.x = -Math.PI / 2; trail.position.y = .02; root.add(trail);
       merge(body); merge(shell);                                         // fewer draws, same look
-      const ap = root.userData.appearance || {}, live = !!ap.id;
+      let ap = root.userData.appearance || {}; const live = !!ap.id;
+      root.userData.update = x => { ap = x; };                       // (the page hands on the newest: whether he turned it back)
       const seen = live ? Date.now() - Date.parse(ap.start) : 0;
       const from = V(13, 0, 20), to = V(5.0, 0, 9.0), dir = to.clone().sub(from).normalize();
       g.rotation.y = Math.atan2(dir.x, dir.z);     // its head end faces the keep, the way it goes
       const CYCLE = 60;
+      const along = s => Math.min(1, (ap.last ? 1 : ((ap.chain || 1) - 1) / 3 * .85) + Math.min(.06, s / 3600 * .06));   // (s: seconds since it came)
       return (t) => {
         const k = t % CYCLE;
         let u, hide = 0;
         if (live) {                                                  // in the keep: as far as it has come on this day of its approach
-          u = Math.min(1, (ap.last ? 1 : ((ap.chain || 1) - 1) / 3 * .85) + Math.min(.06, (seen / 1000 + t) / 3600 * .06));
+          const now = seen / 1000 + t, tb = ap.turned ? (Date.parse(ap.turned) - Date.parse(ap.start)) / 1000 : Infinity;
+          if (now < tb) u = along(now);
+          else {                                                     // he turned it back: into its shell, and away to the horizon
+            const d = now - tb; u = along(tb) * (1 - smooth(4, 150, d)); hide = smooth(0, 3, d);
+          }
         } else if (k < 44) u = k / 44;                               // creeping in
         else if (k < 50) { u = 1; hide = smooth(44, 46, k); }        // fire turns it: it pulls into its shell
         else { u = 1 - smooth(50, 60, k); hide = 1 - smooth(57, 60, k); }   // and slides back to the horizon

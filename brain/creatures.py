@@ -553,6 +553,9 @@ def follow_up(state, day, sched):
     return None
 
 
+TURNED_GONE = 3   # minutes a turned-back slow presence takes to go (the page plays its going)
+
+
 def turn_back(state, kind, now=None):
     """He turned a slow presence back: it stops coming (until another time it starts again)."""
     now = now or _now()
@@ -560,6 +563,9 @@ def turn_back(state, kind, now=None):
     for a in state["appearances"]:
         if a["kind"] == kind and _parse(a["start"]) and _parse(a["start"]) > now:
             a["cancelled"] = True
+        elif a["kind"] == kind and _parse(a["start"]) and _parse(a["start"]) <= now < _parse(a["end"]):
+            a["turned"] = _iso(now)                # the page plays it going: into its shell, and away to the horizon
+            a["end"] = _iso(min(_parse(a["end"]), now + dt.timedelta(minutes=TURNED_GONE)))
 
 
 def note_arc(state, kind, regard_change, now=None):

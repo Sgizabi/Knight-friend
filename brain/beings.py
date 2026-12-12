@@ -877,7 +877,7 @@ REACTS = {
     "bellcrab": ("It rings its bell once, softly, and settles on the warm stones.",
                  "It rings its bell furiously and snaps its great claws, shoving at the wall."),
     "crawl": ("It stops on the plain, as if thinking, and turns slowly back the way it came.",
-              "It keeps coming, slow and steady, and reaches the foot of the wall."),
+              "It keeps coming, slow and steady, a little nearer the wall than before."),
     "axolotl": ("Its gills flush pink and it wades closer, smiling its wide smile.",
                 "It flinches and slips away through the puddles, back toward the water."),
     "thincrowd": ("At the edge of the light they stop, and one by one they are gone.",

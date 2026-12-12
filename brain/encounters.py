@@ -669,10 +669,16 @@ def resolve(a, choice, how, ctx, rng=None):
            "sky": ctx.get("sky", ""), "strength": round(strength, 2),
            "injury": None, "damage": None, "loss": None, "gift": None, "returned": None, "regard": 0,
            "tell": None, "turned_back": False, "dropped": None}
+    # a slow presence on its way (CHAINS) is turned back only by what keeps it back: driving it off, or its
+    # weakness (bright fire, for the Crawl). Any other good turn only stops it a while: it keeps coming.
+    if a.get("chain") and result == "good" and (choice == "drive_off" or weak):
+        out["turned_back"] = True
     n = people.short(a.get("person")) if is_person(a) else ""   # (a person is spoken of by name)
     said = (PEOPLE_SAYS[(choice, result)].format(n=n) if n else WEAKNESS_SAYS if weak and result == "good" else
             (ctx.get("says") or SAYS)[(choice, result)])   # (ctx says: a group's own wording, the Neighbours')
     react = beings.REACTS.get(kind, ("", ""))[0 if result == "good" else 1]
+    if a.get("chain") and result == "good" and not out["turned_back"]:
+        react = "It stops a while, as if thinking; then it keeps on toward the keep."   # (its own good line says it turns back)
     if any(react and react in t for t in ctx.get("said", [])):
         react = "It keeps on, as before." if result == "bad" else ""   # (it already did that this time)
     text = [said.replace("+", react).strip()]
@@ -695,7 +701,6 @@ def resolve(a, choice, how, ctx, rng=None):
             out["regard"] = 1
         if choice == "drive_off":
             out["regard"] = -1 if nature not in ("hostile", "nuisance") else 0
-            out["turned_back"] = bool(a.get("chain"))
         gifts = beings.FORM_GIFTS.get(kind, {}).get(form_of(a)) or c.get("gifts")
         if choice in ("offer", "speak", "approach", "watch") and gifts and nature != "hostile" and \
                 rng.random() < (GIFT_CHANCE + (.15 if choice == "offer" else 0)):
