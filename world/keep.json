@@ -12271,6 +12271,121 @@
         }
       ],
       "made": "2026-12-12T02:30:38+00:00"
+    },
+    {
+      "name": "Glass Shard Lamp Base",
+      "about": "A simple lamp base made from offcut wood and collected glass shards.",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "cylinder",
+          "size": [
+            0.06,
+            0.06,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.12,
+            0.02,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.08,
+            0.15
+          ],
+          "pos": [
+            0.0,
+            0.3,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.03
+          ],
+          "pos": [
+            0.04,
+            0.38,
+            0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#a0c8f0"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.025
+          ],
+          "pos": [
+            -0.045,
+            0.35,
+            -0.03
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#a0c8f0"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.02
+          ],
+          "pos": [
+            0.02,
+            0.42,
+            -0.05
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#a0c8f0"
+        }
+      ],
+      "made": "2026-12-12T02:33:42+00:00"
     }
   ],
   "buildings": [
