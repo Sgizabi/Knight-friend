@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-12T02:36:42+00:00",
+    "since": "2026-12-12T02:39:46+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "finish assembling the lamp base and secure it on the table",
-    "thought": "The fire mutters for wood but the lamp base still needs a final bolt."
+    "note": "add a second stable lamp base to the workbench and mark the loose roof tile for later repair",
+    "thought": "The fire is steady, the lamp base sits well. I could tighten the loose tile I noted earlier or make another glass‑shard lamp."
   },
   "needs": {
-    "rest": 64.2,
-    "warmth": 85.1,
-    "inspiration": 45.2,
-    "spirit": 87.4
+    "rest": 58.2,
+    "warmth": 86.7,
+    "inspiration": 33.2,
+    "spirit": 89.9
   },
   "needs_prev": {
     "rest": 75.5,
@@ -106,7 +106,7 @@
     "inspiration": 69.2,
     "spirit": 81.0
   },
-  "needs_at": "2026-12-12T02:36:42+00:00",
+  "needs_at": "2026-12-12T02:39:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,106 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Desk Lamp",
-        "about": "A small lamp made from offcut wood and a glass shard, with a tightened bolt.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.3,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.04,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.36,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.42,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#A0A0A0"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.06
-            ],
-            "pos": [
-              0.0,
-              0.48,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7F7FFF"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.005,
-              0.005,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.51,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-08T23:30:30+00:00"
-      },
       {
         "name": "Base Bolt Bracket",
         "about": "A small metal bracket to tighten the base bolt of the glass shard lamp",
@@ -1934,6 +1834,163 @@
           }
         ],
         "made": "2026-12-12T02:33:42+00:00"
+      },
+      {
+        "name": "Glass Shard Lamp Base",
+        "about": "A low, sturdy base for a lamp made from scrap wood and a few glass shards.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.08,
+              0.08,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.2,
+              0.04,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              -0.07,
+              0.1,
+              -0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              0.07,
+              0.1,
+              -0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              -0.07,
+              0.1,
+              0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              0.07,
+              0.1,
+              0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.16,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0c8f0"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.18,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a0c8f0"
+          }
+        ],
+        "made": "2026-12-12T02:36:45+00:00"
       }
     ],
     "buildings": [
@@ -2289,5 +2346,5 @@
       }
     }
   },
-  "exported": "2026-12-12T02:36:42+00:00"
+  "exported": "2026-12-12T02:39:46+00:00"
 }
