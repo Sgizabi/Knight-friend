@@ -17109,6 +17109,685 @@ BEASTS.littlestar = {
   },
 };
 
+// ================================================================ THE DOLLHOUSE HAND and THE HAND'S OWNER (mockups, built 12-11)
+// Two of the Curious, one body. THE DOLLHOUSE HAND: some nights a hand far bigger than the keep comes down out of the
+// fog over the north wall and, very gently, rearranges the courtyard: it hangs over Rooken a while, pinches his game
+// seat (the upturned bucket) between two nails, turns it right way up and sets it by the well; it pulls the dead tree
+// out of the ground, earth and all, and plants it by the south wall; it presses the earth down with a fingertip and
+// leaves its fingerprint there; then it goes back up into the fog. THE HAND'S OWNER: seen once. It kneels on the far
+// ridge to the north, as big as the hills, black against a huge low moon, leaning over the keep the way you lean over
+// a table; its arms are far too long, and they reach all the way down the valley to the keep: one hand over the
+// courtyard, the other resting on the grass behind the hall. (Lore stays the keeper's: these are only hints.)
+// The hand is modelled as a human right hand in human metres (its own sculpted fingers: knuckles, creases, pads,
+// nails, a crooked little finger, a swollen ring knuckle), then made DH_S times bigger: 9 m from wrist to fingertip.
+// Its far parts are drawn at a squeezed depth (dhRemap), so the stars (a dome 45 m out) never show through them.
+const DH_S = 46;
+const DH_F = [   // knuckle (MCP) centre, the three bone lengths, width, thickness, rest spread (+ toward the thumb)
+  { n: 'i', mcp: [.024, .001, .094], L: [.041, .025, .021], w: .0185, h: .0165, yaw: .06 },
+  { n: 'm', mcp: [.002, .003, .097], L: [.046, .029, .022], w: .019, h: .017, yaw: 0 },
+  { n: 'r', mcp: [-.018, .001, .091], L: [.043, .027, .021], w: .0178, h: .016, yaw: -.05, swell: 1 },
+  { n: 'l', mcp: [-.035, -.003, .080], L: [.034, .020, .018], w: .0155, h: .0142, yaw: -.13, crook: -.16 },
+  { n: 't', mcp: [.029, -.012, .03], L: [.048, .035, .03], w: .0215, h: .0195, thumb: true },
+];
+const DH_NAIL_T = .0011, DH_FREE = .2;   // nail thickness; how far the nail runs past the fingertip (part of the last bone)
+const DH_REMAP = `vec4 dhRemap(vec4 p) { float d = p.w; if (d > 30.) { float m = 30. + (d - 30.) * .04; p.z = (projectionMatrix[2][2] * -m + projectionMatrix[3][2]) / m * p.w; } return p; }
+`;
+const dhG = (x, s) => Math.exp(-(x * x) / (s * s));
+const dhEase = u => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (u * 6 - 15) + 10); };   // a giant's slow start and slow settle
+const dhLen = f => f.L[0] + f.L[1] + f.L[2];
+const dhA0 = f => f.thumb ? -.006 : -.013;   // where a finger's skin starts (inside the palm)
+function dhThumbQ() {
+  const z = V(.55, -.33, .77).normalize(), n = V(.8, .55, -.15).normalize(), y = n.addScaledVector(z, -n.dot(z)).normalize(), x = V(0, 0, 0).crossVectors(y, z);
+  return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z));
+}
+// a finger's cross-section at a (metres along it from the knuckle): half width, dorsal and palmar half heights, centre drop
+function dhProf(f, a) {
+  const [L0, L1, L2] = f.L, Lt = L0 + L1 + L2, j1 = L0, j2 = L0 + L1, w = f.w, h = f.h, c = .6 * w;
+  let tp = 1 - .15 * Math.max(0, a) / Lt; if (f.thumb) tp *= 1 + .3 * (1 - smooth(0, L0 * .95, a));
+  const sw = f.swell ? 1.9 : 1, pad = (a0, a1, k) => a > a0 && a < a1 ? k * Math.sin(Math.PI * (a - a0) / (a1 - a0)) : 0;
+  const P = {
+    hw: w / 2 * tp * (1 + .07 * dhG(a - j1, .22 * w) * sw + .055 * dhG(a - j2, .2 * w)),
+    hd: h / 2 * tp * (1 + .12 * dhG(a - j1 + .05 * w, .24 * w) * sw + .09 * dhG(a - j2 + .04 * w, .2 * w) + (f.thumb ? 0 : .12 * dhG(a + .14 * w, .3 * w))),
+    hp: h / 2 * tp * (1 - .15 * dhG(a - j1, .045 * w) - .13 * dhG(a - j2, .04 * w) - (f.thumb ? 0 : .11 * dhG(a - .37 * L0, .04 * w) + .07 * dhG(a - .29 * L0, .035 * w))
+        + pad(j1, j2, .07) + pad(f.thumb ? .25 * L0 : .4 * L0, j1, .05) + pad(j2, Lt, .13)),
+    yo: 0 };
+  if (a > Lt - c) { const u = Math.min(1, (a - (Lt - c)) / c); P.hw *= Math.sqrt(Math.max(0, 1 - Math.pow(u, 2.3))); P.hd *= Math.sqrt(Math.max(0, 1 - Math.pow(u, 3.5))); P.hp *= Math.sqrt(Math.max(0, 1 - u * u)); P.yo = -.1 * h * u * u; }
+  return P;
+}
+const DH_E = 2 / 2.6;   // the cross-sections are rounded squares (superellipses), not circles
+const dhSE = (s, e) => Math.sign(s) * Math.pow(Math.abs(s), e);
+const dhNailA = f => [f.L[0] + f.L[1] + .42 * f.L[2], dhLen(f) + DH_FREE * f.L[2]];
+// the nail's top surface over the finger, at (a, x): it follows the skin to where the tip rounds off, then runs on straight
+function dhNailY(f, a, x) {
+  const ac = dhLen(f) - .6 * f.w, P = dhProf(f, Math.min(a, ac)), k = Math.min(1, Math.abs(x) / P.hw);
+  return P.hd * Math.pow(Math.max(0, 1 - Math.pow(k, 2.6)), 1 / 2.6) + P.yo - .07 * Math.max(0, a - ac) + .2 * DH_NAIL_T;
+}
+const dhNailHW = (f, a) => { const [n0, n1] = dhNailA(f), ac = dhLen(f) - .6 * f.w, r = .3 * f.w; let k = .8 * dhProf(f, Math.min(a, ac)).hw * Math.sqrt(smooth(n0 - .02 * f.w, n0 + .16 * f.w, a));
+  if (a > n1 - r) k *= Math.sqrt(Math.max(0, 1 - Math.pow((a - (n1 - r)) / r, 2))); return k; };
+
+// ---- the painted skin: one atlas for the fingers and the palm (colour + bump), the nails' ridges, and the arm's tiling skin
+let dhTexCache = null;
+function dhTextures() {
+  if (dhTexCache) return dhTexCache;
+  const W = 2048, ROW = 320, rnd = A.rand(9071);
+  const col = document.createElement('canvas'), bmp = document.createElement('canvas'); col.width = bmp.width = W; col.height = bmp.height = W;
+  const C = col.getContext('2d'), B = bmp.getContext('2d');
+  C.fillStyle = '#c3a690'; C.fillRect(0, 0, W, W); B.fillStyle = '#808080'; B.fillRect(0, 0, W, W);
+  const blot = (g, x, y, r, c, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c.replace('A', a)); gr.addColorStop(1, c.replace('A', 0)); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (let i = 0; i < 900; i++) { const x = rnd() * W, y = rnd() * W, r = 12 + rnd() * 70, k = rnd();   // mottling: red, sallow, a little grey-blue
+    blot(C, x, y, r, k < .45 ? 'rgba(170,98,84,A)' : k < .8 ? 'rgba(205,178,130,A)' : 'rgba(128,128,150,A)', .12 + rnd() * .12); }
+  for (let i = 0; i < 9000; i++) { const x = rnd() * W, y = rnd() * W, v = rnd() < .5 ? 60 : 165; B.fillStyle = `rgba(${v},${v},${v},.35)`; B.fillRect(x, y, 2 + rnd() * 2, 2 + rnd() * 2); }   // pores
+  const line = (g, pts, wd, st) => { g.strokeStyle = st; g.lineWidth = wd; g.lineCap = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+  const both = (pts, wd, c, a, b) => { line(C, pts, wd, `rgba(${c},${a})`); line(B, pts, wd * 1.2, `rgba(${b},${b},${b},.8)`); };
+  // the fingers
+  DH_F.forEach((f, r) => {
+    const a0 = dhA0(f), Lt = dhLen(f), y0 = r * ROW, circ = 2 * (dhProf(f, f.L[0] * .5).hw + dhProf(f, f.L[0] * .5).hd + dhProf(f, f.L[0] * .5).hp) * 1.25;
+    const X = a => (a - a0) / (Lt - a0) * W, pu = m => m / (Lt - a0) * W, pv = m => m / circ * ROW, YD = y0 + ROW * .25, YP = y0 + ROW * .75;
+    const j1 = f.L[0], j2 = f.L[0] + f.L[1], w = f.w;
+    // knuckles: redder, rough, rings of wrinkles over each joint (and the big knuckle at the base)
+    for (const [j, n, sz] of [[j1 - .05 * w, 8, 1.15 * (f.swell ? 1.3 : 1)], [j2 - .04 * w, 6, .9], ...(f.thumb ? [] : [[-.14 * w, 5, 1.1]])]) {
+      blot(C, X(j), YD, pu(.5 * w * sz), 'rgba(176,96,86,A)', .45);
+      for (let k = 0; k < n; k++) { const rx = pu((.06 + .045 * k) * w * sz), ry = pv((.1 + .06 * k) * w * sz), wob = (rnd() - .5) * .3;
+        C.strokeStyle = `rgba(92,52,44,${.42 - k * .035})`; C.lineWidth = 2.2; B.strokeStyle = `rgba(30,30,30,${.9 - k * .07})`; B.lineWidth = 3;
+        for (const g of [C, B]) { g.beginPath(); g.ellipse(X(j) + (rnd() - .5) * pu(.02 * w), YD + (rnd() - .5) * 6, rx, ry, wob, .15, Math.PI * 2 - .15); g.stroke(); } }
+      for (let k = 0; k < 40; k++) { const x = X(j) + (rnd() - .5) * pu(.9 * w * sz), y = YD + (rnd() - .5) * pv(.8 * w); line(C, [[x, y], [x + 8 + rnd() * 14, y + (rnd() - .5) * 5]], 1, 'rgba(235,222,205,.35)'); }   // dry flakes
+    }
+    // palm-side creases across each joint
+    for (const [j, n] of [[j1, 2], [j2, 1], ...(f.thumb ? [[.3 * f.L[0], 1]] : [[.37 * f.L[0], 1], [.29 * f.L[0], 1]])]) for (let k = 0; k < n; k++) {
+      const x = X(j) + (k - (n - 1) / 2) * pu(.07 * w), pts = []; for (let s = -1; s <= 1.001; s += .1) pts.push([x + Math.sin(s * 2.3 + r) * pu(.02 * w) + s * s * pu(.03 * w), YP + s * pv(.55 * w)]);
+      both(pts, 3.2, '70,38,34', .6, 20); }
+    // the pad's whorl (a fingerprint, ridges drawn about twice as far apart as a real one, so it reads from the keep)
+    { const cx = X(j2 + .56 * f.L[2]), cy = YP; for (let k = 1; k <= 11; k++) { const rr = k * .00095, sp = k * .00012;
+        C.strokeStyle = 'rgba(96,58,48,.28)'; C.lineWidth = 2.4; B.strokeStyle = 'rgba(40,40,40,.85)'; B.lineWidth = 3.5;
+        for (const g of [C, B]) { g.beginPath(); g.ellipse(cx + pu(sp), cy, pu(rr * 1.25), pv(rr), .05, 0, Math.PI * 2); g.stroke(); } } }
+    // the nail bed: pinker; the cuticle
+    blot(C, X(j2 + .7 * f.L[2]), YD, pu(.5 * f.L[2]), 'rgba(196,120,112,A)', .35);
+    // grime on the tips and in the creases; flecks of paint on the thumb, index and middle pads (the keep's colours)
+    blot(C, X(Lt - .2 * w), YP, pu(.9 * w), 'rgba(70,52,36,A)', .45); blot(C, X(Lt - .1 * w), y0 + ROW * .5, pu(.6 * w), 'rgba(60,46,34,A)', .3);
+    if (f.n === 'i' || f.n === 't' || f.n === 'm') for (let k = 0; k < (f.n === 'm' ? 3 : 7); k++) {
+      const pc = ['63,95,72', '63,95,72', '107,102,96', '58,40,28', '138,100,64'][k % 5], x = X(j2 + (.25 + rnd() * .7) * f.L[2]), y = YP + (rnd() - .5) * pv(.8 * w), rr = 4 + rnd() * 10;
+      C.fillStyle = `rgba(${pc},.85)`; C.beginPath(); C.ellipse(x, y, rr * (1 + rnd()), rr, rnd() * 3, 0, 6.3); C.fill(); B.fillStyle = 'rgba(170,170,170,.6)'; B.beginPath(); B.ellipse(x, y, rr, rr * .8, 0, 0, 6.3); B.fill(); }
+    // hairs on the first bone, a few
+    if (!f.thumb) for (let k = 0; k < 14; k++) { const x = X(.15 * f.L[0] + rnd() * .55 * f.L[0]), y = YD + (rnd() - .5) * pv(.7 * w); line(C, [[x, y], [x + 18 + rnd() * 16, y + (rnd() - .5) * 8]], 1.6, 'rgba(52,40,34,.7)'); }
+    if (f.n === 'i') { const x = X(j1 + .5 * f.L[1]), y = y0 + ROW * .52; both([[x - 40, y - 4], [x, y + 3], [x + 46, y - 2]], 4, '120,52,46', .75, 30); line(C, [[x - 44, y - 9], [x + 50, y - 7]], 2, 'rgba(232,206,190,.5)'); }   // a healing cut
+    if (f.n === 't') for (let k = 0; k < 3; k++) { const x = X(dhNailA(f)[0]) - 6, y = YD + (k - 1) * 22; line(C, [[x, y], [x + 26, y - 7 + k * 4]], 3, 'rgba(150,80,70,.6)'); }   // a torn hangnail
+  });
+  // the palm
+  { const y0 = 1600, H = 448, Z0 = DH_PALM.z0, Z1 = DH_PALM.z1, X = z => (z - Z0) / (Z1 - Z0) * W, YD = y0 + H * .25, YP = y0 + H * .75, pw = m => m / (Z1 - Z0) * W;
+    const vAt = (x, z, palmar) => { const S = dhPalmSec(z), s = Math.max(-1, Math.min(1, (x - S.cx) / (x > S.cx ? S.wr : S.wl))), sp = dhSE(s, 1 / DH_PE), ph = palmar ? Math.PI - Math.asin(sp) : Math.asin(sp); return y0 + H * ((ph + Math.PI / 2) / (Math.PI * 2)); };
+    for (let k = 0; k < 160; k++) { const x = rnd() * W, y = y0 + rnd() * H; blot(C, x, y, 20 + rnd() * 50, rnd() < .5 ? 'rgba(170,98,84,A)' : 'rgba(205,178,130,A)', .1); }
+    const crease = (pts, wd, a) => both(pts.map(([x, z]) => [X(z), vAt(x, z, true)]), wd, '74,40,34', a, 15);
+    const curve = (f, n = 24) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+    crease(curve(u => [.026 - .013 * Math.sin(u * 2.6) - .004 * u, .072 - .07 * u]), 5, .7);                     // round the ball of the thumb
+    crease(curve(u => [.03 - .068 * u, .07 + .006 * Math.sin(u * 3)]), 4.5, .65);                                    // across
+    crease(curve(u => [-.04 + .062 * u, .079 + .004 * Math.sin(u * 3.5) + .003 * u]), 4.5, .6);                      // across, nearer the fingers
+    for (let k = 0; k < 26; k++) { const x0 = (rnd() - .5) * .07, z0 = .01 + rnd() * .07; crease(curve(u => [x0 + (rnd() - .5) * .004 + u * (rnd() - .5) * .02, z0 + u * (rnd() - .3) * .02], 4), 1.6, .3); }
+    for (const [x, z, r, c] of [[.02, .035, .022, 'rgba(178,94,84,A)'], [-.03, .045, .02, 'rgba(178,94,84,A)']]) blot(C, X(z), vAt(x, z, true), pw(r), c, .35);   // the mounds, redder
+    // the back: veins (raised, blue-grey), tendons to the knuckles, big knuckle wrinkles, a few age spots and hairs
+    const dorsal = (pts, wd, c, a, b) => both(pts.map(([x, z]) => [X(z), vAt(x, z, false)]), wd, c, a, b);
+    for (const [x0, x1, ph] of [[-.006, .012, 0], [.006, -.022, 1.4], [-.016, -.034, 2.2], [.016, .026, .8]]) dorsal(curve(u => [x0 + (x1 - x0) * u + .004 * Math.sin(u * 7 + ph), -.008 + .08 * u]), 7, '90,100,128', .5, 175);
+    for (const f of DH_F) if (!f.thumb) dorsal(curve(u => [f.mcp[0] * (.35 + .65 * u), .005 + .08 * u], 6), 5, '214,190,170', .25, 150);
+    for (const f of DH_F) if (!f.thumb) for (let k = 0; k < 4; k++) { const z = DH_PALM.z1 - .012 - k * .0035; dorsal(curve(u => [f.mcp[0] + (u - .5) * .016, z + Math.sin(u * 3.1) * .002], 6), 2.5, '96,56,48', .35, 35); }
+    for (let k = 0; k < 9; k++) { const x = (rnd() - .5) * .06, z = .02 + rnd() * .06; blot(C, X(z), vAt(x, z, false), 6 + rnd() * 12, 'rgba(120,76,48,A)', .55); }
+    for (let k = 0; k < 70; k++) { const x = (rnd() - .5) * .07, z = rnd() * .08, px = X(z), py = vAt(x, z, false); line(C, [[px, py], [px + 22 + rnd() * 20, py + (rnd() - .5) * 10]], 1.8, 'rgba(48,36,30,.7)'); }
+  }
+  const map = new T.CanvasTexture(col); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
+  const bump = new T.CanvasTexture(bmp); bump.anisotropy = 8;
+  const nail = canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 3 + Math.floor(rnd() * 4)) { g.fillStyle = `rgba(${rnd() < .5 ? 40 : 200},${rnd() < .5 ? 40 : 200},${rnd() < .5 ? 40 : 200},.35)`; g.fillRect(x, 0, 1 + rnd() * 2, h); } });
+  nail.colorSpace = T.NoColorSpace;
+  // the arm: tiling skin (u along the arm, v round it; the back of the arm is v = .5)
+  const arm = document.createElement('canvas'), armB = document.createElement('canvas'); arm.width = arm.height = armB.width = armB.height = 512;
+  const AC = arm.getContext('2d'), AB = armB.getContext('2d'); AC.fillStyle = '#c0a38d'; AC.fillRect(0, 0, 512, 512); AB.fillStyle = '#808080'; AB.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 160; i++) { const x = rnd() * 512, y = rnd() * 512, r = 10 + rnd() * 50, k = rnd(); for (const [dx, dy] of [[0, 0], [512, 0], [-512, 0], [0, 512], [0, -512]]) blot(AC, x + dx, y + dy, r, k < .5 ? 'rgba(170,98,84,A)' : k < .85 ? 'rgba(205,178,130,A)' : 'rgba(128,128,150,A)', .14); }
+  for (let i = 0; i < 2600; i++) { const v = rnd() < .5 ? 60 : 170; AB.fillStyle = `rgba(${v},${v},${v},.3)`; AB.fillRect(rnd() * 512, rnd() * 512, 2, 2); }
+  for (let k = 0; k < 5; k++) { const y0 = 60 + rnd() * 392, ph = rnd() * 6; const pts = Array.from({ length: 33 }, (_, i) => [i * 16, y0 + 18 * Math.sin(i * .4 + ph) + 8 * Math.sin(i * 1.3)]);
+    line(AC, pts, 6, 'rgba(96,104,132,.45)'); line(AB, pts, 9, 'rgba(178,178,178,.8)'); }
+  for (let k = 0; k < 260; k++) { const x = rnd() * 512, y = 256 + (rnd() - .5) * 400 * (rnd() < .7 ? .5 : 1); line(AC, [[x, y], [x + 14 + rnd() * 12, y + (rnd() - .5) * 7]], 1.5, 'rgba(46,34,28,.75)'); }
+  const armMap = new T.CanvasTexture(arm), armBump = new T.CanvasTexture(armB); armMap.colorSpace = T.SRGBColorSpace;
+  for (const t of [armMap, armBump]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; }
+  return dhTexCache = { map, bump, nail, armMap, armBump };
+}
+
+// ---- the palm: a closed loft from the wrist to the knuckles (cross-sections: rounded squares, the ball of the thumb and the
+// little finger's side fuller underneath, a hollow in the middle, tendons and knuckle heads on the back)
+const DH_PALM = { z0: -.014, z1: .104 };
+const DH_PE = 2 / 2.8;
+function dhPalmSec(z) {
+  const k = smooth(-.01, .07, z), cap = z > .086 ? Math.sqrt(Math.max(0, 1 - Math.pow((z - .086) / (DH_PALM.z1 - .086), 2))) : 1;
+  return { cx: -.004 * k, wl: (.029 + .014 * k) * cap, wr: (.029 + .008 * k + .006 * dhG(z - .045, .03)) * cap, d: (.0125 + .002 * dhG(z - .05, .05)) * cap, p: .016 * cap, cap };
+}
+function dhPalmPt(z, ph) {
+  const S = dhPalmSec(z), s = Math.sin(ph), c = Math.cos(ph), x = S.cx + dhSE(s, DH_PE) * (s > 0 ? S.wr : S.wl), cc = dhSE(c, DH_PE);
+  let y;
+  if (c >= 0) {   // the back: gently domed; tendons; the knuckle heads near the end
+    let d = S.d * (1 - .12 * Math.pow(Math.abs(x - S.cx) / .04, 2));
+    for (const f of DH_F) if (!f.thumb) d += .0012 * dhG(x - f.mcp[0] * (.35 + .65 * smooth(-.01, .085, z)), .0035) * smooth(.0, .06, z) + .004 * dhG(x - f.mcp[0], .007) * dhG(z - (f.mcp[2] - .006), .012) * S.cap;
+    y = cc * d;
+  } else {         // the palm side: the ball of the thumb, the heel on the little finger's side, a hollow, pads under the knuckles
+    let p = S.p + .009 * dhG(x - .018, .014) * dhG(z - .03, .03) + .006 * dhG(x + .03, .012) * dhG(z - .035, .035) - .004 * dhG(x + .004, .016) * dhG(z - .055, .022);
+    for (const f of DH_F) if (!f.thumb) p += .0025 * dhG(x - f.mcp[0], .008) * dhG(z - .084, .01);
+    y = cc * p * S.cap;
+  }
+  return [x, y, z];
+}
+
+// ---- one hand: a skinned mesh (palm, four fingers and the thumb, five nails) with its bones; right hand unless o.left
+function dhHand(parent, U, o = {}) {
+  const tx = dhTextures(), NS = 28, pos = [], nor = [], uv = [], si = [], sw = [], col = [], idx = [], idxN = [];
+  const TQ = dhThumbQ(), restQ = f => f.thumb ? TQ.clone() : new T.Quaternion().setFromAxisAngle(V(0, 1, 0), f.yaw);
+  // a grid piece (rings x columns, the last column a copy of the first): its own normals, the seam closed, then merged
+  const piece = (rows, cols, P, UVf, Wf, into = idx, colF = null) => {
+    const g = new T.BufferGeometry(), p = [], u = [], ww = [], ii = [], cc = [];
+    for (let i = 0; i < rows; i++) for (let k = 0; k <= cols; k++) { p.push(...P(i, k)); u.push(...UVf(i, k)); ww.push(Wf(i, k)); if (colF) cc.push(...colF(i, k)); }
+    for (let i = 0; i < rows - 1; i++) for (let k = 0; k < cols; k++) { const a = i * (cols + 1) + k, b = a + cols + 1; ii.push(a, b, a + 1, b, b + 1, a + 1); }
+    g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ii); g.computeVertexNormals();
+    const n = g.attributes.normal; for (let i = 0; i < rows; i++) { const a = i * (cols + 1), b = a + cols, s = V(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, s.x, s.y, s.z); n.setXYZ(b, s.x, s.y, s.z); }
+    const base = pos.length / 3; pos.push(...p); nor.push(...n.array); uv.push(...u); for (const [ix, wt] of ww) { si.push(...ix); sw.push(...wt); }
+    for (let i = 0; i < p.length / 3; i++) col.push(...(colF ? cc.slice(i * 3, i * 3 + 3) : [1, 1, 1]));
+    for (const i of ii) into.push(base + i); g.dispose();
+  };
+  // the palm (bone 0: the wrist)
+  { const NR = 40, zs = Array.from({ length: NR }, (_, i) => { const u = i / (NR - 1); return DH_PALM.z0 + (DH_PALM.z1 - DH_PALM.z0) * (1 - Math.pow(1 - u, 1.15)); });
+    piece(NR, 40, (i, k) => dhPalmPt(zs[i], -Math.PI / 2 + Math.PI * 2 * k / 40), (i, k) => [(zs[i] - DH_PALM.z0) / (DH_PALM.z1 - DH_PALM.z0), 1 - (1600 + 448 * k / 40) / 2048], () => [[0, 0, 0, 0], [1, 0, 0, 0]]); }
+  // the fingers: bones 1 + 3n, 2 + 3n, 3 + 3n
+  DH_F.forEach((f, n) => {
+    const q = restQ(f), o0 = V(...f.mcp), a0 = dhA0(f), Lt = dhLen(f), c = .6 * f.w, j1 = f.L[0], j2 = j1 + f.L[1], w = f.w, b = 1 + 3 * n;
+    const as = []; for (let i = 0; i <= 36; i++) as.push(a0 + (Lt - c - a0) * i / 36); for (let i = 1; i <= 10; i++) as.push(Lt - c + c * Math.sin(i / 10 * Math.PI / 2));
+    const [n0, n1] = dhNailA(f), seed = n * 1.7;
+    const pt = (i, k) => { const a = as[i], ph = -Math.PI / 2 + Math.PI * 2 * k / NS, P = dhProf(f, a), s = Math.sin(ph), cph = Math.cos(ph);
+      let x = P.hw * dhSE(s, DH_E), y = dhSE(cph, DH_E) * (cph >= 0 ? P.hd : P.hp);
+      const lump = 1 + .022 * Math.sin(a * 830 + ph * 3 + seed) + .014 * Math.sin(a * 1900 - ph * 5 + seed * 2);   // unevenness
+      x *= lump; y *= lump;
+      if (cph > 0 && a > n0 - .1 * w) {   // the bed the nail sits in, the folds of skin along its sides, the cuticle
+        const hn = Math.max(1e-5, dhNailHW(f, Math.min(a, Lt - c))), m = 1 - smooth(hn * .85, hn * 1.05, Math.abs(x));
+        y += -DH_NAIL_T * .8 * m * smooth(n0 - .05 * w, n0 + .05 * w, a) + DH_NAIL_T * .5 * dhG(Math.abs(x) - hn * 1.08, .06 * w) * smooth(n0, n0 + .1 * w, a) + DH_NAIL_T * .55 * dhG(a - n0 + .025 * w, .05 * w) * (1 - smooth(hn * .9, hn * 1.15, Math.abs(x)));
+      }
+      return V(x, y + P.yo, a).applyQuaternion(q).add(o0).toArray(); };
+    const wt = i => { const a = as[i], s0 = f.thumb ? smooth(-.4 * w, .55 * j1, a) : smooth(-.6 * w, .15 * w, a), t1 = smooth(j1 - .3 * w, j1 + .3 * w, a), t2 = smooth(j2 - .28 * w, j2 + .28 * w, a);
+      return [[0, b, b + 1, b + 2], [1 - s0, s0 * (1 - t1), s0 * t1 * (1 - t2), s0 * t1 * t2]]; };
+    piece(as.length, NS, pt, (i, k) => [(as[i] - a0) / (Lt - a0), 1 - (n * 320 + 320 * k / NS) / 2048], (i) => wt(i));
+    // its nail: a curved plate, thick at the edges, sitting in its bed, the free edge past the tip (dirt under it)
+    const NA = 16, NX = 10, top = [], bot = [];
+    const nailP = (i, k, lower) => { const a = n0 + (n1 - n0) * i / NA, hn = dhNailHW(f, a), x = hn * (k / NX * 2 - 1); let y = dhNailY(f, a, x) - (lower ? DH_NAIL_T : 0);
+      if (i === 0) y -= DH_NAIL_T * .9;   // (tucked under the cuticle)
+      return V(x, y, a).applyQuaternion(q).add(o0).toArray(); };
+    const nailC = (i, k, lower) => { const a = n0 + (n1 - n0) * i / NA, past = smooth(Lt - c * .6, Lt - c * .2, a), lun = 1 - smooth(n0, n0 + .2 * (n1 - n0), a), side = Math.abs(k / NX * 2 - 1);
+      if (lower) return past > .1 ? [.09, .07, .05] : [.62, .42, .38];
+      const cc = [.78 + .1 * lun, .68 + .14 * lun, .56 + .16 * lun].map((v, j) => v * (1 - .18 * past * (j === 2 ? 1.6 : 1)) - .08 * side);
+      return cc; };
+    // (a top sheet, an underside facing down, and the edge between them: normals of its own, so its rim reads as thickness)
+    { const p = [], cc = [], uu = [], ii = [], M = (NA + 1) * (NX + 1);
+      for (const lower of [true, false]) for (let i = 0; i <= NA; i++) for (let k = 0; k <= NX; k++) { p.push(...nailP(i, k, lower)); cc.push(...nailC(i, k, lower)); uu.push(k / NX, i / NA); }
+      for (let i = 0; i < NA; i++) for (let k = 0; k < NX; k++) { const a = i * (NX + 1) + k, bb = a + NX + 1; ii.push(a, a + 1, bb, bb, a + 1, bb + 1, M + a, M + bb, M + a + 1, M + bb, M + bb + 1, M + a + 1); }
+      const rim = []; for (let k = 0; k <= NX; k++) rim.push([0, k]); for (let i = 1; i <= NA; i++) rim.push([i, NX]); for (let k = NX - 1; k >= 0; k--) rim.push([NA, k]); for (let i = NA - 1; i >= 1; i--) rim.push([i, 0]);
+      for (let r = 0; r < rim.length; r++) { const [i0, k0] = rim[r], [i1, k1] = rim[(r + 1) % rim.length], A0 = i0 * (NX + 1) + k0, A1 = i1 * (NX + 1) + k1; ii.push(A0, M + A0, A1, A1, M + A0, M + A1); }
+      const ng = new T.BufferGeometry(); ng.setAttribute('position', new T.Float32BufferAttribute(p, 3)); ng.setIndex(ii); ng.computeVertexNormals();
+      const base = pos.length / 3; pos.push(...p); nor.push(...ng.attributes.normal.array); uv.push(...uu); col.push(...cc);
+      for (let v = 0; v < p.length / 3; v++) { si.push(b + 2, 0, 0, 0); sw.push(1, 0, 0, 0); } for (const v of ii) idxN.push(base + v); ng.dispose(); }
+  });
+  // the bones
+  const bones = [new T.Bone()]; const root = bones[0];
+  DH_F.forEach(f => { const b0 = new T.Bone(), b1 = new T.Bone(), b2 = new T.Bone(); b0.position.set(...f.mcp); b0.quaternion.copy(restQ(f)); b1.position.set(0, 0, f.L[0]); b2.position.set(0, 0, f.L[1]);
+    root.add(b0); b0.add(b1); b1.add(b2); bones.push(b0, b1, b2); });
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  geo.setAttribute('color', new T.Float32BufferAttribute(col, 3)); geo.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4));
+  geo.setIndex([...idx, ...idxN]); geo.addGroup(0, idx.length, 0); geo.addGroup(idx.length, idxN.length, 1);
+  const skin = dhPatch(new T.MeshStandardMaterial({ map: tx.map, bumpMap: tx.bump, bumpScale: 1.2, roughness: .62, metalness: 0 }), U);
+  const nailM = dhPatch(new T.MeshStandardMaterial({ vertexColors: true, bumpMap: tx.nail, bumpScale: .6, roughness: .3, metalness: 0 }), U);
+  const g = G(parent), mesh = new T.SkinnedMesh(geo, [skin, nailM]); mesh.castShadow = true; mesh.frustumCulled = false; g.add(mesh);
+  mesh.add(root); mesh.bind(new T.Skeleton(bones)); g.scale.set(o.left ? -DH_S : DH_S, DH_S, DH_S);
+  // pose: { i, m, r, l: [knuckle, middle, end, spread], t: [base bend, base swing, middle, end] }
+  const setPose = F => { DH_F.forEach((f, n) => { const v = F[f.n], b0 = bones[1 + 3 * n], b1 = bones[2 + 3 * n], b2 = bones[3 + 3 * n];
+    if (f.thumb) { b0.quaternion.copy(TQ).multiply(new T.Quaternion().setFromEuler(new T.Euler(v[0], v[1], 0, 'YXZ'))); b1.quaternion.setFromAxisAngle(V(1, 0, 0), v[2]); b2.quaternion.setFromAxisAngle(V(1, 0, 0), v[3]); }
+    else { b0.quaternion.setFromEuler(new T.Euler(v[0], f.yaw + (v[3] || 0), 0, 'YXZ')); b1.quaternion.setFromAxisAngle(V(1, 0, 0), v[1]); b2.quaternion.setFromEuler(new T.Euler(v[2], f.crook || 0, 0, 'YXZ')); } }); };
+  return { g, mesh, bones, setPose, skin, nailM, left: !!o.left };
+}
+// the shader additions shared by its skin, its nails and its arms: far parts squeezed in depth (stars never through them),
+// a rim of moonlight on the side toward uRimPos, and far off, the colour of its silhouette
+function dhPatch(mat, U) {
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vDhW;\n' + DH_REMAP + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vDhW = (modelMatrix * vec4(transformed, 1.)).xyz; gl_Position = dhRemap(gl_Position);');
+    sh.fragmentShader = 'varying vec3 vDhW; uniform vec3 uRimPos, uRimCol, uSilCol; uniform float uSil;\n' + sh.fragmentShader.replace('#include <fog_fragment>', `#include <fog_fragment>
+      { float dd = length(vDhW - cameraPosition); vec3 lv = normalize((viewMatrix * vec4(normalize(uRimPos - vDhW), 0.)).xyz), vv = normalize(vViewPosition);
+        float rim = pow(1. - abs(dot(normal, vv)), 3.) * smoothstep(-.1, .7, dot(normal, lv)), far = smoothstep(40., 95., dd) * uSil;
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uSilCol, far) + uRimCol * rim * (.2 + .8 * far); }`);
+  };
+  mat.customProgramCacheKey = () => 'dhPatch';
+  return mat;
+}
+const dhU = () => ({ uRimPos: { value: V(-14, 26, -30) }, uRimCol: { value: new T.Color('#5a6680') }, uSilCol: { value: new T.Color('#06070b') }, uSil: { value: .55 } });
+
+// ---- the hand's skeleton maths, without touching the bones (for planning: where its fingertips are in a pose)
+function dhFK(F) {
+  const TQ = dhThumbQ(), out = {};
+  DH_F.forEach(f => { const v = F[f.n], m = new T.Matrix4().compose(V(...f.mcp), f.thumb ? TQ.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(v[0], v[1], 0, 'YXZ'))) : new T.Quaternion().setFromEuler(new T.Euler(v[0], f.yaw + (v[3] || 0), 0, 'YXZ')), V(1, 1, 1));
+    m.multiply(new T.Matrix4().makeTranslation(0, 0, f.L[0])).multiply(new T.Matrix4().makeRotationX(f.thumb ? v[2] : v[1]));
+    m.multiply(new T.Matrix4().makeTranslation(0, 0, f.L[1])).multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(f.thumb ? v[3] : v[2], f.crook || 0, 0, 'YXZ')));
+    const [, n1] = dhNailA(f), a2 = n1 - f.L[0] - f.L[1], aP = f.L[2] * .56, P = dhProf(f, f.L[0] + f.L[1] + aP);
+    out[f.n] = { m, tip: V(0, dhNailY(f, n1, 0) - DH_NAIL_T * .5, a2).applyMatrix4(m), pad: V(0, -P.hp * 1.02 + P.yo, aP).applyMatrix4(m), dir: V(0, 0, 1).transformDirection(m), padN: V(0, -1, .25).normalize().transformDirection(m) }; });
+  return out;
+}
+const dhPose = o => { const z = { i: [0, 0, 0, 0], m: [0, 0, 0, 0], r: [0, 0, 0, 0], l: [0, 0, 0, 0], t: [0, 0, 0, 0] }; for (const k in o) z[k] = [...o[k], 0, 0, 0, 0].slice(0, 4); return z; };
+const dhLerpPose = (A0, B0, k) => { const o = {}; for (const n in A0) o[n] = A0[n].map((v, i) => v + (B0[n][i] - v) * k); return o; };
+const DH_POSES = () => ({
+  relax: dhPose({ i: [.22, .3, .14, .02], m: [.3, .36, .18], r: [.36, .42, .2, -.02], l: [.42, .46, .22, -.06], t: [.12, .05, .12, .12] }),
+  flat: dhPose({ i: [.08, .12, .06, .1], m: [.1, .14, .07], r: [.12, .16, .08, -.06], l: [.16, .2, .1, -.16], t: [-.05, -.25, .05, .1] }),
+  point: dhPose({ i: [.06, .05, .04], m: [1.0, 1.25, .7], r: [1.1, 1.3, .7], l: [1.15, 1.3, .7, -.05], t: [.45, .25, .45, .35] }),
+  press: dhPose({ i: [0, .05, -.1], m: [1.45, 1.55, 1.0], r: [1.5, 1.6, 1.0], l: [1.5, 1.6, 1.0, -.05], t: [.9, .5, .4, .3] }),   // (the index straight, the rest a fist: so it can come down steep)
+  nudge: dhPose({ i: [.25, .2, .1], m: [-.15, .1, .05], r: [-.12, .12, .06], l: [-.25, .08, .05, -.12], t: [.2, .5, .1, .1] }),   // (one fingertip, the rest lifted out of the way)
+  // (a delicate pinch: index and thumb found by dhSolve; the other three held up and away, the little one flared, as people pick up small things)
+  pinchRest: dhPose({ i: [.6, .9, .4], m: [-.12, .12, .06], r: [-.1, .16, .08], l: [-.2, .1, .06, -.12], t: [.6, .25, .2, .2] }),
+});
+// a pinch that closes to exactly `gap` metres (world) between two points: thumb angles searched near a natural pose,
+// then one closing amount, so its nails (or pads) land on the thing's sides and stay there
+function dhSolve(base, gap, ptA, ptB, open = .55, mid = false, side = 0) {
+  // (the index's three bends and the thumb's four, searched together; the middle finger keeps beside the index when `mid`)
+  const P = JSON.parse(JSON.stringify(base)), g = gap / DH_S, vars = [['i', 0], ['i', 1], ['i', 2], ['t', 0], ['t', 1], ['t', 2], ['t', 3]], nat = vars.map(([n, k]) => P[n][k]);
+  const err = x => { vars.forEach(([n, k], j) => P[n][k] = x[j]); if (mid) P.m = [P.i[0], P.i[1], P.i[2], 0];
+    const K = dhFK(P), a = ptA(K), b = ptB(K), ab = b.clone().sub(a).normalize(); let e = Math.pow(a.distanceTo(b) - g, 2) * 4e5; x.forEach((v, j) => e += Math.pow(v - nat[j], 2) * .01);
+    return e + Math.pow(Math.max(0, .5 - ab.dot(K.i.padN)), 2) * 1.5 + Math.pow(Math.max(0, .5 + ab.dot(K.t.padN)), 2) * 1.5 + side * Math.pow(Math.max(0, .92 - ab.x), 2); };   // (finger and thumb facing each other; with side, across the hand)
+  let x = [...nat], e = err(x), st = .25;
+  for (let it = 0; it < 3000 && st > 1e-4; it++) { let better = false; for (let j = 0; j < x.length; j++) for (const s of [st, -st]) { const xx = [...x]; xx[j] += s; const ee = err(xx); if (ee < e) { e = ee; x = xx; better = true; } } if (!better) st *= .5; }
+  err(x); const closed = JSON.parse(JSON.stringify(P)), wide = JSON.parse(JSON.stringify(P));
+  wide.i = wide.i.map((v, i) => i < 3 ? v * (1 - open * .7) : v); wide.t = wide.t.map((v, i) => i === 0 ? v - open * .55 : i === 1 ? v - open * .25 : v * (1 - open * .5)); if (mid) wide.m = [...wide.i];
+  const K = dhFK(closed); return { closed, wide, gap: ptA(K).distanceTo(ptB(K)) * DH_S, axis: ptB(K).clone().sub(ptA(K)).normalize() };
+}
+
+// ---- an arm: one tube from the wrist (hidden inside the palm) up a curve to its shoulder, rebuilt every frame (its
+// rings dense near the hand, far apart up in the fog); elbows where no arm has them
+function dhArm(parent, U, o = {}) {
+  const tx = dhTextures(), NR = o.rings || 72, NS = 22, n = NR * (NS + 1);
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), ix = [];
+  for (let i = 0; i < NR - 1; i++) for (let k = 0; k < NS; k++) { const a = i * (NS + 1) + k, b = a + NS + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); geo.setIndex(ix);
+  const mat = dhPatch(new T.MeshStandardMaterial({ map: tx.armMap, bumpMap: tx.armBump, bumpScale: 1.2, roughness: .65 }), U);
+  const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; mesh.castShadow = true; parent.add(mesh);
+  const tn = V(0, 0, 0), px = V(0, 0, 0), py = V(0, 0, 0), q = new T.Quaternion(), c = V(0, 0, 0);
+  const elbows = o.elbows || [.3, .55, .78];
+  // pts: the curve's points (wrist first); hx, hy: the hand's own across and up at the wrist; upTo: how much of it there is (1 = all)
+  const update = (pts, hx, hy, upTo = 1) => {
+    const curve = new T.CatmullRomCurve3(pts, false, 'centripetal'), Ltot = curve.getLength();
+    px.copy(hx); py.copy(hy); let prev = curve.getTangentAt(0).clone();
+    for (let i = 0; i < NR; i++) {
+      const u = Math.pow(i / (NR - 1), 1.9) * upTo, d = u * Ltot; curve.getPointAt(u, c); curve.getTangentAt(Math.min(1, u + 1e-4), tn);
+      q.setFromUnitVectors(prev, tn); px.applyQuaternion(q); py.applyQuaternion(q); prev.copy(tn);
+      px.addScaledVector(tn, -px.dot(tn)).normalize(); py.crossVectors(tn, px).normalize(); if (py.dot(hy) < 0 && i < 3) py.negate();
+      const f = d / Ltot, wr = smooth(0, 3.5, d), el = elbows.reduce((s, e) => s + .9 * dhG(f - e, .018) - .18 * dhG(f - e - .04, .03), 0), sh = smooth(.9, 1, f);
+      const rx = (1.38 + .42 * wr - .1 * smooth(10, 40, d) + el + 3.2 * sh) * (o.thin || 1), ry = (.76 + .62 * wr - .05 * smooth(10, 40, d) + el + 3.4 * sh) * (o.thin || 1);
+      for (let k = 0; k <= NS; k++) { const ph = Math.PI * 2 * k / NS, cs = Math.cos(ph), s = -Math.sin(ph), o3 = (i * (NS + 1) + k) * 3;   // (k = 0: the palm side; the back of the arm is halfway round)
+        pos[o3] = c.x + px.x * rx * s + py.x * ry * -cs; pos[o3 + 1] = c.y + px.y * rx * s + py.y * ry * -cs; pos[o3 + 2] = c.z + px.z * rx * s + py.z * ry * -cs;
+        const nx = s / rx, ny = -cs / ry, nl = Math.hypot(nx, ny); nor[o3] = (px.x * nx + py.x * ny) / nl; nor[o3 + 1] = (px.y * nx + py.y * ny) / nl; nor[o3 + 2] = (px.z * nx + py.z * ny) / nl;
+        uv[(i * (NS + 1) + k) * 2] = d / 7; uv[(i * (NS + 1) + k) * 2 + 1] = k / NS; }
+    }
+    geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = geo.attributes.uv.needsUpdate = true;
+    return curve;
+  };
+  return { mesh, update, mat };
+}
+
+// ---- where a hand is: from a wrist position and turn, or with a point of the hand (a fingertip, a pinch) put on a spot
+const dhQ = ([yaw, pitch, roll]) => new T.Quaternion().setFromEuler(new T.Euler(pitch, yaw, roll, 'YXZ'));
+const DH_PTS = {
+  pinch: K => K.i.tip.clone().add(K.t.tip).multiplyScalar(.5),
+  iTip: K => K.i.tip.clone(), iPad: K => K.i.pad.clone(),
+  grip: K => K.i.pad.clone().add(K.m.pad).multiplyScalar(.5).add(K.t.pad).multiplyScalar(.5),
+};
+const dhWrist = (at, pt, Q, F, left) => { const L = DH_PTS[pt](dhFK(F)); if (left) L.x = -L.x; return at.clone().sub(L.multiplyScalar(DH_S).applyQuaternion(Q)); };
+function dhPlace(H, W, Q, F) { H.g.position.copy(W); H.g.quaternion.copy(Q); H.setPose(F); H.g.updateMatrixWorld(true); }
+// the world's own things it moves: the keep is drawn as a few big meshes (one per material), so the thing's own triangles
+// are cut out of them: an exact copy for the hand (laid round `pivot`), the originals folded away to nothing while it is
+// here, and given back on exit
+let dhHidden = [];
+function dhCarve(hexes, keepV, pivot) {
+  const g0 = new T.Group(); g0.position.copy(pivot); const w = V(0, 0, 0);
+  A.scene.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.material || Array.isArray(o.material) || !hexes.includes(o.material.color?.getHexString())) return;
+    for (let v = o; v; v = v.parent) if (v.userData.alive) return;
+    const g = o.geometry, pa = g.attributes.position, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.count) / 3, m = o.matrixWorld;
+    const ok = i => keepV(w.fromBufferAttribute(pa, i).applyMatrix4(m)), sel = [];
+    for (let t = 0; t < nt; t++) { const a = ix ? ix[t * 3] : t * 3, b = ix ? ix[t * 3 + 1] : t * 3 + 1, c = ix ? ix[t * 3 + 2] : t * 3 + 2; if (ok(a) && ok(b) && ok(c)) sel.push(a, b, c); }
+    if (!sel.length) return;
+    const cg = new T.BufferGeometry();
+    for (const [name, at] of Object.entries(g.attributes)) { if (at.isInterleavedBufferAttribute) continue; const n = at.itemSize, arr = new Float32Array(sel.length * n);
+      sel.forEach((vi, k) => { for (let j = 0; j < n; j++) arr[k * n + j] = at.array[vi * n + j]; }); cg.setAttribute(name, new T.BufferAttribute(arr, n, at.normalized)); }
+    cg.applyMatrix4(m); cg.translate(-pivot.x, -pivot.y, -pivot.z);
+    const c = new T.Mesh(cg, o.material); c.castShadow = c.receiveShadow = true; g0.add(c);
+    const uniq = [...new Set(sel)], saved = uniq.map(i => [i, pa.getX(i), pa.getY(i), pa.getZ(i)]), [x0, y0, z0] = saved[0].slice(1);
+    for (const i of uniq) pa.setXYZ(i, x0, y0, z0); pa.needsUpdate = true;
+    dhHidden.push(() => { for (const [i, x, y, z] of saved) pa.setXYZ(i, x, y, z); pa.needsUpdate = true; });
+  });
+  return g0;
+}
+const dhGiveBack = () => { for (const f of dhHidden) f(); dhHidden = []; };
+
+// ---- fog: big soft puffs, squeezed in depth like the rest of it far off
+function dhFogPuff(color, op) { const m = new T.SpriteMaterial({ map: puff(), color, transparent: true, opacity: op, depthWrite: false, fog: false });
+  m.onBeforeCompile = sh => { sh.vertexShader = DH_REMAP + sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_Position = dhRemap(gl_Position);\n#include <logdepthbuf_vertex>'); };
+  m.customProgramCacheKey = () => 'dhFog'; return m; }
+
+// ================================================================ the Dollhouse Hand's night: a timeline, so any moment can be pinned
+const DH_ROOK = [-7.4, 1.0], DH_BUCKET = [-7.3, 3.38], DH_TREE = [-8.8, -2.2];
+const DH_BUCKET_TO = [-8.95, 1.6], DH_TREE_TO = [-9.6, 3.0], DH_PRINT = [-9.6, 1.0];
+const DH_SHOULDER = [-20, 54, -101];   // (the Owner's right shoulder, on the far ridge: where the arm goes, up in the fog)
+function dollhouseHand(root) {
+  const U = dhU(); U.uSil.value = .35;
+  const H = dhHand(root, U), arm = dhArm(root, U), POS = DH_POSES();
+  // the things it moves (copies; the real ones hidden while it is here)
+  const bucketH = .38, bucketR = .1525, bucket0 = V(DH_BUCKET[0], bucketH / 2, DH_BUCKET[1]);
+  dhGiveBack();
+  const bucket = dhCarve(['6b4a30', '3a3a3c'], v => Math.hypot(v.x - DH_BUCKET[0], v.z - DH_BUCKET[1]) < .24 && v.y < .45, bucket0); root.add(bucket);
+  const tree = dhCarve(['3f2b1c'], v => Math.hypot(v.x - DH_TREE[0], v.z - DH_TREE[1]) < 1.15 && v.y > -.05, V(DH_TREE[0], 0, DH_TREE[1])); root.add(tree); root.updateMatrixWorld(true);
+  // two dead branches come off: the low one drops as the hand settles over the tree, before anything touches it; the east one's drooping tip
+  // is caught as the finger curls past, and knocked away. (measured: no way in for a finger this size misses every branch, and turning a branch only moves the clash)
+  // (when each comes off, its first speed, and which way it lies once down: searched so neither touches the hand, a wall or the ground on its way)
+  const SNAP_T = [53.18, 52.95], SNAP_V = [[-.3, -1, -1.9], [-.8, .3, -.2]], SNAP_L = [[-1, -.4], [-.8, -.2]];
+  const snaps = (() => { const M = tree.children[0], g = M.geometry, pa = g.attributes.position, n = pa.count;
+    const par = [...Array(n).keys()], f = x => par[x] === x ? x : (par[x] = f(par[x])), u = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; }, km = {};
+    for (let i = 0; i < n; i++) { const k = `${pa.getX(i).toFixed(3)},${pa.getY(i).toFixed(3)},${pa.getZ(i).toFixed(3)}`; if (k in km) u(i, km[k]); else km[k] = i; }
+    for (let t = 0; t < n / 3; t++) { u(3 * t, 3 * t + 1); u(3 * t + 1, 3 * t + 2); }
+    const C = {}; for (let i = 0; i < n; i++) (C[f(i)] ??= []).push(i);
+    const comps = Object.values(C).map(ix => { let lo = 9, mx = -9, at = null; for (const i of ix) { lo = Math.min(lo, pa.getY(i)); mx = Math.max(mx, pa.getX(i)); const v = V(pa.getX(i), pa.getY(i), pa.getZ(i)); if (!at || Math.hypot(v.x, v.z) < Math.hypot(at.x, at.z)) at = v; } return { ix, lo, mx, at }; });
+    const trunk = comps.reduce((a, c) => c.lo < a.lo ? c : a), brs = comps.filter(c => c !== trunk);
+    const east = brs.reduce((a, c) => c.mx > a.mx ? c : a), low = brs.filter(c => c !== east).reduce((a, c) => c.at.y < a.at.y ? c : a);
+    const take = new Map(); east.ix.forEach(i => take.set(i, 0)); low.ix.forEach(i => take.set(i, 1));
+    const sub = (which) => { const g2 = new T.BufferGeometry(); for (const [name, at] of Object.entries(g.attributes)) { const m = at.itemSize, src = at.array, out = []; for (let t = 0; t < n / 3; t++) { if ((take.get(3 * t) ?? -1) !== which) continue; for (let j = 0; j < 3 * m; j++) out.push(src[3 * t * m + j]); } g2.setAttribute(name, new T.BufferAttribute(new Float32Array(out), m)); } return g2; };
+    const ge = sub(0), gl = sub(1); M.geometry = sub(-1); g.dispose();
+    return [[ge, east, SNAP_T[0], SNAP_V[0], SNAP_L[0]], [gl, low, SNAP_T[1], SNAP_V[1], SNAP_L[1]]].map(([gb, c, TS, v0, ld]) => {
+      const at = c.at.clone(); gb.translate(-at.x, -at.y, -at.z);
+      let tip = V(0, 0, 0); { const p = gb.attributes.position, w = V(0, 0, 0); for (let i = 0; i < p.count; i++) { w.fromBufferAttribute(p, i); if (w.length() > tip.length()) tip = w.clone(); } }
+      const mesh = new T.Mesh(gb, M.material); mesh.castShadow = mesh.receiveShadow = true; const grp = new T.Group(); grp.add(mesh); root.add(grp);
+      const a0 = at.clone().add(V(DH_TREE[0], 0, DH_TREE[1])), dir = tip.clone().normalize(), out = V(dir.x, 0, dir.z).normalize();
+      const v = V(...v0), finalQ = new T.Quaternion().setFromUnitVectors(dir, V(ld[0], 0, ld[1]).normalize());
+      let mn = 9; { const p = gb.attributes.position, w = V(0, 0, 0); for (let i = 0; i < p.count; i++) mn = Math.min(mn, w.fromBufferAttribute(p, i).applyQuaternion(finalQ).y); }
+      const ly = .02 - mn, tHit = (v.y + Math.sqrt(v.y * v.y + 2 * 9.8 * (a0.y - ly))) / 9.8, land = a0.clone().addScaledVector(v, tHit); land.y = ly;   // (lying flat, just on the ground)
+      return { grp, a0, v, tHit, land, finalQ, TS }; }); })();
+  const soil = A.mat('#3a2c1e', 0, 1), soilD = A.mat('#241a11', 0, 1);
+  const plug = new T.Mesh(A.facet(new T.CylinderGeometry(.4, .3, .5, 10, 2), .05, 3), soil); plug.position.y = -.25; plug.castShadow = true; tree.add(plug);   // the earth it comes up with
+  for (let k = 0; k < 7; k++) { const r = new T.Mesh(new T.CylinderGeometry(.012, .02, .25 + (k % 3) * .1, 4), soilD); const a = k * .9; r.position.set(Math.cos(a) * .26, -.5 - .08, Math.sin(a) * .22); r.rotation.set((k % 2 ? .4 : -.4), 0, Math.sin(a) * .5); tree.add(r); }   // a few torn roots
+  const hole = G(root, [DH_TREE[0], .021, DH_TREE[1]]);
+  { const d = new T.Mesh(new T.CircleGeometry(.4, 14), A.mat('#0e0a07', 0, 1)); d.rotation.x = -Math.PI / 2; hole.add(d);
+    for (let k = 0; k < 11; k++) { const a = k / 11 * 6.28, c = new T.Mesh(A.facet(new T.IcosahedronGeometry(.09 + (k % 3) * .03, 0), .02, k), soil); c.position.set(Math.cos(a) * .5, .02, Math.sin(a) * .5); c.scale.y = .5; hole.add(c); } }
+  // the fingerprint it leaves pressed in the earth (ridges as dark grooves, lighter crests)
+  const printTex = canvasTex(512, 512, (g, w) => { g.translate(w / 2, w / 2); const rr = A.rand(31);
+    { g.save(); g.scale(1, 1.32); const b = g.createRadialGradient(0, 0, 60, 0, 0, 205); b.addColorStop(0, 'rgba(104,80,54,.97)'); b.addColorStop(.8, 'rgba(84,64,42,.9)'); b.addColorStop(1, 'rgba(60,46,30,0)'); g.fillStyle = b; g.beginPath(); for (let a = 0; a <= 6.3; a += .1) { const q = 196 + 9 * Math.sin(a * 5 + 1) + 6 * (rr() - .5); a ? g.lineTo(Math.cos(a) * q, Math.sin(a) * q) : g.moveTo(Math.cos(a) * q, Math.sin(a) * q); } g.fill(); g.restore(); }   // (the bare earth it pressed flat, lighter than the grass, so the print reads at night)
+    for (let k = 26; k >= 1; k--) { const r = k * 9.2, sx = 1, sy = 1.32; g.lineWidth = 5.2; g.strokeStyle = `rgba(18,12,6,${.9 * Math.min(1, (27 - k) / 5)})`;
+      g.beginPath(); for (let a = 0; a <= 6.3; a += .05) { const rw = r + 3 * Math.sin(a * 3 + k) + (k < 6 ? k * 2 * Math.cos(a) : 0); const x = Math.cos(a) * rw * sx + (26 - k) * .6, y = Math.sin(a) * rw * sy; a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+      g.lineWidth = 3.2; g.strokeStyle = `rgba(200,172,128,${.8 * Math.min(1, (27 - k) / 5)})`; g.beginPath(); for (let a = 0; a <= 6.3; a += .05) { const rw = r + 4.6 + 3 * Math.sin(a * 3 + k); const x = Math.cos(a) * rw * sx + (26 - k) * .6, y = Math.sin(a) * rw * sy; a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    const e = g.createRadialGradient(0, 0, 190, 0, 0, 252); e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(-256, -256, 512, 512); });
+  const print = new T.Mesh(new T.PlaneGeometry(1.15, 1.15), new T.MeshStandardMaterial({ map: printTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
+  print.rotation.set(-Math.PI / 2, 0, Math.PI / 2); print.position.set(DH_PRINT[0] + .35, .035, DH_PRINT[1]); root.add(print);   // (its long way along the finger, centred under the pad)
+  // clods that fall off the earth it pulls up
+  const NC = 26, clods = new T.InstancedMesh(A.facet(new T.IcosahedronGeometry(1, 0), .1, 5), soil, NC); clods.castShadow = true; root.add(clods);
+  const CL = Array.from({ length: NC }, (_, i) => ({ ts: 0, p: V(0, 0, 0), v: V(Math.sin(i * 2.4) * .5, .2 + (i % 4) * .15, Math.cos(i * 2.4) * .5), s: .04 + (i % 5) * .014, spin: i }));
+  // fog that comes with it
+  const fogs = Array.from({ length: 22 }, (_, i) => { const s = new T.Sprite(dhFogPuff('#3a4458', .3)); s.scale.setScalar(6 + (i % 5) * 2.5); root.add(s); return { s, i }; });
+
+  // ---- the pinches (solved once): nails on the bucket's sides; nails either side of the trunk, low, as you would pull a weed
+  const PB = dhSolve(POS.pinchRest, .33, K => K.i.tip, K => K.t.tip, .35, false, 3);   // (by the rim: nails just under its lip, the fingers above the bucket, not round it)
+  const PP = dhSolve(POS.pinchRest, .45, K => K.i.tip, K => K.t.tip, .6, false, 3);
+  const op = (P, f) => dhLerpPose(P.closed, P.wide, f);   // (part open: fully open, the raised fingers would reach into walls)
+  // ---- the night, key by key: [time, turn (yaw, pitch, roll), pose, where (a wrist, or a point of the hand on a spot), arc height into it]
+  // (every contact pose here was searched and measured: no part of the hand inside a wall, the well, the shed or the ground, and clear of him)
+  const P3 = (x, y, z) => V(x, y, z), up = V(0, 1, 0);
+  const levelRoll = (axis, yaw, pitch) => { let lo = -1.3, hi = 1.3; const f = r => axis.clone().applyQuaternion(dhQ([yaw, pitch, r])).y; if (f(lo) * f(hi) > 0) return 0; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (f(lo) * f(m) <= 0) hi = m; else lo = m; } return (lo + hi) / 2; };
+  // (its roll: the nails level, so the bucket hangs straight between them, and the tree too)
+  const rB = levelRoll(PB.axis, -.6, .37), rT = levelRoll(PP.axis, -.8, .45);
+  const qB = [-.6, .37, rB], qD = [-.05, .37, rB], qT = [-.8, .45, rT], qTD = [.7, .45, rT], qPr = [1.57, 1.0, 0];
+  // (the tree: it comes straight down with the index held straight, then curls it in, so the finger goes round the branches, not through them)
+  const FS = dhPose({ ...PP.closed, i: [0, 0, 0, PP.closed.i[3]], t: PP.wide.t }), WT = dhWrist(P3(DH_TREE[0], .5, DH_TREE[1]), 'pinch', dhQ(qT), PP.closed), WTD = dhWrist(P3(DH_TREE_TO[0], .5, DH_TREE_TO[1]), 'pinch', dhQ(qTD), PP.closed);
+  const PB0 = P3(DH_BUCKET[0], .37, DH_BUCKET[1]), PB1 = P3(DH_BUCKET_TO[0], .37, DH_BUCKET_TO[1]);   // (where its nails hold the bucket, at the rim; and where they let go)
+  const KEYS = [
+    { t: 0, q: [.05, .5, -.05], F: POS.relax, w: P3(-11, 32, -26) },
+    { t: 3, q: [.05, .5, -.05], F: POS.relax, w: P3(-11, 32, -26) },
+    { t: 13, q: [.05, .55, -.08], F: POS.relax, w: P3(-10.6, 7.6, -3.2), lift: 3, ripple: 1 },
+    { t: 17, q: [.1, .62, -.12], F: POS.relax, w: P3(-10.2, 7.4, -2.6), ripple: 1 },
+    { t: 22, q: [.18, .95, 0], F: POS.point, at: ['iTip', P3(DH_ROOK[0] - .1, 3.45, DH_ROOK[1] - .1)], lift: .8 },
+    { t: 25, q: [.18, .98, .09], F: POS.point, at: ['iTip', P3(DH_ROOK[0] - .1, 3.4, DH_ROOK[1] - .05)] },
+    { t: 27, q: [.18, .95, -.06], F: POS.point, at: ['iTip', P3(DH_ROOK[0] - .12, 3.45, DH_ROOK[1] - .1)] },
+    { t: 31, q: qB, F: op(PB, .08), at: ['pinch', PB0.clone().add(V(0, .9, 0))], lift: 2.6 },   // (barely open: the rim is narrower than its nails' gap; any wider and the hand's edge touches the hall wall)
+    { t: 34, q: qB, F: op(PB, .08), at: ['pinch', PB0.clone().add(V(0, .32, 0))] },
+    { t: 35.2, q: qB, F: PB.closed, at: ['pinch', PB0.clone()], hold: 'bucket' },
+    { t: 43, q: qD, F: PB.closed, at: ['pinch', PB1.clone()] },
+    { t: 44.2, q: qD, F: op(PB, .4), at: ['pinch', PB1.clone().add(V(0, .15, 0))] },
+    { t: 45.4, q: [0, 1.1, 0], F: POS.nudge, at: ['iTip', 'nudge0'], lift: 1.2, hold: 'nudge' },
+    { t: 46.6, q: [0, 1.1, 0], F: POS.nudge, at: ['iTip', 'nudge1'] },
+    { t: 48, q: [-.3, .8, 0], F: POS.relax, w: 'up' },
+    { t: 52.3, q: qT, F: FS, w: WT.clone().add(V(0, 2.5, 0)), lift: 1.5 },
+    { t: 53.0, q: qT, F: FS, w: WT.clone() },
+    { t: 53.8, q: qT, F: PP.closed, at: ['pinch', P3(DH_TREE[0], .5, DH_TREE[1])] },
+    { t: 57.8, q: qT, F: PP.closed, at: ['pinch', P3(DH_TREE[0], 1.9, DH_TREE[1])] },
+    { t: 62.6, q: qTD, F: PP.closed, at: ['pinch', P3(DH_TREE_TO[0], 1.8, DH_TREE_TO[1])], lift: 1.2 },
+    { t: 65, q: qTD, F: PP.closed, at: ['pinch', P3(DH_TREE_TO[0], .5, DH_TREE_TO[1])] },
+    { t: 66, q: qTD, F: FS, w: WTD.clone() },   // (letting go the way it took hold: the index straightens in place, then it rises)
+    { t: 66.8, q: qTD, F: FS, w: WTD.clone().add(V(0, 2.2, 0)) },
+    { t: 68, q: qPr, F: POS.press, at: ['iPad', P3(DH_PRINT[0], .9, DH_PRINT[1])], lift: .6 },
+    { t: 69.2, q: qPr, F: POS.press, at: ['iPad', P3(DH_PRINT[0], .1, DH_PRINT[1])] },
+    { t: 70.4, q: qPr, F: POS.press, at: ['iPad', P3(DH_PRINT[0], .1, DH_PRINT[1])] },
+    { t: 72, q: [1.57, .95, 0], F: POS.press, at: ['iPad', P3(DH_PRINT[0], 2.0, DH_PRINT[1])] },
+    { t: 74, q: [.9, .6, 0], F: POS.relax, at: ['iTip', P3(-8.2, 4.2, .4)], ripple: 1, lift: 2.5 },
+    { t: 86, q: [.05, .45, -.05], F: POS.relax, w: P3(-11, 32, -26), lift: 2 },
+    { t: 104, q: [.05, .45, -.05], F: POS.relax, w: P3(-11, 32, -26) },
+  ];
+  const END = 104, MARK = { arrive: 0, over: 17, bucket: 27, tree: 48, press: 66, leave: 74 };
+  KEYS.forEach(k => k.Q = dhQ(k.q));
+  const keyAt = t => KEYS.find(k => k.t === t);
+  // the bucket's own way (while it is held, the hand follows its nails): lifted, carried (turning a little as the hand turns), set down
+  const BG = 35.2, BS = 43;
+  const pinchAt = t => { const u = (t - BG) / (BS - BG), lift = dhEase(smooth(0, .3, u)), fly = dhEase(smooth(.2, .85, u)), down = dhEase(smooth(.8, 1, u));
+    const p = PB0.clone().lerp(PB1, fly); p.y = PB0.y + (PB1.y - PB0.y) * down + 2.0 * lift * (1 - down) + .5 * Math.sin(Math.PI * fly) * (1 - down); return p; };
+  const bucketQ0 = bucket.quaternion.clone(), one = V(1, 1, 1);
+  const relB = new T.Matrix4().compose(PB0, keyAt(BG).Q, one).invert().multiply(new T.Matrix4().compose(bucket0, bucketQ0, one));
+  const restQ = keyAt(BS).Q.clone(), restM = new T.Matrix4().compose(PB1, restQ, one).multiply(relB);
+  const restC = V(0, 0, 0), restR = new T.Quaternion(); restM.decompose(restC, restR, V(0, 0, 0));
+  const nudgeDir = V(restC.x + 8.2, 0, restC.z - 2.4).multiplyScalar(-1).normalize();   // (toward the well)
+  const nudgeAt = t => dhEase(smooth(45.4, 46.6, t));
+  const bucketRest = k => restC.clone().addScaledVector(nudgeDir, .07 * k);
+  const nudgePt = k => bucketRest(k).addScaledVector(nudgeDir, -(bucketR + .06)).add(V(0, .14, 0));   // (its fingertip on the top hoop: measured to touch, 1.3 cm, not go in)
+  const anchorOf = (k, t) => { const [pt, at] = k.at; if (at === 'nudge0') return [pt, nudgePt(0)]; if (at === 'nudge1') return [pt, nudgePt(1)]; return [pt, at.clone()]; };
+  const wristOfKey = (k) => k.W ??= k.w === 'up' ? null : k.w ? k.w.clone() : dhWrist(anchorOf(k)[1], k.at[0], k.Q, k.F);
+  KEYS.forEach((k, i) => { if (k.w === 'up') { const p = wristOfKey(KEYS[i - 1]); k.W = p.clone().add(V(0, 3, -1)); } });
+  const evalHand = t => {
+    t = Math.max(0, Math.min(END - 1e-3, t)); let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1].t <= t) i++;
+    const A0 = KEYS[i], B0 = KEYS[i + 1], u = (t - A0.t) / (B0.t - A0.t), e = A0.hold ? u : dhEase(u);
+    const Q = A0.Q.clone().slerp(B0.Q, e), F = dhLerpPose(A0.F, B0.F, e); let W;
+    if (A0.hold === 'bucket') W = dhWrist(pinchAt(t), 'pinch', Q, F);
+    else if (A0.hold === 'nudge') W = dhWrist(nudgePt(nudgeAt(t)), 'iTip', Q, F);
+    else if (A0.at && B0.at && A0.at[0] === B0.at[0]) { const [, a] = anchorOf(A0, t), [, b] = anchorOf(B0, t), h = B0.lift || 0;
+      const at = a.clone().multiplyScalar(Math.pow(1 - e, 3)).add(a.clone().addScaledVector(up, h).multiplyScalar(3 * e * Math.pow(1 - e, 2))).add(b.clone().addScaledVector(up, h).multiplyScalar(3 * e * e * (1 - e))).add(b.clone().multiplyScalar(e * e * e));
+      W = dhWrist(at, A0.at[0], Q, F); }
+    else { const a = wristOfKey(A0), b = wristOfKey(B0), h = B0.lift || 0;
+      W = a.clone().multiplyScalar(Math.pow(1 - e, 3)).add(a.clone().addScaledVector(up, h).multiplyScalar(3 * e * Math.pow(1 - e, 2))).add(b.clone().addScaledVector(up, h).multiplyScalar(3 * e * e * (1 - e))).add(b.clone().multiplyScalar(e * e * e)); }
+    const rip = (A0.ripple ? 1 - e : 0) + (B0.ripple ? e : 0), contact = !!(A0.at && B0.at);
+    return { W, Q, F, rip, contact, i };
+  };
+  const handM = t => { const h = evalHand(t); return new T.Matrix4().compose(h.W, h.Q, V(DH_S, DH_S, DH_S)); };
+  const TG = 53.8, TR = 65, tree0 = tree.matrix.clone(), treeRel = handM(TG).invert().multiply(tree.matrixWorld.clone());
+  const treeAt = t => t < TG ? null : handM(Math.min(t, TR)).multiply(treeRel);
+  CL.forEach((c, i) => { c.ts = 54.6 + (i / NC) * 7 + (i % 3) * .3; });
+  const st = { t: 0, pin: null, rt: 0, loop: true };
+  const api = { st, H, arm, U, KEYS, evalHand, PB, PP, bucket, tree, snaps, print, mark: MARK, END,
+    jump(name) { st.t = name === 'reset' ? 0 : MARK[name] ?? 0; },
+  };
+  const tv = V(0, 0, 0), qv = new T.Quaternion(), sv = V(1, 1, 1), dm = new T.Object3D();
+  api.tick = (t0, dt) => {
+    dt = Math.min(dt, .1); st.rt += dt; if (st.pin == null) { st.t += dt; if (st.t > END + 6) st.t = 0; }
+    const t = st.pin ?? st.t, h = evalHand(t), rt = st.rt;
+    // its life: a slow drift while it hangs in the air, and its fingers moving one after another, as if it were thinking
+    const W = h.W.clone(); if (!h.contact) W.add(V(Math.sin(rt * .31) * .05, Math.sin(rt * .23 + 1) * .07, Math.sin(rt * .19 + 2) * .05));
+    const F = JSON.parse(JSON.stringify(h.F)); if (h.rip > 0) ['m', 'r', 'l', 'i'].forEach((n, k) => { const w = Math.sin(rt * 1.05 - k * .75) * .16 * h.rip; F[n][0] += w; F[n][1] += w * .8; F[n][2] += w * .4; });
+    dhPlace(H, W, h.Q, F);
+    // the arm: from inside its palm, back the way the hand points, then up into the fog toward the far ridge
+    const back = V(0, 0, -1).applyQuaternion(h.Q), hx = V(1, 0, 0).applyQuaternion(h.Q), hy = V(0, 1, 0).applyQuaternion(h.Q);
+    const p0 = W.clone().addScaledVector(back, -.012 * DH_S), p1 = W.clone().addScaledVector(back, 5).add(V(0, 2.5, 0));
+    arm.update([p0, W.clone().addScaledVector(back, 1.2), p1, V(-12.5, 26, -20), V(-16, 46, -55), V(...DH_SHOULDER)], hx, hy);
+    // the bucket
+    if (t < BG) { bucket.position.copy(bucket0); bucket.quaternion.copy(bucketQ0); }
+    else if (t < BS) { const hb = evalHand(t); new T.Matrix4().compose(pinchAt(t), hb.Q, one).multiply(relB).decompose(bucket.position, bucket.quaternion, sv); sv.set(1, 1, 1); }
+    else { const k = nudgeAt(t); bucket.position.copy(bucketRest(k)); bucket.quaternion.copy(restR).premultiply(new T.Quaternion().setFromAxisAngle(up, .14 * k)); }
+    // the tree (and its earth)
+    const tm = treeAt(t); if (tm) { tree.matrix.copy(tm); tree.matrixAutoUpdate = false; } else { tree.matrixAutoUpdate = true; tree.position.set(DH_TREE[0], 0, DH_TREE[1]); tree.quaternion.identity(); }
+    if (!tm) tree.updateMatrix();
+    tree.matrixWorldNeedsUpdate = true;
+    hole.visible = t > TG + .6;
+    // the snapped branches: a crack, then each falls and lies where it fell
+    for (const S of snaps) { const u = Math.max(0, t - S.TS), uf = Math.min(u, S.tHit);
+      S.grp.position.copy(S.a0).addScaledVector(S.v, uf); S.grp.position.y = S.a0.y + S.v.y * uf - 4.9 * uf * uf;
+      S.grp.quaternion.identity().slerp(S.finalQ, smooth(0, 1, uf / S.tHit)); }
+    // clods: off the bottom of the earth, falling, then lying where they fell
+    for (let i = 0; i < NC; i++) { const c = CL[i]; let p;
+      if (t < c.ts) p = V(0, -99, 0);
+      else { if (!c.p0 || c.pt !== c.ts) { const m = treeAt(c.ts) || tree0; c.p0 = V(Math.sin(i * 2.4) * .3, -.45 - (i % 3) * .04, Math.cos(i * 2.4) * .25).applyMatrix4(m); c.pt = c.ts; }
+        const tau = t - c.ts, g0 = .03, y0 = c.p0.y, vy = c.v.y, tHit = (vy + Math.sqrt(vy * vy + 2 * 9.8 * Math.max(0, y0 - g0))) / 9.8, tt = Math.min(tau, tHit);
+        p = c.p0.clone().addScaledVector(V(c.v.x, 0, c.v.z), tt); p.y = tau < tHit ? y0 + vy * tt - 4.9 * tt * tt : g0 + c.s * .4; }
+      dm.position.copy(p); dm.rotation.set(c.spin + t * (p.y > .1 ? 3 : 0), c.spin * 2, 0); dm.scale.setScalar(c.s); dm.updateMatrix(); clods.setMatrixAt(i, dm.matrix); }
+    clods.instanceMatrix.needsUpdate = true;
+    // the print: there once the finger lifts off it
+    print.material.opacity = smooth(70.2, 71.4, t); print.visible = t > 70.2;
+    // fog: gathers before it comes, clings round its arm, thins after it has gone
+    const fogK = smooth(0, 4, t) * (1 - smooth(84, 98, t));
+    for (const { s, i } of fogs) { const k = ((i * .137 + rt * .004) % 1), d = i < 12 ? null : 4 + (i - 12) * 2.4;
+      if (d == null) s.position.set(-17 + k * 13 + Math.sin(i * 7) * 1.5, 1.2 + (i % 4) * 1.1, -6.5 + Math.sin(i * 3.1) * 1.8);
+      else { const pa = V(-11, 4 + d * .9, -4.5 - d * .8); s.position.copy(pa).add(V(Math.sin(i * 5 + rt * .05) * 2, 0, Math.cos(i * 3) * 1.5)); }
+      s.material.opacity = .26 * fogK * (i < 12 ? 1 : .8); s.visible = fogK > .01; }
+    st.dbg = { t: +t.toFixed(2), key: h.i };
+  };
+  return api;
+}
+BEASTS.dollhand = {
+  name: 'The Dollhouse Hand', hour: 23,
+  blurb: "Some nights a hand far bigger than the keep comes down out of the fog over the north wall: a person's hand, pale, mottled, with dry knuckles, dirty nails, a crooked little finger, flecks of paint on the fingertips. Its arm goes up into the fog and does not end. It hangs over Rooken a while, its fingers moving one after another, then very gently it rearranges the courtyard: it pinches his game seat by the rim between two nails, sets it down by the well, and straightens it with a fingertip; it pulls the dead tree out of the ground, earth and all (two dry branches snap off as its finger closes), and plants it by the south wall; it presses one fingertip into the earth beside him, and its fingerprint stays there. Then it goes back up into the fog.",
+  triggers: [['arrive', 'arrives: down out of the fog'], ['over', 'hangs over him, its fingertip above his head'], ['bucket', 'his seat: pinched by the rim, carried, set by the well, straightened'], ['tree', 'the dead tree: pulled up, earth and all, planted again'], ['press', 'the fingertip pressed in the earth: its fingerprint'], ['leave', 'back up into the fog'], ['reset', 'start over (everything back where it was)']],
+  view: [[-1.2, 6.2, 13.5], [-9.6, 3.4, 0]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something huge over the courtyard' },
+  build(root) {
+    const D = dollhouseHand(root);
+    root.userData.trigger = name => D.jump(name);
+    window.__dh = D; window.__dhAt = t => { D.st.pin = t; return t; }; window.__dhLib = { dhFK, dhSolve, DH_POSES, dhPose, dhWrist, dhQ, DH_S, DH_F };
+    return (t, dt = 1 / 60) => D.tick(t, dt);
+  },
+  exit() { dhGiveBack(); },
+};
+
+// ================================================================ THE HAND'S OWNER: kneeling on the far ridge, black against its own moon
+const HO_BASE = [-10, 19, -112];   // under its knees, on the ridge (the land there is about 19 m up)
+function handsOwner(root) {
+  const U = dhU(); U.uSil.value = 1; U.uRimCol.value.set('#9aa6bf');
+  const OU = { uRimPos: U.uRimPos, uRimCol: { value: new T.Color('#c9d3e6') }, uSilCol: { value: new T.Color('#05060a') }, uBank: { value: new T.Color('#1b2130') }, uBankY: { value: HO_BASE[1] + 15 }, uFill: { value: 1 } };
+  const oMat = new T.ShaderMaterial({ uniforms: OU,
+    vertexShader: DH_REMAP + 'varying vec3 vW, vN; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = dhRemap(projectionMatrix * viewMatrix * w); }',
+    fragmentShader: `uniform vec3 uRimPos, uRimCol, uSilCol, uBank; uniform float uBankY, uFill; varying vec3 vW, vN;
+    void main() { vec3 n = normalize(vN), v = normalize(cameraPosition - vW), l = normalize(uRimPos - vW);
+      float rim = pow(1. - max(dot(n, v), 0.), 2.4) * smoothstep(-.2, .55, dot(n, l));
+      vec3 c = uSilCol + uRimCol * rim * 1.1 + vec3(.022, .016, .012) * max(0., dot(n, normalize(vec3(0., -.2, 1.)))) * uFill;   // (and the faintest warmth on its front, from the keep)
+      c = mix(c, uBank, smoothstep(uBankY + 12., uBankY - 6., vW.y));
+      gl_FragColor = vec4(c, 1.); }` });
+  // its body, in its own frame (facing +z, toward the keep; its right is -x)
+  const body = G(root, HO_BASE, [0, -.01, 0]), torso = G(body);
+  const blob = (par, p, s, r = [0, 0, 0], seg = 20) => { const m = new T.Mesh(new T.SphereGeometry(1, seg, Math.round(seg * .7)), oMat); m.position.set(...p); m.scale.set(...s); m.rotation.set(...r); par.add(m); return m; };
+  blob(torso, [0, 13, -4], [13, 9, 9]);                                   // hips (in the fog)
+  { const sp = new T.CatmullRomCurve3([V(0, 13, -4), V(0, 23, -1), V(0, 31, 5), V(0, 35.5, 11)]);   // the back, bent over
+    for (let i = 0; i <= 8; i++) { const u = i / 8, p = sp.getPointAt(u); blob(torso, p.toArray(), [12 + 3.5 * Math.sin(u * 2.6), 6, 8.5 - 1.5 * u], [-.5 - .35 * u, 0, 0]); }
+    for (let i = 0; i < 14; i++) { const u = .15 + i / 16, p = sp.getPointAt(u), tg = sp.getTangentAt(u); const back = V(0, tg.z, -tg.y).normalize(); blob(torso, p.addScaledVector(back, 7.2 - u).toArray(), [1.5, 1.3, 1.5]); }   // the spine, knob by knob
+    for (const s of [-1, 1]) blob(torso, [s * 5.5, 29, 1.5], [5.5, 6.5, 3], [-.7, s * .3, 0]); }   // shoulder blades
+  const shoulders = [-1, 1].map(s => blob(torso, [s * 10, 34.2, 11], [5.6, 5.2, 5.6]));
+  const neck = blob(torso, [0, 35.5, 15], [3.6, 3.4, 5], [.9, 0, 0]);
+  const head = G(torso, [0, 34.5, 20.5]);
+  blob(head, [0, 0, 0], [5, 6.2, 5.8], [-.35, 0, 0], 28); blob(head, [0, 1.5, -1.8], [5.2, 5.4, 5.2], [0, 0, 0], 24);   // the skull, its back fuller
+  blob(head, [0, -4.6, 2.3], [3.4, 2.2, 3.2], [-.4, 0, 0]);                                    // the jaw
+  for (const s of [-1, 1]) blob(head, [s * 5.1, .4, -.6], [.9, 2.3, 1.6], [0, s * .3, 0], 12);   // its ears
+  for (let i = 0; i < 60; i++) { const a = i * 2.39996, y = 1 - (i / 60) * .8, r = Math.sqrt(1 - y * y);   // a sparse stubble of hair on the crown, catching the moon
+    const h = new T.Mesh(new T.ConeGeometry(.16, 1.2 + (i % 4) * .4, 4), oMat); const p = V(Math.cos(a) * r * 5.1, y * 6.6 + 1, Math.sin(a) * r * 5.4 - 1.2); h.position.copy(p); h.lookAt(p.clone().multiplyScalar(2).add(V(0, 0, -3))); h.rotateX(Math.PI / 2); head.add(h); }
+  const eyes = [-1, 1].map(s => { const e = new T.Sprite(dhFogPuff('#ffb066', 0)); e.material.blending = T.AdditiveBlending; e.position.set(s * 1.9, .2, 5.3); e.scale.setScalar(1.4); head.add(e); return e; });
+  // its own moon, huge and low behind it, and its glow
+  const camEnd = V(-9, 9, 22), neckW = V(HO_BASE[0] + 3.5, HO_BASE[1] + 33, HO_BASE[2] + 14), mdir = neckW.clone().sub(camEnd).normalize(), moonP = camEnd.clone().addScaledVector(mdir, 330);
+  U.uRimPos.value.copy(moonP);
+  const moonTex = canvasTex(512, 512, (g, w) => { const rr = A.rand(77); const gr = g.createRadialGradient(w * .45, w * .42, 10, w / 2, w / 2, w / 2); gr.addColorStop(0, '#f6f1dc'); gr.addColorStop(.85, '#e6dfc2'); gr.addColorStop(1, '#cfc6a6');
+    g.fillStyle = gr; g.beginPath(); g.arc(w / 2, w / 2, w / 2 - 2, 0, 6.3); g.fill();
+    for (let i = 0; i < 9; i++) { const x = w * (.25 + rr() * .5), y = w * (.25 + rr() * .5), r = 30 + rr() * 70; const m = g.createRadialGradient(x, y, 0, x, y, r); m.addColorStop(0, 'rgba(150,146,128,.55)'); m.addColorStop(1, 'rgba(150,146,128,0)'); g.fillStyle = m; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 40; i++) { const a = rr() * 6.28, d = Math.sqrt(rr()) * w * .44, x = w / 2 + Math.cos(a) * d, y = w / 2 + Math.sin(a) * d, r = 3 + rr() * 12; g.strokeStyle = 'rgba(120,114,98,.45)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.stroke(); } });
+  const moonM = new T.MeshBasicMaterial({ map: moonTex, transparent: true, fog: false }); moonM.onBeforeCompile = sh => { sh.vertexShader = DH_REMAP + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n gl_Position = dhRemap(gl_Position);'); }; moonM.customProgramCacheKey = () => 'dhMoon';
+  const moon = new T.Mesh(new T.CircleGeometry(30, 48), moonM); moon.position.copy(moonP); moon.lookAt(camEnd); root.add(moon);
+  const glow = new T.Sprite(dhFogPuff('#8fa0c4', .55)); glow.material.blending = T.AdditiveBlending; glow.position.copy(moonP).addScaledVector(mdir, 5); glow.scale.setScalar(250); root.add(glow);
+  // the fog bank on the ridge, lit from behind
+  const bank = Array.from({ length: 34 }, (_, i) => { const s = new T.Sprite(dhFogPuff(i % 3 ? '#2a3346' : '#3a4560', .55)); const x = -75 + (i / 33) * 130 + Math.sin(i * 7.3) * 6, z = -94 - (i % 5) * 5;
+    s.position.set(x, HO_BASE[1] + 6 + (i % 4) * 3.5, z); s.scale.set(34 + (i % 4) * 10, 18 + (i % 3) * 6, 1); root.add(s); return s; });
+  // its hands: the right over the courtyard, the left resting on the grass behind the hall
+  const POS = DH_POSES(), HR = dhHand(root, U), HL = dhHand(root, U, { left: true }), AR = dhArm(root, U, { rings: 80 }), AL = dhArm(root, U, { rings: 80 });
+  const R0 = { W: V(-10.5, 7.3, -2.8), Q: dhQ([.05, .6, -.1]), F: POS.relax };
+  const RReach = { Q: dhQ([.15, 1.0, 0]), F: POS.point }; RReach.W = dhWrist(V(DH_ROOK[0] - .1, 3.45, DH_ROOK[1] - .1), 'iTip', RReach.Q, RReach.F);
+  const LQ = dhQ([-.15, .05, 0]), LF = POS.flat, L0 = { Q: LQ, F: LF, W: V(3.2, 0, -17.5) }; { HL.g.scale.x = -DH_S; dhPlace(HL, L0.W, LQ, LF); const K = dhFK(LF); let lo = 1e9; for (const n of ['i', 'm', 'r', 'l']) lo = Math.min(lo, K[n].pad.clone().setX(-K[n].pad.x).multiplyScalar(DH_S).applyQuaternion(LQ).y); L0.W.y = (A.meshGround?.(3.2, -17.5) ?? A.ground(3.2, -17.5)) - lo - .05; }
+  { dhPlace(HL, L0.W, LQ, LF); HL.g.updateMatrixWorld(true); const m = HL.mesh, v = V(0, 0, 0), gr = (x, z) => A.meshGround?.(x, z) ?? A.ground(x, z); let pen = -1e9;   // (then rest it on the uneven grass: lifted by the deepest point of the whole hand, not only its pads)
+    for (let i = 0; i < m.geometry.attributes.position.count; i += 3) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); pen = Math.max(pen, gr(v.x, v.z) - v.y); } L0.W.y += pen + .02; }
+  const shR = () => shoulders[0].getWorldPosition(V(0, 0, 0)), shL = () => shoulders[1].getWorldPosition(V(0, 0, 0));
+  const st = { mode: 'idle', m0: 0, rt: 0, cam: null, tilt: 0, eyes: 0, sink: 0, reach: 0, back: 0 };
+  const go = m => { st.mode = m; st.m0 = st.rt; };
+  const api = { st, HR, HL, AR, AL, body, head, moon, U, OU,
+    start(name) {
+      if (name === 'reveal') { st.cam = 0; }
+      if (name === 'tilt') { st.tiltT = st.rt; }
+      if (name === 'eyes') { st.eyesT = st.rt; }
+      if (name === 'reach') { st.reachT = st.rt; A.view([-5.6, 1.5, 3.9], [-7.6, 3.6, .6]); }
+      if (name === 'withdraw') { st.backT = st.rt; }
+      if (name === 'reset') { st.cam = null; st.tiltT = st.eyesT = st.reachT = st.backT = null; }
+    } };
+  const lerpS = (a, b, k) => ({ W: a.W.clone().lerp(b.W, k), Q: a.Q.clone().slerp(b.Q, k), F: dhLerpPose(a.F, b.F, k) });
+  api.tick = (t, dt) => {
+    dt = Math.min(dt, .1); st.rt += dt; const rt = st.rt;
+    // its breathing, its head
+    const br = Math.sin(rt * Math.PI * 2 / 9);
+    torso.scale.set(1, 1 + .006 * br, 1); torso.position.y = .25 * br;
+    const tk = st.tiltT != null ? dhEase(smooth(0, 4, rt - st.tiltT)) * (1 - dhEase(smooth(10, 14.5, rt - st.tiltT))) : 0;
+    head.rotation.set(.12 + .05 * Math.sin(rt * .13), -.08 * tk, .5 * tk);
+    const ek = st.eyesT != null ? smooth(0, 1.8, rt - st.eyesT) * (1 - smooth(8, 10, rt - st.eyesT)) : 0, blink = st.eyesT != null && Math.abs(rt - st.eyesT - 4.2) < .16 ? .05 : 1;
+    eyes.forEach(e => { e.material.opacity = .9 * ek; e.scale.set(1.3, 1.3 * blink, 1); });
+    // withdraw: its hands go back up their own arms, the arms shortening behind them; then it sinks behind the ridge
+    const bk = st.backT != null ? dhEase(smooth(0, 13, rt - st.backT)) : 0, sink = st.backT != null ? dhEase(smooth(11, 21, rt - st.backT)) : 0;
+    if (st.backT != null && rt - st.backT > 32) st.backT = null;
+    body.position.y = HO_BASE[1] - 52 * sink;
+    // the right hand: idle, or reaching down over him
+    const rk = st.reachT != null ? dhEase(smooth(0, 5, rt - st.reachT)) * (1 - dhEase(smooth(11, 16, rt - st.reachT))) : 0;
+    const R = lerpS(R0, RReach, rk); if (rk < .5) { const w = Math.sin(rt * 1.05) * .14 * (1 - rk * 2); ['m', 'r', 'l'].forEach((n, k) => { const ww = Math.sin(rt * 1.05 - k * .75) * .15 * (1 - rk * 2); R.F[n][0] += ww; R.F[n][1] += ww * .8; }); R.F.i[0] += w * .5; }
+    R.W.add(V(Math.sin(rt * .31) * .05, Math.sin(rt * .23 + 1) * .07, 0).multiplyScalar(1 - rk));
+    // the arms' curves (the hands slide up them when it withdraws)
+    const armPts = (W, Q, s, e1, e2) => { const back = V(0, 0, -1).applyQuaternion(Q); return [W.clone().addScaledVector(back, -.012 * DH_S), W.clone().addScaledVector(back, 1.2), W.clone().addScaledVector(back, 5).add(V(0, 2.5, 0)), e1, e2, s]; };
+    for (const [H, S0, sh, e1, e2] of [[HR, R, shR(), V(-12.5, 26, -20), V(-16, 46, -55)], [HL, { W: L0.W.clone(), Q: L0.Q, F: L0.F }, shL(), V(4, 17, -32), V(2, 40, -64)]]) {
+      const left = H === HL, armObj = left ? AL : AR;
+      let W = S0.W, Q = S0.Q;
+      if (bk > 0) { const full = new T.CatmullRomCurve3(armPts(S0.W, S0.Q, sh, e1, e2), false, 'centripetal'), u = .93 * bk, p = full.getPointAt(u), tg = full.getTangentAt(u);
+        Q = S0.Q.clone().slerp(new T.Quaternion().setFromUnitVectors(V(0, 0, 1), tg.clone().negate()), smooth(0, .15, bk)); W = p; }
+      dhPlace(H, W, Q, S0.F);
+      const hx = V(left ? -1 : 1, 0, 0).applyQuaternion(Q), hy = V(0, 1, 0).applyQuaternion(Q);
+      armObj.update(armPts(W, Q, sh, e1.clone().lerp(sh, bk * .6), e2.clone().lerp(sh, bk * .4)), hx, hy);
+    }
+    // the reveal: the camera starts on the hand and follows the arm up the valley until it finds what the arm belongs to
+    if (st.cam != null) { st.cam += dt; const c = st.cam, k = dhEase(smooth(2.5, 15, c)), kt = dhEase(smooth(2, 13, c));
+      const p0 = V(-5.4, 6.2, 5.0), p1 = V(-6.5, 15, 13), p2 = camEnd, pos = p0.clone().multiplyScalar((1 - k) * (1 - k)).add(p1.clone().multiplyScalar(2 * k * (1 - k))).add(p2.clone().multiplyScalar(k * k));
+      const curve = new T.CatmullRomCurve3(armPts(R.W, R.Q, shR(), V(-12.5, 26, -20), V(-16, 46, -55)), false, 'centripetal');
+      const at = curve.getPointAt(Math.min(1, kt * 1.05)).lerp(V(-9, 31, -100), smooth(.75, 1, kt));
+      if (c < 2.5) at.copy(R.W).add(V(0, -1.4, 3));
+      A.view(pos.toArray(), at.toArray()); if (c > 16) st.cam = null; }
+    st.dbg = { mode: st.mode, tilt: +tk.toFixed(2), reach: +rk.toFixed(2), back: +bk.toFixed(2), sink: +sink.toFixed(2) };
+  };
+  return api;
+}
+BEASTS.handsowner = {
+  name: "The Hand's Owner", hour: 23,
+  blurb: "Seen once. It kneels on the far ridge to the north, as big as the hills, black against a huge low moon, leaning over the keep the way you lean over a table: a bowed back knobbed with its spine, a big head hung low and forward between its shoulders, a stubble of hair on its crown catching the moonlight. Its arms are far too long, with more elbows than arms have; they come all the way down the valley to the keep. One hand hangs over the courtyard, its fingers moving one after another; the other rests on the grass behind the hall. It tilts its head the way you look at something small. For a moment its eyes catch the light of his fire. Then it draws its hands back up its own arms, and sinks behind the ridge.",
+  triggers: [['reveal', 'the reveal: from its hand, up its arm, to it'], ['tilt', 'it tilts its head, studying'], ['eyes', "its eyes catch the keep's fire"], ['reach', 'its hand comes down over him'], ['withdraw', 'it draws its hands back, and sinks behind the ridge'], ['reset', 'back as it was']],
+  view: [[-9, 9, 22], [-9, 31, -100]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something on the far ridge' },
+  build(root) {
+    A.takeMoon?.(true);
+    const O = handsOwner(root);
+    root.userData.trigger = name => O.start(name);
+    window.__ho = O; setTimeout(() => O.start('reveal'), 1200);
+    return (t, dt = 1 / 60) => O.tick(t, dt);
+  },
+  exit() { A.takeMoon?.(false); },
+};
+
 const ORDER = Object.keys(BEASTS);
 // beings that come young, grown or old, each age its own design (brain/creatures.py AGED: keep the two in step)
 const AGED = ['axolotl', 'bellcrab', 'glassbeak', 'ashwolves', 'dragon', 'dragon2', 'whale', 'thorn', 'basilisk', 'wyrm', 'larva',
