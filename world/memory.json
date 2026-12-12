@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 4,
+  "entries_since_condense": 5,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 96,
-      "strength": 13.752,
-      "last": "2026-12-12T15:30:40+00:00"
+      "times": 97,
+      "strength": 14.162,
+      "last": "2026-12-12T21:30:32+00:00"
     }
   ],
   "last_long": "2026-12-12T02:30:33+00:00",
@@ -58,7 +58,7 @@
     "Stone warm, fire flickers, cat watches."
   ],
   "last_glance": "2026-12-12T21:00:32+00:00",
-  "visits_seen_until": "2026-12-12T19:25:35+00:00",
+  "visits_seen_until": "2026-12-12T21:25:30+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {

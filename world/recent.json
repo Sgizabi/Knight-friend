@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-05T01:01:35+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I fitted the new glasshouse frame onto the floorboards. The joints click louder than the wind outside. A fox slipped past the broken east wall and stared at the glass before vanishing. Snow is piling faster than I can shovel. I wondered if the roof boards will hold till morning.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T02:40:47+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -499,6 +491,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I built the lantern stand from spare wood and the glass shards in my coat. The base snaps onto the stone floor and the shards settle with a soft clink. The fire flickered a bit, and I saw the kindling pile is still thin.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-12T21:31:35+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "exclaim",
+    "text": "I tightened a loose board on the roof edge. The board creaked but held. While working a sparrow landed on the sill and pecked at a seed I dropped. I realized I need more kindling, so I set aside a bundle of dry twigs.",
     "creations": []
   }
 ]
