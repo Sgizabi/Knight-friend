@@ -1,51 +1,39 @@
 {
-  "start": "2026-12-12T00:31:43+00:00",
+  "start": "2026-12-12T02:40:51+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
-      "action": "work",
+      "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "add a few logs",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "the wood is getting picky"
+        "The fire's crackle is louder than my thoughts.",
+        "Need to remember to add another log soon."
       ]
     },
     {
       "place": "workbench",
-      "action": "stand",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "inspect the new base",
+      "note": "",
       "thoughts": [
-        "does it wobble enough?"
+        "Can I reinforce the lamp base with a metal strip?",
+        "The shards are still too sharp for my fingers."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "courtyard",
+      "action": "pace",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "place the seed on a tray",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "hope it sprouts soon"
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "catch some rest",
-      "thoughts": [
-        "the roof creaks less tonight"
+        "The hare might return; maybe it likes the warm stones.",
+        "Check the wall slab that wobbles tomorrow."
       ]
     }
-  ],
-  "applied_until": "2026-12-12T02:00:41+00:00",
-  "live_thought": {
-    "text": "The seed on the desk waits for light.",
-    "time": "2026-12-12T02:00:41+00:00"
-  }
+  ]
 }

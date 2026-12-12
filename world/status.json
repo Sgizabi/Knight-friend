@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-12T02:39:46+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-12T02:41:54+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "add a second stable lamp base to the workbench and mark the loose roof tile for later repair",
-  "thought": "The fire is steady, the lamp base sits well. I could tighten the loose tile I noted earlier or make another glass‑shard lamp."
+  "note": "",
+  "thought": ""
 }

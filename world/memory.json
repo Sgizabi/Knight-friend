@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 95,
-      "strength": 15.781,
+      "strength": 15.15,
       "last": "2026-12-11T17:00:36+00:00"
     },
     {
@@ -50,11 +50,11 @@
       "kind": "thoughtful",
       "invented": "2026-11-28T21:00:31+00:00",
       "times": 4,
-      "strength": 0.275,
+      "strength": 0.264,
       "last": "2026-12-05T23:00:31+00:00"
     }
   ],
-  "last_long": "2026-12-11T02:30:26+00:00",
+  "last_long": "2026-12-12T02:30:33+00:00",
   "recent_thoughts": [
     "Stone's cold bite reminds me to move.",
     "The stone is cold, but the fire still cracks softly.",
@@ -70,7 +70,7 @@
     "The seed on the desk waits for light."
   ],
   "last_glance": "2026-12-12T02:00:41+00:00",
-  "visits_seen_until": "2026-12-12T00:25:36+00:00",
+  "visits_seen_until": "2026-12-12T02:25:34+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {

@@ -30,75 +30,63 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 191,
-    "last_wake": "2026-12-12T00:31:43+00:00",
+    "wakeups": 192,
+    "last_wake": "2026-12-12T02:41:54+00:00",
     "nights_slept_through": 88
   },
   "plan": {
-    "start": "2026-12-12T00:31:43+00:00",
+    "start": "2026-12-12T02:40:51+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
-        "action": "work",
+        "action": "sit",
         "minutes": 20,
-        "emote": "dots",
-        "note": "add a few logs",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "the wood is getting picky"
+          "The fire's crackle is louder than my thoughts.",
+          "Need to remember to add another log soon."
         ]
       },
       {
         "place": "workbench",
-        "action": "stand",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "inspect the new base",
+        "note": "",
         "thoughts": [
-          "does it wobble enough?"
+          "Can I reinforce the lamp base with a metal strip?",
+          "The shards are still too sharp for my fingers."
         ]
       },
       {
-        "place": "glasshouse",
-        "action": "gaze",
+        "place": "courtyard",
+        "action": "pace",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "place the seed on a tray",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "hope it sprouts soon"
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "catch some rest",
-        "thoughts": [
-          "the roof creaks less tonight"
+          "The hare might return; maybe it likes the warm stones.",
+          "Check the wall slab that wobbles tomorrow."
         ]
       }
-    ],
-    "applied_until": "2026-12-12T02:00:41+00:00",
-    "live_thought": {
-      "text": "The seed on the desk waits for light.",
-      "time": "2026-12-12T02:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-12T02:39:46+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-12T02:41:54+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "add a second stable lamp base to the workbench and mark the loose roof tile for later repair",
-    "thought": "The fire is steady, the lamp base sits well. I could tighten the loose tile I noted earlier or make another glass‑shard lamp."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 58.2,
-    "warmth": 86.7,
-    "inspiration": 33.2,
-    "spirit": 89.9
+    "rest": 52.2,
+    "warmth": 88.1,
+    "inspiration": 21.2,
+    "spirit": 91.9
   },
   "needs_prev": {
     "rest": 75.5,
@@ -106,7 +94,7 @@
     "inspiration": 69.2,
     "spirit": 81.0
   },
-  "needs_at": "2026-12-12T02:39:46+00:00",
+  "needs_at": "2026-12-12T02:41:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,109 +192,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Base Bolt Bracket",
-        "about": "A small metal bracket to tighten the base bolt of the glass shard lamp",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.06
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.03,
-              0.02
-            ],
-            "pos": [
-              0.06,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.03,
-              0.02
-            ],
-            "pos": [
-              -0.06,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.008,
-              0.008,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.07,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#444444"
-          }
-        ],
-        "made": "2026-12-09T02:33:36+00:00"
-      },
       {
         "name": "Brass Bracket for Glass Shard Lamp",
         "about": "A small L‑shaped brass support to stop the lamp base wobbling.",
@@ -1991,6 +1876,106 @@
           }
         ],
         "made": "2026-12-12T02:36:45+00:00"
+      },
+      {
+        "name": "Glass Shard Lamp Base",
+        "about": "A low base that holds a candle and catches light in broken glass",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.12,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b0b0b0"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.25,
+              0.02,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#88ccee"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.03,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.095,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#88ccee"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.12,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-12T02:39:48+00:00"
       }
     ],
     "buildings": [
@@ -2094,8 +2079,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T02:00:41+00:00",
-    "seen_until": "2026-12-12T00:25:36+00:00"
+    "updated": "2026-12-12T02:41:54+00:00",
+    "seen_until": "2026-12-12T02:25:34+00:00"
   },
   "gifts": [
     "oak"
@@ -2346,5 +2331,5 @@
       }
     }
   },
-  "exported": "2026-12-12T02:39:46+00:00"
+  "exported": "2026-12-12T02:41:55+00:00"
 }
