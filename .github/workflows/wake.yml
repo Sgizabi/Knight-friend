@@ -70,6 +70,16 @@ jobs:
           MODE: ${{ steps.due.outputs.mode }}
         run: |
           python -m py_compile brain/*.py streamlit_app.py
+          # leftover names: something used but never set (like a variable a cut removed). py_compile
+          # can't see these, and they only crash when that line runs. If PyPI is down, skip with a warning
+          # rather than keep him asleep.
+          if python -m pip install -q --disable-pip-version-check "pyflakes==4.1.0"; then
+            if python -m pyflakes brain/*.py streamlit_app.py | grep -E "undefined name|referenced before assignment"; then
+              echo "::error::A name above is used but never set"; exit 1
+            fi
+          else
+            echo "::warning::Could not install pyflakes; the leftover-name check was skipped"
+          fi
           python brain/selftest.py
           practice="$(mktemp -d)"
           cp -r world docs "$practice"/
