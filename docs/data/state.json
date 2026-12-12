@@ -30,90 +30,63 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 195,
-    "last_wake": "2026-12-12T17:31:40+00:00",
+    "wakeups": 196,
+    "last_wake": "2026-12-12T19:31:43+00:00",
     "nights_slept_through": 91
   },
   "plan": {
-    "start": "2026-12-12T17:31:40+00:00",
+    "start": "2026-12-12T19:31:43+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "spark",
+        "note": "add kindling",
         "thoughts": [
-          "Does this balance hold?",
-          "Stone still stubborn"
+          "Stone still needs a good shove",
+          "Fire looks hungry again"
         ]
       },
       {
         "place": "woodshed",
-        "action": "stand",
+        "action": "pace",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "spark",
+        "note": "collect twigs",
         "thoughts": [
-          "Kindling looks dry",
-          "Need more twigs"
+          "Twigs are hiding under the logs",
+          "Hope the crows stay away"
         ]
       },
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "spark",
+        "note": "tune bellows",
         "thoughts": [
-          "Bellows need oil",
-          "Heat will be useful"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Update inventory list",
-          "Forgot the spare string"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "Fire is finally calm",
-          "Stone jokes keep me busy"
+          "Bellows sigh when I tighten them",
+          "Metal will sing soon"
         ]
       }
-    ],
-    "applied_until": "2026-12-12T19:01:44+00:00",
-    "live_thought": {
-      "text": "The fire's crackle feels like a stone joke about warmth.",
-      "time": "2026-12-12T19:01:44+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-12T19:30:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-12T19:31:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "design and assemble a modular lantern that can be taken apart for transport and re‑built when needed",
-    "thought": "I’m restless after hours of lamp work. I need a new craft to keep the fire busy and the shards humming."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 78.1,
-    "warmth": 79.3,
-    "inspiration": 44.7,
-    "spirit": 78.6
+    "rest": 72.1,
+    "warmth": 81.5,
+    "inspiration": 32.7,
+    "spirit": 82.9
   },
   "needs_prev": {
     "rest": 77.4,
@@ -121,7 +94,7 @@
     "inspiration": 44.7,
     "spirit": 79.3
   },
-  "needs_at": "2026-12-12T19:30:36+00:00",
+  "needs_at": "2026-12-12T19:31:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -219,106 +192,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Lamp Base",
-        "about": "A low stand that holds a candle and a glass shard for light",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.12,
-              0.12,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b8b8b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.3,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.2,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#4f4f4f"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.07,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.35,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#6a6a6a"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.45,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0c4de"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.04,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.48,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#ffd700"
-          }
-        ],
-        "made": "2026-12-09T23:30:32+00:00"
-      },
       {
         "name": "Brass Lamp Shade",
         "about": "A simple lamp shade for the glass shard lamp",
@@ -2050,6 +1923,203 @@
           }
         ],
         "made": "2026-12-12T17:30:37+00:00"
+      },
+      {
+        "name": "Glass‑Shard Lantern Stand",
+        "about": "A small stand for a lantern, with a detachable base and slots for glass shards.",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.08,
+              0.08,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.15,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.16,
+              0.02,
+              0.16
+            ],
+            "pos": [
+              0.0,
+              0.35,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.1,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.41,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.48,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.52,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b0c4de"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.02,
+              0.06
+            ],
+            "pos": [
+              0.0,
+              0.54,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b0c4de"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.12,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.56,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.1,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.58,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.08,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-12T19:30:40+00:00"
       }
     ],
     "buildings": [
@@ -2153,8 +2223,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T19:01:44+00:00",
-    "seen_until": "2026-12-12T17:25:32+00:00"
+    "updated": "2026-12-12T19:31:43+00:00",
+    "seen_until": "2026-12-12T19:25:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2451,5 +2521,5 @@
       }
     }
   },
-  "exported": "2026-12-12T19:30:36+00:00"
+  "exported": "2026-12-12T19:31:43+00:00"
 }

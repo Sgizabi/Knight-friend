@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-12T19:30:36+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-12T19:31:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "design and assemble a modular lantern that can be taken apart for transport and re‑built when needed",
-  "thought": "I’m restless after hours of lamp work. I need a new craft to keep the fire busy and the shards humming."
+  "note": "",
+  "thought": ""
 }

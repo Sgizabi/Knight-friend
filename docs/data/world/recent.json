@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-04T23:01:36+00:00",
-    "activity": "quiet-sketch",
-    "label": "Quiet Sketch",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I sketched the stone pattern on the east wall. The lines looked messier than the stones themselves. The candle sputtered a bit, so I tightened the wick.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T01:01:35+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +491,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I set the new lamp stand on the workbench and gave it a gentle tap. The shards rattled against each other. A mouse nosed around the wood pile. I noted the kindling stock is low, so I’ll have to gather more soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-12T19:31:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I built the lantern stand from spare wood and the glass shards in my coat. The base snaps onto the stone floor and the shards settle with a soft clink. The fire flickered a bit, and I saw the kindling pile is still thin.",
     "creations": []
   }
 ]

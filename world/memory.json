@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 96,
-      "strength": 14.325,
+      "strength": 13.752,
       "last": "2026-12-12T15:30:40+00:00"
     }
   ],
@@ -58,7 +58,7 @@
     "The fire's crackle feels like a stone joke about warmth."
   ],
   "last_glance": "2026-12-12T19:01:44+00:00",
-  "visits_seen_until": "2026-12-12T17:25:32+00:00",
+  "visits_seen_until": "2026-12-12T19:25:35+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {
@@ -71,13 +71,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261212",
-  "beings_since": [
-    {
-      "time": "2026-12-12T19:00:35+00:00",
-      "kind": "crawl",
-      "text": "A dark line on the plain that is a little closer each day. Then you see it: a long, low, many-legged shape crawling across the plain toward the keep, slow and steady. It is the third time; closer than before. You chose to watch (I keep my eyes on the line. I stay by the fire.). It stops short: whatever you did, it works on it. It halts at the tree line, its many legs folding beneath a low, dark body. The shape turns slowly and begins to retreat back into the tall grass."
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-12T19:00:42+00:00",
   "games": {
     "tictactoe": {
