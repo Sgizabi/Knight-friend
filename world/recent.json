@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-05T02:40:47+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I put the new wooden brace on the east wall and tightened the bolts. It feels solid, but the timber creaked a little when I leaned on it. Then I assembled the lattice for the glasshouse roof and slapped it onto the beams. While I was fitting it, a small mouse darted across the floor and vanished into a gap I hadn't noticed before. I took the broken brace apart to salvage a few good slats for future repairs. The fire kept its heat, though the wind rattled the newly‑secured boards. I noted the mouse might be useful for finding hidden cracks.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T13:01:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -500,6 +492,15 @@
     "mood": "restless",
     "emote": "exclaim",
     "text": "I tightened a loose board on the roof edge. The board creaked but held. While working a sparrow landed on the sill and pecked at a seed I dropped. I realized I need more kindling, so I set aside a bundle of dry twigs.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-12T23:31:37+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I moved a few dry twigs from the woodshed to the fire. A rabbit sniffed the edge of the pile and hopped away. The kindling is still thin, so I’ll have to fetch more soon.",
     "creations": []
   }
 ]

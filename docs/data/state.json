@@ -30,34 +30,23 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 197,
-    "last_wake": "2026-12-12T21:31:35+00:00",
+    "wakeups": 198,
+    "last_wake": "2026-12-12T23:31:37+00:00",
     "nights_slept_through": 91
   },
   "plan": {
-    "start": "2026-12-12T21:31:35+00:00",
-    "mood": "restless",
+    "start": "2026-12-12T23:31:37+00:00",
+    "mood": "curious",
     "steps": [
       {
-        "place": "fire",
+        "place": "woodshed",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "Secure any loose boards.",
-        "thoughts": [
-          "Board still squeaks.",
-          "How many more will need fixing?"
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "sit",
-        "minutes": 20,
         "emote": "dots",
-        "note": "Collect kindling.",
+        "note": "Gather more kindling",
         "thoughts": [
-          "Twigs dry enough?",
-          "Hope the fire likes this."
+          "Twigs are scarce today.",
+          "Hope the rabbit doesn’t steal more."
         ]
       },
       {
@@ -65,54 +54,38 @@
         "action": "work",
         "minutes": 20,
         "emote": "spark",
-        "note": "Sharpen tools.",
+        "note": "Sharpen tools",
         "thoughts": [
-          "Blade duller than I thought.",
-          "Need a new file soon."
+          "Sharp tools make quick work.",
+          "Stone still feels stubborn."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "Update inventory list.",
-        "thoughts": [
-          "Counted shards again.",
-          "Did I miss any?"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "work",
+        "place": "fire",
+        "action": "sit",
         "minutes": 20,
         "emote": "heart",
-        "note": "Water seedlings.",
+        "note": "Warm up",
         "thoughts": [
-          "Leaves look thirsty.",
-          "Seed might sprout fast."
+          "Fire is a demanding coworker.",
+          "Evening sky looks clear."
         ]
       }
-    ],
-    "applied_until": "2026-12-12T23:00:37+00:00",
-    "live_thought": {
-      "text": "The seedlings need water, stone jokes about drips.",
-      "time": "2026-12-12T23:00:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-12T23:30:34+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-12T23:31:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The fire is humming, the kindling pile is thin, and the stairs still need checking."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 66.0,
+    "rest": 63.0,
     "warmth": 84.5,
-    "inspiration": 46.4,
+    "inspiration": 58.4,
     "spirit": 76.9
   },
   "needs_prev": {
@@ -121,7 +94,7 @@
     "inspiration": 45.5,
     "spirit": 77.6
   },
-  "needs_at": "2026-12-12T23:30:34+00:00",
+  "needs_at": "2026-12-12T23:31:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2250,8 +2223,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T23:00:37+00:00",
-    "seen_until": "2026-12-12T21:25:30+00:00"
+    "updated": "2026-12-12T23:31:37+00:00",
+    "seen_until": "2026-12-12T23:25:33+00:00"
   },
   "gifts": [
     "oak"
@@ -2500,5 +2473,5 @@
       }
     }
   },
-  "exported": "2026-12-12T23:30:34+00:00"
+  "exported": "2026-12-12T23:31:37+00:00"
 }

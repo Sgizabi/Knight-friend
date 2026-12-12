@@ -1,27 +1,16 @@
 {
-  "start": "2026-12-12T21:31:35+00:00",
-  "mood": "restless",
+  "start": "2026-12-12T23:31:37+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "fire",
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "Secure any loose boards.",
-      "thoughts": [
-        "Board still squeaks.",
-        "How many more will need fixing?"
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "sit",
-      "minutes": 20,
       "emote": "dots",
-      "note": "Collect kindling.",
+      "note": "Gather more kindling",
       "thoughts": [
-        "Twigs dry enough?",
-        "Hope the fire likes this."
+        "Twigs are scarce today.",
+        "Hope the rabbit doesn’t steal more."
       ]
     },
     {
@@ -29,38 +18,22 @@
       "action": "work",
       "minutes": 20,
       "emote": "spark",
-      "note": "Sharpen tools.",
+      "note": "Sharpen tools",
       "thoughts": [
-        "Blade duller than I thought.",
-        "Need a new file soon."
+        "Sharp tools make quick work.",
+        "Stone still feels stubborn."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "Update inventory list.",
-      "thoughts": [
-        "Counted shards again.",
-        "Did I miss any?"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "heart",
-      "note": "Water seedlings.",
+      "note": "Warm up",
       "thoughts": [
-        "Leaves look thirsty.",
-        "Seed might sprout fast."
+        "Fire is a demanding coworker.",
+        "Evening sky looks clear."
       ]
     }
-  ],
-  "applied_until": "2026-12-12T23:00:37+00:00",
-  "live_thought": {
-    "text": "The seedlings need water, stone jokes about drips.",
-    "time": "2026-12-12T23:00:37+00:00"
-  }
+  ]
 }
