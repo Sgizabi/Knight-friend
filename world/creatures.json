@@ -535,7 +535,9 @@
         "choice": "offer",
         "at": "2026-12-12T00:00:43+00:00"
       },
-      "where": "keep"
+      "where": "keep",
+      "caption": "It seems to accept what you offer. The petals unfurl slowly over the bowl, and the body lowers itself into the chair. It says: \"The warmth is a good answer to the grey.\"",
+      "caption_at": "2026-12-12T00:00:46+00:00"
     },
     {
       "id": "crawl-202612121906",
