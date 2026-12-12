@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-12T15:30:39+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-12T15:31:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I keep making lamps. The shards are nice but I want a break from craft."
+  "note": "",
+  "thought": ""
 }

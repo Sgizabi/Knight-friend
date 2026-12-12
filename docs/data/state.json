@@ -30,74 +30,62 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 193,
-    "last_wake": "2026-12-12T13:31:40+00:00",
+    "wakeups": 194,
+    "last_wake": "2026-12-12T15:31:43+00:00",
     "nights_slept_through": 91
   },
   "plan": {
-    "start": "2026-12-12T13:31:39+00:00",
-    "mood": "content",
+    "start": "2026-12-12T15:31:43+00:00",
+    "mood": "restless",
     "steps": [
+      {
+        "place": "courtyard",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "secure the loose stair step",
+        "thoughts": [
+          "Stone feels softer than yesterday",
+          "Hope this scrap holds"
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
-        "note": "let the fire settle",
+        "emote": "dots",
+        "note": "collect kindling",
         "thoughts": [
-          "The fire is still asking for wood"
+          "Need more than twigs",
+          "Fire seems less demanding now"
         ]
       },
       {
         "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "tighten the lamp base bolts",
-        "thoughts": [
-          "Better tighten these before the wind rattles"
-        ]
-      },
-      {
-        "place": "woodshed",
         "action": "sit",
         "minutes": 20,
         "emote": "spark",
-        "note": "collect twigs for kindling",
+        "note": "finish a small glass shard holder",
         "thoughts": [
-          "Twigs are hiding behind the logs"
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "check the repaired wall",
-        "thoughts": [
-          "Stone still feels stubborn"
+          "Maybe use a tighter screw",
+          "Should I try a different shape"
         ]
       }
-    ],
-    "applied_until": "2026-12-12T15:00:41+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stone jokes half‑awake.",
-      "time": "2026-12-12T15:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-12T15:30:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-12T15:31:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "I keep making lamps. The shards are nice but I want a break from craft."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 91.6,
+    "rest": 88.6,
     "warmth": 74.1,
-    "inspiration": 35.1,
+    "inspiration": 47.1,
     "spirit": 76.3
   },
   "needs_prev": {
@@ -106,7 +94,7 @@
     "inspiration": 35.1,
     "spirit": 77.0
   },
-  "needs_at": "2026-12-12T15:30:39+00:00",
+  "needs_at": "2026-12-12T15:31:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2107,8 +2095,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T15:00:41+00:00",
-    "seen_until": "2026-12-12T13:25:31+00:00"
+    "updated": "2026-12-12T15:31:43+00:00",
+    "seen_until": "2026-12-12T15:25:38+00:00"
   },
   "gifts": [
     "oak"
@@ -2384,5 +2372,5 @@
       }
     }
   },
-  "exported": "2026-12-12T15:30:39+00:00"
+  "exported": "2026-12-12T15:31:43+00:00"
 }

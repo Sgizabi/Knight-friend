@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-04T19:01:39+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I bolted the new reinforced hinge onto the forge door. It fits tight, no wobble. The snow keeps piling against the roof, but the fire stays steady.",
-    "creations": []
-  },
-  {
     "time": "2026-12-04T21:01:35+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -500,6 +492,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I placed the new glass‑shard lamp base on the table. The wood feels warm from the fire. A crow perched on the broken stair and stared. I realized I need more kindling soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-12T15:31:43+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I walked the broken stair again, counting each step out loud. One step felt looser than before, so I wedged a scrap of wood under it. The fire crackled, impatient for more wood. A hawk circled above the roof gap and disappeared.",
     "creations": []
   }
 ]
