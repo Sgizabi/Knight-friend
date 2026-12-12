@@ -80,18 +80,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-12T21:30:28+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-12T21:30:30+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "I keep fixing the same lamp and the wood is low. I need a break from craft and something quieter."
   },
   "needs": {
-    "rest": 71.1,
-    "warmth": 83.9,
+    "rest": 72.0,
+    "warmth": 84.4,
     "inspiration": 32.7,
-    "spirit": 80.5
+    "spirit": 79.7
   },
   "needs_prev": {
     "rest": 71.1,
@@ -99,7 +99,7 @@
     "inspiration": 32.7,
     "spirit": 80.5
   },
-  "needs_at": "2026-12-12T21:30:28+00:00",
+  "needs_at": "2026-12-12T21:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2517,5 +2517,5 @@
       }
     }
   },
-  "exported": "2026-12-12T21:30:28+00:00"
+  "exported": "2026-12-12T21:30:31+00:00"
 }
