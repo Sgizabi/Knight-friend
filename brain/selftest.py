@@ -1352,6 +1352,11 @@ try:
     assert llm.test_room(9000, "selftest", _tw, read=lambda w: ({_tm["main"]: 120000}, {_tm["main"]: 10000}), now=_late)
     llm._test_plan.clear()
     _os.environ.pop(llm.TEST_PASS, None)
+    # two wake-ups early in his day (39k by 03:00 UTC) aren't a pace yet: his heaviest day's is kept, and an 18k test fits
+    _early = _dt.datetime(2026, 1, 5, 3, 3, tzinfo=_dt.timezone.utc)
+    assert llm.test_room(18000, "selftest", _tw, read=lambda w: ({_tm["main"]: 39423}, {}), now=_early)
+    llm._test_plan.clear()
+    _os.environ.pop(llm.TEST_PASS, None)
     # a quiet day at noon: 40k his, 12 h left at his usual pace (~4.7k an hour), room for the test
     _calm = (lambda w: ({_tm["main"]: 40000, _tm["check"]: 2000}, {}))
     assert llm.test_room({"main": 9000, "check": 1000}, "selftest", _tw, read=_calm, now=_noon) == {_tm["main"]: 9000, _tm["check"]: 1000}

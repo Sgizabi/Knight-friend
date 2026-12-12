@@ -1,38 +1,14 @@
 {
-  "date": "2026-12-11",
-  "tokens": 96723,
+  "date": "2026-12-12",
+  "tokens": 11966,
   "by_model": {
-    "openai/gpt-oss-120b": 75204,
-    "openai/gpt-oss-20b": 21519
+    "openai/gpt-oss-120b": 9297,
+    "openai/gpt-oss-20b": 2669
   },
   "runs": [
     {
-      "note": "portrait test (6)",
-      "tokens": 16432
-    },
-    {
-      "note": "portrait test (6)",
-      "tokens": 16899
-    },
-    {
-      "note": "eyes test",
-      "tokens": 19945
-    },
-    {
-      "note": "eyes test",
-      "tokens": 19337
-    },
-    {
-      "note": "arms test",
-      "tokens": 10536
-    },
-    {
-      "note": "fireside voice test",
-      "tokens": 9294
-    },
-    {
-      "note": "fireside voice test r2",
-      "tokens": 4280
+      "note": "fire round 2 test",
+      "tokens": 11966
     }
   ]
 }

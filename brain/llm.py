@@ -514,7 +514,9 @@ def test_room(planned, note="test", world=None, read=None, now=None):
         hours_left = (24 - now.hour - now.minute / 60)
         hours_gone = 24 - hours_left
         mine = his.get(models["main"], 0)
-        pace = max(HIS_TYPICAL_DAY / 24, mine / hours_gone if hours_gone >= 3 else 0)   # (his own pace once the day has some length)
+        # his own pace only once 8 hours of his day have gone (keeper, 2026-12-11): wake-ups come in lumps of ~20k, so
+        # two early ones (39k in his first 3 h) read as 270k for the day; until then his heaviest real day's pace
+        pace = max(HIS_TYPICAL_DAY / 24, mine / hours_gone if hours_gone >= 8 else 0)
         evening = int(pace * hours_left)
         try:
             import knight
