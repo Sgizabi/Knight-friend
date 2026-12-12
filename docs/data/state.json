@@ -94,15 +94,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-12T22:00:37+00:00",
+    "applied_until": "2026-12-12T22:30:28+00:00",
     "live_thought": {
-      "text": "The kindling pile needs a quick check before dusk.",
-      "time": "2026-12-12T22:00:37+00:00"
+      "text": "The forge hums, stone jokes about sparks, I keep at it.",
+      "time": "2026-12-12T22:30:28+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T22:00:37+00:00",
+    "since": "2026-12-12T22:30:29+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -110,18 +110,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 67.2,
+    "warmth": 86.3,
+    "inspiration": 44.7,
+    "spirit": 78.3
+  },
+  "needs_prev": {
     "rest": 68.9,
     "warmth": 86.0,
     "inspiration": 44.7,
     "spirit": 79.0
   },
-  "needs_prev": {
-    "rest": 69.0,
-    "warmth": 84.4,
-    "inspiration": 44.7,
-    "spirit": 79.7
-  },
-  "needs_at": "2026-12-12T22:00:37+00:00",
+  "needs_at": "2026-12-12T22:30:29+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2250,7 +2250,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T22:00:37+00:00",
+    "updated": "2026-12-12T22:30:28+00:00",
     "seen_until": "2026-12-12T21:25:30+00:00"
   },
   "gifts": [
@@ -2511,5 +2511,5 @@
       }
     }
   },
-  "exported": "2026-12-12T22:00:37+00:00"
+  "exported": "2026-12-12T22:30:29+00:00"
 }
