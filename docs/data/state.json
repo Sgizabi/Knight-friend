@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-12T01:00:36+00:00",
+    "applied_until": "2026-12-12T01:30:29+00:00",
     "live_thought": {
-      "text": "The base sits solid, like a stone joke waiting for a lamp.",
-      "time": "2026-12-12T01:00:36+00:00"
+      "text": "The seed rests, waiting for light to stir.",
+      "time": "2026-12-12T01:30:29+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T01:00:36+00:00",
+    "since": "2026-12-12T01:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.1,
+    "warmth": 81.6,
+    "inspiration": 67.9,
+    "spirit": 81.8
+  },
+  "needs_prev": {
     "rest": 70.9,
     "warmth": 83.1,
     "inspiration": 65.4,
     "spirit": 82.6
   },
-  "needs_prev": {
-    "rest": 71.0,
-    "warmth": 81.0,
-    "inspiration": 65.4,
-    "spirit": 83.4
-  },
-  "needs_at": "2026-12-12T01:00:36+00:00",
+  "needs_at": "2026-12-12T01:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2063,7 +2063,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T01:00:36+00:00",
+    "updated": "2026-12-12T01:30:29+00:00",
     "seen_until": "2026-12-12T00:25:36+00:00"
   },
   "gifts": [
@@ -2312,5 +2312,5 @@
       }
     }
   },
-  "exported": "2026-12-12T01:00:36+00:00"
+  "exported": "2026-12-12T01:30:30+00:00"
 }
