@@ -72,15 +72,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-12T20:00:36+00:00",
+    "applied_until": "2026-12-12T20:30:32+00:00",
     "live_thought": {
-      "text": "Twigs snap, stone stays mute, I keep moving.",
-      "time": "2026-12-12T20:00:36+00:00"
+      "text": "Stone jokes about sparks, iron waits.",
+      "time": "2026-12-12T20:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T20:00:36+00:00",
+    "since": "2026-12-12T20:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -88,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.3,
+    "warmth": 83.3,
+    "inspiration": 32.7,
+    "spirit": 81.3
+  },
+  "needs_prev": {
     "rest": 72.0,
     "warmth": 83.2,
     "inspiration": 32.7,
     "spirit": 82.1
   },
-  "needs_prev": {
-    "rest": 72.1,
-    "warmth": 81.5,
-    "inspiration": 32.7,
-    "spirit": 82.9
-  },
-  "needs_at": "2026-12-12T20:00:36+00:00",
+  "needs_at": "2026-12-12T20:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -157,14 +157,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2228,7 +2228,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T20:00:36+00:00",
+    "updated": "2026-12-12T20:30:32+00:00",
     "seen_until": "2026-12-12T19:25:35+00:00"
   },
   "gifts": [
@@ -2520,5 +2520,5 @@
       }
     }
   },
-  "exported": "2026-12-12T20:00:36+00:00"
+  "exported": "2026-12-12T20:30:32+00:00"
 }
