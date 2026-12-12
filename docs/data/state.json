@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-12T13:30:29+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-12T13:30:33+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "assemble another lamp base and test its balance",
+    "thought": "The fire is steady, the wood is low but enough. I could tighten another lamp base or count stones again."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 73.4,
-    "inspiration": 45.0,
-    "spirit": 74.5
+    "warmth": 71.9,
+    "inspiration": 47.1,
+    "spirit": 73.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 45.0,
     "spirit": 74.5
   },
-  "needs_at": "2026-12-12T13:30:29+00:00",
+  "needs_at": "2026-12-12T13:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2337,5 +2337,5 @@
       }
     }
   },
-  "exported": "2026-12-12T13:30:29+00:00"
+  "exported": "2026-12-12T13:30:33+00:00"
 }
