@@ -2399,6 +2399,8 @@
           "age": ""
         },
         "chain": 3,
+        "caption": "It stops short: whatever you did, it works on it. It halts at the tree line, its many legs folding beneath a low, dark body. The shape turns slowly and begins to retreat back into the tall grass.",
+        "caption_at": "2026-12-12T19:00:39+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-12T19:00:36+00:00"
@@ -2449,5 +2451,5 @@
       }
     }
   },
-  "exported": "2026-12-12T19:00:36+00:00"
+  "exported": "2026-12-12T19:00:39+00:00"
 }
