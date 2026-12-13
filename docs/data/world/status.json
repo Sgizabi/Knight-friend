@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-13T18:30:34+00:00",
-  "place": "courtyard",
+  "since": "2026-12-13T18:31:54+00:00",
+  "place": "roadside",
   "action": "stand",
-  "emote": "exclaim",
-  "note": "I put the tools away, bank the fire, and check the door.",
-  "thought": "Better lock up the forge before strangers wander in"
+  "emote": "question",
+  "note": "I step forward, hand near my sword, and ask what news he brings.",
+  "thought": "He looks harmless, might have useful news."
 }
