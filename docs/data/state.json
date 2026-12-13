@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-13T15:00:35+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-13T15:00:38+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "build a small wooden frame to hold dry sticks upright near the hearth",
+    "thought": "The fire feels shy. Need more sturdy kindling storage so it burns steadier."
   },
   "needs": {
-    "rest": 92.7,
-    "warmth": 67.2,
+    "rest": 93.0,
+    "warmth": 68.2,
     "inspiration": 70.3,
-    "spirit": 71.4
+    "spirit": 70.9
   },
   "needs_prev": {
     "rest": 92.7,
@@ -106,7 +106,7 @@
     "inspiration": 70.3,
     "spirit": 71.4
   },
-  "needs_at": "2026-12-13T15:00:35+00:00",
+  "needs_at": "2026-12-13T15:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2525,5 +2525,5 @@
       }
     }
   },
-  "exported": "2026-12-13T15:00:35+00:00"
+  "exported": "2026-12-13T15:00:38+00:00"
 }

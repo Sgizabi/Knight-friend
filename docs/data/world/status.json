@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-13T15:00:35+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-13T15:00:38+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "build a small wooden frame to hold dry sticks upright near the hearth",
+  "thought": "The fire feels shy. Need more sturdy kindling storage so it burns steadier."
 }
