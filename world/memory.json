@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,11 +38,11 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 99,
-      "strength": 14.934,
+      "strength": 14.337,
       "last": "2026-12-13T01:30:34+00:00"
     }
   ],
-  "last_long": "2026-12-12T02:30:33+00:00",
+  "last_long": "2026-12-13T02:30:32+00:00",
   "recent_thoughts": [
     "It left like a reluctant tide.",
     "The fire's crackle feels like a stone joke about warmth.",
@@ -58,7 +58,7 @@
     "The forge hums, stone jokes about sparks, I keep at it."
   ],
   "last_glance": "2026-12-13T02:00:35+00:00",
-  "visits_seen_until": "2026-12-13T01:25:31+00:00",
+  "visits_seen_until": "2026-12-13T02:25:34+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {

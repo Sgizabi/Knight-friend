@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-05T15:01:34+00:00",
-    "activity": "craft",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I took apart the glasshouse roof reinforcement to reuse the beams. The fog made the wood look pale, but the joints were still solid. A crow landed on the forge roof and pecked at a loose nail. I set the pieces aside, wondering if I’ll need them for the east wall soon.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T17:01:35+00:00",
     "activity": "craft",
     "mood": "curious",
@@ -501,6 +493,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I went back to the broken stair and counted each tread again. One plank was wobbling, so I slipped a thin splinter under it. The fire popped, as if annoyed by my pause. A crow landed on the wall and stared at me while I worked. I noted the kindling pile still needs more sticks.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T02:40:54+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I stacked the fresh kindling bundles on the floor and the shelf, then nudged the fire to catch. The flames hissed, then steadied, but the heat still feels a bit shy. An owl hooted from the dead tree outside; I wondered if it’s hunting the hares. I checked the forge tools, tightened a bolt that had loosened during the day. The glass‑shard lamp base still sits on the workbench, untouched since yesterday. I counted the logs in the woodshed and found a couple missing – must have been the fox. I laughed at the fire’s grumble when I paused; it’s a demanding coworker.",
     "creations": []
   }
 ]
