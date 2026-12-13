@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-13T15:30:36+00:00",
+    "applied_until": "2026-12-13T16:00:35+00:00",
     "live_thought": {
-      "text": "The wood's damp, I can feel the chill in my bones.",
-      "time": "2026-12-13T15:30:36+00:00"
+      "text": "The hammer sings against the stone, steady as the crows above.",
+      "time": "2026-12-13T16:00:35+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-13T15:30:36+00:00",
+    "since": "2026-12-13T16:00:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 85.0,
+    "warmth": 75.4,
+    "inspiration": 58.3,
+    "spirit": 75.5
+  },
+  "needs_prev": {
     "rest": 86.7,
     "warmth": 74.6,
     "inspiration": 58.3,
     "spirit": 76.1
   },
-  "needs_prev": {
-    "rest": 87.0,
-    "warmth": 71.5,
-    "inspiration": 58.3,
-    "spirit": 76.7
-  },
-  "needs_at": "2026-12-13T15:30:36+00:00",
+  "needs_at": "2026-12-13T16:00:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2257,7 +2257,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T15:30:36+00:00",
+    "updated": "2026-12-13T16:00:35+00:00",
     "seen_until": "2026-12-13T14:55:37+00:00"
   },
   "gifts": [
@@ -2397,18 +2397,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-13T15:00:00+00:00",
-      "end": "2026-12-13T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "flock",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-13T16:00:00+00:00",
       "end": "2026-12-13T17:00:00+00:00",
       "kinds": [
@@ -2484,6 +2472,18 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-13T23:00:00+00:00",
+      "end": "2026-12-14T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2512,7 +2512,7 @@
     "seeing": 2,
     "traces": [],
     "neighbours": {
-      "soon": false,
+      "soon": true,
       "stage": 1,
       "costumes": {
         "cat": {
@@ -2548,5 +2548,5 @@
       }
     }
   },
-  "exported": "2026-12-13T15:30:36+00:00"
+  "exported": "2026-12-13T16:00:35+00:00"
 }
