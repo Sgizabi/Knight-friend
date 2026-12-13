@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-06T02:40:40+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "music",
-    "text": "I fitted the new roof slats into the glasshouse frame and tightened the bolts. The wood fit tighter than I expected, so I added a couple of extra nails. While I was hammering, a mouse darted across the floor and disappeared behind the forge. I counted the stones I set aside earlier; the medium pieces are more useful than the tiny shards. The fire kept its low hiss, but the heat felt a bit stronger after I cleared some ash. I noticed a thin crack in one of the glass panes I hadn’t seen before and marked it for later. The night sky looks heavy, but the keep holds steady.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T13:02:43+00:00",
     "activity": "craft",
     "mood": "content",
@@ -499,6 +491,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I put the new tray with a raised edge by the hearth. The kindling stays where it belongs even when a draft sneaks in. The glass bird perched on the sill, inspected it, then fluttered off.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T23:31:38+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I went back to the outer wall and ran my thumb over each stone. One slab shifted a millimeter, so I wedged a small chip of mortar under it. A rabbit hopped past, sniffing the kindling pile. The stone felt stubborn as always, but the wall held for now.",
     "creations": []
   }
 ]

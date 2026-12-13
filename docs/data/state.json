@@ -30,74 +30,73 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 205,
-    "last_wake": "2026-12-13T21:31:38+00:00",
+    "wakeups": 206,
+    "last_wake": "2026-12-13T23:31:38+00:00",
     "nights_slept_through": 95
   },
   "plan": {
-    "start": "2026-12-13T21:31:38+00:00",
-    "mood": "content",
+    "start": "2026-12-13T23:31:38+00:00",
+    "mood": "restless",
     "steps": [
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Bolt loose again, tighten it."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Logs look dry enough."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Update inventory for new tray."
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "heart",
-        "note": "",
+        "emote": "sigh",
+        "note": "warm up",
         "thoughts": [
-          "Warmth feels steady now."
+          "The heat is a decent coworker.",
+          "Hope the fire stays calm."
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "sharpen tools",
+        "thoughts": [
+          "Stone edge needs a good grind.",
+          "Can't let the tools get dull."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "question",
+        "note": "inspect roof boards",
+        "thoughts": [
+          "Check for any loose board.",
+          "The sky is clear, no rain today."
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 20,
+        "emote": "zzz",
+        "note": "short rest",
+        "thoughts": [
+          "Rest will bring the rest meter up.",
+          "Dream of finished projects."
         ]
       }
-    ],
-    "applied_until": "2026-12-13T23:00:39+00:00",
-    "live_thought": {
-      "text": "Stone's warm, fire's crackle, crows watching the glow.",
-      "time": "2026-12-13T23:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-13T23:30:34+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-13T23:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "I’m feeling restless after a few hours of tweaking trays. I want to get back to counting stones and noting their sizes."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 65.9,
+    "rest": 62.9,
     "warmth": 85.6,
-    "inspiration": 29.5,
+    "inspiration": 41.5,
     "spirit": 81.1
   },
   "needs_prev": {
@@ -106,7 +105,7 @@
     "inspiration": 29.5,
     "spirit": 81.9
   },
-  "needs_at": "2026-12-13T23:30:34+00:00",
+  "needs_at": "2026-12-13T23:31:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2265,8 +2264,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T23:00:39+00:00",
-    "seen_until": "2026-12-13T21:25:31+00:00"
+    "updated": "2026-12-13T23:31:38+00:00",
+    "seen_until": "2026-12-13T23:25:33+00:00"
   },
   "gifts": [
     "oak"
@@ -2533,5 +2532,5 @@
       }
     }
   },
-  "exported": "2026-12-13T23:30:34+00:00"
+  "exported": "2026-12-13T23:31:38+00:00"
 }

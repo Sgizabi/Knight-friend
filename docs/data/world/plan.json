@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-13T21:31:38+00:00",
-  "mood": "content",
+  "start": "2026-12-13T23:31:38+00:00",
+  "mood": "restless",
   "steps": [
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Bolt loose again, tighten it."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Logs look dry enough."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Update inventory for new tray."
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up",
       "thoughts": [
-        "Warmth feels steady now."
+        "The heat is a decent coworker.",
+        "Hope the fire stays calm."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "sharpen tools",
+      "thoughts": [
+        "Stone edge needs a good grind.",
+        "Can't let the tools get dull."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "question",
+      "note": "inspect roof boards",
+      "thoughts": [
+        "Check for any loose board.",
+        "The sky is clear, no rain today."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "short rest",
+      "thoughts": [
+        "Rest will bring the rest meter up.",
+        "Dream of finished projects."
       ]
     }
-  ],
-  "applied_until": "2026-12-13T23:00:39+00:00",
-  "live_thought": {
-    "text": "Stone's warm, fire's crackle, crows watching the glow.",
-    "time": "2026-12-13T23:00:39+00:00"
-  }
+  ]
 }
