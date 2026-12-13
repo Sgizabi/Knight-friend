@@ -68,11 +68,16 @@
           "Twigs are too dry, might need a fresh batch."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-13T20:00:32+00:00",
+    "live_thought": {
+      "text": "The metal glints, crows watch, stone stays stubborn.",
+      "time": "2026-12-13T20:00:32+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-13T19:31:45+00:00",
+    "since": "2026-12-13T20:00:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 72.7,
+    "warmth": 85.7,
+    "inspiration": 41.5,
+    "spirit": 83.1
+  },
+  "needs_prev": {
     "rest": 72.6,
     "warmth": 84.0,
     "inspiration": 41.5,
     "spirit": 83.9
   },
-  "needs_prev": {
-    "rest": 77.9,
-    "warmth": 81.5,
-    "inspiration": 53.5,
-    "spirit": 80.7
-  },
-  "needs_at": "2026-12-13T19:31:45+00:00",
+  "needs_at": "2026-12-13T20:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -149,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2228,7 +2233,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T19:31:45+00:00",
+    "updated": "2026-12-13T20:00:32+00:00",
     "seen_until": "2026-12-13T19:25:37+00:00"
   },
   "gifts": [
@@ -2368,15 +2373,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-13T19:00:00+00:00",
-      "end": "2026-12-13T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-13T20:00:00+00:00",
       "end": "2026-12-13T21:00:00+00:00",
       "kinds": [
@@ -2457,50 +2453,18 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-14T03:00:00+00:00",
+      "end": "2026-12-14T04:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "pedlar-202612131848",
-        "kind": "pedlar",
-        "start": "2026-12-13T18:48:00+00:00",
-        "end": "2026-12-13T19:50:00+00:00",
-        "variant": {
-          "size": 0.93,
-          "hue": -0.026,
-          "mark": "",
-          "age": "",
-          "kind": "curios"
-        },
-        "caption": "You watch. Wim goes on with what they came for. Wim tips his hat to the stranger and pets Quill's neck while the pale mule sniffs the dry grass. Wim says: \"Road's quiet today, is it not. A fair wind for the long walk.\" What Wim seems to wan",
-        "caption_at": "2026-12-13T18:33:16+00:00",
-        "person": {
-          "id": "pedlar-curios",
-          "kind": "pedlar",
-          "form": "curios",
-          "name": "Wim Asherby",
-          "who": "a dealer in odd things",
-          "mule": "Quill",
-          "manner": "old and dreamy, with a story about where every single thing came from",
-          "they": "he"
-        },
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-13T18:33:13+00:00"
-        },
-        "where": "keep",
-        "render": "pedlar",
-        "nature": "courteous",
-        "met": true,
-        "times": 0,
-        "wares": [
-          "a packet of flower seeds",
-          "a carved wooden whistle",
-          "an old map of the hills, inked by hand"
-        ]
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2540,5 +2504,5 @@
       }
     }
   },
-  "exported": "2026-12-13T19:31:45+00:00"
+  "exported": "2026-12-13T20:00:33+00:00"
 }

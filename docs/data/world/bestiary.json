@@ -162,7 +162,10 @@
     "pedlar-curios": {
       "regard": 0,
       "name": "Wim Asherby, the pedlar",
-      "note": "Met Wim Asherby at the gate. He sold seeds, a whistle, and a hand‑drawn map. He had no news worth my sword."
+      "note": "Met Wim Asherby at the gate. He sold seeds, a whistle, and a hand‑drawn map. He had no news worth my sword.",
+      "first": "2026-12-13T18:48:00+00:00",
+      "count": 1,
+      "last": "2026-12-13T18:48:00+00:00"
     }
   }
 }

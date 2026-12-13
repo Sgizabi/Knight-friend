@@ -682,7 +682,8 @@
         "approach": "careful",
         "doing": "Wim slows the mule to a stop by the low wall and pats Quill's neck. He leans a wicker basket of goods onto the wall and tips his hat above the stone.",
         "says": "Good afternoon. I hope the heat is not too much for the hammer. I carry seeds and such, if the weary heart wants a trade."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "crawl-202612141529",
@@ -835,7 +836,9 @@
       "who": "a dealer in odd things",
       "mule": "Quill",
       "manner": "old and dreamy, with a story about where every single thing came from",
-      "they": "he"
+      "they": "he",
+      "visits": 1,
+      "last": "2026-12-13T18:48:00+00:00"
     }
   },
   "neighbours": {
