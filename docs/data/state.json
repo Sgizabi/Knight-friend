@@ -2500,8 +2500,8 @@
           "age": "",
           "kind": "curios"
         },
-        "caption": "You talk a little; Wim answers politely, no more. Wim tilts his head with a polite smile, keeping his hands resting lightly on the edge of the cloth. Wim says: \"Only the usual folk tales, sir, and a quiet road. Nothing worth raising a sword",
-        "caption_at": "2026-12-13T18:31:56+00:00",
+        "caption": "You watch. Wim goes on with what they came for. Wim tips his hat to the stranger and pets Quill's neck while the pale mule sniffs the dry grass. Wim says: \"Road's quiet today, is it not. A fair wind for the long walk.\" What Wim seems to wan",
+        "caption_at": "2026-12-13T18:33:16+00:00",
         "person": {
           "id": "pedlar-curios",
           "kind": "pedlar",
@@ -2566,5 +2566,5 @@
       }
     }
   },
-  "exported": "2026-12-13T18:33:14+00:00"
+  "exported": "2026-12-13T18:33:16+00:00"
 }
