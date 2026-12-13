@@ -71,11 +71,16 @@
           "Evening sky looks clear."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-13T00:00:34+00:00",
+    "live_thought": {
+      "text": "The iron glows, stone jokes about sparks.",
+      "time": "2026-12-13T00:00:34+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-12T23:31:37+00:00",
+    "since": "2026-12-13T00:00:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -83,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 61.0,
+    "warmth": 82.8,
+    "inspiration": 58.4,
+    "spirit": 76.3
+  },
+  "needs_prev": {
     "rest": 63.0,
     "warmth": 84.5,
     "inspiration": 58.4,
     "spirit": 76.9
   },
-  "needs_prev": {
-    "rest": 65.8,
-    "warmth": 84.5,
-    "inspiration": 45.5,
-    "spirit": 77.6
-  },
-  "needs_at": "2026-12-12T23:31:37+00:00",
+  "needs_at": "2026-12-13T00:00:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2223,7 +2228,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-12T23:31:37+00:00",
+    "updated": "2026-12-13T00:00:34+00:00",
     "seen_until": "2026-12-12T23:25:33+00:00"
   },
   "gifts": [
@@ -2363,18 +2368,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-12T23:00:00+00:00",
-      "end": "2026-12-13T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-13T00:00:00+00:00",
       "end": "2026-12-13T01:00:00+00:00",
       "kinds": [
@@ -2434,6 +2427,14 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-13T07:00:00+00:00",
+      "end": "2026-12-13T08:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2473,5 +2474,5 @@
       }
     }
   },
-  "exported": "2026-12-12T23:31:37+00:00"
+  "exported": "2026-12-13T00:00:35+00:00"
 }
