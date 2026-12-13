@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-13T23:30:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-13T23:30:34+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "I’m feeling restless after a few hours of tweaking trays. I want to get back to counting stones and noting their sizes."
   },
   "needs": {
-    "rest": 64.9,
-    "warmth": 85.1,
+    "rest": 65.9,
+    "warmth": 85.6,
     "inspiration": 29.5,
-    "spirit": 81.9
+    "spirit": 81.1
   },
   "needs_prev": {
     "rest": 64.9,
@@ -106,7 +106,7 @@
     "inspiration": 29.5,
     "spirit": 81.9
   },
-  "needs_at": "2026-12-13T23:30:31+00:00",
+  "needs_at": "2026-12-13T23:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2533,5 +2533,5 @@
       }
     }
   },
-  "exported": "2026-12-13T23:30:31+00:00"
+  "exported": "2026-12-13T23:30:34+00:00"
 }
