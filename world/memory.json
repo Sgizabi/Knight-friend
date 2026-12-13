@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.028,
-    "craft": 24.028
+    "repair": 24.067,
+    "craft": 24.067
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 100,
-      "strength": 14.135,
+      "strength": 13.57,
       "last": "2026-12-13T13:00:42+00:00"
     }
   ],
@@ -58,7 +58,7 @@
     "A glass bird liked my shard, left a pebble."
   ],
   "last_glance": "2026-12-13T16:30:34+00:00",
-  "visits_seen_until": "2026-12-13T14:55:37+00:00",
+  "visits_seen_until": "2026-12-13T17:25:34+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {
@@ -71,13 +71,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261213",
-  "beings_since": [
-    {
-      "time": "2026-12-13T17:00:36+00:00",
-      "kind": "glassbeak",
-      "text": "Something taps on glass, somewhere. A glitter of light on the wall that isn't the sun. Then you see it: a long-legged bird like a heron but as tall as a man, its long beak of clear glass, bits of shiny things worked into its feathers, eyeing everything that shines. This one is old: an old one, hunched, its neck drawn in, its glass beak cracked and clouded, still as a post for long stretches. You chose to watch (I stay where I am and keep my eyes on the glass.). You watch. It goes on with whatever it came for. The old bird remains a frozen silhouette by the broken shutter, one dark eye fixed on the tumbler while its cracked glass beak points like a needle at the shimmering rim. What it seems to want: his glass most of all. You chose to offer (I place a glass‑shard lamp base near the bird and step back.). It seems to accept what you offer. The old bird lowers its cracked beak to sniff the "
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-13T17:02:01+00:00",
   "games": {
     "tictactoe": {

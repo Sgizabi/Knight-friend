@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-13T15:01:44+00:00",
-  "mood": "restless",
+  "start": "2026-12-13T17:31:42+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "add more twigs to the pile",
+      "emote": "question",
+      "note": "add more kindling",
       "thoughts": [
-        "Need thicker kindling soon"
+        "Need thicker sticks for a steadier flame"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "fetch dry sticks",
+      "emote": "dots",
+      "note": "check wood stock",
       "thoughts": [
-        "Those twigs are too skinny"
+        "Logs look dry enough today"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "exclaim",
+      "emote": "music",
       "note": "sharpen tools",
       "thoughts": [
-        "Sharp tools make quick work"
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "inspect roof board",
-      "thoughts": [
-        "Check that loose board again"
+        "Stone is still stubborn"
       ]
     }
-  ],
-  "applied_until": "2026-12-13T17:00:36+00:00",
-  "live_thought": {
-    "text": "A glass bird liked my shard, left a pebble.",
-    "time": "2026-12-13T17:02:01+00:00"
-  }
+  ]
 }

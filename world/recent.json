@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-05T21:01:32+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I sorted the fresh glass shards I found and slipped them into a small box. The fire crackled while I worked, and a pigeon hopped onto the sill, watching the box. I noted the shards feel sharper than the ones I already have.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T23:01:32+00:00",
     "activity": "quiet-sketch",
     "label": "Quiet Sketch",
@@ -501,6 +492,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I placed the new Kindling Holder on the floor. It sits level enough, but a stray twig rolls off each time I nudge the fire. A hawk circled above, eyeing the plain.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T17:31:42+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I set the new Kindling Tray on the floor. It holds the kindling better than the old bowl, but a stray twig still slips off when I nudge the fire. The glass bird stayed by the window, eyeing the tray as if judging my storage skills.",
     "creations": []
   }
 ]
