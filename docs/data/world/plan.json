@@ -32,5 +32,10 @@
         "Stone is still stubborn"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-13T17:57:08+00:00",
+  "live_thought": {
+    "text": "The wood smells damp, but the stone stays solid.",
+    "time": "2026-12-13T17:57:08+00:00"
+  }
 }
