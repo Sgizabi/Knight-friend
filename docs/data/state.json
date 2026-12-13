@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-13T02:36:44+00:00",
+    "since": "2026-12-13T02:39:48+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "increase fire fuel for warmth",
-    "thought": "I’m still low on kindling and the fire is sputtering. I’ll make another bundle before the night gets colder."
+    "note": "assemble more kindling bundles for a steadier fire",
+    "thought": "I am still low on kindling and the fire is complaining."
   },
   "needs": {
-    "rest": 47.2,
-    "warmth": 89.9,
-    "inspiration": 46.4,
-    "spirit": 82.9
+    "rest": 41.2,
+    "warmth": 91.0,
+    "inspiration": 34.4,
+    "spirit": 86.3
   },
   "needs_prev": {
     "rest": 60.8,
@@ -106,7 +106,7 @@
     "inspiration": 70.4,
     "spirit": 73.9
   },
-  "needs_at": "2026-12-13T02:36:44+00:00",
+  "needs_at": "2026-12-13T02:39:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,140 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Lamp Base",
-        "about": "A small sturdy base for a lamp made from scrap wood and collected glass shards.",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.15,
-              0.15,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.12,
-              0.25
-            ],
-            "pos": [
-              0.0,
-              0.45,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.2,
-              0.05,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.6,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.68,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c4ff"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.07
-            ],
-            "pos": [
-              0.08,
-              0.68,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c4ff"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.07
-            ],
-            "pos": [
-              -0.08,
-              0.68,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c4ff"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.73,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          }
-        ],
-        "made": "2026-12-10T21:30:32+00:00"
-      },
       {
         "name": "Glass Shard Lamp Base",
         "about": "A small lamp base made from glass shards and scrap metal, sits on a table.",
@@ -2176,6 +2042,128 @@
           }
         ],
         "made": "2026-12-13T02:33:43+00:00"
+      },
+      {
+        "name": "Kindling Bundle",
+        "about": "A compact pile of small sticks bound together",
+        "placement": "shelf",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              -0.075,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.12
+            ],
+            "pos": [
+              0.02,
+              -0.06,
+              0.01
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              -0.015,
+              -0.05,
+              -0.015
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              -0.15
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.018,
+              0.018,
+              0.09
+            ],
+            "pos": [
+              0.01,
+              -0.04,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.1
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.022,
+              0.022,
+              0.11
+            ],
+            "pos": [
+              -0.02,
+              -0.07,
+              0.015
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              -0.05
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              -0.075,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#654321"
+          }
+        ],
+        "made": "2026-12-13T02:36:47+00:00"
       }
     ],
     "buildings": [
@@ -2514,5 +2502,5 @@
       }
     }
   },
-  "exported": "2026-12-13T02:36:44+00:00"
+  "exported": "2026-12-13T02:39:48+00:00"
 }
