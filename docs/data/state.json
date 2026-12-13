@@ -78,11 +78,16 @@
           "Check that loose board again"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-13T15:30:36+00:00",
+    "live_thought": {
+      "text": "The wood's damp, I can feel the chill in my bones.",
+      "time": "2026-12-13T15:30:36+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-13T15:01:44+00:00",
+    "since": "2026-12-13T15:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 86.7,
+    "warmth": 74.6,
+    "inspiration": 58.3,
+    "spirit": 76.1
+  },
+  "needs_prev": {
     "rest": 87.0,
     "warmth": 71.5,
     "inspiration": 58.3,
     "spirit": 76.7
   },
-  "needs_prev": {
-    "rest": 92.7,
-    "warmth": 67.2,
-    "inspiration": 70.3,
-    "spirit": 71.4
-  },
-  "needs_at": "2026-12-13T15:01:44+00:00",
+  "needs_at": "2026-12-13T15:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2252,7 +2257,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T15:01:44+00:00",
+    "updated": "2026-12-13T15:30:36+00:00",
     "seen_until": "2026-12-13T14:55:37+00:00"
   },
   "gifts": [
@@ -2482,7 +2487,28 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "glassbeak-202612131714",
+        "kind": "glassbeak",
+        "start": "2026-12-13T17:14:00+00:00",
+        "end": "2026-12-13T18:05:00+00:00",
+        "variant": {
+          "size": 1.03,
+          "hue": -0.012,
+          "mark": "",
+          "age": "old"
+        },
+        "render": "glassbeak",
+        "nature": "nuisance",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": false,
+        "sign": "something taps on glass, somewhere"
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2522,5 +2548,5 @@
       }
     }
   },
-  "exported": "2026-12-13T15:01:44+00:00"
+  "exported": "2026-12-13T15:30:36+00:00"
 }

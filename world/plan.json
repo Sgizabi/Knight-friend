@@ -42,5 +42,10 @@
         "Check that loose board again"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-13T15:30:36+00:00",
+  "live_thought": {
+    "text": "The wood's damp, I can feel the chill in my bones.",
+    "time": "2026-12-13T15:30:36+00:00"
+  }
 }
