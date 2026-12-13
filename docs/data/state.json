@@ -79,34 +79,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-13T16:30:34+00:00",
+    "applied_until": "2026-12-13T17:00:36+00:00",
     "live_thought": {
       "text": "The fire flickers, stone jokes, I stare at its dance.",
       "time": "2026-12-13T16:30:34+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-13T16:30:34+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-13T17:00:38+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am and keep my eyes on the glass.",
+    "thought": "Something's tapping, looks like a prank from the stone"
   },
   "needs": {
+    "rest": 84.7,
+    "warmth": 74.9,
+    "inspiration": 58.3,
+    "spirit": 74.3
+  },
+  "needs_prev": {
     "rest": 84.2,
     "warmth": 74.1,
     "inspiration": 58.3,
     "spirit": 74.9
   },
-  "needs_prev": {
-    "rest": 85.0,
-    "warmth": 75.4,
-    "inspiration": 58.3,
-    "spirit": 75.5
-  },
-  "needs_at": "2026-12-13T16:30:34+00:00",
+  "needs_at": "2026-12-13T17:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2403,18 +2403,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-13T16:00:00+00:00",
-      "end": "2026-12-13T17:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-13T17:00:00+00:00",
       "end": "2026-12-13T18:00:00+00:00",
       "kinds": [
@@ -2490,6 +2478,20 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-14T00:00:00+00:00",
+      "end": "2026-12-14T01:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "owl",
+        "fox",
+        "cat",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2505,6 +2507,11 @@
           "mark": "",
           "age": "old"
         },
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-13T17:00:38+00:00"
+        },
+        "where": "keep",
         "render": "glassbeak",
         "nature": "nuisance",
         "times": 0,
@@ -2513,6 +2520,37 @@
         "help_open": true,
         "help_sends": false,
         "sign": "something taps on glass, somewhere"
+      },
+      {
+        "id": "pedlar-202612131848",
+        "kind": "pedlar",
+        "start": "2026-12-13T18:48:00+00:00",
+        "end": "2026-12-13T19:50:00+00:00",
+        "variant": {
+          "size": 0.93,
+          "hue": -0.026,
+          "mark": "",
+          "age": "",
+          "kind": "curios"
+        },
+        "person": {
+          "id": "pedlar-curios",
+          "kind": "pedlar",
+          "form": "curios",
+          "name": "Wim Asherby",
+          "who": "a dealer in odd things",
+          "mule": "Quill",
+          "manner": "old and dreamy, with a story about where every single thing came from",
+          "they": "he"
+        },
+        "render": "pedlar",
+        "nature": "courteous",
+        "times": 0,
+        "wares": [
+          "a packet of flower seeds",
+          "a carved wooden whistle",
+          "an old map of the hills, inked by hand"
+        ]
       }
     ],
     "seeing": 2,
@@ -2554,5 +2592,5 @@
       }
     }
   },
-  "exported": "2026-12-13T16:30:35+00:00"
+  "exported": "2026-12-13T17:00:38+00:00"
 }
