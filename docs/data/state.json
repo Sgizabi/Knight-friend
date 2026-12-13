@@ -2500,8 +2500,8 @@
           "age": "",
           "kind": "curios"
         },
-        "caption": "You do what you can before they reach the keep. Wim Asherby stands quiet on the grass by the roadside, his pale mule Quill lowering its head to sniff the dry earth nearby. He waits patiently, his eyes fixed on the keep's gate as the knight ",
-        "caption_at": "2026-12-13T18:30:37+00:00",
+        "caption": "You talk a little; Wim answers politely, no more. Wim tilts his head with a polite smile, keeping his hands resting lightly on the edge of the cloth. Wim says: \"Only the usual folk tales, sir, and a quiet road. Nothing worth raising a sword",
+        "caption_at": "2026-12-13T18:31:56+00:00",
         "person": {
           "id": "pedlar-curios",
           "kind": "pedlar",
@@ -2566,5 +2566,5 @@
       }
     }
   },
-  "exported": "2026-12-13T18:31:54+00:00"
+  "exported": "2026-12-13T18:31:57+00:00"
 }
