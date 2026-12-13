@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-13T11:00:36+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-13T12:00:33+00:00",
+    "applied_until": "2026-12-13T12:30:32+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "Stone cold, but the fire's whisper keeps me awake.",
-      "time": "2026-12-13T12:00:33+00:00"
+      "text": "Stone's cold, but the fire's whisper keeps me awake.",
+      "time": "2026-12-13T12:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-13T12:00:33+00:00",
+    "since": "2026-12-13T12:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 71.0,
+    "inspiration": 56.1,
+    "spirit": 73.5
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 72.5,
     "inspiration": 53.9,
     "spirit": 74.1
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 75.5,
-    "inspiration": 49.6,
-    "spirit": 75.3
-  },
-  "needs_at": "2026-12-13T12:00:33+00:00",
+  "needs_at": "2026-12-13T12:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2222,7 +2222,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T12:00:33+00:00",
+    "updated": "2026-12-13T12:30:32+00:00",
     "seen_until": "2026-12-13T02:25:34+00:00"
   },
   "gifts": [
@@ -2292,6 +2292,12 @@
         "end": "2026-12-14T18:30:20+00:00",
         "kind": "cloudy",
         "intensity": 0.45
+      },
+      {
+        "start": "2026-12-14T18:30:20+00:00",
+        "end": "2026-12-14T22:03:13+00:00",
+        "kind": "wind",
+        "intensity": 0.74
       }
     ],
     "effects": {
@@ -2495,5 +2501,5 @@
       }
     }
   },
-  "exported": "2026-12-13T12:00:33+00:00"
+  "exported": "2026-12-13T12:30:32+00:00"
 }
