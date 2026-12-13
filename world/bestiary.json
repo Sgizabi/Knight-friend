@@ -1,5 +1,5 @@
 {
-  "points": 62,
+  "points": 70,
   "step": 2,
   "kinds": {
     "fog": {
@@ -119,7 +119,10 @@
         "I place a glass‑shard lamp base near the bird and step back."
       ],
       "name": "Glass‑beaked Bird",
-      "note": "It sniffed the lamp base then dropped a bright pebble as payment. It seems to collect glass."
+      "note": "It sniffed the lamp base then dropped a bright pebble as payment. It seems to collect glass.",
+      "first": "2026-12-13T17:14:00+00:00",
+      "count": 1,
+      "last": "2026-12-13T17:14:00+00:00"
     }
   },
   "people": {

@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-13T17:57:09+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-13T18:30:34+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "exclaim",
+  "note": "I put the tools away, bank the fire, and check the door.",
+  "thought": "Better lock up the forge before strangers wander in"
 }

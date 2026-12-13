@@ -629,7 +629,8 @@
         "approach": "careful",
         "doing": "It folds its wings tight against its ribs and steps onto the stone lintel. It tilts its head, keeping its clouded beak perfectly still while its eyes track the knight's breathing.",
         "says": ""
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "pedlar-202612131848",
@@ -660,7 +661,14 @@
         "a packet of flower seeds",
         "a carved wooden whistle",
         "an old map of the hills, inked by hand"
-      ]
+      ],
+      "queued": true,
+      "queued_at": "2026-12-13T18:30:23+00:00",
+      "chose": {
+        "choice": "prepare",
+        "at": "2026-12-13T18:30:34+00:00"
+      },
+      "where": "keep"
     },
     {
       "id": "crawl-202612141529",
