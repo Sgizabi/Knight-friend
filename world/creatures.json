@@ -670,7 +670,19 @@
       },
       "where": "keep",
       "caption": "You watch. Wim goes on with what they came for. Wim tips his hat to the stranger and pets Quill's neck while the pale mule sniffs the dry grass. Wim says: \"Road's quiet today, is it not. A fair wind for the long walk.\" What Wim seems to wan",
-      "caption_at": "2026-12-13T18:33:16+00:00"
+      "caption_at": "2026-12-13T18:33:16+00:00",
+      "met": {
+        "outcome": "neutral",
+        "steps": 3,
+        "time": "2026-12-13T18:33:18+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "Rounding the villages along the old road to see if the forge-fire draws curious ears.",
+        "approach": "careful",
+        "doing": "Wim slows the mule to a stop by the low wall and pats Quill's neck. He leans a wicker basket of goods onto the wall and tips his hat above the stone.",
+        "says": "Good afternoon. I hope the heat is not too much for the hammer. I carry seeds and such, if the weary heart wants a trade."
+      }
     },
     {
       "id": "crawl-202612141529",

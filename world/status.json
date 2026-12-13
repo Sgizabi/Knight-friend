@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-13T18:33:13+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay near the doorway, watching Wim and his mule without moving further.",
-  "thought": "He looks harmless, but I’ll keep an eye on him"
+  "awake": false,
+  "since": "2026-12-13T18:33:18+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

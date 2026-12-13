@@ -45,7 +45,6 @@
   "last_long": "2026-12-13T02:30:32+00:00",
   "recent_thoughts": [
     "Stone's warm, fire's lazy, I could stare a bit.",
-    "Stone's warm, fire's lazy, I could stare a bit.",
     "Stone cold, but the fire's whisper keeps me awake.",
     "Stone's cold, but the fire's whisper keeps me awake.",
     "Stone jokes about my tools, I grin.",
@@ -55,7 +54,8 @@
     "The hammer sings against the stone, steady as the crows above.",
     "The fire flickers, stone jokes, I stare at its dance.",
     "A glass bird liked my shard, left a pebble.",
-    "The wood smells damp, but the stone stays solid."
+    "The wood smells damp, but the stone stays solid.",
+    "Just another traveler, nothing urgent."
   ],
   "last_glance": "2026-12-13T17:57:08+00:00",
   "visits_seen_until": "2026-12-13T17:25:34+00:00",
@@ -71,8 +71,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261213",
-  "beings_since": [],
-  "last_encounter": "2026-12-13T17:02:01+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-13T18:30:33+00:00",
+      "kind": "pedlar",
+      "text": "A mule's bell, coming along the old road. You see a pedlar who has stopped on the road outside your south wall with a laden mule, and spread a cloth on the grass with things laid out on it. It is a thin old man with a long white beard and a patched blue coat, with a pale mule carrying a painted box whose little drawers are each full of something odd. They give their name as Wim Asherby. Laid out on their cloth: a packet of flower seeds, a carved wooden whistle and an old map of the hills, inked by hand. You chose to prepare (I put the tools away, bank the fire, and check the door.). You do what you can before they reach the keep. Wim Asherby stands quiet on the grass by the roadside, his pale mule Quill lowering its head to sniff the dry earth nearby. He waits patiently, his eyes fixed on the keep's gate as the knight moves inside. Wim says: \"Good afternoon, sir. I am but a trader passin"
+    }
+  ],
+  "last_encounter": "2026-12-13T18:33:18+00:00",
   "games": {
     "tictactoe": {
       "played": 6,
