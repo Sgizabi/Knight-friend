@@ -1,25 +1,15 @@
 {
-  "start": "2026-12-13T13:01:44+00:00",
-  "mood": "curious",
+  "start": "2026-12-13T15:01:44+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Stone sizes are oddly consistent today"
-      ]
-    },
-    {
-      "place": "workbench",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "spark",
+      "note": "add more twigs to the pile",
       "thoughts": [
-        "Need to sharpen the chisel"
+        "Need thicker kindling soon"
       ]
     },
     {
@@ -27,25 +17,30 @@
       "action": "stand",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "fetch dry sticks",
       "thoughts": [
-        "Kindling still looks flimsy"
+        "Those twigs are too skinny"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "",
+      "emote": "exclaim",
+      "note": "sharpen tools",
       "thoughts": [
-        "Check bellows before heating"
+        "Sharp tools make quick work"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "inspect roof board",
+      "thoughts": [
+        "Check that loose board again"
       ]
     }
-  ],
-  "applied_until": "2026-12-13T14:30:30+00:00",
-  "live_thought": {
-    "text": "Stone cracks, fire keeps me warm.",
-    "time": "2026-12-13T14:30:30+00:00"
-  }
+  ]
 }

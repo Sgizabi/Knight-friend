@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-05T19:01:35+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I finished the inventory check. Two more slabs slipped into the corner pile. The fire popped a bit, reminding me to clear ash. A sparrow perched on the workbench and pecked at a stray seed. I noted the extra weight might affect the east wall later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T21:01:32+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +493,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I walked the courtyard and counted the stones in the outer wall. Most are the same size, a few are oddly shaped. A mouse scurried past the base of the wall and stopped to sniff the fresh kindling bundle I left. The bundle is still too thin for a strong fire. I noted a loose roof board that might need another screw later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T15:01:44+00:00",
+    "activity": "craft",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I placed the new Kindling Holder on the floor. It sits level enough, but a stray twig rolls off each time I nudge the fire. A hawk circled above, eyeing the plain.",
     "creations": []
   }
 ]
