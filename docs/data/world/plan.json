@@ -32,5 +32,10 @@
         "Which inventory list is most overdue?"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-13T03:30:34+00:00",
+  "live_thought": {
+    "text": "Stone whispers, I read while the fire keeps its secrets.",
+    "time": "2026-12-13T03:30:34+00:00"
+  }
 }
