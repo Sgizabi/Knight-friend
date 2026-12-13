@@ -112,6 +112,14 @@
       "first": "2026-12-10T04:36:00+00:00",
       "count": 1,
       "last": "2026-12-10T04:36:00+00:00"
+    },
+    "glassbeak": {
+      "regard": 1,
+      "worked": [
+        "I place a glass‑shard lamp base near the bird and step back."
+      ],
+      "name": "Glass‑beaked Bird",
+      "note": "It sniffed the lamp base then dropped a bright pebble as payment. It seems to collect glass."
     }
   },
   "people": {

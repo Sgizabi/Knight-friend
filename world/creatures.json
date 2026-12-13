@@ -617,7 +617,19 @@
       },
       "where": "keep",
       "caption": "It seems to accept what you offer. The old bird lowers its cracked beak to sniff the lamp base, then hops back with a sharp click. As it hops away, a single bright pebble drops from its talons onto the stone, marking the place it stands for",
-      "caption_at": "2026-12-13T17:01:59+00:00"
+      "caption_at": "2026-12-13T17:01:59+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-13T17:02:01+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The glint of his unpolished tumbler through the window drew it across the moor.",
+        "approach": "careful",
+        "doing": "It folds its wings tight against its ribs and steps onto the stone lintel. It tilts its head, keeping its clouded beak perfectly still while its eyes track the knight's breathing.",
+        "says": ""
+      }
     },
     {
       "id": "pedlar-202612131848",

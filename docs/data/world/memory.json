@@ -44,7 +44,6 @@
   ],
   "last_long": "2026-12-13T02:30:32+00:00",
   "recent_thoughts": [
-    "The forge hums, stone jokes about sparks, I keep at it.",
     "Stone whispers, I read while the fire keeps its secrets.",
     "Stone's warm, fire's lazy, I could stare a bit.",
     "Stone's warm, fire's lazy, I could stare a bit.",
@@ -55,7 +54,8 @@
     "Stone cracks, fire keeps me warm.",
     "The wood's damp, I can feel the chill in my bones.",
     "The hammer sings against the stone, steady as the crows above.",
-    "The fire flickers, stone jokes, I stare at its dance."
+    "The fire flickers, stone jokes, I stare at its dance.",
+    "A glass bird liked my shard, left a pebble."
   ],
   "last_glance": "2026-12-13T16:30:34+00:00",
   "visits_seen_until": "2026-12-13T14:55:37+00:00",
@@ -71,8 +71,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261213",
-  "beings_since": [],
-  "last_encounter": "2026-12-12T19:00:42+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-13T17:00:36+00:00",
+      "kind": "glassbeak",
+      "text": "Something taps on glass, somewhere. A glitter of light on the wall that isn't the sun. Then you see it: a long-legged bird like a heron but as tall as a man, its long beak of clear glass, bits of shiny things worked into its feathers, eyeing everything that shines. This one is old: an old one, hunched, its neck drawn in, its glass beak cracked and clouded, still as a post for long stretches. You chose to watch (I stay where I am and keep my eyes on the glass.). You watch. It goes on with whatever it came for. The old bird remains a frozen silhouette by the broken shutter, one dark eye fixed on the tumbler while its cracked glass beak points like a needle at the shimmering rim. What it seems to want: his glass most of all. You chose to offer (I place a glass‑shard lamp base near the bird and step back.). It seems to accept what you offer. The old bird lowers its cracked beak to sniff the "
+    }
+  ],
+  "last_encounter": "2026-12-13T17:02:01+00:00",
   "games": {
     "tictactoe": {
       "played": 6,
