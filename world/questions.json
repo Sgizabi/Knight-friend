@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261211",
-      "items": [
-        {
-          "id": "t20261211-0",
-          "text": "Did that stray cat finally help with the lamp?"
-        },
-        {
-          "id": "t20261211-1",
-          "text": "Why does the fire always want more wood?"
-        },
-        {
-          "id": "t20261211-2",
-          "text": "Is the half‑height stone still wobbling?"
-        },
-        {
-          "id": "t20261211-3",
-          "text": "How's the new bathhouse verification going?"
-        },
-        {
-          "id": "t20261211-4",
-          "text": "Did the fox ever return after that night?"
-        },
-        {
-          "id": "t20261211-5",
-          "text": "Do you ever miss the sound of the broken window?"
-        }
-      ]
-    },
-    {
       "date": "20261212",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261212-5",
           "text": "Is the bathhouse warm enough for a night‑watch?"
+        }
+      ]
+    },
+    {
+      "date": "20261213",
+      "items": [
+        {
+          "id": "t20261213-0",
+          "text": "How’s the lantern stand’s glow holding up?"
+        },
+        {
+          "id": "t20261213-1",
+          "text": "Did the sparrow like the seed you dropped?"
+        },
+        {
+          "id": "t20261213-2",
+          "text": "Any plans for that odd-shaped stone in the wall?"
+        },
+        {
+          "id": "t20261213-3",
+          "text": "Did the crow stare you down while you fixed the roof?"
+        },
+        {
+          "id": "t20261213-4",
+          "text": "What’s your favorite thing about the new bathhouse?"
+        },
+        {
+          "id": "t20261213-5",
+          "text": "Do you ever hear the owl’s hoot while you work?"
         }
       ]
     }

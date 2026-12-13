@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-05T17:01:35+00:00",
-    "activity": "craft",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I took the beam I just salvaged and set it on the workbench to measure. The fog made the wood look like a ghost, but the grain was clear. I realized I mis‑read the length by a centimeter, so I’ll have to trim it. A crow landed on the sill, stared, then flew off as if judging my math.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T19:01:35+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I stacked the fresh kindling bundles on the floor and the shelf, then nudged the fire to catch. The flames hissed, then steadied, but the heat still feels a bit shy. An owl hooted from the dead tree outside; I wondered if it’s hunting the hares. I checked the forge tools, tightened a bolt that had loosened during the day. The glass‑shard lamp base still sits on the workbench, untouched since yesterday. I counted the logs in the woodshed and found a couple missing – must have been the fox. I laughed at the fire’s grumble when I paused; it’s a demanding coworker.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T13:01:44+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I walked the courtyard and counted the stones in the outer wall. Most are the same size, a few are oddly shaped. A mouse scurried past the base of the wall and stopped to sniff the fresh kindling bundle I left. The bundle is still too thin for a strong fire. I noted a loose roof board that might need another screw later.",
     "creations": []
   }
 ]
