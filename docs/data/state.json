@@ -2500,6 +2500,8 @@
           "age": "",
           "kind": "curios"
         },
+        "caption": "You do what you can before they reach the keep. Wim Asherby stands quiet on the grass by the roadside, his pale mule Quill lowering its head to sniff the dry earth nearby. He waits patiently, his eyes fixed on the keep's gate as the knight ",
+        "caption_at": "2026-12-13T18:30:37+00:00",
         "person": {
           "id": "pedlar-curios",
           "kind": "pedlar",
@@ -2564,5 +2566,5 @@
       }
     }
   },
-  "exported": "2026-12-13T18:30:34+00:00"
+  "exported": "2026-12-13T18:30:37+00:00"
 }
