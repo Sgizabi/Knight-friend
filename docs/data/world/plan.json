@@ -1,44 +1,46 @@
 {
-  "start": "2026-12-12T23:31:37+00:00",
-  "mood": "curious",
+  "start": "2026-12-13T01:31:36+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "woodshed",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "dots",
-      "note": "Gather more kindling",
+      "note": "",
       "thoughts": [
-        "Twigs are scarce today.",
-        "Hope the rabbit doesn’t steal more."
+        "The fire burns slower than I like"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "Sharpen tools",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Sharp tools make quick work.",
-        "Stone still feels stubborn."
+        "Need more iron for the next repair"
       ]
     },
     {
-      "place": "fire",
+      "place": "woodshed",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Warm up",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Fire is a demanding coworker.",
-        "Evening sky looks clear."
+        "Twigs are dry enough, but not plentiful"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Hope the roof holds through the night"
       ]
     }
-  ],
-  "applied_until": "2026-12-13T01:00:32+00:00",
-  "live_thought": {
-    "text": "Stone warm, fire crackles, I watch.",
-    "time": "2026-12-13T01:00:32+00:00"
-  }
+  ]
 }

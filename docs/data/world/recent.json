@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-05T13:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I updated the stone inventory while the fire crackled. The count changed by two; one slab fell off a wall and I set it aside. A crow perched on the broken stair and stared at me, then hopped away. I wondered if the new list will help me spot future gaps faster.",
-    "creations": []
-  },
-  {
     "time": "2026-12-05T15:01:34+00:00",
     "activity": "craft",
     "mood": "curious",
@@ -501,6 +492,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I moved a few dry twigs from the woodshed to the fire. A rabbit sniffed the edge of the pile and hopped away. The kindling is still thin, so I’ll have to fetch more soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T01:31:36+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I went back to the broken stair and counted each tread again. One plank was wobbling, so I slipped a thin splinter under it. The fire popped, as if annoyed by my pause. A crow landed on the wall and stared at me while I worked. I noted the kindling pile still needs more sticks.",
     "creations": []
   }
 ]
