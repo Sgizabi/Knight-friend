@@ -30,65 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 204,
-    "last_wake": "2026-12-13T19:31:45+00:00",
+    "wakeups": 205,
+    "last_wake": "2026-12-13T21:31:38+00:00",
     "nights_slept_through": 95
   },
   "plan": {
-    "start": "2026-12-13T19:31:45+00:00",
+    "start": "2026-12-13T21:31:38+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Bolt loose again, tighten it."
+        ]
+      },
+      {
+        "place": "woodshed",
         "action": "stand",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Stone still needs a tighter screw."
+          "Logs look dry enough."
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Need more metal for a better holder."
+          "Update inventory for new tray."
         ]
       },
       {
-        "place": "woodshed",
+        "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Twigs are too dry, might need a fresh batch."
+          "Warmth feels steady now."
         ]
       }
-    ],
-    "applied_until": "2026-12-13T21:00:41+00:00",
-    "live_thought": {
-      "text": "Stone cracks, fire hums, I just watch.",
-      "time": "2026-12-13T21:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-13T21:30:32+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-13T21:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "improve the tray so it catches stray twigs, keeping the fire steadier",
-    "thought": "The fire seems a bit shy today, the kindling tray still lets twigs slip. I think I’ll tighten the tray and maybe add a small lip."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 72.7,
-    "warmth": 83.4,
-    "inspiration": 41.5,
-    "spirit": 80.6
+    "rest": 66.7,
+    "warmth": 85.1,
+    "inspiration": 29.5,
+    "spirit": 84.5
   },
   "needs_prev": {
     "rest": 71.9,
@@ -96,7 +101,7 @@
     "inspiration": 41.5,
     "spirit": 81.4
   },
-  "needs_at": "2026-12-13T21:30:32+00:00",
+  "needs_at": "2026-12-13T21:31:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -194,106 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass-Shard Lamp Base",
-        "about": "A compact base that holds a glass shard lamp, made from scrap wood and metal.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.07,
-              0.07,
-              0.25
-            ],
-            "pos": [
-              0.0,
-              0.125,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.05,
-              0.05,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.14,
-              0.02,
-              0.14
-            ],
-            "pos": [
-              0.0,
-              0.38,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b4513"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.04,
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.425,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.46,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-11T19:00:39+00:00"
-      },
       {
         "name": "Steady Glass Lamp Base",
         "about": "A low base to hold a glass shard lamp, using off‑cut wood and metal scraps",
@@ -2130,6 +2035,128 @@
           }
         ],
         "made": "2026-12-13T19:30:42+00:00"
+      },
+      {
+        "name": "Kindling Tray with Lip",
+        "about": "A shallow tray to hold kindling, with a raised metal lip to keep pieces from rolling out",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              -0.15,
+              0.04,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              0.15,
+              0.04,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              -0.15,
+              0.04,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              0.15,
+              0.04,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.205,
+              0.205,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.03,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#b0c4de"
+          }
+        ],
+        "made": "2026-12-13T21:30:35+00:00"
       }
     ],
     "buildings": [
@@ -2233,8 +2260,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-13T21:00:41+00:00",
-    "seen_until": "2026-12-13T19:25:37+00:00"
+    "updated": "2026-12-13T21:31:38+00:00",
+    "seen_until": "2026-12-13T21:25:31+00:00"
   },
   "gifts": [
     "oak"
@@ -2506,5 +2533,5 @@
       }
     }
   },
-  "exported": "2026-12-13T21:30:32+00:00"
+  "exported": "2026-12-13T21:31:38+00:00"
 }

@@ -13888,6 +13888,128 @@
         }
       ],
       "made": "2026-12-13T19:30:42+00:00"
+    },
+    {
+      "name": "Kindling Tray with Lip",
+      "about": "A shallow tray to hold kindling, with a raised metal lip to keep pieces from rolling out",
+      "placement": "floor",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.4,
+            0.02,
+            0.3
+          ],
+          "pos": [
+            0.0,
+            0.01,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.03,
+            0.03,
+            0.08
+          ],
+          "pos": [
+            -0.15,
+            0.04,
+            0.12
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.03,
+            0.03,
+            0.08
+          ],
+          "pos": [
+            0.15,
+            0.04,
+            0.12
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.03,
+            0.03,
+            0.08
+          ],
+          "pos": [
+            -0.15,
+            0.04,
+            -0.12
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.03,
+            0.03,
+            0.08
+          ],
+          "pos": [
+            0.15,
+            0.04,
+            -0.12
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.205,
+            0.205,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.03,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#b0c4de"
+        }
+      ],
+      "made": "2026-12-13T21:30:35+00:00"
     }
   ],
   "buildings": [
