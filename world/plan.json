@@ -1,41 +1,36 @@
 {
-  "start": "2026-12-13T17:31:42+00:00",
+  "start": "2026-12-13T19:31:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
-      "action": "work",
+      "action": "stand",
       "minutes": 20,
       "emote": "question",
-      "note": "add more kindling",
+      "note": "",
       "thoughts": [
-        "Need thicker sticks for a steadier flame"
+        "Stone still needs a tighter screw."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Need more metal for a better holder."
       ]
     },
     {
       "place": "woodshed",
-      "action": "stand",
+      "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "check wood stock",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Logs look dry enough today"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "music",
-      "note": "sharpen tools",
-      "thoughts": [
-        "Stone is still stubborn"
+        "Twigs are too dry, might need a fresh batch."
       ]
     }
-  ],
-  "applied_until": "2026-12-13T19:00:33+00:00",
-  "live_thought": {
-    "text": "The flames dance, stone jokes, I just watch.",
-    "time": "2026-12-13T19:00:33+00:00"
-  }
+  ]
 }

@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-05T23:01:32+00:00",
-    "activity": "quiet-sketch",
-    "label": "Quiet Sketch",
-    "mood": "amused",
-    "emote": "spark",
-    "text": "I traced a few new stone angles on the sketchpad. The fog pressed against the glass, making the lines look blurry. A stray cat slipped onto the sill and stared at my hand. I laughed at how the cat seemed more interested in my drawing than the fire.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T01:01:36+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +491,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I set the new Kindling Tray on the floor. It holds the kindling better than the old bowl, but a stray twig still slips off when I nudge the fire. The glass bird stayed by the window, eyeing the tray as if judging my storage skills.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-13T19:31:45+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I forged a shallow metal tray and put it on the table. It catches the twigs that slip off the pile. The glass bird watched, unimpressed.",
     "creations": []
   }
 ]
