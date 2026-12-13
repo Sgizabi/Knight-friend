@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-13T02:33:40+00:00",
+  "since": "2026-12-13T02:36:44+00:00",
   "place": "workbench",
   "action": "work",
   "emote": "dots",
-  "note": "craft a new compact stack of wood scraps for the fire",
-  "thought": "The fire is fine but the kindling pile is still thin. I should make another bundle before it burns down."
+  "note": "increase fire fuel for warmth",
+  "thought": "I’m still low on kindling and the fire is sputtering. I’ll make another bundle before the night gets colder."
 }

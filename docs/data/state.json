@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-13T02:33:40+00:00",
+    "since": "2026-12-13T02:36:44+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "craft a new compact stack of wood scraps for the fire",
-    "thought": "The fire is fine but the kindling pile is still thin. I should make another bundle before it burns down."
+    "note": "increase fire fuel for warmth",
+    "thought": "I’m still low on kindling and the fire is sputtering. I’ll make another bundle before the night gets colder."
   },
   "needs": {
-    "rest": 53.2,
-    "warmth": 88.7,
-    "inspiration": 58.4,
-    "spirit": 78.6
+    "rest": 47.2,
+    "warmth": 89.9,
+    "inspiration": 46.4,
+    "spirit": 82.9
   },
   "needs_prev": {
     "rest": 60.8,
@@ -106,7 +106,7 @@
     "inspiration": 70.4,
     "spirit": 73.9
   },
-  "needs_at": "2026-12-13T02:33:40+00:00",
+  "needs_at": "2026-12-13T02:36:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,106 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Simple Lamp Stand",
-        "about": "A small wooden lamp stand made from offcut pieces.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.7
-            ],
-            "pos": [
-              0.0,
-              0.35,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.02,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.71,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.04,
-              0.04,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.75,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#C0A080"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.06,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.86,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#C0A080"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.94,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#F5DEB3"
-          }
-        ],
-        "made": "2026-12-10T19:30:32+00:00"
-      },
       {
         "name": "Glass Shard Lamp Base",
         "about": "A small sturdy base for a lamp made from scrap wood and collected glass shards.",
@@ -2173,6 +2073,109 @@
           }
         ],
         "made": "2026-12-13T02:30:39+00:00"
+      },
+      {
+        "name": "Kindling Bundle",
+        "about": "A compact pile of wood scraps for quick fire starts.",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.04,
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.03,
+              0.02
+            ],
+            "pos": [
+              0.03,
+              0.04,
+              -0.01
+            ],
+            "rot": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.09,
+              0.05,
+              0.025
+            ],
+            "pos": [
+              -0.04,
+              0.07,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              -0.15,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.07,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.02,
+              0.1,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.03,
+              0.02
+            ],
+            "pos": [
+              -0.03,
+              0.13,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              -0.05,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-12-13T02:33:43+00:00"
       }
     ],
     "buildings": [
@@ -2511,5 +2514,5 @@
       }
     }
   },
-  "exported": "2026-12-13T02:33:40+00:00"
+  "exported": "2026-12-13T02:36:44+00:00"
 }
