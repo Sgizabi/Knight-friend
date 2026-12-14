@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-06T13:02:43+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "music",
-    "text": "I tightened the new east‑wall brace again, making sure the mortared joints settled. The wind slipped through a tiny gap, so I brushed the seal with my thumb. A rabbit hopped past the woodshed, ears twitching. The fire kept its steady pop while I worked.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T15:01:42+00:00",
     "activity": "craft",
     "mood": "content",
@@ -500,6 +492,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I went back to the outer wall and ran my thumb over each stone. One slab shifted a millimeter, so I wedged a small chip of mortar under it. A rabbit hopped past, sniffing the kindling pile. The stone felt stubborn as always, but the wall held for now.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T01:31:38+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I felt the surface of each stone on the outer wall. All stay where I set them. One edge gives a tiny wiggle, so I press it firm. The fire crackles louder.",
     "creations": []
   }
 ]

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-14T01:30:34+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-14T01:31:38+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "check the stability of each stone and note any that need mortar again",
-  "thought": "I've been at the forge all day. My hands ache and the fire's jokes are getting stale. I need a change of pace."
+  "note": "",
+  "thought": ""
 }

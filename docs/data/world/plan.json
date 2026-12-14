@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-13T23:31:38+00:00",
+  "start": "2026-12-14T01:31:38+00:00",
   "mood": "restless",
   "steps": [
     {
@@ -7,32 +7,21 @@
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "warm up",
+      "note": "",
       "thoughts": [
-        "The heat is a decent coworker.",
-        "Hope the fire stays calm."
+        "The kindling pile looks ready",
+        "Hope the roof holds tonight"
       ]
     },
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "sharpen tools",
-      "thoughts": [
-        "Stone edge needs a good grind.",
-        "Can't let the tools get dull."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
       "emote": "question",
-      "note": "inspect roof boards",
+      "note": "",
       "thoughts": [
-        "Check for any loose board.",
-        "The sky is clear, no rain today."
+        "Need to sharpen the hammer",
+        "Can I make a better tray?"
       ]
     },
     {
@@ -40,16 +29,11 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "short rest",
+      "note": "",
       "thoughts": [
-        "Rest will bring the rest meter up.",
-        "Dream of finished projects."
+        "Warmth from fire still good",
+        "Dream of a sturdier roof"
       ]
     }
-  ],
-  "applied_until": "2026-12-14T01:00:39+00:00",
-  "live_thought": {
-    "text": "The fire's crackle keeps the crows at bay.",
-    "time": "2026-12-14T01:00:39+00:00"
-  }
+  ]
 }

@@ -30,12 +30,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 206,
-    "last_wake": "2026-12-13T23:31:38+00:00",
+    "wakeups": 207,
+    "last_wake": "2026-12-14T01:31:38+00:00",
     "nights_slept_through": 95
   },
   "plan": {
-    "start": "2026-12-13T23:31:38+00:00",
+    "start": "2026-12-14T01:31:38+00:00",
     "mood": "restless",
     "steps": [
       {
@@ -43,32 +43,21 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "warm up",
+        "note": "",
         "thoughts": [
-          "The heat is a decent coworker.",
-          "Hope the fire stays calm."
+          "The kindling pile looks ready",
+          "Hope the roof holds tonight"
         ]
       },
       {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "sharpen tools",
-        "thoughts": [
-          "Stone edge needs a good grind.",
-          "Can't let the tools get dull."
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
         "emote": "question",
-        "note": "inspect roof boards",
+        "note": "",
         "thoughts": [
-          "Check for any loose board.",
-          "The sky is clear, no rain today."
+          "Need to sharpen the hammer",
+          "Can I make a better tray?"
         ]
       },
       {
@@ -76,32 +65,27 @@
         "action": "sleep",
         "minutes": 20,
         "emote": "zzz",
-        "note": "short rest",
+        "note": "",
         "thoughts": [
-          "Rest will bring the rest meter up.",
-          "Dream of finished projects."
+          "Warmth from fire still good",
+          "Dream of a sturdier roof"
         ]
       }
-    ],
-    "applied_until": "2026-12-14T01:00:39+00:00",
-    "live_thought": {
-      "text": "The fire's crackle keeps the crows at bay.",
-      "time": "2026-12-14T01:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T01:30:34+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-14T01:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "check the stability of each stone and note any that need mortar again",
-    "thought": "I've been at the forge all day. My hands ache and the fire's jokes are getting stale. I need a change of pace."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 69.5,
+    "rest": 66.5,
     "warmth": 84.2,
-    "inspiration": 42.9,
+    "inspiration": 54.9,
     "spirit": 78.1
   },
   "needs_prev": {
@@ -110,7 +94,7 @@
     "inspiration": 42.9,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-14T01:30:34+00:00",
+  "needs_at": "2026-12-14T01:31:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2269,8 +2253,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T01:00:39+00:00",
-    "seen_until": "2026-12-13T23:25:33+00:00"
+    "updated": "2026-12-14T01:31:38+00:00",
+    "seen_until": "2026-12-14T01:25:33+00:00"
   },
   "gifts": [
     "oak"
@@ -2525,5 +2509,5 @@
       }
     }
   },
-  "exported": "2026-12-14T01:30:34+00:00"
+  "exported": "2026-12-14T01:31:38+00:00"
 }
