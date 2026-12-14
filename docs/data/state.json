@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-14T17:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-14T17:00:38+00:00",
+    "place": "repair:wall",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Apply fresh mortar and tighten loose stones on the east wall to stop further cracking.",
+    "thought": "The east wall cracked again in the wind. I should fix it before it gets worse."
   },
   "needs": {
-    "rest": 85.0,
-    "warmth": 74.7,
+    "rest": 85.4,
+    "warmth": 75.5,
     "inspiration": 85.1,
-    "spirit": 61.6
+    "spirit": 61.4
   },
   "needs_prev": {
     "rest": 85.0,
@@ -106,7 +106,7 @@
     "inspiration": 85.1,
     "spirit": 61.6
   },
-  "needs_at": "2026-12-14T17:00:34+00:00",
+  "needs_at": "2026-12-14T17:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2599,5 +2599,5 @@
       }
     }
   },
-  "exported": "2026-12-14T17:00:34+00:00"
+  "exported": "2026-12-14T17:00:38+00:00"
 }
