@@ -1,44 +1,50 @@
 {
-  "start": "2026-12-14T17:01:42+00:00",
-  "mood": "content",
+  "start": "2026-12-14T19:01:52+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "finish kindling holder",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Mortar smells like chalk, not coffee",
-        "Hope this holder holds more than my jokes"
+        "Need to sharpen the hammer.",
+        "Wind keeps the forge door rattling."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Logs are dry enough.",
+        "Should stack them tighter."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Fire still asks for more wood",
-        "The wind keeps trying to steal my heat"
+        "Fire still complains about the wind.",
+        "Maybe I can add a new kindling tray."
       ]
     },
     {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "dots",
+      "place": "desk",
+      "action": "write",
+      "minutes": 15,
+      "emote": "heart",
       "note": "",
       "thoughts": [
-        "Crows look like tiny judges",
-        "Maybe the sky will clear for a break"
+        "Catalog the new mortar spots.",
+        "Remember the moth for later."
       ]
     }
-  ],
-  "applied_until": "2026-12-14T18:30:34+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone listens, wind just gossiping",
-    "time": "2026-12-14T18:30:34+00:00"
-  }
+  ]
 }

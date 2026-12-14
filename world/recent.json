@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-06T23:01:38+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I assembled the lattice for the glasshouse roof and wedged it between the beams. The metal squeaked a bit, but held. A moth brushed past the frame.",
-    "creations": []
-  },
-  {
     "time": "2026-12-07T01:01:33+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I patched the east wall again. The mortar set quick, but a stray twig slipped through the fresh seam. I nudged it out and told the fire it was a better coworker than the wind. The crows perched nearby seemed unimpressed.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T19:01:52+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I went over the stair again. All stones sit where I left them. One edge felt looser, so I nudged a bit of mortar. A moth fluttered by, ignored me.",
     "creations": []
   }
 ]
