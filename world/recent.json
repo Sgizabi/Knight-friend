@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-06T17:01:37+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I measured a batch of flat stones for the next wall patch. A beetle scurried across the workbench and vanished behind the forge. The roof gap lets a cold draft in, but the fire stays steady.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T19:01:34+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +492,15 @@
     "mood": "restless",
     "emote": "exclaim",
     "text": "I finished two more kindling holders with lips and placed them on the workbench. The new lip catches stray sticks better than the old one. While I was tightening the last screw, a fox slipped past the open doorway and stared at the fire before disappearing. I tried to line up the trays so they don't block each other, but one still leans a bit. The wind nudged the roof tiles, reminding me the roof still needs a few more boards. I swapped the old candle for a fresh one; the light is steadier now. The owl hooted from the dead tree outside, loud enough to make the fire pop.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T13:01:46+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I cleared a spot on the workbench and set the newest kindling tray there. The tray's lip caught a stray twig that tried to roll away. While I was tightening the last screw, a sparrow hopped onto the sill and inspected the metal before flying off. The wind outside rattled the repaired east wall a bit, reminding me the roof still needs more boards.",
     "creations": []
   }
 ]

@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261212",
-      "items": [
-        {
-          "id": "t20261212-0",
-          "text": "Why the new glass‑shard lamp keeps wobbling?"
-        },
-        {
-          "id": "t20261212-1",
-          "text": "Did the sparrow judge your work?"
-        },
-        {
-          "id": "t20261212-2",
-          "text": "What’s the story behind that glowing skin?"
-        },
-        {
-          "id": "t20261212-3",
-          "text": "Do the crows ever bring you news?"
-        },
-        {
-          "id": "t20261212-4",
-          "text": "How many logs do you need before the fire quits?"
-        },
-        {
-          "id": "t20261212-5",
-          "text": "Is the bathhouse warm enough for a night‑watch?"
-        }
-      ]
-    },
-    {
       "date": "20261213",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261213-5",
           "text": "Do you ever hear the owl’s hoot while you work?"
+        }
+      ]
+    },
+    {
+      "date": "20261214",
+      "items": [
+        {
+          "id": "t20261214-0",
+          "text": "Did the glass bird ever approve the new tray?"
+        },
+        {
+          "id": "t20261214-1",
+          "text": "Why do you keep fixing that east wall?"
+        },
+        {
+          "id": "t20261214-2",
+          "text": "Did the fox stare at the fire for a reason?"
+        },
+        {
+          "id": "t20261214-3",
+          "text": "Do the kindling trays ever get jealous of each other?"
+        },
+        {
+          "id": "t20261214-4",
+          "text": "Is the bathhouse warm enough for a night’s soak?"
+        },
+        {
+          "id": "t20261214-5",
+          "text": "What’s the story behind that glowing skin you traded?"
         }
       ]
     }
