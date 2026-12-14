@@ -53,12 +53,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-14T12:30:39+00:00",
+    "awake": true,
+    "since": "2026-12-14T13:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -69,11 +69,11 @@
   },
   "needs_prev": {
     "rest": 100.0,
-    "warmth": 68.6,
-    "inspiration": 63.8,
-    "spirit": 73.6
+    "warmth": 67.1,
+    "inspiration": 65.8,
+    "spirit": 73.0
   },
-  "needs_at": "2026-12-14T12:30:39+00:00",
+  "needs_at": "2026-12-14T13:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -131,14 +131,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2326,6 +2326,12 @@
         "end": "2026-12-15T18:32:23+00:00",
         "kind": "clear",
         "intensity": 0.59
+      },
+      {
+        "start": "2026-12-15T18:32:23+00:00",
+        "end": "2026-12-16T00:56:55+00:00",
+        "kind": "clear",
+        "intensity": 0.51
       }
     ],
     "effects": {
@@ -2395,17 +2401,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-14T12:00:00+00:00",
-      "end": "2026-12-14T13:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
     {
       "start": "2026-12-14T13:00:00+00:00",
       "end": "2026-12-14T14:00:00+00:00",
@@ -2489,6 +2484,19 @@
         "herd",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-14T20:00:00+00:00",
+      "end": "2026-12-14T21:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -2532,5 +2540,5 @@
       }
     }
   },
-  "exported": "2026-12-14T12:30:39+00:00"
+  "exported": "2026-12-14T13:00:39+00:00"
 }
