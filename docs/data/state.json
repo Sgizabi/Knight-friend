@@ -30,12 +30,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 210,
-    "last_wake": "2026-12-14T15:01:43+00:00",
+    "wakeups": 211,
+    "last_wake": "2026-12-14T17:01:42+00:00",
     "nights_slept_through": 99
   },
   "plan": {
-    "start": "2026-12-14T15:01:43+00:00",
+    "start": "2026-12-14T17:01:42+00:00",
     "mood": "content",
     "steps": [
       {
@@ -43,62 +43,50 @@
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "Finish tightening the remaining screws on the kindling holders.",
+        "note": "finish kindling holder",
         "thoughts": [
-          "Why does this screw always feel loose?"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "music",
-        "note": "Heat the bellows and shape a small iron hook for the next tray.",
-        "thoughts": [
-          "Hook will keep the tray from sliding."
+          "Mortar smells like chalk, not coffee",
+          "Hope this holder holds more than my jokes"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
-        "note": "Warm up and let the fire settle.",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Fire still complains about drafts."
+          "Fire still asks for more wood",
+          "The wind keeps trying to steal my heat"
         ]
       },
       {
         "place": "window",
         "action": "gaze",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Watch the clouds and the crows circling.",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Will the wind break any more panes?"
+          "Crows look like tiny judges",
+          "Maybe the sky will clear for a break"
         ]
       }
-    ],
-    "applied_until": "2026-12-14T16:30:44+00:00",
-    "live_thought": {
-      "text": "The fire's crackle feels like stone gossip.",
-      "time": "2026-12-14T16:30:44+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T17:00:38+00:00",
-    "place": "repair:wall",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-14T17:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Apply fresh mortar and tighten loose stones on the east wall to stop further cracking.",
-    "thought": "The east wall cracked again in the wind. I should fix it before it gets worse."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 85.4,
-    "warmth": 75.5,
+    "rest": 76.4,
+    "warmth": 79.8,
     "inspiration": 85.1,
-    "spirit": 61.4
+    "spirit": 75.3
   },
   "needs_prev": {
     "rest": 85.0,
@@ -106,7 +94,7 @@
     "inspiration": 85.1,
     "spirit": 61.6
   },
-  "needs_at": "2026-12-14T17:00:38+00:00",
+  "needs_at": "2026-12-14T17:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -195,17 +183,14 @@
       },
       "wall": {
         "done": 4,
-        "needed": 4,
-        "damaged": true
+        "needed": 4
       },
       "roof": {
         "done": 4,
         "needed": 4
       }
     },
-    "damage": {
-      "wall": "cracked, stones loosened"
-    },
+    "damage": {},
     "objects": [
       {
         "name": "Glass Shard Lamp Base",
@@ -2280,8 +2265,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T16:30:44+00:00",
-    "seen_until": "2026-12-14T14:55:38+00:00"
+    "updated": "2026-12-14T17:01:42+00:00",
+    "seen_until": "2026-12-14T16:55:36+00:00"
   },
   "gifts": [
     "oak"
@@ -2599,5 +2584,5 @@
       }
     }
   },
-  "exported": "2026-12-14T17:00:38+00:00"
+  "exported": "2026-12-14T17:01:42+00:00"
 }

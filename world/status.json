@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-14T17:00:38+00:00",
-  "place": "repair:wall",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-14T17:01:42+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Apply fresh mortar and tighten loose stones on the east wall to stop further cracking.",
-  "thought": "The east wall cracked again in the wind. I should fix it before it gets worse."
+  "note": "",
+  "thought": ""
 }

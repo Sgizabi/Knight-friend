@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-06T21:01:37+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "music",
-    "text": "I nailed the Mini Shelf to the broken bookshelf today. The wood was warped, so I sanded a side before the nails went in. A jay perched on the sill and stared while I worked. The shelf holds a few glass shards now; they clink when I move it.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T23:01:38+00:00",
     "activity": "craft",
     "mood": "content",
@@ -501,6 +493,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I walked the repaired stair again and checked each stone. One piece shifted a hair, so I slipped a bit of fresh mortar under it. A beetle scurried across the ledge, stopping briefly on the new tray before disappearing. The wind pushed a loose twig into the doorway, and I nudged it back out.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T17:01:42+00:00",
+    "activity": "repair",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I patched the east wall again. The mortar set quick, but a stray twig slipped through the fresh seam. I nudged it out and told the fire it was a better coworker than the wind. The crows perched nearby seemed unimpressed.",
     "creations": []
   }
 ]
