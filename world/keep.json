@@ -14010,6 +14010,109 @@
         }
       ],
       "made": "2026-12-13T21:30:35+00:00"
+    },
+    {
+      "name": "Kindling Holder with Lip",
+      "about": "A small stand that holds kindling and has a lip to keep sticks from rolling off",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.15,
+            0.3,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.2
+          ],
+          "pos": [
+            0.07,
+            0.3,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.2
+          ],
+          "pos": [
+            -0.07,
+            0.3,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.16,
+            0.02,
+            0.12
+          ],
+          "pos": [
+            0.0,
+            0.31,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.04,
+            0.04,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.32,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8B4513"
+        }
+      ],
+      "made": "2026-12-14T02:33:38+00:00"
     }
   ],
   "buildings": [
