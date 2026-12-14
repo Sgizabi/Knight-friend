@@ -726,7 +726,8 @@
         "approach": "cunning",
         "doing": "It halts on the ridge, blocking the wind path entirely. The shell tilts, presenting a smooth, hard face to the open door.",
         "says": ""
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "parent-202612142159",

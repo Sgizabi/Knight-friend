@@ -1,5 +1,5 @@
 {
-  "points": 70,
+  "points": 74,
   "step": 2,
   "kinds": {
     "fog": {
@@ -93,8 +93,8 @@
       "name": "Low Crawl",
       "note": "It is a huge shelled creature with stone and star pattern, moving slowly across the plain. It pressed against the keep, cracked the wall and dropped dust into the courtyard.",
       "first": "2026-12-08T13:11:00+00:00",
-      "count": 3,
-      "last": "2026-12-12T19:06:00+00:00",
+      "count": 4,
+      "last": "2026-12-14T15:29:00+00:00",
       "failed": [
         "I stay where I am. I watch the line while the fire crackles beside me."
       ]
