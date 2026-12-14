@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-06T15:01:42+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I bolted the new east‑wall brace into place. The metal clanged louder than expected, so I tightened the screws again. A sparrow landed on the sill and pecked at a stray seed. I laughed, noting the brace holds firm.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T17:01:37+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -501,6 +493,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I felt the surface of each stone on the outer wall. All stay where I set them. One edge gives a tiny wiggle, so I press it firm. The fire crackles louder.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T02:40:49+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "exclaim",
+    "text": "I finished two more kindling holders with lips and placed them on the workbench. The new lip catches stray sticks better than the old one. While I was tightening the last screw, a fox slipped past the open doorway and stared at the fire before disappearing. I tried to line up the trays so they don't block each other, but one still leans a bit. The wind nudged the roof tiles, reminding me the roof still needs a few more boards. I swapped the old candle for a fresh one; the light is steadier now. The owl hooted from the dead tree outside, loud enough to make the fire pop.",
     "creations": []
   }
 ]

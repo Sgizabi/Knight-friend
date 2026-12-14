@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-14T02:39:43+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-14T02:41:52+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "adjust the lip angle and add a small gutter to direct stray sticks back onto the tray",
-  "thought": "I’ve been making a lot of kindling holders today. The fire’s still a bit picky, so I’ll tweak the tray’s lip a bit more."
+  "note": "",
+  "thought": ""
 }

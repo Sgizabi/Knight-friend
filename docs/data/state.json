@@ -30,68 +30,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 207,
-    "last_wake": "2026-12-14T01:31:38+00:00",
+    "wakeups": 208,
+    "last_wake": "2026-12-14T02:41:52+00:00",
     "nights_slept_through": 95
   },
   "plan": {
-    "start": "2026-12-14T01:31:38+00:00",
+    "start": "2026-12-14T02:40:49+00:00",
     "mood": "restless",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "The kindling pile looks ready",
-          "Hope the roof holds tonight"
+          "The flame is too eager tonight"
         ]
       },
       {
-        "place": "forge",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to sharpen the hammer",
-          "Can I make a better tray?"
+          "Do these holders need more nails?"
         ]
       },
       {
-        "place": "bedroll",
-        "action": "sleep",
+        "place": "window",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "zzz",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Warmth from fire still good",
-          "Dream of a sturdier roof"
+          "Clear sky, maybe a star will show up"
         ]
       }
-    ],
-    "applied_until": "2026-12-14T02:00:36+00:00",
-    "live_thought": {
-      "text": "The iron glows, the hammer waits.",
-      "time": "2026-12-14T02:00:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T02:39:43+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-14T02:41:52+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "adjust the lip angle and add a small gutter to direct stray sticks back onto the tray",
-    "thought": "I’ve been making a lot of kindling holders today. The fire’s still a bit picky, so I’ll tweak the tray’s lip a bit more."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 56.5,
-    "warmth": 89.4,
-    "inspiration": 44.3,
-    "spirit": 85.1
+    "rest": 50.5,
+    "warmth": 90.5,
+    "inspiration": 32.3,
+    "spirit": 88.1
   },
   "needs_prev": {
     "rest": 66.7,
@@ -99,7 +91,7 @@
     "inspiration": 54.9,
     "spirit": 77.4
   },
-  "needs_at": "2026-12-14T02:39:43+00:00",
+  "needs_at": "2026-12-14T02:41:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -197,121 +189,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Lamp Base",
-        "about": "A simple lamp base made from offcut wood and collected glass shards.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.06,
-              0.06,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.08,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.03
-            ],
-            "pos": [
-              0.04,
-              0.38,
-              0.04
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c8f0"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.025
-            ],
-            "pos": [
-              -0.045,
-              0.35,
-              -0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c8f0"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.02
-            ],
-            "pos": [
-              0.02,
-              0.42,
-              -0.05
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c8f0"
-          }
-        ],
-        "made": "2026-12-12T02:33:42+00:00"
-      },
       {
         "name": "Glass Shard Lamp Base",
         "about": "A low, sturdy base for a lamp made from scrap wood and a few glass shards.",
@@ -2160,6 +2037,128 @@
           }
         ],
         "made": "2026-12-14T02:36:42+00:00"
+      },
+      {
+        "name": "Kindling Tray with Lip",
+        "about": "A shallow tray with a raised edge to catch stray twigs.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.42,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.028,
+              -0.14
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.42,
+              0.015,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.028,
+              0.14
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.015,
+              0.28
+            ],
+            "pos": [
+              -0.21,
+              0.028,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.015,
+              0.28
+            ],
+            "pos": [
+              0.21,
+              0.028,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.1
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3e2723"
+          }
+        ],
+        "made": "2026-12-14T02:39:46+00:00"
       }
     ],
     "buildings": [
@@ -2263,8 +2262,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T02:00:36+00:00",
-    "seen_until": "2026-12-14T01:25:33+00:00"
+    "updated": "2026-12-14T02:41:52+00:00",
+    "seen_until": "2026-12-14T02:25:32+00:00"
   },
   "gifts": [
     "oak"
@@ -2510,5 +2509,5 @@
       }
     }
   },
-  "exported": "2026-12-14T02:39:43+00:00"
+  "exported": "2026-12-14T02:41:52+00:00"
 }
