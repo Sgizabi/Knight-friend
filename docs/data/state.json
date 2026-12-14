@@ -30,85 +30,63 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 213,
-    "last_wake": "2026-12-14T21:01:42+00:00",
+    "wakeups": 214,
+    "last_wake": "2026-12-14T23:02:03+00:00",
     "nights_slept_through": 99
   },
   "plan": {
-    "start": "2026-12-14T21:01:42+00:00",
+    "start": "2026-12-14T23:02:03+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "warmth check",
+        "thoughts": [
+          "the fire is still a picky coworker",
+          "wind keeps testing the walls"
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "question",
+        "note": "tighten mortar on stair",
         "thoughts": [
-          "these screws love my thumb"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "fire's still a picky boss"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "seedlings look greener than my mood"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "logs could use a better arrangement"
+          "stone still shifts a bit",
+          "maybe I need more mortar"
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "zzz",
+        "note": "catch some rest before night deepens",
         "thoughts": [
-          "warmth from fire keeps me from freezing"
+          "wind sounds like a drum",
+          "hope the roof holds"
         ]
       }
-    ],
-    "applied_until": "2026-12-14T22:30:39+00:00",
-    "live_thought": {
-      "text": "Wind huffs, stone holds.",
-      "time": "2026-12-14T22:30:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T23:00:57+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-14T23:02:03+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make a more stable holder so the fire stays fed longer",
-    "thought": "I’m tired of counting stones all day. The fire could use a better holder, and I’ve got the tools ready."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 66.1,
-    "warmth": 79.0,
-    "inspiration": 93.6,
-    "spirit": 69.0
+    "rest": 60.1,
+    "warmth": 81.2,
+    "inspiration": 81.6,
+    "spirit": 75.2
   },
   "needs_prev": {
     "rest": 65.8,
@@ -116,7 +94,7 @@
     "inspiration": 93.6,
     "spirit": 69.4
   },
-  "needs_at": "2026-12-14T23:00:57+00:00",
+  "needs_at": "2026-12-14T23:02:03+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -214,163 +192,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass Shard Lamp Base",
-        "about": "A low, sturdy base for a lamp made from scrap wood and a few glass shards.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.08,
-              0.08,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.2,
-              0.04,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.12,
-              0.04
-            ],
-            "pos": [
-              -0.07,
-              0.1,
-              -0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.12,
-              0.04
-            ],
-            "pos": [
-              0.07,
-              0.1,
-              -0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.12,
-              0.04
-            ],
-            "pos": [
-              -0.07,
-              0.1,
-              0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.12,
-              0.04
-            ],
-            "pos": [
-              0.07,
-              0.1,
-              0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c8f0"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.015,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.18,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0c8f0"
-          }
-        ],
-        "made": "2026-12-12T02:36:45+00:00"
-      },
       {
         "name": "Glass Shard Lamp Base",
         "about": "A low base that holds a candle and catches light in broken glass",
@@ -2184,6 +2005,109 @@
           }
         ],
         "made": "2026-12-14T02:39:46+00:00"
+      },
+      {
+        "name": "Kindling Holder with Lip",
+        "about": "A low metal stand with a lip to keep kindling from rolling off",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.6
+            ],
+            "pos": [
+              0.0,
+              0.3,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.07,
+              0.07,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.6,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.62,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.12,
+              0.12,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.63,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.01,
+              0.18
+            ],
+            "pos": [
+              0.0,
+              0.65,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-14T23:01:00+00:00"
       }
     ],
     "buildings": [
@@ -2287,8 +2211,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T22:30:39+00:00",
-    "seen_until": "2026-12-14T20:55:35+00:00"
+    "updated": "2026-12-14T23:02:03+00:00",
+    "seen_until": "2026-12-14T22:55:55+00:00"
   },
   "gifts": [
     "oak"
@@ -2547,5 +2471,5 @@
       }
     }
   },
-  "exported": "2026-12-14T23:00:57+00:00"
+  "exported": "2026-12-14T23:02:03+00:00"
 }
