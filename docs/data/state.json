@@ -78,30 +78,31 @@
           "Will the wind break any more panes?"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-14T15:30:40+00:00"
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-14T15:01:43+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-14T15:30:42+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am. I watch the line while the fire crackles beside me.",
+    "thought": "Looks like the old crawl again. Better keep eyes on it."
   },
   "needs": {
+    "rest": 89.2,
+    "warmth": 70.5,
+    "inspiration": 84.5,
+    "spirit": 70.0
+  },
+  "needs_prev": {
     "rest": 91.2,
     "warmth": 70.9,
     "inspiration": 84.5,
     "spirit": 70.5
   },
-  "needs_prev": {
-    "rest": 93.9,
-    "warmth": 70.0,
-    "inspiration": 77.9,
-    "spirit": 71.0
-  },
-  "needs_at": "2026-12-14T15:01:43+00:00",
+  "needs_at": "2026-12-14T15:30:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +160,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2537,14 +2538,18 @@
         },
         "chain": 4,
         "last": true,
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-14T15:30:42+00:00"
+        },
+        "where": "keep",
         "render": "crawl",
         "nature": "hostile",
         "times": 3,
         "help": 0,
         "help_full": 5,
         "help_open": true,
-        "help_sends": true,
-        "sign": "a dark shape on the plain that is a little closer each time"
+        "help_sends": true
       }
     ],
     "seeing": 2,
@@ -2586,5 +2591,5 @@
       }
     }
   },
-  "exported": "2026-12-14T15:01:43+00:00"
+  "exported": "2026-12-14T15:30:42+00:00"
 }
