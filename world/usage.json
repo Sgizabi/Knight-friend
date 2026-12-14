@@ -1,10 +1,10 @@
 {
   "date": "2026-12-14",
-  "tokens": 46815,
+  "tokens": 47659,
   "wakeups": 3,
-  "glances": 10,
+  "glances": 11,
   "by_model": {
-    "openai/gpt-oss-120b": 44216,
+    "openai/gpt-oss-120b": 45060,
     "openai/gpt-oss-20b": 2599
   }
 }
