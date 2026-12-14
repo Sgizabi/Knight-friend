@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-14T01:30:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-14T01:30:34+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "check the stability of each stone and note any that need mortar again",
+    "thought": "I've been at the forge all day. My hands ache and the fire's jokes are getting stale. I need a change of pace."
   },
   "needs": {
-    "rest": 68.6,
-    "warmth": 83.7,
+    "rest": 69.5,
+    "warmth": 84.2,
     "inspiration": 42.9,
-    "spirit": 78.8
+    "spirit": 78.1
   },
   "needs_prev": {
     "rest": 68.6,
@@ -110,7 +110,7 @@
     "inspiration": 42.9,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-14T01:30:31+00:00",
+  "needs_at": "2026-12-14T01:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2525,5 +2525,5 @@
       }
     }
   },
-  "exported": "2026-12-14T01:30:31+00:00"
+  "exported": "2026-12-14T01:30:34+00:00"
 }
