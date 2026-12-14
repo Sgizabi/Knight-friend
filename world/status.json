@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-14T21:00:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-14T21:00:38+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The stair stones are still shifting a bit, and the wind keeps nudging things around. I could check them again or try something else."
 }
