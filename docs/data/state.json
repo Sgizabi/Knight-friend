@@ -68,11 +68,16 @@
           "Clear sky, maybe a star will show up"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-14T03:30:33+00:00",
+    "live_thought": {
+      "text": "The stone's cold, but the night feels steady.",
+      "time": "2026-12-14T03:30:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-14T02:41:52+00:00",
+    "since": "2026-12-14T03:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 49.7,
+    "warmth": 89.6,
+    "inspiration": 33.0,
+    "spirit": 86.5
+  },
+  "needs_prev": {
     "rest": 50.5,
     "warmth": 90.5,
     "inspiration": 32.3,
     "spirit": 88.1
   },
-  "needs_prev": {
-    "rest": 66.7,
-    "warmth": 87.1,
-    "inspiration": 54.9,
-    "spirit": 77.4
-  },
-  "needs_at": "2026-12-14T02:41:52+00:00",
+  "needs_at": "2026-12-14T03:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -149,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2262,7 +2267,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T02:41:52+00:00",
+    "updated": "2026-12-14T03:30:33+00:00",
     "seen_until": "2026-12-14T02:25:32+00:00"
   },
   "gifts": [
@@ -2338,6 +2343,12 @@
         "end": "2026-12-15T09:26:30+00:00",
         "kind": "wind",
         "intensity": 0.62
+      },
+      {
+        "start": "2026-12-15T09:26:30+00:00",
+        "end": "2026-12-15T13:31:53+00:00",
+        "kind": "wind",
+        "intensity": 0.59
       }
     ],
     "effects": {
@@ -2408,15 +2419,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-14T02:00:00+00:00",
-      "end": "2026-12-14T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-14T03:00:00+00:00",
       "end": "2026-12-14T04:00:00+00:00",
       "kinds": [
@@ -2466,6 +2468,18 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-14T10:00:00+00:00",
+      "end": "2026-12-14T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "owl",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2509,5 +2523,5 @@
       }
     }
   },
-  "exported": "2026-12-14T02:41:52+00:00"
+  "exported": "2026-12-14T03:30:33+00:00"
 }
