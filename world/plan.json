@@ -1,41 +1,14 @@
 {
-  "start": "2026-12-14T02:40:49+00:00",
+  "start": "2026-12-14T05:00:31+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-14T05:00:31+00:00",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The flame is too eager tonight"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Do these holders need more nails?"
-      ]
-    },
-    {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Clear sky, maybe a star will show up"
-      ]
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 120,
+      "emote": "zzz",
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-14T04:30:37+00:00",
-  "live_thought": {
-    "text": "Stone's warm, fire's crackle, fox gone.",
-    "time": "2026-12-14T04:30:37+00:00"
-  }
+  ]
 }
