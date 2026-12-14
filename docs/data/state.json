@@ -97,18 +97,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-14T23:00:53+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-14T23:00:57+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make a more stable holder so the fire stays fed longer",
+    "thought": "I’m tired of counting stones all day. The fire could use a better holder, and I’ve got the tools ready."
   },
   "needs": {
-    "rest": 65.8,
-    "warmth": 79.5,
+    "rest": 66.1,
+    "warmth": 79.0,
     "inspiration": 93.6,
-    "spirit": 69.4
+    "spirit": 69.0
   },
   "needs_prev": {
     "rest": 65.8,
@@ -116,7 +116,7 @@
     "inspiration": 93.6,
     "spirit": 69.4
   },
-  "needs_at": "2026-12-14T23:00:53+00:00",
+  "needs_at": "2026-12-14T23:00:57+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2547,5 +2547,5 @@
       }
     }
   },
-  "exported": "2026-12-14T23:00:53+00:00"
+  "exported": "2026-12-14T23:00:57+00:00"
 }
