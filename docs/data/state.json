@@ -80,17 +80,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-14T02:30:33+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "since": "2026-12-14T02:33:35+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "count each stone, note any shifts, and wedge mortar where needed",
-    "thought": "I spent too many hours on the kindling trays. My mind wants a change of pace."
+    "note": "continue crafting the holder to improve its edge",
+    "thought": "I should finish the kindling holder with a better lip so the twigs stay put."
   },
   "needs": {
-    "rest": 71.5,
+    "rest": 68.5,
     "warmth": 86.8,
-    "inspiration": 56.3,
+    "inspiration": 68.3,
     "spirit": 76.7
   },
   "needs_prev": {
@@ -99,7 +99,7 @@
     "inspiration": 54.9,
     "spirit": 77.4
   },
-  "needs_at": "2026-12-14T02:30:33+00:00",
+  "needs_at": "2026-12-14T02:33:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2505,5 +2505,5 @@
       }
     }
   },
-  "exported": "2026-12-14T02:30:33+00:00"
+  "exported": "2026-12-14T02:33:35+00:00"
 }
