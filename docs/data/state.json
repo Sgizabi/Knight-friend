@@ -80,18 +80,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-14T02:30:30+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-14T02:30:33+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count each stone, note any shifts, and wedge mortar where needed",
+    "thought": "I spent too many hours on the kindling trays. My mind wants a change of pace."
   },
   "needs": {
-    "rest": 66.7,
-    "warmth": 87.1,
-    "inspiration": 54.9,
-    "spirit": 77.4
+    "rest": 71.5,
+    "warmth": 86.8,
+    "inspiration": 56.3,
+    "spirit": 76.7
   },
   "needs_prev": {
     "rest": 66.7,
@@ -99,7 +99,7 @@
     "inspiration": 54.9,
     "spirit": 77.4
   },
-  "needs_at": "2026-12-14T02:30:30+00:00",
+  "needs_at": "2026-12-14T02:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2505,5 +2505,5 @@
       }
     }
   },
-  "exported": "2026-12-14T02:30:30+00:00"
+  "exported": "2026-12-14T02:30:33+00:00"
 }
