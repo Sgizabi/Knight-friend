@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-14T14:00:41+00:00",
+    "applied_until": "2026-12-14T14:30:46+00:00",
     "live_thought": {
-      "text": "Sparrow perched, fire crackles, stone hums.",
-      "time": "2026-12-14T14:00:41+00:00"
+      "text": "The fire's crackle feels like old stone gossip.",
+      "time": "2026-12-14T14:30:46+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-14T14:00:42+00:00",
+    "since": "2026-12-14T14:30:46+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 93.9,
+    "warmth": 70.0,
+    "inspiration": 77.9,
+    "spirit": 71.0
+  },
+  "needs_prev": {
     "rest": 93.6,
     "warmth": 66.7,
     "inspiration": 77.9,
     "spirit": 71.5
   },
-  "needs_prev": {
-    "rest": 95.0,
-    "warmth": 65.3,
-    "inspiration": 77.3,
-    "spirit": 72.0
-  },
-  "needs_at": "2026-12-14T14:00:42+00:00",
+  "needs_at": "2026-12-14T14:30:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2277,7 +2277,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T14:00:41+00:00",
+    "updated": "2026-12-14T14:30:46+00:00",
     "seen_until": "2026-12-14T12:55:41+00:00"
   },
   "gifts": [
@@ -2294,12 +2294,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-13T07:49:15+00:00",
-        "end": "2026-12-13T12:07:40+00:00",
-        "kind": "clear",
-        "intensity": 0.75
-      },
       {
         "start": "2026-12-13T12:07:40+00:00",
         "end": "2026-12-13T20:08:11+00:00",
@@ -2597,5 +2591,5 @@
       }
     }
   },
-  "exported": "2026-12-14T14:00:42+00:00"
+  "exported": "2026-12-14T14:30:46+00:00"
 }
