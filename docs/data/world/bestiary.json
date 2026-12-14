@@ -91,10 +91,13 @@
         "I keep my eyes on the line. I stay by the fire."
       ],
       "name": "Low Crawl",
-      "note": "It stopped at the tree line and folded its legs. It turned and went back into the grass.",
+      "note": "It is a huge shelled creature with stone and star pattern, moving slowly across the plain. It pressed against the keep, cracked the wall and dropped dust into the courtyard.",
       "first": "2026-12-08T13:11:00+00:00",
       "count": 3,
-      "last": "2026-12-12T19:06:00+00:00"
+      "last": "2026-12-12T19:06:00+00:00",
+      "failed": [
+        "I stay where I am. I watch the line while the fire crackles beside me."
+      ]
     },
     "brood": {
       "regard": 0,

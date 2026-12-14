@@ -44,7 +44,6 @@
   ],
   "last_long": "2026-12-14T02:30:30+00:00",
   "recent_thoughts": [
-    "Stone feels cold under my hands, but the edge needs sharpening.",
     "Stone boards creak, I pace, crows watch",
     "The fire's crackle keeps the crows at bay.",
     "The iron glows, the hammer waits.",
@@ -55,7 +54,8 @@
     "Crows eye the fire, the stone still cold.",
     "The metal glows, the hammer sings, crows wait on stone.",
     "Sparrow perched, fire crackles, stone hums.",
-    "The fire's crackle feels like old stone gossip."
+    "The fire's crackle feels like old stone gossip.",
+    "That thing cracked a wall, dust fell, fire stayed warm."
   ],
   "last_glance": "2026-12-14T14:30:46+00:00",
   "visits_seen_until": "2026-12-14T14:55:38+00:00",
@@ -71,8 +71,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261214",
-  "beings_since": [],
-  "last_encounter": "2026-12-13T18:33:18+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-14T15:30:40+00:00",
+      "kind": "crawl",
+      "text": "A dark shape on the plain that is a little closer each time. A glittering line across the grass, pointing at the keep. Then you see it: a vast, slow, shelled thing with a spiral of stone and stars on its back, creeping across the plain toward the keep and leaving a glittering trail. They are at the wall now. You chose to watch (I stay where I am. I watch the line while the fire crackles beside me.). You watch. It presses its edge against a crumbling bastion wall with a low, grinding groan. A jagged crack splits the ancient stone, sending a cascade of dust down into the courtyard below.  It does some harm to the keep."
+    }
+  ],
+  "last_encounter": "2026-12-14T15:30:46+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

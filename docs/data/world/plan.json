@@ -43,5 +43,9 @@
       ]
     }
   ],
-  "applied_until": "2026-12-14T15:30:40+00:00"
+  "applied_until": "2026-12-14T15:30:40+00:00",
+  "live_thought": {
+    "text": "That thing cracked a wall, dust fell, fire stayed warm.",
+    "time": "2026-12-14T15:30:46+00:00"
+  }
 }

@@ -79,22 +79,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-14T15:30:40+00:00"
+    "applied_until": "2026-12-14T15:30:40+00:00",
+    "live_thought": {
+      "text": "That thing cracked a wall, dust fell, fire stayed warm.",
+      "time": "2026-12-14T15:30:46+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T15:30:42+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am. I watch the line while the fire crackles beside me.",
-    "thought": "Looks like the old crawl again. Better keep eyes on it."
+    "awake": false,
+    "since": "2026-12-14T15:30:46+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 89.2,
+    "rest": 86.2,
     "warmth": 70.5,
     "inspiration": 84.5,
-    "spirit": 70.0
+    "spirit": 62.0
   },
   "needs_prev": {
     "rest": 91.2,
@@ -102,7 +106,7 @@
     "inspiration": 84.5,
     "spirit": 70.5
   },
-  "needs_at": "2026-12-14T15:30:42+00:00",
+  "needs_at": "2026-12-14T15:30:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -191,14 +195,17 @@
       },
       "wall": {
         "done": 4,
-        "needed": 4
+        "needed": 4,
+        "damaged": true
       },
       "roof": {
         "done": 4,
         "needed": 4
       }
     },
-    "damage": {},
+    "damage": {
+      "wall": "cracked, stones loosened"
+    },
     "objects": [
       {
         "name": "Glass Shard Lamp Base",
@@ -2273,7 +2280,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T15:01:43+00:00",
+    "updated": "2026-12-14T15:30:46+00:00",
     "seen_until": "2026-12-14T14:55:38+00:00"
   },
   "gifts": [
@@ -2547,10 +2554,11 @@
         "where": "keep",
         "render": "crawl",
         "nature": "hostile",
+        "met": true,
         "times": 3,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": true
       }
     ],
@@ -2593,5 +2601,5 @@
       }
     }
   },
-  "exported": "2026-12-14T15:30:44+00:00"
+  "exported": "2026-12-14T15:30:46+00:00"
 }

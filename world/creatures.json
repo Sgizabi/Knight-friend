@@ -714,7 +714,19 @@
       },
       "where": "keep",
       "caption": "You watch. It presses its edge against a crumbling bastion wall with a low, grinding groan. A jagged crack splits the ancient stone, sending a cascade of dust down into the courtyard below. It does some harm to the keep.",
-      "caption_at": "2026-12-14T15:30:44+00:00"
+      "caption_at": "2026-12-14T15:30:44+00:00",
+      "met": {
+        "outcome": "bad",
+        "steps": 1,
+        "time": "2026-12-14T15:30:46+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The forge-hammer's rhythm is a wound in the silence.",
+        "approach": "cunning",
+        "doing": "It halts on the ridge, blocking the wind path entirely. The shell tilts, presenting a smooth, hard face to the open door.",
+        "says": ""
+      }
     },
     {
       "id": "parent-202612142159",
