@@ -30,78 +30,79 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 212,
-    "last_wake": "2026-12-14T19:01:52+00:00",
+    "wakeups": 213,
+    "last_wake": "2026-12-14T21:01:42+00:00",
     "nights_slept_through": 99
   },
   "plan": {
-    "start": "2026-12-14T19:01:52+00:00",
-    "mood": "restless",
+    "start": "2026-12-14T21:01:42+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "forge",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to sharpen the hammer.",
-          "Wind keeps the forge door rattling."
+          "these screws love my thumb"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "fire's still a picky boss"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "seedlings look greener than my mood"
         ]
       },
       {
         "place": "woodshed",
         "action": "stand",
-        "minutes": 15,
+        "minutes": 20,
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Logs are dry enough.",
-          "Should stack them tighter."
+          "logs could use a better arrangement"
         ]
       },
       {
-        "place": "fire",
+        "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Fire still complains about the wind.",
-          "Maybe I can add a new kindling tray."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 15,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "Catalog the new mortar spots.",
-          "Remember the moth for later."
+          "warmth from fire keeps me from freezing"
         ]
       }
-    ],
-    "applied_until": "2026-12-14T20:30:34+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stone listens, wind keeps gossiping.",
-      "time": "2026-12-14T20:30:34+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-14T21:00:38+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-14T21:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The stair stones are still shifting a bit, and the wind keeps nudging things around. I could check them again or try something else."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 72.6,
+    "rest": 69.6,
     "warmth": 83.3,
-    "inspiration": 89.9,
+    "inspiration": 92.9,
     "spirit": 70.9
   },
   "needs_prev": {
@@ -110,7 +111,7 @@
     "inspiration": 89.9,
     "spirit": 71.4
   },
-  "needs_at": "2026-12-14T21:00:38+00:00",
+  "needs_at": "2026-12-14T21:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2281,8 +2282,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T20:30:34+00:00",
-    "seen_until": "2026-12-14T18:55:47+00:00"
+    "updated": "2026-12-14T21:01:42+00:00",
+    "seen_until": "2026-12-14T20:55:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2604,5 +2605,5 @@
       }
     }
   },
-  "exported": "2026-12-14T21:00:38+00:00"
+  "exported": "2026-12-14T21:01:42+00:00"
 }

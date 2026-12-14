@@ -1,55 +1,56 @@
 {
-  "start": "2026-12-14T19:01:52+00:00",
-  "mood": "restless",
+  "start": "2026-12-14T21:01:42+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to sharpen the hammer.",
-        "Wind keeps the forge door rattling."
+        "these screws love my thumb"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "fire's still a picky boss"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "seedlings look greener than my mood"
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
-      "minutes": 15,
+      "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Logs are dry enough.",
-        "Should stack them tighter."
+        "logs could use a better arrangement"
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Fire still complains about the wind.",
-        "Maybe I can add a new kindling tray."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 15,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Catalog the new mortar spots.",
-        "Remember the moth for later."
+        "warmth from fire keeps me from freezing"
       ]
     }
-  ],
-  "applied_until": "2026-12-14T20:30:34+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone listens, wind keeps gossiping.",
-    "time": "2026-12-14T20:30:34+00:00"
-  }
+  ]
 }
