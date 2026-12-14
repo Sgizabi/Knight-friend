@@ -772,7 +772,8 @@
         "asks_in": false
       },
       "nature": "neutral",
-      "glance": true
+      "glance": true,
+      "witnessed": true
     },
     {
       "id": "jester-202612151812",
@@ -887,18 +888,22 @@
     }
   },
   "neighbours": {
-    "seen": 0,
+    "seen": 1,
     "costumes": {
       "cat": {
-        "visits": 0,
-        "wear": 0.0,
-        "names": []
+        "visits": 1,
+        "wear": 0.01,
+        "names": [
+          "Mabel"
+        ]
       }
     },
     "village": "Gloaming",
     "tells": {},
     "last_tell": null,
-    "beats": {},
+    "beats": {
+      "point": "2026-12-14T21:32:00+00:00"
+    },
     "once": {},
     "given": [],
     "gifts": [],
