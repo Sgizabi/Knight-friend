@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-06T19:01:34+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "music",
-    "text": "I sorted the stones by size again, this time separating the flat ones from the jagged bits. The fire kept its steady pop while I worked. A moth fluttered near the window and landed on a slab before taking off. I noted the pile is enough for the next patch, but the corner still needs a tighter fit.",
-    "creations": []
-  },
-  {
     "time": "2026-12-06T21:01:37+00:00",
     "activity": "craft",
     "mood": "content",
@@ -501,6 +492,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I cleared a spot on the workbench and set the newest kindling tray there. The tray's lip caught a stray twig that tried to roll away. While I was tightening the last screw, a sparrow hopped onto the sill and inspected the metal before flying off. The wind outside rattled the repaired east wall a bit, reminding me the roof still needs more boards.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-14T15:01:43+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I walked the repaired stair again and checked each stone. One piece shifted a hair, so I slipped a bit of fresh mortar under it. A beetle scurried across the ledge, stopping briefly on the new tray before disappearing. The wind pushed a loose twig into the doorway, and I nudged it back out.",
     "creations": []
   }
 ]

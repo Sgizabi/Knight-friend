@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-14T13:01:46+00:00",
+  "start": "2026-12-14T15:01:43+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,45 +7,40 @@
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "Check tray alignment and secure screws",
+      "note": "Finish tightening the remaining screws on the kindling holders.",
       "thoughts": [
-        "Is this lip really necessary?"
+        "Why does this screw always feel loose?"
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Heat a piece of metal for a small hook",
+      "emote": "music",
+      "note": "Heat the bellows and shape a small iron hook for the next tray.",
       "thoughts": [
-        "Hook might help hold the tray when windy"
-      ]
-    },
-    {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "cloud",
-      "note": "Watch the clouds gather for the midday gust",
-      "thoughts": [
-        "Hope the roof boards hold up"
+        "Hook will keep the tray from sliding."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 15,
-      "emote": "heart",
-      "note": "Warm hands, let the fire settle",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "Warm up and let the fire settle.",
       "thoughts": [
-        "Fire still demands overtime"
+        "Fire still complains about drafts."
+      ]
+    },
+    {
+      "place": "window",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "Watch the clouds and the crows circling.",
+      "thoughts": [
+        "Will the wind break any more panes?"
       ]
     }
-  ],
-  "applied_until": "2026-12-14T14:30:46+00:00",
-  "live_thought": {
-    "text": "The fire's crackle feels like old stone gossip.",
-    "time": "2026-12-14T14:30:46+00:00"
-  }
+  ]
 }
