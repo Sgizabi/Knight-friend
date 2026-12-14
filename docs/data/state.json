@@ -88,11 +88,16 @@
           "warmth from fire keeps me from freezing"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-14T21:30:35+00:00",
+    "live_thought": {
+      "text": "The forge's heat steadies my mind",
+      "time": "2026-12-14T21:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-14T21:01:42+00:00",
+    "since": "2026-12-14T21:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 67.8,
+    "warmth": 82.4,
+    "inspiration": 92.9,
+    "spirit": 70.4
+  },
+  "needs_prev": {
     "rest": 69.6,
     "warmth": 83.3,
     "inspiration": 92.9,
     "spirit": 70.9
   },
-  "needs_prev": {
-    "rest": 71.8,
-    "warmth": 82.8,
-    "inspiration": 89.9,
-    "spirit": 71.4
-  },
-  "needs_at": "2026-12-14T21:01:42+00:00",
+  "needs_at": "2026-12-14T21:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2282,7 +2287,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-14T21:01:42+00:00",
+    "updated": "2026-12-14T21:30:35+00:00",
     "seen_until": "2026-12-14T20:55:35+00:00"
   },
   "gifts": [
@@ -2605,5 +2610,5 @@
       }
     }
   },
-  "exported": "2026-12-14T21:01:42+00:00"
+  "exported": "2026-12-14T21:30:36+00:00"
 }

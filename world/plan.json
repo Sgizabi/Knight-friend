@@ -52,5 +52,10 @@
         "warmth from fire keeps me from freezing"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-14T21:30:35+00:00",
+  "live_thought": {
+    "text": "The forge's heat steadies my mind",
+    "time": "2026-12-14T21:30:35+00:00"
+  }
 }
