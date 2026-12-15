@@ -2487,8 +2487,8 @@
           "age": "",
           "kind": "hostile"
         },
-        "caption": "You watch, and it lets you. The figure halts on the distant grass, head tilting as the silent bells catch the light, and fixes the gate with a stare that holds no smirk. It lingers there, motionless, letting the tension stretch until the ai",
-        "caption_at": "2026-12-15T18:00:44+00:00",
+        "caption": "You speak; if it hears, it gives no sign. The red-masked figure tilts its head toward the keep, bells unmoving, and traces a slow line in the dirt with a long finger. It says: \"Cold air, mostly.\"",
+        "caption_at": "2026-12-15T18:02:03+00:00",
         "chose": {
           "choice": "speak",
           "at": "2026-12-15T18:02:01+00:00"
@@ -2546,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-15T18:02:01+00:00"
+  "exported": "2026-12-15T18:02:03+00:00"
 }
