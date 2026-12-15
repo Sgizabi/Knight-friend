@@ -666,15 +666,17 @@ def fire_context(fingerprint):
     """What he knows going in: his diary today (the last two entries); plain facts about a visitor he has
     seen before, his own name for them and what they told him at his fire (never his private note on them);
     and what's happened today that the room-now picks can touch on (the being that came, today's visits)."""
+    from llm import diary_excerpt
     today = fireside.keeper_date()
-    recent = [e.get("text", "")[:300] for e in diary[-2:]
+    recent = [diary_excerpt(e, 300) for e in diary[-2:]
               if e.get("time") and fireside.keeper_date(dt.datetime.fromisoformat(e["time"])) == today]
     rec = ((read_json("world/known.json", {}).get("people") or {}).get(fingerprint) if fingerprint else None) or {}
     being = ""
     last = (read_text("world/encounters.jsonl") or "").strip().splitlines()[-1:]
     try:
         met = json.loads(last[0]) if last else {}
-        if met.get("time") and fireside.keeper_date(dt.datetime.fromisoformat(met["time"])) == today:
+        if (met.get("steps") and not met.get("driven_off_by_visitors") and met.get("time")
+                and fireside.keeper_date(dt.datetime.fromisoformat(met["time"])) == today):
             being = ((read_json("world/bestiary.json", {}).get("kinds") or {}).get(met.get("kind")) or {}).get("name") or ""
     except (ValueError, TypeError, AttributeError):
         being = ""
@@ -1305,7 +1307,7 @@ with tabs[9]:
     st.markdown(f"""
 ### Who is {escape(name)}?
 
-{escape(name)} {escape(epithet)} is an AI knight living on its own in a ruined keep. Nobody controls
+{escape(name)} {escape(epithet)} is an AI knight living on its own in a stone keep. Nobody controls
 what it does: it decides for itself, every day, and its life plays out in the 3D keep at the top
 of this page.
 

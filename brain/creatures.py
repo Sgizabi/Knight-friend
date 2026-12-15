@@ -754,13 +754,16 @@ def note_relation(state, k1, k2, stance1, stance2=""):
     rel[key] = max(-3, min(3, rel.get(key, 0) + delta))
 
 
-def update(world: Path, sched=None, now=None, keep=None):
-    """Plan today and tomorrow (once each), credit what it has witnessed, and save."""
+def update(world: Path, sched=None, now=None, keep=None, *, before_witness=None):
+    """Settle missed visits before awarding credit, including visits planned after their end.
+    Standalone ecology simulations supply their own sightings."""
     now = now or _now()
     sched = sched if sched is not None else weather.load(world)
     state, best = load(world), load_bestiary(world)
     if keep is None:
         keep = _load(world / "keep.json", {})
+    if before_witness:
+        before_witness(state, best["step"], now)
     witness(state, best, now)
     tend_places(state, now)
     today = _keeper_day(now)
@@ -791,6 +794,8 @@ def update(world: Path, sched=None, now=None, keep=None):
         n = neighbours.plan_day(state, day, sched, best["step"], keep=keep)   # and the Neighbours, on a lane of their own
         if n:
             state["appearances"].append(n)
+    if before_witness:
+        before_witness(state, best["step"], now)
     witness(state, best, now)                      # (again: a visit just planned may already be over by now, e.g. a morning
     state["appearances"] = state["appearances"][-60:]   #  traveller planned at noon; credited here, so asking twice changes nothing)
     keep_people(state)
@@ -823,7 +828,7 @@ def witness(state, best, now):
         end = _parse(a.get("end"))
         if a.get("witnessed") is not None or not end or end > now or a["kind"] not in KINDS or a.get("cancelled"):
             continue
-        seen = a.get("seen", True)
+        seen = a.get("seen", True) and not a.get("slept")
         a["witnessed"] = bool(seen)
         if not seen:
             continue
@@ -833,6 +838,8 @@ def witness(state, best, now):
             neighbours.witnessed(state, best, a)
             continue
         if k.get("lane") == "road":                # someone on the road: remembered as themselves (no seeing points: nothing uncanny)
+            if (a.get("met") or {}).get("outcome") == "glimpsed":
+                continue                           # no introduction and no prior meeting to recognise
             pid = (a.get("person") or {}).get("id")
             p = state.setdefault("people", {}).get(pid)
             if p is not None:

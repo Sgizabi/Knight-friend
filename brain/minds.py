@@ -47,7 +47,7 @@ BANNED = re.compile(r"\b(blood|bloody|gore|guts|corpse|kill|killed|dead body|hol
 
 SYSTEM = (
     "You are the mind of one being in a dark-fantasy world, deciding only what this being does. A lone "
-    "knight lives in a ruined keep nearby; he decides for himself, and fair rules decide how things turn "
+    "knight lives in a stone keep nearby; he decides for himself, and fair rules decide how things turn "
     "out. You never speak or decide for him, and you never change an outcome you are given.\n"
     "Stay in character: what you are, your traits, why you came. Peril, never gore; nothing religious; "
     "nothing cruel for its own sake. Write what someone watching would see, in plain short sentences, "
@@ -129,7 +129,7 @@ def _who_person(a):
     if p.get("they") in ("he", "she"):
         lines.append(f"(You are a {'man' if p['they'] == 'he' else 'woman'}.)")
     lines.append("You are an ordinary person of this world, and you can talk. The knight is a stranger who lives alone in the "
-                 "ruined keep, on foot (he has no horse); you talk to him over the low courtyard wall. You stay outside it, on "
+                 "stone keep, on foot (he has no horse); you talk to him over the low courtyard wall. You stay outside it, on "
                  "the grass by the road; you do not come into the courtyard.")
     if kind == "knight":
         lines.append("You have already got down from your horse, which stands by the road, and you are on foot. You carry a "
@@ -150,7 +150,7 @@ def road_news(world, now):
                 seen.append(name)
     parts = [creatures.places_line(world, now)]
     if seen:
-        parts.append("Folk say they have seen strange things about the ruined keep lately: " + ", ".join(seen[:4]) + ".")
+        parts.append("Folk say they have seen strange things about the keep lately: " + ", ".join(seen[:4]) + ".")
     return " ".join(x for x in parts if x)
 
 

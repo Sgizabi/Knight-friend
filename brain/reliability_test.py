@@ -33,16 +33,19 @@ class Script(k.FakeBrain):
         self.fail = fail
         self.options = []
         self.reflections = []
+        self.prompts = {}
 
     def chat(self, messages, **kw):
         text = messages[-1]["content"]
         task = text.splitlines()[0].split()[-1]
+        self.prompts[task] = messages
         if task == self.fail:
             raise k.LLMError("offline")
         reply = super().chat(messages, **kw)
         if task == "decide":
             self.options.append(ast.literal_eval(re.search(r"activity must be one of (\[.*?\])\.", text)[1]))
-            return json.dumps({"activity": next(self.choices), "subject": "forge"})
+            request = next(self.choices)
+            return json.dumps(request if isinstance(request, dict) else {"activity": request, "subject": "forge"})
         if task == "reflect":
             self.reflections.append(text)
         if task == "glance":
@@ -54,7 +57,7 @@ def snapshot(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
 
 
-class WakeTest(unittest.TestCase):
+class OfflineWorld(unittest.TestCase):
     def setUp(self):
         stack = self.enterContext(contextlib.ExitStack())
         self.root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
@@ -84,6 +87,8 @@ class WakeTest(unittest.TestCase):
             k.main()
         return brain
 
+
+class WakeTest(OfflineWorld):
     def test_corruption_and_restore(self):
         with tempfile.TemporaryDirectory() as tmp:
             good = Path(tmp) / "backup"
@@ -239,9 +244,9 @@ class WakeTest(unittest.TestCase):
         baseline = {"draw", "write", "study", "build", "craft", "rest", "sleep", "wander",
                     "raise", "fell", "invent", "stone-counting"}
         source = self.root
-        for full, spent in ((False, False), (True, False), (True, True)):
-            for request in ("craft", "study", "rest", "stone-counting", "obsolete", "invent"):
-                with self.subTest(full=full, spent=spent, request=request), tempfile.TemporaryDirectory() as tmp, \
+        for full, spent, timber in ((False, False, 3), (False, False, 0), (True, False, 0), (True, True, 0)):
+            for request in ("craft", "study", "rest", "stone-counting", "obsolete", "invent", "raise"):
+                with self.subTest(full=full, spent=spent, timber=timber, request=request), tempfile.TemporaryDirectory() as tmp, \
                         patch.multiple(k, ROOT=Path(tmp), WORLD=Path(tmp) / "world", DOCS=Path(tmp) / "docs"):
                     shutil.copytree(source, tmp, dirs_exist_ok=True)
                     random.seed(17)
@@ -250,7 +255,7 @@ class WakeTest(unittest.TestCase):
                     knight.needs.update(dict.fromkeys(k.life.NEEDS, 50))
                     knight.keep["repairs"] = {key: r["needed"] for key, r in k.life.REPAIRS.items()}
                     knight.keep["objects"], knight.keep["buildings"] = [], []
-                    knight.keep["wood"]["timber"] = 0
+                    knight.keep["wood"]["timber"] = timber
                     knight.memory["pastimes"] = [{"slug": "stone-counting", "name": "Counting stones",
                                                   "kind": "thoughtful", "about": "Test", "times": 1,
                                                   "place": "fire", "action": "sit", "strength": 1}]
@@ -278,9 +283,15 @@ class WakeTest(unittest.TestCase):
                         self.assertIn("studied 'Book'", event["summary"])
                     evidence = k.read_lines("evidence.jsonl")[-1]
                     self.assertEqual(evidence["activity"], done)
+                    self.assertEqual(evidence["requested"], None if request == "obsolete" else request)
+                    self.assertEqual(evidence["accepted"], accepted)
+                    self.assertEqual(bool(evidence.get("fallback")), request not in expected or request == "invent")
+                    self.assertTrue(evidence["ok"])
+                    if done == "raise":
+                        self.assertEqual(k.life.under_way(knight.keep)["done"], 1)
                     self.assertEqual(evidence["after"]["rest"] - evidence["before"]["rest"],
                                      {"rest": 12, "craft": -6 if full else -8, "stone-counting": -3,
-                                      "study": -5, "wander": -3}[done])
+                                      "study": -5, "wander": -3, "raise": -12}[done])
                     knight.reflect(decision, None)
                     self.assertIn(event["summary"], brain.reflections[0])
                     self.assertEqual(k.read_lines("diary.jsonl")[-1]["activity"], done)
@@ -295,6 +306,7 @@ class WakeTest(unittest.TestCase):
         self.assertFalse(k.read_lines("evidence.jsonl")[-1]["ok"])
         self.assertEqual(k.life.load_keep(self.world)["objects"], [])
         self.assertEqual(k.read_lines("diary.jsonl")[-1]["activity"], "craft")
+        self.assertEqual(k.read_lines("diary.jsonl")[-1]["label"], "craft attempt")
 
     def test_decline(self):
         games = k.visits.games
@@ -518,6 +530,291 @@ class WakeTest(unittest.TestCase):
         self.assertTrue(k.today_usage()["limit_reached"])
         self.assertEqual(k.read_lines("diary.jsonl")[-1]["activity"], "craft")
         self.assertEqual(k.load("identity.json", {})["wakeups"], 2)
+
+
+class DecisionTest(OfflineWorld):
+    def test_study(self):
+        self.wake("study")
+        self.assertTrue(k.read_lines("evidence.jsonl")[-1]["ok"])
+        Clock.at += dt.timedelta(hours=2)
+        self.study.return_value = None
+        self.wake("study")
+        self.assertFalse(k.read_lines("evidence.jsonl")[-1]["ok"])
+        self.assertEqual(k.read_lines("diary.jsonl")[-1]["label"], "study attempt")
+
+    def test_rest_and_substitutions(self):
+        for request, done, reason in (("rest", "rest", None), ("obsolete private text", "rest", "invalid"),
+                                      ("raise", "rest", "unavailable"), ("invent", "wander", "invention")):
+            with self.subTest(request=request):
+                brain = self.wake({"activity": request, "subject": "wall", "fallback": "forged",
+                                   "requested": "forged", "waking_thought": "I finished the wall."})
+                e = k.read_lines("evidence.jsonl")[-1]
+                self.assertEqual((e["activity"], e.get("fallback")), (done, reason))
+                self.assertTrue(e["ok"])
+                self.assertEqual(e["requested"], None if reason == "invalid" else request)
+                if reason:
+                    self.assertNotIn("obsolete private", json.dumps(e))
+                    self.assertIn("by default", brain.reflections[0])
+                    self.assertNotIn("I finished the wall", brain.reflections[0])
+                    self.assertEqual(e["subject"], "")
+                    self.assertIn("by default", k.read_lines("diary.jsonl")[-1]["label"])
+            Clock.at += dt.timedelta(hours=2)
+
+    def test_repeated_defaults(self):
+        for _ in range(4):
+            self.wake("obsolete")
+            Clock.at += dt.timedelta(hours=2)
+        knight = k.Knight(Script(), "short")
+        self.assertNotIn("most of your recent", knight.context(None, None))
+        self.assertIn("by default", knight.context(None, None))
+        knight.condense()
+        self.assertIn("by default", knight.brain.prompts["condense"][1]["content"])
+
+    def test_pastime_subject(self):
+        memory = k.load("memory.json", {})
+        memory["pastimes"] = [{"slug": "stone-counting", "name": "Counting stones", "kind": "thoughtful",
+                               "about": "Test", "times": 2, "place": "fire", "action": "sit", "strength": 2}]
+        k.save("memory.json", memory)
+        brain = self.wake({"activity": "stone-counting", "subject": "courtyard wall stones",
+                           "intention": "check the stair later"})
+        self.assertEqual(k.read_lines("evidence.jsonl")[-1]["subject"], "courtyard wall stones")
+        self.assertIn("courtyard wall stones", brain.reflections[0])
+        self.assertNotIn("Counting stones: check the stair", brain.reflections[0])
+        self.assertEqual(k.Knight(Script(), "short").memory["pastimes"][0]["times"], 3)
+
+    def test_keep(self):
+        brain = Script("rest")
+        knight = k.Knight(brain, "short")
+        self.assertIn("fallen stair", knight.context(None, None))
+        knight.keep["repairs"] = {key: r["needed"] for key, r in k.life.REPAIRS.items()}
+        knight.memory["summary"] = "I remember when my roof was open."
+        knight.keep["objects"] = [{"name": "Holder", "about": a, "placement": "table"}
+                                  for a in ("three feet", "four feet")]
+        knight.decide(knight.context(None, None), 0)
+        self.assertNotIn("The keep is half fallen", brain.prompts["decide"][0]["content"])
+        facts = brain.prompts["decide"][1]["content"]
+        self.assertIn("tower stair: mended", facts)
+        self.assertNotIn("fallen stair", facts)
+        self.assertIn("three feet", facts)
+        self.assertIn("four feet", facts)
+        self.assertIn("when my roof was open", facts)
+        b = k.life.start_building(knight.keep, "forge")
+        while not b["finished"]:
+            k.life.raise_work(knight.keep)
+        knight.answer_letters("What have you built?")
+        self.assertIn(b["name"], brain.prompts["letter"][1]["content"])
+        knight.glance()
+        self.assertNotIn("ruined keep", brain.prompts["glance"][0]["content"])
+        self.assertIn(b["name"], brain.prompts["glance"][1]["content"])
+
+    def test_blocked_offers(self):
+        for storm in (False, True):
+            with self.subTest(storm=storm):
+                brain = Script("raise")
+                knight = k.Knight(brain, "short")
+                knight.keep["repairs"]["doorway"] = 3
+                knight.needs["rest"] = 50 if storm else 5
+                if storm:
+                    knight.sky = {"periods": [{"start": k.iso(), "end": k.iso(Clock.at + dt.timedelta(hours=1)),
+                                               "kind": "storm", "intensity": .9}]}
+                decision = knight.decide(knight.context(None, None), 0)
+                self.assertFalse({"fell", "raise"} & set(brain.options[0]))
+                self.assertEqual(decision["activity"], "rest")
+                prompt = brain.prompts["decide"][1]["content"]
+                self.assertNotIn("You could start one", prompt)
+                self.assertNotIn("take the axe", prompt)
+
+    def test_keeper_history(self):
+        for kind in ("keeper", "visitor"):
+            k.append_line("letters.jsonl", {"kind": kind, "letter": f"{kind} story", "time": k.iso()})
+        context = k.Knight(Script(), "short").context(None, "A new letter")
+        self.assertIn("keeper story", context)
+        self.assertNotIn("visitor story", context)
+
+    def appearances(self, *items):
+        os.environ["KNIGHT_CREATURES"] = "on"
+        k.save("creatures.json", {"planned": ["2026-01-05", "2026-01-06"], "appearances": [
+            {"kind": kind, "id": kind, "day": "2026-01-05", "start": k.iso(Clock.at.replace(hour=start)),
+             "end": k.iso(Clock.at.replace(hour=end)), **fields} for kind, start, end, fields in items]})
+
+    def test_perception(self):
+        self.appearances(("thorn", 7, 8, {}), ("axolotl", 13, 14, {}), ("golem", 15, 16, {"queued": True}),
+                         ("bloom", 7, 8, {"witnessed": True}))
+        knight = k.Knight(Script(), "short")
+        night, day, queued, old = k.creatures.load(self.world)["appearances"]
+        self.assertIs(night["witnessed"], False)
+        self.assertTrue(day["witnessed"])
+        self.assertTrue(old["witnessed"])
+        self.assertNotIn("witnessed", queued)
+        self.assertTrue(queued["grace_used"])
+        self.assertEqual(set(k.creatures.load_bestiary(self.world)["kinds"]), {"axolotl"})
+        self.assertEqual(len(knight.memory["beings_since"]), 2)
+        self.assertIn("glimpsed", knight.context(None, None))
+        k.save("memory.json", knight.memory)
+        Clock.at += dt.timedelta(minutes=21)
+        for _ in range(2):
+            knight = k.Knight(Script(), "short")
+            k.save("memory.json", knight.memory)
+            self.assertEqual(len(knight.memory["beings_since"]), 3)
+            self.assertEqual(k.creatures.load_bestiary(self.world)["kinds"]["golem"]["count"], 1)
+
+    def test_late_planning(self):
+        os.environ["KNIGHT_CREATURES"] = "on"
+        k.save("creatures.json", {"planned": ["2026-01-06"]})
+        visit = {"id": "late", "kind": "thorn", "day": "2026-01-05",
+                 "start": k.iso(Clock.at.replace(hour=7)), "end": k.iso(Clock.at.replace(hour=8))}
+        with patch.object(k.creatures, "plan_day", return_value=visit), \
+                patch.object(k.creatures, "second_spawn", return_value=None), \
+                patch.object(k.creatures, "road_day", return_value=None), \
+                patch.object(k.neighbours, "plan_day", return_value=None):
+            self.assertEqual(len(k.Knight(Script(), "short").memory["beings_since"]), 1)
+        self.assertFalse(k.creatures.load(self.world)["appearances"][0]["witnessed"])
+        self.assertEqual(k.creatures.load_bestiary(self.world)["points"], 0)
+
+    def test_daytime_sleep(self):
+        self.appearances(("thorn", 14, 15, {}))
+        k.save("plan.json", {"start": k.iso(Clock.at.replace(hour=14)),
+                            "steps": [{"place": "bedroll", "action": "sleep", "minutes": 90}]})
+        knight = k.Knight(Script(), "short")
+        self.assertEqual(k.creatures.load_bestiary(self.world)["points"], 0)
+        self.assertNotIn("glimpsed", knight.context(None, None))
+
+    def test_encounter_default(self):
+        self.appearances(("axolotl", 16, 17, {}))
+        chat = Script.chat
+
+        def invalid(brain, messages, **kw):
+            if messages[-1]["content"].startswith("TASK: encounter\n"):
+                return '{"choice":"obsolete", "how":"I built a boat."}'
+            return chat(brain, messages, **kw)
+
+        with patch.object(Script, "chat", invalid):
+            self.wake()
+        step = k.read_lines("encounters.jsonl")[-1]["steps"][0]
+        self.assertEqual(step["choice"], "watch")
+        self.assertEqual(step["how"], "")
+        text = k.load("memory.json", {})["beings_since"][0]["text"]
+        self.assertNotIn("You chose", text)
+        self.assertIn("by default", text)
+
+    def test_nap_interruption(self):
+        self.appearances(("axolotl", 16, 17, {}))
+        k.save("plan.json", {"start": k.iso(), "steps": [
+            {"action": "sleep", "place": "bedroll", "minutes": 90}]})
+        self.assertEqual(k.check_in_mode("short"), "encounter")
+        self.wake()
+        self.assertFalse(k.read_lines("encounters.jsonl")[-1]["woke"])  # weekly night cap
+        self.assertIn("nap", k.load("memory.json", {})["beings_since"][0]["text"])
+
+    def test_future_partner(self):
+        self.appearances(("axolotl", 16, 18, {"with": "golem", "with_kind": "golem", "stance": "team up"}),
+                         ("golem", 17, 19, {"with": "axolotl", "with_kind": "axolotl", "second": True}))
+        brain = self.wake()
+        self.assertNotIn("with", k.read_lines("encounters.jsonl")[-1])
+        self.assertNotIn("not alone", brain.prompts["encounter_after"][1]["content"])
+        self.assertNotIn("not alone", k.load("memory.json", {})["beings_since"][0]["text"])
+        Clock.at += dt.timedelta(hours=1)
+        self.wake()
+        self.assertEqual(k.read_lines("encounters.jsonl")[-1]["with"], "axolotl")
+
+    def test_repair_after_damage(self):
+        knight = k.Knight(Script("repair"), "short")
+        knight.keep["repairs"] = {key: r["needed"] for key, r in k.life.REPAIRS.items()}
+        k.life.harm(knight.keep, "window", "has a crack")
+        decision = knight.decide(knight.context(None, None), 0)
+        self.assertIn("repair", knight.brain.options[0])
+        knight.act(decision)
+        self.assertTrue(k.life.intact(knight.keep, "window"))
+        self.assertNotIn("glass long gone", knight.events[-1]["summary"])
+
+    def test_study_without_notes(self):
+        knight = k.Knight(Script(), "short")
+        with patch.object(knight, "ask", return_value={"notes": [], "sparks": 3}):
+            result = knight.do_study({"subject": "a book"})
+        self.assertFalse(result["ok"])
+
+    def test_evening_and_new_pastime(self):
+        Clock.at = Clock.at.replace(hour=2, minute=30) + dt.timedelta(days=1)
+        self.wake("craft", {"activity": "invent", "new_pastime": {"name": "Polishing shells"}},
+                  "obsolete", "study")
+        rows = [e for e in k.read_lines("evidence.jsonl") if e["kind"] == "did"][-4:]
+        self.assertEqual([e["activity"] for e in rows], ["craft", "polishing-shells", "rest", "study"])
+        self.assertEqual([e["accepted"] for e in rows], ["craft", "invent", "rest", "study"])
+        self.assertEqual([e.get("fallback") for e in rows], [None, None, "invalid", None])
+        self.assertEqual(len(k.life.load_keep(self.world)["objects"]), 1)
+        self.assertIn("rest by default", k.read_lines("diary.jsonl")[-1]["label"])
+
+    def test_attempt_recall(self):
+        self.study.return_value = None
+        for _ in range(4):
+            self.wake("study")
+            Clock.at += dt.timedelta(hours=2)
+        self.study.return_value = ("Book", "Test")
+        prompt = self.wake("study").reflections[0]
+        self.assertIn("study attempt", prompt)
+        self.assertNotIn("You did this before too (study", prompt)
+        self.assertNotIn("most of your recent", prompt)
+
+    def test_glimpse_is_not_an_introduction(self):
+        person = k.people.pedlar("tinker")
+        self.appearances(("pedlar", 13, 14, {"person": person}), ("axolotl", 13, 14, {}))
+        k.Knight(Script(), "short")
+        book = k.creatures.load_bestiary(self.world)
+        entry = book.get("people", {}).get(person["id"], {})
+        self.assertNotIn("met them before (", k.encounters.knowledge(entry, True))
+        scene = k.encounters.person_scene({"kind": "pedlar", "person": person}, entry, "here", [])
+        self.assertIn("give their name", scene)
+        self.assertNotIn("met this", k.encounters.knowledge(book["kinds"]["axolotl"]))
+
+    def test_future_partner_cannot_wake_him(self):
+        Clock.at = Clock.at.replace(hour=5)
+        self.appearances(("axolotl", 5, 7, {"with": "ashwolves", "with_kind": "ashwolves"}),
+                         ("ashwolves", 6, 8, {"with": "axolotl", "with_kind": "axolotl", "second": True}))
+        self.assertFalse(k.encounters.is_loud("axolotl"))
+        self.assertTrue(k.encounters.is_loud("ashwolves"))
+        self.assertIsNone(k.encounters.due(self.world, asleep=True, queue=False))
+        Clock.at += dt.timedelta(hours=1)
+        self.assertIsNotNone(k.encounters.due(self.world, asleep=True, queue=False))
+
+    def test_routine_and_reversals(self):
+        # 180 synthetic days. Hold the opportunity set constant, including time of day
+        # and rest. Exercise real decisions, effects, reflection and periodic reloading.
+        requests = ["stone-counting"] * 1000 + ["rest", "study", "craft", "stone-counting"] * 110
+        brain = Script(*requests)
+        knight = k.Knight(brain, "short")
+        knight.memory["pastimes"] = [{"slug": "stone-counting", "name": "Counting stones", "strength": 1,
+                                      "times": 1, "about": "Counting stones", "place": "fire",
+                                      "action": "sit", "kind": "thoughtful"}]
+        knight.keep["repairs"] = {key: r["needed"] for key, r in k.life.REPAIRS.items()}
+        for key in k.life.STRUCTURES:
+            b = k.life.start_building(knight.keep, key)
+            while not b["finished"]:
+                k.life.raise_work(knight.keep)
+        expected = {"draw", "write", "study", "build", "craft", "rest", "sleep", "wander",
+                    "fell", "invent", "stone-counting"}
+        start = Clock.at
+        with patch.object(k.Knight, "save_body"), patch.object(k, "preview"):
+            for i, request in enumerate(requests):
+                Clock.at = start + dt.timedelta(days=i // 8, minutes=(i % 8) * 30)
+                knight.events = []
+                knight.needs.update(dict.fromkeys(k.life.NEEDS, 50))
+                decision = knight.decide(knight.context(None, None), 0)
+                self.assertEqual(set(brain.options[-1]), expected)
+                knight.act(decision)
+                self.assertEqual(knight.events[-1]["activity"], request)
+                knight.reflect(decision, None)
+                if knight.memory["entries_since_condense"] >= 8:
+                    knight.condense()
+                if i + 1 in (240, 720, 1000, 1440):
+                    k.save("memory.json", knight.memory)
+                    k.life.save_keep(self.world, knight.keep)
+                    knight = k.Knight(brain, "short")
+        rows = [e for e in k.read_lines("evidence.jsonl") if e["kind"] == "did"][-len(requests):]
+        self.assertEqual([e["activity"] for e in rows], requests)
+        self.assertEqual([e["activity"] for e in knight.diary[-len(requests):]], requests)
+        self.assertTrue(all(e["ok"] and not e.get("fallback") for e in rows))
+        self.assertEqual(len(knight.keep["objects"]), 110)
+        self.assertEqual(knight.memory["pastimes"][0]["times"], 1111)
 
 
 if __name__ == "__main__":

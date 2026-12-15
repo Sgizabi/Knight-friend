@@ -168,6 +168,13 @@ assert _labels.index("Gallery") == _labels.index("Workshop") - 1
 assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
 
 # 7. sitting by the fire (?fire): he lets them in, they ask one thing and say goodbye; it goes to him as a visit
+(T / "world" / "recent.json").write_text(json.dumps([{
+    "time": _now.isoformat(), "text": "A pause.", "label": "rest by default", "activity": "rest",
+    "fallback": True, "mood": "content"}]), encoding="utf-8")
+(T / "world" / "encounters.jsonl").write_text(json.dumps({
+    "time": _now.isoformat(), "kind": "ashwolves", "steps": [], "driven_off_by_visitors": True}), encoding="utf-8")
+(T / "world" / "bestiary.json").write_text(json.dumps({
+    "kinds": {"ashwolves": {"name": "Absent Pack"}}}), encoding="utf-8")
 _state["creatures"] = {"current": [], "seeing": 0, "traces": []}
 _state["status"] = {"awake": True, "since": _now.isoformat(), "place": "fire", "action": "read", "note": "reading by the fire"}
 (T / "docs" / "data" / "state.json").write_text(json.dumps(_state), encoding="utf-8")
@@ -209,6 +216,10 @@ def _until(test, what):
 _until(lambda: any(b.key and b.key.startswith("fire_") and b.key not in ("fire_ask", "fire_quiet", "fire_bye") and not b.disabled
                    for b in at.button), "let in")
 _pick = next(b for b in at.button if b.key and b.key.startswith("fire_") and b.key not in ("fire_ask", "fire_quiet", "fire_bye"))
+_prompt = next(body for body in sent if "asks to sit by your fire" in body)
+assert "half-ruined" not in _prompt
+assert "Absent Pack" not in _prompt
+assert "rest by default" in _prompt
 _pick.click()
 at.run()
 _until(lambda: any(f"About {_pick.key[5:]}, then." in m.value for m in at.markdown), "answered")

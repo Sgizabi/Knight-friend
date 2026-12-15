@@ -516,7 +516,7 @@ def strength(state, game, games_memory=None, name=""):
 def persona(identity):
     """Who he is, short (as in knight.who_am_i, without the long keep description)."""
     lines = [f"You are {identity.get('name', 'the knight')} {identity.get('epithet', '')}".rstrip() + ", a knight "
-             "who lives in a half-ruined stone keep, with no memory of who you were before.",
+             "who lives in a stone keep, with no memory of who you were before.",
              f"How you describe yourself: {identity.get('self_description', '')}"]
     sheet, added = identity.get("sheet") or {}, identity.get("added") or {}
     if isinstance(sheet, str):

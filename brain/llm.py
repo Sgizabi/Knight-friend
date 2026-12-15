@@ -552,6 +552,12 @@ PUBLIC_POLICY = (
     "and fictional peril described without gore.")
 
 
+def diary_excerpt(entry, limit):
+    """Keep attempts and automatic substitutions marked when recalling diary prose."""
+    label = entry.get("label") if entry.get("attempt") or entry.get("fallback") else None
+    return ((f"[{label}] " if label else "") + entry.get("text", ""))[:limit]
+
+
 def read_verdict(reply):
     """A checker's answer, read strictly: (True / False, reason), or (None, why) when the reply has
     no clear verdict field. (Before 2026-12-11 the first ALLOW or BLOCK word anywhere counted, so a

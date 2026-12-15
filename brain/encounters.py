@@ -236,6 +236,19 @@ def is_loud(kind):
     return bool(character(kind).get("loud")) or k.get("nature") == "hostile"
 
 
+def partner_present(a, partner, now):
+    """A linked independent visitor may arrive later or have already left.
+    Legacy companions share one meeting, even with staggered arrivals."""
+    if not partner or partner.get("cancelled") or partner.get("slept"):
+        return False
+    if (partner.get("met") or {}).get("outcome") == "driven off by visitors":
+        return False
+    if a.get("companion") or partner.get("companion"):
+        return True
+    start, end = _parse(partner.get("start")), _parse(partner.get("end"))
+    return bool(start and end and start <= now < end)
+
+
 def due(world: Path, asleep=False, now=None, *, queue=True):
     """The being he should meet at this check-in, if any: one that is here or whose signs have
     begun, not yet met. The earliest one first, so a second being is met after the first, in
@@ -257,7 +270,9 @@ def due(world: Path, asleep=False, now=None, *, queue=True):
             continue                                   # all but gone
         if asleep:
             wakes = sum(1 for e in recent(world, now=now) if e.get("woke"))
-            if not (is_loud(a["kind"]) or is_loud(a.get("with_kind", ""))) or wakes >= NIGHT_WAKES_PER_WEEK:
+            partner = by_id.get(a.get("with"))
+            loud = is_loud(a["kind"]) or (partner_present(a, partner, now) and is_loud(partner["kind"]))
+            if not loud or wakes >= NIGHT_WAKES_PER_WEEK:
                 continue
         waiting.append(a)
     if not waiting:
@@ -272,14 +287,19 @@ def due(world: Path, asleep=False, now=None, *, queue=True):
 
 
 def settle(world: Path, asleep_at, now=None):
+    """Settle a saved schedule on its own, outside the planning and witnessing pass."""
+    state = creatures.load(world)
+    news = settle_ended(state, asleep_at, now or _now(), creatures.load_bestiary(world)["step"])
+    (world / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
+    return news
+
+
+def settle_ended(state, asleep_at, now, seeing):
     """Beings that came and went without a meeting: slept through (he finds what they left in
     the morning), or only glimpsed. A being that was queued to meet him gets one grace window
     first: its stay is stretched by twenty minutes, and only if he still hasn't met it by
     then is it called glimpsed. asleep_at(t): was he asleep then. Returns what he'll know."""
-    now = now or _now()
-    state = creatures.load(world)
     news = []
-    changed = False
     for a in state["appearances"]:
         end = _parse(a.get("end"))
         if a.get("met") or a.get("slept") or a.get("cancelled") or not end or end > now or a["kind"] not in creatures.KINDS:
@@ -289,25 +309,27 @@ def settle(world: Path, asleep_at, now=None):
         if a.get("queued") and not a.get("grace_used"):
             a["grace_used"] = True                     # one more chance: twenty minutes longer
             a["queued"] = False
-            a["end"] = _iso(end + dt.timedelta(minutes=GRACE_MINUTES))
-            changed = True
-            continue
+            end += dt.timedelta(minutes=GRACE_MINUTES)
+            a["end"] = _iso(end)
+            if end > now:
+                continue
         c = character(a["kind"])
+        if a.get("seen") is False:
+            continue
         if asleep_at(_parse(a["start"])):
             a["slept"], a["seen"] = True, False
             if c.get("trace"):
-                news.append({"time": a["start"], "kind": a["kind"], "text": f"In the morning you found {c['trace']}."})
+                news.append({"time": a["start"], "kind": a["kind"],
+                             "text": f"You slept through it. On waking you found {c['trace']}."})
         elif a.get("glance"):                          # only seen (the Parent walking by): the plain facts of it
             a["met"] = {"outcome": "glimpsed"}
             news.append({"time": a["start"], "kind": a["kind"],
-                         "text": neighbours.sighting_text(a, creatures.load_bestiary(world)["step"])})
+                         "text": neighbours.sighting_text(a, seeing)})
         else:
             a["met"] = {"outcome": "glimpsed"}
             news.append({"time": a["start"], "kind": a["kind"], "text": f"You glimpsed {c.get('looks', 'something strange')}, and then it was gone."})
     later = neighbours.later_news(state, now)          # what he finds out only now (the knock from inside...)
     news += later
-    if news or changed:
-        (world / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
     return news
 
 
@@ -407,7 +429,7 @@ def knowledge(entry, person=False):
         return "You have never met them before." if person else "You have never seen anything like it."
     n = entry.get("count", 1)
     parts = [(f"You have met them before ({n} time{'s' if n != 1 else ''})" + (f"; you think of them as {entry['name']}" if entry.get("name") else "")
-              if person else f"You have met this before ({n} time{'s' if n != 1 else ''})" + (f"; you call it {entry['name']}" if entry.get("name") else "")) + "."]
+              if person else f"You have seen this before ({n} time{'s' if n != 1 else ''})" + (f"; you call it {entry['name']}" if entry.get("name") else "")) + "."]
     if entry.get("note"):
         parts.append(f"Your own note on it: {entry['note']}")
     if entry.get("tells"):

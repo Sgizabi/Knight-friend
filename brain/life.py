@@ -33,6 +33,9 @@ REPAIRS = {
     "roof":    {"name": "the open gap in the roof", "needed": 4, "effect": "the warmth no longer escapes"},
 }
 
+MENDED_NAMES = {"doorway": "courtyard doorway", "hearth": "hearth", "window": "window",
+                "stair": "tower stair", "wall": "east wall", "roof": "roof"}
+
 BASE_PLACES = ["fire", "window", "bookshelf", "desk", "easel", "workbench", "bedroll"]
 
 # How each waking activity moves its needs.
@@ -129,7 +132,7 @@ def building_works(keep, key):
 
 def damage_name(keep, key):
     if key in REPAIRS:
-        return REPAIRS[key]["name"]
+        return "the " + MENDED_NAMES[key] if repaired(keep, key) else REPAIRS[key]["name"]
     b = next((b for b in keep.get("buildings", []) if b.get("place") == key), None)
     return b["name"] if b else key
 
@@ -162,6 +165,22 @@ def places(keep):  # (a damaged part stays a place: harmed, not gone)
     return found + [b["place"] for b in finished_buildings(keep)]
 
 
+def keep_brief(keep):
+    """Current facts for smaller prompts without the full repair and inventory list."""
+    mended = [k for k in REPAIRS if intact(keep, k)]
+    jobs = repair_jobs(keep)
+    built = [b["name"] for b in finished_buildings(keep)]
+    text = "Keep now. Mended: " + (", ".join(mended) or "none") + "."
+    if jobs:
+        text += " Needs work: " + ", ".join(jobs) + "."
+    if built:
+        text += " Built: " + ", ".join(built) + "."
+    going = under_way(keep)
+    if going:
+        text += " Under way: " + going["name"] + "."
+    return text
+
+
 def describe_keep(keep):
     lines = []
     for key, info in REPAIRS.items():
@@ -169,11 +188,15 @@ def describe_keep(keep):
         state = "mended" if done >= needed else f"{done}/{needed} of the work done"
         if damaged(keep, key):
             state = f"mended once, but {keep['damage'][key]['how']}: needs mending again"
-        lines.append(f"- [{key}] {info['name']}: {state}" + ("" if intact(keep, key) else f" (once mended, {info['effect']})"))
+        name = MENDED_NAMES[key] if repaired(keep, key) else info["name"]
+        lines.append(f"- [{key}] {name}: {state}" + ("" if intact(keep, key) else f" (once mended, {info['effect']})"))
     objects = keep["objects"][-6:]
-    text = "The state of your keep:\n" + "\n".join(lines)
+    text = "The state of your keep now:\n" + "\n".join(lines)
     if objects:
-        text += "\nThings you have made for the keep: " + ", ".join(o["name"] for o in objects)
+        names = [o["name"].casefold() for o in objects]
+        text += "\nRecent things you made, each a separate object: " + "; ".join(
+            o["name"] + (f" ({o.get('placement', '?')}, {o.get('about', '')[:60]})"
+                         if names.count(o["name"].casefold()) > 1 else "") for o in objects)
     built = finished_buildings(keep)
     if built:
         text += "\nWhat you have built in the courtyard: " + "; ".join(

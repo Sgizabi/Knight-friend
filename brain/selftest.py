@@ -465,7 +465,7 @@ _sw = Path(tempfile.mkdtemp())
     {"id": "n", "kind": "thorn", "start": "2026-11-21T07:00:00+00:00", "end": "2026-11-21T08:00:00+00:00"},
     {"id": "d", "kind": "axolotl", "start": "2026-11-21T18:00:00+00:00", "end": "2026-11-21T19:00:00+00:00"}]}))
 _news = encounters.settle(_sw, lambda t: t.hour < 12, _t0 + _dt.timedelta(days=1))
-assert len(_news) == 2 and "morning" in _news[0]["text"] and "glimpsed" in _news[1]["text"]
+assert len(_news) == 2 and "On waking you found" in _news[0]["text"] and "glimpsed" in _news[1]["text"]
 _ss = creatures.load(_sw)["appearances"]
 assert _ss[0]["seen"] is False and _ss[1]["met"]["outcome"] == "glimpsed"
 # sequential encounters: due() is earliest first, and a queued being gets grace, not a glimpse
