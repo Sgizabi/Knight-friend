@@ -44,7 +44,6 @@
   ],
   "last_long": "2026-12-15T02:30:31+00:00",
   "recent_thoughts": [
-    "The gale rattles, stone stays still.",
     "Stone warm, fire steady, gale rattles far off.",
     "The fire's crackle keeps the wind at bay.",
     "The wind hums, stone stays, fire flickers steady.",
@@ -55,7 +54,8 @@
     "Stone feels warm, fire steady, mind humming ideas.",
     "Stone cold, fire steady, ink ready.",
     "The fire's glow keeps the morning quiet.",
-    "The pinecone sits, the flame flickers, ideas warm the stone."
+    "The pinecone sits, the flame flickers, ideas warm the stone.",
+    "That mask is a silent puzzle, but its wrist talks."
   ],
   "last_glance": "2026-12-15T17:30:33+00:00",
   "visits_seen_until": "2026-12-15T16:55:38+00:00",
@@ -71,8 +71,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261215",
-  "beings_since": [],
-  "last_encounter": "2026-12-14T15:30:46+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-15T18:00:38+00:00",
+      "kind": "jester",
+      "text": "A playbill pasted to the old post by the road, with no name on it. Bells, faint, from somewhere out past the wall. Then you see it: a lanky figure in saffron-and-teal motley with a bell on every point of its cap, and a white mask with closed, smiling eyes and a wide grin that never changes; behind the mask, where a face should be, there is nothing but a slow swirl of stars. Its bells are silent. It stands square to you and very still, and where the grin was it wears a split red mask with one star-shaped eye. It looks as if it could talk. You chose to watch: I stay by the fire and watch the road. What happened: You watch, and it lets you. The figure halts on the distant grass, head tilting as the silent bells catch the light, and fixes the gate with a stare that holds no smirk. It lingers there, motionless, letting the tension stretch until the air feels thin and cold. It says: \"The wrist"
+    }
+  ],
+  "last_encounter": "2026-12-15T18:03:25+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

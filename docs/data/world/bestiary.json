@@ -131,6 +131,18 @@
       "first": "2026-12-14T21:32:00+00:00",
       "count": 1,
       "last": "2026-12-14T21:32:00+00:00"
+    },
+    "jester": {
+      "regard": 0,
+      "tells": [
+        "it rolls one wrist in a little flourish just before a trick"
+      ],
+      "worked": [
+        "I stay by the fire and watch the road.",
+        "I clear the table, bank the fire, and reinforce the gate."
+      ],
+      "name": "Bell‑masked Wanderer",
+      "note": "It stood on the grass, silent bells catching light, rolled its wrist before a trick. It said the wrist betrays the hand and later mentioned cold air."
     }
   },
   "people": {

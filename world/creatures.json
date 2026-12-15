@@ -790,7 +790,33 @@
       },
       "drive": "to find out what the knight in the ruin finds funny",
       "temper": "calm",
-      "nature": "hostile"
+      "nature": "hostile",
+      "help": {
+        "count": 0,
+        "names": [],
+        "unnamed": 0
+      },
+      "queued": true,
+      "queued_at": "2026-12-15T18:00:38+00:00",
+      "chose": {
+        "choice": "prepare",
+        "at": "2026-12-15T18:03:21+00:00"
+      },
+      "where": "keep",
+      "caption": "You get ready in time. It stands far back on the grass, bells still, and tilts its head to watch the knight lock the gate with quiet competence. It says: \"The lock bites. The silence follows.\"",
+      "caption_at": "2026-12-15T18:03:23+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-15T18:03:25+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "To see if the glasshouse holds a laugh or just cold air.",
+        "approach": "distant",
+        "doing": "It stands still on the open grass, far from the wall. It tilts its head, the split red mask fixed on the knight's back.",
+        "says": "No bells today."
+      }
     },
     {
       "id": "traveller-202612161327",
