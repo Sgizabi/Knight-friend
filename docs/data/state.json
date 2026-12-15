@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T20:00:36+00:00",
+    "applied_until": "2026-12-15T20:30:38+00:00",
     "live_thought": {
-      "text": "Kindling crackles, ideas spark.",
-      "time": "2026-12-15T20:00:36+00:00"
+      "text": "Fire crackles, stone warm, ideas dance.",
+      "time": "2026-12-15T20:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T20:00:36+00:00",
+    "since": "2026-12-15T20:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 76.1,
+    "warmth": 69.8,
+    "inspiration": 94.6,
+    "spirit": 72.7
+  },
+  "needs_prev": {
     "rest": 76.8,
     "warmth": 71.3,
     "inspiration": 94.6,
     "spirit": 73.3
   },
-  "needs_prev": {
-    "rest": 78.3,
-    "warmth": 72.2,
-    "inspiration": 94.6,
-    "spirit": 73.9
-  },
-  "needs_at": "2026-12-15T20:00:37+00:00",
+  "needs_at": "2026-12-15T20:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2221,7 +2221,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T20:00:36+00:00",
+    "updated": "2026-12-15T20:30:38+00:00",
     "seen_until": "2026-12-15T18:55:49+00:00"
   },
   "gifts": [
@@ -2238,12 +2238,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-14T10:40:49+00:00",
-        "end": "2026-12-14T18:30:20+00:00",
-        "kind": "cloudy",
-        "intensity": 0.45
-      },
       {
         "start": "2026-12-14T18:30:20+00:00",
         "end": "2026-12-14T22:03:13+00:00",
@@ -2521,5 +2515,5 @@
       }
     }
   },
-  "exported": "2026-12-15T20:00:37+00:00"
+  "exported": "2026-12-15T20:30:38+00:00"
 }
