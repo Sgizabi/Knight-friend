@@ -30,74 +30,59 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 222,
-    "last_wake": "2026-12-15T23:01:49+00:00",
+    "wakeups": 223,
+    "last_wake": "2026-12-15T23:32:40+00:00",
     "nights_slept_through": 103
   },
   "plan": {
-    "start": "2026-12-15T23:01:49+00:00",
+    "start": "2026-12-15T23:32:40+00:00",
     "mood": "restless",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
-        "note": "review sketches",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Charcoal still smells of smoke.",
-          "Maybe I can use this for inventory labels."
+          "The fire is a bit lazy tonight."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
-        "note": "tighten bolts on forge",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Bolt heads are rustier than expected.",
-          "Forge could use a new hammer."
+          "Need to mix mortar for that chip."
         ]
       },
       {
-        "place": "bookshelf",
-        "action": "read",
+        "place": "glasshouse",
+        "action": "gaze",
         "minutes": 20,
         "emote": "spark",
-        "note": "look up fire drawing techniques",
+        "note": "",
         "thoughts": [
-          "Wiki says charcoal works better on rough paper.",
-          "Need more paper."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "short rest",
-        "thoughts": [
-          "Warm enough for a nap.",
-          "Dream of a roof that never leaks."
+          "Seedlings look hungry for light."
         ]
       }
-    ],
-    "applied_until": "2026-12-15T23:22:30+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-15T23:31:37+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-15T23:32:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "I’ve been on the stone-counting loop all day. The walls feel steady, but my mind is itching for a change. Still, I’ll finish the count for tonight."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 60.6,
+    "rest": 57.6,
     "warmth": 76.9,
-    "inspiration": 97.8,
+    "inspiration": 100.0,
     "spirit": 72.8
   },
   "needs_prev": {
@@ -106,7 +91,7 @@
     "inspiration": 88.3,
     "spirit": 73.2
   },
-  "needs_at": "2026-12-15T23:31:37+00:00",
+  "needs_at": "2026-12-15T23:32:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2217,8 +2202,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T23:01:49+00:00",
-    "seen_until": "2026-12-15T22:55:45+00:00"
+    "updated": "2026-12-15T23:32:40+00:00",
+    "seen_until": "2026-12-15T23:17:30+00:00"
   },
   "gifts": [
     "oak"
@@ -2502,5 +2487,5 @@
       }
     }
   },
-  "exported": "2026-12-15T23:31:37+00:00"
+  "exported": "2026-12-15T23:32:41+00:00"
 }

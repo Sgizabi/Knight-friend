@@ -1,49 +1,35 @@
 {
-  "start": "2026-12-15T23:01:49+00:00",
+  "start": "2026-12-15T23:32:40+00:00",
   "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "spark",
-      "note": "review sketches",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Charcoal still smells of smoke.",
-        "Maybe I can use this for inventory labels."
+        "The fire is a bit lazy tonight."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "tighten bolts on forge",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Bolt heads are rustier than expected.",
-        "Forge could use a new hammer."
+        "Need to mix mortar for that chip."
       ]
     },
     {
-      "place": "bookshelf",
-      "action": "read",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 20,
       "emote": "spark",
-      "note": "look up fire drawing techniques",
+      "note": "",
       "thoughts": [
-        "Wiki says charcoal works better on rough paper.",
-        "Need more paper."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "short rest",
-      "thoughts": [
-        "Warm enough for a nap.",
-        "Dream of a roof that never leaks."
+        "Seedlings look hungry for light."
       ]
     }
   ]

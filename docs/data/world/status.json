@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-15T23:31:37+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-15T23:32:40+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I’ve been on the stone-counting loop all day. The walls feel steady, but my mind is itching for a change. Still, I’ll finish the count for tonight."
+  "note": "",
+  "thought": ""
 }
