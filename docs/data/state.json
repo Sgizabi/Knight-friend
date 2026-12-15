@@ -69,7 +69,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T14:30:31+00:00",
+    "applied_until": "2026-12-15T15:00:41+00:00",
     "live_thought": {
       "text": "The fire's glow holds the morning quiet.",
       "time": "2026-12-15T14:30:31+00:00"
@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T15:00:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-15T15:00:43+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The wind's still rattling the roof, but the new kindling holder holds firm. I could check the stair again."
   },
   "needs": {
-    "rest": 95.3,
-    "warmth": 65.1,
+    "rest": 95.6,
+    "warmth": 66.2,
     "inspiration": 98.5,
-    "spirit": 67.6
+    "spirit": 67.2
   },
   "needs_prev": {
     "rest": 95.3,
@@ -96,7 +96,7 @@
     "inspiration": 98.5,
     "spirit": 67.6
   },
-  "needs_at": "2026-12-15T15:00:39+00:00",
+  "needs_at": "2026-12-15T15:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2518,5 +2518,5 @@
       }
     }
   },
-  "exported": "2026-12-15T15:00:39+00:00"
+  "exported": "2026-12-15T15:00:43+00:00"
 }
