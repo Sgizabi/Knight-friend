@@ -79,7 +79,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T18:30:34+00:00",
+    "applied_until": "2026-12-15T19:00:49+00:00",
     "live_thought": {
       "text": "Stone warm, fire steady, ideas flicker like sparks.",
       "time": "2026-12-15T18:30:34+00:00"
@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T19:00:47+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-15T19:00:52+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "check the mortar on the tower stair and note any shifts",
+    "thought": "The fire is steady and the new holder holds its pinecone. I feel the stone under my thumb still firm."
   },
   "needs": {
-    "rest": 82.2,
-    "warmth": 71.9,
+    "rest": 82.7,
+    "warmth": 72.8,
     "inspiration": 91.6,
-    "spirit": 75.1
+    "spirit": 74.5
   },
   "needs_prev": {
     "rest": 82.2,
@@ -106,7 +106,7 @@
     "inspiration": 91.6,
     "spirit": 75.1
   },
-  "needs_at": "2026-12-15T19:00:47+00:00",
+  "needs_at": "2026-12-15T19:00:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2544,5 +2544,5 @@
       }
     }
   },
-  "exported": "2026-12-15T19:00:47+00:00"
+  "exported": "2026-12-15T19:00:52+00:00"
 }

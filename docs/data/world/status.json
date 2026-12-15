@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T19:00:47+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-15T19:00:52+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "check the mortar on the tower stair and note any shifts",
+  "thought": "The fire is steady and the new holder holds its pinecone. I feel the stone under my thumb still firm."
 }
