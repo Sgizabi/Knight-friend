@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-15T15:00:43+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-15T15:01:47+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The wind's still rattling the roof, but the new kindling holder holds firm. I could check the stair again."
+  "note": "",
+  "thought": ""
 }

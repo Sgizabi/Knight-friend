@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-15T13:01:45+00:00",
+  "start": "2026-12-15T15:01:47+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,9 +7,9 @@
       "action": "sit",
       "minutes": 20,
       "emote": "dots",
-      "note": "",
+      "note": "warm up",
       "thoughts": [
-        "The fire seems to need a bit more kindling."
+        "Stone work feels solid today."
       ]
     },
     {
@@ -17,25 +17,30 @@
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "adjust kindling tray",
       "thoughts": [
-        "Can I fit another holder on this shelf?"
+        "Can I make the lip a bit deeper?"
       ]
     },
     {
-      "place": "window",
-      "action": "gaze",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "update inventory list",
       "thoughts": [
-        "The wind is louder than the birds."
+        "Glass shards still clink in the jar."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "inspect woodshed logs",
+      "thoughts": [
+        "Those twigs could use a tighter stack."
       ]
     }
-  ],
-  "applied_until": "2026-12-15T14:30:31+00:00",
-  "live_thought": {
-    "text": "The fire's glow holds the morning quiet.",
-    "time": "2026-12-15T14:30:31+00:00"
-  }
+  ]
 }

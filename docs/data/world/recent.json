@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-07T19:01:40+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I counted the courtyard stones again. Most are still solid, but a few have tiny new cracks I missed before. A beetle crawled over a slab and stopped on a jagged edge before scurrying away.",
-    "creations": []
-  },
-  {
     "time": "2026-12-07T21:01:38+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -503,6 +494,15 @@
     "mood": "content",
     "emote": "music",
     "text": "I inspected the stair once more, tapped a wobbling stone and smoothed it with fresh mortar. A sparrow inspected the new holder, pecked briefly and flew off. The wind nudged the roof boards but they stayed. I placed another shard of glass into the jar on the desk.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T15:01:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "music",
+    "text": "I checked the stair again. Mortar still holds, no shift. A mouse darted across the floor near the hearth, snatched a crumb, then vanished. The fire crackled steady, no complaints.",
     "creations": []
   }
 ]
