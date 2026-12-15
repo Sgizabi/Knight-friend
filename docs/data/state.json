@@ -68,11 +68,16 @@
           "The wind is louder than the birds."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-15T13:30:31+00:00",
+    "live_thought": {
+      "text": "The metal glints, the wind hums, I shape another piece.",
+      "time": "2026-12-15T13:30:31+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T13:01:46+00:00",
+    "since": "2026-12-15T13:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 96.6,
+    "warmth": 66.5,
+    "inspiration": 98.2,
+    "spirit": 68.4
+  },
+  "needs_prev": {
     "rest": 97.0,
     "warmth": 61.5,
     "inspiration": 98.2,
     "spirit": 68.8
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 63.0,
-    "inspiration": 94.7,
-    "spirit": 69.2
-  },
-  "needs_at": "2026-12-15T13:01:46+00:00",
+  "needs_at": "2026-12-15T13:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2214,7 +2219,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T13:01:46+00:00",
+    "updated": "2026-12-15T13:30:31+00:00",
     "seen_until": "2026-12-15T12:55:40+00:00"
   },
   "gifts": [
@@ -2508,5 +2513,5 @@
       }
     }
   },
-  "exported": "2026-12-15T13:01:46+00:00"
+  "exported": "2026-12-15T13:30:31+00:00"
 }
