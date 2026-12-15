@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T23:22:31+00:00",
+    "since": "2026-12-15T23:25:33+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
     "note": "continue",
-    "thought": "I keep checking the stone joints. The stair feels solid but my mind nags for more than counting."
+    "thought": "I’ve been counting stones all day and it’s starting to feel like a loop. The walls are steady, but my mind isn’t."
   },
   "needs": {
-    "rest": 69.6,
+    "rest": 66.6,
     "warmth": 76.9,
-    "inspiration": 88.3,
+    "inspiration": 91.8,
     "spirit": 72.8
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 88.3,
     "spirit": 73.2
   },
-  "needs_at": "2026-12-15T23:22:31+00:00",
+  "needs_at": "2026-12-15T23:25:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2502,5 +2502,5 @@
       }
     }
   },
-  "exported": "2026-12-15T23:22:31+00:00"
+  "exported": "2026-12-15T23:25:33+00:00"
 }
