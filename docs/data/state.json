@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T16:00:45+00:00",
+    "applied_until": "2026-12-15T16:30:39+00:00",
     "live_thought": {
-      "text": "Stone cold, fire steady, ink ready.",
-      "time": "2026-12-15T16:00:45+00:00"
+      "text": "The fire's glow keeps the morning quiet.",
+      "time": "2026-12-15T16:30:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T16:00:45+00:00",
+    "since": "2026-12-15T16:30:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.9,
+    "warmth": 66.7,
+    "inspiration": 100.0,
+    "spirit": 66.1
+  },
+  "needs_prev": {
     "rest": 90.6,
     "warmth": 68.1,
     "inspiration": 100.0,
     "spirit": 66.4
   },
-  "needs_prev": {
-    "rest": 92.2,
-    "warmth": 70.5,
-    "inspiration": 100.0,
-    "spirit": 66.8
-  },
-  "needs_at": "2026-12-15T16:00:45+00:00",
+  "needs_at": "2026-12-15T16:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2229,7 +2229,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T16:00:45+00:00",
+    "updated": "2026-12-15T16:30:39+00:00",
     "seen_until": "2026-12-15T14:55:41+00:00"
   },
   "gifts": [
@@ -2483,7 +2483,29 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "jester-202612151812",
+        "kind": "jester",
+        "start": "2026-12-15T18:12:00+00:00",
+        "end": "2026-12-15T19:09:00+00:00",
+        "variant": {
+          "size": 0.98,
+          "hue": 0.046,
+          "mark": "",
+          "age": "",
+          "kind": "hostile"
+        },
+        "render": "jester",
+        "nature": "hostile",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "a playbill pasted to the old post by the road, with no name on it"
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2526,5 +2548,5 @@
       }
     }
   },
-  "exported": "2026-12-15T16:00:45+00:00"
+  "exported": "2026-12-15T16:30:39+00:00"
 }
