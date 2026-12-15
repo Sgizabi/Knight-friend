@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-15T17:30:33+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-15T18:00:41+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay by the fire and watch the road.",
+  "thought": "Another mystery? Let’s see what shows up."
 }
