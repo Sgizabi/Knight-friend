@@ -2487,8 +2487,8 @@
           "age": "",
           "kind": "hostile"
         },
-        "caption": "You speak; if it hears, it gives no sign. The red-masked figure tilts its head toward the keep, bells unmoving, and traces a slow line in the dirt with a long finger. It says: \"Cold air, mostly.\"",
-        "caption_at": "2026-12-15T18:02:03+00:00",
+        "caption": "You get ready in time. It stands far back on the grass, bells still, and tilts its head to watch the knight lock the gate with quiet competence. It says: \"The lock bites. The silence follows.\"",
+        "caption_at": "2026-12-15T18:03:23+00:00",
         "chose": {
           "choice": "prepare",
           "at": "2026-12-15T18:03:21+00:00"
@@ -2546,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-15T18:03:21+00:00"
+  "exported": "2026-12-15T18:03:23+00:00"
 }
