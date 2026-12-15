@@ -82,11 +82,16 @@
           "Maybe I should label the jars."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-15T19:30:33+00:00",
+    "live_thought": {
+      "text": "The steel bites, but the stone holds steady.",
+      "time": "2026-12-15T19:30:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T19:01:55+00:00",
+    "since": "2026-12-15T19:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 78.3,
+    "warmth": 72.2,
+    "inspiration": 94.6,
+    "spirit": 73.9
+  },
+  "needs_prev": {
     "rest": 79.7,
     "warmth": 72.8,
     "inspiration": 94.6,
     "spirit": 74.5
   },
-  "needs_prev": {
-    "rest": 82.2,
-    "warmth": 71.9,
-    "inspiration": 91.6,
-    "spirit": 75.1
-  },
-  "needs_at": "2026-12-15T19:01:56+00:00",
+  "needs_at": "2026-12-15T19:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -163,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2216,7 +2221,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T19:01:55+00:00",
+    "updated": "2026-12-15T19:30:33+00:00",
     "seen_until": "2026-12-15T18:55:49+00:00"
   },
   "gifts": [
@@ -2310,6 +2315,12 @@
         "end": "2026-12-17T01:26:48+00:00",
         "kind": "wind",
         "intensity": 0.33
+      },
+      {
+        "start": "2026-12-17T01:26:48+00:00",
+        "end": "2026-12-17T05:10:12+00:00",
+        "kind": "wind",
+        "intensity": 0.3
       }
     ],
     "effects": {
@@ -2471,36 +2482,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "jester-202612151812",
-        "kind": "jester",
-        "start": "2026-12-15T18:12:00+00:00",
-        "end": "2026-12-15T19:09:00+00:00",
-        "variant": {
-          "size": 0.98,
-          "hue": 0.046,
-          "mark": "",
-          "age": "",
-          "kind": "hostile"
-        },
-        "caption": "You get ready in time. It stands far back on the grass, bells still, and tilts its head to watch the knight lock the gate with quiet competence. It says: \"The lock bites. The silence follows.\"",
-        "caption_at": "2026-12-15T18:03:23+00:00",
-        "chose": {
-          "choice": "prepare",
-          "at": "2026-12-15T18:03:21+00:00"
-        },
-        "where": "keep",
-        "render": "jester",
-        "nature": "hostile",
-        "met": true,
-        "times": 0,
-        "help": 0,
-        "help_full": 5,
-        "help_open": false,
-        "help_sends": true
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2543,5 +2525,5 @@
       }
     }
   },
-  "exported": "2026-12-15T19:01:56+00:00"
+  "exported": "2026-12-15T19:30:33+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "points": 74,
+  "points": 78,
   "step": 2,
   "kinds": {
     "fog": {
@@ -142,7 +142,10 @@
         "I clear the table, bank the fire, and reinforce the gate."
       ],
       "name": "Bell‑masked Wanderer",
-      "note": "It stood on the grass, silent bells catching light, rolled its wrist before a trick. It said the wrist betrays the hand and later mentioned cold air."
+      "note": "It stood on the grass, silent bells catching light, rolled its wrist before a trick. It said the wrist betrays the hand and later mentioned cold air.",
+      "first": "2026-12-15T18:12:00+00:00",
+      "count": 1,
+      "last": "2026-12-15T18:12:00+00:00"
     }
   },
   "people": {

@@ -816,7 +816,8 @@
         "approach": "distant",
         "doing": "It stands still on the open grass, far from the wall. It tilts its head, the split red mask fixed on the knight's back.",
         "says": "No bells today."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "traveller-202612161327",
