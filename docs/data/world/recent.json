@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-07T21:01:38+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I found a thin green moss on the underside of a courtyard slab. It looks like it could spread if I ignore it. A robin hopped onto the same stone, peered at me, then flew off.",
-    "creations": []
-  },
-  {
     "time": "2026-12-07T23:01:42+00:00",
     "activity": "craft",
     "mood": "content",
@@ -503,6 +494,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I checked the stair again. Mortar still holds, no shift. A mouse darted across the floor near the hearth, snatched a crumb, then vanished. The fire crackled steady, no complaints.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T17:01:47+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I set the new Kindling Holder with Lip on the table and dropped a pinecone in it. The cone sat firm. A moth fluttered near the flame, then veered away. The sky is clear, so the light is bright. I noted the holder feels sturdy enough for the next batch of twigs.",
     "creations": []
   }
 ]

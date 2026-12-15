@@ -30,22 +30,22 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 218,
-    "last_wake": "2026-12-15T15:01:47+00:00",
+    "wakeups": 219,
+    "last_wake": "2026-12-15T17:01:47+00:00",
     "nights_slept_through": 103
   },
   "plan": {
-    "start": "2026-12-15T15:01:47+00:00",
+    "start": "2026-12-15T17:01:47+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
-        "note": "warm up",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Stone work feels solid today."
+          "The fire seems less demanding today."
         ]
       },
       {
@@ -53,52 +53,47 @@
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "adjust kindling tray",
+        "note": "",
         "thoughts": [
-          "Can I make the lip a bit deeper?"
+          "Can I improve the holder's lip angle?"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Seedlings look eager under the sun."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "update inventory list",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Glass shards still clink in the jar."
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "inspect woodshed logs",
-        "thoughts": [
-          "Those twigs could use a tighter stack."
+          "List the next repair tasks."
         ]
       }
-    ],
-    "applied_until": "2026-12-15T17:00:38+00:00",
-    "live_thought": {
-      "text": "The fire's glow keeps the morning quiet.",
-      "time": "2026-12-15T16:30:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-15T17:00:40+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-15T17:01:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make another holder to keep kindling from rolling away",
-    "thought": "The fire's steady crack seems like a coworker reminding me I still have room for one more holder."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 90.2,
-    "warmth": 67.7,
-    "inspiration": 100.0,
-    "spirit": 65.8
+    "rest": 84.2,
+    "warmth": 71.1,
+    "inspiration": 88.0,
+    "spirit": 72.6
   },
   "needs_prev": {
     "rest": 89.9,
@@ -106,7 +101,7 @@
     "inspiration": 100.0,
     "spirit": 66.1
   },
-  "needs_at": "2026-12-15T17:00:40+00:00",
+  "needs_at": "2026-12-15T17:01:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,140 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Glass‑Shard Lamp Base",
-        "about": "A low stand that holds a cluster of glass shards for a lamp",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.08,
-              0.08,
-              0.25
-            ],
-            "pos": [
-              0.0,
-              0.125,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#6b4e37"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.07,
-              0.07,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#6b4e37"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.41,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#6b4e37"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.06,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.47,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8a7f7e"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.025
-            ],
-            "pos": [
-              0.03,
-              0.55,
-              0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0c4de"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.02
-            ],
-            "pos": [
-              -0.02,
-              0.53,
-              -0.04
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0c4de"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.018
-            ],
-            "pos": [
-              0.01,
-              0.58,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#b0c4de"
-          }
-        ],
-        "made": "2026-12-12T17:30:37+00:00"
-      },
       {
         "name": "Glass‑Shard Lantern Stand",
         "about": "A small stand for a lantern, with a detachable base and slots for glass shards.",
@@ -2126,6 +1987,128 @@
           }
         ],
         "made": "2026-12-15T02:33:39+00:00"
+      },
+      {
+        "name": "Kindling Holder with Lip",
+        "about": "A small tray with raised edges for kindling, fits on a table",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.02,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.06,
+              0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.4,
+              0.1,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.06,
+              -0.09
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              -0.19,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.1,
+              0.2
+            ],
+            "pos": [
+              0.19,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.38,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.12,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          }
+        ],
+        "made": "2026-12-15T17:00:43+00:00"
       }
     ],
     "buildings": [
@@ -2229,8 +2212,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T16:30:39+00:00",
-    "seen_until": "2026-12-15T14:55:41+00:00"
+    "updated": "2026-12-15T17:01:47+00:00",
+    "seen_until": "2026-12-15T16:55:38+00:00"
   },
   "gifts": [
     "oak"
@@ -2550,5 +2533,5 @@
       }
     }
   },
-  "exported": "2026-12-15T17:00:40+00:00"
+  "exported": "2026-12-15T17:01:47+00:00"
 }
