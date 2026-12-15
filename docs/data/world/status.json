@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T23:22:29+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-15T23:22:31+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "I keep checking the stone joints. The stair feels solid but my mind nags for more than counting."
 }
