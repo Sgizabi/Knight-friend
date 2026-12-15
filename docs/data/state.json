@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T02:36:39+00:00",
+    "since": "2026-12-15T02:39:42+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
     "note": "record stone sizes and positions for future repairs",
-    "thought": "The wind is loud but the fire feels steady, I could use the time to note the stones again."
+    "thought": "The wind is howling but the fire seems steady enough."
   },
   "needs": {
-    "rest": 58.7,
+    "rest": 55.7,
     "warmth": 84.5,
-    "inspiration": 68.6,
+    "inspiration": 78.0,
     "spirit": 80.9
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 71.2,
     "spirit": 76.8
   },
-  "needs_at": "2026-12-15T02:36:39+00:00",
+  "needs_at": "2026-12-15T02:39:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2484,5 +2484,5 @@
       }
     }
   },
-  "exported": "2026-12-15T02:36:39+00:00"
+  "exported": "2026-12-15T02:39:42+00:00"
 }
