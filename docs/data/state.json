@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T23:28:35+00:00",
+    "since": "2026-12-15T23:31:37+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
     "note": "continue",
-    "thought": "I’ve been on the stairs and walls all day. The stone feels steady, but I’m itching for something else."
+    "thought": "I’ve been on the stone-counting loop all day. The walls feel steady, but my mind is itching for a change. Still, I’ll finish the count for tonight."
   },
   "needs": {
-    "rest": 63.6,
+    "rest": 60.6,
     "warmth": 76.9,
-    "inspiration": 94.8,
+    "inspiration": 97.8,
     "spirit": 72.8
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 88.3,
     "spirit": 73.2
   },
-  "needs_at": "2026-12-15T23:28:35+00:00",
+  "needs_at": "2026-12-15T23:31:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2502,5 +2502,5 @@
       }
     }
   },
-  "exported": "2026-12-15T23:28:35+00:00"
+  "exported": "2026-12-15T23:31:37+00:00"
 }
