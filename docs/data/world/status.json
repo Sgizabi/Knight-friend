@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T02:30:34+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "since": "2026-12-15T02:33:36+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "record stone sizes and positions for later repair reference",
-  "thought": "The wind rattles the roof but the Kindling Holders are steady. I could keep counting stones while the fire burns."
+  "note": "make",
+  "thought": "The wind keeps rattling the roof, but the fire is steady. I could use the extra weight of a little stone shelf to keep the kindling from rolling away."
 }
