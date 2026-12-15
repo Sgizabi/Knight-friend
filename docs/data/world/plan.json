@@ -1,7 +1,7 @@
 {
   "start": "2026-12-15T11:00:35+00:00",
   "mood": "content",
-  "applied_until": "2026-12-15T12:00:37+00:00",
+  "applied_until": "2026-12-15T12:30:39+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "The wind hums, stone stays, fire flickers steady.",
-    "time": "2026-12-15T12:00:37+00:00"
+    "text": "Stone cold, wind humming, fire steady.",
+    "time": "2026-12-15T12:30:39+00:00"
   }
 }
