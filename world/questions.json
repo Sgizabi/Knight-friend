@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261213",
-      "items": [
-        {
-          "id": "t20261213-0",
-          "text": "How’s the lantern stand’s glow holding up?"
-        },
-        {
-          "id": "t20261213-1",
-          "text": "Did the sparrow like the seed you dropped?"
-        },
-        {
-          "id": "t20261213-2",
-          "text": "Any plans for that odd-shaped stone in the wall?"
-        },
-        {
-          "id": "t20261213-3",
-          "text": "Did the crow stare you down while you fixed the roof?"
-        },
-        {
-          "id": "t20261213-4",
-          "text": "What’s your favorite thing about the new bathhouse?"
-        },
-        {
-          "id": "t20261213-5",
-          "text": "Do you ever hear the owl’s hoot while you work?"
-        }
-      ]
-    },
-    {
       "date": "20261214",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261214-5",
           "text": "What’s the story behind that glowing skin you traded?"
+        }
+      ]
+    },
+    {
+      "date": "20261215",
+      "items": [
+        {
+          "id": "t20261215-0",
+          "text": "Did the sparrow like the new kindling holder?"
+        },
+        {
+          "id": "t20261215-1",
+          "text": "How's the wind treating your roof these days?"
+        },
+        {
+          "id": "t20261215-2",
+          "text": "Did that glass shard jar ever clatter on its own?"
+        },
+        {
+          "id": "t20261215-3",
+          "text": "What’s the weirdest thing you’ve found in the stair’s mortar?"
+        },
+        {
+          "id": "t20261215-4",
+          "text": "Is the bathhouse finally warm enough for a soak?"
+        },
+        {
+          "id": "t20261215-5",
+          "text": "Do you ever miss the sound of a real fireplace crackle?"
         }
       ]
     }

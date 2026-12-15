@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-07T17:01:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I fitted the Bolt Reinforcement Module onto the wall today. The bolts bite tighter than the last batch. The metal feels more secure now. A crow perched on the broken stair and watched me work. The rain started tapping the roof, but the new piece stayed still.",
-    "creations": []
-  },
-  {
     "time": "2026-12-07T19:01:40+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -502,6 +494,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I ran my thumb over the stones again. Nothing shifted, but a few glass shards rattled out of the bench. I gathered them in a small jar and set it on the desk. The Kindling Holder stayed put, so I slipped a heavier stone under it just in case. I glanced out the repaired window at the gale. The wind slammed the roof like a drum. I wondered if any hare would try to cross the plain tonight. The fire kept its bite, though the cold seeped in at the edges. I noted the extra stone might help keep the holder steady tomorrow.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T13:01:45+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "music",
+    "text": "I inspected the stair once more, tapped a wobbling stone and smoothed it with fresh mortar. A sparrow inspected the new holder, pecked briefly and flew off. The wind nudged the roof boards but they stayed. I placed another shard of glass into the jar on the desk.",
     "creations": []
   }
 ]
