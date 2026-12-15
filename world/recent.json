@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-08T01:01:37+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I walked the courtyard again, but the rain kept the stones slick. No new cracks showed, but a small fox slipped past the forge doorway and vanished behind the woodshed. I noted the dampness on my boots and thought the rain might actually help the mortar set faster.",
-    "creations": []
-  },
-  {
     "time": "2026-12-08T02:40:47+00:00",
     "activity": "evening",
     "mood": "content",
@@ -503,6 +494,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I walked the repaired stair again, tapping each joint with my thumb. No movement. A beetle crawled across the new mortar and vanished under a stone. The fire stayed steady, no complaints. I added a fresh twig to the jar of glass shards, just because I could.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T21:01:43+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I moved the glass jar of shards onto the workbench to keep it steady. A robin landed on the glasshouse sill, peered inside, then hopped off. The sky stays bright, and I wondered if the fog will hide the deer later.",
     "creations": []
   }
 ]
