@@ -1,15 +1,15 @@
 {
-  "start": "2026-12-15T01:01:49+00:00",
+  "start": "2026-12-15T02:40:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up a bit",
       "thoughts": [
-        "The wind sounds like a drum."
+        "The fire is a noisy coworker again"
       ]
     },
     {
@@ -17,19 +17,9 @@
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "tighten a bolt on the forge",
       "thoughts": [
-        "Can I make a holder that catches rain?"
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "read",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "These lists never end."
+        "Better tighten it before the wind shoves"
       ]
     },
     {
@@ -37,15 +27,10 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "",
+      "note": "catch some rest",
       "thoughts": [
-        "Hope the roof holds through the night."
+        "Hope the roof holds through the night"
       ]
     }
-  ],
-  "applied_until": "2026-12-15T02:00:35+00:00",
-  "live_thought": {
-    "text": "The wind rattles the panes, the fire steadies me",
-    "time": "2026-12-15T02:00:35+00:00"
-  }
+  ]
 }
