@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T14:00:39+00:00",
+    "applied_until": "2026-12-15T14:30:31+00:00",
     "live_thought": {
-      "text": "The light hits the stone, warm and steady.",
-      "time": "2026-12-15T14:00:39+00:00"
+      "text": "The fire's glow holds the morning quiet.",
+      "time": "2026-12-15T14:30:31+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T14:00:39+00:00",
+    "since": "2026-12-15T14:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 95.3,
+    "warmth": 65.1,
+    "inspiration": 98.5,
+    "spirit": 67.6
+  },
+  "needs_prev": {
     "rest": 95.0,
     "warmth": 64.1,
     "inspiration": 98.5,
     "spirit": 68.0
   },
-  "needs_prev": {
-    "rest": 96.6,
-    "warmth": 66.5,
-    "inspiration": 98.2,
-    "spirit": 68.4
-  },
-  "needs_at": "2026-12-15T14:00:39+00:00",
+  "needs_at": "2026-12-15T14:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -154,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2219,7 +2219,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T14:00:39+00:00",
+    "updated": "2026-12-15T14:30:31+00:00",
     "seen_until": "2026-12-15T12:55:40+00:00"
   },
   "gifts": [
@@ -2307,6 +2307,12 @@
         "end": "2026-12-16T20:07:27+00:00",
         "kind": "gale",
         "intensity": 0.72
+      },
+      {
+        "start": "2026-12-16T20:07:27+00:00",
+        "end": "2026-12-17T01:26:48+00:00",
+        "kind": "wind",
+        "intensity": 0.33
       }
     ],
     "effects": {
@@ -2513,5 +2519,5 @@
       }
     }
   },
-  "exported": "2026-12-15T14:00:39+00:00"
+  "exported": "2026-12-15T14:30:32+00:00"
 }
