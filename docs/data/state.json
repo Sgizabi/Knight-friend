@@ -78,11 +78,16 @@
           "List the next repair tasks."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-15T17:30:33+00:00",
+    "live_thought": {
+      "text": "The pinecone sits, the flame flickers, ideas warm the stone.",
+      "time": "2026-12-15T17:30:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T17:01:47+00:00",
+    "since": "2026-12-15T17:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 84.0,
+    "warmth": 74.7,
+    "inspiration": 88.0,
+    "spirit": 72.1
+  },
+  "needs_prev": {
     "rest": 84.2,
     "warmth": 71.1,
     "inspiration": 88.0,
     "spirit": 72.6
   },
-  "needs_prev": {
-    "rest": 89.9,
-    "warmth": 66.7,
-    "inspiration": 100.0,
-    "spirit": 66.1
-  },
-  "needs_at": "2026-12-15T17:01:47+00:00",
+  "needs_at": "2026-12-15T17:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2212,7 +2217,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T17:01:47+00:00",
+    "updated": "2026-12-15T17:30:33+00:00",
     "seen_until": "2026-12-15T16:55:38+00:00"
   },
   "gifts": [
@@ -2533,5 +2538,5 @@
       }
     }
   },
-  "exported": "2026-12-15T17:01:47+00:00"
+  "exported": "2026-12-15T17:30:33+00:00"
 }

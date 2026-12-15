@@ -42,5 +42,10 @@
         "List the next repair tasks."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-15T17:30:33+00:00",
+  "live_thought": {
+    "text": "The pinecone sits, the flame flickers, ideas warm the stone.",
+    "time": "2026-12-15T17:30:33+00:00"
+  }
 }
