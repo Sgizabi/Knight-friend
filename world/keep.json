@@ -14460,6 +14460,128 @@
         }
       ],
       "made": "2026-12-14T23:01:00+00:00"
+    },
+    {
+      "name": "Kindling Holder with Lip",
+      "about": "A small wooden‑look holder for twigs, with a raised lip to keep them from rolling off",
+      "placement": "table",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.3,
+            0.02,
+            0.2
+          ],
+          "pos": [
+            0.0,
+            0.01,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.25,
+            0.15,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.09,
+            0.09
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.25,
+            0.15,
+            0.02
+          ],
+          "pos": [
+            0.0,
+            0.09,
+            -0.09
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.15,
+            0.2
+          ],
+          "pos": [
+            -0.14,
+            0.09,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.02,
+            0.15,
+            0.2
+          ],
+          "pos": [
+            0.14,
+            0.09,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.04,
+            0.04,
+            0.1
+          ],
+          "pos": [
+            0.0,
+            0.16,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b5a2b"
+        }
+      ],
+      "made": "2026-12-15T01:00:46+00:00"
     }
   ],
   "buildings": [

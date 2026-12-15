@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-15T01:00:43+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-15T01:01:49+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "craft a new Kindling Holder with Lip for the hearth",
-  "thought": "I’ve been looping over the same stones all day. The wind is howling, but the fire’s still steady. I think I’ll make another kindling holder so the fire has a pr"
+  "note": "",
+  "thought": ""
 }

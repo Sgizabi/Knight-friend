@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-07T13:01:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I assembled the oil lantern from scrap wood and bits of metal. The wick catches quickly, giving a steady glow on the table. The stray cat hopped onto the bench, sniffed the light, then settled. I slipped a few extra shards into the Shard Keeper, just to see if they stay put. The morning feels dry.",
-    "creations": []
-  },
-  {
     "time": "2026-12-07T15:01:47+00:00",
     "activity": "craft",
     "mood": "content",
@@ -502,6 +494,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I set the new Kindling Holder with Lip on the floor near the hearth. It caught a stray twig that tried to roll away. A sparrow inspected it, then flew. The wind rattled the roof but the holder stayed put.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T01:01:49+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I positioned the new holder by the hearth. It sat steady despite the gusts. No twig rolled off this time. A robin hopped onto the lip, pecked briefly, then left. The fire crackled louder as the wind slammed the roof. I noted the extra weight might help it stay put.",
     "creations": []
   }
 ]
