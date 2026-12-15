@@ -80,18 +80,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T01:00:40+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-15T01:00:43+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "craft a new Kindling Holder with Lip for the hearth",
+    "thought": "I’ve been looping over the same stones all day. The wind is howling, but the fire’s still steady. I think I’ll make another kindling holder so the fire has a pr"
   },
   "needs": {
-    "rest": 67.2,
-    "warmth": 82.0,
+    "rest": 68.2,
+    "warmth": 82.6,
     "inspiration": 82.2,
-    "spirit": 73.4
+    "spirit": 72.8
   },
   "needs_prev": {
     "rest": 67.2,
@@ -99,7 +99,7 @@
     "inspiration": 82.2,
     "spirit": 73.4
   },
-  "needs_at": "2026-12-15T01:00:40+00:00",
+  "needs_at": "2026-12-15T01:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2473,5 +2473,5 @@
       }
     }
   },
-  "exported": "2026-12-15T01:00:40+00:00"
+  "exported": "2026-12-15T01:00:43+00:00"
 }
