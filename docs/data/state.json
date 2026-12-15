@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-15T18:00:38+00:00",
+    "applied_until": "2026-12-15T18:30:34+00:00",
     "live_thought": {
-      "text": "That mask is a silent puzzle, but its wrist talks.",
-      "time": "2026-12-15T18:03:25+00:00"
+      "text": "Stone warm, fire steady, ideas flicker like sparks.",
+      "time": "2026-12-15T18:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-15T18:03:25+00:00",
+    "since": "2026-12-15T18:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 82.2,
+    "warmth": 71.9,
+    "inspiration": 91.6,
+    "spirit": 75.1
+  },
+  "needs_prev": {
     "rest": 82.8,
     "warmth": 73.2,
     "inspiration": 91.6,
     "spirit": 75.7
   },
-  "needs_prev": {
-    "rest": 84.0,
-    "warmth": 74.7,
-    "inspiration": 88.0,
-    "spirit": 72.1
-  },
-  "needs_at": "2026-12-15T18:03:25+00:00",
+  "needs_at": "2026-12-15T18:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2217,7 +2217,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T18:03:25+00:00",
+    "updated": "2026-12-15T18:30:34+00:00",
     "seen_until": "2026-12-15T16:55:38+00:00"
   },
   "gifts": [
@@ -2501,8 +2501,7 @@
         "help": 0,
         "help_full": 5,
         "help_open": false,
-        "help_sends": true,
-        "sign": "a playbill pasted to the old post by the road, with no name on it"
+        "help_sends": true
       }
     ],
     "seeing": 2,
@@ -2547,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-15T18:03:25+00:00"
+  "exported": "2026-12-15T18:30:34+00:00"
 }
