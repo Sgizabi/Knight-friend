@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T13:00:39+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-15T13:00:42+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count each stone, note any that have shifted, and add a bit of mortar where needed",
+  "thought": "The wind is loud but the roof holds. I can hear the crows and think about the stones I left on the stair."
 }
