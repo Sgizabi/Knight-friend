@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T02:30:31+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-15T02:30:34+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "record stone sizes and positions for later repair reference",
+  "thought": "The wind rattles the roof but the Kindling Holders are steady. I could keep counting stones while the fire burns."
 }

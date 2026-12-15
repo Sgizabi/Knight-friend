@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T02:30:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-15T02:30:34+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "record stone sizes and positions for later repair reference",
+    "thought": "The wind rattles the roof but the Kindling Holders are steady. I could keep counting stones while the fire burns."
   },
   "needs": {
-    "rest": 60.9,
-    "warmth": 83.6,
-    "inspiration": 71.2,
-    "spirit": 76.8
+    "rest": 67.7,
+    "warmth": 82.7,
+    "inspiration": 72.3,
+    "spirit": 76.1
   },
   "needs_prev": {
     "rest": 60.9,
@@ -106,7 +106,7 @@
     "inspiration": 71.2,
     "spirit": 76.8
   },
-  "needs_at": "2026-12-15T02:30:31+00:00",
+  "needs_at": "2026-12-15T02:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2500,5 +2500,5 @@
       }
     }
   },
-  "exported": "2026-12-15T02:30:31+00:00"
+  "exported": "2026-12-15T02:30:34+00:00"
 }
