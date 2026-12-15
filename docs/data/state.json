@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T18:00:41+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay by the fire and watch the road.",
-    "thought": "Another mystery? Let’s see what shows up."
+    "since": "2026-12-15T18:02:01+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I call out, “What do you need?” and keep an eye on its rolling wrist.",
+    "thought": "This wrist trick is odd, but I’m not scared"
   },
   "needs": {
     "rest": 82.8,
     "warmth": 73.2,
-    "inspiration": 88.9,
-    "spirit": 71.6
+    "inspiration": 91.6,
+    "spirit": 74.4
   },
   "needs_prev": {
     "rest": 84.0,
@@ -106,7 +106,7 @@
     "inspiration": 88.0,
     "spirit": 72.1
   },
-  "needs_at": "2026-12-15T18:00:41+00:00",
+  "needs_at": "2026-12-15T18:02:01+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2490,8 +2490,8 @@
         "caption": "You watch, and it lets you. The figure halts on the distant grass, head tilting as the silent bells catch the light, and fixes the gate with a stare that holds no smirk. It lingers there, motionless, letting the tension stretch until the ai",
         "caption_at": "2026-12-15T18:00:44+00:00",
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-15T18:00:41+00:00"
+          "choice": "speak",
+          "at": "2026-12-15T18:02:01+00:00"
         },
         "where": "keep",
         "render": "jester",
@@ -2546,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-15T18:00:44+00:00"
+  "exported": "2026-12-15T18:02:01+00:00"
 }

@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T18:00:41+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay by the fire and watch the road.",
-  "thought": "Another mystery? Let’s see what shows up."
+  "since": "2026-12-15T18:02:01+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out, “What do you need?” and keep an eye on its rolling wrist.",
+  "thought": "This wrist trick is odd, but I’m not scared"
 }
