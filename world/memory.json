@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.514,
-    "craft": 24.514
+    "repair": 24.533,
+    "craft": 24.533
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -37,9 +37,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 112,
-      "strength": 15.957,
-      "last": "2026-12-15T15:00:45+00:00"
+      "times": 113,
+      "strength": 16.279,
+      "last": "2026-12-15T19:00:53+00:00"
     }
   ],
   "last_long": "2026-12-15T02:30:31+00:00",
@@ -58,7 +58,7 @@
     "Stone warm, fire steady, ideas flicker like sparks."
   ],
   "last_glance": "2026-12-15T18:30:34+00:00",
-  "visits_seen_until": "2026-12-15T16:55:38+00:00",
+  "visits_seen_until": "2026-12-15T18:55:49+00:00",
   "visits_today": {
     "date": "20261209",
     "gift_each": {
@@ -71,13 +71,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261215",
-  "beings_since": [
-    {
-      "time": "2026-12-15T18:00:38+00:00",
-      "kind": "jester",
-      "text": "A playbill pasted to the old post by the road, with no name on it. Bells, faint, from somewhere out past the wall. Then you see it: a lanky figure in saffron-and-teal motley with a bell on every point of its cap, and a white mask with closed, smiling eyes and a wide grin that never changes; behind the mask, where a face should be, there is nothing but a slow swirl of stars. Its bells are silent. It stands square to you and very still, and where the grin was it wears a split red mask with one star-shaped eye. It looks as if it could talk. You chose to watch: I stay by the fire and watch the road. What happened: You watch, and it lets you. The figure halts on the distant grass, head tilting as the silent bells catch the light, and fixes the gate with a stare that holds no smirk. It lingers there, motionless, letting the tension stretch until the air feels thin and cold. It says: \"The wrist"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-15T18:03:25+00:00",
   "games": {
     "tictactoe": {

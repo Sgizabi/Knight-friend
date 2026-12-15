@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-15T17:01:47+00:00",
+  "start": "2026-12-15T19:01:55+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "tower",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "check stair mortar",
+      "thoughts": [
+        "Stone still holds, thank the mortar.",
+        "Counting steps feels like a ritual."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "sharpen tools",
+      "thoughts": [
+        "Blade edge matters more than glory.",
+        "The bellows sigh like an old coworker."
+      ]
+    },
+    {
+      "place": "woodshed",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "feed fire with kindling",
       "thoughts": [
-        "The fire seems less demanding today."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Can I improve the holder's lip angle?"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Seedlings look eager under the sun."
+        "Twigs stay put, finally.",
+        "Hope the fire stays warm longer."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "update inventory",
       "thoughts": [
-        "List the next repair tasks."
+        "Glass shards count: one more.",
+        "Maybe I should label the jars."
       ]
     }
-  ],
-  "applied_until": "2026-12-15T18:30:34+00:00",
-  "live_thought": {
-    "text": "Stone warm, fire steady, ideas flicker like sparks.",
-    "time": "2026-12-15T18:30:34+00:00"
-  }
+  ]
 }

@@ -30,74 +30,73 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 219,
-    "last_wake": "2026-12-15T17:01:47+00:00",
+    "wakeups": 220,
+    "last_wake": "2026-12-15T19:01:55+00:00",
     "nights_slept_through": 103
   },
   "plan": {
-    "start": "2026-12-15T17:01:47+00:00",
+    "start": "2026-12-15T19:01:55+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
+        "place": "tower",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "check stair mortar",
+        "thoughts": [
+          "Stone still holds, thank the mortar.",
+          "Counting steps feels like a ritual."
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "sharpen tools",
+        "thoughts": [
+          "Blade edge matters more than glory.",
+          "The bellows sigh like an old coworker."
+        ]
+      },
+      {
+        "place": "woodshed",
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "feed fire with kindling",
         "thoughts": [
-          "The fire seems less demanding today."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Can I improve the holder's lip angle?"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "Seedlings look eager under the sun."
+          "Twigs stay put, finally.",
+          "Hope the fire stays warm longer."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "sigh",
+        "note": "update inventory",
         "thoughts": [
-          "List the next repair tasks."
+          "Glass shards count: one more.",
+          "Maybe I should label the jars."
         ]
       }
-    ],
-    "applied_until": "2026-12-15T19:00:49+00:00",
-    "live_thought": {
-      "text": "Stone warm, fire steady, ideas flicker like sparks.",
-      "time": "2026-12-15T18:30:34+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-15T19:00:52+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-15T19:01:55+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "check the mortar on the tower stair and note any shifts",
-    "thought": "The fire is steady and the new holder holds its pinecone. I feel the stone under my thumb still firm."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 82.7,
+    "rest": 79.7,
     "warmth": 72.8,
-    "inspiration": 91.6,
+    "inspiration": 94.6,
     "spirit": 74.5
   },
   "needs_prev": {
@@ -106,7 +105,7 @@
     "inspiration": 91.6,
     "spirit": 75.1
   },
-  "needs_at": "2026-12-15T19:00:52+00:00",
+  "needs_at": "2026-12-15T19:01:56+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2217,8 +2216,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-15T18:30:34+00:00",
-    "seen_until": "2026-12-15T16:55:38+00:00"
+    "updated": "2026-12-15T19:01:55+00:00",
+    "seen_until": "2026-12-15T18:55:49+00:00"
   },
   "gifts": [
     "oak"
@@ -2544,5 +2543,5 @@
       }
     }
   },
-  "exported": "2026-12-15T19:00:52+00:00"
+  "exported": "2026-12-15T19:01:56+00:00"
 }
