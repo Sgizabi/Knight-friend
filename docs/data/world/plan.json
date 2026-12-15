@@ -1,41 +1,50 @@
 {
-  "start": "2026-12-15T21:01:43+00:00",
-  "mood": "content",
+  "start": "2026-12-15T23:01:49+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "review sketches",
+      "thoughts": [
+        "Charcoal still smells of smoke.",
+        "Maybe I can use this for inventory labels."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "spark",
+      "note": "tighten bolts on forge",
       "thoughts": [
-        "Need to tighten the jar lid before it rolls."
+        "Bolt heads are rustier than expected.",
+        "Forge could use a new hammer."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "bookshelf",
+      "action": "read",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "spark",
+      "note": "look up fire drawing techniques",
       "thoughts": [
-        "Those seedlings look eager for the fog."
+        "Wiki says charcoal works better on rough paper.",
+        "Need more paper."
       ]
     },
     {
-      "place": "forge",
-      "action": "stand",
+      "place": "bedroll",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "zzz",
+      "note": "short rest",
       "thoughts": [
-        "Maybe I can forge a small tool for glass handling."
+        "Warm enough for a nap.",
+        "Dream of a roof that never leaks."
       ]
     }
-  ],
-  "applied_until": "2026-12-15T22:30:32+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone warm, ideas still flicker.",
-    "time": "2026-12-15T22:30:32+00:00"
-  }
+  ]
 }

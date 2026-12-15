@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-08T02:40:47+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I tightened the two new roof plates onto the east wall. The metal was cold, but the bolts held. While I was working a tiny icicle formed on the edge of the metal; it melted quickly as the fire's heat drifted in. A sparrow landed on the forge door and stared at me for a moment before hopping away. I noticed a faint smell of wet pine from the woodshed; the logs are still dry enough. The candle on the desk flickered unevenly, reminding me to check the wick later. The rain kept drumming, but the new pieces stayed put.",
-    "creations": []
-  },
-  {
     "time": "2026-12-08T13:31:32+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -503,6 +495,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I moved the glass jar of shards onto the workbench to keep it steady. A robin landed on the glasshouse sill, peered inside, then hopped off. The sky stays bright, and I wondered if the fog will hide the deer later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-15T23:01:49+00:00",
+    "activity": "flame-sketches",
+    "label": "Flame Sketches",
+    "mood": "restless",
+    "emote": "spark",
+    "text": "I tried the flame sketches. Charcoal smudged the paper, but the shapes looked like twisted roots. The fire flickered and I laughed at how serious I felt. I set the sketch aside and stacked the kindling holders, noticing one leg wobble a bit.",
     "creations": []
   }
 ]

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-15T23:00:46+00:00",
+  "awake": false,
+  "since": "2026-12-15T23:01:49+00:00",
   "place": "fire",
-  "action": "draw",
+  "action": "sit",
   "emote": "dots",
-  "note": "Add a new pastime to break the monotony and use the fire for a small creative break.",
-  "thought": "I've been counting stones all day. It's steady but I want to try something different."
+  "note": "",
+  "thought": ""
 }
