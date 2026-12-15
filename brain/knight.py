@@ -19,6 +19,7 @@ import random
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -29,6 +30,7 @@ import life  # noqa: E402
 import letterbox  # noqa: E402
 import site_builder  # noqa: E402
 import visitors as visits  # noqa: E402
+import wake_store  # noqa: E402
 import weather  # noqa: E402
 import animals  # noqa: E402
 import creatures  # noqa: E402
@@ -142,13 +144,7 @@ def iso(moment=None):
 
 
 def load(name, default):
-    path = WORLD / name
-    if not path.exists():
-        return default
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return default
+    return wake_store.read(WORLD / name, default)
 
 
 def save(name, value):
@@ -398,7 +394,7 @@ def _check_in_mode(session):
     identity = load("identity.json", {})
     if not identity.get("name"):
         return "wake"
-    if creatures.enabled() and encounter_room(today_usage()) and encounters.due(WORLD, asleep=is_night()):
+    if creatures.enabled() and encounter_room(today_usage()) and encounters.due(WORLD, asleep=is_night(), queue=False):
         return "encounter"
     def since(stamp):              # minutes since a time; "never" counts as long ago
         m = minutes_since(stamp)
@@ -544,23 +540,54 @@ def worn_sentences(entries, k=8, limit=5):
     return [g[0] for g in worn[:limit]]
 
 
-def checkpoint(message):
-    """In the cloud, save progress to GitHub so the website sees it mid-session."""
-    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("KNIGHT_PRACTICE"):
+def publishing():
+    return os.environ.get("GITHUB_ACTIONS") == "true" and not os.environ.get("KNIGHT_PRACTICE")
+
+
+def preview(message):
+    """Show progress while the authoritative world still describes the last complete wake."""
+    if not publishing():
         return
     try:
-        # the website's copy of what the home page reads, fresh on every save (not only on full
-        # wake-ups: a glance or a meeting changes the bestiary, his status, his memory too)
-        site_builder.mirror_world(WORLD, DOCS)
-        subprocess.run(["git", "add", "world", "docs"], cwd=ROOT, check=True)
-        changed = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode
-        if not changed:
+        for source, name in [(DOCS / "data/state.json", "state.json"),
+                             (WORLD / "status.json", "world/status.json")]:
+            dest = ROOT / "docs/data" / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            temp = DOCS.parent / "display.tmp"
+            temp.write_bytes(source.read_bytes())
+            temp.replace(dest)
+        checkpoint(message, preview_only=True)
+    except (OSError, subprocess.CalledProcessError) as err:
+        print(f"::warning::Mid-session display stale, will retry at final save ({err})")
+
+
+def checkpoint(message, preview_only=False):
+    if not publishing():
+        return
+
+    def git(*args, check=True):
+        return subprocess.run(["git", *args], cwd=ROOT, check=check).returncode
+
+    paths = ("docs/data",) if preview_only else ("world", "docs")
+    git("add", *paths)
+    changed = git("diff", "--cached", "--quiet", check=False)
+    if changed == 1:
+        git("commit", "-q", "-m", message)
+    elif changed:
+        raise subprocess.CalledProcessError(changed, "git diff --cached --quiet")
+    # Retry publication of the same commit, even if the index is now clean.
+    # A mailbox delivery may have raced us. Never push through a failed rebase.
+    for attempt in range(1 if preview_only else 3):
+        try:
+            if not preview_only:
+                git("pull", "-q", "--rebase")
+            git("push", "-q")
             return
-        subprocess.run(["git", "commit", "-q", "-m", message], cwd=ROOT, check=True)
-        subprocess.run(["git", "pull", "-q", "--rebase"], cwd=ROOT, check=False)
-        subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True)
-    except subprocess.CalledProcessError as err:
-        print(f"[checkpoint failed: {err}]")
+        except subprocess.CalledProcessError:
+            if preview_only or attempt == 2 or any((ROOT / ".git" / d).exists()
+                                                   for d in ("rebase-apply", "rebase-merge")):
+                raise
+            time.sleep(3 * (attempt + 1))
 
 
 # --------------------------------------------------------------------------
@@ -605,7 +632,12 @@ class Knight:
         ]
         reply = self.brain.chat(messages, max_tokens=max_tokens, json_mode=json_mode, effort=effort,
                                 temperature=temperature)
-        return parse_json(reply) if json_mode else reply
+        if not json_mode:
+            return reply
+        data = parse_json(reply)
+        if not isinstance(data, dict):
+            raise LLMError("expected a JSON object")
+        return data
 
     def who_am_i(self):
         """Its character sheet: what it wrote at birth (locked) plus what it has added since."""
@@ -863,10 +895,12 @@ class Knight:
             place = f"raise:{plot}" if plot is not None else "courtyard"
         self.set_status(True, place, action, "dots", decision.get("intention") or decision["subject"],
                         thought=decision.get("waking_thought", ""))
-        checkpoint(f"{self.identity['name']} goes to the {place}")
+        preview(f"{self.identity['name']} goes to the {place}")
         needs_before = {n: self.needs[n] for n in life.NEEDS}
         try:
             result = handler(decision) if handler else None
+        except DailyLimit:
+            raise
         except LLMError as err:
             result = {"summary": f"tried to {activity} but the thought slipped away ({err})"}
         if result is None:
@@ -1648,6 +1682,9 @@ class Knight:
             f'section must be one of {SHEET_SECTIONS}.\n'
             'Reply as JSON: {"summary": "", "add": [{"section": "", "text": ""}], "drop": []}'
         ), max_tokens=1600)
+        if not isinstance(data.get("summary", ""), str) or any(
+                not isinstance(data.get(key, []), list) for key in ("add", "drop")):
+            raise LLMError("incomplete condensation reply")
         summary = str(data.get("summary") or "").strip()
         if summary:
             self.memory["summary"] = summary[:2000]
@@ -1674,6 +1711,9 @@ class Knight:
                 "time": iso(), "kind": "lived", "plan": [[s["place"], s["action"], s["minutes"]] for s in last_plan["steps"]],
                 "since": last_plan.get("applied_until") or last_plan.get("start"), "mood": last_plan.get("mood"),
                 "before": before, "after": {n: self.needs[n] for n in life.NEEDS}})
+            # A failed glance still saves its needs. Keep the matching time boundary.
+            last_plan["applied_until"] = iso()
+            save("plan.json", last_plan)
         return last_plan
 
     def sleep_on(self, last_plan, early=False):
@@ -1843,7 +1883,7 @@ class Knight:
                     x["where"] = where
             (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
             self.set_status(True, place, action, emote, how[:100], thought=thought)
-            checkpoint(f"{self.identity['name']} faces something")
+            preview(f"{self.identity['name']} faces something")
             out = encounters.resolve(a, choice, how, {
                 "needs": self.needs, "body": self.body, "keep": self.keep, "entry": entry, "prepared": prepared,
                 "step": step, "week": encounters.recent(WORLD), "now": now(), "said": [h["happened"] for h in history],
@@ -1891,6 +1931,8 @@ class Knight:
                  'and anything you learned about it. Only what happened above; add nothing that did not.'
                  + (neighbours.CORRECT if nb and entry.get("note") else "") + '"}')), max_tokens=700, temperature=0.8)
         except LLMError as err:
+            if isinstance(err, DailyLimit):
+                self.note_limit = err  # finish recording the encounter before marking the day spent
             print(f"  [no note this time: {err}]")
             after = {}
         name = re.sub(r"\s+", " ", str(after.get("name") or "")).strip(" .\"")[:50]
@@ -1976,7 +2018,7 @@ class Knight:
                 x["caption"], x["caption_at"] = text[:240], iso()
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
         life.export_state(WORLD, DOCS)
-        checkpoint(f"{self.identity.get('name', 'The knight')} and something at the keep")
+        preview(f"{self.identity.get('name', 'The knight')} and something at the keep")
 
     def glance(self):
         """A light check-in between wake-ups: one passing thought, and a chance to change the
@@ -2032,7 +2074,7 @@ class Knight:
         if found is None:                               # couldn't look; nothing is skipped
             return
         self.memory["visits_seen_until"] = until
-        events = visits.accept(found, self.memory)
+        events = visits.accept(found, self.memory, WORLD)
         by_kind = {k: [e for e in events if e["kind"] == k] for k in visits.KINDS}
         self.had_visitors = bool(events)
 
@@ -2239,6 +2281,10 @@ class Knight:
             data = parse_json(self.brain.chat([{"role": "system", "content": system},
                                                {"role": "user", "content": prompt}],
                                               max_tokens=700, json_mode=True, effort="low", temperature=0.9))
+            if not isinstance(data, dict) or not isinstance(data.get("questions"), list):
+                raise LLMError("expected a list of questions")
+        except DailyLimit:
+            raise
         except LLMError as err:
             print(f"  [no question cards today: {err}]")
             return
@@ -2281,9 +2327,16 @@ class Knight:
                 time.sleep(ROUND_PAUSE)
         self.answer_letters(letter)
         self.reflect(decision, letter)
+        self.reflected = True
         self.memory["beings_since"] = []             # written about now (or passed over, as it chose)
         if self.memory.get("entries_since_condense", 0) >= 8:
-            self.condense()
+            try:
+                self.condense()
+            except DailyLimit:
+                raise
+            except LLMError as err:
+                # The reflection is complete. Keep it and try condensation next wake.
+                print(f"[condensation deferred: {err}]")
         if self.memory.get("questions_date") != visits.keeper_date() and len(self.diary) >= 3:
             self.write_questions()
         self.identity["wakeups"] = self.identity.get("wakeups", 0) + 1
@@ -2300,6 +2353,16 @@ def main():
     parser.add_argument("--mode", choices=["wake", "sleep", "glance", "encounter", "help", "none"],
                         help="what to do (from --is-due); without it, worked out here")
     args = parser.parse_args()
+    if args.is_due and (ROOT / ".knight-ready").exists():
+        raise RuntimeError("Interrupted save. Finish recovery with --mode none before checking due.")
+    if not args.is_due and wake_store.recover(ROOT):
+        wake_store.validate(WORLD)
+        checkpoint("Finish an interrupted save")
+        print("Recovered the previous session. No new check-in this run.")
+        return
+    wake_store.validate(WORLD)
+    if publishing() and not (WORLD / "identity.json").exists():
+        raise ValueError("Missing identity.json in scheduled checkout")
     args.session = pick_session(args.session)
     if args.is_due:
         mode = check_in_mode(args.session)
@@ -2310,15 +2373,88 @@ def main():
     if mode == "none":
         print("Nothing to do at this check-in; the knight carries on.")
         return
-    gone = drive_offs()                  # visitors' help, before anything else (no AI)
+    run_session(args, mode)
+
+
+def run_session(args, mode):
+    global WORLD, DOCS
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".knight-work-") as tmp:
+        work = Path(tmp) / "batch"
+        work.mkdir()
+        inbox = wake_store.stage(ROOT, work)
+        original = WORLD, DOCS
+        WORLD, DOCS = work / "world", work / "docs"
+        failure = None
+        try:
+            gone = drive_offs()
+            rollback = Path(tmp) / "failure"
+            if gone:
+                # Visitor help is complete even if the unrelated wake or meeting fails.
+                rollback.mkdir()
+                wake_store.stage(work, rollback)
+            try:
+                message = run_mode(args, mode)
+            except Exception as err:
+                # Keep the cost and health signal, but don't publish half an experience.
+                failed_world = WORLD
+                work = rollback
+                if not gone:
+                    work.mkdir()
+                    inbox = wake_store.stage(ROOT, work)
+                WORLD, DOCS = work / "world", work / "docs"
+                message = failed_session(failed_world, args, mode, err)
+                if not isinstance(err, DailyLimit) and not (mode == "encounter" and isinstance(err, LLMError)):
+                    failure = err
+            if not message:
+                if not gone:
+                    return
+                life.export_state(WORLD, DOCS)
+                message = "Visitors drive something off"
+            try:
+                site_builder.mirror_world(WORLD, DOCS)
+            except OSError as err:
+                # Never install a partial mirror over the last complete one.
+                for file in (DOCS / "data/world").glob("*"):
+                    file.unlink()
+                print(f"::warning::Display mirror stale ({err})")
+            wake_store.prepare(ROOT, work, inbox)
+        finally:
+            WORLD, DOCS = original
+        wake_store.recover(ROOT)
+    checkpoint(message)
+    if failure:
+        raise failure
+
+
+def failed_session(failed_world, args, mode, error):
+    """Start from the prior save. The service still counted requests made before failure."""
+    for name in ("usage.json", "meta.json"):
+        if (failed_world / name).exists():
+            save(name, wake_store.read(failed_world / name, {}))
+    limited = isinstance(error, DailyLimit)
+    note_health("early night" if limited else "failed")
+    if not limited:
+        print(f"::warning::Incomplete {mode} ({type(error).__name__})")
+    if not (WORLD / "identity.json").exists():
+        return "The knight could not finish waking"
+    if mode == "encounter":
+        encounters.due(WORLD, asleep=is_night())  # keep its grace window, not a partial outcome
+    if mode == "wake" and args.session == "long" and (WORLD / "memory.json").exists():
+        memory = load("memory.json", {})
+        memory["last_long"] = iso()
+        save("memory.json", memory)
+    if limited and mode == "wake":
+        return night_sleep(early=True)
+    save("status.json", {"awake": False, "since": iso(), "place": "fire", "action": "sit"})
+    life.export_state(WORLD, DOCS)
+    return "The knight could not finish the check-in"
+
+
+def run_mode(args, mode):
     if mode == "help":
-        if gone:
-            life.export_state(WORLD, DOCS)
-            checkpoint("Visitors drive something off")
         return
     if mode == "sleep":
-        night_sleep()
-        return
+        return night_sleep()
 
     usage = today_usage()
     remaining = daily_budget() - spent_today(usage)
@@ -2346,46 +2482,50 @@ def main():
         brain.gemini_before = today_usage().get("gemini_tokens", 0)   # (Gemini's own cap: llm.GEMINI_BUDGET)
 
     if mode == "glance":
-        glance_once(brain, usage)
-        return
+        return glance_once(brain, usage)
     if mode == "encounter":
-        encounter_once(brain, usage)
-        return
+        return encounter_once(brain, usage)
 
     knight = Knight(brain, session)
     if session == "long":  # counted even if it fails, so a broken evening isn't retried all night
         knight.memory["last_long"] = iso()
     knight.set_status(True, "fire", "sit", "dots", "stirring by the fire")
-    checkpoint("The knight stirs")
-    outcome = "failed"                   # until it gets through the wake-up
+    preview("The knight stirs")
+    outcome = "ok"
     try:
         knight.live()
-        outcome = "ok"
     except DailyLimit as err:            # Groq's allowance ran out mid-wake-up: an early night
         learn_limit(err, usage)
+        if not getattr(knight, "reflected", False):
+            raise
+        knight.identity["wakeups"] = knight.identity.get("wakeups", 0) + 1
         knight.sleep_on(load("plan.json", {}), early=True)
         outcome = "early night"
     finally:
-        if outcome == "early night":
-            knight.set_status(False, "bedroll", "sleep", "zzz", "turned in early")
-        else:
-            knight.set_status(False)
-        note_health(outcome)
-        save("identity.json", knight.identity) if knight.identity else None
-        save("memory.json", knight.memory)
-        recent = knight.diary[-60:]
-        save("recent.json", recent)
         usage["tokens"] += brain.tokens_used
         usage["wakeups"] += 1
         usage["by_model"] = {**usage.get("by_model", {}), **{
             m: usage.get("by_model", {}).get(m, 0) + n for m, n in brain.tokens_by_model.items()}}
         save("usage.json", usage)
-        note_visits()
-        knight.save_body()
-        append_line("needs_history.jsonl", {"time": iso(), **{n: knight.needs[n] for n in life.NEEDS}})
+    if outcome == "early night":
+        knight.set_status(False, "bedroll", "sleep", "zzz", "turned in early")
+    else:
+        knight.set_status(False)
+    note_health(outcome)
+    save("identity.json", knight.identity) if knight.identity else None
+    save("memory.json", knight.memory)
+    recent = knight.diary[-60:]
+    save("recent.json", recent)
+    note_visits()
+    knight.save_body()
+    append_line("needs_history.jsonl", {"time": iso(), **{n: knight.needs[n] for n in life.NEEDS}})
+    try:
         site_builder.build(WORLD, DOCS)
-        print(f"Tokens this wake-up: {brain.tokens_used} (today: {usage['tokens']})")
-        checkpoint(f"{knight.identity.get('name', 'The knight')} rests")
+    except OSError as err:
+        (DOCS / "index.html").unlink(missing_ok=True)
+        print(f"::warning::Home page stale ({err})")
+    print(f"Tokens this wake-up: {brain.tokens_used} (today: {usage['tokens']})")
+    return f"{knight.identity.get('name', 'The knight')} rests"
 
 
 def note_visits():
@@ -2396,17 +2536,17 @@ def note_visits():
         save("visits.json", counts)
 
 
-def night_sleep():
+def night_sleep(early=False):
     """A night check-in while it's tired: it sleeps on. No AI, no diary; its needs catch up and
     the keep shows it asleep on its bedroll."""
     knight = Knight(None, "short")
-    knight.sleep_on(knight.catch_up())
+    knight.sleep_on(knight.catch_up(), early=early)
     note_visits()
-    knight.set_status(False, "bedroll", "sleep", "zzz", "asleep for the night")   # also saves needs
+    knight.set_status(False, "bedroll", "sleep", "zzz", "turned in early" if early else "asleep for the night")   # also saves needs
     save("identity.json", knight.identity)
     save("memory.json", knight.memory)
     print(f"Night: {knight.identity.get('name', 'The knight')} sleeps on (rest {round(knight.needs['rest'])}).")
-    checkpoint(f"{knight.identity.get('name', 'The knight')} sleeps")
+    return f"{knight.identity.get('name', 'The knight')} sleeps"
 
 
 def glance_once(brain, usage):
@@ -2432,7 +2572,7 @@ def glance_once(brain, usage):
             m: usage.get("by_model", {}).get(m, 0) + n for m, n in brain.tokens_by_model.items()}}
         save("usage.json", usage)
         print(f"Tokens this glance: {brain.tokens_used} (today: {usage['tokens']})")
-        checkpoint(f"{knight.identity.get('name', 'The knight')} muses")
+    return f"{knight.identity.get('name', 'The knight')} muses"
 
 
 def encounter_once(brain, usage):
@@ -2442,23 +2582,14 @@ def encounter_once(brain, usage):
         print("Nothing to meet just now; the knight carries on.")
         return
     knight = Knight(brain, "short")
-    outcome = "ok"
     try:
         knight.encounter(a)
+        if getattr(knight, "note_limit", None):
+            learn_limit(knight.note_limit, usage)
     except DailyLimit as err:
         learn_limit(err, usage)
-        outcome = "early night"
-    except LLMError as err:
-        print(f"[encounter cut short: {err}]")
-        outcome = "failed"
+        raise
     finally:
-        note_health(outcome)
-        note_visits()
-        if is_night():
-            knight.set_status(False, "bedroll", "sleep", "zzz", "back to sleep")
-        else:
-            knight.set_status(False)          # back to its plan; saves needs, body and what the keep reads
-        save("memory.json", knight.memory)
         beings_used = brain.tokens_by_role.get("beings", 0)    # the beings' minds: their own model and cap
         usage["tokens"] += brain.tokens_used - beings_used
         usage["encounter_tokens"] = usage.get("encounter_tokens", 0) + brain.tokens_used - beings_used
@@ -2470,7 +2601,14 @@ def encounter_once(brain, usage):
             m: usage.get("by_model", {}).get(m, 0) + n for m, n in brain.tokens_by_model.items()}}
         save("usage.json", usage)
         print(f"Tokens this encounter: {brain.tokens_used} (today: {usage['tokens']})")
-        checkpoint(f"{knight.identity.get('name', 'The knight')} settles again")
+    note_health("ok")
+    note_visits()
+    if is_night():
+        knight.set_status(False, "bedroll", "sleep", "zzz", "back to sleep")
+    else:
+        knight.set_status(False)
+    save("memory.json", knight.memory)
+    return f"{knight.identity.get('name', 'The knight')} settles again"
 
 
 def _key_from_dotenv():

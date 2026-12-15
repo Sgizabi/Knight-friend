@@ -236,7 +236,7 @@ def is_loud(kind):
     return bool(character(kind).get("loud")) or k.get("nature") == "hostile"
 
 
-def due(world: Path, asleep=False, now=None):
+def due(world: Path, asleep=False, now=None, *, queue=True):
     """The being he should meet at this check-in, if any: one that is here or whose signs have
     begun, not yet met. The earliest one first, so a second being is met after the first, in
     order, on the next check. Asleep, only a loud or hostile one wakes him, and only so many
@@ -264,7 +264,7 @@ def due(world: Path, asleep=False, now=None):
         return None
     waiting.sort(key=lambda a: _parse(a["start"]) or now)
     first = waiting[0]
-    if not first.get("queued"):
+    if queue and not first.get("queued"):
         first["queued"] = True
         first["queued_at"] = _iso(now)
         (world / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")

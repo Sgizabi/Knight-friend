@@ -1,4 +1,6 @@
 .env
+.knight-work-*/
+.knight-ready/
 __pycache__/
 *.pyc
 .claude/
