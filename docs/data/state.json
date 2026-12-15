@@ -87,12 +87,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-15T18:02:01+00:00",
+    "since": "2026-12-15T18:03:21+00:00",
     "place": "courtyard",
     "action": "stand",
-    "emote": "question",
-    "note": "I call out, “What do you need?” and keep an eye on its rolling wrist.",
-    "thought": "This wrist trick is odd, but I’m not scared"
+    "emote": "exclaim",
+    "note": "I clear the table, bank the fire, and reinforce the gate.",
+    "thought": "I should ready the fire and door, just in case"
   },
   "needs": {
     "rest": 82.8,
@@ -106,7 +106,7 @@
     "inspiration": 88.0,
     "spirit": 72.1
   },
-  "needs_at": "2026-12-15T18:02:01+00:00",
+  "needs_at": "2026-12-15T18:03:21+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2490,8 +2490,8 @@
         "caption": "You speak; if it hears, it gives no sign. The red-masked figure tilts its head toward the keep, bells unmoving, and traces a slow line in the dirt with a long finger. It says: \"Cold air, mostly.\"",
         "caption_at": "2026-12-15T18:02:03+00:00",
         "chose": {
-          "choice": "speak",
-          "at": "2026-12-15T18:02:01+00:00"
+          "choice": "prepare",
+          "at": "2026-12-15T18:03:21+00:00"
         },
         "where": "keep",
         "render": "jester",
@@ -2546,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-15T18:02:03+00:00"
+  "exported": "2026-12-15T18:03:21+00:00"
 }

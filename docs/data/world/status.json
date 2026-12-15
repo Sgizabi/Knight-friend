@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-15T18:02:01+00:00",
+  "since": "2026-12-15T18:03:21+00:00",
   "place": "courtyard",
   "action": "stand",
-  "emote": "question",
-  "note": "I call out, “What do you need?” and keep an eye on its rolling wrist.",
-  "thought": "This wrist trick is odd, but I’m not scared"
+  "emote": "exclaim",
+  "note": "I clear the table, bank the fire, and reinforce the gate.",
+  "thought": "I should ready the fire and door, just in case"
 }
