@@ -1,51 +1,39 @@
 {
-  "start": "2026-12-16T16:01:43+00:00",
-  "mood": "curious",
+  "start": "2026-12-16T18:01:47+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "The bellows creak louder than the wind."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "warm up",
       "thoughts": [
-        "Logs are dry, but the fire still complains."
+        "The wind keeps testing the roof.",
+        "Hope the herb pocket holds dry sage."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Glass shards jingle when I move."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "gaze",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "check mortar joints",
       "thoughts": [
-        "Mabel’s sheet flaps like a flag."
+        "Thumb feels the same snugness.",
+        "Maybe tighten a loose stone."
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "catalog broken glass shards",
+      "thoughts": [
+        "Counted three new shards.",
+        "Will they fit in the next list?"
       ]
     }
-  ],
-  "applied_until": "2026-12-16T17:30:33+00:00",
-  "live_thought": {
-    "text": "The fire cracks, stones settle, ideas flicker.",
-    "time": "2026-12-16T17:30:33+00:00"
-  }
+  ]
 }
