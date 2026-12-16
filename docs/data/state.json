@@ -86,12 +86,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-16T15:33:14+00:00",
+    "awake": true,
+    "since": "2026-12-16T16:00:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -101,12 +101,12 @@
     "spirit": 82.9
   },
   "needs_prev": {
-    "rest": 91.5,
-    "warmth": 65.5,
-    "inspiration": 82.5,
-    "spirit": 81.4
+    "rest": 90.7,
+    "warmth": 64.1,
+    "inspiration": 89.0,
+    "spirit": 82.9
   },
-  "needs_at": "2026-12-16T15:33:14+00:00",
+  "needs_at": "2026-12-16T16:00:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2262,18 +2262,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-16T15:00:00+00:00",
-      "end": "2026-12-16T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-16T16:00:00+00:00",
       "end": "2026-12-16T17:00:00+00:00",
       "kinds": [
@@ -2327,56 +2315,22 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-16T23:00:00+00:00",
+      "end": "2026-12-17T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "neighbours-202612161601",
-        "kind": "neighbours",
-        "start": "2026-12-16T15:36:00+00:00",
-        "end": "2026-12-16T15:57:00+00:00",
-        "variant": {
-          "size": 1.13,
-          "hue": 0.028,
-          "mark": "",
-          "age": "",
-          "kind": "solo"
-        },
-        "caption": "You go closer, and they come right up to meet you. Mabel and the others shuffle closer against the gale until their hems brush the stone. They exchange a quick, sidelong look, then a small hand rests a conker on a string on the wall before ",
-        "caption_at": "2026-12-16T15:33:12+00:00",
-        "chose": {
-          "choice": "approach",
-          "at": "2026-12-16T15:33:09+00:00"
-        },
-        "where": "keep",
-        "nb": {
-          "visit": "solo",
-          "spot": "wall",
-          "members": [
-            {
-              "costume": "ghost",
-              "name": "Mabel",
-              "wear": 0.0
-            }
-          ],
-          "parent": false,
-          "stage": 1,
-          "village": "Gloaming",
-          "tells": [],
-          "ambient": null,
-          "beats": [],
-          "sack": true,
-          "asks_in": false,
-          "left": "a conker on a string",
-          "gift": "a conker on a string"
-        },
-        "render": "neighbours",
-        "nature": "gentle",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2387,7 +2341,7 @@
           "wear": 0.01
         },
         "ghost": {
-          "wear": 0.0
+          "wear": 0.01
         },
         "robot": {
           "wear": 0.0
@@ -2422,5 +2376,5 @@
       }
     }
   },
-  "exported": "2026-12-16T15:33:14+00:00"
+  "exported": "2026-12-16T16:00:32+00:00"
 }
