@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 225,
-    "last_wake": "2026-12-16T07:30:29+00:00",
-    "nights_slept_through": 105
+    "last_wake": "2026-12-16T09:30:26+00:00",
+    "nights_slept_through": 106
   },
   "plan": {
-    "start": "2026-12-16T09:30:26+00:00",
+    "start": "2026-12-16T11:31:12+00:00",
     "mood": "content",
-    "applied_until": "2026-12-16T09:30:26+00:00",
+    "applied_until": "2026-12-16T11:31:12+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -50,7 +50,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T09:30:27+00:00",
+    "since": "2026-12-16T11:31:12+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -59,17 +59,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 66.1,
+    "inspiration": 90.7,
+    "spirit": 71.6
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 72.1,
     "inspiration": 88.2,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 78.1,
-    "inspiration": 84.9,
-    "spirit": 76.3
-  },
-  "needs_at": "2026-12-16T09:30:27+00:00",
+  "needs_at": "2026-12-16T11:31:12+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -127,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2124,7 +2124,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T09:30:26+00:00",
+    "updated": "2026-12-16T11:31:12+00:00",
     "seen_until": "2026-12-16T03:25:32+00:00"
   },
   "gifts": [
@@ -2141,12 +2141,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-15T04:29:23+00:00",
-        "end": "2026-12-15T09:26:30+00:00",
-        "kind": "wind",
-        "intensity": 0.62
-      },
       {
         "start": "2026-12-15T09:26:30+00:00",
         "end": "2026-12-15T13:31:53+00:00",
@@ -2212,6 +2206,12 @@
         "end": "2026-12-17T15:49:19+00:00",
         "kind": "rain",
         "intensity": 0.88
+      },
+      {
+        "start": "2026-12-17T15:49:19+00:00",
+        "end": "2026-12-17T20:04:44+00:00",
+        "kind": "rain",
+        "intensity": 0.74
       }
     ],
     "effects": {
@@ -2282,16 +2282,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-16T09:00:00+00:00",
-      "end": "2026-12-16T10:00:00+00:00",
-      "kinds": []
-    },
-    {
-      "start": "2026-12-16T10:00:00+00:00",
-      "end": "2026-12-16T11:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-16T11:00:00+00:00",
       "end": "2026-12-16T12:00:00+00:00",
       "kinds": [
@@ -2358,10 +2348,45 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-16T17:00:00+00:00",
+      "end": "2026-12-16T18:00:00+00:00",
+      "kinds": []
+    },
+    {
+      "start": "2026-12-16T18:00:00+00:00",
+      "end": "2026-12-16T19:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "traveller-202612161327",
+        "kind": "traveller",
+        "start": "2026-12-16T13:27:00+00:00",
+        "end": "2026-12-16T14:07:00+00:00",
+        "variant": {
+          "size": 1.06,
+          "hue": -0.035,
+          "mark": "",
+          "age": "",
+          "kind": "messenger"
+        },
+        "person": {
+          "id": "traveller-2026-12-16-108",
+          "kind": "traveller",
+          "form": "messenger",
+          "name": "Mab",
+          "who": "a messenger",
+          "they": "she"
+        },
+        "render": "traveller",
+        "nature": "gentle",
+        "times": 0
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2407,5 +2432,5 @@
       }
     }
   },
-  "exported": "2026-12-16T09:30:27+00:00"
+  "exported": "2026-12-16T11:31:12+00:00"
 }
