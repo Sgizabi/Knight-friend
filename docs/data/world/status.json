@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-16T13:30:32+00:00",
+  "since": "2026-12-16T13:31:52+00:00",
   "place": "roadside",
   "action": "stand",
-  "emote": "question",
-  "note": "I step out of the doorway and answer. I ask where they need to go.",
-  "thought": "A wind, a stranger, maybe a chance to help."
+  "emote": "heart",
+  "note": "I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford.",
+  "thought": "Wind's loud, but I can help her find the road."
 }

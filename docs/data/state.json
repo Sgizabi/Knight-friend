@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-16T13:30:32+00:00",
+    "since": "2026-12-16T13:31:52+00:00",
     "place": "roadside",
     "action": "stand",
-    "emote": "question",
-    "note": "I step out of the doorway and answer. I ask where they need to go.",
-    "thought": "A wind, a stranger, maybe a chance to help."
+    "emote": "heart",
+    "note": "I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford.",
+    "thought": "Wind's loud, but I can help her find the road."
   },
   "needs": {
     "rest": 100.0,
     "warmth": 60.1,
-    "inspiration": 92.7,
-    "spirit": 69.6
+    "inspiration": 93.9,
+    "spirit": 74.2
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 92.2,
     "spirit": 70.1
   },
-  "needs_at": "2026-12-16T13:30:32+00:00",
+  "needs_at": "2026-12-16T13:31:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2377,8 +2377,8 @@
           "they": "she"
         },
         "chose": {
-          "choice": "speak",
-          "at": "2026-12-16T13:30:32+00:00"
+          "choice": "offer",
+          "at": "2026-12-16T13:31:52+00:00"
         },
         "where": "keep",
         "render": "traveller",
@@ -2431,5 +2431,5 @@
       }
     }
   },
-  "exported": "2026-12-16T13:30:35+00:00"
+  "exported": "2026-12-16T13:31:52+00:00"
 }
