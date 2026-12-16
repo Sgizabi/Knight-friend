@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-16T14:30:40+00:00",
+    "applied_until": "2026-12-16T14:57:05+00:00",
     "live_thought": {
-      "text": "The wind rattles the shed, but the wood smells good.",
-      "time": "2026-12-16T14:30:40+00:00"
+      "text": "The glass glints, wind rattles, ideas stir like sparks.",
+      "time": "2026-12-16T14:57:05+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T14:30:40+00:00",
+    "since": "2026-12-16T14:57:05+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 91.5,
+    "warmth": 65.5,
+    "inspiration": 82.5,
+    "spirit": 81.4
+  },
+  "needs_prev": {
     "rest": 92.2,
     "warmth": 67.3,
     "inspiration": 81.9,
     "spirit": 82.1
   },
-  "needs_prev": {
-    "rest": 94.0,
-    "warmth": 65.5,
-    "inspiration": 81.9,
-    "spirit": 82.9
-  },
-  "needs_at": "2026-12-16T14:30:40+00:00",
+  "needs_at": "2026-12-16T14:57:05+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2104,7 +2104,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T14:30:40+00:00",
+    "updated": "2026-12-16T14:57:05+00:00",
     "seen_until": "2026-12-16T13:55:40+00:00"
   },
   "gifts": [
@@ -2417,5 +2417,5 @@
       }
     }
   },
-  "exported": "2026-12-16T14:30:40+00:00"
+  "exported": "2026-12-16T14:57:05+00:00"
 }
