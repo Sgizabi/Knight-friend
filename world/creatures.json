@@ -923,7 +923,8 @@
         "approach": "friendly",
         "doing": "The sheet ghost stands at the west corner of the low south wall. It leans the sack over the stone and waits for the knight's eyes to open.",
         "says": "Good morning. Do you have a sweet?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "bellcrab-202612171906",
@@ -1108,7 +1109,7 @@
     }
   },
   "neighbours": {
-    "seen": 1,
+    "seen": 2,
     "costumes": {
       "cat": {
         "visits": 1,
@@ -1118,9 +1119,11 @@
         ]
       },
       "ghost": {
-        "visits": 0,
-        "wear": 0.0,
-        "names": []
+        "visits": 1,
+        "wear": 0.01,
+        "names": [
+          "Mabel"
+        ]
       },
       "robot": {
         "visits": 0,
@@ -1136,7 +1139,12 @@
     },
     "once": {},
     "given": [],
-    "gifts": [],
+    "gifts": [
+      {
+        "what": "a conker on a string",
+        "at": "2026-12-16T15:36:00+00:00"
+      }
+    ],
     "turns": [],
     "later": [],
     "counts": {}

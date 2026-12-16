@@ -30,75 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 226,
-    "last_wake": "2026-12-16T14:01:49+00:00",
+    "wakeups": 227,
+    "last_wake": "2026-12-16T16:01:43+00:00",
     "nights_slept_through": 107
   },
   "plan": {
-    "start": "2026-12-16T14:01:48+00:00",
-    "mood": "amused",
+    "start": "2026-12-16T16:01:43+00:00",
+    "mood": "curious",
     "steps": [
       {
         "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Need to sharpen the bellows before the wind picks up"
+          "The bellows creak louder than the wind."
         ]
       },
       {
         "place": "woodshed",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Logs look dry enough for a quick fire"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "sit",
+        "action": "stand",
         "minutes": 20,
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Seedlings seem thirsty after the gale"
+          "Logs are dry, but the fire still complains."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "heart",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Will add today’s inventory to the list"
+          "Glass shards jingle when I move."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Mabel’s sheet flaps like a flag."
         ]
       }
-    ],
-    "applied_until": "2026-12-16T16:00:34+00:00",
-    "live_thought": {
-      "text": "A sheet ghost just wanted to leave a conker.",
-      "time": "2026-12-16T15:33:14+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-16T16:00:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-16T16:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The wind rattles the repaired doorway, but the forge is ready and the kindling holders sit steady. I could tighten a few bolts or start a small project."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 91.0,
-    "warmth": 65.2,
-    "inspiration": 89.0,
-    "spirit": 82.1
+    "rest": 85.0,
+    "warmth": 68.9,
+    "inspiration": 77.0,
+    "spirit": 85.7
   },
   "needs_prev": {
     "rest": 90.7,
@@ -106,7 +101,7 @@
     "inspiration": 89.0,
     "spirit": 82.9
   },
-  "needs_at": "2026-12-16T16:00:36+00:00",
+  "needs_at": "2026-12-16T16:01:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,109 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Bundle",
-        "about": "A compact pile of wood scraps for quick fire starts.",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.04,
-              0.03
-            ],
-            "pos": [
-              0.0,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.03,
-              0.02
-            ],
-            "pos": [
-              0.03,
-              0.04,
-              -0.01
-            ],
-            "rot": [
-              0.0,
-              0.2,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.09,
-              0.05,
-              0.025
-            ],
-            "pos": [
-              -0.04,
-              0.07,
-              0.02
-            ],
-            "rot": [
-              0.0,
-              -0.15,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.07,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.02,
-              0.1,
-              0.03
-            ],
-            "rot": [
-              0.0,
-              0.1,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.03,
-              0.02
-            ],
-            "pos": [
-              -0.03,
-              0.13,
-              -0.02
-            ],
-            "rot": [
-              0.0,
-              -0.05,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          }
-        ],
-        "made": "2026-12-13T02:33:43+00:00"
-      },
       {
         "name": "Kindling Bundle",
         "about": "A compact pile of small sticks bound together",
@@ -2001,6 +1893,242 @@
           }
         ],
         "made": "2026-12-16T14:00:45+00:00"
+      },
+      {
+        "name": "RainShield Slider",
+        "about": "A sliding wooden cover for the floor kindling holder",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.6,
+              0.02,
+              0.3
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.58,
+              0.02,
+              0.28
+            ],
+            "pos": [
+              0.0,
+              0.03,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.55,
+              0.02,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.5,
+              0.01,
+              0.2
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.5
+            ],
+            "pos": [
+              -0.25,
+              0.06,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.5
+            ],
+            "pos": [
+              0.25,
+              0.06,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.5
+            ],
+            "pos": [
+              -0.25,
+              0.06,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.04,
+              0.5
+            ],
+            "pos": [
+              0.25,
+              0.06,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.52,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.52,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.02,
+              0.24
+            ],
+            "pos": [
+              0.26,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.02,
+              0.24
+            ],
+            "pos": [
+              -0.26,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c3a1f"
+          }
+        ],
+        "made": "2026-12-16T16:00:40+00:00"
       }
     ],
     "buildings": [
@@ -2104,8 +2232,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T15:33:14+00:00",
-    "seen_until": "2026-12-16T13:55:40+00:00"
+    "updated": "2026-12-16T16:01:43+00:00",
+    "seen_until": "2026-12-16T15:55:34+00:00"
   },
   "gifts": [
     "oak"
@@ -2376,5 +2504,5 @@
       }
     }
   },
-  "exported": "2026-12-16T16:00:36+00:00"
+  "exported": "2026-12-16T16:01:43+00:00"
 }

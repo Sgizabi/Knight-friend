@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-16T14:01:48+00:00",
-  "mood": "amused",
+  "start": "2026-12-16T16:01:43+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Need to sharpen the bellows before the wind picks up"
+        "The bellows creak louder than the wind."
       ]
     },
     {
       "place": "woodshed",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Logs look dry enough for a quick fire"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "sit",
+      "action": "stand",
       "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Seedlings seem thirsty after the gale"
+        "Logs are dry, but the fire still complains."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Will add today’s inventory to the list"
+        "Glass shards jingle when I move."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Mabel’s sheet flaps like a flag."
       ]
     }
-  ],
-  "applied_until": "2026-12-16T15:30:30+00:00",
-  "live_thought": {
-    "text": "A sheet ghost just wanted to leave a conker.",
-    "time": "2026-12-16T15:33:14+00:00"
-  }
+  ]
 }

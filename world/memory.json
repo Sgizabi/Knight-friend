@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.635,
-    "craft": 24.635
+    "repair": 24.65,
+    "craft": 24.65
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 118,
-      "strength": 16.923,
+      "strength": 16.246,
       "last": "2026-12-15T23:31:39+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-15T23:00:46+00:00",
       "times": 1,
-      "strength": 0.816,
+      "strength": 0.783,
       "last": "2026-12-15T23:00:47+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 1,
-      "strength": 0.885,
+      "strength": 0.85,
       "last": "2026-12-16T01:30:37+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "A sheet ghost just wanted to leave a conker."
   ],
   "last_glance": "2026-12-16T14:57:05+00:00",
-  "visits_seen_until": "2026-12-16T13:55:40+00:00",
+  "visits_seen_until": "2026-12-16T15:55:34+00:00",
   "visits_today": {
     "date": "20261215",
     "gift_each": {},
@@ -90,13 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261216",
-  "beings_since": [
-    {
-      "time": "2026-12-16T15:30:30+00:00",
-      "kind": "neighbours",
-      "text": "Someone in a costume stands at the low end of your south wall, about your height: a sheet ghost: an old white sheet with two black eye holes. They stand a little wrong, and the costumes hang on them as if on something folded up much longer. They give their name as Mabel. They say they live just down the mountain, in Gloaming. They hold a sack up over the wall: they want a treat from YOU. You chose to watch: I stay where I am and keep an eye on the figures What happened: You watch. They go on with whatever they came for. The figure in the sheet stands perfectly still at the base of the wall, one hand resting flat on the stone, letting the gale whip the fabric around its legs. It says: \"Good morning. The wind is a nuisance, is it not.\" What it seems to want: to stand at his wall and be polite. You chose to speak: I step forward and say, \"Morning. The wind’s a pest, too. Need a hand?\" What "
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-16T15:33:14+00:00",
   "games": {
     "tictactoe": {

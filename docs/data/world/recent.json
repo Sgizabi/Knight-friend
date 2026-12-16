@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-08T21:31:34+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the new glass lamp on the desk and tested it. The shards catch the firelight oddly, like tiny mirrors. A rabbit paused at the doorway, sniffed, then darted away. The lamp hums faintly when the wind whistles through the roof gap. I noted the lamp’s base is a bit wobbly, might need a tighter bolt later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-08T23:31:33+00:00",
     "activity": "craft",
     "mood": "content",
@@ -503,6 +495,14 @@
     "mood": "amused",
     "emote": "exclaim",
     "text": "I placed the new kindling holder with herb pocket on the floor near the hearth. A sparrow hopped onto the lip, inspected the twigs, then flew off when the wind gusted. The holder stayed steady, no twigs escaped. I noted the pocket might hold dried sage later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-16T16:01:43+00:00",
+    "activity": "craft",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I slipped the RainShield Slider under the floor holder and nudged it into place. The wind slammed the south wall, shaking the sheet ghost for a second. Mabel stared at me, then turned and vanished with the gust. The slider holds firm, no drift.",
     "creations": []
   }
 ]

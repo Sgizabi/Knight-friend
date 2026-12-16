@@ -156,7 +156,10 @@
         "I step toward the still figure, keeping my hand near my dagger just in case."
       ],
       "name": "Mabel the sheet ghost",
-      "note": "Mabel stood at the wall, offered a polite greeting, and left a conker on a string. She seemed content just to keep the porch company."
+      "note": "Mabel stood at the wall, offered a polite greeting, and left a conker on a string. She seemed content just to keep the porch company.",
+      "first": "2026-12-16T15:36:00+00:00",
+      "count": 1,
+      "last": "2026-12-16T15:36:00+00:00"
     }
   },
   "people": {
@@ -219,6 +222,10 @@
       "cat": {
         "count": 1,
         "last": "2026-12-14T21:32:00+00:00"
+      },
+      "ghost": {
+        "count": 1,
+        "last": "2026-12-16T15:36:00+00:00"
       }
     }
   }
