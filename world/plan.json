@@ -1,44 +1,46 @@
 {
-  "start": "2026-12-16T18:01:47+00:00",
-  "mood": "content",
+  "start": "2026-12-16T20:01:39+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "Check bellows and sharpen tools.",
+      "thoughts": [
+        "The wind shouldn't get into the forge."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "question",
+      "note": "Gather dry twigs for fire.",
+      "thoughts": [
+        "These twigs look damp, not ideal."
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm up",
+      "emote": "heart",
+      "note": "Warm up and let the fire settle.",
       "thoughts": [
-        "The wind keeps testing the roof.",
-        "Hope the herb pocket holds dry sage."
+        "Hope the fire stays calm despite the gale."
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "check mortar joints",
-      "thoughts": [
-        "Thumb feels the same snugness.",
-        "Maybe tighten a loose stone."
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "read",
-      "minutes": 20,
+      "place": "desk",
+      "action": "write",
+      "minutes": 15,
       "emote": "dots",
-      "note": "catalog broken glass shards",
+      "note": "Update inventory list with the thin slab.",
       "thoughts": [
-        "Counted three new shards.",
-        "Will they fit in the next list?"
+        "Another stone added to the catalog."
       ]
     }
-  ],
-  "applied_until": "2026-12-16T19:30:44+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone cools, I watch the sparks.",
-    "time": "2026-12-16T19:30:44+00:00"
-  }
+  ]
 }
