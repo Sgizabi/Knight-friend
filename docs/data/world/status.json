@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-16T15:30:31+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am and keep an eye on the figures",
-  "thought": "Curious, but I don't want the stone to get a new coat of mud"
+  "since": "2026-12-16T15:31:50+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I step forward and say, \"Morning. The wind’s a pest, too. Need a hand?\"",
+  "thought": "That sheet guy sounds polite, but wind will tear him apart"
 }
