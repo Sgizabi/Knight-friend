@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-16T18:00:37+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-16T18:00:41+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Add a small compartment for dried sage and secure it to the floor near the hearth.",
+  "thought": "The wind's rattling makes the roof creak, but the kindling holders are holding steady."
 }
