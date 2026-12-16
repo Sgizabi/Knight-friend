@@ -42,5 +42,10 @@
         "Another stone added to the catalog."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-16T20:30:32+00:00",
+  "live_thought": {
+    "text": "Twigs crackle, wind whistles, stone stays mute.",
+    "time": "2026-12-16T20:30:32+00:00"
+  }
 }
