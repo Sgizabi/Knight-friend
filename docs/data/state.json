@@ -35,82 +35,41 @@
     "nights_slept_through": 103
   },
   "plan": {
-    "start": "2026-12-16T03:32:43+00:00",
+    "start": "2026-12-16T05:30:32+00:00",
     "mood": "content",
+    "applied_until": "2026-12-16T05:30:32+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "question",
-        "note": "watching the flames",
-        "thoughts": [
-          "The wind rattles the stones, will the roof hold?",
-          "The fire seems to gossip with the fog."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "sharpening a chisel",
-        "thoughts": [
-          "The chisel bites the steel, satisfying.",
-          "Counting the strokes feels like counting stones."
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "checking seedlings",
-        "thoughts": [
-          "Seedlings push through soil, stubborn as stone.",
-          "Fog outside makes the glass look like a mirror."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "short rest",
-        "thoughts": [
-          "Warmth from fire still lingers.",
-          "Dreams of fixing the roof again."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-16T04:30:33+00:00",
-    "live_thought": {
-      "text": "Fog presses the glass, seedlings shiver, but the hearth's glow steadies me.",
-      "time": "2026-12-16T04:30:33+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T04:30:33+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-16T05:30:32+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 63.5,
+    "warmth": 84.1,
+    "inspiration": 80.8,
+    "spirit": 79.1
+  },
+  "needs_prev": {
     "rest": 55.1,
     "warmth": 84.5,
     "inspiration": 79.9,
     "spirit": 80.6
   },
-  "needs_prev": {
-    "rest": 56.3,
-    "warmth": 86.0,
-    "inspiration": 78.4,
-    "spirit": 81.4
-  },
-  "needs_at": "2026-12-16T04:30:33+00:00",
+  "needs_at": "2026-12-16T05:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2165,7 +2124,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T04:30:33+00:00",
+    "updated": "2026-12-16T05:30:32+00:00",
     "seen_until": "2026-12-16T03:25:32+00:00"
   },
   "gifts": [
@@ -2329,15 +2288,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-16T04:00:00+00:00",
-      "end": "2026-12-16T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-16T05:00:00+00:00",
       "end": "2026-12-16T06:00:00+00:00",
       "kinds": []
@@ -2377,6 +2327,17 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-16T12:00:00+00:00",
+      "end": "2026-12-16T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2391,6 +2352,9 @@
           "wear": 0.01
         },
         "ghost": {
+          "wear": 0.0
+        },
+        "robot": {
           "wear": 0.0
         }
       }
@@ -2423,5 +2387,5 @@
       }
     }
   },
-  "exported": "2026-12-16T04:30:33+00:00"
+  "exported": "2026-12-16T05:30:32+00:00"
 }
