@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-16T20:00:32+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-16T20:00:36+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count each stone in the courtyard walls and note their sizes",
+  "thought": "I’ve been on the forge and the kindling holders all day. The wind keeps rattling the roof. I need a break from crafting and something quieter."
 }
