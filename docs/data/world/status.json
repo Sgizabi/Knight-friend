@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-16T14:00:38+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-16T14:00:42+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "add a small compartment to the existing holder to keep herbs dry for later use",
+  "thought": "The wind is loud but the fire feels steady. I think the kindling holders could use a tiny side pocket for dry herbs."
 }
