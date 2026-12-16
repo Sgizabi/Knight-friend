@@ -2343,8 +2343,8 @@
           "age": "",
           "kind": "solo"
         },
-        "caption": "You talk a little; they answer politely, no more. The sheet ghost tilts its head against the gale, letting the fabric snap around its shoulders, and offers a slight, stiff bow to the knight. It says: \"No, thank you. We are quite content to ",
-        "caption_at": "2026-12-16T15:31:52+00:00",
+        "caption": "You go closer, and they come right up to meet you. Mabel and the others shuffle closer against the gale until their hems brush the stone. They exchange a quick, sidelong look, then a small hand rests a conker on a string on the wall before ",
+        "caption_at": "2026-12-16T15:33:12+00:00",
         "chose": {
           "choice": "approach",
           "at": "2026-12-16T15:33:09+00:00"
@@ -2367,7 +2367,9 @@
           "ambient": null,
           "beats": [],
           "sack": true,
-          "asks_in": false
+          "asks_in": false,
+          "left": "a conker on a string",
+          "gift": "a conker on a string"
         },
         "render": "neighbours",
         "nature": "gentle",
@@ -2419,5 +2421,5 @@
       }
     }
   },
-  "exported": "2026-12-16T15:33:09+00:00"
+  "exported": "2026-12-16T15:33:12+00:00"
 }
