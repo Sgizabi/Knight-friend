@@ -372,20 +372,68 @@ const SURVEY = [[-21, -6.5], [-28.2, 3.2], [-19.4, 3.6], [-30, 7], [-31, -7], [-
 // What a walker on the land goes round, not through: the keep and its courtyard, and the barrow with its stones.
 const KEEP_OUT = [[-18.6, 6.6, -5.6, 5.6], [-27.4, -20.4, -5.4, 1.3]];
 // A way from a to b ([x, z]) that goes round them: the shortest line through their corners. Returns the points to walk to.
-function routeAround(a, b) {
-  const inside = (x, z) => KEEP_OUT.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
-  const clear = (p, q) => { for (let i = 1; i < 30; i++) { const u = i / 30; if (inside(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)) return false; } return true; };
+// Sweep the whole segment against an expanded footprint, including grazing
+// corners. A short or fast step must not slip between point samples.
+function crosses(a, b, [x0,x1,z0,z1], pad = 0) {
+  let lo = 0, hi = 1;
+  for (const [i,min,max] of [[0,x0-pad,x1+pad],[1,z0-pad,z1+pad]]) {
+    const d = b[i]-a[i];
+    if (!d) { if (a[i] < min || a[i] > max) return false; continue; }
+    const u = (min-a[i])/d, v = (max-a[i])/d;
+    lo = Math.max(lo, Math.min(u,v)); hi = Math.min(hi, Math.max(u,v));
+    if (lo > hi) return false;
+  }
+  return true;
+}
+function routeAround(a, b, outer = A.outerBounds || []) {
+  // Existing keep and barrow exclusions already include walking clearance.
+  const blocks = KEEP_OUT.concat(outer.map(([l,r,n,s]) => [l-.85,r+.85,n-.85,s+.85]));
+  // Restrict the visibility graph to the scout's neighbourhood. The lake is
+  // elliptical, so a safe point on the curved shore stays where it was.
+  const near = ([x,z]) => x >= Math.min(a[0],b[0])-5 && x <= Math.max(a[0],b[0])+5 &&
+    z >= Math.min(a[1],b[1])-5 && z <= Math.max(a[1],b[1])+5;
+  for (const [x,z,s] of A.trees.filter(near)) {
+    const r = .85+.23*s;
+    blocks.push([x-r,x+r,z-r,z+r]);
+  }
+  for (const [x,z,r] of A.rocks.filter(near)) blocks.push([x-r-.85,x+r+.85,z-r-.85,z+r+.85]);
+  const wet = (p,q) => {
+    const x=p[0]-27, z=(p[1]-23)*1.25, dx=q[0]-p[0], dz=(q[1]-p[1])*1.25;
+    const t=Math.max(0, Math.min(1, -(x*dx+z*dz)/(dx*dx+dz*dz || 1)));
+    return Math.hypot(x+dx*t,z+dz*t) < 12.5;
+  };
+  const inside = (x, z) => blocks.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
+  if (inside(...a) || inside(...b) || wet(a,a) || wet(b,b)) return [];
+  const clear = (p, q) => !wet(p,q) && !blocks.some(box => crosses(p,q,box));
   if (clear(a, b)) return [b];
-  const nodes = [a, b, ...KEEP_OUT.flatMap(([x0, x1, z0, z1]) => [[x0 - 1, z0 - 1], [x1 + 1, z0 - 1], [x0 - 1, z1 + 1], [x1 + 1, z1 + 1]]).filter(p => !inside(...p))];
+  const nodes = [a, b, ...blocks.flatMap(([x0, x1, z0, z1]) => [[x0 - 1, z0 - 1], [x1 + 1, z0 - 1], [x0 - 1, z1 + 1], [x1 + 1, z1 + 1]]).filter(p => !inside(...p))];
+  if (Math.max(a[0],b[0]) > 13) for (let i=0; i<16; i++) {
+    const angle = i * Math.PI / 8;
+    nodes.push([27+13.5*Math.cos(angle),23+10.8*Math.sin(angle)]);
+  }
   const dist = nodes.map(() => Infinity), prev = nodes.map(() => -1), done = nodes.map(() => false); dist[0] = 0;
   for (;;) {
     let u = -1; nodes.forEach((_, i) => { if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i; });
     if (u < 0 || u === 1) break; done[u] = true;
     nodes.forEach((q, v) => { if (!done[v] && v !== u && clear(nodes[u], q)) { const d = dist[u] + Math.hypot(q[0] - nodes[u][0], q[1] - nodes[u][1]); if (d < dist[v]) { dist[v] = d; prev[v] = u; } } });
   }
-  if (prev[1] < 0) return [b];
+  if (prev[1] < 0) return [];
   const path = []; for (let v = 1; v > 0; v = prev[v]) path.unshift(nodes[v]);
   return path;
+}
+// A blocked survey point may move within its own patch, never across the
+// world. Stable nearest half-metre point, then west, then north. No RNG.
+function surveyPath(from, goal, others, outer = A.outerBounds || []) {
+  const candidates = [goal];
+  for (let i=-6; i<=6; i++) for (let j=-6; j<=6; j++)
+    if ((i || j) && i*i+j*j<=36) candidates.push([goal[0]+i/2,goal[1]+j/2]);
+  const distance = p => (p[0]-goal[0])**2 + (p[1]-goal[1])**2;
+  for (const p of candidates.sort((a,b) => distance(a)-distance(b))) {
+    if (others.some(q => Math.hypot(q[0]-p[0],q[1]-p[1]) < 1.7)) continue;
+    const path = routeAround(from,p,outer);
+    if (path.length) return path;
+  }
+  return [];
 }
 let SOV_STARS = null;   // (the page's stars, while the Sovereign's mothership has set them further out)
 // Motes of light: a pool of points that are sent out, drift and fade (one draw for all of them).
@@ -3405,7 +3453,7 @@ const BEASTS = {
         }
         neck.rotation.x = young ? -1.15 + Math.sin(t * .3) * .06 - (looking ? .2 : 0)   // the fawn: head up, and higher still when it stops to look
                                 : (old ? -.72 : -.95) + Math.sin(t * .3) * .06 + (moving ? 0 : pulse(t, 17, 6) * .5);   // stops now and then to graze (the old: head low under its crown)
-        if (old) { head.localToWorld(crown.set(0, .9, -.4));
+        if (old) { root.worldToLocal(head.localToWorld(crown.set(0, .9, -.4)));   // birds are siblings under the translated meeting root
           for (const { bd, wings, ph: bp, rad } of birds) {
             const k = t * .9 + bp, perch = pulse(t + bp * 3, 11, 4) > .2;   // they flit about, and settle now and then
             bd.position.set(crown.x + Math.cos(k) * rad * (perch ? .5 : 1), crown.y + Math.sin(k * 1.7) * .25 - (perch ? .2 : 0), crown.z + Math.sin(k) * rad * (perch ? .5 : 1));
@@ -3527,12 +3575,12 @@ const BEASTS = {
             head.rotation.y = Math.sin(t * .6 + n) * .25; jaw.rotation.x = pulse(t + n * 3, 6, .6) * .25;
           }
           tc.forEach((j, i) => { j.rotation.z = Math.sin(t * 3 + n + i) * .15; });
-          body.getWorldPosition(tmp);
+          root.worldToLocal(body.getWorldPosition(tmp));
           for (const { s, k } of smoke) { const u = (t * .55 + k / 4 + n * .13) % 1; s.position.set(tmp.x - Math.sin(w.rotation.y) * u * .6, tmp.y + .15 + u * 1.2, tmp.z - Math.cos(w.rotation.y) * u * .6); s.scale.setScalar((.35 + u * 1.2) * body.scale.x); s.material.opacity = .3 * (1 - u); }
         }
         for (let i = 0; i < EN; i++) {
           eLife[i] += dt * .35; if (eLife[i] > 1) eLife[i] = 0;
-          const wf = wolves[i % wolves.length]; wf.body.getWorldPosition(tmp);
+          const wf = wolves[i % wolves.length]; root.worldToLocal(wf.body.getWorldPosition(tmp));
           const k = eLife[i]; ep[i * 3] = tmp.x + Math.sin(i * 7.1) * .3; ep[i * 3 + 1] = tmp.y + k * 1.6; ep[i * 3 + 2] = tmp.z + Math.cos(i * 3.3) * .3;
         }
         eg.attributes.position.needsUpdate = true;
@@ -6200,13 +6248,22 @@ const BEASTS = {
         const list = ok.length ? ok : spots, w = list.map(p => 1 / (4 + Math.hypot(p[0] - s.m.x, p[1] - s.m.z)) + .02);   // nearer places a little likelier
         let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let j = 0; j < list.length; j++) { r -= w[j]; if (r <= 0) return list[j]; } return list[0];
       };
-      const send = (s, p) => { s.at = p; s.path = routeAround([s.m.x, s.m.z], p); s.mode = 'go'; };
+      root.userData.reserves = box => scouts.some(({m}) => crosses([m.x,m.z],[m.x,m.z],box,1));
+      const send = (s, p) => {
+        const others = scouts.filter(o => o !== s && o.at).map(o => o.at);
+        s.path = surveyPath([s.m.x,s.m.z],p,others);
+        s.at = s.path.at(-1) || null;
+        s.mode = s.at ? 'go' : 'look';
+      };
+      let lastLayout = A.outerBounds;
       let first = true, lastSince = -1;
       return (t, dt = 1 / 60) => {
         dt = Math.min(dt, .1);
         const { since, left } = clock(t);
         if (since < lastSince) for (const s of scouts) { s.mode = 'up'; s.path = []; s.at = null; s.m.x = s.m.px = CP.x; s.m.z = s.m.pz = CP.z; s.m.v = 0; s.m.crouch = 0; s.k = 0; }   // (the preview's visit starts over: so do they)
         lastSince = since;
+        const changed = lastLayout !== A.outerBounds;
+        lastLayout = A.outerBounds;
         const down = smooth(0, 6, since), leaving = 1 - smooth(2, 10, left);
         const lastLand = 5 + (n - 1) * 1.3, dip = Math.max(smooth(3, 5, since) * (1 - smooth(lastLand + 2, lastLand + 4, since)), smooth(15, 13, left) * smooth(2, 4, left));   // it dips low while they drop, and while they come back
         craft.ship.position.set(CP.x, cy - dip * 2.3 + (1 - down) * 40 + leaving * 40, CP.z); craft.ship.rotation.y = Math.sin(t * .2) * .3;
@@ -6216,12 +6273,19 @@ const BEASTS = {
         const tell = pulse(since, 31, 7) > .3 && left > 22;              // its tell: every beam on him at once, from wherever they are
         for (const s of scouts) {
           const { m, f } = s, landT = 5 + s.i * 1.3, upT = 9 - s.i * .9;
-          if (first && since > landT + 12 && left > 22) { const p = pick(s); s.at = p; m.x = m.px = p[0] + (Math.random() - .5) * 2; m.z = m.pz = p[1] + (Math.random() - .5) * 2; m.yaw = Math.random() * 6.28; s.mode = 'look'; s.until = since + Math.random() * 4; }   // (someone looking in late finds them already out)
+          if (changed && s.mode === 'go' && s.at) send(s,s.at);
+          if (first && since > landT + 12 && left > 22) {
+            const p = pick(s), q = [p[0]+Math.random()*2-1,p[1]+Math.random()*2-1];
+            const others = scouts.filter(o => o !== s && o.at).map(o => o.at);
+            const dest = surveyPath([CP.x,CP.z],q,others).at(-1) || [CP.x,CP.z];
+            s.at = dest; m.x = m.px = dest[0]; m.z = m.pz = dest[1];
+            m.yaw = Math.random() * 6.28; s.mode = 'look'; s.until = since + Math.random() * 4;
+          }   // (someone looking in late finds them already out)
           // coming down the beam; going home at the end; going back up
           beamArrive(s, f, m, Math.min(smooth(landT, landT + 1.6, since), 1 - smooth(upT, upT - 1.6, left)), motes, dt, 2.6);   // forming out of light as it drops; coming apart as it goes up
           f.g.visible = since > landT - .2 && left > upT - 1.7;
           if (s.mode === 'up' && since > landT + 1.6) { send(s, pick(s)); }
-          if (left < 20 && s.mode !== 'home') { s.mode = 'home'; s.path = routeAround([m.x, m.z], [CP.x + (s.i - n / 2) * .6, CP.z]); }
+          if (left < 20 && (changed || s.mode !== 'home')) { s.mode = 'home'; s.path = routeAround([m.x, m.z], [CP.x + (s.i - n / 2) * .6, CP.z]); }
           let look = null, vmax = 0;
           if (s.mode === 'go' || s.mode === 'home') {
             const p = s.path[0];
@@ -6639,13 +6703,16 @@ const BEASTS = {
         flash.style.background = `radial-gradient(circle at ${f.x}% ${f.y}%, #fffef6 0%, rgba(255,252,238,.96) ${r * .35}%, rgba(255,248,226,${u < .14 ? .7 : .85}) ${r * .7}%, rgba(255,246,220,0) ${r}%)`; flash.style.opacity = o; };
       this.exit = () => { removeEventListener('pointermove', onMove); cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); lay.remove(); flash.remove(); cv.style.transform = ''; mar.remove(); };
       // ---- where it may stand: outside the walls, on open ground (not in the keep, not in the courtyard)
-      const ok = (x, z) => !KEEP_OUT.some(([x0, x1, z0, z1]) => x > x0 - .4 && x < x1 + .4 && z > z0 - .4 && z < z1 + .4) && !inSolid(x, .5, z, .5) && Math.abs(x) < 60 && Math.abs(z) < 55;
-      const clearPath = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0); for (let i = 1; i <= 12; i++) if (L * i / 12 > .9 && !ok(x0 + (x1 - x0) * i / 12, z0 + (z1 - z0) * i / 12)) return false; return true; };   // (the first steps are free: it can always walk out of where it is)
+      // Allow the full stride, reach and bells, including a camera comeback.
+      const northClear = (x,z,u=x,v=z) => !A.outerBounds?.some(box => crosses([x,z],[u,v],box,1.65));
+      const ok = (x, z) => northClear(x,z) && !KEEP_OUT.some(([x0, x1, z0, z1]) => x > x0 - .4 && x < x1 + .4 && z > z0 - .4 && z < z1 + .4) && !inSolid(x, .5, z, .5) && Math.abs(x) < 60 && Math.abs(z) < 55;
+      const clearPath = (x0, z0, x1, z1) => { if (!northClear(x0,z0,x1,z1)) return false; const L = Math.hypot(x1 - x0, z1 - z0); for (let i = 1; i <= 12; i++) if (L * i / 12 > .9 && !ok(x0 + (x1 - x0) * i / 12, z0 + (z1 - z0) * i / 12)) return false; return true; };   // (the first steps are free: it can always walk out of where it is)
       const camFwd = () => { A.camera.getWorldDirection(tmp2); tmp2.y = 0; return tmp2.normalize(); };
       const st = { x: HOME[0], z: HOME[1], yaw: 0, ph: 0, act: null, mood: mood0 === 'hostile' ? 1 : 0, want: mood0 === 'hostile' ? 1 : 0, cheeky: mood0 === 'cheeky',
                    target: null, next: 2, auto: LIVE ? 40 + Math.random() * 60 : 9, rest: LIVE ? 25 : 30, home: [...HOME], clicks: [], bored: -99, watched: 0, still: 0, camP: V(), camQ: new T.Quaternion(), duckAt: -99,
                    away: 0, comebacks: [], mar: 0, say: null, lastLine: '', clicked: false, crouch: false, gone: 0, headYaw: 0, grin: mood0 === 'hostile' ? 0 : 1, last: '', flash: null,
                    quietOn: false, q: 0, qT0: 0, qNext: 0, cup: null, cupW: 0, calmUntil: 0, hushed: false, shhAt: -99 };   // (the quiet: see 'the quiet' below)
+      root.userData.reserves = box => [[st.x,st.z], st.popTo, st.target].some(p => p && crosses(p,p,box,1.65));
       root.userData.hint = 'outside the south wall';
       root.userData.trigger = name => { st.trig = name; };   // (the preview's Trigger menu)
       root.userData.jest = { st, J, cap, ACTS: null, quiet(v = true) { st.noAuto = v; }, get HPw() { return HPw; } };   // (for testing: its state; quiet() stops it choosing acts by itself)
@@ -6954,7 +7021,7 @@ const BEASTS = {
             // the troupe: each its own slow dance; caught in your glance, it eases still, turns to you and stares, eyes brighter
             A.camera.getWorldDirection(camF); const gl_ = A.camGrab?.glance || [0, 0], glancing = A.camGrab?.dragging || Math.hypot(gl_[0], gl_[1]) > .06;
             const few = A.qLevel === 'low';   // (on the lowest quality, half the troupe: each is his whole body, many pieces to draw)
-            for (const d of dancers) { d.root.visible = !few || dancers.indexOf(d) % 2 === 0; if (!d.root.visible) continue; const B = d.B, Wd = (n, x = 0, y = 0, z = 0) => B.R.want(n, x, y, z), m = 1 - d.look;
+            for (const d of dancers) { d.root.visible = !few || dancers.indexOf(d) % 2 === 0; const B = d.B, Wd = (n, x = 0, y = 0, z = 0) => B.R.want(n, x, y, z), m = 1 - d.look;
               B.head.getWorldPosition(hw); dTo.subVectors(hw, A.camera.position); const seen_ = glancing && camF.angleTo(dTo) < .3;
               d.held = seen_ ? 1.2 : Math.max(0, d.held - dt); d.look += ((d.held > 0 ? 1 : 0) - d.look) * Math.min(1, dt * 3);
               d.ph += dt * d.tempo * 6.283 * m; const ph = d.ph, s1 = Math.sin(ph), c1 = Math.cos(ph), up = Math.max(0, s1), dn = Math.max(0, -s1);
@@ -7313,7 +7380,7 @@ const BEASTS = {
         // it copies Rooken: stands as he stands, moves as he moves (a beat late, a little bigger); when he glances its way it
         // is suddenly innocent (hands behind its back, gazing up), and when he looks away it goes on. At the end: a shrug to you.
         copy: { dur: 16, kind: 'show', cap: 1, begin(a) { const p = knightNear(); if (!p) return false; let x = Math.max(-16, Math.min(-6, p.x + 1.3)); const z = 6.15;
-            if (!ok(x, z)) return false; a.route = [[x, z]]; a.pace = 1.4; },
+            if (!ok(x, z) || !northClear(st.x,st.z,x,z)) return false; a.route = [[x, z]]; a.pace = 1.4; },
           pose(a, at, t) { if (!a.arr) { if (!route(a)) return; a.arr = at; a.dur = at + 12; }
             const u = at - a.arr, K = knight(); if (!K) return;
             if (u > 9.4) { wantYaw = Math.atan2(A.camera.position.x - st.x, A.camera.position.z - st.z); shrugK = smooth(9.6, 9.9, u) * (1 - smooth(11.2, 11.6, u)); return; }
@@ -8226,6 +8293,7 @@ const BEASTS = {
         if (st.gone > 0) { st.gone -= dt; if (st.gone <= 0 && st.popTo) { [st.x, st.z] = st.popTo; st.popTo = null; conf.burst(V(st.x, gy(st.x, st.z) + 1, st.z), 46, CONF, 2.4, 1.8); } }
         g.visible = st.gone <= 0; cap.hide(g.visible); ribbons.hide(g.visible);
         let walking = false, speed = 0;
+        if (st.target && !northClear(st.x,st.z,...st.target)) st.target = null;
         if (st.target && st.gone <= 0) { const dx = st.target[0] - st.x, dz = st.target[1] - st.z, d = Math.hypot(dx, dz);
           if (d < .04) st.target = null; else { st.headYaw = Math.atan2(dx, dz); st.dir = [dx / d, dz / d]; const te = Math.atan2(Math.sin(st.headYaw - st.yaw), Math.cos(st.headYaw - st.yaw));
             // (facing well away from where it is going, it turns to face the way first, stepping round, then sets off)
@@ -10299,7 +10367,7 @@ function foxNew(root, o) {
 // beings, animals or the knight). Answers are remembered on a 5 cm grid, so it costs almost nothing once
 // an animal has been somewhere. Returns null if there is nothing there.
 let SURF = null; const surfMemo = new Map();
-function surfaceReset() { SURF = null; surfMemo.clear(); }
+export function surfaceReset() { SURF = null; surfMemo.clear(); }
 function surfaceY(x, z, from = 3, reach = 3) {
   const key = Math.round(x * 20) + ',' + Math.round(z * 20) + ',' + Math.round(from * 10) + ',' + Math.round(reach * 10);
   if (surfMemo.has(key)) return surfMemo.get(key);
@@ -11403,7 +11471,11 @@ function farBatch(root, geo, mat, n) {
     hide(i) { mesh.setMatrixAt(i, zero); },
     anim(i, a, b, c, d) { aA.setXYZW(i, a, b, c, d); },
     tint(i, c) { mesh.setColorAt(i, c); mesh.instanceColor.needsUpdate = true; },
-    done() { mesh.instanceMatrix.needsUpdate = true; aA.needsUpdate = true; },
+    // Everyone keeps moving. Only the drawn subset changes with quality.
+    done() {
+      mesh.count = n > 4 ? Math.round(n * farQ()) : n;
+      mesh.instanceMatrix.needsUpdate = true; aA.needsUpdate = true;
+    },
   };
 }
 const farTone = (h, s, l) => new T.Color().setHSL(h, s, l, T.SRGBColorSpace);
@@ -11443,11 +11515,11 @@ function farDeerGeo(stag) {
   return { geo: farGeo(parts), neck: [NP[1], NP[2], NH[1], NH[2]] };
 }
 function farHerd(root, o) {
-  const q = farQ(), near = ([x, z]) => z > 20 && z < 75 && x > -35 && x < 35;
+  const near = ([x, z]) => z > 20 && z < 75 && x > -35 && x < 35;
   const block = [...(A.trees || []).filter(near).map(([x, z]) => [x, z, 1.3]), ...(A.rocks || []).filter(near).map(([x, z, r]) => [x, z, r + .9])];
   const clearAt = (x, z) => !block.some(([bx, bz, r]) => Math.hypot(bx - x, bz - z) < r) && Math.hypot(x - 27, (z - 23) * 1.25) > 15;
   const BOX = [-13, 11, 33, 52], home = [BOX[0] + Math.random() * (BOX[1] - BOX[0]), BOX[2] + Math.random() * (BOX[3] - BOX[2])];
-  const n = Math.max(3, Math.round((7 + Math.floor(Math.random() * 6)) * q)), withStag = Math.random() < .45;
+  const n = 7 + Math.floor(Math.random() * 6), withStag = Math.random() < .45;
   const D = farDeerGeo(false), S = farDeerGeo(true);
   const mat = farMat({ leg: [.92, .38, -.4], neck: D.neck });
   const does = farBatch(root, D.geo, mat, n), stags = farBatch(root, S.geo, mat, 1);
@@ -11513,7 +11585,7 @@ function farHerd(root, o) {
 // THE FLOCK: a cloud of small dark birds wheeling over the forest, the whole cloud stretching, folding and turning
 // as one; now and then it pours down into the trees and is gone, then bursts up again. Scared: up and away west.
 function farFlock(root, o) {
-  const q = farQ(), n = Math.round(54 * q);
+  const n = 54;
   const body = '#1c1c22';
   const geo = farGeo([
     [farIco(), body, 0, [0, 0, 0], [0, 0, 0], [.034, .03, .085]], [farIco(0), body, 0, [0, .012, .075], [0, 0, 0], [.026, .025, .03]],
@@ -11579,8 +11651,8 @@ function farDuckGeo(drake) {
   ]);
 }
 function farDucks(root, o) {
-  const LK = [27, 23], LV = -.35, RX = 8.6, RZ = 6.8, q = farQ();
-  const pairs = Math.max(2, Math.round((2 + Math.floor(Math.random() * 2)) * q)), extraHens = Math.random() < .5 ? 1 : 0;
+  const LK = [27, 23], LV = -.35, RX = 8.6, RZ = 6.8;
+  const pairs = 2 + Math.floor(Math.random() * 2), extraHens = Math.random() < .5 ? 1 : 0;
   const mat = farMat({ wing: [.06, .1, .26] });
   const drakes = farBatch(root, farDuckGeo(true), mat, pairs), hens = farBatch(root, farDuckGeo(false), mat, pairs + extraHens);
   const ringG = new T.RingGeometry(.85, 1, 22); ringG.rotateX(-Math.PI / 2);
@@ -11703,7 +11775,7 @@ function farHawk(root, o) {
 // GEESE going south: a long V high over the land every few minutes, honking (one day, with sound), the wingbeats
 // rippling back along each arm; sometimes one arm is much longer, or the V is a ragged line.
 function farGeese(root, o) {
-  const q = farQ(), N = Math.round(15 * q);
+  const N = 15;
   const wingIn = '#5e5646', wingOut = '#3a342a';
   const geo = farGeo([
     [farIco(), '#6a6252', 0, [0, 0, 0], [0, 0, 0], [.15, .13, .36]], [farIco(), '#cfc6b4', 0, [0, -.05, .02], [0, 0, 0], [.12, .08, .28]],
@@ -11753,7 +11825,7 @@ function farGeese(root, o) {
 // a slow drifting point that flashes (quick on, slow fade; some flash twice), drawn as one batch of points with
 // its own little shader. They go dark when something frightening is about, and come back slowly.
 function farFireflies(root, o) {
-  const q = farQ(), n = Math.round(220 * q), pos = new Float32Array(n * 3), seed = new Float32Array(n * 3);
+  const n = 220, pos = new Float32Array(n * 3), seed = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     let x, z; const r = Math.random();
     for (let k = 0; k < 20; k++) {
@@ -11787,6 +11859,7 @@ function farFireflies(root, o) {
   root.userData.focus = () => u.uDim.value > .3 ? { center: box, size: 26 } : null;
   return (t, dt) => {
     dt = Math.min(dt, .1);
+    geo.setDrawRange(0, Math.round(n * farQ()));
     const sc = o.scared(); u.uDim.value += ((sc ? 0 : 1) - u.uDim.value) * (1 - Math.exp(-dt * (sc ? 1.5 : .05)));
     u.uT.value = t; u.uFog.value = A.scene.fog?.density ?? .02; u.uPx.value = Math.min(devicePixelRatio, 2) * (innerHeight / 900);
   };

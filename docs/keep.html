@@ -52,7 +52,7 @@
   #card small { display:block; color:var(--dim); font-size:16px; }
   #crosshair { position:fixed; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%;
                background:rgba(255,230,190,.85); box-shadow:0 0 0 1px rgba(0,0,0,.6); display:none; pointer-events:none; }
-  #placesMenu { position:fixed; top:52px; right:10px; padding:6px; display:none; flex-direction:column; gap:4px; z-index:6; }
+  #placesMenu { max-height:calc(100dvh - 64px); overflow-y:auto; position:fixed; top:52px; right:10px; padding:6px; display:none; flex-direction:column; gap:4px; z-index:6; }
   #placesMenu button { font:inherit; font-size:17px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:8px; padding:3px 10px; cursor:pointer; text-align:left; }
   #placesMenu button:hover { border-color:#b8742c; }
   #stick { position:fixed; left:14px; bottom:96px; width:112px; height:112px; border-radius:50%; background:rgba(20,16,14,.35); border:1px solid var(--line); display:none; touch-action:none; z-index:5; }
@@ -60,7 +60,7 @@
   #updown { position:fixed; left:14px; bottom:218px; display:none; flex-direction:row; gap:8px; z-index:5; }
   #updown button { width:46px; height:46px; font-size:18px; color:var(--ink); background:rgba(20,16,14,.45); border:1px solid var(--line); border-radius:10px; touch-action:none; }
   body.touch #stick { display:block; } body.touch #updown { display:flex; }
-  @media (max-width:640px) { #placesMenu { top:auto; bottom:196px; } }
+  @media (max-width:640px) { #placesMenu { max-height:calc(100dvh - 206px); top:auto; bottom:196px; } }
   /* the game stone (games.js): a parchment board over the keep, and a chip for those who might watch */
   #gamePanel { position:fixed; right:12px; top:52px; width:clamp(250px, 32vw, 350px); max-height:calc(100% - 64px); overflow:auto;
                display:none; flex-direction:column; gap:4px; padding:10px 12px 10px; z-index:7; color:#3b2a1a; border-radius:6px;
@@ -106,7 +106,10 @@
   #toast { position:fixed; top:52px; right:10px; color:var(--ember); font-size:17px; opacity:0; transition:opacity .4s; pointer-events:none; }
   @media (max-width: 560px) {
     #who { transform:scale(.85); transform-origin:top left; }
-    #top { top:auto; bottom:84px; right:8px; flex-wrap:wrap; justify-content:flex-end; }
+    #top { top:auto; bottom:88px; right:8px; max-width:calc(100vw - 145px); gap:4px; }
+    #top button, #top select, #top #wx, #top #badge { font-size:15px; padding:3px 8px; }
+    #caption { box-sizing:border-box; width:max-content; max-width:92vw; max-height:68px; overflow:auto; font-size:17px; bottom:8px; }
+    #caption em, #caption .being { font-size:14px; }
     #help { top:auto; bottom:calc(100% + 6px); }
   }
 </style>
@@ -173,6 +176,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const params = new URLSearchParams(location.search);
 const DEMO = params.has('demo');
 const OUT_DEMO = DEMO && params.has('outdoors');   // (a preview of him outside the walls: ?demo&outdoors=fell|fish&at=0.3)
+const GROUNDS = DEMO && params.has('grounds');
 const CREATURE = DEMO ? params.get('creature') : null;   // a preview of a creature that might one day visit (creatures.js)
 let skyHour = DEMO && params.has('hour') ? +params.get('hour') : null;   // previews: a fixed time of day
 let fireDim = 1;   // previews: something eating the light
@@ -409,6 +413,7 @@ function buildWorld(st) {
     slab(cyl(.05, .09, l, 5), M.woodD, [-8.8 + Math.cos(ry) * l * .35, y + .3, -2.2 + Math.sin(ry) * l * .35], { rot: [0, ry, rz], jitter: .03 });
   slab(cyl(.6, .65, .7, 9), M.stone, [-8.2, .35, 2.4], { jitter: .06 });
   slab(cyl(.45, .45, .72, 9), M.visor, [-8.2, .37, 2.4], { jitter: 0 });
+  if (DEMO && st.keep?.patina) wellPatina(g, st.keep.patina);
   const builtOn = (x, z) => (st?.keep?.buildings || []).some(b => PLOTS[b.plot] && Math.abs(x - PLOTS[b.plot][0]) < 1.7 && Math.abs(z - PLOTS[b.plot][1]) < 1.5);
   for (let i = 0; i < 60; i++) {
     const x = -16.6 + hash(i, 5, 1) * 10.6, z = -3.8 + hash(i, 1, 7) * 7.6;
@@ -554,10 +559,12 @@ function buildWorld(st) {
 // =====================================================================================
 const smoothstep = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 const ROAD = [[-120, 3], [-70, 1.8], [-40, .6], [-25, .2], [-17.6, .1], [-16.6, 3.6], [-12, 7.4], [-3, 8.4], [10, 8.6], [26, 7.4], [48, 9.4], [120, 13]];
-function roadDist(x, z) {
+const NORTH_WAY = [[-18.9, -.8], [-18.8, -5.6], [-17.6, -9.4], [-16.2, -12]];
+const NORTH_LANE = [[-18.2, .05], ...NORTH_WAY, [-3, -12]];
+function roadDist(x, z, line = ROAD) {
   let best = 1e9;
-  for (let i = 1; i < ROAD.length; i++) {
-    const [ax, az] = ROAD[i - 1], [bx, bz] = ROAD[i], dx = bx - ax, dz = bz - az;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, az] = line[i - 1], [bx, bz] = line[i], dx = bx - ax, dz = bz - az;
     const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
     best = Math.min(best, Math.hypot(x - ax - dx * u, z - az - dz * u));
   }
@@ -578,7 +585,10 @@ function landHeight(x, z) {
   const ld = Math.hypot(x - LAKE[0], (z - LAKE[1]) * 1.25), bowl = 1 - smoothstep(6, 12, ld);
   h = h * smoothstep(10, 26, ld) * (1 - bowl) - 1.4 * bowl;                     // the lake, in a gentle hollow
   h *= .3 + .7 * smoothstep(1.6, 5, roadDist(x, z));                            // the road runs level
-  return h - .05;
+  // The old road, lake and forest use this same height function. Change only
+  // the little shelf north of the yard and taper its grassy back into the hill.
+  const shelf = (1 - smoothstep(8, 12, Math.abs(x + 9))) * (1 - smoothstep(3, 7, Math.abs(z + 15)));
+  return h - .05 + shelf * (.05 + .62 * smoothstep(17, 20, -z));
 }
 const landHaze = [];
 function buildLand() {
@@ -599,6 +609,7 @@ function buildLand() {
     const ld = Math.hypot(x - LAKE[0], (z - LAKE[1]) * 1.25);
     c.lerp(C.sand, (1 - smoothstep(9.5, 13, ld)) * .8);
     c.lerp(C.dirt, 1 - smoothstep(1.1, 2.4, roadDist(x, z)));
+    if (z < 0 && x >= -22 && x <= 0) c.lerp(C.dirt, .78 * (1 - smoothstep(.45, 1.9, roadDist(x, z, NORTH_LANE))));
     col.set([c.r, c.g, c.b], i * 3);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -651,10 +662,25 @@ function buildLand() {
     const a = rnd() * 6.28, rr = 1.02 + Math.pow(rnd(), .8) * .9, x = -6 + Math.cos(a) * rr * 27 * .6, z = Math.sin(a) * rr * 19 * .62;
     if ((x > -17.8 && x < 6.2 && Math.abs(z) < 5.2) || roadDist(x, z) < 1.6 || Math.hypot(x - LAKE[0], (z - LAKE[1]) * 1.25) < 12.4 ||
         Math.hypot(x + 24.5, z + 1.5) < 4.2 || Math.hypot(x + 3.5, z - 15.8) < 4.6) return false;   // not in the keep, on the road, in the lake, on the barrow or in the Burrowfolk's hollow
-    d.position.set(x, landHeight(x, z) - .03, z); d.rotation.set(0, rnd() * 6.28, 0); d.scale.setScalar(.7 + rnd() * .7); return true;
+    // Preserve the random stream for rocks and every later landmark.
+    const verge = roadDist(x, z, NORTH_LANE) < .85 || PLOTS.slice(NORTH).some(([u, v]) => Math.abs(x-u) < 1.85 && Math.abs(z-v) < 2.6);
+    d.position.set(x, verge ? -3 : landHeight(x, z) - .03, z); d.rotation.set(0, rnd() * 6.28, 0); d.scale.setScalar(.7 + rnd() * .7); return true;
   });
   for (let k = 0; k < meadow.count; k++) meadow.setColorAt(k, new THREE.Color().setHSL(.21 + hash(k, 3, 3) * .06, .3 + hash(k, 4, 1) * .12, .2 + hash(k, 1, 5) * .08));
   meadow.instanceColor.needsUpdate = true; meadow.userData.all = meadow.count;
+  // Small drifts of flowering heather along the bank, bending with the meadow.
+  const bloom = facet(ico(.11), .045, 23); bloom.translate(0, .27, 0);
+  const sprig = new THREE.ConeGeometry(.11,.32,5); sprig.translate(0,.13,0);
+  for (const [geo,shade] of [[bloom,false],[sprig,true]]) {
+    const heather = instanced(geo, tuftMat, 104, (d, i) => {
+      const bank = i < 62, u = hash(i, 47, 2), v = hash(i, 60, 9);
+      const x = bank ? -17 + Math.floor(i / 9) * 2.55 + u * 1.4 : -16.6 + Math.floor((i - 62) / 6) * 2.12 + u * 1.55;
+      const z = bank ? -17.6 - v * 1.6 : -10.7 + .33 * Math.sin(x) + v * 1.1;
+      d.position.set(x, meshHeight(x,z), z); d.scale.set(.75 + u, .75 + v * .75, .95);
+      return true;
+    });
+    for (let i = 0; i < heather.count; i++) heather.setColorAt(i, new THREE.Color(shade ? '#526135' : ['#a56376','#dfb574','#768141','#787046'][i % 4]));
+  }
   // rocks on the hills
   instanced(facet(new THREE.IcosahedronGeometry(1, 0), .15, 9), M.stone, 120, d => {
     const x = (rnd() - .5) * 230, z = (rnd() - .5) * 230, kx = (x + 6) / 27, kz = z / 19;
@@ -828,6 +854,8 @@ function weatherLook(night, dusk) {
 }
 
 const _wp = new THREE.Vector3();
+// Weather density varies by quality. Keep its random draws out of creature choreography.
+const weatherRandom = rand(61279);
 function weatherTick(t, dt) {
   const w = wxNow(), k = w.kind, i = w.intensity;
   const qf = qLevel === 'high' ? 1 : qLevel === 'medium' ? .5 : .2;
@@ -846,13 +874,13 @@ function weatherTick(t, dt) {
   if (raining) {
     const n = Math.floor(RAIN_MAX * qf * (.3 + .7 * i)), up = k === 'upward_rain' ? -1 : 1;
     const speed = (k === 'storm' ? 22 : 16) * up, len = k === 'storm' ? .6 : .38, slant = k === 'storm' ? .25 : .06;
-    if (!rainInit) { for (let d = 0; d < RAIN_MAX; d++) rainPos.set([cx + (Math.random() - .5) * 34, cy - 6 + Math.random() * 20, cz + (Math.random() - .5) * 34], d * 6); rainInit = true; }
+    if (!rainInit) { for (let d = 0; d < RAIN_MAX; d++) rainPos.set([cx + (weatherRandom() - .5) * 34, cy - 6 + weatherRandom() * 20, cz + (weatherRandom() - .5) * 34], d * 6); rainInit = true; }
     for (let d = 0; d < n; d++) {
       const o = d * 6;
       let y = rainPos[o + 1] - speed * dt;
       if (y < cy - 6 || y > cy + 16 || Math.abs(rainPos[o] - cx) > 18 || Math.abs(rainPos[o + 2] - cz) > 18) {
-        rainPos[o] = cx + (Math.random() - .5) * 34; rainPos[o + 2] = cz + (Math.random() - .5) * 34;
-        y = up > 0 ? cy + 14 - Math.random() * 3 : cy - 5 + Math.random() * 3;
+        rainPos[o] = cx + (weatherRandom() - .5) * 34; rainPos[o + 2] = cz + (weatherRandom() - .5) * 34;
+        y = up > 0 ? cy + 14 - weatherRandom() * 3 : cy - 5 + weatherRandom() * 3;
       }
       rainPos[o + 1] = y; rainPos[o + 3] = rainPos[o] + slant; rainPos[o + 4] = y + len * up; rainPos[o + 5] = rainPos[o + 2];
     }
@@ -867,14 +895,14 @@ function weatherTick(t, dt) {
     const fall = { snow: 1.1, ash: .7, glass_hail: 11, wind: .8, gale: .5 }[k], drift = leafy ? 9 * windNow.s + 1 : k === 'snow' ? .4 + windNow.s : .2;
     flakes.material.color.set({ snow: '#ffffff', ash: '#4e4945', glass_hail: '#e2f4ff', wind: '#8a6a3a', gale: '#7d6534' }[k]);
     flakes.material.size = { snow: .07, ash: .1, glass_hail: .05, wind: .11, gale: .1 }[k];
-    if (!flakeInit) { for (let d = 0; d < FLAKE_MAX; d++) flakePos.set([cx + (Math.random() - .5) * 30, cy - 6 + Math.random() * 20, cz + (Math.random() - .5) * 30], d * 3); flakeInit = true; }
+    if (!flakeInit) { for (let d = 0; d < FLAKE_MAX; d++) flakePos.set([cx + (weatherRandom() - .5) * 30, cy - 6 + weatherRandom() * 20, cz + (weatherRandom() - .5) * 30], d * 3); flakeInit = true; }
     for (let d = 0; d < n; d++) {
       const o = d * 3, ph = flakePhase[d];
       let x = flakePos[o] + (leafy ? drift * (.7 + .6 * Math.sin(ph * 3)) : Math.sin(t * .8 + ph) * drift) * dt,
         y = flakePos[o + 1] - (fall - (leafy ? Math.sin(t * 2.3 + ph) * windNow.s * 1.6 : 0)) * dt, z = flakePos[o + 2] + (leafy ? Math.sin(t * 1.4 + ph) * .6 * dt : 0);   // (leaves tumble, lift and dip)
       if (y < cy - 6 || Math.abs(x - cx) > 16 || Math.abs(z - cz) > 16) {
-        x = cx + (Math.random() - .5) * (leafy ? 6 : 30) - (leafy ? 14 : 0); z = cz + (Math.random() - .5) * 30;
-        y = cy + 12 + Math.random() * 3;
+        x = cx + (weatherRandom() - .5) * (leafy ? 6 : 30) - (leafy ? 14 : 0); z = cz + (weatherRandom() - .5) * 30;
+        y = cy + 12 + weatherRandom() * 3;
       }
       flakePos[o] = x; flakePos[o + 1] = y; flakePos[o + 2] = z;
     }
@@ -886,9 +914,9 @@ function weatherTick(t, dt) {
     for (let s = 0; s < STREAKS; s++) {
       streakLife[s] += dt;
       if (streakLife[s] > 1.2 + hash(s, Math.floor(t), 1) * 2) {
-        streakLife[s] = 0; const a = Math.random() * 6.28, rr = 40 + Math.random() * 50;
-        streakPos.set([cx + Math.cos(a) * rr, 30 + Math.random() * 35, cz + Math.sin(a) * rr], s * 6);
-        streakDir[s].set((Math.random() - .5) * 2, -.6 - Math.random() * .4, (Math.random() - .5) * 2).normalize().multiplyScalar(45);
+        streakLife[s] = 0; const a = weatherRandom() * 6.28, rr = 40 + weatherRandom() * 50;
+        streakPos.set([cx + Math.cos(a) * rr, 30 + weatherRandom() * 35, cz + Math.sin(a) * rr], s * 6);
+        streakDir[s].set((weatherRandom() - .5) * 2, -.6 - weatherRandom() * .4, (weatherRandom() - .5) * 2).normalize().multiplyScalar(45);
       }
       const o = s * 6;
       for (let c = 0; c < 3; c++) streakPos[o + c] += streakDir[s].getComponent(c) * dt;
@@ -912,14 +940,19 @@ function weatherTick(t, dt) {
   }
   // lightning
   if (k === 'storm') {
-    if (t > nextFlash) { flashUntil = t + .12 + Math.random() * .2; nextFlash = t + 4 + Math.random() * 10 / Math.max(.4, i); }
+    if (t > nextFlash) { flashUntil = t + .12 + weatherRandom() * .2; nextFlash = t + 4 + weatherRandom() * 10 / Math.max(.4, i); }
     const on = t < flashUntil && Math.sin(t * 60) > -.3;
     lightning.intensity = on ? 4 : 0;
     scene.background.copy(wxBaseBg); if (on) scene.background.lerp(new THREE.Color('#c9d2e6'), .55);
   } else if (lightning.intensity) { lightning.intensity = 0; scene.background.copy(wxBaseBg); }
 }
 
-const PLOTS = [[-11.9, -2.5, 0], [-11.9, 2.7, Math.PI], [-15.2, -2.5, 0], [-15.2, 2.7, Math.PI]];   // x, z, turn (door to the path)
+// Generated from life.PLOT_SITES by brain/grounds_test.py. IDs never compact.
+const SITE_DATA = [[-11.9, -2.5, 0], [-11.9, 2.7, 1], [-15.2, -2.5, 0], [-15.2, 2.7, 1], [-14, -15, 0], [-9, -15, 0], [-4, -15, 0]];
+const PLOTS = SITE_DATA.map(([x, z, half]) => [x, z, half * Math.PI]);
+const NORTH = 4;
+const delayedPlots = new Set();
+let outerBounds = [];   // max footprint incl. eaves, ladder, entrance. Replace on rebuild, even during visits.
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const ACCENT = { 'rust red': '#8e3b26', 'sea blue': '#3b5f7e', 'moss green': '#4f6a3a', plum: '#5e3a5a', ochre: '#b0802f',
                  'slate grey': '#5b636b', 'bone white': '#d8cdb4' };
@@ -1016,18 +1049,83 @@ const WALL_MAT = kind => ({ stone: M.stone, timber: M.wood, wattle: BM.daub, gla
 let yardGlowBase = 0;
 const yardGlow = new THREE.PointLight('#ff7a30', 0, 5, 2); scene.add(yardGlow);   // the forge, once there is one
 const buildingZones = [], yardSpots = [];
+// The new lane follows the open west gate round the outside of the wall.
+// Shallow flags share the keep's existing stone batches.
+function northPath() {
+  const flag = (x,z,i) => slab(box(.42 + hash(i,7,3)*.25,.06,.37), i%4 ? M.stoneL : M.stone,
+    [x,meshHeight(x,z)-.009,z], {rot:[0,hash(i,2,8)*.7,0],jitter:.029,seed:i});
+  for (let j=1; j<NORTH_LANE.length; j++) {
+    const [x,z]=NORTH_LANE[j-1], [u,v]=NORTH_LANE[j], n=Math.ceil(Math.hypot(u-x,v-z)/.62);
+    for (let i=0; i<n; i++) flag(x+(u-x)*i/n+(hash(i,j,1)-.5)*.32,z+(v-z)*i/n+(hash(i,j,2)-.5)*.44,i);
+  }
+  for (const [x,z] of PLOTS.slice(NORTH)) {
+    for (let i=0; i<3; i++) flag(x,z+1.5+i*.51,i);
+    // A low hooded waylight at the end of each stone run. The warm panes
+    // share the existing dusk material, with no extra point or shadow lights.
+    const post = x - 2.1;
+    slab(box(.13,.86,.13), M.woodD, [post,.43,z+1.03]);
+    slab(box(.16,.2,.16), BM.lamp, [post,.91,z+1.03], {jitter:.006});
+    slab(new THREE.ConeGeometry(.23,.2,4), M.iron, [post,1.1,z+1.03], {rot:[0,.78,0]});
+    // Half-buried boundary stones and turf mark the crofts, even when empty.
+    for (const dx of [-2.1,2.1]) for (let i=0; i<5; i++) {
+      const h=.16+hash(x,i,2)*.18;
+      slab(box(.33,h,.54), i%2 ? M.stoneD : M.stone, [x+dx,h*.32,z-1.6+i*.58], {jitter:.085,seed:i});
+      if (i%2) slab(ico(.23), M.tuftL,[x+dx,h*.78,z-1.6+i*.58],{scale:[.8,.36,1.2]});
+    }
+  }
+}
 function buildYard(g, st) {
   for (const k of yardSpots) delete SPOTS[k];
   shed.pile = null;
   yardSpots.length = 0; buildingZones.length = 0; yardGlowBase = 0;
+  // A visit takes precedence over a new building. Keep its model and clock
+  // intact. Retry the pad at the next visit check, never change the save.
+  delayedPlots.clear();
+  const buildings = (st?.keep?.buildings || []).filter(b => Number.isInteger(b.plot) && PLOTS[b.plot]);
+  const installed = outerBounds;
+  outerBounds = buildings.filter(b => b.plot >= NORTH).map(b => {
+    const [x, z] = PLOTS[b.plot];
+    const box = [x - 2.35, x + 2.35, z - 1.95, z + 2.3];
+    // An existing pad already reserved its full future size at the footing.
+    if (!installed.some(b => b[0] === box[0] && b[1] === box[1]) &&
+        [...beings.values()].some(v => v?.root?.userData.reserves?.(box))) {
+      delayedPlots.add(b.plot);
+      return null;
+    }
+    return box;
+  }).filter(Boolean);
+  // The little side walls and lanterns exist before any roof does.
+  for (let i = NORTH; i < PLOTS.length; i++) {
+    if (buildings.some(b => b.plot === i) && !delayedPlots.has(i)) continue;
+    const [x,z] = PLOTS[i];
+    for (const side of [x-2.1,x+2.1]) outerBounds.push([side-.25,side+.25,z-1.95,z+1.28]);
+  }
+  northPath();
   // somewhere to stand at every plot, even before a building is begun on it
   PLOTS.forEach((_, i) => {
-    const F = plotFrame(i), [x, , z] = F.at([.35, 0, 2.15]);
-    SPOTS[`raise:${i}`] = { p: [x, z], yaw: F.yaw(0, -1), label: 'at the plot in the courtyard' }; yardSpots.push(`raise:${i}`);
+    const F = plotFrame(i), [x, , z] = F.at([.35, 0, i < NORTH ? 2.15 : 2.7]);
+    SPOTS[`raise:${i}`] = { p: [x, z], yaw: F.yaw(0, -1), label: i < NORTH ? 'at the plot in the courtyard' : 'on the north path' }; yardSpots.push(`raise:${i}`);
   });
-  for (const b of st?.keep?.buildings || []) if (b.plot >= 0 && b.plot < PLOTS.length) buildPlot(g, b);
+  for (const b of buildings) if (!delayedPlots.has(b.plot)) buildPlot(g,b);
 }
 const theName = name => /^the /i.test(name) ? 'the ' + name.slice(4) : 'the ' + name;
+// Keep roof removal independent per room, and shadow and glass passes separate.
+function batchRoof(roof) {
+  const groups = new Map();
+  for (const mesh of roof.children) {
+    if (mesh.material.transparent) continue;
+    const key = mesh.material.id * 2 + Number(mesh.castShadow);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(mesh);
+  }
+  for (const pieces of groups.values()) if (pieces.length > 1) {
+    const geos = pieces.map(m => { m.updateMatrix(); return m.geometry.applyMatrix4(m.matrix); });
+    const first = pieces[0], merged = new THREE.Mesh(mergeGeometries(geos), first.material);
+    merged.castShadow = first.castShadow; merged.receiveShadow = true;
+    roof.remove(...pieces); roof.add(merged);
+    geos.forEach(g => g.dispose());
+  }
+}
 function buildPlot(g, b) {
   const F = plotFrame(b.plot), S = specFor(b), W = S.w, D = S.d, H = S.h;
   const p = Math.min(1, (b.done || 0) / (b.needed || 1)), finished = !!b.finished;
@@ -1099,10 +1197,11 @@ function buildPlot(g, b) {
       for (let i = 0; i < 9; i++) F.piece(roof, new THREE.ConeGeometry(.05, .22, 4), i % 2 ? M.grassL : M.grass,
         [(hash(i, b.plot, 1) - .5) * W, H + .3, (hash(b.plot, i, 2) - .5) * D], { cast: false });
     }
+    batchRoof(roof);
     // the door, hung ajar; shutters by the windows
     if (!S.open) {
       // a planked door with iron straps, hung ajar (swung in)
-      const hinge = [-.45, D / 2 - th / 2], swing = 1.1, along = d => [hinge[0] + d * Math.cos(swing), hinge[1] - d * Math.sin(swing)];
+      const hinge = [-.45, D / 2 - th / 2], swing = b.plot >= NORTH ? Math.PI / 2 : 1.1, along = d => [hinge[0] + d * Math.cos(swing), hinge[1] - d * Math.sin(swing)];
       const shade = new THREE.Color(S.accent);
       for (let i = 0; i < 4; i++) {
         const [x, z] = along(.105 + i * .21);
@@ -1111,6 +1210,11 @@ function buildPlot(g, b) {
       for (const y of [.45, 1.5]) { const [x, z] = along(.42); F.put(box(.8, .06, .07), M.iron, [x, y, z], { rot: [0, swing, 0], jitter: .004 }); }
       if (sideGaps.length) for (const sx of [-1, 1]) for (const sz of [-1, 1])
         F.put(box(.04, .5, .26), mat(S.accent), [sx * (W / 2 + .03), 1.25, sz * .4], { jitter: .005 });
+    }
+    if (b.plot >= NORTH) {
+      // Slate footings close the seam with the turf. A pair of uneven steps.
+      F.put(box(W+.12,.16,D+.12), M.stoneD,[0,-.055,0],{jitter:.025});
+      F.put(box(1.16,.1,.4), M.stoneL,[0,-.012,D/2+.18],{jitter:.018});
     }
     furnishGroup = g; furnish(F, b, S, W, D, H, th, roofTop);
     const [x0, , z0] = F.at([-W / 2 + th, 0, -D / 2 + th]), [x1, , z1] = F.at([W / 2 - th, 0, D / 2 - th]);
@@ -1498,12 +1602,42 @@ const OBJECT_SLOTS = {
   wall:  [[-3.95, 1.7, -3.97, 0], [-4.97, 1.5, -1.5, Math.PI / 2]],
 };
 const MAX_SIZE = { floor: 1.2, table: .32, shelf: .3, wall: .75 };
+// Preview only. A repaired ring of river tiles stays after the wet footprints
+// dry. Rebuild from the latest event, so retries and a year's visits cost the same.
+function wellPatina(g, events) {
+  const at = events.reduce((day,e) => e.id === 'well' ? Math.max(day,e.day) : day, -Infinity);
+  if (!Number.isFinite(at)) return;
+  const ring = new THREE.Group(); ring.name = 'well-inlay'; g.add(ring);
+  for (let i=0; i<18; i++) {
+    const a = i * Math.PI / 9;
+    part(ring, box(.28,.026,.24), [BM.water,M.stoneL,BM.clay][i%3],
+      [-8.2+.86*Math.sin(a),.054,2.4+.86*Math.cos(a)],{rot:[0,a,0], jitter:.012, cast:false});
+  }
+  if (at === Number(params.get('day') || 1)) for (let i=0; i<4; i++)
+    part(ring, box(.12,.012,.24), M.dirt, [-9.38-i*.34,.066,2.4+.11*(i%2)], {rot:[0,1.4,0],cast:false});
+}
+// Both ledges are above the walking and sitting space, clear of every picture,
+// book, writing, shutter and tool. A full room leaves the keepsake stored.
+function keepsake(g, used, item) {
+  const slots = { shelf: [0,1], table: [3,2] };
+  const i = Object.hasOwn(slots,item.where) && slots[item.where].find(n => n >= used[item.where].length);
+  if (!Number.isInteger(i)) return;
+  const [x,y,z] = OBJECT_SLOTS[item.where][i], bird = new THREE.Group();
+  bird.position.set(x,y+.01,z); bird.name = 'keepsake'; bird.userData.origin = item.origin; g.add(bird);
+  for (const dx of [-.038,.038]) part(bird,cyl(.009,.01,.07,5),M.woodD,[dx,.034,0]);
+  part(bird,ico(.095),BM.water,[0,.114,0],{scale:[1.2,.86,.8]});
+  part(bird,ico(.061),BM.water,[.065,.19,0]);
+  part(bird,new THREE.ConeGeometry(.031,.075,5),BM.thatch,[.145,.19,0],{rot:[0,0,-Math.PI/2]});
+  part(bird,ico(.012),M.visor,[.085,.204,.051]);
+  info(bird,[.33,.26,.2],[0,.13,0],'A carved kingfisher',item.origin);
+}
 function placeObjects(g, objects) {
   const used = { floor: [], table: [], shelf: [], wall: [] };
   for (let i = objects.length - 1; i >= 0; i--) {
     const o = objects[i], kind = OBJECT_SLOTS[o.placement] ? o.placement : 'floor';
     if (used[kind].length < OBJECT_SLOTS[kind].length) used[kind].push(o);
   }
+  if (DEMO && state.keep.keepsake) keepsake(g,used,state.keep.keepsake);
   for (const kind in used) used[kind].forEach((o, i) => {
     const holder = new THREE.Group(), model = new THREE.Group();
     for (const p of o.parts) {
@@ -1573,15 +1707,15 @@ let moonTaken = false;   // (a being has the moon: the celestial reaper's blade 
 function updateSky() {   // follows the viewer's own clock
   const h = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60);
   const night = h < 5 || h >= 20, dusk = !night && (h < 7 || h >= 17);
-  const look = night ? { bg: '#13192a', fog: '#131928', d: .022, hs: '#566f9e', hg: '#3e3128', hi: 1.08, sc: '#94aee0', si: .78, fi: .62 }
-             : dusk  ? { bg: '#4a3f5c', fog: '#3a3040', d: .022, hs: '#8a6a80', hg: '#3a2a1e', hi: 1.05, sc: '#ff9a5a', si: 1.0, fi: .45 }
-                     : { bg: '#8aa4bf', fog: '#7a8a99', d: .013, hs: '#b9cbe0', hg: '#4a3a2a', hi: 1.1, sc: '#fff1d6', si: 1.8, fi: .3 };
+  const look = night ? { bg: '#13192a', fog: '#131928', d: .022, hs: '#6484bd', hg: '#443833', hi: 1.42, sc: '#94aee0', si: 1.05, fi: .72 }
+             : dusk  ? { bg: '#4a3f5c', fog: '#3a3040', d: .022, hs: '#8a6a80', hg: '#3a2a1e', hi: 1.23, sc: '#ffad70', si: 1.23, fi: .54 }
+                     : { bg: '#8aa4bf', fog: '#7a8a99', d: .013, hs: '#b9cbe0', hg: '#4a3a2a', hi: 1.1, sc: '#fff1d6', si: 1.8, fi: .51 };
   fill.intensity = look.fi;
   scene.background = new THREE.Color(look.bg);
   scene.fog.color.set(look.fog); scene.fog.density = look.d;
   hemi.color.set(look.hs); hemi.groundColor.set(look.hg); hemi.intensity = look.hi;
   sky.color.set(look.sc); sky.intensity = look.si;
-  sky.position.set(night ? -4 : 6, dusk ? 3 : 9, night ? -6 : -3);
+  sky.position.set(night ? -4 : 6, dusk ? 3 : 9, night ? -6 : dusk ? 5 : 3);
   stars.visible = night; moon.visible = night && !moonTaken;
   BM.lamp.emissiveIntensity = night ? 2.2 : dusk ? 1.3 : .35;
   setLandHaze(night, dusk);
@@ -1712,7 +1846,7 @@ const CROSS_X = -8.8, CROSS_IN = new THREE.Vector3(CROSS_X, 0, 3.55), CROSS_OUT 
 const outside = p => p.z > 4.3 && !far(p);   // (just over the south wall, by the road)
 function groundAt(x, z) {
   if (x > 3.85 && x < 4.85 && z <= 2.6 && z >= -1.3) return (2.6 - z) / 3.9 * 2.8;
-  if (x > 3.7 && z < -1.3) return 2.8;
+  if (x > 3.7 && x < 5.3 && z < -1.3 && z > -4.3) return 2.8;
   if (Math.abs(x - CROSS_X) < .4 && z > 3.8 && z < 4.8) return WALL_H * smoothstep(3.8, 4.02, z) * (1 - smoothstep(4.58, 4.8, z));   // stepping over the low stretch of wall
   const beyond = Math.max(-17.7 - x, x - 6.4, Math.abs(z) - 5.4);   // out on the land: on the ground as it is drawn (eased in from the keep's level)
   return beyond > 0 ? meshHeight(x, z) * Math.min(1, beyond / 1.2) : 0;
@@ -2038,7 +2172,7 @@ function demoState() {
               { name: 'A woven banner', about: 'green, like its tabard', placement: 'wall', parts: [
                 { shape: 'box', size: [.5, .8, .02], pos: [0, 0, 0], rot: [0, 0, 0], color: '#3f5f48' },
                 { shape: 'cylinder', size: [.015, .015, .62], pos: [0, .41, 0], rot: [0, 0, 1.57], color: '#5b3e28' }] }],
-            buildings: params.has('bare') ? [] : CREATURE ? [{ key: 'forge', name: 'the forge', about: '', place: 'forge', plot: 0, done: 5, needed: 5, finished: 'x' }] : [
+            buildings: !GROUNDS && params.has('bare') ? [] : !GROUNDS && CREATURE ? [{ key: 'forge', name: 'the forge', about: '', place: 'forge', plot: 0, done: 5, needed: 5, finished: 'x' }] : [
               { key: 'forge', name: 'the forge', about: 'a small stone hut with a chimney, bellows and an anvil', place: 'forge', plot: 0, done: 5, needed: 5, finished: 'x' },
               { key: 'own', name: 'The Map Room', about: 'where the maps of the hills get drawn', place: 'map-room', plot: 1, done: 4, needed: 4, kind: 'thoughtful', finished: 'x',
                 look: { walls: params.get('walls') || 'timber', roof: params.get('roof') || 'gable', size: params.get('size') || 'medium',
@@ -2046,7 +2180,7 @@ function demoState() {
               { key: params.get('third') || (OUT_DEMO ? 'woodshed' : 'bathhouse'), name: OUT_DEMO ? 'the woodshed' : 'the bathhouse', about: OUT_DEMO ? 'an open-fronted timber lean-to for drying logs, with a chopping block' : 'a timber hut with a wooden tub and a stove',
                 place: params.get('third') || (OUT_DEMO ? 'woodshed' : 'bathhouse'), plot: 2, done: 4, needed: 4, finished: 'x' },
               { key: 'glasshouse', name: 'the glasshouse', about: 'salvaged panes over a potting bench', place: 'glasshouse', plot: 3,
-                done: +(params.get('stage') ?? 2), needed: 4, finished: params.get('stage') === '4' ? 'x' : null }] },
+                done: GROUNDS ? 4 : +(params.get('stage') ?? 2), needed: 4, finished: GROUNDS || params.get('stage') === '4' ? 'x' : null }] },
     places: ['fire', 'window', 'bookshelf', 'desk', 'easel', 'workbench', 'bedroll', 'courtyard', 'tower'],
     gallery: [1, 2, 3, 4].map(i => ({ file: `demo/${i}.svg`, title: ['A lighthouse at night', 'The eye of the hearth', 'Two mountains', 'Two moons'][i - 1], time: '' })),
     projects: [{ slug: 'a', title: 'The Lighthouse Ledger', status: 'in progress' }, { slug: 'b', title: 'A Bestiary of the Keep', status: 'finished' }],
@@ -2166,16 +2300,21 @@ function applyState(next, fetched = false) {
   state = next;
   showState();
   if (key !== worldKey) {
-    worldKey = key; buildWorld(state);
-    if (windowCandles.userData.info) clickables.push(windowCandles.userData.info);   // the rebuild cleared these
-    if (doorstep.userData.info) clickables.push(doorstep.userData.info);
-    clickables.push(...outClicks);
+    worldKey = key; rebuildKeep();
   }
-  lastOutSync = 0;   // (outside the walls: the pile, stumps and net from the new state)
-  showDoorstep();   // gifts it brought in at its last wake-up are no longer waiting outside
+  lastOutSync = 0;
+  showDoorstep();
   showCandles();
-  updateSky();      // the weather may have changed with the new state
-  showBeings(); showAnimals();     // and someone may have come, or gone
+  updateSky();
+  showBeings(); showAnimals();
+}
+function rebuildKeep() {
+  buildWorld(state);
+  creatureMod?.surfaceReset?.();
+  if (windowCandles.userData.info) clickables.push(windowCandles.userData.info);   // the rebuild cleared these
+  if (doorstep.userData.info) clickables.push(doorstep.userData.info);
+  clickables.push(...outClicks);
+  lastOutSync = 0;
 }
 
 // =====================================================================================
@@ -2395,9 +2534,10 @@ function glideTo(pos, look, note) {
   if (note) toast(note);
 }
 const onLand = (x, h, z) => new THREE.Vector3(x, Math.max(groundAt(x, z), landHeight(x, z)) + h, z);
+const northView = () => camera.aspect < 1 ? [[-22, 19, 10], [-10.3, .6, -12.8]] : [[-17, 8, -2.6], [-9.7, .85, -14]];
 const PLACES = [['The keep', [7, 5, 11], [0, 1.4, 0]], ['The courtyard', [-6.5, 3.2, 6.5], [-11.5, .6, 0]], ['The plain', [-4, 4.5, 7], [3, 0, 21]],
   ['The lake', [14, 4, 12], [27, 0, 23]], ['The forest edge', [-20, 3.5, 9], [-32, 1.5, 1]], ['The barrow', [-16.5, 3, 5.5], [-24.5, .8, -1.5]],
-  ['High above', [10, 20, 32], [-4, 0, 2]]];
+  ['The north path'], ['High above', [10, 20, 32], [-4, 0, 2]]];
 const ANIMAL_NAMES = { crows: 'Crows', songbirds: 'Small birds', hares: 'Hares', deer: 'Deer', butterflies: 'Butterflies', owl: 'An owl', bats: 'Bats', fox: 'A fox', fish: 'Fish in the lake', cat: 'A stray cat',
   herd: 'A herd of deer, far out on the plain', flock: 'A flock over the forest', ducks: 'Ducks on the lake', hawk: 'A hawk over the hills', geese: 'Geese going south', fireflies: 'Fireflies over the meadow' };
 let hereI = 0;
@@ -2443,7 +2583,8 @@ function whatsHere() {
     menu.style.display = 'none';
     if (b.dataset.i === 'here') return whatsHere();
     if (b.dataset.i === 'helped') return whoHelped();
-    const [name, [x, h, z], [lx, lh, lz]] = PLACES[+b.dataset.i]; glideTo(onLand(x, h, z), onLand(lx, lh, lz), name);
+    const place = PLACES[+b.dataset.i];
+    const [name, [x, h, z], [lx, lh, lz]] = place.length > 1 ? place : [...place, ...northView()]; glideTo(onLand(x, h, z), onLand(lx, lh, lz), name);
   });
   $('places').onclick = e => { menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex'; e.currentTarget.blur(); };
   for (const ev of ['pointerdown', 'wheel']) menu.addEventListener(ev, e => e.stopPropagation()); }
@@ -4220,14 +4361,14 @@ async function refresh() {
 const OUT_GEAR = { forest: 'fell', lake: 'fish' };
 // the ways out from the gate (the forest along the old road west, clear of the barrow's stones;
 // the lake round the courtyard's corner and east along the road)
-const OUT_WAY = { forest: [[-20.4, 2.4], [-27.5, 2.8]], lake: [[-18.7, 3.4], [-17.9, 5.8], [-12, 7.8], [-3, 8.8], [10, 9.0], [14.6, 11.8]] };
+const OUT_WAY = { north: NORTH_WAY, forest: [[-20.4, 2.4], [-27.5, 2.8]], lake: [[-18.7, 3.4], [-17.9, 5.8], [-12, 7.8], [-3, 8.8], [10, 9.0], [14.6, 11.8]] };
 const LAKE_DIR = Math.atan2(-23, -27);   // from the lake's middle toward the keep: he sits on the shore that faces home
 const LAKE_SEAT = [LAKE[0] + Math.cos(LAKE_DIR) * 11.9, LAKE[1] + Math.sin(LAKE_DIR) * 11.9 * .8];
 const LAKE_YAW = Math.atan2(LAKE[0] - LAKE_SEAT[0], LAKE[1] - LAKE_SEAT[1]);
 SPOTS.lake = { p: LAKE_SEAT, yaw: LAKE_YAW, label: 'on the lake shore' };
 SPOTS.forest = { p: [-29, 3], yaw: -PI / 2, label: 'at the forest edge' };
 const lakeAt = (lx, lz) => [LAKE_SEAT[0] + Math.cos(LAKE_YAW) * lx + Math.sin(LAKE_YAW) * lz, LAKE_SEAT[1] - Math.sin(LAKE_YAW) * lx + Math.cos(LAKE_YAW) * lz];   // his own frame at the shore (x: his left, z: ahead)
-const wayOf = p => p.x < -19 ? 'forest' : 'lake';
+const wayOf = p => p.z < 0 && p.x >= -19.2 ? 'north' : p.x < -19 ? 'forest' : 'lake';
 let forestVia = null;   // (the road point he leaves the road at, for the tree he is working on)
 const outWay = w => [...OUT_WAY[w], ...(w === 'forest' && forestVia ? [forestVia] : [])].map(([x, z]) => new THREE.Vector3(x, 0, z));
 function routeOut(from, to, a, b) {
@@ -4237,6 +4378,21 @@ function routeOut(from, to, a, b) {
     let i = 0; w.forEach((q, k) => { if (q.distanceTo(p) < w[i].distanceTo(p)) i = k; });
     return w.slice(0, i + 1).reverse();
   };
+  const north = p => wayOf(p) === 'north' && p.z < -9.5;
+  const lane = p => {
+    const door = zoneAt(p.x, p.z, .1)?.front;
+    return [...(door ? [door.clone()] : []), new THREE.Vector3(door?.x ?? p.x, 0, -12)];
+  };
+  if (b === 'out' && north(to)) {
+    const entry = a === 'out' && north(from) ? lane(from)
+      : [...(a === 'out' ? [...back(from), GATE_OUT] : [...route(from,GATE_IN), GATE_OUT]), ...outWay('north')];
+    return [...entry, ...lane(to).reverse(), to.clone()];
+  }
+  if (a === 'out' && north(from)) {
+    path.push(...lane(from), ...outWay('north').reverse(), GATE_OUT);
+    if (b !== 'out') return [...path, GATE_IN, ...route(GATE_IN,to)];
+    return [...path, ...outWay(wayOf(to)), to.clone()];
+  }
   if (a === 'out' && b === 'out') {
     if (wayOf(from) === wayOf(to)) return [to.clone()];   // about the same place
     path.push(...back(from), GATE_OUT);
@@ -4890,6 +5046,16 @@ function gateTick(dt) {
 // folk on the old road (which runs by the forest edge and above the lake). The warden walks the wall
 // top at the keep: out here, on the ground.
 const MEET_STAY = new Set(['barrow', 'lanternheads']), MEET_LIFT = { warden: -1.15 };
+// Centre and half-extents of the moving model in its original frame, in
+// metres. Includes turning, the lantern, antlers and the whole wolf pack.
+// See grounds_test.js for sampled maxima at size 1.15. A camera target alone
+// can be several metres from the centre of a patrol.
+const MEETING_SPACE = {
+  warden: [-8.4,4.5, 2.8,1.5], thorn: [-11.2,8, 8.1,3.7],
+  basilisk: [-12,.1, 4.9,2], glassbeak: [-10,0, 3.3,2],
+  ashwolves: [-20.6,1.5, 3.7,6.4], listener: [2.6,12.6, 4,3.3],
+  bellcrab: [-11,9.6, 7.2,4.4], bloom: [-10.3,.25, 1,1],
+};
 function meetOffset(b, a) {
   const anchor = b.anchor; if (!anchor) return null;
   let tx, tz;
@@ -4899,6 +5065,35 @@ function meetOffset(b, a) {
     const dx = Math.sin(T.fall), dz = Math.cos(T.fall), along = T.h * .75, off = -1.6 * T.side;
     tx = T.x + dx * along + dz * off; tz = T.z + dz * along - dx * off;
   }
+  // Only flexible outdoor meetings share this anchor. Stay on the same
+  // shore or clearing and never displace a visitor already there.
+  const [cx,cz,w,d] = MEETING_SPACE[a.kind] || [anchor[0],anchor[2],2,2];
+  const taken = [...beings.values()].map(v => v?.meeting).filter(Boolean);
+  const suitable = (x,z) => {
+    if (taken.some(m => Math.abs(x-m.x) < w+m.w && Math.abs(z-m.z) < d+m.d)) return false;
+    if (a.where === 'forest' && (x+w >= -27 || roadDist(x,z) <= d+1)) return false;
+    if (landTrees.some(([u,v,s]) => Math.abs(x-u) < w+.23*s && Math.abs(z-v) < d+.23*s) ||
+        landRocks.some(([u,v,r]) => Math.abs(x-u) < w+r && Math.abs(z-v) < d+r)) return false;
+    if (a.where === 'forest') return true;
+    // Nearest point of the entire patrol to the curved shore.
+    const shore = Math.hypot(Math.max(0,Math.abs(x-27)-w), Math.max(0,Math.abs(z-23)-d)*1.25);
+    return shore >= 11.6 && shore <= 18 && z-d > 10 && x-w > -1 &&
+      (Math.abs(x-LAKE_SEAT[0]) > w+.6 || Math.abs(z-LAKE_SEAT[1]) > d+.6);
+  };
+  let x = tx + cx-anchor[0], z = tz + cz-anchor[2];
+  if (!suitable(x,z)) {
+    // Half-metre lattice, ties resolved west then north. Keep the closest
+    // reachable patch without consuming the encounter's random stream.
+    let best = Infinity;
+    for (let i=-36; i<=36; i++) for (let j=-36; j<=36; j++) {
+      const distance = i*i+j*j;
+      if (distance >= best || distance > 36*36) continue;
+      const u = tx + cx-anchor[0] + i*.5, v = tz + cz-anchor[2] + j*.5;
+      if (suitable(u,v)) { best = distance; x = u; z = v; }
+    }
+  }
+  b.meeting = {x,z,w,d,safe:suitable(x,z)};
+  tx = x + anchor[0]-cx; tz = z + anchor[2]-cz;
   return new THREE.Vector3(tx - anchor[0], meshHeight(tx, tz) + .05 + (MEET_LIFT[a.kind] || 0), tz - anchor[2]);
 }
 
@@ -4907,7 +5102,22 @@ addWeather();
 updateSky(); setInterval(updateSky, 60000); teaseInit();
 applyQuality(qLevel);
 setCam('follow');
-if (DEMO) state = demoState();
+if (DEMO) {
+  state = demoState();
+  if (params.has('decorate')) state.keep.keepsake = {where:params.get('decorate'),origin:'A carving from the lakeside study'};
+  if (params.has('history')) state.keep.patina = [{id:'well', day:1}];
+  if (GROUNDS) {
+    state.outside = demoTrip().outside;
+    const count = params.get('grounds') === 'all' ? 3 : 1;
+    for (const [i, name] of ['The Dye House','The Herb Loft','The Night Watch'].slice(0,count).entries()) {
+      const done = i ? 4 : +(params.get('work') || 4);
+      state.keep.buildings.push({ plot: NORTH+i, key:'own', place:'north-'+i, name, about:'A study for the north path',
+        done, needed:4, finished:done===4 ? 'x' : null, kind:['creative','thoughtful','restful'][i],
+        look:{size:'medium', walls:['wattle','timber','stone'][i], roof:['gable','flat','gable'][i],
+          accent:['rust red','moss green','sea blue'][i], feature:['lantern','flower boxes','chimney'][i]} });
+    }
+  }
+}
 applyState(state || {});
 refresh(); setInterval(refresh, 60000);
 refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at most, well within GitHub's limit
@@ -4958,7 +5168,14 @@ window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.gu
   get logsInFlight() { return logs.map(l => l.mesh.position.toArray().map(v => +v.toFixed(2))); },
   get flareLeft() { return +(logFlareUntil - clock.elapsedTime).toFixed(2); }, get fireIntensity() { return +fireLight.intensity.toFixed(1); } };
 let benchT = 0;
+if (DEMO && !CREATURE) {
+  if (params.has('decorate')) window.__keep.view(...(params.get('decorate') === 'table'
+    ? [[2.9,1.52,-2.05],[3.22,1.07,-3.45]] : [[.65,2.55,-2.15],[.7,2.17,-3.76]]));
+  else if (params.has('history')) window.__keep.view([-6.5,3.45,.25],[-8.55,.32,2.4]);
+  else if (GROUNDS) window.__keep.view(...northView());
+}
 const creatureApi = () => ({
+  get outerBounds() { return outerBounds; },
   THREE, scene, camera, M, BM, mat, part, facet, hash, rand, cyl, box, ico, onTick, K, fireLight, updateSky, toast, ground: landHeight, wind: windNow, sky, get qLevel() { return qLevel; }, get trees() { return landTrees; }, get rocks() { return landRocks; },
   view: window.__keep.view, setHour(h) { skyHour = h; updateSky(); }, get hour() { return skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60); },
   setFireDim(v) { fireDim = v; }, force(goal) { window.__force = goal; },
@@ -4988,17 +5205,23 @@ if (CREATURE) loadCreatures().then(m => m.start(CREATURE, creatureApi())).catch(
 // coming, placed while it is here, taken away when it leaves. Everyone sees the same ones.
 async function showBeings() {
   if (CREATURE || !beingsReady) return;   // the preview shows its own
-  const now = Date.now(), list = state?.creatures?.current || [];
+  const snapshot = state?.creatures, list = snapshot?.current || [];
   if ((list.length || state?.creatures?.traces?.length) && !creatureMod) creatureMod = await loadCreatures().catch(() => null);   // fetched ahead, while it's still on its way
   if (!creatureMod) return;
+  // The module load may have outlived this snapshot.
+  if (snapshot !== state?.creatures) return;
+  const now = Date.now();
   const here = list.filter(a => Date.parse(a.start) <= now && now < Date.parse(a.end));
   for (const [id, b] of beings) if (!here.some(a => a.id === id && (a.where || '') === (b?.where || ''))) { b?.remove(); beings.delete(id); }   // (gone, or met him out there since)
+  if (delayedPlots.size) rebuildKeep();
   // and what arrivals left behind: a crater from something that fell, scorched rings where a craft stood
   const traces = state?.creatures?.traces || [];
   for (const [id, m] of traceMarks) if (!traces.some(tr => tr.id === id)) { m?.remove(); traceMarks.delete(id); }
   for (const tr of traces) if (!traceMarks.has(tr.id) && creatureMod.spawnTrace) traceMarks.set(tr.id, creatureMod.spawnTrace(tr, creatureApi()));
   for (const a of here) beings.get(a.id)?.root?.userData.update?.(a);   // (what has happened since: what he chose, what they did)
-  for (const a of here) if (!beings.has(a.id)) {
+  // Reserve meeting places in arrival order. Ties are stable across reloads.
+  const arrivals = here.slice().sort((a,b) => Date.parse(a.start)-Date.parse(b.start) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const a of arrivals) if (!beings.has(a.id)) {
     const b = creatureMod.spawn(a.render || a.kind, creatureApi(), { ...a, seeing: state?.creatures?.seeing ?? 0, ...(a.nb ? { nbFam: state?.creatures?.neighbours || {} } : {}) });   // (it shows what he can see)
     if (b && (a.where === 'forest' || a.where === 'lake') && !MEET_STAY.has(a.kind)) {   // it came upon him out there (outside the walls)
       const off = meetOffset(b, a);   // (a being that places itself out there is told where; the rest are moved there whole)
@@ -5006,7 +5229,7 @@ async function showBeings() {
     }
     if (b) b.where = a.where || '';
     beings.set(a.id, b);
-    if (b?.root && now - Date.parse(a.start) < 3 * 60000) setTimeout(() => noticeBeing(b, a, 6), 1200);   // it has just come
+    if (b?.root && now - Date.parse(a.start) < 3 * 60000) setTimeout(() => { if (beings.get(a.id) === b) noticeBeing(b, a, 6); }, 1200);   // it has just come
   }
 }
 // where a being is, roughly (for a glance its way)

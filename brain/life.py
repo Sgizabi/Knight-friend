@@ -218,7 +218,33 @@ def describe_keep(keep):
 # one feature), so whatever it picks the keep can build it well, and it can be walked into.
 # --------------------------------------------------------------------------
 
-PLOTS = 4
+# Saved IDs are permanent indices. The last coordinate is the door turn in half
+# turns. Keep the inline, offline copy in keep.html in sync (grounds_test.py).
+COURTYARD = ((-11.9, -2.5, 0), (-11.9, 2.7, 1), (-15.2, -2.5, 0), (-15.2, 2.7, 1))
+PLOTS = len(COURTYARD)  # only these can be chosen or paid for
+PLOT_SITES = COURTYARD + ((-14, -15, 0), (-9, -15, 0), (-4, -15, 0))
+
+
+def preview_sites(keep, reserved=()):
+    """Vacant surveyed pads only. Never move a saved plot or a scheduled visit.
+
+    The north strip is the surveyed area, beyond the fixed approaches, well,
+    road, barrow, forest and water. Include eaves, staging and the way in.
+    Additional reservations are swept (west, east, north, south) bounds.
+    """
+    taken = {b.get("plot") for b in keep.get("buildings", [])}
+    reserved = tuple(reserved)
+    result = []
+    for i, (x, z, turn) in enumerate(PLOT_SITES):
+        if i < PLOTS or i in taken or turn or z != -15 or not -14 <= x <= -4:
+            continue
+        if any(x - 2.35 <= east and x + 2.35 >= west and z - 1.95 <= south and z + 3 >= north
+               for west, east, north, south in reserved):
+            continue
+        result.append(i)
+    return result
+
+
 STRUCTURES = {
     "woodshed":   {"name": "the woodshed", "needed": 3,
                    "about": "an open-fronted timber lean-to for drying logs, with a chopping block",
