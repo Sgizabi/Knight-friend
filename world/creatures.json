@@ -863,7 +863,8 @@
         "approach": "friendly",
         "doing": "It navigates the rough grass toward the wall, clutching the satchel tight against the gale. It pauses just out of reach, looking up with a polite tilt of the head.",
         "says": "Good morning. Please forgive the wake. I have lost the way in these hills. Could you point me toward the next town? I have water in the satchel if you are..."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "neighbours-202612161601",
@@ -1078,7 +1079,9 @@
       "form": "messenger",
       "name": "Mab",
       "who": "a messenger",
-      "they": "she"
+      "they": "she",
+      "visits": 1,
+      "last": "2026-12-16T13:27:00+00:00"
     }
   },
   "neighbours": {

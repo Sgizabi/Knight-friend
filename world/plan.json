@@ -42,5 +42,10 @@
         "Will add today’s inventory to the list"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-16T14:30:40+00:00",
+  "live_thought": {
+    "text": "The wind rattles the shed, but the wood smells good.",
+    "time": "2026-12-16T14:30:40+00:00"
+  }
 }

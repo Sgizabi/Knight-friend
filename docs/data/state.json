@@ -78,11 +78,16 @@
           "Will add today’s inventory to the list"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-16T14:30:40+00:00",
+    "live_thought": {
+      "text": "The wind rattles the shed, but the wood smells good.",
+      "time": "2026-12-16T14:30:40+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T14:01:49+00:00",
+    "since": "2026-12-16T14:30:40+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.2,
+    "warmth": 67.3,
+    "inspiration": 81.9,
+    "spirit": 82.1
+  },
+  "needs_prev": {
     "rest": 94.0,
     "warmth": 65.5,
     "inspiration": 81.9,
     "spirit": 82.9
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 60.6,
-    "inspiration": 93.9,
-    "spirit": 79.1
-  },
-  "needs_at": "2026-12-16T14:01:50+00:00",
+  "needs_at": "2026-12-16T14:30:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2099,7 +2104,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T14:01:49+00:00",
+    "updated": "2026-12-16T14:30:40+00:00",
     "seen_until": "2026-12-16T13:55:40+00:00"
   },
   "gifts": [
@@ -2187,6 +2192,12 @@
         "end": "2026-12-17T20:04:44+00:00",
         "kind": "rain",
         "intensity": 0.74
+      },
+      {
+        "start": "2026-12-17T20:04:44+00:00",
+        "end": "2026-12-18T00:20:36+00:00",
+        "kind": "wind",
+        "intensity": 0.84
       }
     ],
     "effects": {
@@ -2326,38 +2337,6 @@
   "creatures": {
     "current": [
       {
-        "id": "traveller-202612161327",
-        "kind": "traveller",
-        "start": "2026-12-16T13:27:00+00:00",
-        "end": "2026-12-16T14:07:00+00:00",
-        "variant": {
-          "size": 1.06,
-          "hue": -0.035,
-          "mark": "",
-          "age": "",
-          "kind": "messenger"
-        },
-        "caption": "Mab is glad of what you offer. Mab takes the holder and nods a quick thank-you, then turns to jog down the hill trail. Mab says: \"Much obliged for the way down.\"",
-        "caption_at": "2026-12-16T13:31:54+00:00",
-        "person": {
-          "id": "traveller-2026-12-16-108",
-          "kind": "traveller",
-          "form": "messenger",
-          "name": "Mab",
-          "who": "a messenger",
-          "they": "she"
-        },
-        "chose": {
-          "choice": "offer",
-          "at": "2026-12-16T13:31:52+00:00"
-        },
-        "where": "keep",
-        "render": "traveller",
-        "nature": "gentle",
-        "met": true,
-        "times": 0
-      },
-      {
         "id": "neighbours-202612161601",
         "kind": "neighbours",
         "start": "2026-12-16T15:36:00+00:00",
@@ -2438,5 +2417,5 @@
       }
     }
   },
-  "exported": "2026-12-16T14:01:50+00:00"
+  "exported": "2026-12-16T14:30:40+00:00"
 }
