@@ -2349,6 +2349,8 @@
           "age": "",
           "kind": "solo"
         },
+        "caption": "You watch. They go on with whatever they came for. The figure in the sheet stands perfectly still at the base of the wall, one hand resting flat on the stone, letting the gale whip the fabric around its legs. It says: \"Good morning. The win",
+        "caption_at": "2026-12-16T15:30:33+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-16T15:30:31+00:00"
@@ -2423,5 +2425,5 @@
       }
     }
   },
-  "exported": "2026-12-16T15:30:31+00:00"
+  "exported": "2026-12-16T15:30:33+00:00"
 }
