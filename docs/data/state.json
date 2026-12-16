@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-16T11:31:12+00:00",
     "mood": "content",
-    "applied_until": "2026-12-16T13:30:31+00:00",
+    "applied_until": "2026-12-16T13:42:19+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "Nice to help a hurried messenger.",
-      "time": "2026-12-16T13:31:56+00:00"
+      "text": "Stone feels cold, fire keeps the mind warm.",
+      "time": "2026-12-16T13:42:19+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T13:31:57+00:00",
+    "since": "2026-12-16T13:42:19+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 60.6,
+    "inspiration": 93.9,
+    "spirit": 79.1
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 60.1,
     "inspiration": 93.9,
     "spirit": 79.4
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 61.6,
-    "inspiration": 92.2,
-    "spirit": 70.1
-  },
-  "needs_at": "2026-12-16T13:31:57+00:00",
+  "needs_at": "2026-12-16T13:42:19+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2128,7 +2128,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T13:31:56+00:00",
+    "updated": "2026-12-16T13:42:19+00:00",
     "seen_until": "2026-12-16T03:25:32+00:00"
   },
   "gifts": [
@@ -2385,6 +2385,41 @@
         "nature": "gentle",
         "met": true,
         "times": 0
+      },
+      {
+        "id": "neighbours-202612161601",
+        "kind": "neighbours",
+        "start": "2026-12-16T15:36:00+00:00",
+        "end": "2026-12-16T15:57:00+00:00",
+        "variant": {
+          "size": 1.13,
+          "hue": 0.028,
+          "mark": "",
+          "age": "",
+          "kind": "solo"
+        },
+        "nb": {
+          "visit": "solo",
+          "spot": "wall",
+          "members": [
+            {
+              "costume": "ghost",
+              "name": "Mabel",
+              "wear": 0.0
+            }
+          ],
+          "parent": false,
+          "stage": 1,
+          "village": "Gloaming",
+          "tells": [],
+          "ambient": null,
+          "beats": [],
+          "sack": true,
+          "asks_in": false
+        },
+        "render": "neighbours",
+        "nature": "gentle",
+        "times": 0
       }
     ],
     "seeing": 2,
@@ -2432,5 +2467,5 @@
       }
     }
   },
-  "exported": "2026-12-16T13:31:57+00:00"
+  "exported": "2026-12-16T13:42:19+00:00"
 }
