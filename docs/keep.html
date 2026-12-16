@@ -212,9 +212,13 @@ controls.enableDamping = true;
 controls.maxDistance = 12;
 controls.maxPolarAngle = 1.5;
 
+// In the Observatory the last strip belongs to the controls, not the lens.
+let viewHeight = innerHeight;
 function resize() {
-  renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  if (!innerWidth || !innerHeight) return;
+  viewHeight = $('view').clientHeight || innerHeight;
+  renderer.setSize(innerWidth, viewHeight);
+  camera.aspect = innerWidth / viewHeight; camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
 
@@ -2401,7 +2405,7 @@ function setCam(mode, note) {
     + '<br>Press <b>F</b> to switch. Click things to learn what they are. 📍 goes somewhere, or finds what is about; double-click (or double-tap) the ground to go there.'
     + (touchy ? '<br>On a phone: the stick at the bottom left flies, ▲ ▼ go up and down, drag anywhere else to look.' : '')
     + '<br>Click Rooken to say hello. 🪵 tosses a log on the fire. (Both just for you: they don\'t reach Rooken.)'
-    + (injected ? '<br>To knock, leave a gift, light a candle or leave a question (these do reach it), use the <b>Visit</b> tab below.'
+    + (injected ? '<br>To knock, leave a gift, light a candle or leave a question (these do reach it), use the <b>Visit</b> tab.'
                 : `<br>To knock, leave a gift, light a candle or leave a question (these do reach it), visit <a href="${HOME}" target="_blank">its home page</a>.`)
     + (jesterHere() ? '<br><label><input type="checkbox" id="notricks"> <b>No tricks, please</b></label>: the jester stays in the keep and leaves this page alone.' : '');
   if ($('notricks')) $('notricks').checked = noTricks();
@@ -2486,7 +2490,8 @@ const MOVE_KEYS = ['w', 'a', 's', 'd', 'q', 'e', 'c', ' ', 'shift', 'arrowup', '
 const STARTS_FREE = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
 addEventListener('keydown', ev => {
   if (grab.on) { if (ev.key === 'Escape') { ev.preventDefault(); grabEnd('visitor'); } return; }   // (someone else holds the camera: only Esc, which hands it back)
-  if (ev.target.tagName === 'SELECT') return;
+  if (ev.target.tagName === 'SELECT' || ev.target.closest?.('#details,#bookPanel,#placesMenu')
+      || (ev.key === ' ' && ev.target.closest?.('button,input,[role=button]'))) return;
   const k = ev.key.toLowerCase();
   if (k === 'f') return setCam(camMode === 'follow' ? 'free' : 'follow');
   if (MOVE_KEYS.includes(k)) {
@@ -2617,13 +2622,13 @@ renderer.domElement.addEventListener('pointerup', e => {
   const nowTap = performance.now(), dbl = nowTap - lastTap.t < 330 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
   lastTap = { t: dbl ? 0 : nowTap, x: e.clientX, y: e.clientY };
   if (dbl && !locked()) {                                     // double-tap / double-click: go there
-    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pointer, camera);
+    pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / viewHeight) * 2 + 1); ray.setFromCamera(pointer, camera);
     const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && h.object.visible && h.object.material?.visible !== false && !h.object.material?.transparent);
     if (hit) { const q = hit.point, d = q.clone().sub(camera.position); d.y = 0; d.normalize(); glideTo(q.clone().addScaledVector(d, -5).add(new THREE.Vector3(0, 2.4, 0)), q.clone().add(new THREE.Vector3(0, .6, 0))); }
     return;
   }
   if (locked()) pointer.set(0, 0);   // mouse locked: you're pointing at the dot in the middle
-  else pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  else pointer.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / viewHeight) * 2 + 1);
   ray.setFromCamera(pointer, camera);
   let hit = ray.intersectObjects([K.hit, ...clickables], false)[0];
   const card = $('card');
@@ -2692,14 +2697,14 @@ let qLevel = qChoice !== 'auto' ? qChoice : (matchMedia('(pointer: coarse)').mat
 let qStepsUp = 0, fpsFrames = 0, fpsSince = performance.now(), lastChange = 0, goodWindows = 0;
 function applyQuality(level) {
   qLevel = level; const q = QUALITY[level];
-  renderer.setPixelRatio(q.ratio);
+  if (renderer.getPixelRatio() !== q.ratio) renderer.setPixelRatio(q.ratio);
   if (fireLight.castShadow !== q.shadows || fireLight.shadow.mapSize.x !== q.map) {
     fireLight.castShadow = q.shadows;
     fireLight.shadow.mapSize.set(q.map, q.map);
     if (fireLight.shadow.map) { fireLight.shadow.map.dispose(); fireLight.shadow.map = null; }
   }
   emberGeo.setDrawRange(0, q.embers);
-  shadowsDirty = true; resize();
+  shadowsDirty = true;
 }
 $('quality').value = qChoice;
 $('quality').onchange = e => {
@@ -3201,13 +3206,13 @@ function gamePanelDraw() {
     reach: G.reach && G.shown === G.reach.i ? { move: G.reach.move, steps: G.reach.steps, k: G.reach.k } : null });
 }
 function gameOffset() {   // with the board over the right of the view, frame him in the space that's left
-  $('gamePanel').style.top = innerWidth > 620 ? Math.round($('top').getBoundingClientRect().bottom + 8) + 'px' : '';   // (under the buttons, however many rows they take)
+  $('gamePanel').style.top = innerWidth > 620 && !window.keepStatus ? Math.round($('top').getBoundingClientRect().bottom + 8) + 'px' : '';   // (under the buttons, however many rows they take)
   const on = G.viewOn && innerWidth > 620;
   const P = on ? $('gamePanel').offsetWidth + 24 : 0;
   if (P === G.offset) return;
   G.offset = P;
-  if (P) { camera.aspect = (innerWidth + P) / innerHeight; camera.setViewOffset(innerWidth + P, innerHeight, P, 0, innerWidth, innerHeight); }
-  else { camera.clearViewOffset(); camera.aspect = innerWidth / innerHeight; }
+  if (P) { camera.aspect = (innerWidth + P) / viewHeight; camera.setViewOffset(innerWidth + P, viewHeight, P, 0, innerWidth, viewHeight); }
+  else { camera.clearViewOffset(); camera.aspect = innerWidth / viewHeight; }
   camera.updateProjectionMatrix();
 }
 function gameCamera(dt) {   // the view from the road side of the wall, over the stone to him
@@ -3369,7 +3374,7 @@ function guestBubble(nowMs) {   // what the guest says, over their head (italic:
   if (gHead.z > 1) { el.style.opacity = 0; return; }
   if (el.textContent !== FS.gsay.text) { el.textContent = FS.gsay.text; el.style.fontStyle = 'italic'; }
   el.style.left = THREE.MathUtils.clamp((gHead.x + 1) / 2 * innerWidth, 130, innerWidth - 130) + 'px';
-  el.style.top = Math.max(60, (1 - gHead.y) / 2 * innerHeight) + 'px';
+  el.style.top = Math.max(60, (1 - gHead.y) / 2 * viewHeight) + 'px';
 }
 function fireCamera(dt) {   // from beside the hearth: the two of them, the fire between
   const before = controls.target.clone();
@@ -3404,6 +3409,9 @@ if (FIRE_SHOWN) {
 let held = null, heldFor = 0;
 function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the whole scene, Rooken too, without drawing)
   const dt = stepDt ?? Math.min(clock.getDelta(), .25);
+  // Changing the pixel ratio clears WebGL's drawing buffer. Do it before
+  // updating shadows and drawing this frame, never after the final render.
+  if (stepDt === undefined && !held) watchSpeed(nowMs);
   if (held) {
     heldFor += dt; held(dt);
     updateCamera(dt); if (camMode === 'follow' && !grab.on) controls.update();
@@ -3613,10 +3621,10 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const headScreen = headWorld.clone().project(camera);
   headWorld.y += lie > .5 ? .35 : .45;
   headWorld.project(camera);
-  let bx = (headWorld.x + 1) / 2 * innerWidth, by = (1 - headWorld.y) / 2 * innerHeight;
+  let bx = (headWorld.x + 1) / 2 * innerWidth, by = (1 - headWorld.y) / 2 * viewHeight;
   if (by < 70) {
     bx = (headScreen.x + 1) / 2 * innerWidth + Math.min(innerWidth * .18, 160);
-    by = THREE.MathUtils.clamp((1 - headScreen.y) / 2 * innerHeight, 110, innerHeight - 90);
+    by = THREE.MathUtils.clamp((1 - headScreen.y) / 2 * viewHeight, 110, viewHeight - 90);
   }
   const edge = bubbleIsThought ? Math.min(140, innerWidth / 2) : 40;   // wide thought bubbles stay on screen
   bubble.style.left = THREE.MathUtils.clamp(bx, edge, innerWidth - edge) + 'px';
@@ -3681,6 +3689,11 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
                          : (state?.plan?.mood ? `feeling ${state.plan.mood}` : 'resting');
   $('badge').title = unwell ? "Its last few check-ins didn't go through. It should be back soon." : '';
 
+  if (window.keepStatus) {
+    const sleeping = goal.action === 'sleep' && !moving && !goal.awake;
+    const label = goal.awake ? 'Awake, thinking' : unwell ? 'Seems unwell' : sleeping ? 'Asleep' : doing.trim();
+    window.keepStatus(label + (goal.awake || unwell ? ' · ' + doing.trim() : sleeping ? ' · ' + spot.label : ''), sleeping, beingLine || '');
+  }
   for (const zn of buildingZones) {
     const show = !(zoneAt(pos.x, pos.z) === zn || zoneAt(camera.position.x, camera.position.z, .2) === zn);
     if (zn.roof.visible !== show) { zn.roof.visible = show; shadowsDirty = true; }
@@ -3699,7 +3712,6 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   for (const f of onTick) f(t, dt);
   if (stepDt !== undefined) return;
   renderer.render(scene, camera);
-  watchSpeed(nowMs);
   requestAnimationFrame(tick);
 }
 
@@ -4216,14 +4228,14 @@ function tabAway(text) {
   return true;
 }
 function tabBack() { if (!away.docs) return; for (const d of away.docs) { try { if (d.doc.title === d.mine) d.doc.title = d.title; d.added.forEach(l => l.remove()); d.icons.forEach(x => x.l.href = x.href); } catch { } } away.docs = null; }
-const POKE = { help: 'helpbtn' };
-function pageWhere(what) { const el = $(POKE[what]); if (!el) return null; const r = el.getBoundingClientRect(); if (!r.width) return null; return [(r.left + r.width / 2) / innerWidth * 2 - 1, -((r.top + r.height / 2) / innerHeight * 2 - 1)]; }
+const POKE = { help: window.keepStatus ? 'tools' : 'helpbtn' };
+function pageWhere(what) { const el = $(POKE[what]); if (!el) return null; const r = el.getBoundingClientRect(); if (!r.width) return null; return [(r.left + r.width / 2) / innerWidth * 2 - 1, -((r.top + r.height / 2) / viewHeight * 2 - 1)]; }
 let pokeWas = null;
 function pagePoke(what) { if (noTricks()) return false; const el = $(POKE[what]); if (!el) return false;
   el.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.82) rotate(-6deg)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
-  if (what === 'help') { const h = $('help'); pokeWas ??= h.style.display; h.style.display = 'block'; } return true; }
-function pageUnpoke(what) { if (what === 'help' && pokeWas != null) { $('help').style.display = pokeWas === 'block' ? 'block' : 'none'; pokeWas = null; } }
-function pageNote(text, ms = 7000) { if (noTricks()) return false; const c = $('caption'); if (!c || getComputedStyle(c).display === 'none') return false;
+  if (what === 'help') { const h = $('help'); pokeWas ??= h.style.display; window.peekHelp?.(true); h.style.display = 'block'; } return true; }
+function pageUnpoke(what) { if (what === 'help' && pokeWas != null) { $('help').style.display = pokeWas === 'block' ? 'block' : 'none'; pokeWas = null; window.peekHelp?.(false); } }
+function pageNote(text, ms = 7000) { if (noTricks()) return false; const c = $('marginNote') || $('caption'); if (!c || getComputedStyle(c).display === 'none') return false;
   const n = document.createElement('span'); n.textContent = text; n.style.cssText = "display:block;font:italic 17px Georgia,'Times New Roman',serif;color:#d0574a;opacity:0;transition:opacity .5s;transform:rotate(-1deg)";
   c.appendChild(n); requestAnimationFrame(() => n.style.opacity = 1); setTimeout(() => { n.style.opacity = 0; setTimeout(() => n.remove(), 600); }, ms); return true; }
 
@@ -4301,7 +4313,7 @@ const grabFade = document.createElement('div'); grabFade.style.cssText = 'positi
 document.body.appendChild(grabFade);
 $('handBack').addEventListener('click', e => { e.stopPropagation(); grabEnd('visitor'); });
 grabUI.addEventListener('pointerdown', e => { if (e.target.id === 'handBack') return; grab.drag = { x: e.clientX, y: e.clientY, ty: grab.ty, tp: grab.tp }; grabUI.setPointerCapture(e.pointerId); grabUI.style.cursor = 'grabbing'; });
-grabUI.addEventListener('pointermove', e => { const d = grab.drag; if (!d) return; const s = 2.2 / Math.max(innerWidth, innerHeight);   // (a drag across the screen: a full glance)
+grabUI.addEventListener('pointermove', e => { const d = grab.drag; if (!d) return; const s = 2.2 / Math.max(innerWidth, viewHeight);   // (a drag across the screen: a full glance)
   grab.ty = THREE.MathUtils.clamp(d.ty + (e.clientX - d.x) * s, -GLANCE.yaw, GLANCE.yaw); grab.tp = THREE.MathUtils.clamp(d.tp + (e.clientY - d.y) * s, -GLANCE.pitch, GLANCE.pitch); });
 const grabRelease = () => { grab.drag = null; grabUI.style.cursor = 'grab'; };
 grabUI.addEventListener('pointerup', grabRelease); grabUI.addEventListener('pointercancel', grabRelease);
@@ -4311,6 +4323,7 @@ function grabStart(onEnd) {
   const d = new THREE.Vector3(); camera.getWorldDirection(d);
   grab.pos.copy(camera.position); grab.look.copy(camera.position).add(d); grab.fov = camera.fov; grab.roll = 0; grab.oy = grab.op = grab.ty = grab.tp = 0; grab.drag = null;
   grab.on = true; grab.onEnd = onEnd || null; controls.enabled = false; camera.near = .02; camera.updateProjectionMatrix();
+  window.handBackMode?.(true);
   grabUI.style.display = 'block'; requestAnimationFrame(() => grabUI.style.opacity = 1);
   return true;
 }
@@ -4333,7 +4346,7 @@ function grabEnd(by = 'being') {
   const back = () => { const s = grab.saved; grabShow();
     camera.position.copy(s.pos); camera.quaternion.copy(s.quat); camera.fov = s.fov; camera.near = s.near; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0);
     controls.target.copy(s.target); controls.enabled = s.enabled; lookYaw = s.lookYaw; lookPitch = s.lookPitch; grab.on = false; grab.drag = null;
-    grabUI.style.opacity = 0; setTimeout(() => { if (!grab.on) grabUI.style.display = 'none'; }, 350);
+    grabUI.style.opacity = 0; setTimeout(() => { if (!grab.on) { grabUI.style.display = 'none'; window.handBackMode?.(false); } }, 350);
     const f = grab.onEnd; grab.onEnd = null; f?.(by); };
   if (by === 'visitor') { grabFade.style.opacity = 1; setTimeout(() => { back(); grabFade.style.opacity = 0; }, 200); } else back();
 }

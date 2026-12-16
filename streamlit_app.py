@@ -94,6 +94,8 @@ def when(stamp):
         moment = dt.datetime.fromisoformat(stamp)
     except (TypeError, ValueError):
         return ""
+    if moment.tzinfo is None:
+        return ""
     hours = (dt.datetime.now(dt.timezone.utc) - moment).total_seconds() / 3600
     if hours < 1 / 30:
         return "just now"
@@ -130,7 +132,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors", "home")
+BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors", "field_guide", "home")
 
 
 def fresh_brain():
@@ -274,11 +276,16 @@ payload = json.dumps({"state": keep_state, "svgs": svgs,
                       "asset_base": os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)})   # (KEEP_ASSET_BASE: local tests)
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
 GALLERY_SHOWN = bool(gallery)
-tab_labels = (["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + (["Gallery"] if GALLERY_SHOWN else [])
-              + ["Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"])
+tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
+              + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
+records = home.field_guide.records(bestiary)
 style = (APP / "brain" / "home.css").read_text(encoding="utf-8")
-st.html(f"<style>{style}\n{home.signs(tab_labels)}</style>")
-st.html(home.masthead(identity, keep_state, dt.datetime.now(dt.timezone.utc)))
+st.html(f"<style>{style}\n{home.navigation(tab_labels)}</style>")
+# Only trusted, static code enters the viewer. Writing and correspondence stay in sanitised st.html.
+dock = (APP / "brain" / "observatory.html").read_text(encoding="utf-8")
+keep_page = keep_page.replace('<script id="knight-data"', dock + '<script id="knight-data"')
+page_time = dt.datetime.now(dt.timezone.utc)
+st.html(home.masthead(identity, keep_state, page_time))
 with st.container(key="keep"):
     st.iframe(keep_page.replace("__DATA__", payload.replace("</", "<\\/")), height=600)
 
@@ -307,17 +314,22 @@ if sources:
     fresh += " · read from " + " and ".join(sources)
 links = (f' · <a href="{escape(pages_url)}keep.html" target="_blank" rel="noopener">Open full screen ↗</a>'
          if pages_url else "")
-st.html(f'<div class="keep-source"><span>{escape(fresh)}</span>'
-        f'<span>Click the keep to use the keyboard{links}</span></div>')
+tabs = dict(zip(tab_labels, st.tabs(tab_labels)))
+with tabs["Keep"]:
+    leaves = home.highlights(diary, records)
+    if leaves:
+        st.html(leaves)
+    st.html(home.hill_image(keep_state, page_time, "small-hill"))
+    st.html(f'<div class="keep-source"><span>{escape(fresh)}</span>'
+            f'<span>Click the keep to use the keyboard{links}</span></div>')
 
-tabs = list(st.tabs(tab_labels))
-if not GAMES_SHOWN:
-    tabs.insert(2, None)   # (keeps the numbering below the same)
-if not GALLERY_SHOWN:
-    tabs.insert(3, None)
+for label, panel in tabs.items():
+    if label != "Keep":
+        with panel:
+            st.html(f'<h2 class="destination">{label}</h2>')
 
 # ------------------------------------------------------------------ diary
-with tabs[0]:
+with tabs["Diary"]:
     if not diary:
         st.markdown("<p class='muted'>The diary is empty.</p>", unsafe_allow_html=True)
     else:
@@ -1006,26 +1018,26 @@ def visit_tab():
 
 
 if GAMES_SHOWN:
-    with tabs[2]:
+    with tabs["Games"]:
         games_tab()
 
-with tabs[1]:
+with tabs["Visit"]:
     visit_tab()
 
 # ------------------------------------------------------------------ gallery
 if GALLERY_SHOWN:
-    with tabs[3]:
+    with tabs["Gallery"]:
         st.markdown(gallery_cells(gallery[-48:]), unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ workshop
-with tabs[4]:
+with tabs["Workshop"]:
     projects = sorted(memory.get("projects") or [], key=lambda p: p.get("updated", ""), reverse=True)
     if not projects:
         st.markdown("<p class='muted'>The workbench is bare.</p>", unsafe_allow_html=True)
     else:
         labels = {f"{p['title']} ({p.get('status', '')})": p for p in projects}
         chosen = labels[st.selectbox("Its projects", list(labels))]
-        st.html(f'<div class="entry"><div class="when">{escape(chosen.get("status") or "Project")} · '
+        st.html(f'<div class="entry workshop"><div class="when">{escape(chosen.get("status") or "Project")} · '
                 f'version {escape(str(chosen.get("versions", 1)))}</div><h3>{escape(chosen["title"])}</h3>'
                 f'<div class="prose">{escape(chosen.get("about", ""))}</div>'
                 f'<div class="muted">Next: {escape(chosen.get("next") or "—")}</div></div>')
@@ -1039,14 +1051,14 @@ with tabs[4]:
             st.markdown(f"[Open it on the knight's own website]({pages_url}workshop/{chosen['slug']}.html)")
 
 # ------------------------------------------------------------------ writings
-with tabs[5]:
+with tabs["Writings"]:
     if not writings:
         st.markdown("<p class='muted'>No writings yet.</p>", unsafe_allow_html=True)
     for w in reversed(writings[-20:]):
         st.html(home.writing(w, when))
 
 # ------------------------------------------------------------------ mind
-with tabs[6]:
+with tabs["Mind"]:
     if identity.get("self_description"):
         st.markdown(f"### In its own words\n> {identity['self_description']}")
     sheet, added = identity.get("sheet") or {}, identity.get("added") or {}
@@ -1125,30 +1137,17 @@ with tabs[6]:
         st.markdown(f"It also keeps [its own website]({pages_url}).")
 
 # ------------------------------------------------------------------ bestiary
-SEEING_STEPS = ("anyone", "unsettled", "wary", "seeing", "beyond")
-
-with tabs[7]:
+with tabs["Bestiary"]:
     name = identity.get("name") or "The knight"
-    kinds = bestiary.get("kinds") or {}
-    step = int(bestiary.get("step", 0) or 0)
-    step_label = SEEING_STEPS[min(max(step, 0), len(SEEING_STEPS) - 1)]
-    st.markdown(f"Beings {escape(name)} has witnessed at the keep, recorded in its own words.")
-    if kinds:
-        cols = st.columns(2)
-        cols[0].metric("Beings recorded", len(kinds))
-        cols[1].metric("Seeing", f"Step {step} · {step_label}")
-        # a being he has just met has its name and note before its date (the date comes when it is
-        # counted as witnessed, at the next wake-up after it goes): it is the newest, so it goes first
-        ordered = sorted(kinds.items(), key=lambda kv: kv[1].get("last") or kv[1].get("first") or "~", reverse=True)
-        for kind, entry in ordered:
+    st.markdown(f"Beings {escape(name)} has witnessed. The observations are his. The illustrations are for this guide.")
+    if records:
+        for index, (plate, entry) in enumerate(records):
             title = entry.get("name") or "Not yet named"   # (never the internal id: his own words only)
             count = int(entry.get("count", 0) or 0)
             last_seen = when(entry.get("last") or entry.get("first") or "")
             meta = []
             if last_seen:
                 meta.append(f"last seen {last_seen}")
-            elif not count:
-                meta.append("met just now")
             if count:
                 meta.append(f"seen {count} time{'s' if count != 1 else ''}")
             first_seen = when(entry.get("first") or "")
@@ -1168,7 +1167,13 @@ with tabs[7]:
                 details.append("What didn't work: " + clean_join(entry["failed"]))
             if details:
                 parts.append(f"<div class='when' style='margin-top:8px'>{'<br>'.join(escape(d) for d in details)}</div>")
-            st.html(f"<article class='entry'>{''.join(parts)}</article>")
+            if plate.startswith("neighbours-") and plate != "neighbours-parent2":
+                others = home.field_guide.recognised_costumes(bestiary)[1:]
+                cuts = "".join(home.field_guide.image(p) for p in others)
+                if cuts:
+                    parts.append(f'<div class="costumes">{cuts}</div>')
+            st.html(f"<article class='entry specimen' id='field-{index}'>"
+                    f"{home.field_guide.image(plate)}{''.join(parts)}</article>")
     else:
         st.markdown("<p class='muted'>No beings recorded in the bestiary yet.</p>", unsafe_allow_html=True)
 
@@ -1251,7 +1256,7 @@ def letter_form(settings):
         st.error("The mailbox couldn't post your letter just now. Please try again later.")
 
 
-with tabs[8]:
+with tabs["Letters"]:
     st.markdown("Friends of the keeper can leave Rooken a letter here. It reads new letters when it "
                 "next wakes and may write back, or may not: it's a knight, not a chatbot. Letters "
                 "and replies are public, like everything here.")
@@ -1271,7 +1276,7 @@ with tabs[8]:
                    f"(https://github.com/{META['repo']}/edit/{META.get('branch', 'main')}/world/letters.md)")
 
 # ------------------------------------------------------------------ about
-with tabs[9]:
+with tabs["About"]:
     name = identity.get("name") or "the knight"
     epithet = identity.get("epithet") or ""
     keep_link = f"{pages_url}keep.html" if pages_url else ""

@@ -1,0 +1,243 @@
+<!-- Inserted only into the embedded keep. Use the existing controls, camera and caption. -->
+<style>
+  :root { --dock:56px; --ink:#f6ecd7; --dim:#c4c4ad; --panel:#17221ff2; --line:#435248; }
+  body { background:#131b19; }
+  #view { bottom:var(--dock); }
+  #dock { position:fixed; bottom:0; inset-inline:0; display:flex; align-items:center; height:55px;
+    gap:12px; border-bottom:1px solid #35443b; background:#131b19; z-index:12; }
+  #dock button { display:flex; align-items:center; justify-content:center; gap:9px; font:15px "Segoe UI",sans-serif;
+    min-width:44px; min-height:44px; padding:0 3px; color:var(--ink); background:none; border:0; cursor:pointer; }
+  #dock svg { width:20px; height:20px; stroke:#e2b980; fill:none; stroke-width:1.35; }
+  #dock #presence { margin-right:auto; font:17px/1.05 "VT323",monospace; text-align:left; justify-content:start; min-width:0; }
+  #presence::before { content:"◆"; color:#e6ad5f; font:13px serif; }
+  #presence span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  #dock button:hover, #dock [aria-expanded=true], #dock [aria-pressed=true] { color:#e2b980; }
+  :focus-visible { outline:2px solid #f4ce95; outline-offset:-2px; }
+  #details { box-sizing:border-box; position:fixed; left:0; right:0; bottom:var(--dock); display:none; overflow:auto; max-height:calc(100dvh - 64px);
+    z-index:10; background:#15221ff5; padding:12px; font-size:17px; }
+  #details.open { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  #details #who, #details #top, #details #help, #details #caption {
+    position:static; transform:none; max-height:none; max-width:100%; width:auto; padding:0; border:none; background:none;
+    text-align:left; overflow-wrap:anywhere; box-sizing:border-box;
+  }
+  #details #who { flex:1 1 13rem; }
+  #details #top { flex:2 1 22rem; justify-content:start; }
+  #details #top :is(button,select) { min-height:40px; }
+  #details #caption, #details #help { flex:1 1 100%; font-size:18px; }
+  #details h1, #epithet { display:none; }
+  #placesMenu, #bookPanel, #gamePanel { top:6px; bottom:auto; max-height:calc(100dvh - 74px); box-sizing:border-box; }
+  #placesMenu, #bookPanel { z-index:11; }
+  #placesMenu button { min-height:38px; }
+  #placesMenu { max-width:96%; }
+  #fireChip, #gameChip { bottom:calc(var(--dock) + 8px); }
+  #crosshair { top:calc((100% - var(--dock)) / 2); }
+  #stick, #updown { visibility:hidden; }
+  body.flying :is(#stick,#updown) { visibility:visible; }
+  #grabUI { z-index:14 !important; }
+  #marginNote { position:fixed; bottom:60px; left:5%; right:5%; background:var(--panel); text-align:center; pointer-events:none; }
+  #notice { position:fixed; bottom:calc(var(--dock) + 6px); left:50%; transform:translateX(-50%);
+    width:max-content; max-width:86%; max-height:22vh; overflow:auto; padding:4px 9px; font-size:16px; background:var(--panel); }
+  #notice:empty, body:has(.open,.on#gamePanel,#gameChip[style*="block"],#fireChip[style*="block"]) #notice { display:none; }
+  @media(max-width:680px) {
+    #dock { gap:0; }
+    #dock button:not(#presence) span { display:none; }
+    #dock #presence { font-size:14px; padding-left:0; }
+    #gamePanel { top:auto; bottom:calc(var(--dock) + 4px); max-height:75%; }
+    #stick { bottom:68px; }
+    #updown { bottom:188px; }
+  }
+  body.still { --dock:0px; }
+  body.still #dock { background:linear-gradient(transparent,#0a1111aa); border:none; }
+  body.still:not(.active) #dock:not(:focus-within) { background:none; pointer-events:none; }
+  body.still:not(.active) #dock:not(:focus-within) button:not(#expand) { opacity:0; pointer-events:none; }
+  body.still #expand { pointer-events:auto; background:#13201cc9; border-radius:4px; }
+  body.still:not(.active) #dock:not(:focus-within) #expand span { display:none; }
+  body.still #details, body.still #gamePanel, body.still #notice, body.still #gameChip, body.still #fireChip { bottom:58px; }
+  @media(prefers-reduced-motion:no-preference) { #dock button { transition:opacity .2s,color .2s; } }
+  @media(prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } }
+</style>
+<div id="marginNote"></div>
+<div id="notice"></div>
+<div id="dock">
+  <button id="presence" aria-expanded="false" aria-controls="details" title="Status and full caption"><span>Finding the knight…</span></button>
+  <button id="camera" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Following</span></button>
+  <button id="tools" aria-label="Controls" aria-controls="details" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M7 4h4v6H7zM2 17h12m4 0h4m-8-3h4v6h-4z"/></svg><span>Controls</span></button>
+  <button id="expand" aria-label="Quiet view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Quiet view</span></button>
+</div>
+<div id="details" tabindex="-1"></div>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const frame = window.frameElement;
+  if (!frame) return;
+  const host = frame.ownerDocument;
+  frame.title = 'The live keep and camera controls';
+  const box = frame.closest('.st-key-keep');
+  const find = selector => host.querySelector(selector);
+  const tabs = () => [...host.querySelectorAll('.stTabs [role=tab]')];
+  const menu = () => find('.rail .menu');
+  const small = parent.matchMedia('(max-width:57rem)');
+  const abort = new AbortController();
+  const options = {signal:abort.signal};
+  function openMenu(open) {
+    menu()?.setAttribute('aria-expanded', String(open));
+    if (open) tabs().find(t => t.getAttribute('aria-selected') === 'true')?.focus();
+  }
+  small.addEventListener('change', () => openMenu(false), options);
+  function destination(field) {
+    openMenu(false);
+    requestAnimationFrame(() => {
+      const main = find('[data-testid=stMain]');
+      if (main) main.scrollTop = 0;
+      const target = field != null ? find('#field-' + field) :
+        find('.stTabs [role=tabpanel]:not([hidden]) .destination') || find('.mast h1');
+      if (!target) return;
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      if (field != null) target.scrollIntoView({block:'center'});
+    });
+  }
+  host.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && b === menu()) return openMenu(b.getAttribute('aria-expanded') !== 'true');
+    if (b?.matches('.stTabs [role=tab]')) return destination();
+    if (!e.target.closest('[role=tablist]')) openMenu(false);
+    const name = b?.matches('.brand') ? 'Keep' : b?.matches('.read-diary') ? 'Diary' : b?.matches('.read-field') ? 'Bestiary' : '';
+    if (name) {
+      // The Jester can temporarily change labels. These slots precede both optional tabs.
+      tabs()[{Keep:0, Diary:1, Bestiary:3}[name]]?.click();
+      if (name === 'Bestiary') destination(Number(b.value));
+    }
+  }, options);
+  host.addEventListener('focusin', e => {
+    if (!e.target.closest('.rail,[role=tablist]')) openMenu(false);
+  }, options);
+  host.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu()?.getAttribute('aria-expanded') === 'true') {
+      openMenu(false);
+      menu().focus();
+    }
+    const tab = e.target.closest('.stTabs [role=tab]');
+    if (!tab) return;
+    if (['ArrowDown','ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      const list = tabs();
+      list[(list.indexOf(tab) + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus();
+    }
+  }, {...options, capture:true});
+
+  addEventListener('focus', () => openMenu(false));
+  const details = get('details'), expand = get('expand'), tools = get('tools'), presence = get('presence');
+  details.append(get('caption'),get('top'),get('who'));
+  get('cam').hidden = true;
+  get('quality').setAttribute('aria-label','Graphics quality');
+  for (const id of ['places','logbtn','helpbtn','bookbtn']) get(id).setAttribute('aria-label',get(id).title);
+  get('camera').onclick = () => get('cam').click();
+  new MutationObserver(() => {
+    const mode = get('cam').classList.contains('on') ? 'Following' : 'Free';
+    document.body.classList.toggle('flying',mode === 'Free');
+    get('camera').lastElementChild.textContent = mode;
+    get('camera').setAttribute('aria-label',mode + ' · switch camera');
+  }).observe(get('cam'),{childList:true,attributes:true});
+  let opener = tools;
+  function panel(on, button = opener) {
+    opener = button;
+    details.classList.toggle('open',on);
+    for (const b of [tools,presence]) b.setAttribute('aria-expanded',String(on));
+    if (on) { details.scrollTop = 0; details.focus(); }
+    else {
+      get('help').style.display = get('placesMenu').style.display = 'none';
+      opener.focus({preventScroll:true});
+    }
+  }
+  for (const b of [tools,presence]) b.onclick = () => panel(!details.classList.contains('open'), b);
+  get('helpbtn').addEventListener('click', () => requestAnimationFrame(() => {
+    if (get('help').style.display === 'block') details.scrollTop = get('top').offsetTop - 8;
+  }));
+  get('placesMenu').addEventListener('click', e => { if (e.target.closest('button')) panel(false); });
+  get('view').addEventListener('pointerdown', () => { if (details.classList.contains('open')) panel(false); });
+  // Both original popovers precede the dock in the viewer's tab order.
+  for (const [button, popup] of [['places','placesMenu'],['bookbtn','bookPanel']]) {
+    const el = get(popup);
+    const opened = () => popup === 'placesMenu' ? el.style.display === 'flex' : el.classList.contains('on');
+    new MutationObserver(() => {
+      const on = opened();
+      get(button).setAttribute('aria-expanded', String(on));
+      if (on) el.querySelector('button')?.focus();
+      else if (details.classList.contains('open')) get(button).focus();
+    }).observe(el, {attributes:true,attributeFilter:[popup === 'placesMenu' ? 'style' : 'class']});
+    el.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const list = el.querySelectorAll('button');
+      if (e.shiftKey && e.target === list[0] || !e.shiftKey && e.target === list[list.length-1]) {
+        e.preventDefault();
+        get(button).click();
+      }
+    });
+  }
+  let wasClosed = false;
+  window.peekHelp = on => {
+    if (on) {
+      wasClosed = !details.classList.contains('open');
+      details.classList.add('open');
+    } else if (wasClosed) details.classList.remove('open');
+  };
+  window.handBackMode = active => {
+    get('dock').inert = details.inert = active;
+    if (active) requestAnimationFrame(() => get('handBack').focus({preventScroll:true}));
+    else if (document.activeElement === get('handBack')) tools.focus();
+  };
+  let idle;
+  const wake = () => {
+    if (!box.classList.contains('quiet')) return;
+    document.body.classList.add('active');
+    clearTimeout(idle);
+    idle = setTimeout(() => document.body.classList.remove('active'), 2600);
+  };
+  for (const event of ['pointermove','pointerdown','keydown']) addEventListener(event,wake);
+  const restore = [];
+  function quiet(on) {
+    if (details.classList.contains('open')) panel(false);
+    box.classList.toggle('quiet',on);
+    document.body.classList.toggle('still',on);
+    expand.setAttribute('aria-pressed',String(on));
+    expand.lastElementChild.textContent = on ? 'Restore view' : 'Quiet view';
+    expand.setAttribute('aria-label',expand.lastElementChild.textContent);
+    if (on) {
+      for (let el = box; el && el !== host.body; el = el.parentElement) {
+        for (const other of el.parentElement.children) {
+          if (other !== el && !other.inert) { other.inert = true; restore.push(other); }
+        }
+      }
+      wake();
+      if (!expand.matches(':focus-visible')) expand.blur();
+    } else {
+      for (const el of restore.splice(0)) el.inert = false;
+      expand.focus({preventScroll:true});
+    }
+    dispatchEvent(new Event('resize'));
+  }
+  expand.onclick = () => quiet(!box.classList.contains('quiet'));
+  function escape(e) {
+    if (e.key !== 'Escape' || e.defaultPrevented || document.pointerLockElement) return;
+    if (get('bookPanel').classList.contains('on')) get('bookClose').click();
+    else if (get('placesMenu').style.display === 'flex') { get('placesMenu').style.display = 'none'; get('places').focus(); }
+    else if (get('help').style.display === 'block') { get('help').style.display = 'none'; get('helpbtn').focus(); }
+    else if (details.classList.contains('open')) panel(false);
+    else if (box.classList.contains('quiet')) quiet(false);
+  }
+  host.addEventListener('keydown',escape,options);
+  addEventListener('keydown', e => { if (e.key === 'Escape') setTimeout(() => escape(e),0); });
+  addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    abort.abort();
+    if (box.classList.contains('quiet')) quiet(false);
+  });
+  window.keepStatus = (label, sleeping, note) => {
+    if (presence.firstElementChild.textContent !== label) presence.firstElementChild.textContent = label;
+    if (get('notice').textContent !== note) get('notice').textContent = note;
+    if (box.classList.contains('sleeping') !== sleeping) box.classList.toggle('sleeping', sleeping);
+  };
+})();
+</script>

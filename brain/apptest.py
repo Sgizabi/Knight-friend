@@ -164,7 +164,7 @@ at.secrets["github_token"] = "test-token"
 at.run()
 assert not at.exception, at.exception
 _labels = [x.label for x in at.tabs]
-assert _labels.index("Gallery") == _labels.index("Workshop") - 1
+assert _labels.index("Gallery") == _labels.index("Workshop") + 1
 assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
 
 # 7. sitting by the fire (?fire): he lets them in, they ask one thing and say goodbye; it goes to him as a visit
@@ -271,5 +271,52 @@ for _optional in ([], ["Gallery"], ["Games"], ["Games", "Gallery"]):
     assert len(_rules) == len(_tabs)
     for _i, _tab in enumerate(_tabs, 1):
         assert _rules[_i - 1] == home.signs([_tab]).splitlines()[1].replace("nth-child(1)", f"nth-child({_i})")
+# 9. Only the public Bestiary can reveal an illustration. The record can
+# contain writing before the encounter ends and its count is filled in.
+from xml.etree import ElementTree as _xml  # noqa: E402
+
+_guide = home.field_guide
+assert not _guide.records({"kinds": {"fog": {}, "reaper": {"count": 4}, "measurer": {"note": "preview"}},
+                           "people": {"stranger-1": {"count": 2}}})
+assert not home.highlights([], [])
+assert not home.highlights([], _guide.records({"kinds": {"glassbeak": {"count": 1}}}))
+_seen = {"name": "<Heron>", "note": "<b>reed</b>", "last": _rows[0]["time"]}
+_observed = _guide.records({"kinds": {"glassbeak": _seen, "fog": {"first": _rows[1]["time"]}}})
+assert _observed == [("fog", {"first": _rows[1]["time"]}), ("glassbeak", _seen)]
+_leaves = home.highlights(_rows, _observed)
+assert 'value="1"' in _leaves and _guide.image("glassbeak") in _leaves and _leaves.count("<img") == 1
+assert "&lt;Heron&gt;" in _leaves and "&lt;b&gt;reed&lt;/b&gt;" in _leaves and "&lt;img&gt;" in _leaves
+assert _guide.records({"people": {"pedlar-curios": _seen}}) == [("pedlar-curios", _seen)]
+_family = {"kinds": {"neighbours": {"count": 2}}}
+assert _guide.records(_family)[0][0] == "neighbours"
+_family["neighbours"] = {"costumes": {"ghost": _seen, "witch": {"last": _rows[1]["time"]},
+                                     "all": {"count": 1}, "robot": {"count": 0}}}
+assert _guide.recognised_costumes(_family) == ["neighbours-witch", "neighbours-ghost"]
+assert _guide.records(_family)[0][0] == "neighbours-witch"
+for _key in ("bloom", "warden"):
+    _sighting = {"kinds": {_key: {"note": "A first impression."}}}
+    assert _guide.records(_sighting)[0][0] == _key + "-closed"
+    assert _guide.records(dict(_sighting, step=2))[0][0] == _key
+
+# Art is released in small batches. A missing plate must never hide the
+# observation, break its link, or leave a broken image on the page.
+for _plate in ("glassbeak", "axolotl", "crawl", "jester-friendly"):
+    assert _guide.image(_plate), _plate
+_missing = home.highlights([], [("unillustrated", _seen)])
+assert "&lt;Heron&gt;" in _missing and "read-field" in _missing and "<img" not in _missing
+for _file in _guide.ART.glob("*.svg"):
+    assert _file.stat().st_size < 24000, _file
+    for _node in _xml.parse(_file).iter():
+        assert _node.tag.split("}")[-1] in {"svg", "path", "circle", "g"}, _file
+        assert set(_node.attrib) <= {"viewBox", "transform", "fill", "stroke", "stroke-width", "d",
+                                    "cx", "cy", "r", "opacity"}, _file
+assert home.margin({"activity": "repair"}) != home.margin({"activity": "sleep"})
+assert not home.margin({"activity": "fish", "attempt": True})
+assert not home.margin({"activity": "build", "fallback": True})
+assert not home.margin({"activity": "unfamiliar"})
+assert 'opacity="0.50"' in home.landscape({"repairs": {"roof": {"done": 1, "needed": 2}}})
+assert home.landscape({"buildings": [{"plot": 7}]}) == home.landscape({})
+assert len({home.landscape({"buildings": [{"plot": 0, **site}]}) for site in
+            ({}, {"done": 1, "needed": 2}, {"finished": True})}) == 3
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")
