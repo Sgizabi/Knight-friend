@@ -189,6 +189,15 @@
       "first": "2026-12-13T18:48:00+00:00",
       "count": 1,
       "last": "2026-12-13T18:48:00+00:00"
+    },
+    "traveller-2026-12-16-108": {
+      "regard": 2,
+      "worked": [
+        "I step out of the doorway and answer. I ask where they need to go.",
+        "I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford."
+      ],
+      "name": "Mab, messenger",
+      "note": "Met Mab at the south wall. She needed directions to Alder's Ford and took a kindling holder."
     }
   },
   "neighbours": {

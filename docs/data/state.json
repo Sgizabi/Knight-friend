@@ -48,24 +48,24 @@
       }
     ],
     "live_thought": {
-      "text": "Fog presses, stone cold, fire steadies me",
-      "time": "2026-12-16T13:00:39+00:00"
+      "text": "Nice to help a hurried messenger.",
+      "time": "2026-12-16T13:31:56+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-16T13:31:52+00:00",
-    "place": "roadside",
-    "action": "stand",
-    "emote": "heart",
-    "note": "I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford.",
-    "thought": "Wind's loud, but I can help her find the road."
+    "awake": false,
+    "since": "2026-12-16T13:31:57+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 100.0,
     "warmth": 60.1,
     "inspiration": 93.9,
-    "spirit": 74.2
+    "spirit": 79.4
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 92.2,
     "spirit": 70.1
   },
-  "needs_at": "2026-12-16T13:31:52+00:00",
+  "needs_at": "2026-12-16T13:31:57+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2128,7 +2128,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T13:00:39+00:00",
+    "updated": "2026-12-16T13:31:56+00:00",
     "seen_until": "2026-12-16T03:25:32+00:00"
   },
   "gifts": [
@@ -2383,6 +2383,7 @@
         "where": "keep",
         "render": "traveller",
         "nature": "gentle",
+        "met": true,
         "times": 0
       }
     ],
@@ -2431,5 +2432,5 @@
       }
     }
   },
-  "exported": "2026-12-16T13:31:54+00:00"
+  "exported": "2026-12-16T13:31:57+00:00"
 }

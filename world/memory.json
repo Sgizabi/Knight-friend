@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-15T23:22:29+00:00",
   "recent_thoughts": [
-    "The fire crackles, stone warm, ideas still flicker.",
     "Stone under my hands, ideas humming like the forge.",
     "Fog thickens, but the glass still shows the plain.",
     "Fog presses, stone cool, I stare at fire",
@@ -79,7 +78,8 @@
     "Fog presses the glass, seedlings shiver, but the hearth's glow steadies me.",
     "Stone feels cold, fire keeps me warm.",
     "Fog presses, fire steadies my mind.",
-    "Fog presses, stone cold, fire steadies me"
+    "Fog presses, stone cold, fire steadies me",
+    "Nice to help a hurried messenger."
   ],
   "last_glance": "2026-12-16T13:00:39+00:00",
   "visits_seen_until": "2026-12-16T03:25:32+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261215",
-  "beings_since": [],
-  "last_encounter": "2026-12-15T18:03:25+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-16T13:30:31+00:00",
+      "kind": "traveller",
+      "text": "It interrupted your nap. Someone is coming along the old road, on foot. You see a traveller on foot who has stopped on the road outside your south wall, looking over it at the keep. This one is a messenger: a short cloak, a satchel across the chest, and the quick step of someone in a hurry. They give their name as Mab. You chose to speak: I step out of the doorway and answer. I ask where they need to go. What happened: Mab listens, and talks back readily. She presses her shoulder against the biting wind to hold her cap in place and leans forward over the stone wall, her eyes bright and eager to help. Mab says: \"I need the main road down to Alder's Ford, but the fog made me lose the path in the hills. Which way does it run from here?\" You chose to offer: I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford. What happened: Mab is glad of what y"
+    }
+  ],
+  "last_encounter": "2026-12-16T13:31:56+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

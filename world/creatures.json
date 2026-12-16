@@ -842,6 +842,27 @@
         "name": "Mab",
         "who": "a messenger",
         "they": "she"
+      },
+      "queued": true,
+      "queued_at": "2026-12-16T13:30:31+00:00",
+      "chose": {
+        "choice": "offer",
+        "at": "2026-12-16T13:31:52+00:00"
+      },
+      "where": "keep",
+      "caption": "Mab is glad of what you offer. Mab takes the holder and nods a quick thank-you, then turns to jog down the hill trail. Mab says: \"Much obliged for the way down.\"",
+      "caption_at": "2026-12-16T13:31:54+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-16T13:31:56+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "Lost the road in the hills and needing the way.",
+        "approach": "friendly",
+        "doing": "It navigates the rough grass toward the wall, clutching the satchel tight against the gale. It pauses just out of reach, looking up with a polite tilt of the head.",
+        "says": "Good morning. Please forgive the wake. I have lost the way in these hills. Could you point me toward the next town? I have water in the satchel if you are..."
       }
     },
     {
