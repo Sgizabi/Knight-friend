@@ -1,5 +1,16 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202612160332",
+    "time": "2026-12-16T03:32:43+00:00",
+    "text": "Does the fog ever clear enough to see the hills?",
+    "options": [
+      "Often",
+      "Rarely",
+      "Never"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",

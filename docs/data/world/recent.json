@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-08T17:31:33+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I tightened a loose bolt on the roof reinforcement plate. The pine scent from the woodshed drifted in. A rabbit hopped past the forge, ears twitching, then vanished behind the wall. I set aside a spare lute string on the desk, wondering if it will ever be used.",
-    "creations": []
-  },
-  {
     "time": "2026-12-08T19:31:45+00:00",
     "activity": "craft",
     "mood": "content",
@@ -504,6 +495,14 @@
     "mood": "curious",
     "emote": "exclaim",
     "text": "I sat at the workbench and tried the Stone‑Fit Puzzle. The stones clicked together but one edge kept slipping. I nudged it with my thumb and it finally locked. The fire crackled louder than usual, as if annoyed by my tinkering. A stray cat slipped onto the wall and stared at the fog. I laughed at how serious I got over a tiny stone.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-16T03:32:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I assembled the new Kindling Holder on the floor. The lip holds the twigs snug, no rolls. While I was fitting it, a moth drifted near the flame and veered away. The fog presses against the walls, making the stone feel colder than the hearth. I laughed at my own carefulness.",
     "creations": []
   }
 ]

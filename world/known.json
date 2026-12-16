@@ -1,3 +1,32 @@
 {
- "people": {}
+ "people": {
+  "fd12e2caa84f": {
+   "first": "2026-12-16T02:30:41+00:00",
+   "last": "2026-12-16T02:30:41+00:00",
+   "visits": 1,
+   "days": [
+    "20261215"
+   ],
+   "did": {
+    "sat with you by the fire": 1
+   },
+   "times": {
+    "evening": 1
+   },
+   "names": [
+    "cc"
+   ],
+   "since": [
+    "sat with you by the fire"
+   ],
+   "call": "",
+   "note": "",
+   "pending": "2026-12-16T02:30:41+00:00",
+   "fire": {
+    "asked": {},
+    "notes": [],
+    "told": []
+   }
+  }
+ }
 }

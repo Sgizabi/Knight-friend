@@ -1,35 +1,38 @@
 {
-  "start": "2026-12-16T01:31:39+00:00",
-  "mood": "curious",
+  "start": "2026-12-16T03:32:43+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "Adjust the puzzle pieces for a better fit.",
-      "thoughts": [
-        "Why does this stone keep slipping?"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "Heat metal for a small tool to hold the puzzle.",
-      "thoughts": [
-        "Metal will hold the stone better."
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Warm up before the fog deepens.",
+      "emote": "question",
+      "note": "watching the flames",
       "thoughts": [
-        "Cold fog makes the stone feel harder."
+        "The wind rattles the stones, will the roof hold?",
+        "The fire seems to gossip with the fog."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "sharpening a chisel",
+      "thoughts": [
+        "The chisel bites the steel, satisfying.",
+        "Counting the strokes feels like counting stones."
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "checking seedlings",
+      "thoughts": [
+        "Seedlings push through soil, stubborn as stone.",
+        "Fog outside makes the glass look like a mirror."
       ]
     },
     {
@@ -37,15 +40,11 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "Catch a short rest.",
+      "note": "short rest",
       "thoughts": [
-        "Short nap might sharpen my thumb."
+        "Warmth from fire still lingers.",
+        "Dreams of fixing the roof again."
       ]
     }
-  ],
-  "applied_until": "2026-12-16T03:00:32+00:00",
-  "live_thought": {
-    "text": "Fog presses, fire steadies my mind.",
-    "time": "2026-12-16T03:00:32+00:00"
-  }
+  ]
 }
