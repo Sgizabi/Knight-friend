@@ -1,0 +1,158 @@
+/* The outer page has no font download. The pixel face belongs to the keep. */
+:root {
+  color-scheme: dark;
+  --paper: #efe4d0;
+  --brass: #e5b575;
+  --ash: #c0af98;
+  --rule: #483b30;
+  --book: Georgia, "Times New Roman", serif;
+}
+[data-testid=stMainBlockContainer] {
+  max-width: 72rem;
+  padding: 3.7rem clamp(.75rem, 3vw, 2rem) 5rem;
+}
+.mast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .2rem 1rem;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+.mast::before { content: ""; grid-row: 1 / 3; width: 4rem; aspect-ratio: 64/76; background-size: contain; }
+.imprint, .sky, .day small, .hour, .when, .keep-source {
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+  color: var(--ash);
+}
+.imprint { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.mast h1, .day h2, .entry h3, .stTabs h3, .stTabs h4 {
+  font-family: var(--book);
+  font-weight: 400;
+  color: var(--paper);
+  letter-spacing: 0;
+}
+.mast h1 { font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.16; padding: 0; margin: 0; }
+.mast i { font-size: .79em; }
+.intro { grid-column: 2 / -1; color: #d8cbb8; font: 1.06rem/1.45 var(--book); }
+.sky { align-self: end; padding-bottom: .25rem; }
+.sky::before { content: "✦"; margin-right: .5rem; color: var(--brass); }
+.st-key-keep { outline: 1px solid var(--rule); background: #0b0908; }
+.st-key-keep [data-testid=stElementContainer] { flex-basis: auto; }
+.st-key-keep [data-testid=stElementContainer], .st-key-keep iframe {
+  display: block;
+  height: clamp(460px, 66svh, 600px);
+}
+.keep-source { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.keep-source a, .stTabs a { color: var(--brass); }
+
+/* Native Streamlit buttons keep their labels, keyboard behaviour and mounted panels. */
+.stTabs [role=tablist] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0;
+  border-block: 1px solid var(--rule);
+  padding: .25rem 0;
+}
+.stTabs [role=tab] {
+  flex-direction: column;
+  justify-content: center;
+  gap: .3rem;
+  height: auto;
+  min-height: 4.4rem;
+  padding: .4rem .12rem;
+  color: var(--ash);
+  border-radius: 3px;
+  white-space: normal;
+}
+.stTabs [role=tab] p { font: 1.05rem/1.2 var(--book); }
+.stTabs [role=tab]::before {
+  content: "";
+  width: 1.45rem;
+  height: 1.45rem;
+  background: currentColor;
+  mask: var(--sign) center / contain no-repeat;
+}
+.stTabs [role=tab]:hover { color: var(--paper); background: #241e19; }
+.stTabs [role=tab][aria-selected=true] {
+  color: var(--brass);
+  background: #2e251d;
+  box-shadow: inset 0 -2px var(--brass);
+}
+.stTabs [role=tab]:focus-visible { outline: 2px solid var(--paper); outline-offset: -3px; }
+.stTabs [data-baseweb=tab-highlight], .stTabs [data-baseweb=tab-border] { display: none; }
+.stTabs [role=tabpanel] { max-width: 52rem; margin-inline: auto; padding-top: 1.4rem; }
+.stTabs [role=tabpanel] [data-testid=stMarkdownContainer] p { overflow-wrap: anywhere; }
+.stTabs [data-testid=stForm] { border-color: var(--rule); background: #1c1815; }
+.day, .entry, .gal, .muted { font: 1.125rem/1.65 var(--book); overflow-wrap: anywhere; }
+.day { margin: 0 0 2rem; }
+.day h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .8rem;
+  font-size: 1.65rem;
+  padding: 0 0 .75rem;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.day article { display: grid; grid-template-columns: 7rem minmax(0,1fr); }
+.day article > div:last-child { padding: 1.25rem 0 .6rem 1.6rem; border-left: 1px solid var(--rule); position: relative; }
+.day article > div:last-child::before {
+  content: "";
+  position: absolute;
+  top: 1.68rem;
+  left: -.25rem;
+  width: .44rem;
+  height: .44rem;
+  background: #ab8055;
+  transform: rotate(45deg);
+}
+.hour { padding-top: 1.14rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.hour small { display: block; font-size: .82rem; }
+.when { color: var(--brass); margin-bottom: .35rem; }
+.mood { color: #afc3ae; }
+.mood:not(:empty)::before { content: " / "; color: var(--ash); }
+.prose { white-space: pre-wrap; }
+.entry, .gal figure {
+  background: #1d1916;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  margin: 0;
+  padding: clamp(.85rem, 3vw, 1.6rem);
+}
+.entry h3 { font-size: 1.55rem; margin: 0; padding: 0 0 .5rem; }
+.reply { margin-top: 1.1rem; border-left: 2px solid #718a70; padding-left: 1rem; }
+.reply .when { color: #b6d1b4; }
+.gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.gal figure { padding: .45rem; }
+.gal img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #100e0c; }
+.gal figcaption { padding: .6rem .4rem .25rem; font-size: 1rem; }
+.muted { color: var(--ash); font-size: 1rem; font-style: italic; }
+@media (max-width: 64rem) {
+  .stTabs [role=tablist] { grid-template-columns: repeat(5, minmax(0,1fr)); }
+}
+@media (max-width: 42rem) {
+  /* Leave a strip outside the camera's touch surface for scrolling. */
+  .st-key-keep { width: calc(100% - 1rem); margin-inline: auto; }
+  .mast { grid-template-columns: auto 1fr; gap: .4rem .65rem; }
+  .mast::before { grid-row: 1; width: 3rem; }
+  .intro { grid-column: 1 / -1; font-size: 1rem; }
+  .sky { display: none; }
+  .stTabs [role=tab] p { font-size: .95rem; }
+  .stTabs [role=tablist] { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .stTabs [role=tablist]:has([role=tab]:nth-of-type(9):last-of-type) {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+  .stTabs [role=tab] { min-height: 3.8rem; }
+  .day article { grid-template-columns: 4.65rem minmax(0,1fr); }
+  .day article > div:last-child { padding-left: .9rem; }
+  .day h2 { font-size: 1.4rem; }
+  .hour small { font-size: .75rem; }
+}
+@media (max-width: 23rem) {
+  .stTabs [role=tablist] { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .stTabs [role=tab]:nth-of-type(10) { grid-column: 2; }
+}
+@media (min-width: 23.01rem) and (max-width: 42rem) {
+  .stTabs [role=tab]:nth-of-type(9):has(+ [role=tab]) { grid-column: 2; }
+}

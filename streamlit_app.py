@@ -17,27 +17,7 @@ import streamlit as st
 APP = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("KNIGHT_ROOT", APP))
 
-st.set_page_config(page_title="The Keep", page_icon="🔥", layout="centered")
-
-st.markdown("""
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=VT323&family=EB+Garamond:ital@0;1&display=swap');
-  :root { color-scheme: dark; }
-  html, body, [class*="st-"] { font-family: 'EB Garamond', Georgia, serif; }
-  [data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }   /* (the expanders' arrows are a font too) */
-  h1, h2, h3, .stTabs [data-baseweb="tab"] { font-family: 'VT323', monospace !important; letter-spacing: .03em; }
-  .stTabs [data-baseweb="tab"] { font-size: 1.25rem; }
-  .entry { border: 1px solid #3a2f27; background: #1c1714; border-radius: 10px; padding: 14px 18px; margin: 0 0 12px; }
-  .entry .when { color: #a8987f; font-size: .9rem; margin-bottom: 4px; }
-  .entry .mood { color: #f0a04b; }
-  .entry pre { white-space: pre-wrap; font: inherit; margin: 6px 0 0; }
-  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
-  .gal figure { margin: 0; border: 1px solid #3a2f27; border-radius: 10px; overflow: hidden; background: #1c1714; }
-  .gal img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #0f0c0a; }
-  .gal figcaption { padding: 6px 10px; color: #c9bba3; font-size: .95rem; }
-  .muted { color: #a8987f; font-style: italic; }
-</style>
-""", unsafe_allow_html=True)
+st.set_page_config(page_title="Knight-friend · The Keep", page_icon="🔥", layout="wide")
 
 
 # ------------------------------------------------------------------ reading the knight's world
@@ -150,7 +130,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors")
+BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors", "home")
 
 
 def fresh_brain():
@@ -176,6 +156,7 @@ try:            # the live app (its key is a Streamlit secret): real calls are v
 except Exception:
     pass
 import fireside  # noqa: E402
+import home  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
@@ -291,7 +272,15 @@ keep_page = (APP / "docs" / "keep.html").read_text(encoding="utf-8")
 # In the browser the keep re-reads its state from the website (GitHub Pages) every minute.
 payload = json.dumps({"state": keep_state, "svgs": svgs,
                       "asset_base": os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)})   # (KEEP_ASSET_BASE: local tests)
-st.iframe(keep_page.replace("__DATA__", payload.replace("</", "<\\/")), height=600)
+GAMES_SHOWN = games.OPEN or "games" in st.query_params
+GALLERY_SHOWN = bool(gallery)
+tab_labels = (["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + (["Gallery"] if GALLERY_SHOWN else [])
+              + ["Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"])
+style = (APP / "brain" / "home.css").read_text(encoding="utf-8")
+st.html(f"<style>{style}\n{home.signs(tab_labels)}</style>")
+st.html(home.masthead(identity, keep_state, dt.datetime.now(dt.timezone.utc)))
+with st.container(key="keep"):
+    st.iframe(keep_page.replace("__DATA__", payload.replace("</", "<\\/")), height=600)
 
 
 def seems_unwell(state):
@@ -316,15 +305,12 @@ sources = sorted({read_source(rel)[1] for rel in ("world/identity.json", "world/
 fresh = f"Last woke {when(identity.get('last_wake', '')) or '—'}"
 if sources:
     fresh += " · read from " + " and ".join(sources)
-links = f" · <a href='{pages_url}keep.html' target='_blank'>open it full screen</a>" if pages_url else ""
-st.markdown(f"<p class='muted' style='text-align:center'>{escape(fresh)} · Click the keep to use the "
-            f"keyboard{links}</p>", unsafe_allow_html=True)
+links = (f' · <a href="{escape(pages_url)}keep.html" target="_blank" rel="noopener">Open full screen ↗</a>'
+         if pages_url else "")
+st.html(f'<div class="keep-source"><span>{escape(fresh)}</span>'
+        f'<span>Click the keep to use the keyboard{links}</span></div>')
 
-# the Games tab only once it's released (games.OPEN), or with ?games in the address (a preview)
-GAMES_SHOWN = games.OPEN or "games" in st.query_params
-# the Gallery tab only once there's something in it (he draws only if he chooses to; often he doesn't)
-GALLERY_SHOWN = bool(gallery)
-tabs = list(st.tabs(["Diary", "Visit"] + (["Games"] if GAMES_SHOWN else []) + (["Gallery"] if GALLERY_SHOWN else []) + ["Workshop", "Writings", "Mind", "Bestiary", "Letters", "About"]))
+tabs = list(st.tabs(tab_labels))
 if not GAMES_SHOWN:
     tabs.insert(2, None)   # (keeps the numbering below the same)
 if not GALLERY_SHOWN:
@@ -334,11 +320,8 @@ if not GALLERY_SHOWN:
 with tabs[0]:
     if not diary:
         st.markdown("<p class='muted'>The diary is empty.</p>", unsafe_allow_html=True)
-    for entry in reversed(diary[-25:]):
-        st.markdown(
-            f"<div class='entry'><div class='when'>{escape(when(entry['time']))} · "
-            f"{escape(entry.get('label') or entry.get('activity', ''))} · <span class='mood'>{escape(entry.get('mood', ''))}"
-            f"</span></div>{escape(entry['text'])}</div>", unsafe_allow_html=True)
+    else:
+        st.html(home.daybook(diary, when))
 
 
 # ------------------------------------------------------------------ games: the game stone (brain/games.py, docs/games.js)
@@ -1042,14 +1025,15 @@ with tabs[4]:
     else:
         labels = {f"{p['title']} ({p.get('status', '')})": p for p in projects}
         chosen = labels[st.selectbox("Its projects", list(labels))]
-        st.markdown(f"<p class='muted'>{escape(chosen.get('about', ''))} · version "
-                    f"{chosen.get('versions', 1)} · next: {escape(chosen.get('next', '') or '—')}</p>",
-                    unsafe_allow_html=True)
+        st.html(f'<div class="entry"><div class="when">{escape(chosen.get("status") or "Project")} · '
+                f'version {escape(str(chosen.get("versions", 1)))}</div><h3>{escape(chosen["title"])}</h3>'
+                f'<div class="prose">{escape(chosen.get("about", ""))}</div>'
+                f'<div class="muted">Next: {escape(chosen.get("next") or "—")}</div></div>')
         page = read_text(f"docs/workshop/{chosen['slug']}.html")
         if page:
             # A walled-off frame: the page can run its own code but cannot reach this site.
             st.iframe(f"<iframe sandbox='allow-scripts' srcdoc=\"{escape(page, quote=True)}\" "
-                            "style='width:100%;height:560px;border:1px solid #3a2f27;border-radius:10px;"
+                            "style='box-sizing:border-box;width:100%;height:560px;border:1px solid #483b30;border-radius:4px;"
                             "background:#fff'></iframe>", height=575)
         if pages_url:
             st.markdown(f"[Open it on the knight's own website]({pages_url}workshop/{chosen['slug']}.html)")
@@ -1059,9 +1043,7 @@ with tabs[5]:
     if not writings:
         st.markdown("<p class='muted'>No writings yet.</p>", unsafe_allow_html=True)
     for w in reversed(writings[-20:]):
-        st.markdown(f"<div class='entry'><div class='when'>{escape(w.get('form', ''))} · "
-                    f"{escape(when(w['time']))}</div><strong>{escape(w['title'])}</strong>"
-                    f"<pre>{escape(w['text'])}</pre></div>", unsafe_allow_html=True)
+        st.html(home.writing(w, when))
 
 # ------------------------------------------------------------------ mind
 with tabs[6]:
@@ -1186,7 +1168,7 @@ with tabs[7]:
                 details.append("What didn't work: " + clean_join(entry["failed"]))
             if details:
                 parts.append(f"<div class='when' style='margin-top:8px'>{'<br>'.join(escape(d) for d in details)}</div>")
-            st.markdown(f"<div class='entry'>{''.join(parts)}</div>", unsafe_allow_html=True)
+            st.html(f"<article class='entry'>{''.join(parts)}</article>")
     else:
         st.markdown("<p class='muted'>No beings recorded in the bestiary yet.</p>", unsafe_allow_html=True)
 
@@ -1283,18 +1265,7 @@ with tabs[8]:
     if not letters:
         st.markdown("<p class='muted'>No letters yet.</p>", unsafe_allow_html=True)
     for item in reversed(letters[-20:]):
-        who = (f"{escape(item.get('from') or 'a visitor')} wrote" if item.get("kind") == "visitor"
-               else "the keeper wrote")
-        if item.get("held"):
-            reply = "<div class='muted' style='margin-top:8px'>Rooken's thoughts on this one weren't posted.</div>"
-        elif item.get("reply"):
-            reply = f"<div class='when' style='margin-top:10px'>Rooken replied</div><pre>{escape(item['reply'])}</pre>"
-        else:
-            reply = "<div class='muted' style='margin-top:8px'>It read this, but didn't write back.</div>"
-        st.markdown(f"<div class='entry'><div class='when'>{escape(when(item['time']))} · {who}</div>"
-                    + (f"<pre>{escape(item['letter'])}</pre>" if item.get("letter") else
-                       "<div class='muted' style='margin-top:6px'>This letter wasn't posted.</div>")
-                    + f"{reply}</div>", unsafe_allow_html=True)
+        st.html(home.correspondence(item, when))
     if META.get("repo"):
         st.caption(f"The keeper's own letters: [edit world/letters.md]"
                    f"(https://github.com/{META['repo']}/edit/{META.get('branch', 'main')}/world/letters.md)")

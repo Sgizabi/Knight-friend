@@ -241,5 +241,35 @@ assert at.session_state["visitor_secret"] not in " ".join(sent)
 assert _looks == [(4, 0, 5)], _looks                                      # how they chose to look reached the seat at the gate,
 assert all(w not in _sit for w in ("shaved", "plum", "4.0.5", "look"))    # and never the record sent to GitHub
 _fs.look_of = _look_of
+
+# 8. Public writing uses the keeper's day (05:00 UTC boundary), even for
+# equivalent stamps with offsets. No Markdown interpretation of a letter.
+import home  # noqa: E402
+
+_rows = [{"time": stamp, "text": text, "label": "rest by default", "mood": "quiet"}
+         for stamp, text in [("2026-01-02T04:59:00Z", "earlier"),
+                             ("2026-01-02T05:00:00Z", "midnight"),
+                             ("2026-01-02T07:01:00+02:00", "latest <img>\nsecond line")]]
+_book = home.daybook(_rows, lambda stamp: "a while ago")
+assert _book.count("<section") == 2 and "23:59" in _book and "00:00" in _book
+assert _book.index("latest &lt;img&gt;\nsecond line") < _book.index("midnight") < _book.index("earlier")
+assert _book.count("rest by default") == 3
+assert home.daybook(_rows * 10, str).count("<article") == 25
+assert "Undated" in home.daybook([{"text": "untimed", "time": "unknown"}], str)
+_letter = {"kind": "visitor", "from": "<Wren>", "letter": "A\n\n[B](https://example.invalid)",
+           "reply": "held text", "held": True}
+_posted = home.correspondence(_letter, str)
+assert "held text" not in _posted and "&lt;Wren&gt;" in _posted and "example.invalid" not in _posted
+_posted = home.correspondence(dict(_letter, held=False, received=_rows[0]["time"], time=_rows[1]["time"]), str)
+assert "recorded · January 2, 2026" in _posted and "example.invalid" in _posted and "<a " not in _posted
+assert "Rooken replied" in home.correspondence({"reply": "hello"}, str)
+assert "Rooken replied" not in home.correspondence({}, str)
+assert "&lt;title&gt;" in home.writing({"title": "<title>", "text": "body"}, str)
+for _optional in ([], ["Gallery"], ["Games"], ["Games", "Gallery"]):
+    _tabs = ["Diary", "Visit"] + _optional + ["Workshop"]
+    _rules = home.signs(_tabs).splitlines()[1:]
+    assert len(_rules) == len(_tabs)
+    for _i, _tab in enumerate(_tabs, 1):
+        assert _rules[_i - 1] == home.signs([_tab]).splitlines()[1].replace("nth-child(1)", f"nth-child({_i})")
 shutil.rmtree(T, ignore_errors=True)
 print("home page checks passed")

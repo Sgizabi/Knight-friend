@@ -31,7 +31,9 @@
   #badge.awake::before { content:'● '; animation:pulse 1.4s infinite; }
   #badge.unwell { color:#d9a7a0; border-color:#8a4a42; }
   @keyframes pulse { 50% { opacity:.25; } }
-  #help { position:fixed; top:52px; right:10px; padding:8px 12px; font-size:17px; color:var(--dim); line-height:1.3; display:none; max-width:300px; }
+  /* Attach help to the last row of controls, even when the font or weather wraps them. */
+  #help { position:absolute; top:calc(100% + 6px); right:0; padding:8px 12px; font-size:17px; color:var(--dim); line-height:1.3; display:none;
+          box-sizing:border-box; width:min(326px, 100vw - 20px); max-height:calc(100dvh - 100% - 105px); overflow-y:auto; }
   #help b { color:var(--ink); font-weight:normal; }
   #caption { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); padding:4px 16px; text-align:center;
              font-size:21px; max-width:min(92vw, 720px); }
@@ -105,7 +107,7 @@
   @media (max-width: 560px) {
     #who { transform:scale(.85); transform-origin:top left; }
     #top { top:auto; bottom:84px; right:8px; flex-wrap:wrap; justify-content:flex-end; }
-    #help { top:auto; bottom:120px; }
+    #help { top:auto; bottom:calc(100% + 6px); }
   }
 </style>
 <script type="importmap">
@@ -129,8 +131,8 @@
   <button id="bookbtn" title="His catch book, and the woodpile" style="display:none">📖</button>
   <button id="logbtn" title="Toss a log on the fire (only on your screen: Rooken doesn't see it)">🪵</button>
   <button id="helpbtn" title="Controls">?</button>
+  <div id="help" class="panel"></div>
 </div>
-<div id="help" class="panel"></div>
 <div id="placesMenu" class="panel"></div>
 <div id="stick"><div id="knob"></div></div>
 <div id="updown"><button id="up" title="Up">▲</button><button id="dn" title="Down">▼</button></div>
