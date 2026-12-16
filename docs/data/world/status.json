@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-16T14:57:05+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-16T15:30:31+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay where I am and keep an eye on the figures",
+  "thought": "Curious, but I don't want the stone to get a new coat of mud"
 }
