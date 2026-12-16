@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-15T23:32:40+00:00",
-  "mood": "restless",
+  "start": "2026-12-16T01:31:39+00:00",
+  "mood": "curious",
   "steps": [
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "Adjust the puzzle pieces for a better fit.",
+      "thoughts": [
+        "Why does this stone keep slipping?"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "Heat metal for a small tool to hold the puzzle.",
+      "thoughts": [
+        "Metal will hold the stone better."
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "Warm up before the fog deepens.",
       "thoughts": [
-        "The fire is a bit lazy tonight."
+        "Cold fog makes the stone feel harder."
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
+      "place": "bedroll",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "zzz",
+      "note": "Catch a short rest.",
       "thoughts": [
-        "Need to mix mortar for that chip."
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Seedlings look hungry for light."
+        "Short nap might sharpen my thumb."
       ]
     }
-  ],
-  "applied_until": "2026-12-16T01:00:39+00:00",
-  "live_thought": {
-    "text": "Fog presses, stone cool, I stare at fire",
-    "time": "2026-12-16T01:00:39+00:00"
-  }
+  ]
 }

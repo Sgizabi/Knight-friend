@@ -30,65 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 223,
-    "last_wake": "2026-12-15T23:32:40+00:00",
+    "wakeups": 224,
+    "last_wake": "2026-12-16T01:32:42+00:00",
     "nights_slept_through": 103
   },
   "plan": {
-    "start": "2026-12-15T23:32:40+00:00",
-    "mood": "restless",
+    "start": "2026-12-16T01:31:39+00:00",
+    "mood": "curious",
     "steps": [
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "Adjust the puzzle pieces for a better fit.",
+        "thoughts": [
+          "Why does this stone keep slipping?"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "Heat metal for a small tool to hold the puzzle.",
+        "thoughts": [
+          "Metal will hold the stone better."
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "Warm up before the fog deepens.",
         "thoughts": [
-          "The fire is a bit lazy tonight."
+          "Cold fog makes the stone feel harder."
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "bedroll",
+        "action": "sleep",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "zzz",
+        "note": "Catch a short rest.",
         "thoughts": [
-          "Need to mix mortar for that chip."
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Seedlings look hungry for light."
+          "Short nap might sharpen my thumb."
         ]
       }
-    ],
-    "applied_until": "2026-12-16T01:30:34+00:00",
-    "live_thought": {
-      "text": "Fog presses, stone cool, I stare at fire",
-      "time": "2026-12-16T01:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-16T01:30:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-16T01:32:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Create a new small, practical object for the keep that uses my thumb‑measured stone pieces.",
-    "thought": "The fog is thick, the fire hums, and my mind is buzzing with ideas for another simple tool."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 59.1,
+    "rest": 55.1,
     "warmth": 79.4,
-    "inspiration": 100.0,
-    "spirit": 70.8
+    "inspiration": 90.0,
+    "spirit": 73.7
   },
   "needs_prev": {
     "rest": 57.9,
@@ -96,7 +101,7 @@
     "inspiration": 100.0,
     "spirit": 71.3
   },
-  "needs_at": "2026-12-16T01:30:36+00:00",
+  "needs_at": "2026-12-16T01:32:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2207,8 +2212,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T01:00:39+00:00",
-    "seen_until": "2026-12-15T23:17:30+00:00"
+    "updated": "2026-12-16T01:32:42+00:00",
+    "seen_until": "2026-12-16T01:25:34+00:00"
   },
   "gifts": [
     "oak"
@@ -2473,5 +2478,5 @@
       }
     }
   },
-  "exported": "2026-12-16T01:30:36+00:00"
+  "exported": "2026-12-16T01:32:42+00:00"
 }
