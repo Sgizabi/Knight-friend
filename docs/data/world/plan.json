@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-16T20:01:39+00:00",
+  "start": "2026-12-16T22:01:41+00:00",
   "mood": "restless",
   "steps": [
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "That metal feels cold against my palm"
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
       "emote": "spark",
-      "note": "Check bellows and sharpen tools.",
+      "note": "",
       "thoughts": [
-        "The wind shouldn't get into the forge."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 15,
-      "emote": "question",
-      "note": "Gather dry twigs for fire.",
-      "thoughts": [
-        "These twigs look damp, not ideal."
+        "Heat should make the brace hold better"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Warm up and let the fire settle.",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Hope the fire stays calm despite the gale."
+        "Fire is louder, but I like the heat"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "Update inventory list with the thin slab.",
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
       "thoughts": [
-        "Another stone added to the catalog."
+        "A quick nap might reset my rest level"
       ]
     }
-  ],
-  "applied_until": "2026-12-16T21:30:33+00:00",
-  "live_thought": {
-    "text": "Thin slab still leans, I stare at the fire.",
-    "time": "2026-12-16T21:30:33+00:00"
-  }
+  ]
 }

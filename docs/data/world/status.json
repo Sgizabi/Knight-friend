@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-16T22:00:35+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-16T22:01:41+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I’ve been at the kindling holders all day. The stone wall still has that thin slab I noted. I’ll count the courtyard stones again and see if anything else needs"
+  "note": "",
+  "thought": ""
 }
