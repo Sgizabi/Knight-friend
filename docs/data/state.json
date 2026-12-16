@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-16T04:00:46+00:00",
+    "applied_until": "2026-12-16T04:30:33+00:00",
     "live_thought": {
-      "text": "Chisel bites stone, fog rattles the panes, fire holds steady.",
-      "time": "2026-12-16T04:00:46+00:00"
+      "text": "Fog presses the glass, seedlings shiver, but the hearth's glow steadies me.",
+      "time": "2026-12-16T04:30:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-16T04:00:47+00:00",
+    "since": "2026-12-16T04:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 55.1,
+    "warmth": 84.5,
+    "inspiration": 79.9,
+    "spirit": 80.6
+  },
+  "needs_prev": {
     "rest": 56.3,
     "warmth": 86.0,
     "inspiration": 78.4,
     "spirit": 81.4
   },
-  "needs_prev": {
-    "rest": 55.9,
-    "warmth": 84.2,
-    "inspiration": 78.4,
-    "spirit": 82.2
-  },
-  "needs_at": "2026-12-16T04:00:47+00:00",
+  "needs_at": "2026-12-16T04:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2165,7 +2165,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T04:00:46+00:00",
+    "updated": "2026-12-16T04:30:33+00:00",
     "seen_until": "2026-12-16T03:25:32+00:00"
   },
   "gifts": [
@@ -2182,12 +2182,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-14T22:03:13+00:00",
-        "end": "2026-12-15T02:02:18+00:00",
-        "kind": "wind",
-        "intensity": 0.91
-      },
       {
         "start": "2026-12-15T02:02:18+00:00",
         "end": "2026-12-15T04:29:23+00:00",
@@ -2429,5 +2423,5 @@
       }
     }
   },
-  "exported": "2026-12-16T04:00:47+00:00"
+  "exported": "2026-12-16T04:30:33+00:00"
 }
