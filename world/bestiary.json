@@ -146,6 +146,17 @@
       "first": "2026-12-15T18:12:00+00:00",
       "count": 1,
       "last": "2026-12-15T18:12:00+00:00"
+    },
+    "neighbours": {
+      "regard": 1,
+      "tells": [
+        "they glance at each other before any of them answers you"
+      ],
+      "worked": [
+        "I step toward the still figure, keeping my hand near my dagger just in case."
+      ],
+      "name": "Mabel the sheet ghost",
+      "note": "Mabel stood at the wall, offered a polite greeting, and left a conker on a string. She seemed content just to keep the porch company."
     }
   },
   "people": {

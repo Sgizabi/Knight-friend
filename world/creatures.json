@@ -898,9 +898,32 @@
         "ambient": null,
         "beats": [],
         "sack": true,
-        "asks_in": false
+        "asks_in": false,
+        "left": "a conker on a string",
+        "gift": "a conker on a string"
       },
-      "nature": "gentle"
+      "nature": "gentle",
+      "queued": true,
+      "queued_at": "2026-12-16T15:30:30+00:00",
+      "chose": {
+        "choice": "approach",
+        "at": "2026-12-16T15:33:09+00:00"
+      },
+      "where": "keep",
+      "caption": "You go closer, and they come right up to meet you. Mabel and the others shuffle closer against the gale until their hems brush the stone. They exchange a quick, sidelong look, then a small hand rests a conker on a string on the wall before ",
+      "caption_at": "2026-12-16T15:33:12+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-16T15:33:14+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "to be polite in the morning wind",
+        "approach": "friendly",
+        "doing": "The sheet ghost stands at the west corner of the low south wall. It leans the sack over the stone and waits for the knight's eyes to open.",
+        "says": "Good morning. Do you have a sweet?"
+      }
     },
     {
       "id": "bellcrab-202612171906",

@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-15T23:22:29+00:00",
   "recent_thoughts": [
-    "The iron glows, the puzzle waits, fog presses the windows.",
     "Fog presses, fire steadies my mind.",
     "Fog presses, fire steadies my mind.",
     "Chisel bites stone, fog rattles the panes, fire holds steady.",
@@ -79,7 +78,8 @@
     "Nice to help a hurried messenger.",
     "Stone feels cold, fire keeps the mind warm.",
     "The wind rattles the shed, but the wood smells good.",
-    "The glass glints, wind rattles, ideas stir like sparks."
+    "The glass glints, wind rattles, ideas stir like sparks.",
+    "A sheet ghost just wanted to leave a conker."
   ],
   "last_glance": "2026-12-16T14:57:05+00:00",
   "visits_seen_until": "2026-12-16T13:55:40+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261216",
-  "beings_since": [],
-  "last_encounter": "2026-12-16T13:31:56+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-16T15:30:30+00:00",
+      "kind": "neighbours",
+      "text": "Someone in a costume stands at the low end of your south wall, about your height: a sheet ghost: an old white sheet with two black eye holes. They stand a little wrong, and the costumes hang on them as if on something folded up much longer. They give their name as Mabel. They say they live just down the mountain, in Gloaming. They hold a sack up over the wall: they want a treat from YOU. You chose to watch: I stay where I am and keep an eye on the figures What happened: You watch. They go on with whatever they came for. The figure in the sheet stands perfectly still at the base of the wall, one hand resting flat on the stone, letting the gale whip the fabric around its legs. It says: \"Good morning. The wind is a nuisance, is it not.\" What it seems to want: to stand at his wall and be polite. You chose to speak: I step forward and say, \"Morning. The wind’s a pest, too. Need a hand?\" What "
+    }
+  ],
+  "last_encounter": "2026-12-16T15:33:14+00:00",
   "games": {
     "tictactoe": {
       "played": 6,

@@ -81,24 +81,24 @@
     ],
     "applied_until": "2026-12-16T15:30:30+00:00",
     "live_thought": {
-      "text": "The glass glints, wind rattles, ideas stir like sparks.",
-      "time": "2026-12-16T14:57:05+00:00"
+      "text": "A sheet ghost just wanted to leave a conker.",
+      "time": "2026-12-16T15:33:14+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-16T15:33:09+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step toward the still figure, keeping my hand near my dagger just in case.",
-    "thought": "Curiosity beats caution this windy morning"
+    "awake": false,
+    "since": "2026-12-16T15:33:14+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 90.7,
     "warmth": 64.1,
-    "inspiration": 84.3,
-    "spirit": 80.5
+    "inspiration": 89.0,
+    "spirit": 82.9
   },
   "needs_prev": {
     "rest": 91.5,
@@ -106,7 +106,7 @@
     "inspiration": 82.5,
     "spirit": 81.4
   },
-  "needs_at": "2026-12-16T15:33:09+00:00",
+  "needs_at": "2026-12-16T15:33:14+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2104,7 +2104,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T14:57:05+00:00",
+    "updated": "2026-12-16T15:33:14+00:00",
     "seen_until": "2026-12-16T13:55:40+00:00"
   },
   "gifts": [
@@ -2373,6 +2373,7 @@
         },
         "render": "neighbours",
         "nature": "gentle",
+        "met": true,
         "times": 0
       }
     ],
@@ -2421,5 +2422,5 @@
       }
     }
   },
-  "exported": "2026-12-16T15:33:12+00:00"
+  "exported": "2026-12-16T15:33:14+00:00"
 }

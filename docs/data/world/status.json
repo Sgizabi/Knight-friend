@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-16T15:33:09+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I step toward the still figure, keeping my hand near my dagger just in case.",
-  "thought": "Curiosity beats caution this windy morning"
+  "awake": false,
+  "since": "2026-12-16T15:33:14+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }
