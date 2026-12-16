@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.62,
-    "craft": 24.62
+    "repair": 24.635,
+    "craft": 24.635
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 1,
+  "entries_since_condense": 2,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 118,
-      "strength": 17.628,
+      "strength": 16.923,
       "last": "2026-12-15T23:31:39+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-15T23:00:46+00:00",
       "times": 1,
-      "strength": 0.85,
+      "strength": 0.816,
       "last": "2026-12-15T23:00:47+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 1,
-      "strength": 0.922,
+      "strength": 0.885,
       "last": "2026-12-16T01:30:37+00:00"
     }
   ],
@@ -82,21 +82,15 @@
     "Stone feels cold, fire keeps the mind warm."
   ],
   "last_glance": "2026-12-16T13:42:19+00:00",
-  "visits_seen_until": "2026-12-16T03:25:32+00:00",
+  "visits_seen_until": "2026-12-16T13:55:40+00:00",
   "visits_today": {
     "date": "20261215",
     "gift_each": {},
     "sit": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261215",
-  "beings_since": [
-    {
-      "time": "2026-12-16T13:30:31+00:00",
-      "kind": "traveller",
-      "text": "It interrupted your nap. Someone is coming along the old road, on foot. You see a traveller on foot who has stopped on the road outside your south wall, looking over it at the keep. This one is a messenger: a short cloak, a satchel across the chest, and the quick step of someone in a hurry. They give their name as Mab. You chose to speak: I step out of the doorway and answer. I ask where they need to go. What happened: Mab listens, and talks back readily. She presses her shoulder against the biting wind to hold her cap in place and leans forward over the stone wall, her eyes bright and eager to help. Mab says: \"I need the main road down to Alder's Ford, but the fog made me lose the path in the hills. Which way does it run from here?\" You chose to offer: I hand her a small kindling holder and point toward the hill trail that leads down to Alder's Ford. What happened: Mab is glad of what y"
-    }
-  ],
+  "questions_date": "20261216",
+  "beings_since": [],
   "last_encounter": "2026-12-16T13:31:56+00:00",
   "games": {
     "tictactoe": {

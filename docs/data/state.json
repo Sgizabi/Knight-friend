@@ -30,42 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 225,
-    "last_wake": "2026-12-16T11:31:12+00:00",
+    "wakeups": 226,
+    "last_wake": "2026-12-16T14:01:49+00:00",
     "nights_slept_through": 107
   },
   "plan": {
-    "start": "2026-12-16T11:31:12+00:00",
-    "mood": "content",
-    "applied_until": "2026-12-16T14:00:40+00:00",
+    "start": "2026-12-16T14:01:48+00:00",
+    "mood": "amused",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Need to sharpen the bellows before the wind picks up"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Logs look dry enough for a quick fire"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Seedlings seem thirsty after the gale"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Will add today’s inventory to the list"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Stone feels cold, fire keeps the mind warm.",
-      "time": "2026-12-16T13:42:19+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-16T14:00:42+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-16T14:01:49+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "add a small compartment to the existing holder to keep herbs dry for later use",
-    "thought": "The wind is loud but the fire feels steady. I think the kindling holders could use a tiny side pocket for dry herbs."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
-    "warmth": 61.4,
-    "inspiration": 93.9,
-    "spirit": 78.6
+    "rest": 94.0,
+    "warmth": 65.5,
+    "inspiration": 81.9,
+    "spirit": 82.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +101,7 @@
     "inspiration": 93.9,
     "spirit": 79.1
   },
-  "needs_at": "2026-12-16T14:00:42+00:00",
+  "needs_at": "2026-12-16T14:01:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -171,147 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Bundle",
-        "about": "A compact stack of wood scraps for the fire",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.12,
-              0.05,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.1,
-              0.04,
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.09,
-              0.03,
-              0.06
-            ],
-            "pos": [
-              0.0,
-              0.105,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.04
-            ],
-            "pos": [
-              0.04,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.03
-            ],
-            "pos": [
-              -0.04,
-              0.02,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.13,
-              0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.13,
-              -0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          }
-        ],
-        "made": "2026-12-13T02:30:39+00:00"
-      },
       {
         "name": "Kindling Bundle",
         "about": "A compact pile of wood scraps for quick fire starts.",
@@ -2025,6 +1912,90 @@
           }
         ],
         "made": "2026-12-16T03:30:37+00:00"
+      },
+      {
+        "name": "KindlingHolder",
+        "about": "A small holder for fire sticks with a side pocket for herbs",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.25,
+              0.05,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.25,
+              0.1,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.075,
+              0.075
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.15
+            ],
+            "pos": [
+              -0.085,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#556B2F"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.12
+            ],
+            "pos": [
+              0.09,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B4513"
+          }
+        ],
+        "made": "2026-12-16T14:00:45+00:00"
       }
     ],
     "buildings": [
@@ -2128,8 +2099,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T13:42:19+00:00",
-    "seen_until": "2026-12-16T03:25:32+00:00"
+    "updated": "2026-12-16T14:01:49+00:00",
+    "seen_until": "2026-12-16T13:55:40+00:00"
   },
   "gifts": [
     "oak"
@@ -2467,5 +2438,5 @@
       }
     }
   },
-  "exported": "2026-12-16T14:00:42+00:00"
+  "exported": "2026-12-16T14:01:50+00:00"
 }

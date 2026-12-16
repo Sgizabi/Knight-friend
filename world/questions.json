@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261214",
-      "items": [
-        {
-          "id": "t20261214-0",
-          "text": "Did the glass bird ever approve the new tray?"
-        },
-        {
-          "id": "t20261214-1",
-          "text": "Why do you keep fixing that east wall?"
-        },
-        {
-          "id": "t20261214-2",
-          "text": "Did the fox stare at the fire for a reason?"
-        },
-        {
-          "id": "t20261214-3",
-          "text": "Do the kindling trays ever get jealous of each other?"
-        },
-        {
-          "id": "t20261214-4",
-          "text": "Is the bathhouse warm enough for a night’s soak?"
-        },
-        {
-          "id": "t20261214-5",
-          "text": "What’s the story behind that glowing skin you traded?"
-        }
-      ]
-    },
-    {
       "date": "20261215",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261215-5",
           "text": "Do you ever miss the sound of a real fireplace crackle?"
+        }
+      ]
+    },
+    {
+      "date": "20261216",
+      "items": [
+        {
+          "id": "t20261216-0",
+          "text": "Did the sparrow like the new kindling holder?"
+        },
+        {
+          "id": "t20261216-1",
+          "text": "Is the fog finally hiding the deer?"
+        },
+        {
+          "id": "t20261216-2",
+          "text": "Why does the fire crackle louder when you puzzle?"
+        },
+        {
+          "id": "t20261216-3",
+          "text": "Did the moth ever get close to the flame?"
+        },
+        {
+          "id": "t20261216-4",
+          "text": "Are the glass shards still steady on the bench?"
+        },
+        {
+          "id": "t20261216-5",
+          "text": "Did the cat enjoy watching the fog from the wall?"
         }
       ]
     }
