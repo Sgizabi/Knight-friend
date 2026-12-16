@@ -1,7 +1,7 @@
 {
   "start": "2026-12-16T11:31:12+00:00",
   "mood": "content",
-  "applied_until": "2026-12-16T12:00:44+00:00",
+  "applied_until": "2026-12-16T12:30:39+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Stone feels cold, fire keeps me warm.",
-    "time": "2026-12-16T12:00:44+00:00"
+    "text": "Fog presses, fire steadies my mind.",
+    "time": "2026-12-16T12:30:39+00:00"
   }
 }
