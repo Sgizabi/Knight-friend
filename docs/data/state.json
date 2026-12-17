@@ -79,7 +79,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T19:30:29+00:00",
+    "applied_until": "2026-12-17T20:00:40+00:00",
     "live_thought": {
       "text": "Watching pink monsters is oddly soothing.",
       "time": "2026-12-17T19:33:16+00:00"
@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T20:00:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-17T20:00:42+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "record moss growth and stone conditions",
+    "thought": "The rain drums steady. The moss is spreading on the slabs. I want to see if it makes the stones slippery before I step out again."
   },
   "needs": {
-    "rest": 82.4,
-    "warmth": 71.2,
+    "rest": 82.9,
+    "warmth": 72.1,
     "inspiration": 95.5,
-    "spirit": 65.8
+    "spirit": 65.5
   },
   "needs_prev": {
     "rest": 82.4,
@@ -106,7 +106,7 @@
     "inspiration": 95.5,
     "spirit": 65.8
   },
-  "needs_at": "2026-12-17T20:00:39+00:00",
+  "needs_at": "2026-12-17T20:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2610,5 +2610,5 @@
       }
     }
   },
-  "exported": "2026-12-17T20:00:39+00:00"
+  "exported": "2026-12-17T20:00:42+00:00"
 }
