@@ -78,11 +78,16 @@
           "Hope the wood stays dry enough"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-17T13:30:35+00:00",
+    "live_thought": {
+      "text": "Rain taps the stone, I sharpen the chisel.",
+      "time": "2026-12-17T13:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T13:01:57+00:00",
+    "since": "2026-12-17T13:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 96.6,
+    "warmth": 63.1,
+    "inspiration": 72.8,
+    "spirit": 70.8
+  },
+  "needs_prev": {
     "rest": 97.0,
     "warmth": 57.9,
     "inspiration": 72.8,
     "spirit": 71.3
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 59.4,
-    "inspiration": 59.0,
-    "spirit": 71.8
-  },
-  "needs_at": "2026-12-17T13:01:57+00:00",
+  "needs_at": "2026-12-17T13:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2251,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T13:01:57+00:00",
+    "updated": "2026-12-17T13:30:35+00:00",
     "seen_until": "2026-12-17T12:55:50+00:00"
   },
   "gifts": [
@@ -2520,5 +2525,5 @@
       }
     }
   },
-  "exported": "2026-12-17T13:01:57+00:00"
+  "exported": "2026-12-17T13:30:36+00:00"
 }
