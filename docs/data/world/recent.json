@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-09T19:32:38+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I forged a tiny L‑brace from brass scraps and bolted it to the lamp base. The piece fits the glass shard holder snugly. The fire crackled as I placed the stand on the workbench. A crow perched on the east wall and stared. I tucked the spare lute string into my coat pocket for later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-09T21:31:39+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -504,6 +496,15 @@
     "mood": "sleepy",
     "emote": "zzz",
     "text": "I finished the last stone of the glass shard holder and gave it a quick tap. It held firm, no wobble. The rain kept drumming the roof, but the wind was softer than earlier. A small mouse scurried across the hearth stones, stopping briefly before vanishing. I slipped a few extra shards into the new pocket, checking the fit. The fire flickered low, barely enough to keep the chill at bay. I noticed the glow from the cast‑off skin still faint on the workbench, like a tired night lamp. I muttered about the mouse stealing my focus, then set the lid back in place.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-17T13:01:55+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I went back to the courtyard wall and ran my thumb over each stone. All felt solid this time. The rain kept a steady tap, so I let it drown out the creak of the old stair. A crow perched on the woodshed roof, stared, then hopped away.",
     "creations": []
   }
 ]

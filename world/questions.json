@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261215",
-      "items": [
-        {
-          "id": "t20261215-0",
-          "text": "Did the sparrow like the new kindling holder?"
-        },
-        {
-          "id": "t20261215-1",
-          "text": "How's the wind treating your roof these days?"
-        },
-        {
-          "id": "t20261215-2",
-          "text": "Did that glass shard jar ever clatter on its own?"
-        },
-        {
-          "id": "t20261215-3",
-          "text": "What’s the weirdest thing you’ve found in the stair’s mortar?"
-        },
-        {
-          "id": "t20261215-4",
-          "text": "Is the bathhouse finally warm enough for a soak?"
-        },
-        {
-          "id": "t20261215-5",
-          "text": "Do you ever miss the sound of a real fireplace crackle?"
-        }
-      ]
-    },
-    {
       "date": "20261216",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261216-5",
           "text": "Did the cat enjoy watching the fog from the wall?"
+        }
+      ]
+    },
+    {
+      "date": "20261217",
+      "items": [
+        {
+          "id": "t20261217-0",
+          "text": "That thin slab on the east wall—still worrying you?"
+        },
+        {
+          "id": "t20261217-1",
+          "text": "Did the sparrow judge your brace or just stare?"
+        },
+        {
+          "id": "t20261217-2",
+          "text": "Why do you keep that moth near the fire?"
+        },
+        {
+          "id": "t20261217-3",
+          "text": "Is the rain roof‑drum soothing or just noisy?"
+        },
+        {
+          "id": "t20261217-4",
+          "text": "How's the Bathhouse Builder working for you?"
+        },
+        {
+          "id": "t20261217-5",
+          "text": "Do you ever miss the sound of the wind on the roof?"
         }
       ]
     }
