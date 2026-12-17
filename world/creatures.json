@@ -965,7 +965,8 @@
         "doing": "The bell-crab drags itself up the muddy path, its heavy legs sinking into the wet earth. It stops before the keep door, one large claw tapping the stone frame to test its warmth.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "axolotl-202612171942",

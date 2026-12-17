@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-17T17:01:41+00:00",
+  "start": "2026-12-17T20:01:45+00:00",
   "mood": "curious",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The fire's crack is oddly comforting today."
-      ]
-    },
-    {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to tighten the forge bolts before the wind picks up."
+        "The bell‑crab left the courtyard oddly quiet."
       ]
     },
     {
       "place": "glasshouse",
       "action": "gaze",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Those seedlings look like they're waiting for the rain to stop."
+        "Those seedlings look like they might finally sprout."
       ]
     },
     {
-      "place": "bedroll",
+      "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "zzz",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "A short nap might keep my rest from dropping."
+        "Rain beats the roof; at least the fire stays steady."
       ]
     }
-  ],
-  "applied_until": "2026-12-17T19:30:29+00:00",
-  "live_thought": {
-    "text": "Watching pink monsters is oddly soothing.",
-    "time": "2026-12-17T19:33:16+00:00"
-  }
+  ]
 }

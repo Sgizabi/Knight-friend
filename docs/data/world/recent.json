@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-10T01:31:35+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I slipped the new brass shade onto the lamp and set it on the cold stone floor. It sits crooked, but the light spreads a thin glow. A crow hopped by the doorway and stared at the odd shape. The wind howls through the gaps, shaking a few loose tiles.",
-    "creations": []
-  },
-  {
     "time": "2026-12-10T02:40:55+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -506,6 +498,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I checked the courtyard stones again. The moss has spread a bit more, and a tiny snail crawled over a slab. The rain drummed louder, but the fire stayed steady.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-17T20:01:45+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I watched the bell‑crab slip into the mud at the terrace wall, its bronze shell clanging on wet flagstones. A mouse darted into the woodshed, sniffed the dry logs, then vanished. The wind rattles the roof louder than before. I slipped a fresh shard into the kindling holder pocket. The fire kept its heat, but the stone under my boots stays cold.",
     "creations": []
   }
 ]

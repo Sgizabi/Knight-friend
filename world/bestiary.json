@@ -1,5 +1,5 @@
 {
-  "points": 78,
+  "points": 82,
   "step": 2,
   "kinds": {
     "fog": {
@@ -167,7 +167,10 @@
         "I stay near the fire, keeping an eye on the crab as it shuffles toward the wall."
       ],
       "name": "bell‑crab",
-      "note": "It was a crab the size of a cart with a bronze watchtower bell as a shell. It crawled to the wall and dropped into the rain."
+      "note": "It was a crab the size of a cart with a bronze watchtower bell as a shell. It crawled to the wall and dropped into the rain.",
+      "first": "2026-12-17T19:06:00+00:00",
+      "count": 1,
+      "last": "2026-12-17T19:06:00+00:00"
     },
     "axolotl": {
       "regard": 0,
