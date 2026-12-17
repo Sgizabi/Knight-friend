@@ -1,7 +1,7 @@
 {
   "start": "2026-12-17T11:00:36+00:00",
   "mood": "sleepy",
-  "applied_until": "2026-12-17T12:00:39+00:00",
+  "applied_until": "2026-12-17T12:30:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Rain taps the stone, fire holds the cold at bay.",
-    "time": "2026-12-17T12:00:39+00:00"
+    "text": "Rain drums, stone cool, I stay still.",
+    "time": "2026-12-17T12:30:33+00:00"
   }
 }
