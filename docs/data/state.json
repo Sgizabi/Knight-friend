@@ -2539,8 +2539,8 @@
           "age": ""
         },
         "with": "bellcrab-202612171906",
-        "caption": "You go closer. It keeps its distance. The giant pink axolotl wades forward a few slow steps, its wide smile fixed on the glow of the fire, while the bell-crab remains still nearby. What it seems to want: it is curious about the fire.",
-        "caption_at": "2026-12-17T19:31:53+00:00",
+        "caption": "You watch, and it lets you. The giant axolotl turns its wide, smiling face toward the stone tower, gills ruffling in the gusting wind, and begins to wade slowly back into the deep water of the flooded meadow without another glance.",
+        "caption_at": "2026-12-17T19:33:13+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-17T19:33:10+00:00"
@@ -2598,5 +2598,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:33:10+00:00"
+  "exported": "2026-12-17T19:33:13+00:00"
 }
