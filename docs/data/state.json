@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-17T11:00:36+00:00",
     "mood": "sleepy",
-    "applied_until": "2026-12-17T12:30:33+00:00",
+    "applied_until": "2026-12-17T13:00:50+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T13:00:49+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-17T13:00:51+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The rain drums on the roof, the fire keeps steady. I could use the time to check the stones again."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 59.4,
-    "inspiration": 59.0,
-    "spirit": 71.8
+    "warmth": 57.9,
+    "inspiration": 61.2,
+    "spirit": 71.3
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 59.0,
     "spirit": 71.8
   },
-  "needs_at": "2026-12-17T13:00:49+00:00",
+  "needs_at": "2026-12-17T13:00:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2492,5 +2492,5 @@
       }
     }
   },
-  "exported": "2026-12-17T13:00:49+00:00"
+  "exported": "2026-12-17T13:00:51+00:00"
 }
