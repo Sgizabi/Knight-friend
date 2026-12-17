@@ -30,85 +30,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 231,
-    "last_wake": "2026-12-17T00:01:41+00:00",
+    "wakeups": 232,
+    "last_wake": "2026-12-17T02:01:42+00:00",
     "nights_slept_through": 107
   },
   "plan": {
-    "start": "2026-12-17T00:01:41+00:00",
+    "start": "2026-12-17T02:01:41+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The heat feels steady tonight."
+          "The fire is stubbornly quiet tonight"
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
+        "place": "workbench",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Should I catalog the new kindling holder?"
+          "Should I reinforce that thin slab soon?"
         ]
       },
       {
-        "place": "woodshed",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Logs are dry enough, but I could stack them tighter."
-        ]
-      },
-      {
-        "place": "courtyard",
+        "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
-        "emote": "heart",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "The wind plays with the crows’ feathers."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "A short rest before the night deepens."
+          "Seedlings look greener after the rain"
         ]
       }
-    ],
-    "applied_until": "2026-12-17T02:00:35+00:00",
-    "live_thought": {
-      "text": "The fire's glow keeps the cold at bay.",
-      "time": "2026-12-17T01:30:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-17T02:00:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-17T02:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The wind is steady and the fire is calm. I can finish the stone puzzle before the roof rattles more."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 69.1,
+    "rest": 65.1,
     "warmth": 76.5,
-    "inspiration": 75.7,
-    "spirit": 76.9
+    "inspiration": 65.7,
+    "spirit": 79.2
   },
   "needs_prev": {
     "rest": 65.2,
@@ -116,7 +91,7 @@
     "inspiration": 75.2,
     "spirit": 77.6
   },
-  "needs_at": "2026-12-17T02:00:37+00:00",
+  "needs_at": "2026-12-17T02:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2266,8 +2241,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T01:30:41+00:00",
-    "seen_until": "2026-12-16T23:55:35+00:00"
+    "updated": "2026-12-17T02:01:42+00:00",
+    "seen_until": "2026-12-17T01:55:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2538,5 +2513,5 @@
       }
     }
   },
-  "exported": "2026-12-17T02:00:37+00:00"
+  "exported": "2026-12-17T02:01:42+00:00"
 }

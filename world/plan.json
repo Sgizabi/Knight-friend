@@ -1,61 +1,36 @@
 {
-  "start": "2026-12-17T00:01:41+00:00",
+  "start": "2026-12-17T02:01:41+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The heat feels steady tonight."
+        "The fire is stubbornly quiet tonight"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Should I catalog the new kindling holder?"
+        "Should I reinforce that thin slab soon?"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Logs are dry enough, but I could stack them tighter."
-      ]
-    },
-    {
-      "place": "courtyard",
+      "place": "glasshouse",
       "action": "gaze",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "The wind plays with the crows’ feathers."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "A short rest before the night deepens."
+        "Seedlings look greener after the rain"
       ]
     }
-  ],
-  "applied_until": "2026-12-17T01:30:41+00:00",
-  "live_thought": {
-    "text": "The fire's glow keeps the cold at bay.",
-    "time": "2026-12-17T01:30:41+00:00"
-  }
+  ]
 }
