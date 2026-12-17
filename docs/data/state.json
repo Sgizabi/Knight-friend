@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T19:30:32+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and watch them through the cracked stone.",
-    "thought": "A pink axolotl and a crab? That's a new entry."
+    "since": "2026-12-17T19:31:51+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I get up, step through the cracked stone and walk toward the axolotl.",
+    "thought": "That smile looks like it wants a chat."
   },
   "needs": {
     "rest": 82.4,
     "warmth": 71.2,
-    "inspiration": 89.7,
-    "spirit": 58.0
+    "inspiration": 92.2,
+    "spirit": 62.0
   },
   "needs_prev": {
     "rest": 81.9,
@@ -106,7 +106,7 @@
     "inspiration": 89.7,
     "spirit": 58.1
   },
-  "needs_at": "2026-12-17T19:30:32+00:00",
+  "needs_at": "2026-12-17T19:31:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2542,8 +2542,8 @@
         "caption": "You watch, and it lets you. The giant axolotl wades closer to the keep, its broad smile widening as the heat from the fire reaches its cool skin, causing its feathery gills to flush a deeper pink. You notice something about it: its gills fl",
         "caption_at": "2026-12-17T19:30:34+00:00",
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-17T19:30:32+00:00"
+          "choice": "approach",
+          "at": "2026-12-17T19:31:51+00:00"
         },
         "where": "keep",
         "render": "axolotl",
@@ -2598,5 +2598,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:30:34+00:00"
+  "exported": "2026-12-17T19:31:51+00:00"
 }
