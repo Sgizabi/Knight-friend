@@ -88,11 +88,16 @@
           "A short rest before the night deepens."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-17T00:30:27+00:00",
+    "live_thought": {
+      "text": "The fire's crackle matches the crows' chatter outside.",
+      "time": "2026-12-17T00:30:27+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T00:01:41+00:00",
+    "since": "2026-12-17T00:30:27+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 64.3,
+    "warmth": 82.3,
+    "inspiration": 73.9,
+    "spirit": 79.0
+  },
+  "needs_prev": {
     "rest": 63.8,
     "warmth": 80.0,
     "inspiration": 73.9,
     "spirit": 79.7
   },
-  "needs_prev": {
-    "rest": 66.8,
-    "warmth": 79.3,
-    "inspiration": 83.9,
-    "spirit": 76.9
-  },
-  "needs_at": "2026-12-17T00:01:42+00:00",
+  "needs_at": "2026-12-17T00:30:27+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2261,7 +2266,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T00:01:41+00:00",
+    "updated": "2026-12-17T00:30:27+00:00",
     "seen_until": "2026-12-16T23:55:35+00:00"
   },
   "gifts": [
@@ -2541,5 +2546,5 @@
       }
     }
   },
-  "exported": "2026-12-17T00:01:42+00:00"
+  "exported": "2026-12-17T00:30:27+00:00"
 }
