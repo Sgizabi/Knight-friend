@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T03:30:40+00:00",
+    "applied_until": "2026-12-17T04:00:34+00:00",
     "live_thought": {
-      "text": "Rain drums the roof, fire flickers, stone warm.",
-      "time": "2026-12-17T03:30:40+00:00"
+      "text": "The fire crackles, stone cools my bones.",
+      "time": "2026-12-17T04:00:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T03:30:41+00:00",
+    "since": "2026-12-17T04:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 56.7,
+    "warmth": 80.2,
+    "inspiration": 27.1,
+    "spirit": 83.4
+  },
+  "needs_prev": {
     "rest": 52.4,
     "warmth": 80.3,
     "inspiration": 26.4,
     "spirit": 84.3
   },
-  "needs_prev": {
-    "rest": 49.4,
-    "warmth": 79.3,
-    "inspiration": 25.7,
-    "spirit": 85.9
-  },
-  "needs_at": "2026-12-17T03:30:41+00:00",
+  "needs_at": "2026-12-17T04:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -154,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2246,7 +2246,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T03:30:40+00:00",
+    "updated": "2026-12-17T04:00:34+00:00",
     "seen_until": "2026-12-17T02:25:32+00:00"
   },
   "gifts": [
@@ -2404,14 +2404,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-17T03:00:00+00:00",
-      "end": "2026-12-17T04:00:00+00:00",
-      "kinds": [
-        "owl",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-17T04:00:00+00:00",
       "end": "2026-12-17T05:00:00+00:00",
       "kinds": [
@@ -2463,6 +2455,15 @@
         "crows",
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-17T11:00:00+00:00",
+      "end": "2026-12-17T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2512,5 +2513,5 @@
       }
     }
   },
-  "exported": "2026-12-17T03:30:41+00:00"
+  "exported": "2026-12-17T04:00:34+00:00"
 }
