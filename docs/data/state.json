@@ -78,11 +78,16 @@
           "A short nap might keep my rest from dropping."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-17T17:30:30+00:00",
+    "live_thought": {
+      "text": "Rain drums, stone cool, I file the new chisel.",
+      "time": "2026-12-17T17:30:30+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T17:01:41+00:00",
+    "since": "2026-12-17T17:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 86.3,
+    "warmth": 72.1,
+    "inspiration": 87.8,
+    "spirit": 67.3
+  },
+  "needs_prev": {
     "rest": 86.6,
     "warmth": 68.0,
     "inspiration": 87.8,
     "spirit": 67.7
   },
-  "needs_prev": {
-    "rest": 89.3,
-    "warmth": 67.0,
-    "inspiration": 82.5,
-    "spirit": 68.1
-  },
-  "needs_at": "2026-12-17T17:01:42+00:00",
+  "needs_at": "2026-12-17T17:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2251,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T17:01:41+00:00",
+    "updated": "2026-12-17T17:30:30+00:00",
     "seen_until": "2026-12-17T16:55:37+00:00"
   },
   "gifts": [
@@ -2498,7 +2503,44 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "bellcrab-202612171906",
+        "kind": "bellcrab",
+        "start": "2026-12-17T19:06:00+00:00",
+        "end": "2026-12-17T19:49:00+00:00",
+        "variant": {
+          "size": 1.06,
+          "hue": 0.054,
+          "mark": "",
+          "age": ""
+        },
+        "with": "axolotl-202612171942",
+        "render": "bellcrab",
+        "nature": "neutral",
+        "times": 0,
+        "stance": "follow",
+        "stance_says": "It follows the other, keeping close."
+      },
+      {
+        "id": "axolotl-202612171942",
+        "kind": "axolotl",
+        "start": "2026-12-17T19:24:15+00:00",
+        "end": "2026-12-17T20:32:15+00:00",
+        "variant": {
+          "size": 1.12,
+          "hue": -0.05,
+          "mark": "scarred",
+          "age": ""
+        },
+        "with": "bellcrab-202612171906",
+        "render": "axolotl",
+        "nature": "gentle",
+        "times": 0,
+        "stance": "ignore",
+        "stance_says": "Neither pays the other any mind."
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2544,5 +2586,5 @@
       }
     }
   },
-  "exported": "2026-12-17T17:01:42+00:00"
+  "exported": "2026-12-17T17:30:30+00:00"
 }
