@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-17T13:01:55+00:00",
-  "mood": "content",
+  "start": "2026-12-17T15:01:43+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
       "emote": "dots",
-      "note": "let the fire warm my hands while I think",
+      "note": "",
       "thoughts": [
-        "Rain makes the stone feel colder than it is"
+        "The fire seems to need a break from my jokes."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "sharpen the chisel and hammer",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "These tools need a good edge for tomorrow"
+        "Need to tighten the hinge on the Kindling Holder."
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Those seedlings look thirsty despite the rain."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "exclaim",
-      "note": "update the inventory list",
+      "emote": "music",
+      "note": "",
       "thoughts": [
-        "Did I note that bright pebble already?"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "check the bellows and fuel stash",
-      "thoughts": [
-        "Hope the wood stays dry enough"
+        "Catalog the mossy slab for the inventory list."
       ]
     }
-  ],
-  "applied_until": "2026-12-17T14:30:30+00:00",
-  "live_thought": {
-    "text": "Rain taps the stone, fire steadies me.",
-    "time": "2026-12-17T14:30:30+00:00"
-  }
+  ]
 }
