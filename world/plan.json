@@ -1,35 +1,35 @@
 {
-  "start": "2026-12-17T02:01:41+00:00",
-  "mood": "content",
+  "start": "2026-12-17T02:40:43+00:00",
+  "mood": "sleepy",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "The fire is stubbornly quiet tonight"
+        "The fire's heat is just enough for now"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Should I reinforce that thin slab soon?"
+        "Need to tighten the latch on the shard holder"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "bedroll",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Seedlings look greener after the rain"
+        "Rain will be a good lullaby tonight"
       ]
     }
   ]

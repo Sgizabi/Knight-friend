@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-17T02:39:39+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-17T02:40:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "finish the interlocking stone shape and test its stability for holding glass shards",
-  "thought": "The rain taps steady, the fire hums, I can feel the last stone slot into place."
+  "note": "",
+  "thought": ""
 }
