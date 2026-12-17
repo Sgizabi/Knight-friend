@@ -87,17 +87,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T19:31:51+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I get up, step through the cracked stone and walk toward the axolotl.",
-    "thought": "That smile looks like it wants a chat."
+    "since": "2026-12-17T19:33:10+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am and keep my eyes on the axolotl and the crab.",
+    "thought": "It’s a strange sight, but the fire’s heat seems to calm it."
   },
   "needs": {
     "rest": 82.4,
     "warmth": 71.2,
-    "inspiration": 92.2,
+    "inspiration": 93.1,
     "spirit": 62.0
   },
   "needs_prev": {
@@ -106,7 +106,7 @@
     "inspiration": 89.7,
     "spirit": 58.1
   },
-  "needs_at": "2026-12-17T19:31:51+00:00",
+  "needs_at": "2026-12-17T19:33:10+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2542,8 +2542,8 @@
         "caption": "You go closer. It keeps its distance. The giant pink axolotl wades forward a few slow steps, its wide smile fixed on the glow of the fire, while the bell-crab remains still nearby. What it seems to want: it is curious about the fire.",
         "caption_at": "2026-12-17T19:31:53+00:00",
         "chose": {
-          "choice": "approach",
-          "at": "2026-12-17T19:31:51+00:00"
+          "choice": "watch",
+          "at": "2026-12-17T19:33:10+00:00"
         },
         "where": "keep",
         "render": "axolotl",
@@ -2598,5 +2598,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:31:53+00:00"
+  "exported": "2026-12-17T19:33:10+00:00"
 }
