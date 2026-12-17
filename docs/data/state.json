@@ -81,24 +81,24 @@
     ],
     "applied_until": "2026-12-17T19:30:29+00:00",
     "live_thought": {
-      "text": "That thing is a moving metal shell, not very friendly.",
-      "time": "2026-12-17T19:01:59+00:00"
+      "text": "Watching pink monsters is oddly soothing.",
+      "time": "2026-12-17T19:33:16+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-17T19:33:10+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and keep my eyes on the axolotl and the crab.",
-    "thought": "It’s a strange sight, but the fire’s heat seems to calm it."
+    "awake": false,
+    "since": "2026-12-17T19:33:17+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 82.4,
     "warmth": 71.2,
-    "inspiration": 93.1,
-    "spirit": 62.0
+    "inspiration": 95.5,
+    "spirit": 65.8
   },
   "needs_prev": {
     "rest": 81.9,
@@ -106,7 +106,7 @@
     "inspiration": 89.7,
     "spirit": 58.1
   },
-  "needs_at": "2026-12-17T19:33:10+00:00",
+  "needs_at": "2026-12-17T19:33:17+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T19:01:59+00:00",
+    "updated": "2026-12-17T19:33:16+00:00",
     "seen_until": "2026-12-17T16:55:37+00:00"
   },
   "gifts": [
@@ -2548,6 +2548,7 @@
         "where": "keep",
         "render": "axolotl",
         "nature": "gentle",
+        "met": true,
         "times": 0,
         "stance": "ignore",
         "stance_says": "Neither pays the other any mind."
@@ -2598,5 +2599,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:33:13+00:00"
+  "exported": "2026-12-17T19:33:17+00:00"
 }

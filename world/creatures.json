@@ -964,7 +964,8 @@
         "approach": "careful",
         "doing": "The bell-crab drags itself up the muddy path, its heavy legs sinking into the wet earth. It stops before the keep door, one large claw tapping the stone frame to test its warmth.",
         "says": ""
-      }
+      },
+      "reacted": true
     },
     {
       "id": "axolotl-202612171942",
@@ -984,7 +985,29 @@
       "with": "bellcrab-202612171906",
       "with_kind": "bellcrab",
       "stance": "ignore",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-17T19:30:29+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-17T19:33:10+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch, and it lets you. The giant axolotl turns its wide, smiling face toward the stone tower, gills ruffling in the gusting wind, and begins to wade slowly back into the deep water of the flooded meadow without another glance.",
+      "caption_at": "2026-12-17T19:33:13+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-17T19:33:16+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "curiosity about the fire's heat",
+        "approach": "curious",
+        "doing": "The pink axolotl wades toward the keep's southern window, its wide smile facing the glass. It presses one large, webbed hand against the stone, watching the flames dance inside.",
+        "says": ""
+      },
+      "reacted": true
     },
     {
       "id": "neighbours-202612172224",
@@ -1097,7 +1120,8 @@
     }
   },
   "relations": {
-    "bloom|golem": 0
+    "bloom|golem": 0,
+    "axolotl|bellcrab": 1
   },
   "people": {
     "pedlar-spicer": {

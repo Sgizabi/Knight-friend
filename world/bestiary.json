@@ -168,6 +168,18 @@
       ],
       "name": "bell‑crab",
       "note": "It was a crab the size of a cart with a bronze watchtower bell as a shell. It crawled to the wall and dropped into the rain."
+    },
+    "axolotl": {
+      "regard": 0,
+      "tells": [
+        "its gills flush pink when it is happy"
+      ],
+      "worked": [
+        "I stay where I am and watch them through the cracked stone.",
+        "I stay where I am and keep my eyes on the axolotl and the crab."
+      ],
+      "name": "Axolotl and Bell‑Crab",
+      "note": "The axolotl smiles at the fire and its gills turn pink when happy. The bell‑crab just crawls slowly, indifferent."
     }
   },
   "people": {
