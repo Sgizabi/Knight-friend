@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T14:00:47+00:00",
+    "applied_until": "2026-12-17T14:30:30+00:00",
     "live_thought": {
-      "text": "Rain taps the stone, I update the inventory list.",
-      "time": "2026-12-17T14:00:47+00:00"
+      "text": "Rain taps the stone, fire steadies me.",
+      "time": "2026-12-17T14:30:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T14:00:48+00:00",
+    "since": "2026-12-17T14:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.3,
+    "warmth": 64.2,
+    "inspiration": 72.8,
+    "spirit": 69.8
+  },
+  "needs_prev": {
     "rest": 95.0,
     "warmth": 60.7,
     "inspiration": 72.8,
     "spirit": 70.3
   },
-  "needs_prev": {
-    "rest": 96.6,
-    "warmth": 63.1,
-    "inspiration": 72.8,
-    "spirit": 70.8
-  },
-  "needs_at": "2026-12-17T14:00:48+00:00",
+  "needs_at": "2026-12-17T14:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T14:00:47+00:00",
+    "updated": "2026-12-17T14:30:30+00:00",
     "seen_until": "2026-12-17T12:55:50+00:00"
   },
   "gifts": [
@@ -2536,5 +2536,5 @@
       }
     }
   },
-  "exported": "2026-12-17T14:00:48+00:00"
+  "exported": "2026-12-17T14:30:31+00:00"
 }
