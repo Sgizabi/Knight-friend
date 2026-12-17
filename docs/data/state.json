@@ -79,7 +79,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-16T23:30:30+00:00",
+    "applied_until": "2026-12-17T00:00:35+00:00",
     "live_thought": {
       "text": "The fire flickers, stone warm, ideas hammering.",
       "time": "2026-12-16T23:30:30+00:00"
@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T00:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-17T00:00:38+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "I’m feeling restless after a lot of crafting. I’ll work on the stone‑fit puzzle I’ve been thinking about."
   },
   "needs": {
-    "rest": 66.8,
-    "warmth": 79.3,
+    "rest": 67.8,
+    "warmth": 80.0,
     "inspiration": 83.9,
-    "spirit": 76.9
+    "spirit": 77.4
   },
   "needs_prev": {
     "rest": 66.8,
@@ -106,7 +106,7 @@
     "inspiration": 83.9,
     "spirit": 76.9
   },
-  "needs_at": "2026-12-17T00:00:34+00:00",
+  "needs_at": "2026-12-17T00:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2536,5 +2536,5 @@
       }
     }
   },
-  "exported": "2026-12-17T00:00:34+00:00"
+  "exported": "2026-12-17T00:00:38+00:00"
 }
