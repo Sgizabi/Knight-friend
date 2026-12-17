@@ -2539,8 +2539,8 @@
           "age": ""
         },
         "with": "bellcrab-202612171906",
-        "caption": "You watch, and it lets you. The giant axolotl wades closer to the keep, its broad smile widening as the heat from the fire reaches its cool skin, causing its feathery gills to flush a deeper pink. You notice something about it: its gills fl",
-        "caption_at": "2026-12-17T19:30:34+00:00",
+        "caption": "You go closer. It keeps its distance. The giant pink axolotl wades forward a few slow steps, its wide smile fixed on the glow of the fire, while the bell-crab remains still nearby. What it seems to want: it is curious about the fire.",
+        "caption_at": "2026-12-17T19:31:53+00:00",
         "chose": {
           "choice": "approach",
           "at": "2026-12-17T19:31:51+00:00"
@@ -2598,5 +2598,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:31:51+00:00"
+  "exported": "2026-12-17T19:31:53+00:00"
 }
