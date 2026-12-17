@@ -2539,6 +2539,8 @@
           "age": ""
         },
         "with": "bellcrab-202612171906",
+        "caption": "You watch, and it lets you. The giant axolotl wades closer to the keep, its broad smile widening as the heat from the fire reaches its cool skin, causing its feathery gills to flush a deeper pink. You notice something about it: its gills fl",
+        "caption_at": "2026-12-17T19:30:34+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-17T19:30:32+00:00"
@@ -2596,5 +2598,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:30:32+00:00"
+  "exported": "2026-12-17T19:30:34+00:00"
 }
