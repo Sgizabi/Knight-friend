@@ -943,7 +943,28 @@
       "with": "axolotl-202612171942",
       "with_kind": "axolotl",
       "stance": "follow",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-17T19:00:34+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-17T19:01:55+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch. The Bell-Crab stops its slow crawl at the stone wall's edge, turns its broad bell backward, and drops deep into the muddy rain.",
+      "caption_at": "2026-12-17T19:01:57+00:00",
+      "met": {
+        "outcome": "bad",
+        "steps": 2,
+        "time": "2026-12-17T19:01:59+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The warm stones on the sun-dried terrace are calling to it.",
+        "approach": "careful",
+        "doing": "The bell-crab drags itself up the muddy path, its heavy legs sinking into the wet earth. It stops before the keep door, one large claw tapping the stone frame to test its warmth.",
+        "says": ""
+      }
     },
     {
       "id": "axolotl-202612171942",

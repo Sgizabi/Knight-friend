@@ -81,24 +81,24 @@
     ],
     "applied_until": "2026-12-17T19:00:34+00:00",
     "live_thought": {
-      "text": "Rain drums, stone cool, fire steadies my mind.",
-      "time": "2026-12-17T18:30:34+00:00"
+      "text": "That thing is a moving metal shell, not very friendly.",
+      "time": "2026-12-17T19:01:59+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-17T19:01:55+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay near the fire, keeping an eye on the crab as it shuffles toward the wall.",
-    "thought": "It’s just a wet crab, maybe it’ll warm up and go."
+    "awake": false,
+    "since": "2026-12-17T19:01:59+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 84.9,
+    "rest": 81.9,
     "warmth": 70.3,
     "inspiration": 89.7,
-    "spirit": 66.1
+    "spirit": 58.1
   },
   "needs_prev": {
     "rest": 84.4,
@@ -106,7 +106,7 @@
     "inspiration": 88.7,
     "spirit": 66.5
   },
-  "needs_at": "2026-12-17T19:01:55+00:00",
+  "needs_at": "2026-12-17T19:01:59+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T18:30:34+00:00",
+    "updated": "2026-12-17T19:01:59+00:00",
     "seen_until": "2026-12-17T16:55:37+00:00"
   },
   "gifts": [
@@ -2522,6 +2522,7 @@
         "where": "keep",
         "render": "bellcrab",
         "nature": "neutral",
+        "met": true,
         "times": 0,
         "stance": "follow",
         "stance_says": "It follows the other, keeping close."
@@ -2590,5 +2591,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:01:57+00:00"
+  "exported": "2026-12-17T19:01:59+00:00"
 }

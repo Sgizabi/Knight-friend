@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-17T02:30:30+00:00",
   "recent_thoughts": [
-    "Rain drums, fire steadies, stone keeps me warm",
     "Rain taps the stone, fire holds the cold at bay.",
     "Rain drums, stone cool, I stay still.",
     "Rain taps the stone, I sharpen the chisel.",
@@ -79,7 +78,8 @@
     "Rain drums, fire steadies, stone warm",
     "Rain drums, stone cool, I file the new chisel.",
     "Rain drums, stone cool, I watch the glasshouse grow green.",
-    "Rain drums, stone cool, fire steadies my mind."
+    "Rain drums, stone cool, fire steadies my mind.",
+    "That thing is a moving metal shell, not very friendly."
   ],
   "last_glance": "2026-12-17T18:30:34+00:00",
   "visits_seen_until": "2026-12-17T16:55:37+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261217",
-  "beings_since": [],
-  "last_encounter": "2026-12-16T15:33:14+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-17T19:00:34+00:00",
+      "kind": "bellcrab",
+      "text": "A bell tolling, very slowly, from the direction of the shore. A heavy scraping across the courtyard. Then you see it: a crab the size of a cart, wearing an old watchtower bell as its shell. You chose to watch: I keep my eyes on the courtyard. I stay near the fire, watching. What happened: You watch. It goes on with whatever it came for. The bell-crab slides slowly toward the terrace wall, its heavy legs scraping the wet flagstones as it shields its bronze shell from the drifting rain. What it seems to want: the warm stones. You chose to watch: I stay near the fire, keeping an eye on the crab as it shuffles toward the wall. What happened: You watch. The Bell-Crab stops its slow crawl at the stone wall's edge, turns its broad bell backward, and drops deep into the muddy rain."
+    }
+  ],
+  "last_encounter": "2026-12-17T19:01:59+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

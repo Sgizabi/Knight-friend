@@ -160,6 +160,14 @@
       "first": "2026-12-16T15:36:00+00:00",
       "count": 1,
       "last": "2026-12-16T15:36:00+00:00"
+    },
+    "bellcrab": {
+      "regard": 0,
+      "failed": [
+        "I stay near the fire, keeping an eye on the crab as it shuffles toward the wall."
+      ],
+      "name": "bell‑crab",
+      "note": "It was a crab the size of a cart with a bronze watchtower bell as a shell. It crawled to the wall and dropped into the rain."
     }
   },
   "people": {
