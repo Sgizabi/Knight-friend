@@ -35,68 +35,41 @@
     "nights_slept_through": 107
   },
   "plan": {
-    "start": "2026-12-17T02:40:43+00:00",
+    "start": "2026-12-17T05:00:38+00:00",
     "mood": "sleepy",
+    "applied_until": "2026-12-17T05:00:38+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "The fire's heat is just enough for now"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Need to tighten the latch on the shard holder"
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Rain will be a good lullaby tonight"
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-17T04:30:39+00:00",
-    "live_thought": {
-      "text": "Rain drums, fire steadies, stone keeps me warm",
-      "time": "2026-12-17T04:30:39+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T04:30:40+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-17T05:00:39+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 59.1,
+    "warmth": 81.4,
+    "inspiration": 27.1,
+    "spirit": 81.7
+  },
+  "needs_prev": {
     "rest": 57.9,
     "warmth": 80.8,
     "inspiration": 27.1,
     "spirit": 82.5
   },
-  "needs_prev": {
-    "rest": 56.7,
-    "warmth": 80.2,
-    "inspiration": 27.1,
-    "spirit": 83.4
-  },
-  "needs_at": "2026-12-17T04:30:40+00:00",
+  "needs_at": "2026-12-17T05:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2246,7 +2219,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T04:30:39+00:00",
+    "updated": "2026-12-17T05:00:38+00:00",
     "seen_until": "2026-12-17T02:25:32+00:00"
   },
   "gifts": [
@@ -2404,14 +2377,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-17T04:00:00+00:00",
-      "end": "2026-12-17T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-17T05:00:00+00:00",
       "end": "2026-12-17T06:00:00+00:00",
       "kinds": [
@@ -2464,6 +2429,16 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-17T12:00:00+00:00",
+      "end": "2026-12-17T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2513,5 +2488,5 @@
       }
     }
   },
-  "exported": "2026-12-17T04:30:40+00:00"
+  "exported": "2026-12-17T05:00:39+00:00"
 }
