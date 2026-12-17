@@ -68,22 +68,23 @@
           "Seedlings look greener after the rain"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-17T02:30:32+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T02:30:30+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-17T02:30:33+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "finish the portable storage shape for glass shards and note its stability",
+    "thought": "The rain taps the roof, the fire is steady. I’ve just fitted the last stone in the puzzle and it felt satisfying."
   },
   "needs": {
-    "rest": 65.1,
-    "warmth": 76.5,
+    "rest": 65.4,
+    "warmth": 79.3,
     "inspiration": 65.7,
-    "spirit": 79.2
+    "spirit": 78.5
   },
   "needs_prev": {
     "rest": 65.1,
@@ -91,7 +92,7 @@
     "inspiration": 65.7,
     "spirit": 79.2
   },
-  "needs_at": "2026-12-17T02:30:30+00:00",
+  "needs_at": "2026-12-17T02:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2513,5 +2514,5 @@
       }
     }
   },
-  "exported": "2026-12-17T02:30:30+00:00"
+  "exported": "2026-12-17T02:30:33+00:00"
 }
