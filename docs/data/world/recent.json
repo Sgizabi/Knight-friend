@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-09T23:31:36+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I set the new lamp base on the table. The glass shard catches the firelight and throws a thin line across the stone. A crow hopped onto the broken stair and watched me for a moment. I wondered if the wind will finally push the roof boards loose.",
-    "creations": []
-  },
-  {
     "time": "2026-12-10T01:31:35+00:00",
     "activity": "craft",
     "mood": "content",
@@ -505,6 +497,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I ran my thumb over the courtyard stones again. Nothing shifted, but a thin line of moss has grown on the lowest slab. The rain sounds louder now, like someone hammering the roof. I wondered if the moss will make the stone slippery for my boots. The fire crackled a bit, reminding me it’s still doing its job.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-17T17:01:41+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I checked the courtyard stones again. The moss has spread a bit more, and a tiny snail crawled over a slab. The rain drummed louder, but the fire stayed steady.",
     "creations": []
   }
 ]

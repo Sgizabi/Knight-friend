@@ -30,74 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 235,
-    "last_wake": "2026-12-17T15:01:43+00:00",
+    "wakeups": 236,
+    "last_wake": "2026-12-17T17:01:41+00:00",
     "nights_slept_through": 111
   },
   "plan": {
-    "start": "2026-12-17T15:01:43+00:00",
+    "start": "2026-12-17T17:01:41+00:00",
     "mood": "curious",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The fire seems to need a break from my jokes."
+          "The fire's crack is oddly comforting today."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Need to tighten the hinge on the Kindling Holder."
+          "Need to tighten the forge bolts before the wind picks up."
         ]
       },
       {
         "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Those seedlings look thirsty despite the rain."
+          "Those seedlings look like they're waiting for the rain to stop."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
+        "place": "bedroll",
+        "action": "sit",
         "minutes": 20,
-        "emote": "music",
+        "emote": "zzz",
         "note": "",
         "thoughts": [
-          "Catalog the mossy slab for the inventory list."
+          "A short nap might keep my rest from dropping."
         ]
       }
-    ],
-    "applied_until": "2026-12-17T17:00:37+00:00",
-    "live_thought": {
-      "text": "Rain drums, fire steadies, stone warm",
-      "time": "2026-12-17T16:30:30+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-17T17:00:38+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-17T17:01:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting and note any new moss or slip hazards",
-    "thought": "The rain drums on the roof, the fire keeps humming, I could count the stones again or sketch the flame shadows."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 89.6,
+    "rest": 86.6,
     "warmth": 68.0,
-    "inspiration": 82.5,
+    "inspiration": 87.8,
     "spirit": 67.7
   },
   "needs_prev": {
@@ -106,7 +101,7 @@
     "inspiration": 82.5,
     "spirit": 68.1
   },
-  "needs_at": "2026-12-17T17:00:38+00:00",
+  "needs_at": "2026-12-17T17:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,8 +2251,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T16:30:30+00:00",
-    "seen_until": "2026-12-17T14:55:38+00:00"
+    "updated": "2026-12-17T17:01:41+00:00",
+    "seen_until": "2026-12-17T16:55:37+00:00"
   },
   "gifts": [
     "oak"
@@ -2549,5 +2544,5 @@
       }
     }
   },
-  "exported": "2026-12-17T17:00:38+00:00"
+  "exported": "2026-12-17T17:01:42+00:00"
 }

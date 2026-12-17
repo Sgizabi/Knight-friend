@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-17T15:01:43+00:00",
+  "start": "2026-12-17T17:01:41+00:00",
   "mood": "curious",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire seems to need a break from my jokes."
+        "The fire's crack is oddly comforting today."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need to tighten the hinge on the Kindling Holder."
+        "Need to tighten the forge bolts before the wind picks up."
       ]
     },
     {
       "place": "glasshouse",
       "action": "gaze",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "heart",
       "note": "",
       "thoughts": [
-        "Those seedlings look thirsty despite the rain."
+        "Those seedlings look like they're waiting for the rain to stop."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "bedroll",
+      "action": "sit",
       "minutes": 20,
-      "emote": "music",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Catalog the mossy slab for the inventory list."
+        "A short nap might keep my rest from dropping."
       ]
     }
-  ],
-  "applied_until": "2026-12-17T16:30:30+00:00",
-  "live_thought": {
-    "text": "Rain drums, fire steadies, stone warm",
-    "time": "2026-12-17T16:30:30+00:00"
-  }
+  ]
 }
