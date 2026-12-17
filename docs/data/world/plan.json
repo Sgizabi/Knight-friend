@@ -1,51 +1,56 @@
 {
-  "start": "2026-12-16T22:01:41+00:00",
-  "mood": "restless",
+  "start": "2026-12-17T00:01:41+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "That metal feels cold against my palm"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Heat should make the brace hold better"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The heat feels steady tonight."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Should I catalog the new kindling holder?"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "pace",
+      "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Fire is louder, but I like the heat"
+        "Logs are dry enough, but I could stack them tighter."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "The wind plays with the crows’ feathers."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "A quick nap might reset my rest level"
+        "A short rest before the night deepens."
       ]
     }
-  ],
-  "applied_until": "2026-12-16T23:30:30+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone warm, ideas hammering.",
-    "time": "2026-12-16T23:30:30+00:00"
-  }
+  ]
 }

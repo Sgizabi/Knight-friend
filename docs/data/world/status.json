@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-17T00:00:38+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-17T00:01:41+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I’m feeling restless after a lot of crafting. I’ll work on the stone‑fit puzzle I’ve been thinking about."
+  "note": "",
+  "thought": ""
 }

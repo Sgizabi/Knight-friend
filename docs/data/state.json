@@ -30,75 +30,80 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 230,
-    "last_wake": "2026-12-16T22:01:41+00:00",
+    "wakeups": 231,
+    "last_wake": "2026-12-17T00:01:41+00:00",
     "nights_slept_through": 107
   },
   "plan": {
-    "start": "2026-12-16T22:01:41+00:00",
-    "mood": "restless",
+    "start": "2026-12-17T00:01:41+00:00",
+    "mood": "content",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "That metal feels cold against my palm"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Heat should make the brace hold better"
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "The heat feels steady tonight."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Should I catalog the new kindling holder?"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "pace",
+        "minutes": 20,
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Fire is louder, but I like the heat"
+          "Logs are dry enough, but I could stack them tighter."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "The wind plays with the crows’ feathers."
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "A quick nap might reset my rest level"
+          "A short rest before the night deepens."
         ]
       }
-    ],
-    "applied_until": "2026-12-17T00:00:35+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stone warm, ideas hammering.",
-      "time": "2026-12-16T23:30:30+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-17T00:00:38+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-17T00:01:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "I’m feeling restless after a lot of crafting. I’ll work on the stone‑fit puzzle I’ve been thinking about."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 67.8,
+    "rest": 63.8,
     "warmth": 80.0,
-    "inspiration": 83.9,
-    "spirit": 77.4
+    "inspiration": 73.9,
+    "spirit": 79.7
   },
   "needs_prev": {
     "rest": 66.8,
@@ -106,7 +111,7 @@
     "inspiration": 83.9,
     "spirit": 76.9
   },
-  "needs_at": "2026-12-17T00:00:38+00:00",
+  "needs_at": "2026-12-17T00:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,16 +2261,16 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-16T23:30:30+00:00",
-    "seen_until": "2026-12-16T21:55:33+00:00"
+    "updated": "2026-12-17T00:01:41+00:00",
+    "seen_until": "2026-12-16T23:55:35+00:00"
   },
   "gifts": [
     "oak"
   ],
   "gate": [
     {
-      "time": "2026-12-16T03:32:43+00:00",
-      "text": "A smooth stone, might help with stepping."
+      "time": "2026-12-17T00:01:41+00:00",
+      "text": "A smooth stone for the road"
     }
   ],
   "health": {
@@ -2536,5 +2541,5 @@
       }
     }
   },
-  "exported": "2026-12-17T00:00:38+00:00"
+  "exported": "2026-12-17T00:01:42+00:00"
 }
