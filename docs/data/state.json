@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T16:00:37+00:00",
+    "applied_until": "2026-12-17T16:30:30+00:00",
     "live_thought": {
-      "text": "Rain drums, stone cool; I watch the glasshouse grow green.",
-      "time": "2026-12-17T16:00:37+00:00"
+      "text": "Rain drums, fire steadies, stone warm",
+      "time": "2026-12-17T16:30:30+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-17T16:00:37+00:00",
+    "since": "2026-12-17T16:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.3,
+    "warmth": 67.0,
+    "inspiration": 82.5,
+    "spirit": 68.1
+  },
+  "needs_prev": {
     "rest": 90.0,
     "warmth": 68.3,
     "inspiration": 82.4,
     "spirit": 68.5
   },
-  "needs_prev": {
-    "rest": 91.2,
-    "warmth": 69.8,
-    "inspiration": 81.0,
-    "spirit": 68.9
-  },
-  "needs_at": "2026-12-17T16:00:37+00:00",
+  "needs_at": "2026-12-17T16:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T16:00:37+00:00",
+    "updated": "2026-12-17T16:30:30+00:00",
     "seen_until": "2026-12-17T14:55:38+00:00"
   },
   "gifts": [
@@ -2543,5 +2543,5 @@
       }
     }
   },
-  "exported": "2026-12-17T16:00:37+00:00"
+  "exported": "2026-12-17T16:30:30+00:00"
 }
