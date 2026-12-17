@@ -79,34 +79,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T18:30:34+00:00",
+    "applied_until": "2026-12-17T19:00:34+00:00",
     "live_thought": {
       "text": "Rain drums, stone cool, fire steadies my mind.",
       "time": "2026-12-17T18:30:34+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-17T18:30:34+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-17T19:00:36+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I keep my eyes on the courtyard. I stay near the fire, watching.",
+    "thought": "Sounds weird, I want to see what it is."
   },
   "needs": {
+    "rest": 84.9,
+    "warmth": 70.3,
+    "inspiration": 88.7,
+    "spirit": 66.1
+  },
+  "needs_prev": {
     "rest": 84.4,
     "warmth": 69.3,
     "inspiration": 88.7,
     "spirit": 66.5
   },
-  "needs_prev": {
-    "rest": 85.1,
-    "warmth": 70.6,
-    "inspiration": 88.7,
-    "spirit": 66.9
-  },
-  "needs_at": "2026-12-17T18:30:34+00:00",
+  "needs_at": "2026-12-17T19:00:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2408,14 +2408,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-17T18:00:00+00:00",
-      "end": "2026-12-17T19:00:00+00:00",
-      "kinds": [
-        "crows",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-17T19:00:00+00:00",
       "end": "2026-12-17T20:00:00+00:00",
       "kinds": [
@@ -2497,6 +2489,14 @@
         "fox",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-18T02:00:00+00:00",
+      "end": "2026-12-18T03:00:00+00:00",
+      "kinds": [
+        "hares",
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -2513,6 +2513,11 @@
           "age": ""
         },
         "with": "axolotl-202612171942",
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-17T19:00:36+00:00"
+        },
+        "where": "keep",
         "render": "bellcrab",
         "nature": "neutral",
         "times": 0,
@@ -2583,5 +2588,5 @@
       }
     }
   },
-  "exported": "2026-12-17T18:30:34+00:00"
+  "exported": "2026-12-17T19:00:36+00:00"
 }
