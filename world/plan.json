@@ -32,5 +32,10 @@
         "Rain will be a good lullaby tonight"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-17T03:30:40+00:00",
+  "live_thought": {
+    "text": "Rain drums the roof, fire flickers, stone warm.",
+    "time": "2026-12-17T03:30:40+00:00"
+  }
 }
