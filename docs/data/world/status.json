@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-17T19:01:59+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-17T19:30:32+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay where I am and watch them through the cracked stone.",
+  "thought": "A pink axolotl and a crab? That's a new entry."
 }

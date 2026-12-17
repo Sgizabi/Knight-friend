@@ -79,34 +79,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-17T19:00:34+00:00",
+    "applied_until": "2026-12-17T19:30:29+00:00",
     "live_thought": {
       "text": "That thing is a moving metal shell, not very friendly.",
       "time": "2026-12-17T19:01:59+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-17T19:01:59+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-17T19:30:32+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am and watch them through the cracked stone.",
+    "thought": "A pink axolotl and a crab? That's a new entry."
   },
   "needs": {
+    "rest": 82.4,
+    "warmth": 71.2,
+    "inspiration": 89.7,
+    "spirit": 58.0
+  },
+  "needs_prev": {
     "rest": 81.9,
     "warmth": 70.3,
     "inspiration": 89.7,
     "spirit": 58.1
   },
-  "needs_prev": {
-    "rest": 84.4,
-    "warmth": 69.3,
-    "inspiration": 88.7,
-    "spirit": 66.5
-  },
-  "needs_at": "2026-12-17T19:01:59+00:00",
+  "needs_at": "2026-12-17T19:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2539,6 +2539,11 @@
           "age": ""
         },
         "with": "bellcrab-202612171906",
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-17T19:30:32+00:00"
+        },
+        "where": "keep",
         "render": "axolotl",
         "nature": "gentle",
         "times": 0,
@@ -2591,5 +2596,5 @@
       }
     }
   },
-  "exported": "2026-12-17T19:01:59+00:00"
+  "exported": "2026-12-17T19:30:32+00:00"
 }
