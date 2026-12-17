@@ -1008,7 +1008,8 @@
         "doing": "The pink axolotl wades toward the keep's southern window, its wide smile facing the glass. It presses one large, webbed hand against the stone, watching the flames dance inside.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "neighbours-202612172224",

@@ -1,5 +1,5 @@
 {
-  "points": 82,
+  "points": 86,
   "step": 2,
   "kinds": {
     "fog": {
@@ -182,7 +182,10 @@
         "I stay where I am and keep my eyes on the axolotl and the crab."
       ],
       "name": "Axolotl and Bell‑Crab",
-      "note": "The axolotl smiles at the fire and its gills turn pink when happy. The bell‑crab just crawls slowly, indifferent."
+      "note": "The axolotl smiles at the fire and its gills turn pink when happy. The bell‑crab just crawls slowly, indifferent.",
+      "first": "2026-12-17T19:24:15+00:00",
+      "count": 1,
+      "last": "2026-12-17T19:24:15+00:00"
     }
   },
   "people": {

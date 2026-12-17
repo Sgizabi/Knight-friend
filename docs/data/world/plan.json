@@ -1,35 +1,45 @@
 {
-  "start": "2026-12-17T20:01:45+00:00",
-  "mood": "curious",
+  "start": "2026-12-17T22:01:39+00:00",
+  "mood": "restless",
   "steps": [
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "The bell‑crab left the courtyard oddly quiet."
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Those seedlings look like they might finally sprout."
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up a bit",
       "thoughts": [
-        "Rain beats the roof; at least the fire stays steady."
+        "Cold stone still bites"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "finish the puzzle piece",
+      "thoughts": [
+        "Stone fits better when wind stops"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "check moss on slabs",
+      "thoughts": [
+        "Moss might make boots slip"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "restore rest",
+      "thoughts": [
+        "Hope the roof holds"
       ]
     }
   ]
