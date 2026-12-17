@@ -73,18 +73,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-17T02:33:35+00:00",
+    "since": "2026-12-17T02:36:37+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
     "note": "finish the interlocking stone shape and test its stability for holding glass shards",
-    "thought": "The rain taps the roof, the fire is steady. I think the puzzle is almost done."
+    "thought": "The rain taps steady. I think the stone puzzle needs one more piece to lock."
   },
   "needs": {
-    "rest": 61.4,
+    "rest": 57.4,
     "warmth": 79.3,
-    "inspiration": 55.7,
-    "spirit": 80.7
+    "inspiration": 45.7,
+    "spirit": 82.6
   },
   "needs_prev": {
     "rest": 65.1,
@@ -92,7 +92,7 @@
     "inspiration": 65.7,
     "spirit": 79.2
   },
-  "needs_at": "2026-12-17T02:33:35+00:00",
+  "needs_at": "2026-12-17T02:36:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2514,5 +2514,5 @@
       }
     }
   },
-  "exported": "2026-12-17T02:33:35+00:00"
+  "exported": "2026-12-17T02:36:37+00:00"
 }
