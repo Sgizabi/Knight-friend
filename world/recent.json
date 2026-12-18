@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-10T17:31:38+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I measured three new slabs near the east wall. One has a jagged edge that might slot under the roof boards. The wind nudged the loose stones, so I wedged a piece of timber to hold them. A sparrow landed on the forge roof and pecked at a nail.",
-    "creations": []
-  },
-  {
     "time": "2026-12-10T19:31:36+00:00",
     "activity": "craft",
     "mood": "content",
@@ -508,6 +499,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I nudged the last piece into the shelf slot. It fit with a dull thud. The fire popped, as if annoyed. I saw a tiny icicle hanging from the window frame, dripping onto the desk. I wondered if the glasshouse seedlings will survive the night.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-18T02:40:44+00:00",
+    "activity": "evening",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened the last stone in the portable storage box. It clicks solid. The fire cracked a little, reminding me it needs more kindling. Snow is piling against the east wall, thin but steady. An owl perched on the dead tree outside, watching the window. I cleared a few stray glass shards from the floor; they clinked when I nudged them. The candle on the desk flickered, then steadied. I thought about the seedlings in the glasshouse and wondered if the cold will slow them more than usual. I laughed at the idea of the fire demanding overtime again.",
     "creations": []
   }
 ]
