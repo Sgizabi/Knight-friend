@@ -1,55 +1,36 @@
 {
-  "start": "2026-12-18T21:01:51+00:00",
+  "start": "2026-12-18T23:01:48+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "inspect roof tiles and snow drift",
-      "thoughts": [
-        "Snow makes the stones slippery.",
-        "That crow looks bored."
-      ]
-    },
-    {
-      "place": "forge",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "sharpen the metal tongs",
+      "emote": "spark",
+      "note": "adjust hook and add kindling",
       "thoughts": [
-        "Tongs need a sharper edge.",
-        "Heat still tickles my fingers."
+        "hook catches more than I expected"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "woodshed",
+      "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "watch the seed leaf grow",
+      "emote": "question",
+      "note": "gather twigs for tomorrow",
       "thoughts": [
-        "Leaf is tiny but stubborn.",
-        "Maybe I should water it."
+        "twigs are still damp"
       ]
     },
     {
-      "place": "fire",
+      "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm up and rest",
+      "emote": "zzz",
+      "note": "rest before sleep",
       "thoughts": [
-        "Fire is finally calm.",
-        "I could count the sparks."
+        "snow is still falling"
       ]
     }
-  ],
-  "applied_until": "2026-12-18T22:30:33+00:00",
-  "live_thought": {
-    "text": "Stone cold, fire warm, crows watch.",
-    "time": "2026-12-18T22:30:33+00:00"
-  }
+  ]
 }
