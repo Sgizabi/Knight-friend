@@ -1045,7 +1045,11 @@
         "sack": true,
         "asks_in": false
       },
-      "nature": "gentle"
+      "nature": "gentle",
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "knight-202612181348",
@@ -1191,7 +1195,7 @@
     }
   },
   "neighbours": {
-    "seen": 2,
+    "seen": 3,
     "costumes": {
       "cat": {
         "visits": 1,
@@ -1208,9 +1212,11 @@
         ]
       },
       "robot": {
-        "visits": 0,
-        "wear": 0.0,
-        "names": []
+        "visits": 1,
+        "wear": 0.012,
+        "names": [
+          "Lettice"
+        ]
       }
     },
     "village": "Gloaming",

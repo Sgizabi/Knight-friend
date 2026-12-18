@@ -30,70 +30,62 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 238,
-    "last_wake": "2026-12-17T22:01:39+00:00",
+    "wakeups": 239,
+    "last_wake": "2026-12-18T00:01:52+00:00",
     "nights_slept_through": 111
   },
   "plan": {
-    "start": "2026-12-17T22:01:39+00:00",
+    "start": "2026-12-18T00:01:52+00:00",
     "mood": "restless",
     "steps": [
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "Sharpen bellows and check forge tools.",
+        "thoughts": [
+          "These tools need a bit more oil.",
+          "Hope the wind won't blow out the fire."
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "cloud",
+        "note": "Inspect seedlings and adjust the rainshield slider.",
+        "thoughts": [
+          "Seedlings look healthy.",
+          "Maybe the slider needs a tighter fit."
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "warm up a bit",
+        "emote": "heart",
+        "note": "Warm up and plan tomorrow's repairs.",
         "thoughts": [
-          "Cold stone still bites"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "finish the puzzle piece",
-        "thoughts": [
-          "Stone fits better when wind stops"
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "check moss on slabs",
-        "thoughts": [
-          "Moss might make boots slip"
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "zzz",
-        "note": "restore rest",
-        "thoughts": [
-          "Hope the roof holds"
+          "The fire is a good coworker.",
+          "Can't let the roof get any worse."
         ]
       }
-    ],
-    "applied_until": "2026-12-18T00:00:46+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-18T00:00:49+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-18T00:01:52+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting and noting changes in stone positions and moss growth",
-    "thought": "The wind is rattling the roof again, and the moss is spreading on the courtyard stones. I could keep counting, but I’m getting an itch to try something new befo"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 79.4,
+    "rest": 76.4,
     "warmth": 77.9,
-    "inspiration": 89.7,
+    "inspiration": 92.8,
     "spirit": 66.4
   },
   "needs_prev": {
@@ -102,7 +94,7 @@
     "inspiration": 89.3,
     "spirit": 67.9
   },
-  "needs_at": "2026-12-18T00:00:49+00:00",
+  "needs_at": "2026-12-18T00:01:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2252,8 +2244,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-17T22:01:39+00:00",
-    "seen_until": "2026-12-17T21:55:34+00:00"
+    "updated": "2026-12-18T00:01:52+00:00",
+    "seen_until": "2026-12-17T23:55:46+00:00"
   },
   "gifts": [
     "oak"
@@ -2521,5 +2513,5 @@
       }
     }
   },
-  "exported": "2026-12-18T00:00:49+00:00"
+  "exported": "2026-12-18T00:01:52+00:00"
 }

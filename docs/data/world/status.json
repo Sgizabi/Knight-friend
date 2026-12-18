@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-18T00:00:49+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-18T00:01:52+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue counting and noting changes in stone positions and moss growth",
-  "thought": "The wind is rattling the roof again, and the moss is spreading on the courtyard stones. I could keep counting, but I’m getting an itch to try something new befo"
+  "note": "",
+  "thought": ""
 }
