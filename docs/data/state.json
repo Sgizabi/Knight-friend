@@ -68,11 +68,16 @@
           "snow is still falling"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T23:30:36+00:00",
+    "live_thought": {
+      "text": "Twine waits while snow drifts, cold but quiet.",
+      "time": "2026-12-18T23:30:36+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T23:01:48+00:00",
+    "since": "2026-12-18T23:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 67.6,
+    "warmth": 86.8,
+    "inspiration": 82.1,
+    "spirit": 76.0
+  },
+  "needs_prev": {
     "rest": 67.7,
     "warmth": 85.8,
     "inspiration": 82.1,
     "spirit": 76.6
   },
-  "needs_prev": {
-    "rest": 72.9,
-    "warmth": 83.6,
-    "inspiration": 94.1,
-    "spirit": 71.3
-  },
-  "needs_at": "2026-12-18T23:01:48+00:00",
+  "needs_at": "2026-12-18T23:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -149,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2224,7 +2229,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T23:01:48+00:00",
+    "updated": "2026-12-18T23:30:36+00:00",
     "seen_until": "2026-12-18T22:55:41+00:00"
   },
   "gifts": [
@@ -2480,5 +2485,5 @@
       }
     }
   },
-  "exported": "2026-12-18T23:01:48+00:00"
+  "exported": "2026-12-18T23:30:36+00:00"
 }
