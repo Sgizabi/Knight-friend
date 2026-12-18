@@ -2476,6 +2476,8 @@
           "mark": "",
           "age": ""
         },
+        "caption": "Sir Wystan listens, and talks back readily. Sir Wystan tosses his helm onto the snow and grins, dropping into a wide, relaxed stance with his blunted blade drawn. Sir Wystan says: \"A generous offer for such a grey morning. Let us see if you",
+        "caption_at": "2026-12-18T13:31:00+00:00",
         "person": {
           "id": "knight-2026-12-06-755",
           "kind": "knight",
@@ -2550,5 +2552,5 @@
       }
     }
   },
-  "exported": "2026-12-18T13:30:58+00:00"
+  "exported": "2026-12-18T13:31:00+00:00"
 }
