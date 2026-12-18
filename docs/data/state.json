@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-18T15:30:42+00:00",
+    "applied_until": "2026-12-18T16:00:46+00:00",
     "live_thought": {
-      "text": "Forge heat bites, sparks dance, stone stays cold.",
-      "time": "2026-12-18T15:30:42+00:00"
+      "text": "Cold glass, snow outside, I stare.",
+      "time": "2026-12-18T16:00:46+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T15:30:42+00:00",
+    "since": "2026-12-18T16:00:46+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.6,
+    "warmth": 69.5,
+    "inspiration": 92.0,
+    "spirit": 73.5
+  },
+  "needs_prev": {
     "rest": 90.8,
     "warmth": 68.6,
     "inspiration": 91.6,
     "spirit": 74.1
   },
-  "needs_prev": {
-    "rest": 91.3,
-    "warmth": 61.7,
-    "inspiration": 91.6,
-    "spirit": 74.7
-  },
-  "needs_at": "2026-12-18T15:30:42+00:00",
+  "needs_at": "2026-12-18T16:00:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T15:30:42+00:00",
+    "updated": "2026-12-18T16:00:46+00:00",
     "seen_until": "2026-12-18T14:55:49+00:00"
   },
   "gifts": [
@@ -2408,13 +2408,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-18T15:00:00+00:00",
-      "end": "2026-12-18T16:00:00+00:00",
-      "kinds": [
-        "crows"
-      ]
-    },
-    {
       "start": "2026-12-18T16:00:00+00:00",
       "end": "2026-12-18T17:00:00+00:00",
       "kinds": [
@@ -2467,6 +2460,14 @@
         "deer",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-18T23:00:00+00:00",
+      "end": "2026-12-19T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "herd"
+      ]
     }
   ],
   "creatures": {
@@ -2516,5 +2517,5 @@
       }
     }
   },
-  "exported": "2026-12-18T15:30:42+00:00"
+  "exported": "2026-12-18T16:00:46+00:00"
 }
