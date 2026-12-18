@@ -82,11 +82,16 @@
           "Dream of a sturdier roof."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T03:30:36+00:00",
+    "live_thought": {
+      "text": "Snow blankets the stone, quiet as a stone joke.",
+      "time": "2026-12-18T03:30:36+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T02:40:44+00:00",
+    "since": "2026-12-18T03:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 56.1,
+    "warmth": 84.9,
+    "inspiration": 43.9,
+    "spirit": 78.0
+  },
+  "needs_prev": {
     "rest": 56.9,
     "warmth": 85.1,
     "inspiration": 43.2,
     "spirit": 79.2
   },
-  "needs_prev": {
-    "rest": 72.6,
-    "warmth": 83.3,
-    "inspiration": 83.2,
-    "spirit": 68.7
-  },
-  "needs_at": "2026-12-18T02:40:44+00:00",
+  "needs_at": "2026-12-18T03:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -163,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2255,7 +2260,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T02:40:44+00:00",
+    "updated": "2026-12-18T03:30:36+00:00",
     "seen_until": "2026-12-18T02:25:32+00:00"
   },
   "gifts": [
@@ -2272,12 +2277,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-16T20:07:27+00:00",
-        "end": "2026-12-17T01:26:48+00:00",
-        "kind": "wind",
-        "intensity": 0.33
-      },
       {
         "start": "2026-12-17T01:26:48+00:00",
         "end": "2026-12-17T05:10:12+00:00",
@@ -2413,14 +2412,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-18T02:00:00+00:00",
-      "end": "2026-12-18T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-18T03:00:00+00:00",
       "end": "2026-12-18T04:00:00+00:00",
       "kinds": [
@@ -2468,6 +2459,17 @@
       "kinds": [
         "owl",
         "fox"
+      ]
+    },
+    {
+      "start": "2026-12-18T10:00:00+00:00",
+      "end": "2026-12-18T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "owl",
+        "herd"
       ]
     }
   ],
@@ -2518,5 +2520,5 @@
       }
     }
   },
-  "exported": "2026-12-18T02:40:44+00:00"
+  "exported": "2026-12-18T03:30:37+00:00"
 }
