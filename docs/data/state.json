@@ -71,22 +71,23 @@
           "Hope the roof stays still"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T02:30:32+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T02:30:31+00:00",
+    "since": "2026-12-18T02:30:33+00:00",
     "place": "fire",
-    "action": "sit",
+    "action": "draw",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "firelight shapes on the hearth",
+    "thought": "I've been counting stones all day. The wind's louder now and the fire's still burning. I could keep at it, but maybe a quick sketch of the flames would break th"
   },
   "needs": {
-    "rest": 72.6,
-    "warmth": 83.3,
+    "rest": 72.9,
+    "warmth": 85.1,
     "inspiration": 83.2,
-    "spirit": 68.7
+    "spirit": 68.3
   },
   "needs_prev": {
     "rest": 72.6,
@@ -94,7 +95,7 @@
     "inspiration": 83.2,
     "spirit": 68.7
   },
-  "needs_at": "2026-12-18T02:30:31+00:00",
+  "needs_at": "2026-12-18T02:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2507,5 +2508,5 @@
       }
     }
   },
-  "exported": "2026-12-18T02:30:31+00:00"
+  "exported": "2026-12-18T02:30:33+00:00"
 }
