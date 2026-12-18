@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-10T23:31:32+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I cobbled a lamp base from the shards and placed it on the table. It feels steadier than before. The gale gave it a light shove, but it didn’t wobble. The cat watched from the corner, uninterested. I noted the fire could use another log soon.",
-    "creations": []
-  },
-  {
     "time": "2026-12-11T01:31:36+00:00",
     "activity": "craft",
     "mood": "content",
@@ -509,6 +501,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I walked the courtyard again. Snow crusted the stones, but the repaired wall held. I counted each slab, noting the fresh mortar line. No wind this time, so the roof stayed quiet. I set the blunt sword back on the rack, wondering if Wystan will return.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-18T17:01:51+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I forged a pair of metal tongs and placed them on the workbench. The metal was hotter than I expected, so the fire complained. I checked the kindling holder; it still holds the shards fine. The snow outside thickened a bit, making the courtyard slick.",
     "creations": []
   }
 ]

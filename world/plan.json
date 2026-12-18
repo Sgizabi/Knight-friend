@@ -1,51 +1,39 @@
 {
-  "start": "2026-12-18T15:01:54+00:00",
+  "start": "2026-12-18T17:01:51+00:00",
   "mood": "content",
   "steps": [
-    {
-      "place": "fire",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "stone still stubborn"
-      ]
-    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "sharpen tongs",
       "thoughts": [
-        "blade dull as my jokes"
+        "Need a finer edge for the logs.",
+        "Hope the fire stays cooperative."
       ]
     },
     {
       "place": "glasshouse",
-      "action": "stand",
+      "action": "gaze",
       "minutes": 20,
       "emote": "heart",
-      "note": "",
+      "note": "inspect seedlings",
       "thoughts": [
-        "leaf looks hungry"
+        "Leaf is tiny but stubborn.",
+        "Snow shouldn't reach the roots."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up",
       "thoughts": [
-        "list grows like snow"
+        "Cold stone still bites.",
+        "Maybe a quick nap later."
       ]
     }
-  ],
-  "applied_until": "2026-12-18T16:30:38+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone jokes warm the chill",
-    "time": "2026-12-18T16:30:38+00:00"
-  }
+  ]
 }
