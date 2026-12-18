@@ -76,18 +76,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T02:30:33+00:00",
-    "place": "fire",
-    "action": "draw",
+    "since": "2026-12-18T02:33:35+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "firelight shapes on the hearth",
-    "thought": "I've been counting stones all day. The wind's louder now and the fire's still burning. I could keep at it, but maybe a quick sketch of the flames would break th"
+    "note": "continue",
+    "thought": "I’m tired of just counting stones. The puzzle feels more useful."
   },
   "needs": {
-    "rest": 72.9,
+    "rest": 68.9,
     "warmth": 85.1,
-    "inspiration": 83.2,
-    "spirit": 68.3
+    "inspiration": 73.2,
+    "spirit": 71.5
   },
   "needs_prev": {
     "rest": 72.6,
@@ -95,7 +95,7 @@
     "inspiration": 83.2,
     "spirit": 68.7
   },
-  "needs_at": "2026-12-18T02:30:33+00:00",
+  "needs_at": "2026-12-18T02:33:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2508,5 +2508,5 @@
       }
     }
   },
-  "exported": "2026-12-18T02:30:33+00:00"
+  "exported": "2026-12-18T02:33:35+00:00"
 }

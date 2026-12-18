@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-18T02:30:33+00:00",
-  "place": "fire",
-  "action": "draw",
+  "since": "2026-12-18T02:33:35+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "firelight shapes on the hearth",
-  "thought": "I've been counting stones all day. The wind's louder now and the fire's still burning. I could keep at it, but maybe a quick sketch of the flames would break th"
+  "note": "continue",
+  "thought": "I’m tired of just counting stones. The puzzle feels more useful."
 }
