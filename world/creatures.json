@@ -1105,7 +1105,8 @@
         "approach": "friendly",
         "doing": "It halts the grey horse on the frozen grass and steps down, dusting snow from its cloak. It walks to the low stone wall, tilting the helm in a polite bow.",
         "says": "The snow bites the nose today. I hope the fire is warm. I bring no malice, only steel that dulls and a hand that seeks practice. Shall we test the arms?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "cartographer-202612192318",
@@ -1219,8 +1220,8 @@
       },
       "horse": "grey",
       "skill": 0.47,
-      "visits": 1,
-      "last": "2026-12-06T17:26:00+00:00"
+      "visits": 2,
+      "last": "2026-12-18T13:48:00+00:00"
     },
     "traveller-2026-12-07-914": {
       "id": "traveller-2026-12-07-914",

@@ -30,78 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 242,
-    "last_wake": "2026-12-18T13:01:56+00:00",
+    "wakeups": 243,
+    "last_wake": "2026-12-18T15:01:54+00:00",
     "nights_slept_through": 115
   },
   "plan": {
-    "start": "2026-12-18T13:01:55+00:00",
+    "start": "2026-12-18T15:01:54+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "courtyard",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "check stone alignment",
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "These stones never line up right.",
-          "Snow makes it slippery."
+          "stone still stubborn"
         ]
       },
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 15,
-        "emote": "spark",
-        "note": "warm up",
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
         "thoughts": [
-          "Fire still asks for more wood.",
-          "Cold bites through the armor."
+          "blade dull as my jokes"
         ]
       },
       {
         "place": "glasshouse",
-        "action": "work",
-        "minutes": 25,
+        "action": "stand",
+        "minutes": 20,
         "emote": "heart",
-        "note": "tend seedlings",
+        "note": "",
         "thoughts": [
-          "That leaf looks fragile.",
-          "Wonder if snow will reach inside."
+          "leaf looks hungry"
         ]
       },
       {
         "place": "desk",
         "action": "write",
-        "minutes": 15,
+        "minutes": 20,
         "emote": "dots",
-        "note": "update inventory",
+        "note": "",
         "thoughts": [
-          "Need to note new shard.",
-          "List of repaired items growing."
+          "list grows like snow"
         ]
       }
-    ],
-    "applied_until": "2026-12-18T15:00:49+00:00",
-    "live_thought": {
-      "text": "The fire warms the stone, a quiet joke in the cold.",
-      "time": "2026-12-18T14:30:45+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-18T15:00:50+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-18T15:01:54+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count the stones in the courtyard walls and note any changes after the recent repairs",
-    "thought": "The snow's still crunching, the crows are keeping watch, and the forge is warm enough for a quick break."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 94.3,
+    "rest": 91.3,
     "warmth": 61.7,
-    "inspiration": 88.0,
+    "inspiration": 91.6,
     "spirit": 74.7
   },
   "needs_prev": {
@@ -110,7 +101,7 @@
     "inspiration": 88.0,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-18T15:00:50+00:00",
+  "needs_at": "2026-12-18T15:01:54+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2260,8 +2251,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T14:30:45+00:00",
-    "seen_until": "2026-12-18T12:55:50+00:00"
+    "updated": "2026-12-18T15:01:54+00:00",
+    "seen_until": "2026-12-18T14:55:49+00:00"
   },
   "gifts": [
     "oak"
@@ -2520,5 +2511,5 @@
       }
     }
   },
-  "exported": "2026-12-18T15:00:50+00:00"
+  "exported": "2026-12-18T15:01:54+00:00"
 }
