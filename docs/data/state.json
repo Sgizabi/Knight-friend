@@ -83,7 +83,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-18T14:30:45+00:00",
+    "applied_until": "2026-12-18T15:00:49+00:00",
     "live_thought": {
       "text": "The fire warms the stone, a quiet joke in the cold.",
       "time": "2026-12-18T14:30:45+00:00"
@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T15:00:48+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-18T15:00:50+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count the stones in the courtyard walls and note any changes after the recent repairs",
+    "thought": "The snow's still crunching, the crows are keeping watch, and the forge is warm enough for a quick break."
   },
   "needs": {
-    "rest": 94.0,
-    "warmth": 60.5,
+    "rest": 94.3,
+    "warmth": 61.7,
     "inspiration": 88.0,
-    "spirit": 75.3
+    "spirit": 74.7
   },
   "needs_prev": {
     "rest": 94.0,
@@ -110,7 +110,7 @@
     "inspiration": 88.0,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-18T15:00:48+00:00",
+  "needs_at": "2026-12-18T15:00:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2520,5 +2520,5 @@
       }
     }
   },
-  "exported": "2026-12-18T15:00:48+00:00"
+  "exported": "2026-12-18T15:00:50+00:00"
 }

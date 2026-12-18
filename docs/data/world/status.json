@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-18T15:00:48+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-18T15:00:50+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "count the stones in the courtyard walls and note any changes after the recent repairs",
+  "thought": "The snow's still crunching, the crows are keeping watch, and the forge is warm enough for a quick break."
 }
