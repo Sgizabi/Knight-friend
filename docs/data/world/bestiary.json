@@ -201,12 +201,14 @@
       "last": "2026-12-05T14:03:00+00:00"
     },
     "knight-2026-12-06-755": {
-      "regard": 1,
+      "regard": 3,
       "worked": [
-        "I step forward, hand him my blunt sword, and invite him to test."
+        "I step forward, hand him my blunt sword, and invite him to test.",
+        "I stand, hand him my blunt sword, and ask if he wants a bout.",
+        "I step forward, raise my blunt sword, and say, \"Ready when you are, Wystan.\""
       ],
       "name": "Sir Wystan of Harrowmere, fellow sparring partner",
-      "note": "He came to test his arm with a friendly bout. He praised my steadiness and rode on.",
+      "note": "He tossed his helm, offered a bout, then declined and rode off. He mentioned an axolotl and a Bell-Crab on the eastern lane.",
       "first": "2026-12-06T17:26:00+00:00",
       "count": 1,
       "last": "2026-12-06T17:26:00+00:00"

@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-18T02:30:31+00:00",
   "recent_thoughts": [
-    "Rain drums, stone cool, I watch the glasshouse grow green.",
     "Rain drums, stone cool, fire steadies my mind.",
     "That thing is a moving metal shell, not very friendly.",
     "Watching pink monsters is oddly soothing.",
@@ -79,7 +78,8 @@
     "Snow drifts against the window, quiet as a stone joke.",
     "The fire hums, a stone joke in the quiet.",
     "Snow drifts against the window, quiet as stone.",
-    "Snow presses cold against the glass, a quiet stone joke."
+    "Snow presses cold against the glass, a quiet stone joke.",
+    "He left with a weird story, still amused."
   ],
   "last_glance": "2026-12-18T12:30:38+00:00",
   "visits_seen_until": "2026-12-18T12:55:50+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261218",
-  "beings_since": [],
-  "last_encounter": "2026-12-17T19:33:16+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-18T13:30:56+00:00",
+      "kind": "knight",
+      "text": "A rider on the old road, the sun catching on mail. It is Sir Wystan of Harrowmere again. You see another knight who has reined in on the road outside your south wall and got down from the saddle, holding the horse by the bridle and looking over the wall at the keep. A knight on a grey horse, in mail and a surcoat, carrying a shield of blue and gold, divided on a slant, bearing a purple lozenge. You chose to speak: I stand, hand him my blunt sword, and ask if he wants a bout. What happened: Sir Wystan listens, and talks back readily. Sir Wystan tosses his helm onto the snow and grins, dropping into a wide, relaxed stance with his blunted blade drawn. Sir Wystan says: \"A generous offer for such a grey morning. Let us see if your arms are as sharp as your tongue, friend.\" You chose to speak: I step forward, raise my blunt sword, and say, \"Ready when you are, Wystan.\" What happened: Sir Wyst"
+    }
+  ],
+  "last_encounter": "2026-12-18T13:32:20+00:00",
   "games": {
     "tictactoe": {
       "played": 7,
