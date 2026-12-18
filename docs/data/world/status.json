@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-18T13:01:56+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-18T13:30:58+00:00",
+  "place": "roadside",
+  "action": "stand",
+  "emote": "question",
+  "note": "I stand, hand him my blunt sword, and ask if he wants a bout.",
+  "thought": "He looks like Wystan, time for a quick spar"
 }
