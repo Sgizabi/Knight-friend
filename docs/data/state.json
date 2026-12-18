@@ -78,22 +78,23 @@
           "Hope the roof holds"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T00:00:46+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T00:00:45+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-18T00:00:49+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue counting and noting changes in stone positions and moss growth",
+    "thought": "The wind is rattling the roof again, and the moss is spreading on the courtyard stones. I could keep counting, but I’m getting an itch to try something new befo"
   },
   "needs": {
-    "rest": 75.9,
-    "warmth": 79.1,
-    "inspiration": 89.3,
-    "spirit": 67.9
+    "rest": 79.4,
+    "warmth": 77.9,
+    "inspiration": 89.7,
+    "spirit": 66.4
   },
   "needs_prev": {
     "rest": 75.9,
@@ -101,7 +102,7 @@
     "inspiration": 89.3,
     "spirit": 67.9
   },
-  "needs_at": "2026-12-18T00:00:45+00:00",
+  "needs_at": "2026-12-18T00:00:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2520,5 +2521,5 @@
       }
     }
   },
-  "exported": "2026-12-18T00:00:45+00:00"
+  "exported": "2026-12-18T00:00:49+00:00"
 }
