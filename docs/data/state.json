@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-18T11:00:40+00:00",
     "mood": "content",
-    "applied_until": "2026-12-18T12:30:38+00:00",
+    "applied_until": "2026-12-18T13:00:50+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T13:00:48+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-18T13:00:51+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "I think I’ll keep counting the stones in the courtyard wall before the snow builds up more."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 62.3,
-    "inspiration": 75.4,
-    "spirit": 68.2
+    "warmth": 60.8,
+    "inspiration": 76.7,
+    "spirit": 67.8
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 75.4,
     "spirit": 68.2
   },
-  "needs_at": "2026-12-18T13:00:49+00:00",
+  "needs_at": "2026-12-18T13:00:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2512,5 +2512,5 @@
       }
     }
   },
-  "exported": "2026-12-18T13:00:49+00:00"
+  "exported": "2026-12-18T13:00:51+00:00"
 }
