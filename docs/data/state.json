@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-18T11:00:40+00:00",
     "mood": "content",
-    "applied_until": "2026-12-18T12:00:41+00:00",
+    "applied_until": "2026-12-18T12:30:38+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "Snow drifts against the window, quiet as stone.",
-      "time": "2026-12-18T12:00:41+00:00"
+      "text": "Snow presses cold against the glass, a quiet stone joke.",
+      "time": "2026-12-18T12:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T12:00:42+00:00",
+    "since": "2026-12-18T12:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 62.3,
+    "inspiration": 75.4,
+    "spirit": 68.2
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 63.8,
     "inspiration": 74.0,
     "spirit": 68.6
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 66.8,
-    "inspiration": 70.8,
-    "spirit": 69.5
-  },
-  "needs_at": "2026-12-18T12:00:42+00:00",
+  "needs_at": "2026-12-18T12:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -131,14 +131,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2223,7 +2223,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T12:00:41+00:00",
+    "updated": "2026-12-18T12:30:38+00:00",
     "seen_until": "2026-12-18T02:25:32+00:00"
   },
   "gifts": [
@@ -2510,5 +2510,5 @@
       }
     }
   },
-  "exported": "2026-12-18T12:00:42+00:00"
+  "exported": "2026-12-18T12:30:38+00:00"
 }
