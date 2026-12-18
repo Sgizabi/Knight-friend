@@ -1,44 +1,39 @@
 {
-  "start": "2026-12-18T00:01:52+00:00",
-  "mood": "restless",
+  "start": "2026-12-18T02:01:38+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "Sharpen bellows and check forge tools.",
-      "thoughts": [
-        "These tools need a bit more oil.",
-        "Hope the wind won't blow out the fire."
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "cloud",
-      "note": "Inspect seedlings and adjust the rainshield slider.",
-      "thoughts": [
-        "Seedlings look healthy.",
-        "Maybe the slider needs a tighter fit."
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Warm up and plan tomorrow's repairs.",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "The fire is a good coworker.",
-        "Can't let the roof get any worse."
+        "The heat is decent for a snow night",
+        "Stone still complains about the cold"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to note the icicle",
+        "Maybe sketch the icicle later"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Sleep will reset the rest meter",
+        "Hope the roof stays still"
       ]
     }
-  ],
-  "applied_until": "2026-12-18T01:30:50+00:00",
-  "live_thought": {
-    "text": "The fire crackles, nudging me to count more stones.",
-    "time": "2026-12-18T01:30:50+00:00"
-  }
+  ]
 }

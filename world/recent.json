@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-10T15:31:35+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I kept my distance while the many‑legged thing edged closer to the walls. It paused at the fire’s edge, then turned away. I measured a new slab with my thumb, noting a chip that could fit the roof later. The wind kept rattling the new boards, like a noisy apprentice. I slipped the spare string into my belt, just in case.",
-    "creations": []
-  },
-  {
     "time": "2026-12-10T17:31:38+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -508,6 +499,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I kept counting the courtyard stones. The wind rattled the roof louder, almost like someone hammering. A lone crow perched on the forge roof, eyeing the fire. I slipped a fresh shard into the kindling holder and muttered about my endless tally.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-18T02:01:38+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I nudged the last piece into the shelf slot. It fit with a dull thud. The fire popped, as if annoyed. I saw a tiny icicle hanging from the window frame, dripping onto the desk. I wondered if the glasshouse seedlings will survive the night.",
     "creations": []
   }
 ]
