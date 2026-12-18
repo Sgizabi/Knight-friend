@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-10T19:31:36+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the new wooden lamp stand on the table and steadied the base. A stray cat perched on the east wall watched me, tail flicking. The gusts kept shaking the loose stones, so I tightened a few more bolts. The fire crackled, demanding more wood, and I muttered about its appetite.",
-    "creations": []
-  },
-  {
     "time": "2026-12-10T21:31:35+00:00",
     "activity": "craft",
     "mood": "content",
@@ -507,6 +499,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I tightened the last stone in the portable storage box. It clicks solid. The fire cracked a little, reminding me it needs more kindling. Snow is piling against the east wall, thin but steady. An owl perched on the dead tree outside, watching the window. I cleared a few stray glass shards from the floor; they clinked when I nudged them. The candle on the desk flickered, then steadied. I thought about the seedlings in the glasshouse and wondered if the cold will slow them more than usual. I laughed at the idea of the fire demanding overtime again.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-18T13:01:55+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I counted the courtyard stones again. Snow crunched under my boots. A hare hopped past the east wall and disappeared. I slipped another shard into the kindling holder. The glasshouse seed sprouted a tiny leaf, surprising me.",
     "creations": []
   }
 ]

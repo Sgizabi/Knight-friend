@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261216",
-      "items": [
-        {
-          "id": "t20261216-0",
-          "text": "Did the sparrow like the new kindling holder?"
-        },
-        {
-          "id": "t20261216-1",
-          "text": "Is the fog finally hiding the deer?"
-        },
-        {
-          "id": "t20261216-2",
-          "text": "Why does the fire crackle louder when you puzzle?"
-        },
-        {
-          "id": "t20261216-3",
-          "text": "Did the moth ever get close to the flame?"
-        },
-        {
-          "id": "t20261216-4",
-          "text": "Are the glass shards still steady on the bench?"
-        },
-        {
-          "id": "t20261216-5",
-          "text": "Did the cat enjoy watching the fog from the wall?"
-        }
-      ]
-    },
-    {
       "date": "20261217",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261217-5",
           "text": "Do you ever miss the sound of the wind on the roof?"
+        }
+      ]
+    },
+    {
+      "date": "20261218",
+      "items": [
+        {
+          "id": "t20261218-0",
+          "text": "Why does the wind rattling the roof feel like hammering?"
+        },
+        {
+          "id": "t20261218-1",
+          "text": "Did the icicle drip onto your desk on purpose?"
+        },
+        {
+          "id": "t20261218-2",
+          "text": "What made you count the courtyard stones again?"
+        },
+        {
+          "id": "t20261218-3",
+          "text": "How's the glasshouse seedling leaf holding up?"
+        },
+        {
+          "id": "t20261218-4",
+          "text": "Did the owl stare you down while you added kindling?"
+        },
+        {
+          "id": "t20261218-5",
+          "text": "Is the bathhouse builder finally verified?"
         }
       ]
     }
