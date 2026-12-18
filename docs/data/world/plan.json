@@ -1,55 +1,14 @@
 {
-  "start": "2026-12-18T02:40:44+00:00",
+  "start": "2026-12-18T05:00:40+00:00",
   "mood": "content",
+  "applied_until": "2026-12-18T05:00:40+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "warm up",
-      "thoughts": [
-        "Stone box feels solid now.",
-        "Fire could use more logs."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "organize kindling holder",
-      "thoughts": [
-        "Too many shards in pockets.",
-        "Better label each compartment."
-      ]
-    },
-    {
-      "place": "window",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "watch snow",
-      "thoughts": [
-        "Snow builds a quiet blanket.",
-        "Will the seedlings survive?"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "short rest",
-      "thoughts": [
-        "Rest restores the body.",
-        "Dream of a sturdier roof."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-18T04:30:38+00:00",
-  "live_thought": {
-    "text": "The fire hums, a stone joke in the quiet.",
-    "time": "2026-12-18T04:30:38+00:00"
-  }
+  ]
 }
