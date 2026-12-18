@@ -83,7 +83,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-18T22:30:33+00:00",
+    "applied_until": "2026-12-18T23:00:41+00:00",
     "live_thought": {
       "text": "Stone cold, fire warm, crows watch.",
       "time": "2026-12-18T22:30:33+00:00"
@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T23:00:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-18T23:00:42+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make a simple hook to keep kindling off the floor and within reach",
+    "thought": "The fire is humming, the snow is steady. I have ideas for a new hand tool."
   },
   "needs": {
-    "rest": 72.9,
-    "warmth": 83.6,
+    "rest": 73.7,
+    "warmth": 84.1,
     "inspiration": 94.1,
-    "spirit": 71.3
+    "spirit": 70.8
   },
   "needs_prev": {
     "rest": 72.9,
@@ -110,7 +110,7 @@
     "inspiration": 94.1,
     "spirit": 71.3
   },
-  "needs_at": "2026-12-18T23:00:39+00:00",
+  "needs_at": "2026-12-18T23:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2518,5 +2518,5 @@
       }
     }
   },
-  "exported": "2026-12-18T23:00:39+00:00"
+  "exported": "2026-12-18T23:00:42+00:00"
 }
