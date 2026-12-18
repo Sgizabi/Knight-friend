@@ -68,11 +68,16 @@
           "Snow makes the fire a bit fussy"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T19:30:41+00:00",
+    "live_thought": {
+      "text": "Twine and canvas lie quiet, waiting for hands.",
+      "time": "2026-12-18T19:30:41+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T19:01:48+00:00",
+    "since": "2026-12-18T19:30:41+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -80,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 76.0,
+    "warmth": 79.9,
+    "inspiration": 90.4,
+    "spirit": 74.6
+  },
+  "needs_prev": {
     "rest": 77.8,
     "warmth": 79.3,
     "inspiration": 90.4,
     "spirit": 75.2
   },
-  "needs_prev": {
-    "rest": 82.3,
-    "warmth": 78.6,
-    "inspiration": 81.5,
-    "spirit": 75.8
-  },
-  "needs_at": "2026-12-18T19:01:48+00:00",
+  "needs_at": "2026-12-18T19:30:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2243,7 +2248,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T19:01:48+00:00",
+    "updated": "2026-12-18T19:30:41+00:00",
     "seen_until": "2026-12-18T18:55:41+00:00"
   },
   "gifts": [
@@ -2514,5 +2519,5 @@
       }
     }
   },
-  "exported": "2026-12-18T19:01:48+00:00"
+  "exported": "2026-12-18T19:30:41+00:00"
 }
