@@ -82,11 +82,16 @@
           "I could count the sparks."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-18T21:30:38+00:00",
+    "live_thought": {
+      "text": "Stone tongs need a sharper edge, snow's a cold audience.",
+      "time": "2026-12-18T21:30:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T21:01:51+00:00",
+    "since": "2026-12-18T21:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.2,
+    "warmth": 80.2,
+    "inspiration": 93.4,
+    "spirit": 72.3
+  },
+  "needs_prev": {
     "rest": 74.6,
     "warmth": 82.9,
     "inspiration": 93.4,
     "spirit": 72.8
   },
-  "needs_prev": {
-    "rest": 76.9,
-    "warmth": 82.3,
-    "inspiration": 90.4,
-    "spirit": 73.4
-  },
-  "needs_at": "2026-12-18T21:01:51+00:00",
+  "needs_at": "2026-12-18T21:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2257,7 +2262,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T21:01:51+00:00",
+    "updated": "2026-12-18T21:30:38+00:00",
     "seen_until": "2026-12-18T20:55:46+00:00"
   },
   "gifts": [
@@ -2524,5 +2529,5 @@
       }
     }
   },
-  "exported": "2026-12-18T21:01:51+00:00"
+  "exported": "2026-12-18T21:30:38+00:00"
 }
