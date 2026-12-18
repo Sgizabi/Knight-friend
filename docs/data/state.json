@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-18T13:30:58+00:00",
+    "since": "2026-12-18T13:32:17+00:00",
     "place": "roadside",
     "action": "stand",
     "emote": "question",
-    "note": "I stand, hand him my blunt sword, and ask if he wants a bout.",
-    "thought": "He looks like Wystan, time for a quick spar"
+    "note": "I step forward, raise my blunt sword, and say, \"Ready when you are, Wystan.\"",
+    "thought": "Old friend shows up, snow's cold but I'm ready"
   },
   "needs": {
     "rest": 95.7,
     "warmth": 60.0,
-    "inspiration": 83.7,
-    "spirit": 67.4
+    "inspiration": 85.7,
+    "spirit": 72.3
   },
   "needs_prev": {
     "rest": 97.0,
@@ -106,7 +106,7 @@
     "inspiration": 83.7,
     "spirit": 67.8
   },
-  "needs_at": "2026-12-18T13:30:58+00:00",
+  "needs_at": "2026-12-18T13:32:17+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2499,7 +2499,7 @@
         },
         "chose": {
           "choice": "speak",
-          "at": "2026-12-18T13:30:58+00:00"
+          "at": "2026-12-18T13:32:17+00:00"
         },
         "where": "keep",
         "render": "knight",
@@ -2552,5 +2552,5 @@
       }
     }
   },
-  "exported": "2026-12-18T13:31:00+00:00"
+  "exported": "2026-12-18T13:32:17+00:00"
 }
