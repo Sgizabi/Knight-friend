@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-18T21:00:47+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-18T21:01:51+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "count each slab and note any new mortar cracks",
-  "thought": "The snow is thick enough to crunch under my boots, but the keep feels solid now. I could use the time to check the stones again before the wind picks up."
+  "note": "",
+  "thought": ""
 }

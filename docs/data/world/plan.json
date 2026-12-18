@@ -1,41 +1,50 @@
 {
-  "start": "2026-12-18T19:01:48+00:00",
-  "mood": "curious",
+  "start": "2026-12-18T21:01:51+00:00",
+  "mood": "content",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "inspect roof tiles and snow drift",
+      "thoughts": [
+        "Snow makes the stones slippery.",
+        "That crow looks bored."
+      ]
+    },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "cut metal for a temporary patch",
+      "emote": "sigh",
+      "note": "sharpen the metal tongs",
       "thoughts": [
-        "Stone is stubborn, but metal bends easier"
+        "Tongs need a sharper edge.",
+        "Heat still tickles my fingers."
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 20,
       "emote": "sigh",
-      "note": "gather twine and canvas",
+      "note": "watch the seed leaf grow",
       "thoughts": [
-        "Twine always gets tangled"
+        "Leaf is tiny but stubborn.",
+        "Maybe I should water it."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "warm up and review measurements",
+      "emote": "sigh",
+      "note": "warm up and rest",
       "thoughts": [
-        "Snow makes the fire a bit fussy"
+        "Fire is finally calm.",
+        "I could count the sparks."
       ]
     }
-  ],
-  "applied_until": "2026-12-18T20:30:39+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone jokes echo, I feel the warm hush.",
-    "time": "2026-12-18T20:30:39+00:00"
-  }
+  ]
 }
