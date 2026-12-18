@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-18T16:00:46+00:00",
+    "applied_until": "2026-12-18T16:30:38+00:00",
     "live_thought": {
-      "text": "Cold glass, snow outside, I stare.",
-      "time": "2026-12-18T16:00:46+00:00"
+      "text": "The fire crackles, stone jokes warm the chill",
+      "time": "2026-12-18T16:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-18T16:00:46+00:00",
+    "since": "2026-12-18T16:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 88.9,
+    "warmth": 68.2,
+    "inspiration": 92.0,
+    "spirit": 72.9
+  },
+  "needs_prev": {
     "rest": 89.6,
     "warmth": 69.5,
     "inspiration": 92.0,
     "spirit": 73.5
   },
-  "needs_prev": {
-    "rest": 90.8,
-    "warmth": 68.6,
-    "inspiration": 91.6,
-    "spirit": 74.1
-  },
-  "needs_at": "2026-12-18T16:00:46+00:00",
+  "needs_at": "2026-12-18T16:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2256,7 +2256,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-18T16:00:46+00:00",
+    "updated": "2026-12-18T16:30:38+00:00",
     "seen_until": "2026-12-18T14:55:49+00:00"
   },
   "gifts": [
@@ -2517,5 +2517,5 @@
       }
     }
   },
-  "exported": "2026-12-18T16:00:46+00:00"
+  "exported": "2026-12-18T16:30:38+00:00"
 }
