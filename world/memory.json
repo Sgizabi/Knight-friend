@@ -80,7 +80,6 @@
   ],
   "last_long": "2026-12-19T02:30:33+00:00",
   "recent_thoughts": [
-    "The iron glows, cold stone bites my fingertips.",
     "Glasshouse frost glints, cold stone bites my fingers.",
     "The fire flickers, stone stays cold.",
     "The iron glows, snow taps the stone",
@@ -91,7 +90,8 @@
     "Stone's cold, fire's warm, I could shape more metal.",
     "Snow taps the stone, iron glows, I keep shaping.",
     "The iron glows, snow taps the stone.",
-    "Snow taps the stone, fire hums, I watch the flames."
+    "Snow taps the stone, fire hums, I watch the flames.",
+    "Moth looks like a moving map, oddly calm."
   ],
   "last_glance": "2026-12-19T22:30:35+00:00",
   "visits_seen_until": "2026-12-19T20:55:38+00:00",
@@ -102,8 +102,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261219",
-  "beings_since": [],
-  "last_encounter": "2026-12-18T13:32:20+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-19T23:00:39+00:00",
+      "kind": "cartographer",
+      "text": "A large shadow flutters over the courtyard at dusk. Fine dust that glitters in the last light. Then you see it: a moth as wide as a cart, its wings patterned with a map of somewhere real. You chose to watch: I stay near the fire and keep an eye on the shadow. What happened: You watch, and it lets you. It settles its weight on the cold stone near the fire, still and soft. It lifts a wing, then lets it drop, so the lines on its back sharpen in the thin light. You notice something about it: its wings show more of the map the longer it rests. You chose to offer: I take a piece of dry wood and a herb from my pocket and place them near the creature. What happened: It pays no attention to what you offer. The Cartographer Moth settles onto the cold stone floor, folding its map-patterned wings tight against its body. You chose to speak: I speak calmly, asking what it needs. I keep one hand near t"
+    }
+  ],
+  "last_encounter": "2026-12-19T23:03:20+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

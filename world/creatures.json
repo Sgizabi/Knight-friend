@@ -1125,7 +1125,28 @@
       "with": "bloom-202612200029",
       "with_kind": "bloom",
       "stance": "ignore",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-19T23:00:39+00:00",
+      "chose": {
+        "choice": "speak",
+        "at": "2026-12-19T23:03:17+00:00"
+      },
+      "where": "keep",
+      "caption": "It seems to listen. It folds its vast, map-marked wings tight against its body and rests in a patch of soft, undisturbed snow. It turns its head slightly toward the warmth of the fire, still as a stone.",
+      "caption_at": "2026-12-19T23:03:18+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-19T23:03:20+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "resting on its long journey",
+        "approach": "careful",
+        "doing": "The great map-wings settle near the fire, making no sound. Warmth pulls it from the cold air.",
+        "says": ""
+      }
     },
     {
       "id": "bloom-202612200029",

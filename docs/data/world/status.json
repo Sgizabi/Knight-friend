@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-19T23:03:17+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I speak calmly, asking what it needs. I keep one hand near the fire.",
-  "thought": "It looks like a map‑maker, maybe it wants directions"
+  "awake": false,
+  "since": "2026-12-19T23:03:21+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }
