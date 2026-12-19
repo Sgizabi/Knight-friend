@@ -78,11 +78,16 @@
           "The fire is still a picky supervisor."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-19T13:30:38+00:00",
+    "live_thought": {
+      "text": "Stone blocks stare back, cold as my coffee.",
+      "time": "2026-12-19T13:30:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-19T13:01:52+00:00",
+    "since": "2026-12-19T13:30:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 95.5,
+    "warmth": 67.4,
+    "inspiration": 56.8,
+    "spirit": 73.3
+  },
+  "needs_prev": {
     "rest": 96.0,
     "warmth": 62.5,
     "inspiration": 56.8,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 64.0,
-    "inspiration": 64.9,
-    "spirit": 71.4
-  },
-  "needs_at": "2026-12-19T13:01:52+00:00",
+  "needs_at": "2026-12-19T13:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2271,7 +2276,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T13:01:52+00:00",
+    "updated": "2026-12-19T13:30:38+00:00",
     "seen_until": "2026-12-19T12:55:47+00:00"
   },
   "gifts": [
@@ -2528,5 +2533,5 @@
       }
     }
   },
-  "exported": "2026-12-19T13:01:52+00:00"
+  "exported": "2026-12-19T13:30:39+00:00"
 }
