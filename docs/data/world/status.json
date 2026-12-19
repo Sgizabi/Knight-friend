@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-19T23:00:40+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay near the fire and keep an eye on the shadow.",
-  "thought": "A glittery dust cloud? Let's see what it does."
+  "since": "2026-12-19T23:01:58+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "heart",
+  "note": "I take a piece of dry wood and a herb from my pocket and place them near the creature.",
+  "thought": "It looks fragile, but maybe it wants something warm"
 }
