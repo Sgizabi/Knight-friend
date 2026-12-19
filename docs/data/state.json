@@ -88,11 +88,16 @@
           "A short rest before the night"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-19T19:30:34+00:00",
+    "live_thought": {
+      "text": "Snow taps the stone, the iron glows, I should keep shaping this blade.",
+      "time": "2026-12-19T19:30:34+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-19T18:53:47+00:00",
+    "since": "2026-12-19T19:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 72.9,
+    "warmth": 73.3,
+    "inspiration": 51.1,
+    "spirit": 76.4
+  },
+  "needs_prev": {
     "rest": 74.9,
     "warmth": 77.6,
     "inspiration": 51.1,
     "spirit": 77.2
   },
-  "needs_prev": {
-    "rest": 77.4,
-    "warmth": 77.1,
-    "inspiration": 39.1,
-    "spirit": 77.7
-  },
-  "needs_at": "2026-12-19T18:53:48+00:00",
+  "needs_at": "2026-12-19T19:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2395,7 +2400,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T18:53:47+00:00",
+    "updated": "2026-12-19T19:30:34+00:00",
     "seen_until": "2026-12-19T18:47:43+00:00"
   },
   "gifts": [
@@ -2465,6 +2470,12 @@
         "end": "2026-12-21T01:10:21+00:00",
         "kind": "clear",
         "intensity": 0.84
+      },
+      {
+        "start": "2026-12-21T01:10:21+00:00",
+        "end": "2026-12-21T05:39:56+00:00",
+        "kind": "clear",
+        "intensity": 1.0
       }
     ],
     "effects": {
@@ -2535,13 +2546,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-19T18:00:00+00:00",
-      "end": "2026-12-19T19:00:00+00:00",
-      "kinds": [
-        "crows"
-      ]
-    },
-    {
       "start": "2026-12-19T19:00:00+00:00",
       "end": "2026-12-19T20:00:00+00:00",
       "kinds": [
@@ -2606,6 +2610,14 @@
         "cat",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-20T02:00:00+00:00",
+      "end": "2026-12-20T03:00:00+00:00",
+      "kinds": [
+        "hares",
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -2655,5 +2667,5 @@
       }
     }
   },
-  "exported": "2026-12-19T18:53:48+00:00"
+  "exported": "2026-12-19T19:30:35+00:00"
 }
