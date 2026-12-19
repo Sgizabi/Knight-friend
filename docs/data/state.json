@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-19T02:33:38+00:00",
+    "since": "2026-12-19T02:36:40+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
     "note": "continue",
-    "thought": "The fire's pop makes me think the stone puzzle could finally hold the shards safely."
+    "thought": "The fire's still crackling, the snow's pounding the roof, and the stone‑fit puzzle is half done. I could finish it or take a break."
   },
   "needs": {
-    "rest": 65.8,
+    "rest": 61.8,
     "warmth": 88.1,
-    "inspiration": 61.4,
-    "spirit": 79.6
+    "inspiration": 51.4,
+    "spirit": 81.6
   },
   "needs_prev": {
     "rest": 61.6,
@@ -106,7 +106,7 @@
     "inspiration": 70.1,
     "spirit": 78.0
   },
-  "needs_at": "2026-12-19T02:33:38+00:00",
+  "needs_at": "2026-12-19T02:36:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2528,5 +2528,5 @@
       }
     }
   },
-  "exported": "2026-12-19T02:33:38+00:00"
+  "exported": "2026-12-19T02:36:40+00:00"
 }
