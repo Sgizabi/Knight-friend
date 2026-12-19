@@ -42,5 +42,10 @@
         "Snow will keep the roof busy tonight"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-19T03:30:34+00:00",
+  "live_thought": {
+    "text": "The fire flickers, stone cool, I write while snow hammers the window.",
+    "time": "2026-12-19T03:30:34+00:00"
+  }
 }
