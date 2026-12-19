@@ -30,67 +30,79 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 252,
-    "last_wake": "2026-12-19T17:01:50+00:00",
+    "wakeups": 253,
+    "last_wake": "2026-12-19T18:53:47+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T17:01:50+00:00",
-    "mood": "content",
+    "start": "2026-12-19T18:53:47+00:00",
+    "mood": "restless",
     "steps": [
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "The mouse is bold for a cold day"
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "The zip is stubborn, like the old door hinge.",
-          "Snow makes the stone feel colder than it is."
+          "Need to tighten the kindling holder again"
         ]
       },
       {
         "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Fire is finally cooperative"
+        ]
+      },
+      {
+        "place": "woodshed",
         "action": "stand",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Can I forge a better hinge tomorrow?",
-          "The bellows sigh like a tired worker."
+          "Logs look dry enough for tonight"
         ]
       },
       {
-        "place": "glasshouse",
-        "action": "gaze",
+        "place": "bedroll",
+        "action": "sit",
         "minutes": 20,
-        "emote": "cloud",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Seedlings push through the frost.",
-          "Hope they grow faster than my patience."
+          "A short rest before the night"
         ]
       }
-    ],
-    "applied_until": "2026-12-19T18:52:43+00:00",
-    "live_thought": {
-      "text": "Stone cold, fire warm, I watch the snow.",
-      "time": "2026-12-19T18:30:52+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-19T18:52:44+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-19T18:53:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count the stones and note their sizes",
-    "thought": "The snow keeps falling and the crows are watching. I could use the quiet to count the stones in the courtyard wall."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.9,
+    "rest": 74.9,
     "warmth": 77.6,
-    "inspiration": 39.1,
+    "inspiration": 51.1,
     "spirit": 77.2
   },
   "needs_prev": {
@@ -99,7 +111,7 @@
     "inspiration": 39.1,
     "spirit": 77.7
   },
-  "needs_at": "2026-12-19T18:52:44+00:00",
+  "needs_at": "2026-12-19T18:53:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2383,8 +2395,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T18:30:52+00:00",
-    "seen_until": "2026-12-19T16:55:43+00:00"
+    "updated": "2026-12-19T18:53:47+00:00",
+    "seen_until": "2026-12-19T18:47:43+00:00"
   },
   "gifts": [
     "oak"
@@ -2643,5 +2655,5 @@
       }
     }
   },
-  "exported": "2026-12-19T18:52:44+00:00"
+  "exported": "2026-12-19T18:53:48+00:00"
 }

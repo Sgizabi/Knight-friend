@@ -1,44 +1,56 @@
 {
-  "start": "2026-12-19T17:01:50+00:00",
-  "mood": "content",
+  "start": "2026-12-19T18:53:47+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "The mouse is bold for a cold day"
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "The zip is stubborn, like the old door hinge.",
-        "Snow makes the stone feel colder than it is."
+        "Need to tighten the kindling holder again"
       ]
     },
     {
       "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Fire is finally cooperative"
+      ]
+    },
+    {
+      "place": "woodshed",
       "action": "stand",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Can I forge a better hinge tomorrow?",
-        "The bellows sigh like a tired worker."
+        "Logs look dry enough for tonight"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "bedroll",
+      "action": "sit",
       "minutes": 20,
-      "emote": "cloud",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Seedlings push through the frost.",
-        "Hope they grow faster than my patience."
+        "A short rest before the night"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T18:30:52+00:00",
-  "live_thought": {
-    "text": "Stone cold, fire warm, I watch the snow.",
-    "time": "2026-12-19T18:30:52+00:00"
-  }
+  ]
 }

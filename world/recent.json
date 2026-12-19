@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-12T13:31:39+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the new glass‑shard lamp base on the table. The wood feels warm from the fire. A crow perched on the broken stair and stared. I realized I need more kindling soon.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T15:31:43+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -509,6 +501,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I tightened the zip on the herb pocket and checked the tray. The zip squeaked more than the fire. The snow keeps falling steady, no rush outside.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T18:53:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I counted the courtyard stones again, but this time a mouse scurried past the fire and stole a stray twig. The pile shifted a bit, so I nudged a slab back into place. The snow kept adding a thin layer on the edge.",
     "creations": []
   }
 ]
