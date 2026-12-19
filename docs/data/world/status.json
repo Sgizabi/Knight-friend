@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-19T23:30:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-19T23:30:37+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "make",
+  "thought": "The moth is still perched, its map wings half hidden. I could use the quiet to finish a small box for the glass shards I keep in my pockets."
 }
