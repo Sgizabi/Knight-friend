@@ -2611,8 +2611,8 @@
           "age": ""
         },
         "with": "bloom-202612200029",
-        "caption": "It pays no attention to what you offer. The Cartographer Moth settles onto the cold stone floor, folding its map-patterned wings tight against its body.",
-        "caption_at": "2026-12-19T23:02:00+00:00",
+        "caption": "It seems to listen. It folds its vast, map-marked wings tight against its body and rests in a patch of soft, undisturbed snow. It turns its head slightly toward the warmth of the fire, still as a stone.",
+        "caption_at": "2026-12-19T23:03:18+00:00",
         "chose": {
           "choice": "speak",
           "at": "2026-12-19T23:03:17+00:00"
@@ -2688,5 +2688,5 @@
       }
     }
   },
-  "exported": "2026-12-19T23:03:17+00:00"
+  "exported": "2026-12-19T23:03:18+00:00"
 }
