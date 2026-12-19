@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-12T17:31:40+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I set the new lamp stand on the workbench and gave it a gentle tap. The shards rattled against each other. A mouse nosed around the wood pile. I noted the kindling stock is low, so I’ll have to gather more soon.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T19:31:43+00:00",
     "activity": "craft",
     "mood": "content",
@@ -510,6 +502,14 @@
     "mood": "content",
     "emote": "dots",
     "text": "I walked the courtyard again, thumb on each slab. A rabbit hopped near the forge and stared. I marked a fresh frost line on the east wall.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T23:31:42+00:00",
+    "activity": "craft",
+    "mood": "amused",
+    "emote": "exclaim",
+    "text": "I set the glass shard box on the desk. The moth kept its map wings spread, barely moving. I tried to fit a shard inside, but the lid caught. Snow thinly coats the east wall outside.",
     "creations": []
   }
 ]

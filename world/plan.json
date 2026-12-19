@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-19T21:01:43+00:00",
-  "mood": "content",
+  "start": "2026-12-19T23:31:42+00:00",
+  "mood": "amused",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up a bit",
       "thoughts": [
-        "Stone feels colder than yesterday"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Zip still squeaks, will need tighter pull"
+        "The fire feels like a grumpy coworker today",
+        "Snow makes the stones colder than they look"
       ]
     },
     {
       "place": "forge",
-      "action": "stand",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "sharpen the new tongs",
+      "thoughts": [
+        "Tongs need a sharper edge for the next batch",
+        "The bellows coughs like an old engine"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 20,
       "emote": "spark",
-      "note": "",
+      "note": "check seedlings",
       "thoughts": [
-        "Metal warms faster than my tea"
+        "Leaves are pushing through the frost",
+        "Wonder if the moth maps any useful routes"
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "",
+      "note": "catch some rest",
       "thoughts": [
-        "Snow still falling, fire keeps me warm"
+        "Hope the roof holds through the night",
+        "Dreams of more glass shards"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T23:00:39+00:00",
-  "live_thought": {
-    "text": "Moth looks like a moving map, oddly calm.",
-    "time": "2026-12-19T23:03:20+00:00"
-  }
+  ]
 }

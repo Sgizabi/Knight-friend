@@ -30,75 +30,74 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 254,
-    "last_wake": "2026-12-19T21:01:43+00:00",
+    "wakeups": 255,
+    "last_wake": "2026-12-19T23:31:42+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T21:01:43+00:00",
-    "mood": "content",
+    "start": "2026-12-19T23:31:42+00:00",
+    "mood": "amused",
     "steps": [
       {
-        "place": "courtyard",
-        "action": "work",
+        "place": "fire",
+        "action": "sit",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "sigh",
+        "note": "warm up a bit",
         "thoughts": [
-          "Stone feels colder than yesterday"
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "",
-        "thoughts": [
-          "Zip still squeaks, will need tighter pull"
+          "The fire feels like a grumpy coworker today",
+          "Snow makes the stones colder than they look"
         ]
       },
       {
         "place": "forge",
-        "action": "stand",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "sharpen the new tongs",
+        "thoughts": [
+          "Tongs need a sharper edge for the next batch",
+          "The bellows coughs like an old engine"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
         "minutes": 20,
         "emote": "spark",
-        "note": "",
+        "note": "check seedlings",
         "thoughts": [
-          "Metal warms faster than my tea"
+          "Leaves are pushing through the frost",
+          "Wonder if the moth maps any useful routes"
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
         "emote": "zzz",
-        "note": "",
+        "note": "catch some rest",
         "thoughts": [
-          "Snow still falling, fire keeps me warm"
+          "Hope the roof holds through the night",
+          "Dreams of more glass shards"
         ]
       }
-    ],
-    "applied_until": "2026-12-19T23:30:35+00:00",
-    "live_thought": {
-      "text": "Moth looks like a moving map, oddly calm.",
-      "time": "2026-12-19T23:03:20+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-19T23:30:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-19T23:31:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "make",
-    "thought": "The moth is still perched, its map wings half hidden. I could use the quiet to finish a small box for the glass shards I keep in my pockets."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 65.6,
-    "warmth": 71.2,
-    "inspiration": 75.4,
-    "spirit": 78.1
+    "rest": 59.6,
+    "warmth": 74.2,
+    "inspiration": 63.4,
+    "spirit": 82.5
   },
   "needs_prev": {
     "rest": 64.5,
@@ -106,7 +105,7 @@
     "inspiration": 75.4,
     "spirit": 78.8
   },
-  "needs_at": "2026-12-19T23:30:37+00:00",
+  "needs_at": "2026-12-19T23:31:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,109 +203,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Holder with Lip",
-        "about": "A small stand that holds kindling and has a lip to keep sticks from rolling off",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.15,
-              0.3,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.15,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.2
-            ],
-            "pos": [
-              0.07,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.025,
-              0.025,
-              0.2
-            ],
-            "pos": [
-              -0.07,
-              0.3,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.16,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.31,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.04,
-              0.04,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.32,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          }
-        ],
-        "made": "2026-12-14T02:33:38+00:00"
-      },
       {
         "name": "Kindling Holder with Lip",
         "about": "A small wooden stand with a raised lip to keep sticks in place.",
@@ -2287,6 +2183,109 @@
           }
         ],
         "made": "2026-12-19T17:00:47+00:00"
+      },
+      {
+        "name": "Glass Shard Box",
+        "about": "A small wooden‑look box for broken glass, made from offcuts",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.35,
+              0.15,
+              0.25
+            ],
+            "pos": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.32,
+              0.12,
+              0.22
+            ],
+            "pos": [
+              0.0,
+              0.185,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#a67c52"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              -0.13,
+              0.22,
+              0.08
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#c0c0c0"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.13,
+              0.22,
+              0.08
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#c0c0c0"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.22,
+              -0.08
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#c0c0c0"
+          }
+        ],
+        "made": "2026-12-19T23:30:39+00:00"
       }
     ],
     "buildings": [
@@ -2390,8 +2389,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T23:03:20+00:00",
-    "seen_until": "2026-12-19T20:55:38+00:00"
+    "updated": "2026-12-19T23:31:42+00:00",
+    "seen_until": "2026-12-19T23:25:35+00:00"
   },
   "gifts": [
     "oak"
@@ -2689,5 +2688,5 @@
       }
     }
   },
-  "exported": "2026-12-19T23:30:37+00:00"
+  "exported": "2026-12-19T23:31:42+00:00"
 }
