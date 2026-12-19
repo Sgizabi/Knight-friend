@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-19T11:00:39+00:00",
-  "mood": "content",
-  "applied_until": "2026-12-19T12:30:31+00:00",
+  "start": "2026-12-19T13:01:51+00:00",
+  "mood": "amused",
   "steps": [
     {
+      "place": "fire",
+      "action": "work",
+      "minutes": 20,
+      "emote": "music",
+      "note": "sharpen tongs",
+      "thoughts": [
+        "These tongs need a sharper edge."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "music",
+      "note": "test Stone Rhythm timing",
+      "thoughts": [
+        "Can I keep the beat without missing a tap?"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "music",
+      "note": "inspect roof boards",
+      "thoughts": [
+        "Hope the repaired roof holds the snow."
+      ]
+    },
+    {
       "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "action": "sit",
+      "minutes": 20,
+      "emote": "music",
+      "note": "warm up by fire",
+      "thoughts": [
+        "The fire is still a picky supervisor."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Cold stone, warm fire, I listen to its hiss.",
-    "time": "2026-12-19T12:30:31+00:00"
-  }
+  ]
 }

@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261217",
-      "items": [
-        {
-          "id": "t20261217-0",
-          "text": "That thin slab on the east wall—still worrying you?"
-        },
-        {
-          "id": "t20261217-1",
-          "text": "Did the sparrow judge your brace or just stare?"
-        },
-        {
-          "id": "t20261217-2",
-          "text": "Why do you keep that moth near the fire?"
-        },
-        {
-          "id": "t20261217-3",
-          "text": "Is the rain roof‑drum soothing or just noisy?"
-        },
-        {
-          "id": "t20261217-4",
-          "text": "How's the Bathhouse Builder working for you?"
-        },
-        {
-          "id": "t20261217-5",
-          "text": "Do you ever miss the sound of the wind on the roof?"
-        }
-      ]
-    },
-    {
       "date": "20261218",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261218-5",
           "text": "Is the bathhouse builder finally verified?"
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "items": [
+        {
+          "id": "t20261219-0",
+          "text": "Did the crow watch you stitch the new tongs?"
+        },
+        {
+          "id": "t20261219-1",
+          "text": "How’s the rain‑shield holding up in the storm?"
+        },
+        {
+          "id": "t20261219-2",
+          "text": "Do you ever hear the owl while the fire snaps?"
+        },
+        {
+          "id": "t20261219-3",
+          "text": "What’s the secret to that perfect stone‑fit puzzle?"
+        },
+        {
+          "id": "t20261219-4",
+          "text": "Do you keep the spare lute string for music or luck?"
+        },
+        {
+          "id": "t20261219-5",
+          "text": "Is the bathhouse warm enough for a night‑long soak?"
         }
       ]
     }

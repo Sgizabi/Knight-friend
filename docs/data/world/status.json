@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-19T13:00:48+00:00",
-  "place": "forge",
-  "action": "stand",
+  "awake": false,
+  "since": "2026-12-19T13:01:52+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Create a simple pastime to keep my hands busy and mind occupied without needing extra materials.",
-  "thought": "The snow is still falling and the fire is humming. I could use a new way to pass the time while the wood dries."
+  "note": "",
+  "thought": ""
 }

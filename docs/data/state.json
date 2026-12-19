@@ -30,42 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 249,
-    "last_wake": "2026-12-19T11:00:39+00:00",
+    "wakeups": 250,
+    "last_wake": "2026-12-19T13:01:52+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T11:00:39+00:00",
-    "mood": "content",
-    "applied_until": "2026-12-19T13:00:47+00:00",
+    "start": "2026-12-19T13:01:51+00:00",
+    "mood": "amused",
     "steps": [
       {
+        "place": "fire",
+        "action": "work",
+        "minutes": 20,
+        "emote": "music",
+        "note": "sharpen tongs",
+        "thoughts": [
+          "These tongs need a sharper edge."
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "music",
+        "note": "test Stone Rhythm timing",
+        "thoughts": [
+          "Can I keep the beat without missing a tap?"
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "music",
+        "note": "inspect roof boards",
+        "thoughts": [
+          "Hope the repaired roof holds the snow."
+        ]
+      },
+      {
         "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "action": "sit",
+        "minutes": 20,
+        "emote": "music",
+        "note": "warm up by fire",
+        "thoughts": [
+          "The fire is still a picky supervisor."
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Cold stone, warm fire, I listen to its hiss.",
-      "time": "2026-12-19T12:30:31+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-19T13:00:48+00:00",
-    "place": "forge",
-    "action": "stand",
+    "awake": false,
+    "since": "2026-12-19T13:01:52+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Create a simple pastime to keep my hands busy and mind occupied without needing extra materials.",
-    "thought": "The snow is still falling and the fire is humming. I could use a new way to pass the time while the wood dries."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 96.0,
     "warmth": 62.5,
-    "inspiration": 66.8,
-    "spirit": 70.9
+    "inspiration": 56.8,
+    "spirit": 73.8
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +101,7 @@
     "inspiration": 64.9,
     "spirit": 71.4
   },
-  "needs_at": "2026-12-19T13:00:48+00:00",
+  "needs_at": "2026-12-19T13:01:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2243,8 +2271,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T12:30:31+00:00",
-    "seen_until": "2026-12-19T02:25:34+00:00"
+    "updated": "2026-12-19T13:01:52+00:00",
+    "seen_until": "2026-12-19T12:55:47+00:00"
   },
   "gifts": [
     "oak"
@@ -2500,5 +2528,5 @@
       }
     }
   },
-  "exported": "2026-12-19T13:00:48+00:00"
+  "exported": "2026-12-19T13:01:52+00:00"
 }
