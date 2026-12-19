@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-19T23:01:58+00:00",
+  "since": "2026-12-19T23:03:17+00:00",
   "place": "courtyard",
   "action": "stand",
-  "emote": "heart",
-  "note": "I take a piece of dry wood and a herb from my pocket and place them near the creature.",
-  "thought": "It looks fragile, but maybe it wants something warm"
+  "emote": "question",
+  "note": "I speak calmly, asking what it needs. I keep one hand near the fire.",
+  "thought": "It looks like a map‑maker, maybe it wants directions"
 }
