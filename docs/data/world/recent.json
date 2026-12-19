@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-12T15:31:43+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I walked the broken stair again, counting each step out loud. One step felt looser than before, so I wedged a scrap of wood under it. The fire crackled, impatient for more wood. A hawk circled above the roof gap and disappeared.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T17:31:40+00:00",
     "activity": "craft",
     "mood": "content",
@@ -510,6 +501,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I counted the courtyard stones again, but this time a mouse scurried past the fire and stole a stray twig. The pile shifted a bit, so I nudged a slab back into place. The snow kept adding a thin layer on the edge.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T21:01:43+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "dots",
+    "text": "I walked the courtyard again, thumb on each slab. A rabbit hopped near the forge and stared. I marked a fresh frost line on the east wall.",
     "creations": []
   }
 ]

@@ -1,61 +1,46 @@
 {
-  "start": "2026-12-19T18:53:47+00:00",
-  "mood": "restless",
+  "start": "2026-12-19T21:01:43+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "courtyard",
-      "action": "pace",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "The mouse is bold for a cold day"
+        "Stone feels colder than yesterday"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "exclaim",
       "note": "",
       "thoughts": [
-        "Need to tighten the kindling holder again"
+        "Zip still squeaks, will need tighter pull"
       ]
     },
     {
       "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Fire is finally cooperative"
-      ]
-    },
-    {
-      "place": "woodshed",
       "action": "stand",
       "minutes": 20,
-      "emote": "question",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Logs look dry enough for tonight"
+        "Metal warms faster than my tea"
       ]
     },
     {
       "place": "bedroll",
       "action": "sit",
       "minutes": 20,
-      "emote": "question",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "A short rest before the night"
+        "Snow still falling, fire keeps me warm"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T20:30:32+00:00",
-  "live_thought": {
-    "text": "Stone's cold, fire's warm, I could shape more metal.",
-    "time": "2026-12-19T20:30:32+00:00"
-  }
+  ]
 }

@@ -30,84 +30,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 253,
-    "last_wake": "2026-12-19T18:53:47+00:00",
+    "wakeups": 254,
+    "last_wake": "2026-12-19T21:01:43+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T18:53:47+00:00",
-    "mood": "restless",
+    "start": "2026-12-19T21:01:43+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "courtyard",
-        "action": "pace",
+        "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "The mouse is bold for a cold day"
+          "Stone feels colder than yesterday"
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
+        "emote": "exclaim",
         "note": "",
         "thoughts": [
-          "Need to tighten the kindling holder again"
+          "Zip still squeaks, will need tighter pull"
         ]
       },
       {
         "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Fire is finally cooperative"
-        ]
-      },
-      {
-        "place": "woodshed",
         "action": "stand",
         "minutes": 20,
-        "emote": "question",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Logs look dry enough for tonight"
+          "Metal warms faster than my tea"
         ]
       },
       {
         "place": "bedroll",
         "action": "sit",
         "minutes": 20,
-        "emote": "question",
+        "emote": "zzz",
         "note": "",
         "thoughts": [
-          "A short rest before the night"
+          "Snow still falling, fire keeps me warm"
         ]
       }
-    ],
-    "applied_until": "2026-12-19T21:00:38+00:00",
-    "live_thought": {
-      "text": "Stone's cold, fire's warm, I could shape more metal.",
-      "time": "2026-12-19T20:30:32+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-19T21:00:40+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-19T21:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting and recording stone sizes and positions",
-    "thought": "The fire is humming and the snow is steady. I think I’ll keep counting the stones and note any changes."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 70.5,
+    "rest": 67.5,
     "warmth": 72.1,
-    "inspiration": 51.1,
+    "inspiration": 63.1,
     "spirit": 74.5
   },
   "needs_prev": {
@@ -116,7 +101,7 @@
     "inspiration": 51.1,
     "spirit": 75.1
   },
-  "needs_at": "2026-12-19T21:00:40+00:00",
+  "needs_at": "2026-12-19T21:01:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2400,8 +2385,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T20:30:32+00:00",
-    "seen_until": "2026-12-19T18:47:43+00:00"
+    "updated": "2026-12-19T21:01:43+00:00",
+    "seen_until": "2026-12-19T20:55:38+00:00"
   },
   "gifts": [
     "oak"
@@ -2663,5 +2648,5 @@
       }
     }
   },
-  "exported": "2026-12-19T21:00:40+00:00"
+  "exported": "2026-12-19T21:01:44+00:00"
 }
