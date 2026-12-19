@@ -30,75 +30,74 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 250,
-    "last_wake": "2026-12-19T13:01:52+00:00",
+    "wakeups": 251,
+    "last_wake": "2026-12-19T15:01:48+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T13:01:51+00:00",
-    "mood": "amused",
+    "start": "2026-12-19T15:01:48+00:00",
+    "mood": "content",
     "steps": [
-      {
-        "place": "fire",
-        "action": "work",
-        "minutes": 20,
-        "emote": "music",
-        "note": "sharpen tongs",
-        "thoughts": [
-          "These tongs need a sharper edge."
-        ]
-      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "music",
-        "note": "test Stone Rhythm timing",
+        "emote": "question",
+        "note": "",
         "thoughts": [
-          "Can I keep the beat without missing a tap?"
+          "Does the herb pocket hold up?",
+          "Stone feels colder today"
         ]
       },
       {
-        "place": "courtyard",
-        "action": "stand",
+        "place": "forge",
+        "action": "work",
         "minutes": 20,
         "emote": "music",
-        "note": "inspect roof boards",
+        "note": "",
         "thoughts": [
-          "Hope the repaired roof holds the snow."
+          "Need to sharpen tongs again",
+          "Snow makes the fire cough"
         ]
       },
       {
-        "place": "bedroll",
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Seedlings look hopeful",
+          "Will the deer notice the smoke?"
+        ]
+      },
+      {
+        "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "music",
-        "note": "warm up by fire",
+        "emote": "heart",
+        "note": "",
         "thoughts": [
-          "The fire is still a picky supervisor."
+          "Fire is a demanding coworker",
+          "Warmth is decent"
         ]
       }
-    ],
-    "applied_until": "2026-12-19T15:00:42+00:00",
-    "live_thought": {
-      "text": "Snow taps the stone, fire hums back.",
-      "time": "2026-12-19T14:30:47+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-19T15:00:43+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-19T15:01:48+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The snow's still falling and the fire is steady. I could make the kindling holder a bit better before night."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 93.5,
-    "warmth": 63.4,
-    "inspiration": 56.8,
-    "spirit": 71.7
+    "rest": 87.5,
+    "warmth": 67.2,
+    "inspiration": 44.8,
+    "spirit": 77.4
   },
   "needs_prev": {
     "rest": 93.2,
@@ -106,7 +105,7 @@
     "inspiration": 56.8,
     "spirit": 72.2
   },
-  "needs_at": "2026-12-19T15:00:43+00:00",
+  "needs_at": "2026-12-19T15:01:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,109 +203,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Tray",
-        "about": "A shallow metal tray for gathering small sticks and twigs.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#777777"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.03
-            ],
-            "pos": [
-              -0.12,
-              0.03,
-              -0.08
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.03
-            ],
-            "pos": [
-              0.12,
-              0.03,
-              -0.08
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.03
-            ],
-            "pos": [
-              -0.12,
-              0.03,
-              0.08
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.03
-            ],
-            "pos": [
-              0.12,
-              0.03,
-              0.08
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          }
-        ],
-        "made": "2026-12-13T19:30:42+00:00"
-      },
       {
         "name": "Kindling Tray with Lip",
         "about": "A shallow tray to hold kindling, with a raised metal lip to keep pieces from rolling out",
@@ -2173,6 +2069,166 @@
           }
         ],
         "made": "2026-12-19T01:00:50+00:00"
+      },
+      {
+        "name": "KindlingHolder with Herb Pocket",
+        "about": "A small tray that holds kindling sticks and a pocket for dried herbs.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.02,
+              0.15
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.08,
+              0.15
+            ],
+            "pos": [
+              -0.14,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.08,
+              0.15
+            ],
+            "pos": [
+              0.14,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              -0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.3,
+              0.08,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              0.07
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#556B2F"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.12
+            ],
+            "pos": [
+              -0.12,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.01,
+              0.01,
+              0.12
+            ],
+            "pos": [
+              0.12,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8B5A2B"
+          }
+        ],
+        "made": "2026-12-19T15:00:46+00:00"
       }
     ],
     "buildings": [
@@ -2276,8 +2332,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T14:30:47+00:00",
-    "seen_until": "2026-12-19T12:55:47+00:00"
+    "updated": "2026-12-19T15:01:48+00:00",
+    "seen_until": "2026-12-19T14:55:42+00:00"
   },
   "gifts": [
     "oak"
@@ -2533,5 +2589,5 @@
       }
     }
   },
-  "exported": "2026-12-19T15:00:43+00:00"
+  "exported": "2026-12-19T15:01:49+00:00"
 }

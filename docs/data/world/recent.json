@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-12T00:31:43+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I assembled the Steady Glass Lamp Base from the off‑cut wood and a few metal bits. The frame fits snug on the stone floor. I tightened the bolts and tested the balance; it holds steady. The fire flickered nearby, and I noted the seed from the flower sits on the desk.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T02:40:51+00:00",
     "activity": "evening",
     "mood": "content",
@@ -509,6 +501,14 @@
     "mood": "amused",
     "emote": "music",
     "text": "I tried the new Stone Rhythm. I tapped the cold blocks, then plucked the spare lute string to match. The fire snapped at the off‑beat, but the pattern held. It kept my hands busy while the snow kept falling.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T15:01:48+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new kindling holder with herb pocket on the table. The tray fits the sticks snugly. A thin frost rimmed the bench edge, and I wondered if the herbs will stay dry. A crow perched nearby, eyeing the fresh wood like a supervisor on break.",
     "creations": []
   }
 ]

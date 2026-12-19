@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-19T13:01:51+00:00",
-  "mood": "amused",
+  "start": "2026-12-19T15:01:48+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "fire",
-      "action": "work",
-      "minutes": 20,
-      "emote": "music",
-      "note": "sharpen tongs",
-      "thoughts": [
-        "These tongs need a sharper edge."
-      ]
-    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "music",
-      "note": "test Stone Rhythm timing",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Can I keep the beat without missing a tap?"
+        "Does the herb pocket hold up?",
+        "Stone feels colder today"
       ]
     },
     {
-      "place": "courtyard",
-      "action": "stand",
+      "place": "forge",
+      "action": "work",
       "minutes": 20,
       "emote": "music",
-      "note": "inspect roof boards",
+      "note": "",
       "thoughts": [
-        "Hope the repaired roof holds the snow."
+        "Need to sharpen tongs again",
+        "Snow makes the fire cough"
       ]
     },
     {
-      "place": "bedroll",
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Seedlings look hopeful",
+        "Will the deer notice the smoke?"
+      ]
+    },
+    {
+      "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "music",
-      "note": "warm up by fire",
+      "emote": "heart",
+      "note": "",
       "thoughts": [
-        "The fire is still a picky supervisor."
+        "Fire is a demanding coworker",
+        "Warmth is decent"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T14:30:47+00:00",
-  "live_thought": {
-    "text": "Snow taps the stone, fire hums back.",
-    "time": "2026-12-19T14:30:47+00:00"
-  }
+  ]
 }
