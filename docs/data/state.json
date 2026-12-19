@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-19T11:00:39+00:00",
     "mood": "content",
-    "applied_until": "2026-12-19T12:00:35+00:00",
+    "applied_until": "2026-12-19T12:30:31+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "Stone cold, fire warm, I watch the snow.",
-      "time": "2026-12-19T12:00:35+00:00"
+      "text": "Cold stone, warm fire, I listen to its hiss.",
+      "time": "2026-12-19T12:30:31+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-19T12:00:35+00:00",
+    "since": "2026-12-19T12:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 64.0,
+    "inspiration": 64.9,
+    "spirit": 71.4
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 65.5,
     "inspiration": 62.9,
     "spirit": 71.9
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 68.5,
-    "inspiration": 58.6,
-    "spirit": 73.0
-  },
-  "needs_at": "2026-12-19T12:00:35+00:00",
+  "needs_at": "2026-12-19T12:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2243,7 +2243,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T12:00:35+00:00",
+    "updated": "2026-12-19T12:30:31+00:00",
     "seen_until": "2026-12-19T02:25:34+00:00"
   },
   "gifts": [
@@ -2501,5 +2501,5 @@
       }
     }
   },
-  "exported": "2026-12-19T12:00:35+00:00"
+  "exported": "2026-12-19T12:30:31+00:00"
 }
