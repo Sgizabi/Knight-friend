@@ -78,11 +78,16 @@
           "Rest before sunrise"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-19T01:30:37+00:00",
+    "live_thought": {
+      "text": "Snow drifts, the forge hums, I’ll keep shaping steel.",
+      "time": "2026-12-19T01:30:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-19T01:01:54+00:00",
+    "since": "2026-12-19T01:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 60.7,
+    "warmth": 86.9,
+    "inspiration": 70.1,
+    "spirit": 78.7
+  },
+  "needs_prev": {
     "rest": 62.4,
     "warmth": 86.5,
     "inspiration": 70.1,
     "spirit": 79.4
   },
-  "needs_prev": {
-    "rest": 67.4,
-    "warmth": 84.4,
-    "inspiration": 82.1,
-    "spirit": 74.8
-  },
-  "needs_at": "2026-12-19T01:01:54+00:00",
+  "needs_at": "2026-12-19T01:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2271,7 +2276,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T01:01:54+00:00",
+    "updated": "2026-12-19T01:30:37+00:00",
     "seen_until": "2026-12-19T00:55:47+00:00"
   },
   "gifts": [
@@ -2525,5 +2530,5 @@
       }
     }
   },
-  "exported": "2026-12-19T01:01:54+00:00"
+  "exported": "2026-12-19T01:30:37+00:00"
 }

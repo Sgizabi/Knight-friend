@@ -42,5 +42,10 @@
         "Rest before sunrise"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-19T01:30:37+00:00",
+  "live_thought": {
+    "text": "Snow drifts, the forge hums, I’ll keep shaping steel.",
+    "time": "2026-12-19T01:30:37+00:00"
+  }
 }
