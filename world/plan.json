@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-18T23:01:48+00:00",
+  "start": "2026-12-19T01:01:53+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "adjust hook and add kindling",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "hook catches more than I expected"
+        "The hinge needs a final tweak"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "gather twigs for tomorrow",
+      "place": "workbench",
+      "action": "write",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "twigs are still damp"
+        "List the next repair items"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 30,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Warmth is good after metal"
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
+      "action": "sleep",
+      "minutes": 45,
       "emote": "zzz",
-      "note": "rest before sleep",
+      "note": "",
       "thoughts": [
-        "snow is still falling"
+        "Rest before sunrise"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T00:30:33+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone sighs, I watch the sparks.",
-    "time": "2026-12-19T00:30:33+00:00"
-  }
+  ]
 }

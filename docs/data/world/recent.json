@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-11T15:01:43+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I fitted the new glass‑shard lamp base onto the stone floor. The shards settle nicely, no wobble. The wind whistles through the roof gap, rattling a loose tile I mark for later. The fire mutters for more wood, but I keep it low.",
-    "creations": []
-  },
-  {
     "time": "2026-12-11T17:01:38+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -509,6 +501,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I hung the new kindling hook on the table and a stray shard snagged on it. The fire popped at the sound. I wondered if the deer out on the plain ever notice the smoke. The hook seems sturdy enough for tonight.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T01:01:53+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I forged the improved tongs and placed them on the table. The spring hinge clicks louder than I expected, so I tightened the screw a bit more. A crow perched on the roof and watched me work, then hopped away when the wind gusted. I slipped a spare lute string into my pocket, just in case.",
     "creations": []
   }
 ]

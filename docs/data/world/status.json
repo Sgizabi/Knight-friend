@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-19T01:00:48+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-19T01:01:54+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "make",
-  "thought": "The snow's still falling, the fire's steady, and the kindling holder's holding its own. I think I’ll make something useful before it gets too cold."
+  "note": "",
+  "thought": ""
 }
