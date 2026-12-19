@@ -69,7 +69,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-19T00:30:33+00:00",
+    "applied_until": "2026-12-19T01:00:47+00:00",
     "live_thought": {
       "text": "The fire crackles, stone sighs, I watch the sparks.",
       "time": "2026-12-19T00:30:33+00:00"
@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-19T01:00:46+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-19T01:00:48+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make",
+    "thought": "The snow's still falling, the fire's steady, and the kindling holder's holding its own. I think I’ll make something useful before it gets too cold."
   },
   "needs": {
-    "rest": 67.4,
-    "warmth": 84.4,
+    "rest": 68.4,
+    "warmth": 84.9,
     "inspiration": 82.1,
-    "spirit": 74.8
+    "spirit": 74.2
   },
   "needs_prev": {
     "rest": 67.4,
@@ -96,7 +96,7 @@
     "inspiration": 82.1,
     "spirit": 74.8
   },
-  "needs_at": "2026-12-19T01:00:46+00:00",
+  "needs_at": "2026-12-19T01:00:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2483,5 +2483,5 @@
       }
     }
   },
-  "exported": "2026-12-19T01:00:46+00:00"
+  "exported": "2026-12-19T01:00:48+00:00"
 }
