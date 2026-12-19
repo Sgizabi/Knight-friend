@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-19T11:00:39+00:00",
     "mood": "content",
-    "applied_until": "2026-12-19T12:30:31+00:00",
+    "applied_until": "2026-12-19T13:00:47+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-19T13:00:45+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-19T13:00:48+00:00",
+    "place": "forge",
+    "action": "stand",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Create a simple pastime to keep my hands busy and mind occupied without needing extra materials.",
+    "thought": "The snow is still falling and the fire is humming. I could use a new way to pass the time while the wood dries."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 64.0,
-    "inspiration": 64.9,
-    "spirit": 71.4
+    "warmth": 62.5,
+    "inspiration": 66.8,
+    "spirit": 70.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 64.9,
     "spirit": 71.4
   },
-  "needs_at": "2026-12-19T13:00:45+00:00",
+  "needs_at": "2026-12-19T13:00:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2500,5 +2500,5 @@
       }
     }
   },
-  "exported": "2026-12-19T13:00:45+00:00"
+  "exported": "2026-12-19T13:00:48+00:00"
 }
