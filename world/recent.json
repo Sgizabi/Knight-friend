@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-12T02:40:51+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I set another glass‑shard lamp base on the stone table. The shards catch the firelight in a jagged pattern. I used a bit of extra wood scrap to give it a lower centre of gravity. It sits steady, no wobble. While I worked, a hare hopped past the open doorway, ears twitching at the wind. I noted the seed on the desk sprouted a tiny leaf. The fire asked for a log, I gave it a small twig and it seemed satisfied. I cleared a few stray shards from the floor that had rolled under the bench. The night feels heavier outside.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T13:31:39+00:00",
     "activity": "craft",
     "mood": "content",
@@ -509,6 +501,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new kindling holder with herb pocket on the table. The tray fits the sticks snugly. A thin frost rimmed the bench edge, and I wondered if the herbs will stay dry. A crow perched nearby, eyeing the fresh wood like a supervisor on break.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-19T17:01:50+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I tightened the zip on the herb pocket and checked the tray. The zip squeaked more than the fire. The snow keeps falling steady, no rush outside.",
     "creations": []
   }
 ]
