@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-19T02:39:42+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-19T02:40:45+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The snow keeps the courtyard slick, but the fire is steady and the new tongs feel solid. I’ll keep working on the stone‑fit puzzle for the glass shard holder."
+  "note": "",
+  "thought": ""
 }

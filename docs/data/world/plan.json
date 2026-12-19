@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-19T01:01:53+00:00",
+  "start": "2026-12-19T02:40:45+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "forge",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The hinge needs a final tweak"
+        "The fire feels like a coworker on a bad day"
       ]
     },
     {
       "place": "workbench",
-      "action": "write",
-      "minutes": 15,
+      "action": "work",
+      "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "List the next repair items"
+        "The new shard holder looks sturdier now"
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "heart",
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Warmth is good after metal"
+        "Should I catalog the pebble as a tool?"
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 45,
+      "minutes": 20,
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Rest before sunrise"
+        "Snow will keep the roof busy tonight"
       ]
     }
-  ],
-  "applied_until": "2026-12-19T02:00:41+00:00",
-  "live_thought": {
-    "text": "Flames dance, stone laughs, I watch the sparks.",
-    "time": "2026-12-19T02:00:41+00:00"
-  }
+  ]
 }
