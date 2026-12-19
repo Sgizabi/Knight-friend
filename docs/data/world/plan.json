@@ -1,51 +1,14 @@
 {
-  "start": "2026-12-19T02:40:45+00:00",
+  "start": "2026-12-19T05:00:41+00:00",
   "mood": "content",
+  "applied_until": "2026-12-19T05:00:41+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The fire feels like a coworker on a bad day"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The new shard holder looks sturdier now"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Should I catalog the pebble as a tool?"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Snow will keep the roof busy tonight"
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-19T04:30:37+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone sighs, owl watches the snow.",
-    "time": "2026-12-19T04:30:37+00:00"
-  }
+  ]
 }
