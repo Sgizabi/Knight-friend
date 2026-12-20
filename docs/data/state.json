@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T20:00:29+00:00",
+    "applied_until": "2026-12-20T20:30:37+00:00",
     "live_thought": {
-      "text": "The bellows sigh, stone stays mute.",
-      "time": "2026-12-20T20:00:29+00:00"
+      "text": "The fire crackles, stones stay mute, I stare at the glow.",
+      "time": "2026-12-20T20:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T20:00:29+00:00",
+    "since": "2026-12-20T20:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.8,
+    "warmth": 74.6,
+    "inspiration": 40.5,
+    "spirit": 79.2
+  },
+  "needs_prev": {
     "rest": 68.9,
     "warmth": 74.9,
     "inspiration": 37.4,
     "spirit": 80.0
   },
-  "needs_prev": {
-    "rest": 71.8,
-    "warmth": 76.0,
-    "inspiration": 37.4,
-    "spirit": 81.6
-  },
-  "needs_at": "2026-12-20T20:00:29+00:00",
+  "needs_at": "2026-12-20T20:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2520,7 +2520,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T20:00:29+00:00",
+    "updated": "2026-12-20T20:30:37+00:00",
     "seen_until": "2026-12-20T18:55:38+00:00"
   },
   "gifts": [
@@ -2800,5 +2800,5 @@
       }
     }
   },
-  "exported": "2026-12-20T20:00:29+00:00"
+  "exported": "2026-12-20T20:30:38+00:00"
 }
