@@ -94,15 +94,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T15:30:33+00:00",
+    "applied_until": "2026-12-20T16:00:39+00:00",
     "live_thought": {
-      "text": "Crows stare, stones mute, I keep my pace.",
-      "time": "2026-12-20T15:30:33+00:00"
+      "text": "The fire's crackle matches the hum of the glasshouse outside.",
+      "time": "2026-12-20T16:00:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T15:30:34+00:00",
+    "since": "2026-12-20T16:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -110,18 +110,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 86.3,
+    "warmth": 70.5,
+    "inspiration": 58.3,
+    "spirit": 75.9
+  },
+  "needs_prev": {
     "rest": 86.4,
     "warmth": 66.6,
     "inspiration": 58.3,
     "spirit": 76.6
   },
-  "needs_prev": {
-    "rest": 88.2,
-    "warmth": 68.9,
-    "inspiration": 58.3,
-    "spirit": 77.3
-  },
-  "needs_at": "2026-12-20T15:30:34+00:00",
+  "needs_at": "2026-12-20T16:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2481,7 +2481,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T15:30:33+00:00",
+    "updated": "2026-12-20T16:00:39+00:00",
     "seen_until": "2026-12-20T14:55:39+00:00"
   },
   "gifts": [
@@ -2621,18 +2621,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-20T15:00:00+00:00",
-      "end": "2026-12-20T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-20T16:00:00+00:00",
       "end": "2026-12-20T17:00:00+00:00",
       "kinds": [
@@ -2707,6 +2695,18 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-20T23:00:00+00:00",
+      "end": "2026-12-21T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -2756,5 +2756,5 @@
       }
     }
   },
-  "exported": "2026-12-20T15:30:34+00:00"
+  "exported": "2026-12-20T16:00:39+00:00"
 }
