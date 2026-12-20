@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-20T01:30:33+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-20T01:30:35+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The moth’s map wings are still spread, and the bloom‑headed wanderer is humming softly. I could use that quiet to finish the stone‑fit puzzle."
 }

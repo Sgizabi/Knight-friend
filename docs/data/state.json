@@ -83,7 +83,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T01:00:39+00:00",
+    "applied_until": "2026-12-20T01:30:34+00:00",
     "live_thought": {
       "text": "Stone's cold, fire's warm, I watch the flames.",
       "time": "2026-12-20T01:00:39+00:00"
@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-20T01:30:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-20T01:30:35+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The moth’s map wings are still spread, and the bloom‑headed wanderer is humming softly. I could use that quiet to finish the stone‑fit puzzle."
   },
   "needs": {
-    "rest": 66.1,
-    "warmth": 78.4,
+    "rest": 67.1,
+    "warmth": 79.1,
     "inspiration": 71.4,
-    "spirit": 85.7
+    "spirit": 84.8
   },
   "needs_prev": {
     "rest": 66.1,
@@ -110,7 +110,7 @@
     "inspiration": 71.4,
     "spirit": 85.7
   },
-  "needs_at": "2026-12-20T01:30:33+00:00",
+  "needs_at": "2026-12-20T01:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2648,5 +2648,5 @@
       }
     }
   },
-  "exported": "2026-12-20T01:30:33+00:00"
+  "exported": "2026-12-20T01:30:36+00:00"
 }
