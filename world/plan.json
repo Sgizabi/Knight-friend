@@ -1,55 +1,50 @@
 {
-  "start": "2026-12-20T21:01:39+00:00",
-  "mood": "restless",
+  "start": "2026-12-20T23:01:48+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "let the fire warm the room",
       "thoughts": [
-        "Stone feels warmer now",
-        "Magpie still watching"
+        "The logs are still a bit damp.",
+        "Maybe I should split more wood tomorrow."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "inspect the puzzle for loose joints",
       "thoughts": [
-        "Check tightness of handheld puzzle",
-        "Maybe tighten a bit more"
+        "Looks solid enough for daily use.",
+        "I should catalog the dimensions."
       ]
     },
     {
-      "place": "forge",
-      "action": "stand",
+      "place": "bookshelf",
+      "action": "read",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "review inventory list",
       "thoughts": [
-        "Fire needs more logs",
-        "Log shortage again"
+        "Glass shards still fill my pockets.",
+        "Need to find a better container."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
+      "action": "sleep",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "short rest before night",
       "thoughts": [
-        "Quick rest before evening",
-        "Hope roof holds"
+        "The sky is clear, stars will be bright.",
+        "Hope the roof stays steady."
       ]
     }
-  ],
-  "applied_until": "2026-12-20T22:30:35+00:00",
-  "live_thought": {
-    "text": "Stone's warm, fire's crackle, mind drifts to tomorrow's forge work.",
-    "time": "2026-12-20T22:30:35+00:00"
-  }
+  ]
 }
