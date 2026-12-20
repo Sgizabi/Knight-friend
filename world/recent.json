@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-13T02:40:54+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I stacked the fresh kindling bundles on the floor and the shelf, then nudged the fire to catch. The flames hissed, then steadied, but the heat still feels a bit shy. An owl hooted from the dead tree outside; I wondered if it’s hunting the hares. I checked the forge tools, tightened a bolt that had loosened during the day. The glass‑shard lamp base still sits on the workbench, untouched since yesterday. I counted the logs in the woodshed and found a couple missing – must have been the fox. I laughed at the fire’s grumble when I paused; it’s a demanding coworker.",
-    "creations": []
-  },
-  {
     "time": "2026-12-13T13:01:44+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -508,6 +500,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I finished the handheld stone puzzle and set it on the workbench. It feels bulkier than the table version, but the pieces lock tighter. A crow landed on the forge roof and gave me a stare. I noted the extra weight might make it good for steady hands later. The fire was a bit lower, so I added a log.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-20T17:01:45+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I set the new handheld stone puzzle on the workbench. It sits heavier than the tabletop version, the grip feels solid. A sparrow hopped onto the windowsill and stared at me for a moment. I wondered if the roof boards will hold the afternoon breeze.",
     "creations": []
   }
 ]

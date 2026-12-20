@@ -1,16 +1,27 @@
 {
-  "start": "2026-12-20T15:01:45+00:00",
+  "start": "2026-12-20T17:01:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "The pieces fit tighter than I thought.",
+        "Need to test it with one hand."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "stand",
+      "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to sand the rough edges",
-        "Wonder if the puzzle will survive a drop"
+        "Fire needs more logs.",
+        "Crow keeps eyeing my tools."
       ]
     },
     {
@@ -20,47 +31,9 @@
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Count each slab again, thumb ready",
-        "Crows seem to like the new logs"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Fire is finally steady",
-        "Warmth feels nice after cold stone"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Update inventory list",
-        "Forgot where I put the spare lute string"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Seedlings are sprouting fast",
-        "Maybe I can harvest soon"
+        "Stones still warm from sun.",
+        "Counted a loose slab again."
       ]
     }
-  ],
-  "applied_until": "2026-12-20T16:30:36+00:00",
-  "live_thought": {
-    "text": "Glasshouse glints, cold stone under me, fire hums.",
-    "time": "2026-12-20T16:30:36+00:00"
-  }
+  ]
 }
