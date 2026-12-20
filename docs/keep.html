@@ -3407,6 +3407,16 @@ if (FIRE_SHOWN) {
 // (its own motion) and the camera; Rooken, the weather, the fire and every other being stop where they are.
 // The world's clock stops with them (heldFor is taken off it), so nothing jumps when it lets go.
 let held = null, heldFor = 0;
+// While a being hides the world (grabHide), the world's fog stays in place: the sky, the weather and beings such as
+// the fog with eyes keep writing to it every frame (taking it away threw, and the frame loop stopped until a reload).
+// It is only made to draw nothing for the frames drawn while hidden.
+let worldHidden = false;
+function draw() {
+  const f = worldHidden && scene.fog, d = f && f.density;
+  if (f) f.density = 0;
+  renderer.render(scene, camera);
+  if (f) f.density = d;
+}
 function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the whole scene, Rooken too, without drawing)
   const dt = stepDt ?? Math.min(clock.getDelta(), .25);
   // Changing the pixel ratio clears WebGL's drawing buffer. Do it before
@@ -3416,7 +3426,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     heldFor += dt; held(dt);
     updateCamera(dt); if (camMode === 'follow' && !grab.on) controls.update();
     if (stepDt !== undefined) return;
-    renderer.render(scene, camera); requestAnimationFrame(tick); return;
+    draw(); requestAnimationFrame(tick); return;
   }
   const t = clock.elapsedTime + benchT - heldFor, now = Date.now();   // (benchT: time skipped ahead by the test hooks, 0 otherwise)
   const k = 1 - Math.exp(-dt * 7);
@@ -3711,7 +3721,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   weatherTick(t, dt);
   for (const f of onTick) f(t, dt);
   if (stepDt !== undefined) return;
-  renderer.render(scene, camera);
+  draw();
   requestAnimationFrame(tick);
 }
 
@@ -4336,11 +4346,11 @@ function grabCamera(dt) {
   if (Math.abs(camera.fov - grab.fov) > .01) { camera.fov = grab.fov; camera.updateProjectionMatrix(); }
 }
 function grabHide(keep = []) {   // the world put away, but for what is kept (and the lights)
-  if (grab.hidden) return; grab.hidden = { list: [], fog: scene.fog, bg: scene.background };
+  if (grab.hidden) return; grab.hidden = { list: [], bg: scene.background };
   for (const c of scene.children) if (c.visible && !c.isLight && !keep.includes(c)) { c.visible = false; grab.hidden.list.push(c); }
-  scene.fog = null; shadowsDirty = true;
+  worldHidden = true; shadowsDirty = true;
 }
-function grabShow() { const h = grab.hidden; if (!h) return; for (const c of h.list) c.visible = true; scene.fog = h.fog; scene.background = h.bg; grab.hidden = null; shadowsDirty = true; }
+function grabShow() { const h = grab.hidden; if (!h) return; for (const c of h.list) c.visible = true; worldHidden = false; scene.background = h.bg; grab.hidden = null; shadowsDirty = true; }
 function grabEnd(by = 'being') {
   if (!grab.on) return;
   const back = () => { const s = grab.saved; grabShow();
@@ -5157,10 +5167,10 @@ window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.gu
     const gl = renderer.getContext(), t0 = performance.now();   // the beings' own animation runs too, and time moves on
     for (let i = 0; i < frames; i++) {
       benchT += 1 / 60; const t = clock.elapsedTime + benchT;
-      weatherTick(t, 1 / 60); for (const f of onTick) f(t, 1 / 60); renderer.render(scene, camera);
+      weatherTick(t, 1 / 60); for (const f of onTick) f(t, 1 / 60); draw();
     }
     gl.finish(); return +((performance.now() - t0) / frames).toFixed(2);
-  }, render() { renderer.render(scene, camera); return renderer.domElement; },   // for testing: draw one frame now (time does not move)
+  }, render() { draw(); return renderer.domElement; },   // for testing: draw one frame now (time does not move)
   setHour(h) { skyHour = h; updateSky(); },   // for testing: day or night
   get quality() { return qLevel; }, setQuality: applyQuality,
   view(p, at) {   // free camera at p, looking at `at` (for testing)
