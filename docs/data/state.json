@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-20T00:00:51+00:00",
+    "since": "2026-12-20T00:02:10+00:00",
     "place": "courtyard",
     "action": "stand",
-    "emote": "heart",
-    "note": "I set a bowl of warm stew on the stone and tell them the broth is still warm.",
-    "thought": "They smell like old soup, maybe a bowl will do"
+    "emote": "question",
+    "note": "I lean forward, keep my voice low, and ask if it needs anything else.",
+    "thought": "The bloom liked the stew, maybe it wants more."
   },
   "needs": {
     "rest": 60.0,
     "warmth": 78.8,
     "inspiration": 63.4,
-    "spirit": 81.7
+    "spirit": 85.4
   },
   "needs_prev": {
     "rest": 59.6,
@@ -106,7 +106,7 @@
     "inspiration": 63.4,
     "spirit": 82.5
   },
-  "needs_at": "2026-12-20T00:00:51+00:00",
+  "needs_at": "2026-12-20T00:02:10+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2644,8 +2644,8 @@
         "caption": "It seems to accept what you offer. It lowers its hooded head so the pale bloom faces the stone, and one curling tendril settles near the bowl.",
         "caption_at": "2026-12-20T00:00:53+00:00",
         "chose": {
-          "choice": "offer",
-          "at": "2026-12-20T00:00:51+00:00"
+          "choice": "speak",
+          "at": "2026-12-20T00:02:10+00:00"
         },
         "where": "keep",
         "render": "bloom",
@@ -2700,5 +2700,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:00:53+00:00"
+  "exported": "2026-12-20T00:02:10+00:00"
 }

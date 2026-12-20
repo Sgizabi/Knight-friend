@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-20T00:00:51+00:00",
+  "since": "2026-12-20T00:02:10+00:00",
   "place": "courtyard",
   "action": "stand",
-  "emote": "heart",
-  "note": "I set a bowl of warm stew on the stone and tell them the broth is still warm.",
-  "thought": "They smell like old soup, maybe a bowl will do"
+  "emote": "question",
+  "note": "I lean forward, keep my voice low, and ask if it needs anything else.",
+  "thought": "The bloom liked the stew, maybe it wants more."
 }
