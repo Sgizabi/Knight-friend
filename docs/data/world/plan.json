@@ -1,51 +1,14 @@
 {
-  "start": "2026-12-20T02:40:55+00:00",
+  "start": "2026-12-20T05:00:47+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-20T05:00:47+00:00",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "These shards keep slipping out"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Is the fire on a break?"
-      ]
-    },
-    {
-      "place": "tower",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Better check those roof boards"
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the night"
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-20T04:30:37+00:00",
-  "live_thought": {
-    "text": "Stone's cold, fire's warm, I watch the flames.",
-    "time": "2026-12-20T04:30:37+00:00"
-  }
+  ]
 }

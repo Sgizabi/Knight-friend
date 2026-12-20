@@ -1192,10 +1192,40 @@
       },
       "reacted": true,
       "witnessed": true
+    },
+    {
+      "id": "pedlar-202612211506",
+      "kind": "pedlar",
+      "day": "2026-12-21",
+      "start": "2026-12-21T15:06:00+00:00",
+      "end": "2026-12-21T16:09:00+00:00",
+      "variant": {
+        "size": 1.03,
+        "hue": 0.042,
+        "mark": "",
+        "age": "",
+        "kind": "tinker"
+      },
+      "drive": "their round of the villages along the old road",
+      "temper": "calm",
+      "person": {
+        "id": "pedlar-tinker",
+        "kind": "pedlar",
+        "form": "tinker",
+        "name": "Odo Brannock",
+        "who": "a tinker",
+        "mule": "Pebble",
+        "manner": "cheerful, chatty, always mending something",
+        "they": "he"
+      },
+      "wares": [
+        "a good whetstone",
+        "a bundle of iron nails",
+        "a brass hand-bell"
+      ]
     }
   ],
   "planned": [
-    "2026-12-11",
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
@@ -1204,7 +1234,8 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -1213,7 +1244,7 @@
     "warden": "2026-12-10T03:10:00+00:00",
     "hill": "2027-02-01T20:32:00+00:00",
     "thorn": "2026-12-24T16:25:00+00:00",
-    "pedlar": "2026-12-20T18:48:00+00:00",
+    "pedlar": "2026-12-28T15:06:00+00:00",
     "larva": "2026-12-14T03:23:00+00:00",
     "knight": "2026-12-25T13:48:00+00:00",
     "traveller": "2026-12-20T13:27:00+00:00",
@@ -1301,6 +1332,16 @@
       "they": "she",
       "visits": 1,
       "last": "2026-12-16T13:27:00+00:00"
+    },
+    "pedlar-tinker": {
+      "id": "pedlar-tinker",
+      "kind": "pedlar",
+      "form": "tinker",
+      "name": "Odo Brannock",
+      "who": "a tinker",
+      "mule": "Pebble",
+      "manner": "cheerful, chatty, always mending something",
+      "they": "he"
     }
   },
   "neighbours": {
