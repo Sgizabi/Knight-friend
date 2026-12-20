@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-13T13:01:44+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I walked the courtyard and counted the stones in the outer wall. Most are the same size, a few are oddly shaped. A mouse scurried past the base of the wall and stopped to sniff the fresh kindling bundle I left. The bundle is still too thin for a strong fire. I noted a loose roof board that might need another screw later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-13T15:01:44+00:00",
     "activity": "craft",
     "mood": "restless",
@@ -508,6 +499,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I set the new handheld stone puzzle on the workbench. It sits heavier than the tabletop version, the grip feels solid. A sparrow hopped onto the windowsill and stared at me for a moment. I wondered if the roof boards will hold the afternoon breeze.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-20T19:01:44+00:00",
+    "activity": "craft",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I added the new stone twist puzzle to the table. The cylinders turn with a quiet click. A crow perched on the forge roof and watched me for a moment. I wondered if the pieces will hold up when I tinker with them later. The sky is clear, so the stone looks brighter than usual.",
     "creations": []
   }
 ]

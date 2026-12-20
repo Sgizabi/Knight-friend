@@ -30,68 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 260,
-    "last_wake": "2026-12-20T17:01:45+00:00",
+    "wakeups": 261,
+    "last_wake": "2026-12-20T19:01:44+00:00",
     "nights_slept_through": 123
   },
   "plan": {
-    "start": "2026-12-20T17:01:45+00:00",
-    "mood": "content",
+    "start": "2026-12-20T19:01:44+00:00",
+    "mood": "restless",
     "steps": [
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "The pieces fit tighter than I thought.",
-          "Need to test it with one hand."
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Fire needs more logs.",
-          "Crow keeps eyeing my tools."
+          "The cylinders feel oddly satisfying to spin"
         ]
       },
       {
         "place": "courtyard",
         "action": "pace",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Stones still warm from sun.",
-          "Counted a loose slab again."
+          "Counting stones again feels like a pointless ritual"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "The crow seems more interested in my work than the fire"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Those seedlings might need a bit more light today"
         ]
       }
-    ],
-    "applied_until": "2026-12-20T19:00:38+00:00",
-    "live_thought": {
-      "text": "Stone cool, fire yawns, I watch the sparks.",
-      "time": "2026-12-20T18:21:32+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-20T19:00:39+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-20T19:01:44+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "finish the final adjustments and test its durability",
-    "thought": "I’ve been tweaking the stone puzzles all morning. The pieces fit better now, but I still feel a bit restless. I could use a change of pace."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.8,
-    "warmth": 73.2,
-    "inspiration": 49.4,
-    "spirit": 77.0
+    "rest": 71.8,
+    "warmth": 76.0,
+    "inspiration": 37.4,
+    "spirit": 81.6
   },
   "needs_prev": {
     "rest": 76.9,
@@ -99,7 +101,7 @@
     "inspiration": 49.4,
     "spirit": 77.9
   },
-  "needs_at": "2026-12-20T19:00:39+00:00",
+  "needs_at": "2026-12-20T19:01:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -197,128 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Holder with Lip",
-        "about": "A small wooden‑look holder for twigs, with a raised lip to keep them from rolling off",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.25,
-              0.15,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.25,
-              0.15,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              -0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.15,
-              0.2
-            ],
-            "pos": [
-              -0.14,
-              0.09,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.15,
-              0.2
-            ],
-            "pos": [
-              0.14,
-              0.09,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.04,
-              0.04,
-              0.1
-            ],
-            "pos": [
-              0.0,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          }
-        ],
-        "made": "2026-12-15T01:00:46+00:00"
-      },
       {
         "name": "Stone Hearth Shelf",
         "about": "A low stone shelf for the hearth, built from simple boxes and a cylinder",
@@ -2411,6 +2291,127 @@
           }
         ],
         "made": "2026-12-20T17:00:43+00:00"
+      },
+      {
+        "name": "Stone Twist Puzzle",
+        "about": "A handheld stone puzzle with interlocking rotating cylinders",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              -0.05,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.12,
+              0.04
+            ],
+            "pos": [
+              0.05,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.04,
+              0.03
+            ],
+            "pos": [
+              -0.05,
+              0.14,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6e6e6e"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.04,
+              0.03
+            ],
+            "pos": [
+              0.05,
+              0.14,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6e6e6e"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5a5a5a"
+          },
+          {
+            "shape": "torus",
+            "size": [
+              0.06,
+              0.005
+            ],
+            "pos": [
+              0.0,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8c8c8c"
+          }
+        ],
+        "made": "2026-12-20T19:00:41+00:00"
       }
     ],
     "buildings": [
@@ -2514,8 +2515,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T18:21:32+00:00",
-    "seen_until": "2026-12-20T16:55:39+00:00"
+    "updated": "2026-12-20T19:01:44+00:00",
+    "seen_until": "2026-12-20T18:55:38+00:00"
   },
   "gifts": [
     "oak"
@@ -2791,5 +2792,5 @@
       }
     }
   },
-  "exported": "2026-12-20T19:00:39+00:00"
+  "exported": "2026-12-20T19:01:44+00:00"
 }
