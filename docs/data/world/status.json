@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-20T00:02:10+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I lean forward, keep my voice low, and ask if it needs anything else.",
-  "thought": "The bloom liked the stew, maybe it wants more."
+  "awake": false,
+  "since": "2026-12-20T00:02:13+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

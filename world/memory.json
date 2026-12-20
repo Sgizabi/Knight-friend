@@ -80,7 +80,6 @@
   ],
   "last_long": "2026-12-19T02:30:33+00:00",
   "recent_thoughts": [
-    "Glasshouse frost glints, cold stone bites my fingers.",
     "The fire flickers, stone stays cold.",
     "The iron glows, snow taps the stone",
     "Cold glass glints, stone stays mute.",
@@ -91,7 +90,8 @@
     "Snow taps the stone, iron glows, I keep shaping.",
     "The iron glows, snow taps the stone.",
     "Snow taps the stone, fire hums, I watch the flames.",
-    "Moth looks like a moving map, oddly calm."
+    "Moth looks like a moving map, oddly calm.",
+    "That bloom took the stew, left a fast‑growing seed."
   ],
   "last_glance": "2026-12-19T22:30:35+00:00",
   "visits_seen_until": "2026-12-19T23:25:35+00:00",
@@ -102,8 +102,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261219",
-  "beings_since": [],
-  "last_encounter": "2026-12-19T23:03:20+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-20T00:00:50+00:00",
+      "kind": "bloom",
+      "text": "A sweet smell, like too many flowers. Footsteps on the road, unhurried. Then you see it: a traveller in a tattered hooded cloak whose head is a great slow-opening flower, pale tendrils curling as it speaks. It looks as if it could talk. And it is not alone: a moth as wide as a cart, its wings patterned with a map of somewhere real. They keep an uneasy peace between them. The other one is here too, and you have met it already. the Cartographer Moth: The Cartographer Moth settles its vast, map-patterned wings onto the snow-covered stone, keeping its head turned away from the arriving hooded figure. the Bloom-Headed Wanderer: The Bloom-Headed Wanderer pauses at the edge of the stone, keeping a wide distance from the cart-sized moth. Pale tendrils curl slowly in the cold air as the flower head tilts in a slow, patient nod. It says: \"Your wings hold a place I have never walked. I will sit sti"
+    }
+  ],
+  "last_encounter": "2026-12-20T00:02:13+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

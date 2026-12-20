@@ -1146,7 +1146,8 @@
         "approach": "careful",
         "doing": "The great map-wings settle near the fire, making no sound. Warmth pulls it from the cold air.",
         "says": ""
-      }
+      },
+      "reacted": true
     },
     {
       "id": "bloom-202612200029",
@@ -1166,7 +1167,29 @@
       "with": "cartographer-202612192318",
       "with_kind": "cartographer",
       "stance": "uneasy truce",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-20T00:00:50+00:00",
+      "chose": {
+        "choice": "speak",
+        "at": "2026-12-20T00:02:10+00:00"
+      },
+      "where": "keep",
+      "caption": "It seems to listen. The pale tendrils curl outward in a slow, welcoming spiral as the cloak shifts to reveal the small, dark object left upon the stone. It says: \"For the roots to drink.\" It leaves you something: a seed that grows fast in t",
+      "caption_at": "2026-12-20T00:02:11+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-20T00:02:13+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The pale petals hold a story of the deep roots, and it seeks to trade it for a hearth's warmth.",
+        "approach": "friendly",
+        "doing": "It steps onto the threshold, tendrils curling in the snow. The bloom droops slightly, releasing a faint scent of damp earth.",
+        "says": "The broth is no longer warm, but this tale is fresh. I bring a seed of words for the price of a moment's listen."
+      },
+      "reacted": true
     }
   ],
   "planned": [
@@ -1210,7 +1233,8 @@
   },
   "relations": {
     "bloom|golem": 0,
-    "axolotl|bellcrab": 1
+    "axolotl|bellcrab": 1,
+    "bloom|cartographer": 1
   },
   "people": {
     "pedlar-spicer": {

@@ -17,12 +17,13 @@
     "bloom": {
       "regard": 3,
       "worked": [
-        "I set a bowl of stew on the table and tell the figure I have warm broth.",
         "I set the stew bowl on the table. I tell it the broth is warm.",
-        "I lean forward and say the broth is still warm. I ask if it needs anything else."
+        "I lean forward and say the broth is still warm. I ask if it needs anything else.",
+        "I set a bowl of warm stew on the stone and tell them the broth is still warm.",
+        "I lean forward, keep my voice low, and ask if it needs anything else."
       ],
       "name": "Coated Wanderer",
-      "note": "It accepted the warm broth, unfurled its flower, and gave a fast‑growing seed. It said the warmth fit the grey mood.",
+      "note": "It accepted the warm stew and lowered its hood. It gave a seed that sprouts quickly in a glasshouse.",
       "first": "2026-11-24T00:41:00+00:00",
       "count": 2,
       "last": "2026-12-12T00:10:00+00:00"

@@ -83,22 +83,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T00:00:50+00:00"
+    "applied_until": "2026-12-20T00:00:50+00:00",
+    "live_thought": {
+      "text": "That bloom took the stew, left a fast‑growing seed.",
+      "time": "2026-12-20T00:02:13+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-20T00:02:10+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I lean forward, keep my voice low, and ask if it needs anything else.",
-    "thought": "The bloom liked the stew, maybe it wants more."
+    "awake": false,
+    "since": "2026-12-20T00:02:13+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 60.0,
     "warmth": 78.8,
-    "inspiration": 63.4,
-    "spirit": 85.4
+    "inspiration": 67.8,
+    "spirit": 87.6
   },
   "needs_prev": {
     "rest": 59.6,
@@ -106,7 +110,7 @@
     "inspiration": 63.4,
     "spirit": 82.5
   },
-  "needs_at": "2026-12-20T00:02:10+00:00",
+  "needs_at": "2026-12-20T00:02:13+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2390,7 +2394,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-19T23:31:42+00:00",
+    "updated": "2026-12-20T00:02:13+00:00",
     "seen_until": "2026-12-19T23:25:35+00:00"
   },
   "gifts": [
@@ -2650,6 +2654,7 @@
         "where": "keep",
         "render": "bloom",
         "nature": "courteous",
+        "met": true,
         "times": 2,
         "stance": "uneasy truce",
         "stance_says": "They keep an uneasy peace between them."
@@ -2700,5 +2705,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:02:11+00:00"
+  "exported": "2026-12-20T00:02:13+00:00"
 }
