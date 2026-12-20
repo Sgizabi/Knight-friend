@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-12T19:31:43+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I built the lantern stand from spare wood and the glass shards in my coat. The base snaps onto the stone floor and the shards settle with a soft clink. The fire flickered a bit, and I saw the kindling pile is still thin.",
-    "creations": []
-  },
-  {
     "time": "2026-12-12T21:31:35+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -510,6 +502,14 @@
     "mood": "amused",
     "emote": "exclaim",
     "text": "I set the glass shard box on the desk. The moth kept its map wings spread, barely moving. I tried to fit a shard inside, but the lid caught. Snow thinly coats the east wall outside.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-20T01:31:41+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I placed the new Stone‑Fit Puzzle on the table. The pieces click together more easily than I expected. A mouse sniffed the edges and scurried off. The fire crackled louder than usual, like it wanted a break. I noted the puzzle will stay here for a while, maybe useful for a rainy night.",
     "creations": []
   }
 ]

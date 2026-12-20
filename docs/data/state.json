@@ -30,45 +30,42 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 255,
-    "last_wake": "2026-12-19T23:31:42+00:00",
+    "wakeups": 256,
+    "last_wake": "2026-12-20T01:32:43+00:00",
     "nights_slept_through": 119
   },
   "plan": {
-    "start": "2026-12-19T23:31:42+00:00",
-    "mood": "amused",
+    "start": "2026-12-20T01:31:41+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "warm up a bit",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "The fire feels like a grumpy coworker today",
-          "Snow makes the stones colder than they look"
+          "The fire seems to enjoy the quiet tonight."
         ]
       },
       {
-        "place": "forge",
+        "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "sharpen the new tongs",
+        "emote": "question",
+        "note": "",
         "thoughts": [
-          "Tongs need a sharper edge for the next batch",
-          "The bellows coughs like an old engine"
+          "Should I tighten the forge bolts again?"
         ]
       },
       {
         "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
-        "emote": "spark",
-        "note": "check seedlings",
+        "emote": "cloud",
+        "note": "",
         "thoughts": [
-          "Leaves are pushing through the frost",
-          "Wonder if the moth maps any useful routes"
+          "Those seedlings look healthier than my mood."
         ]
       },
       {
@@ -76,33 +73,27 @@
         "action": "sleep",
         "minutes": 20,
         "emote": "zzz",
-        "note": "catch some rest",
+        "note": "",
         "thoughts": [
-          "Hope the roof holds through the night",
-          "Dreams of more glass shards"
+          "A short nap might keep the roof from feeling heavy."
         ]
       }
-    ],
-    "applied_until": "2026-12-20T01:30:34+00:00",
-    "live_thought": {
-      "text": "Stone's cold, fire's warm, I watch the flames.",
-      "time": "2026-12-20T01:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-20T01:30:35+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-20T01:32:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The moth’s map wings are still spread, and the bloom‑headed wanderer is humming softly. I could use that quiet to finish the stone‑fit puzzle."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 67.1,
-    "warmth": 79.1,
-    "inspiration": 71.4,
-    "spirit": 84.8
+    "rest": 61.1,
+    "warmth": 81.3,
+    "inspiration": 59.4,
+    "spirit": 87.8
   },
   "needs_prev": {
     "rest": 66.1,
@@ -110,7 +101,7 @@
     "inspiration": 71.4,
     "spirit": 85.7
   },
-  "needs_at": "2026-12-20T01:30:36+00:00",
+  "needs_at": "2026-12-20T01:32:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -208,128 +199,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Holder with Lip",
-        "about": "A small wooden stand with a raised lip to keep sticks in place.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.1,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.05,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.11,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.13,
-              0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.13,
-              -0.12
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.02,
-              0.3
-            ],
-            "pos": [
-              0.12,
-              0.13,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.05,
-              0.02,
-              0.3
-            ],
-            "pos": [
-              -0.12,
-              0.13,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          }
-        ],
-        "made": "2026-12-14T02:36:42+00:00"
-      },
       {
         "name": "Kindling Tray with Lip",
         "about": "A shallow tray with a raised edge to catch stray twigs.",
@@ -2291,6 +2160,204 @@
           }
         ],
         "made": "2026-12-19T23:30:39+00:00"
+      },
+      {
+        "name": "Stone‑Fit Puzzle",
+        "about": "A hand‑crafted interlocking stone puzzle for the keep's table.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              -0.06,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.06,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.08,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              -0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.08,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              -0.03,
+              0.02,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.03,
+              0.02,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              -0.03,
+              0.02,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.03,
+              0.02,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          }
+        ],
+        "made": "2026-12-20T01:30:38+00:00"
       }
     ],
     "buildings": [
@@ -2394,8 +2461,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T01:00:39+00:00",
-    "seen_until": "2026-12-19T23:25:35+00:00"
+    "updated": "2026-12-20T01:32:43+00:00",
+    "seen_until": "2026-12-20T01:25:34+00:00"
   },
   "gifts": [
     "oak"
@@ -2648,5 +2715,5 @@
       }
     }
   },
-  "exported": "2026-12-20T01:30:36+00:00"
+  "exported": "2026-12-20T01:32:44+00:00"
 }

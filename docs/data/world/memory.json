@@ -1,8 +1,8 @@
 {
-  "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the courtyard doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
+  "summary": "I wake on the cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the courtyard doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.888,
-    "craft": 24.888
+    "repair": 24.892,
+    "craft": 24.892
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 130,
-      "strength": 11.716,
+      "strength": 11.247,
       "last": "2026-12-19T21:00:41+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-15T23:00:46+00:00",
       "times": 2,
-      "strength": 0.79,
+      "strength": 0.758,
       "last": "2026-12-18T02:30:35+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 16,
-      "strength": 8.205,
+      "strength": 7.877,
       "last": "2026-12-19T02:39:43+00:00"
     },
     {
@@ -74,7 +74,7 @@
       "kind": "creative",
       "invented": "2026-12-19T13:00:48+00:00",
       "times": 1,
-      "strength": 0.783,
+      "strength": 0.752,
       "last": "2026-12-19T13:00:49+00:00"
     }
   ],
@@ -94,7 +94,7 @@
     "Stone's cold, fire's warm, I watch the flames."
   ],
   "last_glance": "2026-12-20T01:00:39+00:00",
-  "visits_seen_until": "2026-12-19T23:25:35+00:00",
+  "visits_seen_until": "2026-12-20T01:25:34+00:00",
   "visits_today": {
     "date": "20261216",
     "gift_each": {},
@@ -102,13 +102,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261219",
-  "beings_since": [
-    {
-      "time": "2026-12-20T00:00:50+00:00",
-      "kind": "bloom",
-      "text": "A sweet smell, like too many flowers. Footsteps on the road, unhurried. Then you see it: a traveller in a tattered hooded cloak whose head is a great slow-opening flower, pale tendrils curling as it speaks. It looks as if it could talk. And it is not alone: a moth as wide as a cart, its wings patterned with a map of somewhere real. They keep an uneasy peace between them. The other one is here too, and you have met it already. the Cartographer Moth: The Cartographer Moth settles its vast, map-patterned wings onto the snow-covered stone, keeping its head turned away from the arriving hooded figure. the Bloom-Headed Wanderer: The Bloom-Headed Wanderer pauses at the edge of the stone, keeping a wide distance from the cart-sized moth. Pale tendrils curl slowly in the cold air as the flower head tilts in a slow, patient nod. It says: \"Your wings hold a place I have never walked. I will sit sti"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-20T00:02:13+00:00",
   "games": {
     "tictactoe": {

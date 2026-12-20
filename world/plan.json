@@ -1,38 +1,35 @@
 {
-  "start": "2026-12-19T23:31:42+00:00",
-  "mood": "amused",
+  "start": "2026-12-20T01:31:41+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "warm up a bit",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "The fire feels like a grumpy coworker today",
-        "Snow makes the stones colder than they look"
+        "The fire seems to enjoy the quiet tonight."
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "sharpen the new tongs",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Tongs need a sharper edge for the next batch",
-        "The bellows coughs like an old engine"
+        "Should I tighten the forge bolts again?"
       ]
     },
     {
       "place": "glasshouse",
       "action": "gaze",
       "minutes": 20,
-      "emote": "spark",
-      "note": "check seedlings",
+      "emote": "cloud",
+      "note": "",
       "thoughts": [
-        "Leaves are pushing through the frost",
-        "Wonder if the moth maps any useful routes"
+        "Those seedlings look healthier than my mood."
       ]
     },
     {
@@ -40,16 +37,10 @@
       "action": "sleep",
       "minutes": 20,
       "emote": "zzz",
-      "note": "catch some rest",
+      "note": "",
       "thoughts": [
-        "Hope the roof holds through the night",
-        "Dreams of more glass shards"
+        "A short nap might keep the roof from feeling heavy."
       ]
     }
-  ],
-  "applied_until": "2026-12-20T01:00:39+00:00",
-  "live_thought": {
-    "text": "Stone's cold, fire's warm, I watch the flames.",
-    "time": "2026-12-20T01:00:39+00:00"
-  }
+  ]
 }
