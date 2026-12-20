@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T00:30:35+00:00",
+    "applied_until": "2026-12-20T01:00:39+00:00",
     "live_thought": {
-      "text": "The seedlings push through frost, stubborn as stone.",
-      "time": "2026-12-20T00:30:35+00:00"
+      "text": "Stone's cold, fire's warm, I watch the flames.",
+      "time": "2026-12-20T01:00:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T00:30:36+00:00",
+    "since": "2026-12-20T01:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.1,
+    "warmth": 78.4,
+    "inspiration": 71.4,
+    "spirit": 85.7
+  },
+  "needs_prev": {
     "rest": 58.8,
     "warmth": 79.2,
     "inspiration": 70.2,
     "spirit": 86.7
   },
-  "needs_prev": {
-    "rest": 60.0,
-    "warmth": 78.8,
-    "inspiration": 67.8,
-    "spirit": 87.6
-  },
-  "needs_at": "2026-12-20T00:30:36+00:00",
+  "needs_at": "2026-12-20T01:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2394,7 +2394,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T00:30:35+00:00",
+    "updated": "2026-12-20T01:00:39+00:00",
     "seen_until": "2026-12-19T23:25:35+00:00"
   },
   "gifts": [
@@ -2540,17 +2540,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-20T00:00:00+00:00",
-      "end": "2026-12-20T01:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "owl",
-        "fox",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-20T01:00:00+00:00",
       "end": "2026-12-20T02:00:00+00:00",
       "kinds": [
@@ -2603,35 +2592,17 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-20T08:00:00+00:00",
+      "end": "2026-12-20T09:00:00+00:00",
+      "kinds": [
+        "fox"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "cartographer-202612192318",
-        "kind": "cartographer",
-        "start": "2026-12-19T23:18:00+00:00",
-        "end": "2026-12-20T00:36:00+00:00",
-        "variant": {
-          "size": 1.07,
-          "hue": -0.027,
-          "mark": "",
-          "age": ""
-        },
-        "with": "bloom-202612200029",
-        "caption": "It seems to listen. It folds its vast, map-marked wings tight against its body and rests in a patch of soft, undisturbed snow. It turns its head slightly toward the warmth of the fire, still as a stone.",
-        "caption_at": "2026-12-19T23:03:18+00:00",
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-19T23:03:17+00:00"
-        },
-        "where": "keep",
-        "render": "cartographer",
-        "nature": "gentle",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2677,5 +2648,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:30:36+00:00"
+  "exported": "2026-12-20T01:00:39+00:00"
 }

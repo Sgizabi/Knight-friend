@@ -1,5 +1,5 @@
 {
-  "points": 88,
+  "points": 92,
   "step": 2,
   "kinds": {
     "fog": {
@@ -198,7 +198,10 @@
         "I speak calmly, asking what it needs. I keep one hand near the fire."
       ],
       "name": "Cartographer Moth",
-      "note": "It rested on the stone near the fire, wings showing more map as it stayed. It ignored offerings and only turned toward the warmth."
+      "note": "It rested on the stone near the fire, wings showing more map as it stayed. It ignored offerings and only turned toward the warmth.",
+      "first": "2026-12-19T23:18:00+00:00",
+      "count": 1,
+      "last": "2026-12-19T23:18:00+00:00"
     }
   },
   "people": {

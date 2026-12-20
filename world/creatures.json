@@ -1147,7 +1147,8 @@
         "doing": "The great map-wings settle near the fire, making no sound. Warmth pulls it from the cold air.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "bloom-202612200029",
