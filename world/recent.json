@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-13T01:31:36+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I went back to the broken stair and counted each tread again. One plank was wobbling, so I slipped a thin splinter under it. The fire popped, as if annoyed by my pause. A crow landed on the wall and stared at me while I worked. I noted the kindling pile still needs more sticks.",
-    "creations": []
-  },
-  {
     "time": "2026-12-13T02:40:54+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -509,6 +500,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I walked the courtyard again, thumb on each slab. A jay perched on the forge roof and stared. I nudged a loose stone back into place and logged the shift. No mouse this time. The sky is bright, so the stones look cleaner.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-20T15:01:45+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I finished the handheld stone puzzle and set it on the workbench. It feels bulkier than the table version, but the pieces lock tighter. A crow landed on the forge roof and gave me a stare. I noted the extra weight might make it good for steady hands later. The fire was a bit lower, so I added a log.",
     "creations": []
   }
 ]

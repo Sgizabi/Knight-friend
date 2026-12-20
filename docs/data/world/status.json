@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-20T15:00:40+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-20T15:01:45+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "tighten the interlocking shape so it holds more glass shards without wobbling",
-  "thought": "The fire is humming, the stones are all in place. I think I’ll keep working on the stone‑fit puzzle today."
+  "note": "",
+  "thought": ""
 }

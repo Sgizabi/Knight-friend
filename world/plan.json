@@ -1,38 +1,27 @@
 {
-  "start": "2026-12-20T13:01:44+00:00",
+  "start": "2026-12-20T15:01:45+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "check stone alignment",
+      "note": "",
       "thoughts": [
-        "Stone still shifts when I step on it",
-        "Jay seems curious"
+        "Need to sand the rough edges",
+        "Wonder if the puzzle will survive a drop"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
+      "place": "courtyard",
+      "action": "pace",
       "minutes": 20,
-      "emote": "spark",
-      "note": "tend bellows",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Bellows squeak louder than the fire",
-        "Need to oil the piston"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "collect dry logs",
-      "thoughts": [
-        "Twigs are too short",
-        "Will the fire stay warm?"
+        "Count each slab again, thumb ready",
+        "Crows seem to like the new logs"
       ]
     },
     {
@@ -40,16 +29,33 @@
       "action": "sit",
       "minutes": 20,
       "emote": "heart",
-      "note": "warm up",
+      "note": "",
       "thoughts": [
-        "Fire is a demanding coworker",
-        "Warmth up a bit"
+        "Fire is finally steady",
+        "Warmth feels nice after cold stone"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Update inventory list",
+        "Forgot where I put the spare lute string"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Seedlings are sprouting fast",
+        "Maybe I can harvest soon"
       ]
     }
-  ],
-  "applied_until": "2026-12-20T14:30:31+00:00",
-  "live_thought": {
-    "text": "Stone warm, fire yawns, I could linger.",
-    "time": "2026-12-20T14:30:31+00:00"
-  }
+  ]
 }
