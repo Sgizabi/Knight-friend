@@ -1,14 +1,18 @@
 {
   "date": "2026-12-20",
-  "tokens": 27396,
+  "tokens": 36668,
   "by_model": {
-    "openai/gpt-oss-120b": 27083,
+    "openai/gpt-oss-120b": 36355,
     "openai/gpt-oss-20b": 313
   },
   "runs": [
     {
       "note": "session 4 release check",
       "tokens": 27396
+    },
+    {
+      "note": "session 4 signs-start meetings",
+      "tokens": 9272
     }
   ]
 }
