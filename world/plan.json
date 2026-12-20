@@ -1,35 +1,35 @@
 {
-  "start": "2026-12-20T01:31:41+00:00",
-  "mood": "content",
+  "start": "2026-12-20T02:40:55+00:00",
+  "mood": "restless",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The fire seems to enjoy the quiet tonight."
-      ]
-    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Should I tighten the forge bolts again?"
+        "These shards keep slipping out"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "cloud",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Those seedlings look healthier than my mood."
+        "Is the fire on a break?"
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Better check those roof boards"
       ]
     },
     {
@@ -39,13 +39,8 @@
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "A short nap might keep the roof from feeling heavy."
+        "Hope the roof holds through the night"
       ]
     }
-  ],
-  "applied_until": "2026-12-20T02:00:40+00:00",
-  "live_thought": {
-    "text": "The stone feels steady under my hands, just as it should.",
-    "time": "2026-12-20T02:00:40+00:00"
-  }
+  ]
 }
