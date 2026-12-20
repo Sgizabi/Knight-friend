@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T04:00:33+00:00",
+    "applied_until": "2026-12-20T04:30:37+00:00",
     "live_thought": {
       "text": "Stone's cold, fire's warm, I watch the flames.",
-      "time": "2026-12-20T04:00:33+00:00"
+      "time": "2026-12-20T04:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T04:00:34+00:00",
+    "since": "2026-12-20T04:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 51.3,
+    "warmth": 81.2,
+    "inspiration": 23.8,
+    "spirit": 86.9
+  },
+  "needs_prev": {
     "rest": 50.0,
     "warmth": 80.6,
     "inspiration": 23.8,
     "spirit": 87.9
   },
-  "needs_prev": {
-    "rest": 43.5,
-    "warmth": 82.4,
-    "inspiration": 22.4,
-    "spirit": 88.9
-  },
-  "needs_at": "2026-12-20T04:00:34+00:00",
+  "needs_at": "2026-12-20T04:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2466,7 +2466,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T04:00:33+00:00",
+    "updated": "2026-12-20T04:30:37+00:00",
     "seen_until": "2026-12-20T02:25:46+00:00"
   },
   "gifts": [
@@ -2719,5 +2719,5 @@
       }
     }
   },
-  "exported": "2026-12-20T04:00:34+00:00"
+  "exported": "2026-12-20T04:30:38+00:00"
 }
