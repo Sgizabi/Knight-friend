@@ -2641,8 +2641,8 @@
           "age": ""
         },
         "with": "cartographer-202612192318",
-        "caption": "It seems to accept what you offer. It lowers its hooded head so the pale bloom faces the stone, and one curling tendril settles near the bowl.",
-        "caption_at": "2026-12-20T00:00:53+00:00",
+        "caption": "It seems to listen. The pale tendrils curl outward in a slow, welcoming spiral as the cloak shifts to reveal the small, dark object left upon the stone. It says: \"For the roots to drink.\" It leaves you something: a seed that grows fast in t",
+        "caption_at": "2026-12-20T00:02:11+00:00",
         "chose": {
           "choice": "speak",
           "at": "2026-12-20T00:02:10+00:00"
@@ -2700,5 +2700,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:02:10+00:00"
+  "exported": "2026-12-20T00:02:11+00:00"
 }
