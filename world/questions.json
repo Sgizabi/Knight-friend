@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261218",
-      "items": [
-        {
-          "id": "t20261218-0",
-          "text": "Why does the wind rattling the roof feel like hammering?"
-        },
-        {
-          "id": "t20261218-1",
-          "text": "Did the icicle drip onto your desk on purpose?"
-        },
-        {
-          "id": "t20261218-2",
-          "text": "What made you count the courtyard stones again?"
-        },
-        {
-          "id": "t20261218-3",
-          "text": "How's the glasshouse seedling leaf holding up?"
-        },
-        {
-          "id": "t20261218-4",
-          "text": "Did the owl stare you down while you added kindling?"
-        },
-        {
-          "id": "t20261218-5",
-          "text": "Is the bathhouse builder finally verified?"
-        }
-      ]
-    },
-    {
       "date": "20261219",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261219-5",
           "text": "Is the bathhouse warm enough for a night‑long soak?"
+        }
+      ]
+    },
+    {
+      "date": "20261220",
+      "items": [
+        {
+          "id": "t20261220-0",
+          "text": "Did the mouse stealing a twig mess up your stone count?"
+        },
+        {
+          "id": "t20261220-1",
+          "text": "Why does the fire sound like it’s on a coffee break?"
+        },
+        {
+          "id": "t20261220-2",
+          "text": "What’s the story behind that glowing skin you were given?"
+        },
+        {
+          "id": "t20261220-3",
+          "text": "Did the jay’s stare make you rethink the forge’s roof?"
+        },
+        {
+          "id": "t20261220-4",
+          "text": "How’s the new Stone‑Fit Puzzle holding up for rainy nights?"
+        },
+        {
+          "id": "t20261220-5",
+          "text": "Is the east wall’s frost line your favorite winter art?"
         }
       ]
     }

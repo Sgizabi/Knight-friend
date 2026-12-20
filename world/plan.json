@@ -1,18 +1,50 @@
 {
-  "start": "2026-12-20T11:00:37+00:00",
-  "mood": "restless",
-  "applied_until": "2026-12-20T12:30:35+00:00",
+  "start": "2026-12-20T13:01:44+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "courtyard",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "check stone alignment",
+      "thoughts": [
+        "Stone still shifts when I step on it",
+        "Jay seems curious"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "tend bellows",
+      "thoughts": [
+        "Bellows squeak louder than the fire",
+        "Need to oil the piston"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "collect dry logs",
+      "thoughts": [
+        "Twigs are too short",
+        "Will the fire stay warm?"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "warm up",
+      "thoughts": [
+        "Fire is a demanding coworker",
+        "Warmth up a bit"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Cold stone under me, but the fire's still yawning.",
-    "time": "2026-12-20T12:30:35+00:00"
-  }
+  ]
 }
