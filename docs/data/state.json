@@ -2641,6 +2641,8 @@
           "age": ""
         },
         "with": "cartographer-202612192318",
+        "caption": "It seems to accept what you offer. It lowers its hooded head so the pale bloom faces the stone, and one curling tendril settles near the bowl.",
+        "caption_at": "2026-12-20T00:00:53+00:00",
         "chose": {
           "choice": "offer",
           "at": "2026-12-20T00:00:51+00:00"
@@ -2698,5 +2700,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:00:51+00:00"
+  "exported": "2026-12-20T00:00:53+00:00"
 }
