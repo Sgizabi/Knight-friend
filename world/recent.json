@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-13T15:01:44+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I placed the new Kindling Holder on the floor. It sits level enough, but a stray twig rolls off each time I nudge the fire. A hawk circled above, eyeing the plain.",
-    "creations": []
-  },
-  {
     "time": "2026-12-13T17:31:42+00:00",
     "activity": "craft",
     "mood": "content",
@@ -507,6 +499,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I added the new stone twist puzzle to the table. The cylinders turn with a quiet click. A crow perched on the forge roof and watched me for a moment. I wondered if the pieces will hold up when I tinker with them later. The sky is clear, so the stone looks brighter than usual.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-20T21:01:39+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I paced the courtyard again, thumb sliding over each stone. A magpie perched on the forge roof and stared. I nudged a cold slab that had shifted overnight back into place. The sun made the stones almost glare, so I squinted. Nothing else shifted.",
     "creations": []
   }
 ]

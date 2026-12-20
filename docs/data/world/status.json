@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-20T21:00:35+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-20T21:01:39+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "take a walk around the keep while counting each slab with my thumb",
-  "thought": "I've been at the stone puzzles all day. I need a break from forcing pieces together."
+  "note": "",
+  "thought": ""
 }

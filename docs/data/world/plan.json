@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-20T19:01:44+00:00",
+  "start": "2026-12-20T21:01:39+00:00",
   "mood": "restless",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The cylinders feel oddly satisfying to spin"
-      ]
-    },
     {
       "place": "courtyard",
       "action": "pace",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Counting stones again feels like a pointless ritual"
+        "Stone feels warmer now",
+        "Magpie still watching"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Check tightness of handheld puzzle",
+        "Maybe tighten a bit more"
       ]
     },
     {
       "place": "forge",
       "action": "stand",
       "minutes": 20,
-      "emote": "exclaim",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "The crow seems more interested in my work than the fire"
+        "Fire needs more logs",
+        "Log shortage again"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "bedroll",
+      "action": "sit",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Those seedlings might need a bit more light today"
+        "Quick rest before evening",
+        "Hope roof holds"
       ]
     }
-  ],
-  "applied_until": "2026-12-20T20:30:37+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stones stay mute, I stare at the glow.",
-    "time": "2026-12-20T20:30:37+00:00"
-  }
+  ]
 }
