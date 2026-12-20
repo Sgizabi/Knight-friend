@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-19T23:31:42+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-20T00:00:51+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "heart",
+  "note": "I set a bowl of warm stew on the stone and tell them the broth is still warm.",
+  "thought": "They smell like old soup, maybe a bowl will do"
 }
