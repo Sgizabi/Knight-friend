@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-20T00:00:50+00:00",
+    "applied_until": "2026-12-20T00:30:35+00:00",
     "live_thought": {
-      "text": "That bloom took the stew, left a fast‑growing seed.",
-      "time": "2026-12-20T00:02:13+00:00"
+      "text": "The seedlings push through frost, stubborn as stone.",
+      "time": "2026-12-20T00:30:35+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T00:02:13+00:00",
+    "since": "2026-12-20T00:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 58.8,
+    "warmth": 79.2,
+    "inspiration": 70.2,
+    "spirit": 86.7
+  },
+  "needs_prev": {
     "rest": 60.0,
     "warmth": 78.8,
     "inspiration": 67.8,
     "spirit": 87.6
   },
-  "needs_prev": {
-    "rest": 59.6,
-    "warmth": 74.2,
-    "inspiration": 63.4,
-    "spirit": 82.5
-  },
-  "needs_at": "2026-12-20T00:02:13+00:00",
+  "needs_at": "2026-12-20T00:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2394,7 +2394,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T00:02:13+00:00",
+    "updated": "2026-12-20T00:30:35+00:00",
     "seen_until": "2026-12-19T23:25:35+00:00"
   },
   "gifts": [
@@ -2629,35 +2629,7 @@
         "render": "cartographer",
         "nature": "gentle",
         "met": true,
-        "times": 0,
-        "stance": "ignore",
-        "stance_says": "Neither pays the other any mind."
-      },
-      {
-        "id": "bloom-202612200029",
-        "kind": "bloom",
-        "start": "2026-12-19T23:56:13+00:00",
-        "end": "2026-12-20T00:26:13+00:00",
-        "variant": {
-          "size": 0.95,
-          "hue": -0.047,
-          "mark": "",
-          "age": ""
-        },
-        "with": "cartographer-202612192318",
-        "caption": "It seems to listen. The pale tendrils curl outward in a slow, welcoming spiral as the cloak shifts to reveal the small, dark object left upon the stone. It says: \"For the roots to drink.\" It leaves you something: a seed that grows fast in t",
-        "caption_at": "2026-12-20T00:02:11+00:00",
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-20T00:02:10+00:00"
-        },
-        "where": "keep",
-        "render": "bloom",
-        "nature": "courteous",
-        "met": true,
-        "times": 2,
-        "stance": "uneasy truce",
-        "stance_says": "They keep an uneasy peace between them."
+        "times": 0
       }
     ],
     "seeing": 2,
@@ -2705,5 +2677,5 @@
       }
     }
   },
-  "exported": "2026-12-20T00:02:13+00:00"
+  "exported": "2026-12-20T00:30:36+00:00"
 }

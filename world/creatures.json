@@ -1189,7 +1189,8 @@
         "doing": "It steps onto the threshold, tendrils curling in the snow. The bloom droops slightly, releasing a faint scent of damp earth.",
         "says": "The broth is no longer warm, but this tale is fresh. I bring a seed of words for the price of a moment's listen."
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     }
   ],
   "planned": [

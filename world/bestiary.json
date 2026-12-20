@@ -1,5 +1,5 @@
 {
-  "points": 86,
+  "points": 88,
   "step": 2,
   "kinds": {
     "fog": {
@@ -25,8 +25,8 @@
       "name": "Coated Wanderer",
       "note": "It accepted the warm stew and lowered its hood. It gave a seed that sprouts quickly in a glasshouse.",
       "first": "2026-11-24T00:41:00+00:00",
-      "count": 2,
-      "last": "2026-12-12T00:10:00+00:00"
+      "count": 3,
+      "last": "2026-12-19T23:56:13+00:00"
     },
     "golem": {
       "first": "2026-11-24T00:41:00+00:00",
