@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T17:30:39+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-21T17:30:42+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue assembling the handheld interlocking stone puzzle to store glass shards",
+  "thought": "The fire's crackle feels steady. The stone puzzle pieces are waiting on the workbench."
 }
