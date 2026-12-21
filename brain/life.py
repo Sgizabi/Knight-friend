@@ -177,7 +177,7 @@ def keep_brief(keep):
         text += " Built: " + ", ".join(built) + "."
     going = under_way(keep)
     if going:
-        text += " Under way: " + going["name"] + "."
+        text += (" Paused: " if going.get("paused") else " Under way: ") + going["name"] + "."
     return text
 
 
@@ -199,8 +199,10 @@ def describe_keep(keep):
                          if names.count(o["name"].casefold()) > 1 else "") for o in objects)
     built = finished_buildings(keep)
     if built:
-        text += "\nWhat you have built in the courtyard: " + "; ".join(
-            f"{b['name']} [{b['place']}] ({building_effect(b)})"
+        text += "\nWhat you have built: " + "; ".join(
+            f"{b['name']} [{b['place']}] ({site_words(b.get('plot'))}; {building_effect(b)})"
+            + "".join(f", {part}: {b[part]['purpose']} with {b[part]['fitting']}"
+                      for part in ("interior", "loft") if b.get(part))
             + (f", but {keep['damage'][b['place']]['how']}: needs mending ('repair' with its [key])" if damaged(keep, b["place"]) else "")
             for b in built)
     finds = keep.get("finds") or []
@@ -208,7 +210,8 @@ def describe_keep(keep):
         text += "\nThings you were given or traded for: " + ", ".join(f["what"] for f in finds[-6:])
     going = under_way(keep)
     if going:
-        text += f"\nUnder way in the courtyard: {going['name']} ({going['done']}/{going['needed']} of the work done)"
+        state = "Paused" if going.get("paused") else "Under way"
+        text += f"\n{state} {site_words(going.get('plot'))}: {going['name']} ({going['done']}/{going['needed']} of the work done)"
     return text
 
 
@@ -221,8 +224,11 @@ def describe_keep(keep):
 # Saved IDs are permanent indices. The last coordinate is the door turn in half
 # turns. Keep the inline, offline copy in keep.html in sync (grounds_test.py).
 COURTYARD = ((-11.9, -2.5, 0), (-11.9, 2.7, 1), (-15.2, -2.5, 0), (-15.2, 2.7, 1))
-PLOTS = len(COURTYARD)  # only these can be chosen or paid for
+PLOTS = len(COURTYARD)  # the courtyard plots (the viewer's NORTH: sites from here on are outside the walls)
 PLOT_SITES = COURTYARD + ((-14, -15, 0), (-9, -15, 0), (-4, -15, 0))
+# Keeper, 12-17: the surveyed northern sites are open to his own designs. False returns
+# them to preview-only; buildings already there stay and can still be finished or refitted.
+NORTH_OPEN = True
 
 
 def preview_sites(keep, reserved=()):
@@ -295,14 +301,30 @@ def has_building(keep, key):
     return any(b.get("key") == key for b in finished_buildings(keep))
 
 
-def free_plots(keep):
+def free_plots(keep, own=True):
+    """Courtyard plots first (the old first-free convention), then the cleared northern
+    sites. Catalogue buildings stay in the courtyard: only his own designs were cleared there."""
     taken = {b.get("plot") for b in keep.get("buildings", [])}
-    return [i for i in range(PLOTS) if i not in taken]
+    yard = [i for i in range(PLOTS) if i not in taken]
+    return yard + (preview_sites(keep) if own and NORTH_OPEN else [])
+
+
+def site_words(plot):
+    """Where a plot is, in his words."""
+    if type(plot) is int and PLOTS <= plot < len(PLOT_SITES):
+        return "on the north path, just outside the walls"
+    return "in the courtyard"
+
+
+def site_ok(plot):
+    return type(plot) is int and 0 <= plot < len(PLOT_SITES)
 
 
 def can_raise(keep):
-    """Building needs the courtyard open, and either a building under way or a free plot."""
-    return repaired(keep, "doorway") and bool(under_way(keep) or free_plots(keep))
+    """New construction only. Refits have a separate target and eligibility check."""
+    going = under_way(keep)
+    return (repaired(keep, "doorway") and not keep.get("alteration")
+            and (not going.get("paused") if going else bool(free_plots(keep))))
 
 
 def catalogue_left(keep):
@@ -324,13 +346,18 @@ def describe_building_options(keep):
         return ""
     going = under_way(keep)
     if going:
-        return (f"\nYou are building {going['name']} in the courtyard ({going['done']}/{going['needed']} "
+        return (f"\nYou are building {going['name']} {site_words(going.get('plot'))} ({going['done']}/{going['needed']} "
                 "of the work done). 'raise' carries on with it; one building at a time.")
+    yard = free_plots(keep, own=False)
     lines = [f"- [{k}] {STRUCTURES[k]['name']}: {STRUCTURES[k]['about']} ({STRUCTURES[k]['needed']} sessions; "
-             f"once built, {STRUCTURES[k]['effect']})" for k in catalogue_left(keep)]
+             f"once built, {STRUCTURES[k]['effect']}; courtyard plots only)" for k in catalogue_left(keep) if yard]
     lines.append(f"- [{OWN}] a building of your own design: you decide what it is and what it's for "
                  f"({OWN_NEEDED} sessions)")
-    return (f"\nThe courtyard has room for {len(free_plots(keep))} more building(s). You could start one "
+    locations = ("courtyard, near north", "courtyard, near south", "courtyard, far north", "courtyard, far south")
+    sites = ", ".join(f"{i} ({locations[i] if i < PLOTS else 'north path, just outside the walls'})"
+                      for i in free_plots(keep))
+    return (f"\nFree building plots: {sites}. Optional JSON key plot (number, first free if omitted). "
+            "You could start one "
             "with 'raise' (subject: the [key], or what you'd build of your own):\n" + "\n".join(lines))
 
 
@@ -338,10 +365,11 @@ def _slug(text):
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")[:24].strip("-")
 
 
-def start_building(keep, key, design=None):
-    """Begin a building on the next free plot. design: for its own (already cleaned)."""
-    plots = free_plots(keep)
-    if not plots or under_way(keep) or not repaired(keep, "doorway"):
+def start_building(keep, key, design=None, *, plot=None):
+    """Omitting the site retains the original next-free-plot convention."""
+    plots = free_plots(keep, own=key == OWN)
+    if (not plots or under_way(keep) or keep.get("alteration") or not repaired(keep, "doorway")
+            or plot is not None and (type(plot) is not int or plot not in plots)):
         return None
     if key in STRUCTURES and key in catalogue_left(keep):
         info = STRUCTURES[key]
@@ -358,7 +386,8 @@ def start_building(keep, key, design=None):
              "needed": OWN_NEEDED, "kind": design["kind"], "look": design["look"]}
     else:
         return None
-    b.update({"plot": plots[0], "done": 0, "started": _now().replace(microsecond=0).isoformat(), "finished": None})
+    b.update({"plot": plots[0] if plot is None else plot, "done": 0,
+              "started": _now().replace(microsecond=0).isoformat(), "finished": None})
     keep["buildings"].append(b)
     return b
 
@@ -366,7 +395,7 @@ def start_building(keep, key, design=None):
 def raise_work(keep):
     """One session's work on the building under way. Returns (building, finished_now)."""
     b = under_way(keep)
-    if not b:
+    if not b or b.get("paused"):
         return None, False
     b["done"] = min(b["needed"], b["done"] + 1)
     if b["done"] >= b["needed"]:

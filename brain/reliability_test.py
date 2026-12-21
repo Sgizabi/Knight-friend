@@ -239,6 +239,9 @@ class WakeTest(OfflineWorld):
             self.wake()
             self.assertEqual(k.load("needs.json", {})["rest"], 46)
 
+    # A full courtyard closes new building only with the northern sites closed
+    # (their opening, keeper 12-17, is covered in session4_test.test_north_sites).
+    @patch.object(k.life, "NORTH_OPEN", False)
     def test_choices(self):
         # Same needs and context for every request. At 11 standard time felling is open, fishing closed.
         baseline = {"draw", "write", "study", "build", "craft", "rest", "sleep", "wander",
@@ -776,6 +779,9 @@ class DecisionTest(OfflineWorld):
         Clock.at += dt.timedelta(hours=1)
         self.assertIsNotNone(k.encounters.due(self.world, asleep=True, queue=False))
 
+    # A full courtyard closes new building only with the northern sites closed
+    # (their opening, keeper 12-17, is covered in session4_test.test_north_sites).
+    @patch.object(k.life, "NORTH_OPEN", False)
     def test_routine_and_reversals(self):
         # 180 synthetic days. Hold the opportunity set constant, including time of day
         # and rest. Exercise real decisions, effects, reflection and periodic reloading.

@@ -26,8 +26,13 @@ def check():
         file.write_text(json.dumps({"buildings": old, "repairs": {"doorway": 3}}))
         before = file.read_bytes()
         keep = life.load_keep(world)
+        # Keeper, 12-17: the northern sites are open to his own designs, never the catalogue.
+        assert life.can_raise(keep) and life.free_plots(keep) == [4, 5, 6]
+        assert life.free_plots(keep, own=False) == [] and not life.start_building(keep, "forge")
+        assert not life.start_building(keep, "forge", plot=4)
+        life.NORTH_OPEN = False
         assert not life.can_raise(keep) and not life.free_plots(keep)
-        assert not life.start_building(keep, "forge")
+        life.NORTH_OPEN = True
         assert life.preview_sites(keep) == [4, 5, 6]
         assert life.preview_sites(keep, [(-14, -13, -12, -11)]) == [5, 6]
         assert life.preview_sites(keep, [(-17, 0, -18, -10)]) == []
@@ -36,10 +41,10 @@ def check():
         life.save_keep(world, keep)
         again = life.load_keep(world)
         assert again == keep and again["buildings"][:4] == old
-        assert life.preview_sites(again) == [5, 6] and not life.can_raise(again)
+        assert life.preview_sites(again) == [5, 6] and life.free_plots(again) == [5, 6]
         del again["buildings"][2]
-        assert life.free_plots(again) == [2]
-    print("Plot identity, reservations, old save and preview round trip passed")
+        assert life.free_plots(again) == [2, 5, 6] and life.free_plots(again, own=False) == [2]
+    print("Plot identity, reservations, old save, open northern sites and round trip passed")
 
 
 if __name__ == "__main__":

@@ -89,13 +89,19 @@ AGE_HISTORY = {"young": 1, "old": 6}   # how much of its kind's past with him a 
 
 def history(world, kind, now, n=HISTORY, person=None):
     """This kind's last few meetings with him, from its side (a person's: only their own)."""
+    def did(s):
+        if s.get("fallback"):                      # (no clear choice: what it saw, not an intent)
+            return "he stood watching"
+        how = str(s.get("how") or "")[:90]
+        return f"he chose to {s.get('choice', '').replace('_', ' ')}" + (f" ({how})" if how else "")
+
     out = []
     for e in [e for e in encounters._lines(world / "encounters.jsonl") if e.get("kind") == kind
               and (person is None or e.get("person") == person)][-n:]:
         t = encounters._parse(e.get("time"))
-        steps = "; then ".join(f"he chose to {s.get('choice', '').replace('_', ' ')} ({s.get('how', '')[:90]}), "
+        steps = "; then ".join(f"{did(s)}, "
                               f"and it went {'his way' if s.get('result') == 'good' else 'your way' if s.get('result') == 'bad' else 'nowhere much'}"
-                              for s in e.get("steps", []))
+                              for s in e.get("steps", []) if not s.get("signs"))   # (before it came, it saw nothing)
         why = f" (you came for: {e['why']})" if e.get("why") else ""
         out.append(f"- {_ago(t, now) if t else 'once'}{why}: {steps or 'you passed by'}")
     return out

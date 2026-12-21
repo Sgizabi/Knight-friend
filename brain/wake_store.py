@@ -3,6 +3,12 @@ import json
 import shutil
 
 
+def json_line(value):
+    """Keep Unicode prose on one physical line even for older splitlines readers."""
+    return json.dumps(value, ensure_ascii=False).translate(
+        {0x85: r"\u0085", 0x2028: r"\u2028", 0x2029: r"\u2029"}) + "\n"
+
+
 def read(path, default):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))

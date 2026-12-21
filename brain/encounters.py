@@ -21,6 +21,7 @@ import creatures
 import life
 import neighbours
 import people
+import wake_store
 
 FLOOR = 25                  # a being can push a need no lower than this
 INJURIES_MOST = 2           # injuries at once
@@ -161,7 +162,7 @@ def _load(path, default):
 def _lines(path):
     out = []
     try:
-        for line in path.read_text(encoding="utf-8").splitlines():
+        for line in path.read_text(encoding="utf-8").split("\n"):
             try:
                 out.append(json.loads(line))
             except json.JSONDecodeError:
@@ -226,7 +227,7 @@ def recent(world: Path, days=7, now=None):
 
 def record(world: Path, entry):
     with (world / "encounters.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        f.write(wake_store.json_line(entry))
 
 
 # --- when he meets one --------------------------------------------------------------------
@@ -441,9 +442,43 @@ def knowledge(entry, person=False):
     return " ".join(parts)
 
 
-def options(ph, kind="", a=None):
-    keys = [k for k in beings.OPTIONS if ph == "signs" or k != "prepare"]
-    out = {k: beings.OPTIONS[k] for k in keys}
+# Before it arrives (keeper, 12-20): only what can be done before it reaches him. It is here after this
+# one step, and the meeting goes on as usual (knight.encounter). Plain outcomes, no dice and no
+# reaction: it isn't there to react. Preparing keeps its one effect, halving a bad turn's odds later on.
+SIGNS_OPTIONS = {
+    "prepare": beings.OPTIONS["prepare"],
+    "watch": "watch for it, from where you are",
+    "hide": beings.OPTIONS["hide"],
+    "leave": "carry on with what you were doing",
+}
+SIGNS_DONE = {
+    "prepare": "You get things ready before it comes.",
+    "watch": "You watch for whatever is coming.",
+    "hide": "You bar the door and wait by the fire.",
+    "leave": "You carry on with what you were doing.",
+}
+# Out at the forest edge or the lake there is no door or fire to go to (review 12-21): the same choice, in
+# words that fit where he is. Odds unchanged.
+AWAY = ("forest", "lake")
+HIDE_AWAY = "take cover where you are and keep still"
+PREPARE_AWAY = "get ready before it arrives: gather your things and keep them close"
+HIDE_AWAY_DONE = "You take cover where you are and keep still."
+
+
+def signs_done(choice, where=None):
+    """What his choice before it arrives comes to (a plain outcome: nothing is there to react)."""
+    return HIDE_AWAY_DONE if choice == "hide" and where in AWAY else SIGNS_DONE[choice]
+
+
+def options(ph, kind="", a=None, where=None):
+    if ph == "signs":
+        out = dict(SIGNS_OPTIONS)
+        if where in AWAY:
+            out.update(prepare=PREPARE_AWAY, hide=HIDE_AWAY)
+        return out
+    out = {k: v for k, v in beings.OPTIONS.items() if k != "prepare"}
+    if where in AWAY:
+        out["hide"] = HIDE_AWAY
     if ph == "here":                               # some have options of their own (a trade, a bout): added, never instead
         out.update(beings.EXTRA_OPTIONS.get(kind, {}))
         if a and is_neighbour(a):                  # (a treat, when they hold out a sack; coming in, when they ask)

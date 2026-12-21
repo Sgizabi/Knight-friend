@@ -27,6 +27,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import craft  # noqa: E402
 import life  # noqa: E402
+import courtyard  # noqa: E402
+import continuity  # noqa: E402
+import field_journal  # noqa: E402
 import letterbox  # noqa: E402
 import site_builder  # noqa: E402
 import visitors as visits  # noqa: E402
@@ -156,7 +159,7 @@ def save(name, value):
 def append_line(name, value):
     path = WORLD / name
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False) + "\n")
+        handle.write(wake_store.json_line(value))
 
 
 def read_lines(name):
@@ -164,7 +167,7 @@ def read_lines(name):
     if not path.exists():
         return []
     rows = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").split("\n"):
         try:
             rows.append(json.loads(line))
         except json.JSONDecodeError:
@@ -825,6 +828,10 @@ class Knight:
         append_line("diary.jsonl", entry)
         print(f"Born: {self.identity['name']} {self.identity['epithet']}")
 
+    def personal_room(self):
+        return not any(getattr(self, key, None) for key in
+                       ("keeper_letter", "visitors", "ask_texts", "ask_news"))
+
     def decide(self, context, round_no):
         extra = ""
         if self.session == "long":
@@ -832,6 +839,11 @@ class Knight:
                      "You may keep working on one thing across rounds, or change course.")
         if self.events:
             extra += "\nEarlier this evening: " + "; ".join(e["summary"] for e in self.events)
+        if not round_no:
+            page, self.bookmark_page = continuity.recall(self.diary, self.memory.get("bookmark_after", 0))
+            for item in (continuity.reminders(self.memory, continuity.today(now())), page):
+                if item:
+                    extra += "\n" + item
         pastimes = self.memory["pastimes"]
         if pastimes:
             extra += ("\n\nPastimes you came up with yourself (choose one by its [key] as the activity):\n"
@@ -844,9 +856,9 @@ class Knight:
         if not life.repair_jobs(self.keep):
             activities.remove("repair")          # the keep is whole: nothing left to mend
         spent = self.needs["rest"] <= SPENT
-        if life.can_raise(self.keep) and not spent and not weather.blocks_courtyard(weather.at(self.sky, now())):
-            extra += "\n" + life.describe_building_options(self.keep)
-        else:
+        work = courtyard.available(self.keep) and not spent and not weather.blocks_courtyard(weather.at(self.sky, now()))
+        extra += "\n" + courtyard.options(self.keep, work, self.personal_room())
+        if not work:
             activities.remove("raise")
         trips = []
         for trip in outdoors.ACTIVITIES:         # outside the walls: offered only when he can go now
@@ -880,7 +892,7 @@ class Knight:
             f"activity must be one of {choices}. mood must be one of {MOODS}.\n"
             "subject: what it is about (a topic to study, a thing to draw or write about, a page "
             "to build, an object to craft, for 'repair' the [key] of the part of the keep to "
-            "mend, or for 'raise' the [key] of a building to start or what you'd build of your own). "
+            "mend, or for 'raise' the open plan, a building [key] or what you'd build of your own). "
             "project: for 'build', the [slug] of an unfinished workshop project to "
             "continue, or 'new'.\n"
             'Reply as JSON: {"waking_thought": "", "mood": "", "activity": "", "subject": "", '
@@ -897,6 +909,8 @@ class Knight:
             data["activity"] = "rest"
         data["mood"] = choice(data.get("mood"), MOODS, "content")
         data["subject"] = str(data.get("subject") or "")[:120]
+        if "plot" in data:
+            data["plot"] = courtyard.plot_number(data["plot"])
         data["waking_thought"] = str(data.get("waking_thought") or "")[:160]
         data["intention"] = str(data.get("intention") or "")[:240]
         return data
@@ -923,8 +937,11 @@ class Knight:
             site = life.pick_repair(self.keep, decision["subject"])
             place = (f"repair:{site}" if site in life.REPAIRS else site) if site else "fire"
         if activity == "raise":   # walk out to the plot it's building on
-            going = life.under_way(self.keep)
-            plot = going["plot"] if going else (life.free_plots(self.keep) or [None])[0]
+            going = courtyard.current(self.keep)
+            plots = life.free_plots(self.keep)
+            plot = going["plot"] if going else decision.get("plot", (plots or [None])[0])
+            if not life.site_ok(plot) or (not going and plot not in plots):
+                plot = None
             place = f"raise:{plot}" if plot is not None else "courtyard"
         self.set_status(True, place, action, "dots", decision.get("intention") or decision["subject"],
                         thought=decision.get("waking_thought", ""))
@@ -946,8 +963,9 @@ class Knight:
                 summary += f". Waking thought: {decision['waking_thought']}"
             result = {"summary": summary, "ok": True}
         effects = life.PASTIME_KINDS[pastime["kind"]] if pastime else life.activity_effects(activity, self.keep)
-        life.change(self.needs, effects, self.keep)
-        if activity in HEAVY_WORK and self.body["injuries"]:   # an injury makes heavy work harder
+        if not result.get("rejected"):
+            life.change(self.needs, effects, self.keep)
+        if activity in HEAVY_WORK and self.body["injuries"] and not result.get("rejected"):
             life.change(self.needs, {"rest": encounters.work_strain(self.body)})
         if activity in ("draw", "write", "build", "craft"):
             life.change(self.needs, {"spirit": 8 if result.get("creation") or result.get("ok") else -6})
@@ -960,6 +978,17 @@ class Knight:
             result["label"] = f"{activity} attempt"
         if pastime:
             result["label"] = pastime["name"]
+        if activity != "raise" and not fallback and self.personal_room():
+            change = courtyard.manage(self.keep, decision.get("works"), iso())
+            if change and change.get("refused"):
+                result["summary"] += ". Also: " + change["summary"]
+            elif change:
+                result["construction"] = change.pop("summary")
+                result["summary"] += ". Also " + result["construction"]
+                result.update(change)
+        if "plan" in result:
+            append_line("construction.jsonl", {"time": iso(), **{
+                key: result[key] for key in ("change", "plan", "previous") if key in result}})
         result["mood"] = decision["mood"]
         self.events.append(result)
         # evidence for beliefs it may form later ("mending things lifts me"): no AI involved
@@ -1042,30 +1071,50 @@ class Knight:
     def do_raise(self, decision):
         """A session's work on a building in the courtyard; the first one starts it (a building
         from the catalogue, or one it designs itself)."""
-        going, started = life.under_way(self.keep), False
+        if (not courtyard.available(self.keep) or self.needs["rest"] <= SPENT
+                or weather.blocks_courtyard(weather.at(self.sky, now()))):
+            return {"summary": "could not work in the courtyard", "rejected": True}
+        going, started = courtyard.current(self.keep), False
+        if "plot" in decision and (type(decision["plot"]) is not int or
+                decision["plot"] not in ([going["plot"]] if going else life.free_plots(self.keep))):
+            return {"summary": "the requested plot was unavailable; no work done", "rejected": True}
+        if "alteration" in self.keep:
+            return courtyard.work(self.keep, iso())
         if not going:
-            wanted = decision["subject"].lower()
-            key = next((k for k in life.catalogue_left(self.keep) if k in wanted), None)
+            wanted = decision["subject"].strip("[] ").lower()
+            key = wanted if wanted in life.catalogue_left(self.keep) else None
+            if not key and (not wanted or wanted in life.STRUCTURES):
+                return {"summary": "no available design selected; no work done", "rejected": True}
+            if key and not life.free_plots(self.keep, own=False):
+                return {"summary": f"no courtyard plot is free for {life.STRUCTURES[key]['name']} (the catalogue "
+                                   "buildings fit only the courtyard); no work done", "rejected": True}
+            if key and decision.get("plot") not in (None, *life.free_plots(self.keep, own=False)):
+                return {"summary": f"{life.STRUCTURES[key]['name']} fits only a courtyard plot; no work done",
+                        "rejected": True}
             if key:
-                going = life.start_building(self.keep, key)
+                going = life.start_building(self.keep, key, plot=decision.get("plot"))
             else:
-                design = self.design_building(decision["subject"])
+                site = decision.get("plot", (life.free_plots(self.keep) or [None])[0])
+                design = self.design_building(decision["subject"], life.site_words(site))
                 if not design:
-                    return {"summary": "paced out the courtyard and sketched ideas for a building in the dirt, "
-                                       "but nothing felt right yet", "ok": False}
-                going = life.start_building(self.keep, life.OWN, design)
+                    return {"summary": f"paced out a building spot {life.site_words(site)}, and sketched ideas "
+                                       "for it in the dirt, but nothing felt right yet", "ok": False}
+                going = life.start_building(self.keep, life.OWN, design, plot=decision.get("plot"))
             if not going:
                 return {"summary": "looked over the courtyard, but there's no room left to build", "ok": False}
             started = True
         b, finished = life.raise_work(self.keep)
         if finished:
+            if "purpose" in b:
+                b["interior"] = dict(purpose=b.pop("purpose"), fitting=b.pop("fitting"))
             life.change(self.needs, {"spirit": 20})
-            return {"summary": f"finished building {b['name']} in the courtyard! Now {life.building_effect(b)}",
-                    "ok": True}
-        return {"summary": f"{'started building' if started else 'worked on'} {b['name']} in the courtyard "
-                           f"({b['about']}; {b['done']}/{b['needed']} of the work done)", "ok": True}
+            return {"summary": f"finished building {b['name']} {life.site_words(b.get('plot'))}! Now {life.building_effect(b)}",
+                    "ok": True, "plan": dict(b), "change": "finished"}
+        return {"summary": f"{'started building' if started else 'worked on'} {b['name']} {life.site_words(b.get('plot'))} "
+                           f"({b['about']}; {b['done']}/{b['needed']} of the work done)", "ok": True,
+                "plan": dict(b), "change": "started" if started else "progress"}
 
-    def design_building(self, idea):
+    def design_building(self, idea, where="in the courtyard"):
         """Its own building: it decides what and what for; the look is a choice of safe parts."""
         idea = str(idea or "").strip()
         hint = (f"You had this in mind: {idea[:120]}. " if idea and idea.lower() not in ("own", "[own]", "my own")
@@ -1073,7 +1122,7 @@ class Knight:
         look = "; ".join(f"{part}: one of {options}" for part, options in life.LOOK.items())
         data = self.ask("design", (
             f"{life.describe_keep(self.keep)}\n\n"
-            "You're about to build something of your own in the courtyard: a small building, about "
+            f"You're about to build something of your own {where}: a small building, about "
             f"three paces across, that you can walk into. {hint}Decide what it is and what it's for in "
             "your life here. Keep it plain and real: something you could put up by hand from stone, "
             "timber and wattle. Nothing religious (no shrines, chapels or temples).\n"
@@ -1087,7 +1136,7 @@ class Knight:
         design = life.validate_building(data)
         if not design:
             return None
-        allowed, why = self.check("building in the courtyard", design["name"], f"{design['name']}: {design['about']}")
+        allowed, why = self.check(f"building {where}", design["name"], f"{design['name']}: {design['about']}")
         if not allowed:
             print(f"  [building design held back: {why}]")
             return None
@@ -1413,6 +1462,9 @@ class Knight:
         length = ("40-160 words; it was a long evening, so there may be more to say"
                   if self.session == "long" else
                   "15-90 words; one or two lines is fine when not much happened")
+        day = continuity.today(now())
+        # Don't turn incoming correspondence into persistent goals or anniversaries.
+        personal = not letter and self.personal_room()
         data = self.ask("reflect", (
             f"{self.context(None, letter)}\n\nWhat you did just now:\n{happened}\n{letter_part}"
             f"{project_part}\n\nBefore you settle, write in your diary (first person, honest, "
@@ -1454,6 +1506,7 @@ class Knight:
             f"mood: one of {MOODS}. emote: one of {EMOTES}. place: one of {self.plan_places(self.trip())}. "
             f"action: one of {ACTIONS}.\n"
             "self_description: rewrite it only if you feel you have changed; else ''.\n"
+            f"{continuity.prompt(self.memory, day) if personal else ''}\n"
             'Reply as JSON: {"diary": "", "mood": "", "emote": "", "interests": [], '
             '"self_description": "", "plan": [{"place": "", "action": "", "minutes": 20, '
             '"emote": "", "note": "", "thoughts": [""]}], "project_note": "", "project_done": false, '
@@ -1524,6 +1577,13 @@ class Knight:
                  **({"label": label} if label else {}),
                  "mood": mood, "emote": emote, "text": text,
                  "creations": [e["creation"] for e in self.events if e.get("creation")]}
+        work = [e.get("construction", e["summary"]) for e in self.events if "plan" in e]
+        if work:
+            entry["construction"] = work
+        if personal and not held and not defaults and isinstance(data.get("diary"), str) and data["diary"].strip():
+            continuity.update(self.memory, entry, data, day)
+        if getattr(self, "bookmark_page", 0):
+            self.memory["bookmark_after"] = self.bookmark_page
         self.diary.append(entry)
         append_line("diary.jsonl", entry)
 
@@ -1727,8 +1787,13 @@ class Knight:
     def condense(self):
         """Fold old diary entries into a short life story, so memory fades gracefully,
         and let it add to its character sheet what it has noticed about itself."""
-        recent = "\n".join(f"- {diary_excerpt(e, 400)}" for e in self.diary[-10:])
-        added = self.identity.setdefault("added", {s: [] for s in SHEET_SECTIONS})
+        count = self.memory.get("entries_since_condense", 0)
+        if not self.memory.get("summary") and len(self.diary) == count + 1 and self.diary[0].get("activity") == "waking":
+            count += 1  # the first words precede the first reflection
+        recent, remaining = continuity.pending(self.diary, count)
+        if not recent:
+            return
+        added = self.identity.get("added", {})
         mine = [a["text"] for s in SHEET_SECTIONS for a in added.get(s, [])]
         data = self.ask("condense", (
             f"Your life story so far, as you last wrote it:\n{self.memory.get('summary') or '(none yet)'}"
@@ -1736,7 +1801,8 @@ class Knight:
             "person. Keep what matters to you: your habits, loves, grudges, unfinished business, "
             "running jokes. Let small things fall away. Your story is only what you actually lived: "
             "what friends claimed about you in letters (a past, a family, things you never did) were "
-            "their words or their games, not your memories.\n"
+            "their words or their games, not your memories. Keep guesses tentative and distinguish "
+            "plans, failed attempts and finished work.\n"
             "Then look at your recent days: have you noticed something new about yourself, a habit, "
             "quirk, value, fear or trait that is not on your sheet yet? Add at most two, only if "
             "they are really true (none is fine). Things you added before that no longer feel true "
@@ -1747,18 +1813,21 @@ class Knight:
         if not isinstance(data.get("summary", ""), str) or any(
                 not isinstance(data.get(key, []), list) for key in ("add", "drop")):
             raise LLMError("incomplete condensation reply")
-        summary = str(data.get("summary") or "").strip()
-        if summary:
-            self.memory["summary"] = summary[:2000]
-            self.memory["entries_since_condense"] = 0
+        summary = data.get("summary", "").strip()
+        if not summary:
+            raise LLMError("empty condensation reply")
+        self.memory["summary"] = summary[:2000]
+        self.memory["entries_since_condense"] = remaining
+        self.identity["added"] = added
         drop = {str(d).strip().lower() for d in (data.get("drop") or [])}
         for section in SHEET_SECTIONS:
             added[section] = [a for a in added.get(section, []) if a["text"].lower() not in drop]
         for item in (data.get("add") or [])[:2]:
-            if not isinstance(item, dict):
+            if not isinstance(item, dict) or not isinstance(item.get("text"), str):
                 continue
             section, text = str(item.get("section", "")).lower(), str(item.get("text", "")).strip()[:140]
-            if section in SHEET_SECTIONS and text and len(added[section]) < 6:
+            if (section in SHEET_SECTIONS and text and len(added[section]) < 6
+                    and not any(a["text"].casefold() == text.casefold() for a in added[section])):
                 added[section].append({"text": text, "since": iso()})
                 print(f"  noticed about itself ({section}): {text}")
 
@@ -1899,10 +1968,23 @@ class Knight:
                 minds.settle_in(a, m, entry)
                 print(f"  its mind: {m['approach']}: {m['why']}")
         helped = {"count": 0, "names": [], "unnamed": 0}
+        journal_prompt = ""
         helpable = creatures.nature_of(a) in visits.HELP_NATURES   # (help counts from its signs on)
+        arrived = False      # (it came into sight during the meeting, after a step of its signs: keeper, 12-20)
         for step in range(1, encounters.STEPS_MOST + 1):
-            ph = encounters.phase(a)
-            opts = encounters.options(ph, kind, a)
+            ph = "here" if arrived else encounters.phase(a)
+            prior = ""
+            if ph == "here" and field_journal.JOURNAL and not journal_prompt:
+                rows = read_lines("encounters.jsonl")
+                latest, guess = field_journal.previous(rows, kind, person)
+                told = field_journal.last_report(rows, kind, person)
+                journal_prompt = field_journal.prompt(latest, guess)
+                if guess:
+                    prior = f"\nYour earlier guess ({guess['time'][:10]} UTC, still uncertain): {guess['theory']}"
+                if told:
+                    prior += (f"\nAn earlier report ({told['time'][:10]} UTC; what you were told, not something "
+                              f"you saw): {told['report']}")
+            opts = encounters.options(ph, kind, a, where)
             sc = encounters.scene(a, entry, best["step"], ph, history, best)
             if not history and outdoors.where_words(where, out_place):
                 sc = outdoors.where_words(where, out_place) + " " + sc
@@ -1924,18 +2006,21 @@ class Knight:
             prompt = (
                 f"It is {part_of_day()}. {weather.describe(self.sky)} You were {doing}.\n"
                 f"{life.describe_needs(self.needs)}\n{encounters.describe_body(self.body)}\n\n"
-                f"{sc}\n{known}\n" + (f"\nSo far:\n{so_far}\n" if so_far else "") +
+                f"{sc}\n{known}{prior}\n" + (f"\nSo far:\n{so_far}\n" if so_far else "") +
                 (f"\nThings you have made, if any are of use: {', '.join(o['name'] for o in self.keep['objects'][-8:])}.\n"
                  if self.keep.get("objects") else "") +
                 (f"Things you were given or traded for: {', '.join(f['what'] for f in self.keep['finds'][-6:])}.\n"
                  if person and self.keep.get("finds") else "") +
                 (outdoors.fish_line(self.keep) + "\n" if outdoors.is_open() and outdoors.fish_line(self.keep) else "") +
-                "\nWhat do you do? It is yours to decide; no option is the right one, and each has its "
-                "own risks and rewards:\n" + "\n".join(f"- [{k}] {v}" for k, v in opts.items()) +
+                ("\nIt hasn't reached you yet; it will be here in a moment. What do you do first? It is yours to "
+                 "decide; no option is the right one:\n" if ph == "signs" else
+                 "\nWhat do you do? It is yours to decide; no option is the right one, and each has its "
+                 "own risks and rewards:\n") + "\n".join(f"- [{k}] {v}" for k, v in opts.items()) +
                 "\nOr something of your own: describe it in how, and put in choice the option above it is closest to.\n"
                 'Reply as JSON: {"thought": "what goes through your head, under 15 words, in your voice", '
                 f'"choice": "one of {list(opts)}", "how": "what you do, one or two plain sentences, first person"}}')
-            data = self.ask("encounter", prompt, max_tokens=1400, effort="medium" if step == 1 else "low",
+            first_sight = ph == "here" and all(h.get("signs") for h in history)   # (more thought where it counts)
+            data = self.ask("encounter", prompt, max_tokens=1400, effort="medium" if first_sight else "low",
                             temperature=0.9)
             choice = str(data.get("choice") or "").strip().lower().replace(" ", "_").strip("[]")
             fallback = choice not in opts
@@ -1956,6 +2041,18 @@ class Knight:
             (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
             self.set_status(True, place, action, emote, how[:100], thought=thought)
             preview(f"{self.identity['name']} faces something")
+            if ph == "signs":
+                # Not here yet: a plain outcome, nothing for it to react to (no caption: the page's caption
+                # is what the being did). Then it is here, and the meeting goes on.
+                prepared = prepared or choice == "prepare"
+                history.append({"choice": choice, "how": how, "thought": thought, "signs": True,
+                                "happened": encounters.signs_done(choice, where) + " Then it is here.",
+                                **({"fallback": "invalid"} if fallback else {}), "result": "neutral"})
+                print(f"  encounter {step} (its signs): {choice}: {how[:80]}")
+                arrived = True
+                if ENCOUNTER_PAUSE:
+                    time.sleep(ENCOUNTER_PAUSE)
+                continue
             out = encounters.resolve(a, choice, how, {
                 "needs": self.needs, "body": self.body, "keep": self.keep, "entry": entry, "prepared": prepared,
                 "step": step, "week": encounters.recent(WORLD), "now": now(), "said": [h["happened"] for h in history],
@@ -1988,28 +2085,36 @@ class Knight:
             if ENCOUNTER_PAUSE:
                 time.sleep(ENCOUNTER_PAUSE)
         exchange_text = " ".join(f"{creatures.KINDS[e['kind']]['name']}: {minds.told(e['does'], e['says'])}"
-                                 for e in exchange)
-        story = encounters.scene(a, entry, best["step"], "here", [], best) + "\n" + (
+                                 for e in exchange if shown_exchange)
+        observed = encounters.scene(a, entry, best["step"], ph, [], best)
+        story = observed + "\n" + (
             exchange_text + "\n" if exchange_text else "") + "\n".join(
             f"- {recount(h)}" for h in history)
         try:
             after = self.ask("encounter_after", (
-                f"{story}\n\nIt is over, for now.\n"
+                f"{story}\n\nIt is over, for now.\n{journal_prompt}\n"
                 'Reply as JSON: {"thought": "under 15 words, in your voice", ' +
                 (f'"name": "who they are to you, a few words (their name, if they gave it){" (you have called them " + entry["name"] + "; keep it unless you have a reason)" if entry.get("name") else ""}", '
                  '"note": "one or two plain sentences for your own record of the people you meet on the road: who they are, '
-                 'and anything you learned about them. Only what happened above; add nothing that did not."}' if person else
+                 + ('and what you saw of them yourself (what they told you goes in report)' if journal_prompt else
+                    'and anything you learned about them') +
+                 '. Only what happened above; add nothing that did not."}' if person else
                  f'"name": "what you call it, a few words{" (you have called it " + entry["name"] + "; keep it unless you have a reason)" if entry.get("name") else ""}", '
                  '"note": "one or two plain sentences for your own record of the beings you meet: what it is like, '
-                 'and anything you learned about it. Only what happened above; add nothing that did not.'
+                 + ('and what you saw of it yourself' if journal_prompt else 'and anything you learned about it') +
+                 '. Only what happened above; add nothing that did not.'
                  + (neighbours.CORRECT if nb and entry.get("note") else "") + '"}')), max_tokens=700, temperature=0.8)
         except LLMError as err:
             if isinstance(err, DailyLimit):
                 self.note_limit = err  # finish recording the encounter before marking the day spent
             print(f"  [no note this time: {err}]")
             after = {}
-        name = re.sub(r"\s+", " ", str(after.get("name") or "")).strip(" .\"")[:50]
-        note = re.sub(r"\s+", " ", str(after.get("note") or "")).strip()[:300]
+        journal = field_journal.page_for(after, latest, guess) if journal_prompt else {}
+        raw_name = after.get("name")
+        name = (re.sub(r"\s+", " ", raw_name).strip(" .\"")[:50]
+                if ph == "here" and isinstance(raw_name, str) else "")
+        raw_note = journal.get("observation") if journal_prompt else after.get("note")
+        note = re.sub(r"\s+", " ", raw_note).strip()[:300] if ph == "here" and isinstance(raw_note, str) else ""
         if name:
             entry["name"] = name
         if note:
@@ -2021,7 +2126,7 @@ class Knight:
                 if nb:                              # (what came of it: the treat, the trick, the turn, for the page and after)
                     x["nb"], x["nature"] = a["nb"], a.get("nature", x.get("nature"))
                 x["met"] = {"outcome": final, "steps": len(history), "time": iso()}
-                x["seen"] = True
+                x["seen"] = ph == "here"
                 if a.get("mind"):
                     x["mind"] = a["mind"]
                 if exchange:
@@ -2032,14 +2137,14 @@ class Knight:
                 # the one it came with was met too (a companion pair only; an independent
                 # second gets its own encounter, in its turn, and is never stamped "with")
                 x["met"] = {"outcome": "with", "time": iso()}
-                x["seen"] = True
-                x["with_met"] = True
+                x["seen"] = ph == "here"
+                x["with_met"] = ph == "here"
                 if exchange:
                     x["reacted"] = True
         partner_stance = partner.get("stance", "") if partner else ""
         if a.get("with_kind"):
             creatures.note_relation(state, kind, a["with_kind"], a.get("stance", ""), partner_stance)
-            if partner and partner.get("met", {}).get("outcome") == "with":
+            if ph == "here" and partner and partner.get("met", {}).get("outcome") == "with":
                 # a bestiary note for the partner, only when Rooken actually saw it with the lead
                 pentry = best["kinds"].setdefault(partner["kind"], {})
                 if not pentry.get("note"):
@@ -2047,6 +2152,7 @@ class Knight:
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
         (WORLD / "bestiary.json").write_text(json.dumps(best, indent=2, ensure_ascii=False), encoding="utf-8")
         encounters.record(WORLD, {"time": iso(start), "id": a["id"], "kind": kind, "woke": woke, "steps": history,
+                                  **({"journal": journal} if journal else {}),
                                   **({"where": where} if where != "keep" or out_place else {}),
                                   **({"person": person} if person else {}),
                                   "injury": any(h.get("injury") for h in history),
@@ -2060,7 +2166,7 @@ class Knight:
         self.memory["beings_since"].append({"time": iso(start), "kind": kind, "text": (
             ("It woke you in the night. " if woke else "It interrupted your nap. " if nap else "")
             + (outdoors.where_words(where, out_place) + " " if out_place else "")
-            + encounters.scene(a, entry, best["step"], "here", [], best)
+            + observed
             + (f" Visitors outside the walls tried to help drive it off: {visits.helpers_line(helped)}." if helped["count"] else "")
             + (" " + exchange_text if exchange_text else "") + " " + told)[:900]})
         if after.get("thought"):
@@ -2383,6 +2489,7 @@ class Knight:
         self.catch_up()
         self.rest_on_waking = self.needs["rest"]
         letter = self.new_letter()
+        self.keeper_letter = bool(letter)
         if letter:
             life.change(self.needs, {"spirit": 15})
         self.visitors = letterbox.take_unread(WORLD)   # friends' letters waiting at the gate
