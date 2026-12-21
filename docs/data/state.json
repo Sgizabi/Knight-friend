@@ -2801,8 +2801,8 @@
           "age": "",
           "kind": "tinker"
         },
-        "caption": "You do what you can before they reach the keep. Odo parks the mule on the grass and lays out the whetstone, nails, and bell on the cloth. Odo says: \"Morning, sir. Just finished the loop of the road and dropped by for a swap. Got a good whet",
-        "caption_at": "2026-12-21T15:02:05+00:00",
+        "caption": "You watch. Odo goes on with what they came for. The mule brays softly as the cart settles on the grass, and Odo spreads his cloth of whetstones and nails over a flat stone, nodding politely toward the courtyard wall. Odo says: \"Good morning",
+        "caption_at": "2026-12-21T15:03:25+00:00",
         "person": {
           "id": "pedlar-tinker",
           "kind": "pedlar",
@@ -2876,5 +2876,5 @@
       }
     }
   },
-  "exported": "2026-12-21T15:03:22+00:00"
+  "exported": "2026-12-21T15:03:25+00:00"
 }
