@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The relit keep · beside the old look</title>
+<!-- The relit keep (now keep.html itself) beside the old look. Both are the demo keep (a made-up day: nothing live is read or written).
+     Left: keep-today.html?demo, a local copy of the page as it was before the relit build, not kept in git; make it with
+     git show 50f90144:docs/keep.html > docs/keep-today.html. Right: keep.html?demo. Same hour, same view. -->
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; flex-direction:column; background:#0b0d14; color:#efe6d2; font:15px Georgia, serif; }
+  #bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 12px; border-bottom:1px solid #2a2e3c; }
+  #bar b { font-weight:400; font-size:17px; margin-right:6px; }
+  .grp { display:flex; gap:2px; border:1px solid #39405a; border-radius:20px; padding:2px; }
+  button { font:inherit; font-size:14px; color:inherit; background:transparent; border:0; border-radius:16px; padding:5px 11px; cursor:pointer; }
+  button:hover { background:#ffffff14; } button[aria-pressed=true] { background:#efdcb4; color:#14171f; }
+  #out { font:12px Arial, sans-serif; color:#b8c2d6; }
+  #frames { flex:1; display:flex; min-height:0; }
+  figure { margin:0; flex:1; position:relative; min-width:0; }
+  figure + figure { border-left:2px solid #0b0d14; }
+  figcaption { position:absolute; left:10px; top:8px; z-index:2; pointer-events:none; font:600 11px Arial, sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#f2dfba; text-shadow:0 1px 6px #000; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  body.one figure.today { display:none; } body.today figure.relit { display:none; }
+  @media (max-width:760px) { #frames { flex-direction:column; } figure + figure { border-left:0; border-top:2px solid #0b0d14; } }
+</style>
+<div id="bar">
+  <b>The relit keep</b>
+  <div class="grp" id="hours"></div>
+  <div class="grp" id="views"></div>
+  <div class="grp" id="show"></div>
+  <button id="measure" title="Frames a second in each keep, measured one at a time">Measure</button>
+  <span id="out"></span>
+</div>
+<div id="frames">
+  <figure class="today"><figcaption>Today</figcaption><iframe id="fToday" title="Today's keep"></iframe></figure>
+  <figure class="relit"><figcaption>Relit</figcaption><iframe id="fRelit" title="The relit keep"></iframe></figure>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const HOURS = { Day: 13, Dusk: 18.5, Night: 23 };
+const VIEWS = {   // free camera [position, look at]
+  Courtyard: [[3.2, 3.1, 6.8], [-3, .9, -.8]],
+  'From the south': [[4, 9, 34], [-6, 2, -4]],
+  'Forest edge': [[-22, 4.5, 14], [-44, 4, -10]],
+  'Lake': [[12, 4.2, 9], [30, 2, 30]],
+  Rooken: null,   // close by him, wherever he is now
+};
+let hour = 'Night', view = 'Courtyard', show = 'Both';
+const frames = () => [$('fToday'), $('fRelit')].filter(f => getComputedStyle(f.parentNode).display !== 'none');
+const K = f => f.contentWindow?.__keep;
+function group(id, names, pick, get) {
+  for (const n of names) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { pick(n); sync(); }; $(id).appendChild(b); }
+  const mark = () => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.textContent === get()); };
+  mark(); return mark;
+}
+const marks = [group('hours', Object.keys(HOURS), n => hour = n, () => hour), group('views', Object.keys(VIEWS), n => view = n, () => view),
+               group('show', ['Both', 'Relit only', 'Today only'], n => show = n, () => show)];
+function apply(f) {
+  const k = K(f); if (!k) return false;
+  k.setHour(HOURS[hour]);
+  if (view === 'Rooken') { const p = k.K.root.position; k.view([p.x + 1.6, p.y + 1.7, p.z + 2.4], [p.x, p.y + 1.1, p.z]); }
+  else if (VIEWS[view]) k.view(...VIEWS[view]);
+  return true;
+}
+function sync() {
+  marks.forEach(m => m());
+  document.body.className = show === 'Relit only' ? 'one' : show === 'Today only' ? 'today' : '';
+  for (const f of frames()) apply(f);
+}
+const base = `../keep.html?demo&hour=${HOURS[hour]}`;
+$('fToday').src = base.replace('keep.html', 'keep-today.html'); $('fRelit').src = base;
+// A keep that never starts (most often: keep-today.html not made yet, see the top) says so, and Measure waits for both.
+const ready = new Set();
+for (const f of [$('fToday'), $('fRelit')]) f.onload = () => {
+  let tries = 0;
+  const tryIt = () => { if (apply(f)) { ready.add(f); $('measure').disabled = ready.size < 2; return; }
+    if (++tries < 40) return setTimeout(tryIt, 300);
+    $('out').textContent = (f === $('fToday') ? 'Today’s keep did not start: make docs/keep-today.html first (git show 50f90144:docs/keep.html > docs/keep-today.html).'
+      : 'The relit keep did not start: see its console.'); };
+  setTimeout(tryIt, 600); };
+$('measure').disabled = true;
+// Measure: real frames per second, each keep on its own for a few seconds (both at once would share the machine).
+const fps = f => new Promise(res => { const w = f.contentWindow; let n = 0, t0 = 0;
+  const step = now => { if (!t0) t0 = now; n++; if (now - t0 < 4000) w.requestAnimationFrame(step); else res(Math.round((n - 1) * 1000 / (now - t0))); };
+  w.requestAnimationFrame(step); });
+$('measure').onclick = async () => {
+  const was = show, res = [];
+  for (const [name, f] of [['Today only', $('fToday')], ['Relit only', $('fRelit')]]) {
+    show = name; sync(); $('out').textContent = `measuring ${name === 'Today only' ? 'today' : 'relit'}…`;
+    await new Promise(r => setTimeout(r, 1500));
+    res.push(`${name === 'Today only' ? 'today' : 'relit'} ${await fps(f)} fps (${K(f)?.quality})`);
+  }
+  show = was; sync();
+  $('out').textContent = res.join(' · ') + ' — frames a second over 4 s, each alone; most screens top out at 60.';
+};
+</script>
+</html>

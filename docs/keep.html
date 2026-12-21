@@ -194,12 +194,28 @@ let state = injected ? injected.state : null;
 // =====================================================================================
 // Renderer, scene, camera
 // =====================================================================================
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+// (?demo&webgl1: as a browser without WebGL 2 sees it, for the WebGL 1 check in docs/dev/webgl1-check.js)
+const oldGL = DEMO && params.has('webgl1') ? document.createElement('canvas') : null;
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance',
+  ...(oldGL ? { canvas: oldGL, context: oldGL.getContext('webgl', { antialias: true }) } : {}) });
+// WebGL 1 has the derivative functions (fwidth, dFdx: crisp stars, the ridges' faces) only by extension, nearly
+// everywhere; where it lacks even that, the sky and ridges take a plainer path (DERIV undefined) rather than fail.
+const DERIV = renderer.capabilities.isWebGL2 || renderer.extensions.has('OES_standard_derivatives');
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;          // shadows are redrawn on our own schedule
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+// Colours go to the screen as they are (the relit keep, 12-17: no film filter, as in the Last Witness study),
+// but for one part of a filter at night: a 'toe' that presses down only the darkest tones, c*c/(c+t), so the
+// courtyard is as dark as it was while lit things stay bright. t rides in toneMappingExposure (0 by day and dusk:
+// colours pass unchanged; set in updateSky). Set before any material is compiled.
+{ const before = THREE.ShaderChunk.tonemapping_pars_fragment;
+  THREE.ShaderChunk.tonemapping_pars_fragment = before.replace(
+    'vec3 CustomToneMapping( vec3 color ) { return color; }',
+    'vec3 CustomToneMapping( vec3 color ) { float t = toneMappingExposure; return color * color / ( color + t + 1e-6 ) * ( 1. + t ); }');
+  // (if a three.js update ever changes that line, the toe is simply off: colours as they are, never a broken shader)
+  renderer.toneMapping = THREE.ShaderChunk.tonemapping_pars_fragment !== before ? THREE.CustomToneMapping : THREE.NoToneMapping;
+  if (renderer.toneMapping === THREE.NoToneMapping) console.warn('keep: the night toe could not be patched in'); }
+renderer.toneMappingExposure = 0;
 $('view').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -227,6 +243,17 @@ addEventListener('resize', resize);
 // =====================================================================================
 function hash(x, y, z) { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); }
 function rand(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+// A texture painted once on a canvas. When the graphics card resets (a driver update, a crash, or the browser falling
+// back to drawing without it), the browser may wipe its canvases; this one paints itself again and is sent anew.
+// willReadFrequently asks the browser to keep the canvas in ordinary memory, where most never lose it at all.
+function paintTex(w, h, paint, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }), tex = new THREE.CanvasTexture(c);
+  if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
+  const draw = () => { g.save(); g.clearRect(0, 0, w, h); paint(g, c); g.restore(); tex.needsUpdate = true; };
+  draw(); c.addEventListener('contextrestored', draw);
+  return tex;
+}
 function facet(geo, amount = .01, seed = 0) {
   if (geo.index) geo = geo.toNonIndexed();
   const p = geo.attributes.position;
@@ -594,7 +621,91 @@ function landHeight(x, z) {
   const shelf = (1 - smoothstep(8, 12, Math.abs(x + 9))) * (1 - smoothstep(3, 7, Math.abs(z + 15)));
   return h - .05 + shelf * (.05 + .62 * smoothstep(17, 20, -z));
 }
-const landHaze = [];
+// =====================================================================================
+// The look of the land and sky (the relit keep, 12-17, after the world of Codex's "The Last Witness" study):
+// dark teal land and near-black pines under one even key light from the upper left, tinted blue at night and
+// warm white by day, fading with distance into the colour of the air; the study's own sky on a dome; low rings
+// of misty ridges behind the hills; drifting lights. Rooken, his buildings and the layout of the land are as before.
+// =====================================================================================
+const shown = (r, g, b) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace);   // a colour as it shows on screen
+const mixC = (a, b, k) => a.clone().lerp(b, k);
+const asShown = c => c.clone().convertLinearToSRGB();
+const hslOf = c => { const o = {}; asShown(c).getHSL(o); return o; };   // (as tuned in the mockup: keep it so, the colours depend on it)
+const LAND_MID = [-6, 0];   // the middle of the land (landHeight measures its rings from here)
+// sun: 0 night, .5 dusk and dawn, 1 day, smooth across the hours (night and day: how much of each it is)
+function sunAt(h) {
+  const day = smoothstep(6, 8, h) * (1 - smoothstep(16.5, 18.6, h));
+  const night = Math.min(1, 1 - smoothstep(4.6, 6.4, h) + smoothstep(19.2, 21, h));
+  return { sun: day + .5 * Math.max(0, 1 - day - night), night, day };
+}
+// the air over the land, as it shows on screen (night a shade darker than the study's, dusk a muted rose rather than
+// its orange: on hills this size the study's colours turn into a wall; its sky keeps them)
+const airAt = sun => mixC(shown(.17, .275, .405), shown(.56, .4, .42), Math.min(1, sun * 2)).lerp(shown(.82, .86, .94), Math.max(0, sun * 2 - 1));
+const tintAt = sun => mixC(new THREE.Color(.41, .55, .82), new THREE.Color(1.45, 1.52, 1.34), sun);   // the light: night blue to day white
+const KEY_DIR = new THREE.Vector3(-.5, .82, .33).normalize();   // the study's key light: always from the upper left
+const treeTint = v => shown(.046, .086, .11).multiplyScalar(.8 + .6 * v);   // the forest: the study's pine colour, a little varied
+function studyGround(c) {   // the ground's own colour (grass, rock) into the study's palette, keeping its light and dark patches
+  const o = hslOf(c);
+  if (o.h > .14 && o.h < .4 && o.s > .1) c.lerp(shown(.12, .18, .205).multiplyScalar(.55 + 2.2 * Math.max(0, o.l - .12)), .85);   // grass: teal
+  else if (o.s < .14 && o.l < .6) c.lerp(shown(.14, .16, .206).multiplyScalar(.6 + 1.6 * o.l), .55);                               // rock: blue-grey
+  return c;
+}
+// Mist that lies low: thick in the valleys, thinner up the hills, so the big hills and the mountain keep their shape
+// above it (the scene's fog is otherwise the same at every height). For the land, the trees and the far pines.
+function lowMist(m) {
+  const prev = m.onBeforeCompile, prevKey = m.customProgramCacheKey?.bind(m);
+  m.onBeforeCompile = (sh, r) => {
+    prev?.call(m, sh, r);
+    sh.vertexShader = 'varying float vMistY;\n' + sh.vertexShader.replace('#include <fog_vertex>', `#include <fog_vertex>
+      #ifdef USE_INSTANCING
+        vMistY = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).y;
+      #else
+        vMistY = (modelMatrix * vec4(transformed, 1.0)).y;
+      #endif`);
+    sh.fragmentShader = 'varying float vMistY;\n' + sh.fragmentShader.replace('#include <fog_fragment>', `#ifdef USE_FOG
+      float fogFactor = 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);
+      fogFactor *= 1.0 - .55 * smoothstep(3.0, 34.0, vMistY);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);
+    #endif`);
+  };
+  m.customProgramCacheKey = () => (prevKey ? prevKey() : '') + '|lowmist';
+  return m;
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// What the sky, the ridges and the drifting lights share (set by skyBase and skyFinal each frame).
+const SKY_U = {
+  t: { value: 0 }, sun: { value: 0 }, noiseMap: { value: null }, grey: { value: 0 }, starAmt: { value: 1 }, lite: { value: 0 },
+  airShown: { value: new THREE.Vector3() }, takeover: { value: 0 }, flash: { value: new THREE.Vector3() }, moonDir: { value: new THREE.Vector3(0, 1, 0) }, moonOn: { value: 0 },
+  air: { value: new THREE.Color() }, tint: { value: new THREE.Color() }, rock: { value: shown(.14, .16, .206) }, keyDir: { value: KEY_DIR },
+};
+{   // the study's noise: a 256 x 256 texture of random values, from the same seed and generator, so its stars fall where the study's do
+  let seed = 761;
+  const r = () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296;
+  const tex = new THREE.DataTexture(new Uint8Array(256 * 256 * 4), 256, 256, THREE.RGBAFormat);   // (one value per texel, in red:
+  for (let i = 0; i < 256 * 256; i++) tex.image.data[i * 4] = r() * 256;                              //  RGBA, as WebGL 1 has no red-only)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.needsUpdate = true;
+  SKY_U.noiseMap.value = tex;
+}
+const STUDY_GLSL = `   // the study's noise, mist and stars (its uniform must not be called 'stars': the function is)
+uniform sampler2D noiseMap;
+float n(vec2 q){return texture2D(noiseMap,q/256.).r;}
+float mist(vec2 q){
+  mat2 r=mat2(1.65,-1.22,1.22,1.65);
+  return .52*n(q)+.26*n(r*q)+.14*n(r*r*q)+.08*n(r*r*r*q);
+}
+float stars(vec2 q,float density){
+  vec2 cell=floor(q);
+  vec2 off=vec2(n(cell+.5),n(cell+9.5));
+  float d=length(fract(q)-.12-.76*off);
+  #ifdef DERIV
+  float sz=max(.026,length(fwidth(q))*.52);
+  #else
+  float sz=.026;
+  #endif
+  return step(1.-density,n(cell+26.5))*(1.-smoothstep(.0,sz*1.65,d))*min(1.,.075/sz)*(.8+.2*sin(t*1.7+off.x*80.));
+}
+`;
+let farPines = null, skyRidges = null;
 function buildLand() {
   const land = new THREE.Group(), rnd = rand(4242);
   // the ground, coloured by what it is: grass, road, shore, rock and snow
@@ -614,13 +725,14 @@ function buildLand() {
     c.lerp(C.sand, (1 - smoothstep(9.5, 13, ld)) * .8);
     c.lerp(C.dirt, 1 - smoothstep(1.1, 2.4, roadDist(x, z)));
     if (z < 0 && x >= -22 && x <= 0) c.lerp(C.dirt, .78 * (1 - smoothstep(.45, 1.9, roadDist(x, z, NORTH_LANE))));
+    studyGround(c);
     col.set([c.r, c.g, c.b], i * 3);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
-  const ground = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, flatShading: true }));
+  const ground = new THREE.Mesh(geo, lowMist(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, flatShading: true })));
   ground.receiveShadow = true; land.add(ground); landGround = ground;
-  // the lake, with reeds along its edge
-  const water = new THREE.Mesh(new THREE.CircleGeometry(11.6, 28), new THREE.MeshStandardMaterial({ color: '#4c6c7a', roughness: .08, metalness: .35, transparent: true, opacity: .88 }));
+  // the lake, with reeds along its edge (a soft sheen: the even key light made a hard white glint on a glossier one)
+  const water = new THREE.Mesh(new THREE.CircleGeometry(11.6, 28), new THREE.MeshStandardMaterial({ color: '#4c6c7a', roughness: .62, metalness: .08, transparent: true, opacity: .88 }));
   water.rotation.x = -Math.PI / 2; water.scale.set(1, .8, 1); water.position.set(LAKE[0], LAKE_LEVEL, LAKE[1]); land.add(water);
   const instanced = (g, m, n, place) => {
     const mesh = new THREE.InstancedMesh(g, m, n), dummy = new THREE.Object3D(); let k = 0;
@@ -647,17 +759,20 @@ function buildLand() {
   }
   landTrees = spots;
   const trunkGeo = new THREE.CylinderGeometry(.12, .2, 1.4, 5); trunkGeo.translate(0, .7, 0);
-  const crownGeo = facet(new THREE.ConeGeometry(.95, 2.8, 6), .08, 5); crownGeo.translate(0, 2.8, 0);
-  const crown2 = facet(new THREE.ConeGeometry(.7, 2.0, 6), .06, 6); crown2.translate(0, 3.9, 0);
-  const crownMat = swayMat(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true }), .028);
+  // tiered pines: four open six-sided tiers, two to a mesh (the same triangle count as the old two-cone trees)
+  const tier = (j, sides = 6) => { const h = 2.15 - .27 * j, y = .95 + .9 * j, c = facet(new THREE.ConeGeometry(1.02 - .2 * j, h, sides, 1, true), .05, 30 + j); c.translate(0, y + h / 2, 0); return c; };
+  const crownGeo = mergeGeometries([tier(0), tier(1)]), crown2 = mergeGeometries([tier(2), tier(3)]);
+  const crownMat = lowMist(swayMat(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true }), .028));
   const place = (d, k) => { const [x, z, s, a] = spots[k]; d.position.set(x, landHeight(x, z) - .1, z); d.rotation.set(0, a, 0); d.scale.set(s, s * (.9 + spots[k][4] * .4), s); return true; };
-  treeInst = { meshes: [instanced(trunkGeo, swayMat(M.woodD.clone(), .028), spots.length, place)], place };   // (trunk and crowns bend as one)
+  treeInst = { meshes: [instanced(trunkGeo, lowMist(swayMat(M.woodD.clone(), .028)), spots.length, place)], place };   // (trunk and crowns bend as one)
   Object.assign(TREE_GEO, { trunk: trunkGeo, crown: crownGeo, crown2 });   // (outside the walls: the tree he fells is drawn on its own)
   for (const g of [crownGeo, crown2]) {
     const m = instanced(g, crownMat, spots.length, place); treeInst.meshes.push(m);
-    spots.forEach(([, , , , v], k) => m.setColorAt(k, new THREE.Color().setHSL(.27 + v * .06, .32 + v * .1, .16 + v * .07)));
+    spots.forEach(([, , , , v], k) => m.setColorAt(k, treeTint(v)));
     m.instanceColor.needsUpdate = true;
   }
+  farPines = buildFarPines(tier);
+  land.add(farPines);
   // grass in the open meadow round the keep (it bends in the wind; how much of it shows follows the quality setting)
   const tuftGeo = mergeGeometries([0, 1, 2].map(b => { const c = new THREE.ConeGeometry(.035, .34 + b * .06, 3); c.translate(0, .17 + b * .03, 0);
     c.rotateZ((b - 1) * .32); c.rotateY(b * 2.1); return c.toNonIndexed(); }));
@@ -670,7 +785,13 @@ function buildLand() {
     const verge = roadDist(x, z, NORTH_LANE) < .85 || PLOTS.slice(NORTH).some(([u, v]) => Math.abs(x-u) < 1.85 && Math.abs(z-v) < 2.6);
     d.position.set(x, verge ? -3 : landHeight(x, z) - .03, z); d.rotation.set(0, rnd() * 6.28, 0); d.scale.setScalar(.7 + rnd() * .7); return true;
   });
-  for (let k = 0; k < meadow.count; k++) meadow.setColorAt(k, new THREE.Color().setHSL(.21 + hash(k, 3, 3) * .06, .3 + hash(k, 4, 1) * .12, .2 + hash(k, 1, 5) * .08));
+  {   // the study's grass: dark teal to a paler green-grey, following each tuft's own shade
+    const a = shown(.11, .19, .21), b = shown(.23, .32, .29);
+    for (let k = 0; k < meadow.count; k++) {
+      const own = new THREE.Color().setHSL(.21 + hash(k, 3, 3) * .06, .3 + hash(k, 4, 1) * .12, .2 + hash(k, 1, 5) * .08);
+      meadow.setColorAt(k, mixC(a, b, Math.min(1, Math.max(0, (hslOf(own).l - .17) * 7))));
+    }
+  }
   meadow.instanceColor.needsUpdate = true; meadow.userData.all = meadow.count;
   // Small drifts of flowering heather along the bank, bending with the meadow.
   const bloom = facet(ico(.11), .045, 23); bloom.translate(0, .27, 0);
@@ -698,22 +819,94 @@ function buildLand() {
   part(barrow, box(.3, 1.4, .8), M.stoneD, [3.0, .6, 1.7], { rot: [0, -.3, -.1], jitter: .06 });
   part(barrow, box(.28, 1.9, .7), M.stone, [-.4, .8, -3.1], { rot: [0, 1.3, .06], jitter: .06 });
   part(barrow, box(1.3, .2, 1.0), M.stone, [2.2, .3, .2], { rot: [.1, .3, -.45], jitter: .05 });
-  // mountains on the far horizon: flat silhouettes in the colours of the sky
-  for (const [n, r0, r1, hh, near] of [[30, 205, 240, 1, 0], [22, 160, 185, .75, 1]]) {
-    const m = new THREE.MeshBasicMaterial({ color: '#8193a8', fog: false });
-    landHaze.push({ m, near });
-    for (let i = 0; i < n; i++) {
-      const a = i / n * 6.28 + rnd() * .2, w = Math.max(0, -Math.sin(a)) * .5 + Math.max(0, Math.cos(a)) * .35 + .35;   // tallest to the north and east
-      const rr = r0 + rnd() * (r1 - r0), h = (35 + rnd() * 55) * w * hh + 12;
-      const mm = new THREE.Mesh(facet(new THREE.ConeGeometry(28 + rnd() * 30, h, 7), 2.5, i + n), m);
-      mm.position.set(-6 + Math.cos(a) * rr, h / 2 - 6, Math.sin(a) * rr); mm.rotation.y = rnd() * 3; land.add(mm);
-    }
-  }
+  land.add(skyRidges = buildRidges());
   return land;
 }
-function setLandHaze(night, dusk) {   // the far mountains take the colours of the sky
-  const look = night ? ['#141a28', '#0e121c'] : dusk ? ['#6b5873', '#56465f'] : ['#9eb1c5', '#8496ab'];
-  for (const { m, near } of landHaze) m.color.set(look[near]);
+// The far ridges: four low rings behind the hills, lit as the study lights its land, each nearer the colour of the
+// air the farther it stands, with mist lying in the valleys at their feet.
+function buildRidges() {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: SKY_U, fog: false, extensions: { derivatives: true }, defines: DERIV ? { DERIV: 1 } : {},
+    vertexShader: `attribute float aV,aL; varying float vV,vL; varying vec3 vP, vN;
+      void main(){ vV=aV; vL=aL; vP=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform float t,grey,sun; uniform vec3 air,rock,tint,keyDir; varying float vV,vL; varying vec3 vP, vN;
+      ${STUDY_GLSL}
+      void main(){
+        #ifdef DERIV
+        vec3 N=normalize(cross(dFdx(vP),dFdy(vP)));   // each face flat, as the study's
+        #else
+        vec3 N=normalize(vN);
+        #endif
+        float key=max(0.,dot(N,keyDir));
+        vec3 col=rock*(.42+.66*key)*tint;                      // the study's land light
+        col=mix(col,air,.3+.5*vL);                             // the farther, the nearer the colour of the air
+        float m=mist(vec2(atan(vP.z,vP.x+6.)*40.+t*.05,vV*6.));
+        col=mix(col,air,(1.-smoothstep(.0,.38+.2*m,vV))*.85);  // mist lying in the valleys at each ridge's foot
+        col=mix(col,air,grey*.6);
+        gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const pos = [], av = [], al = [], idx = [], r = mulberry(4471);
+  const layers = [[150, 17, 1.0], [190, 25, 1.3], [238, 35, 1.7], [282, 46, 2.1]];   // radius, height, jaggedness: low, as the study's
+  layers.forEach(([R, H, jag], L) => {
+    const n = 150, base = pos.length / 3, ph = r() * 6.28;
+    for (let i = 0; i <= n; i++) {
+      const a = i / n * Math.PI * 2;
+      const w = Math.max(0, -Math.sin(a)) * .55 + Math.max(0, Math.cos(a)) * .3 + .32;   // tallest north and east, as the land's own ring
+      let h = H * w * (.62 + .22 * Math.sin(a * 3 + ph) + .14 * Math.sin(a * 7 + ph * 2) + .1 * Math.sin(a * 17 + L));
+      h += jag * (r() * 3 + (i % 3 === 0 ? r() * 4.5 : 0)) * w;   // peaks and notches
+      const rr = R + (r() - .5) * 10, cx = LAND_MID[0] + Math.cos(a) * rr, cz = LAND_MID[1] + Math.sin(a) * rr;
+      const mr = rr - 5 - r() * 5, mx = LAND_MID[0] + Math.cos(a) * mr, mz = LAND_MID[1] + Math.sin(a) * mr;   // a shoulder half way up, for facets
+      for (const [px, py, pz, v] of [[cx, -22, cz, 0], [mx, h * (.42 + r() * .16), mz, .45], [cx + Math.cos(a) * 4, h, cz + Math.sin(a) * 4, 1]]) {
+        pos.push(px, py, pz); av.push(v); al.push(L / (layers.length - 1));
+      }
+      if (i) for (const k of [0, 1]) { const p = base + (i - 1) * 3 + k, q = base + i * 3 + k; idx.push(p, q, p + 1, q, q + 1, p + 1); }
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('aV', new THREE.Float32BufferAttribute(av, 1)); geo.setAttribute('aL', new THREE.Float32BufferAttribute(al, 1));
+  geo.setIndex(idx); geo.computeBoundingSphere(); if (!DERIV) geo.computeVertexNormals();   // (normals only for the plainer path)
+  const ridges = new THREE.Mesh(geo, mat); ridges.renderOrder = -50; ridges.frustumCulled = false;
+  return ridges;
+}
+// More pines, in clumps on the far hills (well clear of the keep, the road, the lake and the plain). Their places come
+// from a fixed seed: every visit to the keep was played through and checked against each of them (12-17); keep it.
+function buildFarPines(tier) {
+  const trunk = new THREE.CylinderGeometry(.1, .18, 1.3, 4, 1, true); trunk.translate(0, .65, 0);
+  const parts = [trunk, tier(0, 5), tier(1, 5), tier(3, 5)].map((p, i) => {   // (three tiers of five sides: far off, nobody counts them)
+    p = p.index ? p.toNonIndexed() : p; const n = p.attributes.position.count, cc = new Float32Array(n * 3);
+    const tint = i ? [1, 1, 1] : [.6, .5, .45]; for (let k = 0; k < n; k++) cc.set(tint, k * 3);
+    p.setAttribute('color', new THREE.BufferAttribute(cc, 3)); p.deleteAttribute('uv'); return p;
+  });
+  const geo = mergeGeometries(parts), r = mulberry(777), spots = [];
+  const plain = (px, pz) => smoothstep(6, 14, pz) * (1 - smoothstep(24, 40, Math.abs(px - 2))) * (1 - smoothstep(55, 75, pz));
+  // Room for the beings that come from far off: the wind gap, where the Kitemakers ride in from the far west at 14 m and
+  // leave east climbing, within 10 m of z = 0 (kite2, kite4): there the pines stay below 12.5 m, so none flies through a crown;
+  const windGap = (px, pz) => Math.abs(pz) < 15 && Math.abs(px + 6) > 46;
+  // and the Thin Crowd's eastern way: their first evening they stand far out on the east slope (50, 15.5), and come
+  // closer each evening toward (19.5, 5); no pine stands among them (they stand up to 11 m either side of it).
+  const crowdWay = (px, pz) => { const ax = 50, az = 15.5, bx = 19.5, bz = 5, k = Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (pz - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)));
+    return Math.hypot(px - ax - k * (bx - ax), pz - az - k * (bz - az)) < 15; };
+  const clump = (px, pz) => .6 * Math.sin(px * .07 + 1.3) * Math.cos(pz * .06) + .4 * Math.sin((px - pz) * .11);
+  for (let tries = 0; spots.length < 900 && tries < 40000; tries++) {
+    const a = r() * 6.28, d = 44 + Math.pow(r(), .8) * 92, px = LAND_MID[0] + Math.cos(a) * d * 1.05, pz = LAND_MID[1] + Math.sin(a) * d * .9;
+    if (Math.abs(px) > 136 || Math.abs(pz) > 136 || clump(px, pz) < .12) continue;
+    if (roadDist(px, pz) < 6 || Math.hypot(px - LAKE[0], (pz - LAKE[1]) * 1.25) < 17 || plain(px, pz) > .2) continue;
+    const hy = landHeight(px, pz); if (hy > 22) continue;
+    const sc = .75 + r() * 1.05, turn = r() * 6.28, v = r();   // (drawn before the checks below, so every other pine keeps its place)
+    if (crowdWay(px, pz) || windGap(px, pz) && hy - .15 + sc * (.9 + v * .45) * 5 > 12.5) continue;
+    spots.push([px, hy, pz, sc, turn, v]);
+  }
+  const mesh = new THREE.InstancedMesh(geo, lowMist(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, flatShading: true })), spots.length);
+  const d = new THREE.Object3D();
+  spots.forEach(([px, py, pz, s, turn, v], k) => {
+    d.position.set(px, py - .15, pz); d.rotation.set(0, turn, 0); d.scale.set(s, s * (.9 + v * .45), s); d.updateMatrix();
+    mesh.setMatrixAt(k, d.matrix); mesh.setColorAt(k, treeTint(v));
+  });
+  mesh.userData.all = spots.length;   // (how many show follows the quality setting)
+  return mesh;
 }
 
 // =====================================================================================
@@ -766,7 +959,7 @@ function swayMat(m, k = .03) {   // bends a material's mesh with the wind: more 
   return m;
 }
 let meadow = null;
-let landGround = null, wxCalm = 1, wxKind = '', rainInit = false, flakeInit = false;
+let landGround = null, wxCalm = 1, rainInit = false, flakeInit = false;
 const wxBaseBg = new THREE.Color();
 // rain (and rain falling upward) as short streaks; snow, ash, hail and leaves as points
 const RAIN_MAX = 1400, FLAKE_MAX = 900;
@@ -786,23 +979,20 @@ const streaks = new THREE.LineSegments(streakGeo, new THREE.LineBasicMaterial({ 
 streaks.frustumCulled = false; streaks.visible = false;
 const streakDir = Array.from({ length: STREAKS }, () => new THREE.Vector3());
 // clouds
-const cloudTex = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+const cloudTex = paintTex(128, 128, g => {
   for (let k = 0; k < 6; k++) {
     const x = 30 + hash(k, 1, 2) * 68, y = 50 + hash(k, 2, 3) * 30, r = 22 + hash(k, 3, 4) * 26;
     const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-})();
+});
 const clouds = Array.from({ length: 22 }, (_, i) => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, fog: false }));
   s.userData = { x: (hash(i, 7, 1) - .5) * 260, z: (hash(i, 8, 2) - .5) * 260, y: 42 + hash(i, 9, 3) * 22, s: 40 + hash(i, 4, 4) * 40 };
   s.scale.set(s.userData.s, s.userData.s * .45, 1); return s;
 });
 // the aurora: slow curtains of light in the northern sky
-const auroraTex = (() => {
-  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d');
+const auroraTex = paintTex(64, 128, g => {
   const gr = g.createLinearGradient(0, 0, 0, 128);
   gr.addColorStop(0, 'rgba(160,90,255,0)'); gr.addColorStop(.35, 'rgba(150,110,255,.5)'); gr.addColorStop(.7, 'rgba(90,255,170,.8)'); gr.addColorStop(1, 'rgba(90,255,170,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
@@ -810,8 +1000,7 @@ const auroraTex = (() => {
   const side = g.createLinearGradient(0, 0, 64, 0);
   side.addColorStop(0, 'rgba(0,0,0,0)'); side.addColorStop(.25, 'rgba(0,0,0,1)'); side.addColorStop(.75, 'rgba(0,0,0,1)'); side.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = side; g.fillRect(0, 0, 64, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-})();
+});
 const aurora = Array.from({ length: 3 }, (_, i) => {
   const geo = new THREE.PlaneGeometry(150, 34, 40, 1);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: auroraTex, transparent: true, opacity: 0, depthWrite: false, fog: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
@@ -824,44 +1013,57 @@ function addWeather() {
   scene.add(rainLines, flakes, streaks, lightning, ...clouds, ...aurora);
 }
 
-// how the sky looks in this weather (after updateSky's time-of-day look)
-function weatherLook(night, dusk) {
-  const w = wxNow(), k = w.kind, i = w.intensity;
+// How much a weather covers and greys the sky: cover (the cloud sprites; the sky dome hides its stars by it) and grey
+// (the air pulled toward the weather's colour). The dome's own: fog covers it all and whitens the whole sky, where
+// for the clouds fog is no cloud.
+function wxShade(w) {
+  const k = w.kind, i = w.intensity ?? .6;
   const cover = { clear: .08, cloudy: .3 + .5 * i, rain: .75, storm: .92, snow: .7, wind: .35, gale: .6, fog: 0, ash: .7, glass_hail: .6, upward_rain: .5 }[k] ?? .15;
   const grey = { cloudy: .3 * i, rain: .55 * Math.max(.5, i), storm: .8, snow: .45, fog: .35, ash: .5, glass_hail: .45, upward_rain: .35, wind: .12, gale: .28 }[k] || 0;
-  const tint = new THREE.Color(k === 'ash' ? (night ? '#1a1410' : '#8a7868') : night ? '#0e1118' : dusk ? '#4a4450' : k === 'snow' || k === 'fog' ? '#a9b2bc' : '#6f7884');
+  return { cover, grey, skyCover: k === 'fog' ? .9 : cover, skyGrey: k === 'fog' ? .55 + .35 * i : grey };
+}
+// How the sky looks in this weather, on top of the hour's look (skyBase, every frame). Every colour and strength is
+// blended by how much night, dusk and day it is (nw, dk, day from sunAt), never switched at an hour: switching at 5, 7,
+// 17 and 20 made the picture jump within a minute, most in fog and snow (Codex review, 12-20). Night's own rules count
+// by how much night it is; dusk takes day's, as it always did.
+const WXC = { night: new THREE.Color('#0e1118'), dusk: new THREE.Color('#4a4450'), day: new THREE.Color('#6f7884'), pale: new THREE.Color('#a9b2bc'),
+  ashN: new THREE.Color('#1a1410'), ashD: new THREE.Color('#8a7868'), stillN: new THREE.Color('#181610'), stillD: new THREE.Color('#a59c7a'),
+  cloudN: new THREE.Color('#2a2f3c'), cloudK: new THREE.Color('#8a7480'), cloudDay: new THREE.Color('#f2f4f7'), cloudStorm: new THREE.Color('#7d8590'),
+  cloudAsh: new THREE.Color('#9a8a7a'), snowN: new THREE.Color('#2a3040'), snowD: new THREE.Color('#cfd6de') };
+const _w1 = new THREE.Color(), _w2 = new THREE.Color(), _w3 = new THREE.Color();
+const blend3 = (out, a, b, c, wa, wb, wc) => out.copy(a).multiplyScalar(wa).add(_w3.copy(b).multiplyScalar(wb)).add(_w3.copy(c).multiplyScalar(wc));
+let wxNight = 0;   // (the aurora shows by how much night it is)
+function weatherLook(w, nw, dk, day) {
+  const k = w.kind, i = w.intensity, dayish = 1 - nw;
+  const { cover, grey } = wxShade(w);
+  const tint = k === 'ash' ? _w1.copy(WXC.ashD).lerp(WXC.ashN, nw) : blend3(_w1, WXC.night, WXC.dusk, k === 'snow' || k === 'fog' ? WXC.pale : WXC.day, nw, dk, day);
   scene.background.lerp(tint, grey); scene.fog.color.lerp(tint, grey);
-  if (night) {
-    if (k === 'fog') scene.fog.density = Math.min(.052, scene.fog.density * (1 + 1.4 * i));
-    if (k === 'rain' || k === 'storm' || k === 'snow' || k === 'glass_hail') scene.fog.density = Math.min(.044, scene.fog.density * (1.25 + .5 * i));
-    if (k === 'still') { scene.fog.color.lerp(new THREE.Color('#181610'), .2); }
-    sky.intensity *= 1 - grey * .35; hemi.intensity *= 1 - grey * .14;
-  } else {
-    if (k === 'fog') scene.fog.density *= 1 + 2.6 * i;
-    if (k === 'rain' || k === 'storm' || k === 'snow' || k === 'glass_hail') scene.fog.density *= 1.5 + i;
-    if (k === 'still') { scene.fog.color.lerp(new THREE.Color('#a59c7a'), .25); }
-    sky.intensity *= 1 - grey * .65; hemi.intensity *= 1 - grey * .3;
-  }
+  const d = scene.fog.density; let dN = d, dD = d;
+  if (k === 'fog') { dN = Math.min(.052, d * (1 + 1.4 * i)); dD = d * (1 + 2.6 * i); }
+  if (k === 'rain' || k === 'storm' || k === 'snow' || k === 'glass_hail') { dN = Math.min(.044, d * (1.25 + .5 * i)); dD = d * (1.5 + i); }
+  scene.fog.density = dN * nw + dD * dayish;
+  if (k === 'still') scene.fog.color.lerp(WXC.stillN, .2 * nw).lerp(WXC.stillD, .25 * dayish);
+  sky.intensity *= 1 - grey * (.35 * nw + .65 * dayish); hemi.intensity *= 1 - grey * (.14 * nw + .3 * dayish);
   wxBaseBg.copy(scene.background);
-  const cloudCol = new THREE.Color(night ? '#2a2f3c' : dusk ? '#8a7480' : k === 'storm' ? '#7d8590' : k === 'ash' ? '#9a8a7a' : '#f2f4f7');
+  const cloudCol = blend3(_w2, WXC.cloudN, WXC.cloudK, k === 'storm' ? WXC.cloudStorm : k === 'ash' ? WXC.cloudAsh : WXC.cloudDay, nw, dk, day);
   clouds.forEach((c, n) => { c.material.color.copy(cloudCol); c.material.opacity = Math.max(0, Math.min(.85, cover * (.6 + hash(n, 5, 5) * .5))); c.visible = cover > .05; });
-  aurora.forEach(a => { a.visible = k === 'aurora' && night; });
+  wxNight = k === 'aurora' ? nw : 0;
+  aurora.forEach(a => { a.visible = wxNight > .01; });
   if (landGround) {
     const wet = k === 'rain' || k === 'storm' || k === 'upward_rain' ? .55 : .95;
     landGround.material.roughness = wet;
-    landGround.material.emissive.set(k === 'snow' ? (night ? '#2a3040' : '#cfd6de') : '#000000');
+    if (k === 'snow') landGround.material.emissive.copy(WXC.snowD).lerp(WXC.snowN, nw); else landGround.material.emissive.setRGB(0, 0, 0);
     landGround.material.emissiveIntensity = k === 'snow' ? .22 * i : 0;
   }
   wxCalm = k === 'still' ? .12 : 1;
-  wxKind = k;
-  const tag = $('wx'); if (tag) { tag.textContent = `${WX_ICON[k] || ''} ${wxWords(w)}`; tag.title = 'The weather over the keep'; }
 }
+function weatherTag(w) { const tag = $('wx'); if (tag) { tag.textContent = `${WX_ICON[w.kind] || ''} ${wxWords(w)}`; tag.title = 'The weather over the keep'; } }
 
 const _wp = new THREE.Vector3();
 // Weather density varies by quality. Keep its random draws out of creature choreography.
 const weatherRandom = rand(61279);
-function weatherTick(t, dt) {
-  const w = wxNow(), k = w.kind, i = w.intensity;
+function weatherTick(t, dt, w = wxNow()) {   // (w: the frame's one weather sample, shared with skyBase)
+  const k = w.kind, i = w.intensity;
   const qf = qLevel === 'high' ? 1 : qLevel === 'medium' ? .5 : .2;
   camera.getWorldPosition(_wp);
   const cx = _wp.x, cy = _wp.y, cz = _wp.z;
@@ -940,7 +1142,7 @@ function weatherTick(t, dt) {
     if (!a.visible) continue;
     const pa = a.geometry.attributes.position, b = a.userData.base;
     for (let v = 0; v < pa.count; v++) pa.setZ(v, Math.sin(b[v * 3] * .05 + t * .3) * 8 + Math.sin(b[v * 3] * .13 + t * .5) * 3);
-    pa.needsUpdate = true; a.material.opacity = .35 + .25 * Math.sin(t * .4 + a.position.x);
+    pa.needsUpdate = true; a.material.opacity = (.35 + .25 * Math.sin(t * .4 + a.position.x)) * wxNight;
   }
   // lightning
   if (k === 'storm') {
@@ -1519,11 +1721,12 @@ function shoo(b, torch, point) {   // point: where you clicked it (one of a pack
   shoos.push({ b, t: 0, away, base: b.root.position.clone(), scale: b.root.scale.clone() });
   if (torch) {
     if (!flare) {
-      const c = document.createElement('canvas'); c.width = c.height = 64;
-      const g = c.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grd.addColorStop(0, 'rgba(255,214,150,1)'); grd.addColorStop(.2, 'rgba(255,150,50,.8)'); grd.addColorStop(.55, 'rgba(230,90,20,.25)'); grd.addColorStop(1, 'rgba(200,60,10,0)');
-      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
-      flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      const map = paintTex(64, 64, g => {
+        const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grd.addColorStop(0, 'rgba(255,214,150,1)'); grd.addColorStop(.2, 'rgba(255,150,50,.8)'); grd.addColorStop(.55, 'rgba(230,90,20,.25)'); grd.addColorStop(1, 'rgba(200,60,10,0)');
+        g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+      }, false);
+      flare = new THREE.Sprite(new THREE.SpriteMaterial({ map, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
       flare.renderOrder = 5; scene.add(flare);
     }
     flare.position.copy(at).addScaledVector(away, -.8); flare.userData.t = 0; flare.visible = true;
@@ -1586,9 +1789,7 @@ function paint(mesh, file) {
     if (!/<svg[^>]*\swidth=/.test(svg)) svg = svg.replace('<svg', '<svg width="480" height="360"');
     const img = new Image();
     img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 480; c.height = 360;
-      const x = c.getContext('2d'); x.fillStyle = '#efe6d2'; x.fillRect(0, 0, 480, 360); x.drawImage(img, 0, 0, 480, 360);
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = paintTex(480, 360, x => { x.fillStyle = '#efe6d2'; x.fillRect(0, 0, 480, 360); x.drawImage(img, 0, 0, 480, 360); });
       mesh.material.map = tex; mesh.material.color.set('#ffffff'); mesh.material.needsUpdate = true;
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1673,9 +1874,10 @@ function placeObjects(g, objects) {
 // =====================================================================================
 const fireLight = new THREE.PointLight('#ff8a3d', 32, 0, 2);
 fireLight.position.set(0, .65, 0); fireLight.castShadow = true;
+fireLight.color.multiplyScalar(1.05);   // (5% more light than its intensity says: beings read the intensity as the fire's strength, on its old scale)
 fireLight.shadow.bias = -.004; fireLight.shadow.radius = 3; fireLight.shadow.camera.far = 25;
 scene.add(fireLight);
-const candle = new THREE.PointLight('#ffb060', 1.2, 4, 2); candle.position.set(-4.7, 1.05, -2.95); scene.add(candle);
+const candle = new THREE.PointLight('#ffb060', 1.2, 4, 2); candle.position.set(-4.7, 1.05, -2.95); candle.color.multiplyScalar(1.05); scene.add(candle);
 const hemi = new THREE.HemisphereLight('#3a4a6a', '#1a110a', .6); scene.add(hemi);
 const sky = new THREE.DirectionalLight('#7088c0', .4); sky.position.set(-4, 9, -6); scene.add(sky);
 // a soft light from where you're looking, so the knight is never just a silhouette
@@ -1698,32 +1900,181 @@ const emberGeo = new THREE.BufferGeometry(); emberGeo.setAttribute('position', n
 const embers = new THREE.Points(emberGeo, new THREE.PointsMaterial({ color: '#ffb35a', size: .035, transparent: true,
   blending: THREE.AdditiveBlending, depthWrite: false }));
 scene.add(embers);
-const starGeo = new THREE.BufferGeometry(), starPos = [];
-for (let i = 0; i < 400; i++) { const a = Math.random() * Math.PI * 2, e = .15 + Math.random() * 1.3;
-  starPos.push(Math.cos(a) * Math.cos(e) * 45, Math.sin(e) * 45, Math.sin(a) * Math.cos(e) * 45); }
-starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
-const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#dfe6ff', size: .18, fog: false }));
-scene.add(stars);
-const moon = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 8), new THREE.MeshBasicMaterial({ color: '#e9e3c8', fog: false }));
+// The sky: the study's, on one dome round the camera, drawn first behind everything (it writes no depth, so anything in
+// front covers it: a being's hull hides its stars). Gradient, high haze, the violet veil and two fields of stars, line for
+// line; then the keep's own: the moon's glow, the weather, a being that takes the air, lightning.
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 24), new THREE.ShaderMaterial({
+  uniforms: SKY_U, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, extensions: { derivatives: true }, defines: DERIV ? { DERIV: 1 } : {},
+  vertexShader: `varying vec3 vDir;
+    void main(){ vDir=position; gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.); gl_Position.z=gl_Position.w*.99999; }`,
+  fragmentShader: `uniform float t,sun,grey,starAmt,lite,moonOn,takeover; uniform vec3 airShown,flash,moonDir; varying vec3 vDir;
+    ${STUDY_GLSL}
+    void main(){
+      vec3 v=normalize(vDir);
+      // below the horizon only the air shows (the land covers most of it): no need to work out the sky there
+      if(v.y<=-.12){ gl_FragColor=vec4(airShown+flash,1.); return; }
+      float h=max(0.,v.y+.026);
+      vec2 q=v.xz/(1.+max(-.5,v.y));
+      vec3 horizon=mix(vec3(.27,.41,.565),vec3(.98,.57,.34),smoothstep(.0,.5,sun));
+      horizon=mix(horizon,vec3(.87,.90,.91),smoothstep(.5,1.,sun));
+      vec3 zenith=mix(vec3(.016,.032,.102),vec3(.16,.39,.72),sun);
+      vec3 col=mix(zenith,horizon,exp(-h*(9.-sun*5.)));
+      vec2 cloud=q*vec2(6.,12.)+vec2(t*.004,0.);
+      float haze=mist(cloud);
+      col+=vec3(.18,.14,.16)*smoothstep(.51,.85,haze)*(.36+sun);
+      if(sun<1.){   // the veil and the stars: night and dusk only (by full day they add nothing)
+        float veil=exp(-14.*abs(q.x*.32+h-.287+.24*haze));
+        col+=vec3(.125,.139,.287)*veil*(.16+(lite>.5?.5:mist(cloud*7.)))*(1.-sun);
+        if(starAmt>0.) col+=(stars(q*99.,.23)*.77+stars(q*35.,.123)*.94)*smoothstep(.004,.115,h)*(1.-sun)*starAmt;
+      }
+      float m=max(0.,dot(v,moonDir));
+      col+=vec3(.5,.58,.7)*(pow(m,400.)*.6+pow(m,40.)*.05)*moonOn;
+      col=mix(col,airShown,grey*(.25+.6*(1.-exp(-h*1.5))));
+      col=mix(col,airShown,takeover*(.55+.45*exp(-h*3.)));   // a being that changes the air (the fog bank) takes the sky with it
+      col=mix(col,airShown,1.-smoothstep(-.12,.0,v.y));       // toward the horizon: the air over the land
+      col+=flash;
+      gl_FragColor=vec4(col,1.);
+    }`,
+}));
+skyDome.frustumCulled = false; skyDome.renderOrder = -100; scene.add(skyDome);
+// The moon: a face with soft grey seas, and a small halo.
+const moon = new THREE.Mesh(new THREE.SphereGeometry(.85, 24, 16), new THREE.MeshBasicMaterial({ color: '#d6cfbc', fog: false, transparent: true, map: paintTex(128, 128, g => {
+  g.fillStyle = '#fff6e2'; g.fillRect(0, 0, 128, 128);
+  const r = mulberry(91);
+  for (let i = 0; i < 26; i++) {
+    const x0 = r() * 128, y0 = r() * 128, rr = 6 + r() * 22, gr = g.createRadialGradient(x0, y0, 0, x0, y0, rr);
+    gr.addColorStop(0, `rgba(120,112,104,${.18 + r() * .22})`); gr.addColorStop(1, 'rgba(120,112,104,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  }
+}) }));
 moon.position.set(-14, 26, -30); scene.add(moon);
+const moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, map: paintTex(128, 128, g => {
+  const hr = g.createRadialGradient(64, 64, 6, 64, 64, 64);
+  hr.addColorStop(0, 'rgba(200,215,245,.3)'); hr.addColorStop(.2, 'rgba(150,180,230,.07)'); hr.addColorStop(1, 'rgba(120,160,230,0)');
+  g.fillStyle = hr; g.fillRect(0, 0, 128, 128);
+}, false) }));
+moonHalo.scale.setScalar(4.5); moon.add(moonHalo);
 let moonTaken = false;   // (a being has the moon: the celestial reaper's blade is it, and the sky's is gone while it is here)
+// Drifting lights (the study's motes, blue and amber): over the meadow, the forest edge, the lake, and high over the
+// courtyard above his head. Strongest at night; how many follows the quality setting.
+const MOTES = 340, MOTE_U = { t: SKY_U.t, pixel: { value: 1 }, power: { value: 1 }, day: { value: 0 } };
+const motes = (() => {
+  const mp = new Float32Array(MOTES * 3), mq = new Float32Array(MOTES * 4), r = mulberry(5150);
+  for (let i = 0; i < MOTES; i++) {
+    let px, py, pz; const u = i / MOTES;
+    if (u < .45) { const a = r() * 6.28, d = 1.3 + r() * 1.2; px = LAND_MID[0] + Math.cos(a) * d * 16; pz = Math.sin(a) * d * 12; py = .3 + r() * 2.2; }
+    else if (u < .7) { px = -32 - r() * 16; pz = (r() - .5) * 46; py = .4 + r() * 3; }
+    else if (u < .87) { const a = r() * 6.28, d = 9 + r() * 6; px = LAKE[0] + Math.cos(a) * d; pz = LAKE[1] + Math.sin(a) * d * .8; py = .1 + r() * 1.6; }
+    else { px = -16 + r() * 21; pz = (r() - .5) * 9; py = 2.4 + r() * 2.4; }
+    if (u < .87) py += landHeight(px, pz);
+    mp.set([px, py, pz], i * 3); mq.set([.03 + r() * .05, r() * 100, r() < .58 ? 0 : 1, 8 + r() * 14], i * 4);
+  }
+  {   // lower quality draws the first so many: order them so any first share takes its share of every place (meadow,
+      // forest edge, lake, courtyard), not whole places dropped (the same 340 at high, and added light has no order)
+    const grp = i => { const u = i / MOTES; return u < .45 ? 0 : u < .7 ? 1 : u < .87 ? 2 : 3; }, size = [0, 0, 0, 0], rank = [];
+    for (let i = 0; i < MOTES; i++) rank.push(size[grp(i)]++);
+    const order = [...Array(MOTES).keys()].sort((a, b) => (rank[a] + .5) / size[grp(a)] - (rank[b] + .5) / size[grp(b)] || a - b);
+    const p0 = mp.slice(), q0 = mq.slice();
+    order.forEach((from, to) => { mp.set(p0.subarray(from * 3, from * 3 + 3), to * 3); mq.set(q0.subarray(from * 4, from * 4 + 4), to * 4); });
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(mp, 3)); geo.setAttribute('aQ', new THREE.BufferAttribute(mq, 4));
+  const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+    uniforms: MOTE_U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+    vertexShader: `attribute vec4 aQ; uniform float t,pixel,power; varying float vA,vHue,vS;
+      void main(){
+        float f=fract(t/aQ.w+aQ.y), ph=aQ.y*6.283;
+        vec3 p=position+vec3(sin(t*.23+ph)*.9+sin(t*.61+ph*2.)*.25, sin(t*.4+ph*3.)*.35+f*.7, cos(t*.19+ph)*.9);
+        vec4 mv=modelViewMatrix*vec4(p,1.);
+        vA=power*sin(3.1416*f)*(.6+.4*sin(t*2.3+ph*5.))*exp(-.0006*dot(mv.xyz,mv.xyz)); vHue=aQ.z; vS=aQ.x;
+        gl_Position=projectionMatrix*mv; gl_PointSize=clamp(aQ.x*pixel/-mv.z,1.,64.);
+      }`,
+    fragmentShader: `uniform float day; varying float vA,vHue,vS;
+      void main(){ vec2 f=abs(gl_PointCoord-.5)*2.; float r=length(f); float a=pow(max(0.,1.-r),3.);
+        if(vS<.045)a+=.88*exp(-f.x*f.y*65.)*max(0.,1.-r);
+        vec3 c=mix(vec3(.42,.72,1.),vec3(1.,.73,.34),vHue); c=mix(c,vec3(1.,.97,.85),day*.6);
+        gl_FragColor=vec4(c*a*vA,1.); }`,
+  }));
+  pts.frustumCulled = false; scene.add(pts); return pts;
+})();
+// A soft back light from beyond what you look at, so edges (his among them) catch light against the dark.
+const rim = new THREE.DirectionalLight('#7fb6ea', 1);
+rim.position.set(-.45, .7, -1); camera.add(rim); rim.target.position.set(0, 0, 0); camera.add(rim.target);
 
-function updateSky() {   // follows the viewer's own clock
-  const h = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60);
-  const night = h < 5 || h >= 20, dusk = !night && (h < 7 || h >= 17);
-  const look = night ? { bg: '#13192a', fog: '#131928', d: .022, hs: '#6484bd', hg: '#443833', hi: 1.42, sc: '#94aee0', si: 1.05, fi: .72 }
-             : dusk  ? { bg: '#4a3f5c', fog: '#3a3040', d: .022, hs: '#8a6a80', hg: '#3a2a1e', hi: 1.23, sc: '#ffad70', si: 1.23, fi: .54 }
-                     : { bg: '#8aa4bf', fog: '#7a8a99', d: .013, hs: '#b9cbe0', hg: '#4a3a2a', hi: 1.1, sc: '#fff1d6', si: 1.8, fi: .51 };
-  fill.intensity = look.fi;
-  scene.background = new THREE.Color(look.bg);
-  scene.fog.color.set(look.fog); scene.fog.density = look.d;
-  hemi.color.set(look.hs); hemi.groundColor.set(look.hg); hemi.intensity = look.hi;
-  sky.color.set(look.sc); sky.intensity = look.si;
-  sky.position.set(night ? -4 : 6, dusk ? 3 : 9, night ? -6 : dusk ? 5 : 3);
-  stars.visible = night; moon.visible = night && !moonTaken;
-  BM.lamp.emissiveIntensity = night ? 2.2 : dusk ? 1.3 : .35;
-  setLandHaze(night, dusk);
-  weatherLook(night, dusk);
+// How the light falls through the day. The study lights its land with one even light, (.42 + .66 x facing the key)
+// x a tint; here the key ('sky') from the study's direction and the sky-and-ground light ('hemi') for the .42.
+// Without a film filter every shadow came up about 2.5x while the fire did not, so at dusk and night the other lights
+// come down hard (measured against the old keep's courtyard, 12-17); the landscape barely notices, being lit mostly by
+// the sky and the air. Values per [night, dusk, day].
+const LIGHT = {
+  fireDecay: [2, 1.85, 1.85],   // the fire's falloff: at dusk and by day gentler than 2 (the filter used to lift its outer glow); a tighter pool at night
+  hemi: [.09, .07, .86],        // the even light from the sky
+  under: [.3, .25, 1],          // ...and from the ground, as a share of it (low: walls and the courtyard stay in shade)
+  key: [.55, .3, 1.1],          // the sky light
+  rim: [.55, .2, .2],
+  fill: [1, .9, .3],            // the light from your own viewpoint: what you look at stays readable
+  toe: .06,                     // the night's deepest shadows pressed down (courtyard fire 5x its surroundings, as before; .08 matches
+                                // more closely, but the darkest beings, like the lone knight, start to fade)
+};
+const DUSK_DIR = new THREE.Vector3(6, 3, 5).normalize();         // at dusk: a low evening sun, so the walls shade the courtyard
+const NIGHT_DIR = new THREE.Vector3(-.5, .38, .33).normalize();  // at night: the key from the same side but low; it catches him standing
+                                                                 // while the courtyard floor stays in shade
+let skyNow = { sun: 0, day: 0, night: 0 };   // (the hour's light, for what follows it every frame)
+const skyAir = new THREE.Color();   // the air as the hour and weather left it this frame (a being may change it from there; lightning measures from wxBaseBg)
+const WARM = new THREE.Color(1, .55, .3), RIM_C = [new THREE.Color('#7fb6ea'), new THREE.Color('#ffbb90'), new THREE.Color('#ffffff')], _rc = new THREE.Color();
+const skyHourNow = () => skyHour ?? (d => d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600)(new Date());
+let skyDt = 0;   // (time since the sky last eased: skyFinal eases by world time, the same at any frame rate)
+// The look of the hour and the weather, worked out afresh every frame before the beings move (Codex review, 12-20: once
+// a minute left a weather change, the Wind-Chief's leaving or a refresh during a being's visit showing stale light).
+// Beings change it from there each frame (the fog with eyes, the Wind-Chief); skyFinal then hands the result to the sky.
+function skyBase(t = SKY_U.t.value, dt = 0, w = wxNow()) {
+  const h = skyHourNow();
+  const { sun, night: nw, day } = sunAt(h), dk = Math.max(0, 1 - nw - day), L = v => nw * v[0] + dk * v[1] + day * v[2];
+  const air = airAt(sun), tint = tintAt(sun);
+  SKY_U.t.value = t; skyDt += dt;
+  SKY_U.sun.value = sun; SKY_U.tint.value.copy(tint);
+  if (!scene.background?.isColor) scene.background = new THREE.Color();
+  scene.background.copy(air); scene.fog.color.copy(air); scene.fog.density = .017 - .007 * sun;
+  hemi.color.copy(tint).multiplyScalar(L(LIGHT.hemi)); hemi.groundColor.copy(hemi.color).multiplyScalar(L(LIGHT.under)); hemi.intensity = 1;
+  sky.color.copy(tint).lerp(WARM, .35 * dk);   // dusk: the light itself warms (before its strength, so warming adds no light)
+  sky.color.multiplyScalar(L(LIGHT.key)); sky.intensity = 1;
+  sky.position.copy(KEY_DIR).lerp(DUSK_DIR, dk).lerp(NIGHT_DIR, nw).normalize().multiplyScalar(30);
+  rim.color.copy(RIM_C[0]).multiplyScalar(nw).add(_rc.copy(RIM_C[1]).multiplyScalar(dk)).add(_rc.copy(RIM_C[2]).multiplyScalar(day)); rim.intensity = L(LIGHT.rim);
+  fill.intensity = L(LIGHT.fill);
+  fireLight.decay = L(LIGHT.fireDecay);
+  renderer.toneMappingExposure = LIGHT.toe * nw;   // (the toe, at night only)
+  const moonUp = moonTaken ? 0 : nw;               // the moon comes and goes with the night, not at an hour
+  moon.visible = moonUp > .005; moon.material.opacity = moonUp;
+  BM.lamp.emissiveIntensity = L([2.2, 1.3, .35]);
+  const { skyGrey, skyCover } = wxShade(w);
+  skyNow = { sun, day, night: nw };
+  SKY_U.grey.value = skyGrey; SKY_U.starAmt.value = 1 - skyCover; moonHalo.material.opacity = (1 - skyCover) * moonUp;
+  MOTE_U.power.value = (nw + dk * .55 + day * .14) * (1 - skyGrey); MOTE_U.day.value = day;
+  weatherLook(w, nw, dk, day);
+  skyAir.copy(scene.fog.color);
+}
+function updateSky() {   // now, between frames (the clock's minute, a new state, a test's hour, a being leaving)
+  const w = wxNow(); skyBase(undefined, 0, w); weatherTag(w);
+}
+const _fd = new THREE.Vector3(), _fq = new THREE.Quaternion(), _fg = new THREE.Vector3(), _mv = new THREE.Vector3(), _as = new THREE.Color();
+// Just before each frame is drawn, after the beings have moved (so the sky always shows the air they left), and also
+// while the world is held still (the camera may still move): the sky's air, lightning, the moon's glow, the viewpoint light.
+function skyFinal() {
+  const f = scene.fog.color; SKY_U.air.value.copy(f); _as.copy(f).convertLinearToSRGB(); SKY_U.airShown.value.set(_as.r, _as.g, _as.b);
+  const want = Math.min(1, 6 * (Math.abs(f.r - skyAir.r) + Math.abs(f.g - skyAir.g) + Math.abs(f.b - skyAir.b)));
+  SKY_U.takeover.value += (want - SKY_U.takeover.value) * (1 - Math.exp(-3 * skyDt)); skyDt = 0;   // eased (about 5% a frame at 60), so a being's air rolls over the sky
+  const bg = scene.background;   // lightning brightens the background; the dome takes the flash
+  if (bg?.isColor) SKY_U.flash.value.set(Math.max(0, bg.r - wxBaseBg.r), Math.max(0, bg.g - wxBaseBg.g), Math.max(0, bg.b - wxBaseBg.b));
+  SKY_U.moonOn.value = moon.visible ? moon.material.opacity * (1 - skyNow.sun) : 0;
+  moon.getWorldPosition(_mv); SKY_U.moonDir.value.copy(_mv.sub(camera.position)).normalize();
+  {   // the viewpoint light: by day from up and to the right of you; at dusk and night held level, like a lantern at eye
+      // height, so it lights what faces you and only grazes the courtyard floor however far down you look
+    const k = 1 - skyNow.day;
+    camera.getWorldDirection(_fd); _fd.y = 0; if (_fd.lengthSq() < 1e-4) _fd.set(0, 0, -1); _fd.normalize(); _fd.y = -.12; _fd.normalize();
+    _fd.applyQuaternion(_fq.copy(camera.quaternion).invert());   // (world to camera: the light is the camera's child)
+    _fg.set(-.3, -.6, -2).normalize().lerp(_fd, k).normalize();
+    fill.target.position.set(0, 0, -1); fill.position.copy(fill.target.position).sub(_fg);
+  }
+  MOTE_U.pixel.value = renderer.domElement.height / (2 * Math.tan(camera.fov * Math.PI / 360));
 }
 
 // =====================================================================================
@@ -2687,9 +3038,9 @@ renderer.domElement.addEventListener('pointerup', e => {
 // Quality: automatic by default, so slow devices stay smooth rather than stutter
 // =====================================================================================
 const QUALITY = {
-  high:   { ratio: Math.min(devicePixelRatio, 2), shadows: true, map: 1024, hz: 30, embers: 70 },
-  medium: { ratio: Math.min(devicePixelRatio, 1.25), shadows: true, map: 512, hz: 12, embers: 45 },
-  low:    { ratio: Math.min(devicePixelRatio, 1) * .75, shadows: false, map: 256, hz: 0, embers: 25 },
+  high:   { ratio: Math.min(devicePixelRatio, 2), shadows: true, map: 1024, hz: 30, embers: 70, motes: MOTES, farPines: 1 },
+  medium: { ratio: Math.min(devicePixelRatio, 1.25), shadows: true, map: 512, hz: 12, embers: 45, motes: 230, farPines: .75 },
+  low:    { ratio: Math.min(devicePixelRatio, 1) * .75, shadows: false, map: 256, hz: 0, embers: 25, motes: 120, farPines: .45 },
 };
 const LEVELS = ['low', 'medium', 'high'];
 let qChoice = store.get('keep-quality') || 'auto';
@@ -2704,6 +3055,9 @@ function applyQuality(level) {
     if (fireLight.shadow.map) { fireLight.shadow.map.dispose(); fireLight.shadow.map = null; }
   }
   emberGeo.setDrawRange(0, q.embers);
+  motes.geometry.setDrawRange(0, q.motes);
+  if (farPines) farPines.count = Math.round(farPines.userData.all * q.farPines);
+  SKY_U.lite.value = level === 'low' ? 1 : 0;   // (low: the sky's faint violet veil without its fine grain)
   shadowsDirty = true;
 }
 $('quality').value = qChoice;
@@ -3412,6 +3766,7 @@ let held = null, heldFor = 0;
 // It is only made to draw nothing for the frames drawn while hidden.
 let worldHidden = false;
 function draw() {
+  skyFinal();
   const f = worldHidden && scene.fog, d = f && f.density;
   if (f) f.density = 0;
   renderer.render(scene, camera);
@@ -3718,7 +4073,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   if (fireLight.castShadow && (shadowsDirty || (hz && nowMs - lastShadow > 1000 / hz))) {
     renderer.shadowMap.needsUpdate = true; lastShadow = nowMs; shadowsDirty = false;
   }
-  weatherTick(t, dt);
+  const w = wxNow(); skyBase(t, dt, w); weatherTick(t, dt, w);
   for (const f of onTick) f(t, dt);
   if (stepDt !== undefined) return;
   draw();
@@ -3805,26 +4160,28 @@ function billInk(c, day) {
   }
 }
 function billTexture(day, back) {
-  const W = 512, H = 704, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), r = rand(907);
-  c.fillStyle = '#e8dbb8'; c.fillRect(0, 0, W, H);
-  const g = c.createRadialGradient(W / 2, H / 2, 140, W / 2, H / 2, 480);
-  g.addColorStop(0, 'rgba(255,248,225,.35)'); g.addColorStop(1, `rgba(120,84,40,${.32 + Math.min(.2, day * .03)})`);
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-  for (let i = 0; i < 1100; i++) { c.fillStyle = `rgba(${r() < .5 ? '90,62,30' : '255,250,235'},${.04 + r() * .08})`; c.fillRect(r() * W, r() * H, 1 + r() * 2.5, 1 + r() * 2.5); }
-  for (let i = 0; i < 50; i++) { const x = r() * W, y = r() * H; c.strokeStyle = `rgba(110,80,45,${.05 + r() * .06})`; c.lineWidth = .8;
-    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 60 - 30, y + r() * 60 - 30); c.stroke(); }
-  const stain = (x, y, rad, a) => { const s = c.createRadialGradient(x, y, rad * .5, x, y, rad); s.addColorStop(0, `rgba(150,105,50,${a * .25})`);
-    s.addColorStop(.85, `rgba(130,90,40,${a})`); s.addColorStop(1, 'rgba(130,90,40,0)'); c.fillStyle = s; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); };
-  stain(410, 560, 44, .1); if (day >= 3) stain(104, 150, 58, .14);
-  if (back) { c.globalAlpha = .1; billInk(c, 0); c.globalAlpha = 1; } else billInk(c, day);   // (from behind, the ink shows through faintly)
-  if (day >= 4) {   // the bottom corner torn away, a crease from the tear
-    c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(W + 2, H - 168);
-    for (let i = 1; i < 12; i++) { const k = i / 12; c.lineTo(W - 132 * k + (r() - .5) * 9, H - 168 * (1 - k) + (r() - .5) * 9); }
-    c.lineTo(W - 132, H + 2); c.lineTo(W + 2, H + 2); c.closePath(); c.fill(); c.globalCompositeOperation = 'source-over';
-    c.strokeStyle = 'rgba(90,62,30,.22)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W - 70, H - 80); c.lineTo(W - 250, H - 260); c.stroke();
-  }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  const W = 512, H = 704;
+  const t = paintTex(W, H, c => {
+    const r = rand(907);
+    c.fillStyle = '#e8dbb8'; c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(W / 2, H / 2, 140, W / 2, H / 2, 480);
+    g.addColorStop(0, 'rgba(255,248,225,.35)'); g.addColorStop(1, `rgba(120,84,40,${.32 + Math.min(.2, day * .03)})`);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1100; i++) { c.fillStyle = `rgba(${r() < .5 ? '90,62,30' : '255,250,235'},${.04 + r() * .08})`; c.fillRect(r() * W, r() * H, 1 + r() * 2.5, 1 + r() * 2.5); }
+    for (let i = 0; i < 50; i++) { const x = r() * W, y = r() * H; c.strokeStyle = `rgba(110,80,45,${.05 + r() * .06})`; c.lineWidth = .8;
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 60 - 30, y + r() * 60 - 30); c.stroke(); }
+    const stain = (x, y, rad, a) => { const s = c.createRadialGradient(x, y, rad * .5, x, y, rad); s.addColorStop(0, `rgba(150,105,50,${a * .25})`);
+      s.addColorStop(.85, `rgba(130,90,40,${a})`); s.addColorStop(1, 'rgba(130,90,40,0)'); c.fillStyle = s; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); };
+    stain(410, 560, 44, .1); if (day >= 3) stain(104, 150, 58, .14);
+    if (back) { c.globalAlpha = .1; billInk(c, 0); c.globalAlpha = 1; } else billInk(c, day);   // (from behind, the ink shows through faintly)
+    if (day >= 4) {   // the bottom corner torn away, a crease from the tear
+      c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.moveTo(W + 2, H - 168);
+      for (let i = 1; i < 12; i++) { const k = i / 12; c.lineTo(W - 132 * k + (r() - .5) * 9, H - 168 * (1 - k) + (r() - .5) * 9); }
+      c.lineTo(W - 132, H + 2); c.lineTo(W + 2, H + 2); c.closePath(); c.fill(); c.globalCompositeOperation = 'source-over';
+      c.strokeStyle = 'rgba(90,62,30,.22)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W - 70, H - 80); c.lineTo(W - 250, H - 260); c.stroke();
+    }
+  });
+  t.anisotropy = 4; return t;
 }
 const teaseBrass = new THREE.MeshStandardMaterial({ color: '#c9a24a', metalness: .6, roughness: .38, flatShading: true });
 function buildPlaybill(day) {
@@ -4538,7 +4895,7 @@ function treeWork(T, along, off = .95) {   // (off: how far out to the side)
 }
 const stackAt = T => treeWork(T, .8 / T.h, 2.1).p;   // the logs he cuts: stacked on the meadow beside the trunk, out past where he works
 const TREE_GEO = {};
-const treeMat = v => new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(.27 + v * .06, .32 + v * .1, .16 + v * .07), roughness: .95, flatShading: true });
+const treeMat = v => new THREE.MeshStandardMaterial({ color: treeTint(v), roughness: .95, flatShading: true });
 function treeModel(T, size = 1) {   // one of the forest's trees, as buildLand draws them (its foot at 0)
   const g = new THREE.Group(), inner = new THREE.Group(), s = T.s * size;
   inner.rotation.y = T.turn; inner.scale.set(s, s * (.9 + T.v * .4), s); g.add(inner);
@@ -4557,7 +4914,8 @@ const outGroup = new THREE.Group(); scene.add(outGroup);
 const outClicks = [];   // (their info boxes, put back after the keep is rebuilt)
 const felledShown = new Map();   // slot -> { key, g }
 const hiddenTrees = new Set();
-const woodM = { fresh: mat('#cfae7c', 0, .9), old: mat('#8e8068', 0, 1), moss: mat('#4f6a33', 0, 1), bark: M.woodD, needles: mat('#2f4a2a', 0, 1) };
+const woodM = { fresh: mat('#cfae7c', 0, .9), old: mat('#8e8068', 0, 1), moss: mat('#4f6a33', 0, 1), bark: M.woodD,
+  needles: new THREE.MeshStandardMaterial({ color: treeTint(.6), roughness: 1, flatShading: true }) };   // (the lopped branches by a fresh stump: the forest's own pines)
 function stumpModel(T, age) {   // the stump, its top fresh-cut and paling grey with the weeks; the brush beside it
   const g = new THREE.Group(), r = .2 * T.s;
   part(g, cyl(r * .92, r * 1.05, .34, 8), woodM.bark, [0, .1, 0], { jitter: .02 });
@@ -5156,7 +5514,7 @@ window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.gu
     if (!creatureMod) creatureMod = await loadCreatures(); const p = { id: 'test-' + seed, seed, t0: Date.now() - ago * 1000 };
     passers.get(p.id)?.remove(); passers.set(p.id, Object.assign(creatureMod.spawnPasser(p, creatureApi()), { t0: p.t0 })); return passers.get(p.id).label; },
   advance(seconds, step = 1 / 30) {   // for testing: run the beings' own animation forward in time, without drawing
-    for (let s = 0; s < seconds; s += step) { benchT += step; if (held) { heldFor += step; held(step); continue; } const t = clock.elapsedTime + benchT - heldFor; for (const f of onTick) f(t, step); }
+    for (let s = 0; s < seconds; s += step) { benchT += step; if (held) { heldFor += step; held(step); continue; } const t = clock.elapsedTime + benchT - heldFor; skyBase(t, step); for (const f of onTick) f(t, step); }
     scene.updateMatrixWorld(true); return benchT;
   },
   play(seconds, step = 1 / 30) {   // for testing: run everything forward (him too, unlike advance), without drawing
@@ -5167,7 +5525,7 @@ window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.gu
     const gl = renderer.getContext(), t0 = performance.now();   // the beings' own animation runs too, and time moves on
     for (let i = 0; i < frames; i++) {
       benchT += 1 / 60; const t = clock.elapsedTime + benchT;
-      weatherTick(t, 1 / 60); for (const f of onTick) f(t, 1 / 60); draw();
+      const w = wxNow(); skyBase(t, 1 / 60, w); weatherTick(t, 1 / 60, w); for (const f of onTick) f(t, 1 / 60); draw();
     }
     gl.finish(); return +((performance.now() - t0) / frames).toFixed(2);
   }, render() { draw(); return renderer.domElement; },   // for testing: draw one frame now (time does not move)
@@ -5223,6 +5581,7 @@ const creatureApi = () => ({
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy
 if (CREATURE) loadCreatures().then(m => m.start(CREATURE, creatureApi())).catch(e => console.error('creature preview', e));
+if (DEMO) window.__sky = { dome: skyDome, ridges: skyRidges, motes, farPines, moon, LIGHT, SKY_U, renderer, fireLight, candle, hemi, sky, fill, rim };   // (for testing and tuning)
 
 // Beings at the keep (state.creatures, once they are switched on): fetched only when one is
 // coming, placed while it is here, taken away when it leaves. Everyone sees the same ones.
