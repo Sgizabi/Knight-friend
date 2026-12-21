@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T15:02:03+00:00",
-  "place": "courtyard",
-  "action": "stand",
+  "since": "2026-12-21T15:03:22+00:00",
+  "place": "window",
+  "action": "gaze",
   "emote": "exclaim",
-  "note": "I stow the puzzles on the shelf and pile stones to block the doorway. I keep the fire low but ready.",
-  "thought": "Better lock up before the stranger shows up"
+  "note": "I stay by the fire, eyes on the road, listening for any sign of approach.",
+  "thought": "The road's quiet, but I’m not sure they’re harmless yet"
 }
