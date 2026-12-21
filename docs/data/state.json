@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-21T02:36:38+00:00",
+    "since": "2026-12-21T02:39:41+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "make the interlocking pieces hold without any protruding corners",
-    "thought": "The puzzle feels okay but the bundle still shifts a bit. I want to get it tighter before I put it on the shelf."
+    "note": "test the interlocking storage with glass shards on the shelf",
+    "thought": "I feel warm but a bit weary. The fire is steady. I want to see if the stone bundle will hold on the shelf."
   },
   "needs": {
-    "rest": 50.3,
-    "warmth": 79.9,
-    "inspiration": 11.4,
-    "spirit": 84.0
+    "rest": 44.3,
+    "warmth": 82.0,
+    "inspiration": 0.0,
+    "spirit": 87.2
   },
   "needs_prev": {
     "rest": 60.7,
@@ -106,7 +106,7 @@
     "inspiration": 33.4,
     "spirit": 78.5
   },
-  "needs_at": "2026-12-21T02:36:38+00:00",
+  "needs_at": "2026-12-21T02:39:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,147 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "KindlingHolder",
-        "about": "small table with a lip to hold kindling",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.45,
-              0.02,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.45,
-              0.02,
-              0.3
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.3,
-              0.3
-            ],
-            "pos": [
-              -0.22,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.3,
-              0.3
-            ],
-            "pos": [
-              0.22,
-              0.16,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.45,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.31,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.33,
-              0.14
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.33,
-              -0.14
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B6D5C"
-          }
-        ],
-        "made": "2026-12-16T03:30:37+00:00"
-      },
       {
         "name": "KindlingHolder",
         "about": "A small holder for fire sticks with a side pocket for herbs",
@@ -2512,6 +2371,147 @@
           }
         ],
         "made": "2026-12-21T02:30:36+00:00"
+      },
+      {
+        "name": "Glass Shard Puzzle Box",
+        "about": "A small box with rotating compartments to hold broken glass safely",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.04,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              -0.035,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#aaaaaa"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.035,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#aaaaaa"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              -0.035,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.035,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.005
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.005
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          }
+        ],
+        "made": "2026-12-21T02:36:40+00:00"
       }
     ],
     "buildings": [
@@ -2632,12 +2632,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-19T19:55:01+00:00",
-        "end": "2026-12-20T00:38:25+00:00",
-        "kind": "snow",
-        "intensity": 0.32
-      },
       {
         "start": "2026-12-20T00:38:25+00:00",
         "end": "2026-12-20T08:13:25+00:00",
@@ -2861,5 +2855,5 @@
       }
     }
   },
-  "exported": "2026-12-21T02:36:38+00:00"
+  "exported": "2026-12-21T02:39:41+00:00"
 }
