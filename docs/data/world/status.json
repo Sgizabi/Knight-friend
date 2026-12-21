@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T01:00:54+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-21T01:00:57+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Try arranging the small stone pieces into a compact storage shape for the glass shards I collect.",
+  "thought": "I’ve been on the stone puzzles all day. The fire’s still warm enough, but I’m itching to try something a bit different."
 }
