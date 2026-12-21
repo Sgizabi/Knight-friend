@@ -22,7 +22,8 @@ import re
 PER_WAKE = 3        # people who enter his thoughts in one wake-up
 WAIT_DAYS = 3       # someone who came but didn't get a moment waits this long for one
 REGULAR_DAYS = 2    # came on this many different days: someone he might know by now
-KEEP_MOST = 400     # people remembered (the longest gone are forgotten first)
+KEEP_MOST = 400     # people remembered (see update for who is forgotten first)
+DEEDS_TOLD = 10     # different things from one visit he is told about at most
 DAYS_KEPT = 30      # distinct visiting days remembered per person
 NOTE_CHARS, CALL_CHARS = 160, 40
 WHO = re.compile(r"^[0-9a-f]{12}$")
@@ -153,12 +154,16 @@ def update(world, events, describe, name_of, fire=None):
         name = name_of(e)
         if name and name not in rec["names"]:
             rec["names"] = (rec["names"] + [name])[-3:]
-        rec["since"] = (rec["since"] + [what])[-6:]
+        rec["since"] = rec["since"] + [what]     # the whole visit: lines() tells earlier deeds apart by it
         rec["pending"] = e["time"]
         if e.get("kind") == "sit":
             fire_update(rec, e.get("item"), at, fire)
     if len(people) > KEEP_MOST:
-        for who in sorted(people, key=lambda w: people[w]["last"])[:len(people) - KEEP_MOST]:
+        # Passers-by go first, then regulars, then people he has noted himself. Within each, the longest gone.
+        def hold(who):
+            rec = people[who]
+            return bool(rec.get("note") or rec.get("call")), len(rec.get("days") or []) >= REGULAR_DAYS, rec["last"]
+        for who in sorted(people, key=hold)[:len(people) - KEEP_MOST]:
             del people[who]
     save(world, data)
 
@@ -205,6 +210,8 @@ def lines(chosen):
         called = f"you call them '{rec['call']}'" if rec.get("call") else "you haven't a name for them yet"
         given = f"; they've given the name {', '.join(rec['names'])}" if rec.get("names") else ""
         now_did = list(dict.fromkeys(rec.get("since") or []))
+        if len(now_did) > DEEDS_TOLD:
+            now_did = now_did[:DEEDS_TOLD] + ["did a few other things"]
         before = {k: v - (rec.get("since") or []).count(k) for k, v in (rec.get("did") or {}).items()}
         before = [f"{k}" + (f" (x{v})" if v > 1 else "") for k, v in sorted(before.items(), key=lambda kv: -kv[1]) if v > 0][:5]
         note = f"\n  Your note on them: \"{rec['note']}\"" if rec.get("note") else ""
@@ -216,6 +223,29 @@ def lines(chosen):
                    f"{', '.join(now_did) or 'came by'}." + (f" Before: {'; '.join(before)}." if before else "")
                    + note)
     return "\n".join(out)
+
+
+def unlabel(value, chosen, key=""):
+    """His reply without the private [A] labels: what he calls that visitor, the name they gave, or
+    'a visitor'. The label in a note's "who" stays, since settle() needs it."""
+    if isinstance(value, dict):
+        return {k: v if k == "who" else unlabel(v, chosen, k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [unlabel(v, chosen, key) for v in value]
+    if not isinstance(value, str):
+        return value
+    for label, _, rec in chosen:
+        tag = rf"(?<![\w\])])\[{label}\]"
+        if key == "call" and re.fullmatch(tag, value.strip()):
+            return ""                             # a label is no name for anyone
+        names = [n for n in [rec.get("call"), *reversed(rec.get("names") or [])] if n]
+        for name in names:                        # "[A] Mia" and "Mia [A]" already say who
+            value = re.sub(rf"{tag}[\s,:]*(?={re.escape(name)}(?!\w))", "", value, flags=re.I)
+            value = re.sub(rf"(?<!\w)({re.escape(name)})\s*{tag}", r"\1", value, flags=re.I)
+        stand_in = names[0] if names else "a visitor"
+        value = re.sub(rf"(^|[.!?]\s+){tag}", lambda m: m[1] + stand_in[0].upper() + stand_in[1:], value)
+        value = re.sub(tag, lambda m: stand_in, value)
+    return value
 
 
 def settle(world, chosen, notes, now):

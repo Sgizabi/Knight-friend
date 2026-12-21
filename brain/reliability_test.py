@@ -150,6 +150,7 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertIn(f"[{records[self.B][0]}] Mia sat with you by the fire (they handed you a stick", visit.visit_news)
         self.assertIn(f"with [{records[self.A][0]}] Mia, you won", visit.visit_news)
         self.assertIn("with Mia, a draw", visit.visit_news)
+        self.assertIn("Only matching labels link visitors here", visit.visit_news)
         self.assertEqual(set(visit.memory["games"]["tictactoe"]["people"]), {"mia"})
         k.known.settle(self.world, visit.known_now,
                        [{"who": records[self.A][0], "note": "A smooth stone."}], Clock.at)
@@ -198,7 +199,82 @@ class ReturningVisitorTest(OfflineWorld):
         Clock.at += dt.timedelta(hours=1)
         stranger = self.deliver([self.run_row(9, "", "sit", "stick:bye:Mia:-")])
         self.assertIn("Earlier visits only", stranger.visit_news)
+        self.assertNotIn("Familiar visitors this time", stranger.visit_news)
         self.assertNotIn("[A] Mia sat", stranger.visit_news)
+
+    def test_a_busy_visit_stays_in_today(self):
+        self.deliver([self.run_row(1, self.A, "knock", "-")])
+        Clock.at += dt.timedelta(days=1)
+        rows = [("gift", "pebble"), ("knock", "-"), ("candle", "-"), ("question", "d0"), ("gift", "oak"),
+                ("game", "tictactoe:won:Mia:5"), ("game", "tictactoe:lost:Mia:7"), ("game", "tictactoe:drew:Mia:9"),
+                ("sit", "hands:bye:Mia:-"), ("knock", "-")]
+        visit = self.deliver([self.run_row(i, self.A, *row) for i, row in enumerate(rows, 2)])
+        line = k.known.lines(visit.known_now)
+        recently, before = line.split(" Before: ")
+        self.assertIn("left a smooth pebble", recently)
+        self.assertEqual(before, "knocked.")
+        k.known.settle(self.world, visit.known_now, [], Clock.at)
+        Clock.at += dt.timedelta(hours=1)
+        again = k.known.lines(self.deliver([self.run_row(20, self.A, "candle", "-")]).known_now)
+        self.assertIn("Recently they lit a candle in your window. Before:", again)
+        self.assertIn("knocked (x3)", again)
+
+    def test_a_crowd_does_not_displace_someone_he_noted(self):
+        self.deliver([self.run_row(1, self.A, "knock", "-"), self.run_row(2, self.B, "knock", "-")])
+        Clock.at += dt.timedelta(days=1)
+        visit = self.deliver([self.run_row(3, self.A, "knock", "-"), self.run_row(4, self.B, "knock", "-")])
+        label = next(label for label, who, _ in visit.known_now if who == self.A)
+        k.known.settle(self.world, visit.known_now, [{"who": label, "note": "Kind."}], Clock.at)
+        Clock.at += dt.timedelta(hours=1)
+        crowd = [{"kind": "knock", "item": "-", "who": f"{i:012x}", "time": k.iso()} for i in range(500)]
+        k.known.update(self.world, crowd, k.known.deed, lambda e: None)
+        people = k.known.load(self.world)["people"]
+        self.assertEqual(len(people), k.known.KEEP_MOST)
+        self.assertLessEqual({self.A, self.B}, set(people))
+        regulars = {f"{i:012x}": dict(people[self.B], last=k.iso()) for i in range(k.known.KEEP_MOST)}
+        k.known.save(self.world, {"people": {self.A: people[self.A], **regulars}})   # his note, longest gone of all
+        k.known.update(self.world, crowd[:1], k.known.deed, lambda e: None)
+        self.assertIn(self.A, k.known.load(self.world)["people"])
+        noted = {f"{i:012x}": dict(people[self.A], last=k.iso()) for i in range(k.known.KEEP_MOST + 5)}
+        k.known.save(self.world, {"people": noted})
+        k.known.update(self.world, crowd[:1], k.known.deed, lambda e: None)
+        self.assertEqual(len(k.known.load(self.world)["people"]), k.known.KEEP_MOST)   # still bounded
+
+    def test_help_counts_once_and_within_the_day(self):
+        being = "ashwolves-202601050000"
+        rows = [self.run_row(i, f"{i:012x}", "help", f"{being}:{i:012x}") for i in range(1, 91)]
+        first = self.deliver(rows)
+        cap = k.visits.DAILY_CAPS["help"]
+        self.assertEqual(len(k.known.load(self.world)["people"]), cap)
+        self.assertFalse(first.had_visitors)
+        Clock.at += dt.timedelta(hours=1)
+        self.deliver([self.run_row(200, self.A, "help", f"{being}:{self.A}")])   # the same day, already full
+        self.assertNotIn(self.A, k.known.load(self.world)["people"])
+        Clock.at += dt.timedelta(days=1)
+        self.deliver([self.run_row(i, self.A, "help", f"{being}:{self.A}") for i in (301, 302)])
+        self.assertEqual(k.known.load(self.world)["people"][self.A]["visits"], 1)
+        target = {"id": being, "start": k.iso(Clock.at - dt.timedelta(minutes=20)),
+                  "end": k.iso(Clock.at + dt.timedelta(minutes=10))}
+        event = {"kind": "help", "item": f"{being}:{self.A}", "who": self.A, "time": k.iso()}
+        self.assertEqual(k.visits.help_for(target, [event])["count"], 1)      # the meeting's own count is untouched
+
+    def test_labels_stay_out_of_what_he_writes(self):
+        self.deliver([self.run_row(1, self.A, "knock", "-"), self.run_row(2, self.B, "sit", "hands:bye:Mia:-")])
+        Clock.at += dt.timedelta(days=1)
+        rows = [self.run_row(3, self.A, "knock", "-"), self.run_row(4, self.B, "sit", "hands:bye:Mia:-")]
+        knight = self.deliver(rows)
+        a, b = (next(l for l, who, _ in knight.known_now if who == person) for person in (self.A, self.B))
+        reply = {"diary": f"[{b}] Mia sat a while. [{a}] knocked. I nodded to [{a}] and to Mia [{b}]. shelf[{a}] stays.",
+                 "plan": [{"thoughts": [f"Will [{b}] come back?"]}],
+                 "visitors_noted": [{"who": f"[{a}]", "call": f"[{a}]", "note": f"[{a}] knocks softly."}]}
+        with patch.object(knight.brain, "chat", return_value=json.dumps(reply)):
+            said = knight.ask("reflect", "test")
+        self.assertEqual(said["diary"], "Mia sat a while. A visitor knocked. I nodded to a visitor and to Mia. "
+                                        f"shelf[{a}] stays.")
+        self.assertEqual(said["plan"][0]["thoughts"], ["Will Mia come back?"])
+        self.assertEqual(said["visitors_noted"], [{"who": f"[{a}]", "call": "", "note": "A visitor knocks softly."}])
+        k.known.settle(self.world, knight.known_now, said["visitors_noted"], Clock.at)
+        self.assertEqual(k.known.load(self.world)["people"][self.A]["note"], "A visitor knocks softly.")
 
     def test_legacy_save_has_no_inferred_giver(self):
         gift = {"time": k.iso(Clock.at - dt.timedelta(days=2)), "item": "pebble"}

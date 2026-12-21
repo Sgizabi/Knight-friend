@@ -654,6 +654,8 @@ class Knight:
         data = parse_json(reply)
         if not isinstance(data, dict):
             raise LLMError("expected a JSON object")
+        if task in ("decide", "reflect"):              # the two that read visit_news, where the labels are
+            data = known.unlabel(data, getattr(self, "known_now", None) or [])
         return data
 
     def who_am_i(self):
@@ -2269,7 +2271,7 @@ class Knight:
         self.had_visitors = bool(events)
 
         # being known (known.py): each visit against its visitor, then the few who came again
-        helps = [e for e in found if e["kind"] == "help" and visits.help_from(e)]
+        helps = visits.accept_help(found, self.memory)
         arrivals = sorted(events + helps, key=lambda e: e["time"])
         known.update(WORLD, arrivals,
                      lambda e: known.deed(e, visits.GIFTS, visits.games),

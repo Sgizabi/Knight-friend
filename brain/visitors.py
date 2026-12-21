@@ -569,6 +569,28 @@ def accept(events, memory, world=WORLD):
     return accepted
 
 
+def accept_help(events, memory):
+    """Help that may enter his memory of people: once per visitor and being in a reading, and within the
+    day's cap. (What help does at the meeting is counted separately, in help_for.)"""
+    tally = memory.get("helps_today") or {}
+    accepted, seen = [], set()
+    for e in events:
+        parsed = help_from(e) if e["kind"] == "help" else None
+        if not parsed or parsed[:2] in seen:
+            continue
+        seen.add(parsed[:2])
+        day = keeper_date(dt.datetime.fromisoformat(e["time"]))
+        if tally.get("date") != day:
+            tally = {"date": day, "count": 0}
+        if tally["count"] >= DAILY_CAPS["help"]:
+            continue
+        tally["count"] += 1
+        accepted.append(e)
+    if tally:
+        memory["helps_today"] = tally
+    return accepted
+
+
 def display_counts():
     """What the keep shows: candles lit tonight, knocks today (keeper's time). None if the
     visits couldn't be read."""
