@@ -42,5 +42,10 @@
         "Roof tiles look fine for now"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-21T20:00:43+00:00",
+  "live_thought": {
+    "text": "Stone heat steadies me, but the fire's crackle begs a line of ink.",
+    "time": "2026-12-21T20:00:43+00:00"
+  }
 }
