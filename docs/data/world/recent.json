@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-14T17:01:42+00:00",
-    "activity": "repair",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I patched the east wall again. The mortar set quick, but a stray twig slipped through the fresh seam. I nudged it out and told the fire it was a better coworker than the wind. The crows perched nearby seemed unimpressed.",
-    "creations": []
-  },
-  {
     "time": "2026-12-14T19:01:52+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -508,6 +500,15 @@
     "mood": "content",
     "emote": "dots",
     "text": "I counted the courtyard stones again. The north wall has a few more cracked pieces than yesterday. Noticed a new beetle crawling over a warm slab. The fire kept its usual chatter.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-21T23:31:40+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I finished the stone count. The east wall slab I fixed yesterday still feels loose when I press. A crow landed on the broken stair and inspected my work. I set the new puzzle aside; the fire flickered louder when I moved it.",
     "creations": []
   }
 ]

@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-21T21:31:42+00:00",
-  "mood": "content",
+  "start": "2026-12-21T23:31:40+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "courtyard",
-      "action": "pace",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "Check stone shifts and log sizes",
+      "note": "",
       "thoughts": [
-        "Do these cracks get worse over winter?"
+        "Need to tighten that loose slab again."
       ]
     },
     {
       "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "Sharpen tools for next puzzle build",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "The anvil sounds louder than my thoughts."
+        "Bellows squeak louder than the fire."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
-      "emote": "heart",
-      "note": "Watch seedlings, hope they boost inspiration",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Maybe a faster sprout will spark an idea."
+        "Inventory list grows faster than the stones."
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Warmth feels like a coworker on break."
       ]
     }
-  ],
-  "applied_until": "2026-12-21T23:00:52+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone steadies my mind.",
-    "time": "2026-12-21T23:00:52+00:00"
-  }
+  ]
 }
