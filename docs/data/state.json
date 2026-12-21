@@ -2801,6 +2801,8 @@
           "age": "",
           "kind": "tinker"
         },
+        "caption": "You watch from the wall, and Odo is easy about it. Odo gives a friendly nod from the grass, letting the knight keep his watch while the tinker's cart sits quiet. Odo says: \"Go on then, no need for me to rush you. I'll just sit here with Peb",
+        "caption_at": "2026-12-21T15:00:46+00:00",
         "person": {
           "id": "pedlar-tinker",
           "kind": "pedlar",
@@ -2874,5 +2876,5 @@
       }
     }
   },
-  "exported": "2026-12-21T15:00:42+00:00"
+  "exported": "2026-12-21T15:00:46+00:00"
 }
