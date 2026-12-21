@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T16:00:43+00:00",
+    "applied_until": "2026-12-21T16:30:37+00:00",
     "live_thought": {
-      "text": "Stone under my hands, steady as ever.",
-      "time": "2026-12-21T16:00:43+00:00"
+      "text": "The woodshed smells of pine, quiet enough for a few more minutes.",
+      "time": "2026-12-21T16:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-21T16:00:44+00:00",
+    "since": "2026-12-21T16:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.5,
+    "warmth": 71.1,
+    "inspiration": 29.5,
+    "spirit": 80.6
+  },
+  "needs_prev": {
     "rest": 85.1,
     "warmth": 74.3,
     "inspiration": 29.5,
     "spirit": 81.4
   },
-  "needs_prev": {
-    "rest": 85.3,
-    "warmth": 70.6,
-    "inspiration": 29.5,
-    "spirit": 82.2
-  },
-  "needs_at": "2026-12-21T16:00:44+00:00",
+  "needs_at": "2026-12-21T16:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2557,7 +2557,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T16:00:43+00:00",
+    "updated": "2026-12-21T16:30:37+00:00",
     "seen_until": "2026-12-21T15:25:40+00:00"
   },
   "gifts": [
@@ -2795,47 +2795,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "pedlar-202612211506",
-        "kind": "pedlar",
-        "start": "2026-12-21T15:06:00+00:00",
-        "end": "2026-12-21T16:09:00+00:00",
-        "variant": {
-          "size": 1.03,
-          "hue": 0.042,
-          "mark": "",
-          "age": "",
-          "kind": "tinker"
-        },
-        "caption": "You watch. Odo goes on with what they came for. The mule brays softly as the cart settles on the grass, and Odo spreads his cloth of whetstones and nails over a flat stone, nodding politely toward the courtyard wall. Odo says: \"Good morning",
-        "caption_at": "2026-12-21T15:03:25+00:00",
-        "person": {
-          "id": "pedlar-tinker",
-          "kind": "pedlar",
-          "form": "tinker",
-          "name": "Odo Brannock",
-          "who": "a tinker",
-          "mule": "Pebble",
-          "manner": "cheerful, chatty, always mending something",
-          "they": "he"
-        },
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-21T15:03:22+00:00"
-        },
-        "where": "keep",
-        "render": "pedlar",
-        "nature": "courteous",
-        "met": true,
-        "times": 0,
-        "wares": [
-          "a good whetstone",
-          "a bundle of iron nails",
-          "a brass hand-bell"
-        ]
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -2884,5 +2844,5 @@
       }
     }
   },
-  "exported": "2026-12-21T16:00:44+00:00"
+  "exported": "2026-12-21T16:30:38+00:00"
 }

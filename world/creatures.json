@@ -1243,7 +1243,8 @@
         "approach": "friendly",
         "doing": "Odo guides Pebble to a halt on the grass just beyond the wall, securing the mule's reins to a post. He hops down, brushing dust from his knees, and waves a hand with a bright smile.",
         "says": "Good morning to you, sir. Hope I did not wake you from a good nap. I saw the smoke and figured a man up here alone might want a little company, or perhaps a..."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "larva-202612230533",
@@ -1444,7 +1445,9 @@
       "who": "a tinker",
       "mule": "Pebble",
       "manner": "cheerful, chatty, always mending something",
-      "they": "he"
+      "they": "he",
+      "visits": 1,
+      "last": "2026-12-21T15:06:00+00:00"
     }
   },
   "neighbours": {
