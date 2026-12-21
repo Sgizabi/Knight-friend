@@ -72,15 +72,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T18:00:47+00:00",
+    "applied_until": "2026-12-21T18:30:39+00:00",
     "live_thought": {
-      "text": "Pine scent drifts, stone cold under my boots.",
-      "time": "2026-12-21T18:00:47+00:00"
+      "text": "Stone heat steadies me as I stare at the fire",
+      "time": "2026-12-21T18:30:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-21T18:00:48+00:00",
+    "since": "2026-12-21T18:30:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -88,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 75.8,
+    "warmth": 74.0,
+    "inspiration": 17.5,
+    "spirit": 81.6
+  },
+  "needs_prev": {
     "rest": 75.6,
     "warmth": 71.1,
     "inspiration": 17.5,
     "spirit": 82.4
   },
-  "needs_prev": {
-    "rest": 77.4,
-    "warmth": 73.8,
-    "inspiration": 17.5,
-    "spirit": 83.2
-  },
-  "needs_at": "2026-12-21T18:00:48+00:00",
+  "needs_at": "2026-12-21T18:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -157,14 +157,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2588,7 +2588,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T18:00:47+00:00",
+    "updated": "2026-12-21T18:30:39+00:00",
     "seen_until": "2026-12-21T17:25:41+00:00"
   },
   "gifts": [
@@ -2883,5 +2883,5 @@
       }
     }
   },
-  "exported": "2026-12-21T18:00:48+00:00"
+  "exported": "2026-12-21T18:30:39+00:00"
 }
