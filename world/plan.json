@@ -1,51 +1,39 @@
 {
-  "start": "2026-12-21T15:31:47+00:00",
+  "start": "2026-12-21T17:31:48+00:00",
   "mood": "content",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The fire still asks for more twigs."
-      ]
-    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Can I tighten the new puzzle even more?"
+        "Stone chips still on the bench.",
+        "Need sharper edges for the next piece."
       ]
     },
     {
       "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Twigs are dry enough.",
+        "Could stack them higher."
+      ]
+    },
+    {
+      "place": "fire",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Those logs could warm the fire better."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Watch for any loose stones before the day ends."
+        "Warmth spreads slowly.",
+        "Hope the roof holds through night."
       ]
     }
-  ],
-  "applied_until": "2026-12-21T17:00:38+00:00",
-  "live_thought": {
-    "text": "The fire's crackle feels like stone breathing.",
-    "time": "2026-12-21T17:00:38+00:00"
-  }
+  ]
 }
