@@ -82,11 +82,16 @@
           "Hope the roof stays steady."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-21T00:00:43+00:00",
+    "live_thought": {
+      "text": "The fire flickers, stone stays mute.",
+      "time": "2026-12-21T00:00:43+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-20T23:01:48+00:00",
+    "since": "2026-12-21T00:00:43+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 57.1,
+    "warmth": 77.1,
+    "inspiration": 41.9,
+    "spirit": 79.1
+  },
+  "needs_prev": {
     "rest": 58.3,
     "warmth": 76.7,
     "inspiration": 40.5,
     "spirit": 80.6
   },
-  "needs_prev": {
-    "rest": 63.2,
-    "warmth": 73.2,
-    "inspiration": 52.5,
-    "spirit": 76.4
-  },
-  "needs_at": "2026-12-20T23:01:49+00:00",
+  "needs_at": "2026-12-21T00:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2576,7 +2581,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-20T23:01:48+00:00",
+    "updated": "2026-12-21T00:00:43+00:00",
     "seen_until": "2026-12-20T22:55:41+00:00"
   },
   "gifts": [
@@ -2716,18 +2721,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-20T23:00:00+00:00",
-      "end": "2026-12-21T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-21T00:00:00+00:00",
       "end": "2026-12-21T01:00:00+00:00",
       "kinds": [
@@ -2788,6 +2781,14 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-21T07:00:00+00:00",
+      "end": "2026-12-21T08:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -2837,5 +2838,5 @@
       }
     }
   },
-  "exported": "2026-12-20T23:01:49+00:00"
+  "exported": "2026-12-21T00:00:43+00:00"
 }
