@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-14T01:31:38+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I felt the surface of each stone on the outer wall. All stay where I set them. One edge gives a tiny wiggle, so I press it firm. The fire crackles louder.",
-    "creations": []
-  },
-  {
     "time": "2026-12-14T02:40:49+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -508,6 +499,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I placed the new StoneFit puzzle on the workbench. The pieces clicked together without a single tweak. A hare darted across the courtyard while I was stacking the stones.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-21T15:31:47+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "music",
+    "text": "I slipped the new handheld stone puzzle into the shelf near the desk. The cat on the south wall flicked its tail at it, as if judging my work. Odo's brass bell sat by the forge, untouched. I checked the roof tiles again; they still hold. The sky is sharp, no wind.",
     "creations": []
   }
 ]

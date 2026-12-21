@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the courtyard doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.928,
-    "craft": 24.928
+    "repair": 24.931,
+    "craft": 24.931
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 132,
-      "strength": 8.986,
+      "strength": 8.627,
       "last": "2026-12-20T21:00:36+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-15T23:00:46+00:00",
       "times": 2,
-      "strength": 0.503,
+      "strength": 0.483,
       "last": "2026-12-18T02:30:35+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 22,
-      "strength": 9.703,
+      "strength": 9.315,
       "last": "2026-12-21T02:33:37+00:00"
     },
     {
@@ -74,7 +74,7 @@
       "kind": "creative",
       "invented": "2026-12-19T13:00:48+00:00",
       "times": 1,
-      "strength": 0.498,
+      "strength": 0.478,
       "last": "2026-12-19T13:00:49+00:00"
     }
   ],
@@ -94,7 +94,7 @@
     "Odo seems friendly, sells simple tools, likes his mule."
   ],
   "last_glance": "2026-12-21T14:30:51+00:00",
-  "visits_seen_until": "2026-12-21T12:55:38+00:00",
+  "visits_seen_until": "2026-12-21T15:25:40+00:00",
   "visits_today": {
     "date": "20261216",
     "gift_each": {},
@@ -102,13 +102,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261221",
-  "beings_since": [
-    {
-      "time": "2026-12-21T15:00:38+00:00",
-      "kind": "pedlar",
-      "text": "A mule's bell, coming along the old road. You see a pedlar who has stopped on the road outside your south wall with a laden mule, and spread a cloth on the grass with things laid out on it. It is a stout, red-cheeked tinker in a leather apron and a felt hat, with a grey mule hung all over with pots, pans and bundles of iron that clank as it walks. They give their name as Odo Brannock. Laid out on their cloth: a good whetstone, a bundle of iron nails and a brass hand-bell. You chose to watch: I stay where I am and keep an eye on the road. What happened: You watch from the wall, and Odo is easy about it. Odo gives a friendly nod from the grass, letting the knight keep his watch while the tinker's cart sits quiet. Odo says: \"Go on then, no need for me to rush you. I'll just sit here with Pebble.\" You notice something about it: they turn a thing over in their hands and name a price when they"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-21T15:03:27+00:00",
   "games": {
     "tictactoe": {

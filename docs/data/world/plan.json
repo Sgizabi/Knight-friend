@@ -1,15 +1,15 @@
 {
-  "start": "2026-12-21T13:01:45+00:00",
+  "start": "2026-12-21T15:31:47+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "stone still stubborn"
+        "The fire still asks for more twigs."
       ]
     },
     {
@@ -19,43 +19,28 @@
       "emote": "question",
       "note": "",
       "thoughts": [
-        "these pieces finally cooperate"
+        "Can I tighten the new puzzle even more?"
       ]
     },
     {
-      "place": "fire",
+      "place": "woodshed",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "need more twigs in the fire"
+        "Those logs could warm the fire better."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "courtyard",
+      "action": "pace",
       "minutes": 20,
       "emote": "exclaim",
       "note": "",
       "thoughts": [
-        "updating the inventory list"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "seedlings look hungry"
+        "Watch for any loose stones before the day ends."
       ]
     }
-  ],
-  "applied_until": "2026-12-21T15:00:38+00:00",
-  "live_thought": {
-    "text": "Odo seems friendly, sells simple tools, likes his mule.",
-    "time": "2026-12-21T15:03:27+00:00"
-  }
+  ]
 }
