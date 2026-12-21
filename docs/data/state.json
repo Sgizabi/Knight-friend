@@ -30,74 +30,59 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 269,
-    "last_wake": "2026-12-21T19:31:45+00:00",
+    "wakeups": 270,
+    "last_wake": "2026-12-21T21:31:42+00:00",
     "nights_slept_through": 127
   },
   "plan": {
-    "start": "2026-12-21T19:31:45+00:00",
-    "mood": "restless",
+    "start": "2026-12-21T21:31:42+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "question",
+        "note": "Check stone shifts and log sizes",
+        "thoughts": [
+          "Do these cracks get worse over winter?"
+        ]
+      },
+      {
+        "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "spark",
+        "note": "Sharpen tools for next puzzle build",
         "thoughts": [
-          "Stone feels heavier than I remember"
+          "The anvil sounds louder than my thoughts."
         ]
       },
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Cat still eyeing me"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need to catalog the broken shards"
-        ]
-      },
-      {
-        "place": "tower",
+        "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "emote": "heart",
+        "note": "Watch seedlings, hope they boost inspiration",
         "thoughts": [
-          "Roof tiles look fine for now"
+          "Maybe a faster sprout will spark an idea."
         ]
       }
-    ],
-    "applied_until": "2026-12-21T21:30:38+00:00",
-    "live_thought": {
-      "text": "Stone cool, fire warm, mind idle.",
-      "time": "2026-12-21T21:00:53+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-21T21:30:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-21T21:31:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "record the number and sizes of stones in the courtyard wall sections",
-    "thought": "The stone feels solid today, might as well count them while the fire hums."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 70.1,
+    "rest": 67.1,
     "warmth": 77.8,
-    "inspiration": 6.9,
+    "inspiration": 18.9,
     "spirit": 71.9
   },
   "needs_prev": {
@@ -106,7 +91,7 @@
     "inspiration": 6.9,
     "spirit": 72.4
   },
-  "needs_at": "2026-12-21T21:30:39+00:00",
+  "needs_at": "2026-12-21T21:31:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2595,8 +2580,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T21:00:53+00:00",
-    "seen_until": "2026-12-21T19:25:39+00:00"
+    "updated": "2026-12-21T21:31:42+00:00",
+    "seen_until": "2026-12-21T21:25:38+00:00"
   },
   "gifts": [
     "oak"
@@ -2881,5 +2866,5 @@
       }
     }
   },
-  "exported": "2026-12-21T21:30:39+00:00"
+  "exported": "2026-12-21T21:31:43+00:00"
 }

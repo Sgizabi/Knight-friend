@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-14T15:01:43+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I walked the repaired stair again and checked each stone. One piece shifted a hair, so I slipped a bit of fresh mortar under it. A beetle scurried across the ledge, stopping briefly on the new tray before disappearing. The wind pushed a loose twig into the doorway, and I nudged it back out.",
-    "creations": []
-  },
-  {
     "time": "2026-12-14T17:01:42+00:00",
     "activity": "repair",
     "mood": "content",
@@ -508,6 +499,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I took apart the stone interlock again, scattering pieces across the bench. The cat stared, then swatted a stray twig that sparked a brief flare. The fire hissed louder. I noted a loose tile near the east wall.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-21T21:31:42+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "dots",
+    "text": "I counted the courtyard stones again. The north wall has a few more cracked pieces than yesterday. Noticed a new beetle crawling over a warm slab. The fire kept its usual chatter.",
     "creations": []
   }
 ]
