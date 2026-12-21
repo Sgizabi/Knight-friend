@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-13T19:31:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I forged a shallow metal tray and put it on the table. It catches the twigs that slip off the pile. The glass bird watched, unimpressed.",
-    "creations": []
-  },
-  {
     "time": "2026-12-13T21:31:38+00:00",
     "activity": "craft",
     "mood": "content",
@@ -508,6 +500,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new small stone puzzle on the table. The pieces snap together tighter than the larger version. I gave it a few twists; they hold. The fire popped a bit louder, as if it approved. A robin hopped onto the windowsill and inspected the wood.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-21T01:01:59+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I took the small stone puzzle apart and tried to fold the pieces into a tight bundle for the glass shards. The pieces fit, but one corner sticks out a bit. I nudged it and it settled. The fire crackled louder when I dropped a stray twig. I wondered if the bundle will stay together when I move it to the shelf.",
     "creations": []
   }
 ]

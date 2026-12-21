@@ -30,79 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 263,
-    "last_wake": "2026-12-20T23:01:48+00:00",
+    "wakeups": 264,
+    "last_wake": "2026-12-21T01:03:02+00:00",
     "nights_slept_through": 123
   },
   "plan": {
-    "start": "2026-12-20T23:01:48+00:00",
-    "mood": "content",
+    "start": "2026-12-21T01:01:59+00:00",
+    "mood": "restless",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "let the fire warm the room",
-        "thoughts": [
-          "The logs are still a bit damp.",
-          "Maybe I should split more wood tomorrow."
-        ]
-      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "inspect the puzzle for loose joints",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Looks solid enough for daily use.",
-          "I should catalog the dimensions."
+          "Need to keep the shards from rattling."
         ]
       },
       {
         "place": "bookshelf",
-        "action": "read",
-        "minutes": 20,
+        "action": "stand",
+        "minutes": 15,
         "emote": "sigh",
-        "note": "review inventory list",
+        "note": "",
         "thoughts": [
-          "Glass shards still fill my pockets.",
-          "Need to find a better container."
+          "The shelf leans like it’s tired."
         ]
       },
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "short rest before night",
+        "place": "fire",
+        "action": "sit",
+        "minutes": 25,
+        "emote": "heart",
+        "note": "",
         "thoughts": [
-          "The sky is clear, stars will be bright.",
-          "Hope the roof stays steady."
+          "Warmth helps the fingers stop shaking."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Count steps to make sure the stair stays steady."
         ]
       }
-    ],
-    "applied_until": "2026-12-21T01:00:55+00:00",
-    "live_thought": {
-      "text": "The fire's crackle feels like a stone sigh.",
-      "time": "2026-12-21T00:30:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-21T01:00:57+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-21T01:03:02+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Try arranging the small stone pieces into a compact storage shape for the glass shards I collect.",
-    "thought": "I’ve been on the stone puzzles all day. The fire’s still warm enough, but I’m itching to try something a bit different."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 65.5,
+    "rest": 61.5,
     "warmth": 77.0,
-    "inspiration": 43.4,
-    "spirit": 77.7
+    "inspiration": 33.4,
+    "spirit": 79.9
   },
   "needs_prev": {
     "rest": 64.4,
@@ -110,7 +101,7 @@
     "inspiration": 43.4,
     "spirit": 78.4
   },
-  "needs_at": "2026-12-21T01:00:57+00:00",
+  "needs_at": "2026-12-21T01:03:02+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2581,8 +2572,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T00:30:37+00:00",
-    "seen_until": "2026-12-20T22:55:41+00:00"
+    "updated": "2026-12-21T01:03:02+00:00",
+    "seen_until": "2026-12-21T00:55:55+00:00"
   },
   "gifts": [
     "oak"
@@ -2832,5 +2823,5 @@
       }
     }
   },
-  "exported": "2026-12-21T01:00:57+00:00"
+  "exported": "2026-12-21T01:03:02+00:00"
 }
