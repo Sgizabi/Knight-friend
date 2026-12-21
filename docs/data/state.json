@@ -89,15 +89,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T13:30:47+00:00",
+    "applied_until": "2026-12-21T14:00:42+00:00",
     "live_thought": {
-      "text": "Stone under my hands, cold but steady.",
-      "time": "2026-12-21T13:30:47+00:00"
+      "text": "Stone warmth steadies the mind",
+      "time": "2026-12-21T14:00:42+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-21T13:30:47+00:00",
+    "since": "2026-12-21T14:00:42+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -105,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.0,
+    "warmth": 67.3,
+    "inspiration": 25.2,
+    "spirit": 77.3
+  },
+  "needs_prev": {
     "rest": 92.6,
     "warmth": 62.8,
     "inspiration": 25.2,
     "spirit": 78.0
   },
-  "needs_prev": {
-    "rest": 94.0,
-    "warmth": 65.1,
-    "inspiration": 25.2,
-    "spirit": 78.7
-  },
-  "needs_at": "2026-12-21T13:30:47+00:00",
+  "needs_at": "2026-12-21T14:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2548,7 +2548,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T13:30:47+00:00",
+    "updated": "2026-12-21T14:00:42+00:00",
     "seen_until": "2026-12-21T12:55:38+00:00"
   },
   "gifts": [
@@ -2618,6 +2618,12 @@
         "end": "2026-12-22T19:57:11+00:00",
         "kind": "cloudy",
         "intensity": 1.0
+      },
+      {
+        "start": "2026-12-22T19:57:11+00:00",
+        "end": "2026-12-22T23:08:17+00:00",
+        "kind": "snow",
+        "intensity": 0.55
       }
     ],
     "effects": {
@@ -2687,19 +2693,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-21T13:00:00+00:00",
-      "end": "2026-12-21T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
     {
       "start": "2026-12-21T14:00:00+00:00",
       "end": "2026-12-21T15:00:00+00:00",
@@ -2778,6 +2771,19 @@
         "hares",
         "flock",
         "ducks",
+        "hawk"
+      ]
+    },
+    {
+      "start": "2026-12-21T21:00:00+00:00",
+      "end": "2026-12-21T22:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock",
         "hawk"
       ]
     }
@@ -2864,5 +2870,5 @@
       }
     }
   },
-  "exported": "2026-12-21T13:30:47+00:00"
+  "exported": "2026-12-21T14:00:42+00:00"
 }
