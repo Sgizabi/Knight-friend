@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T15:00:42+00:00",
-  "place": "window",
-  "action": "gaze",
+  "since": "2026-12-21T15:02:03+00:00",
+  "place": "courtyard",
+  "action": "stand",
   "emote": "exclaim",
-  "note": "I stay where I am and keep an eye on the road.",
-  "thought": "A mule with a bell? Might be a traveler."
+  "note": "I stow the puzzles on the shelf and pile stones to block the doorway. I keep the fire low but ready.",
+  "thought": "Better lock up before the stranger shows up"
 }
