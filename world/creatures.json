@@ -1223,10 +1223,90 @@
         "a bundle of iron nails",
         "a brass hand-bell"
       ]
+    },
+    {
+      "id": "larva-202612230533",
+      "kind": "larva",
+      "day": "2026-12-22",
+      "start": "2026-12-23T05:33:00+00:00",
+      "end": "2026-12-23T07:42:00+00:00",
+      "variant": {
+        "size": 1.12,
+        "hue": -0.005,
+        "mark": "",
+        "age": ""
+      },
+      "drive": "food",
+      "temper": "calm",
+      "arrival": "meteor",
+      "with": "watcher-202612230709",
+      "with_kind": "watcher",
+      "stance": "size up",
+      "counts": false
+    },
+    {
+      "id": "watcher-202612230709",
+      "kind": "watcher",
+      "day": "2026-12-22",
+      "start": "2026-12-23T06:29:48+00:00",
+      "end": "2026-12-23T07:13:48+00:00",
+      "variant": {
+        "size": 0.91,
+        "hue": 0.035,
+        "mark": "scarred",
+        "age": ""
+      },
+      "drive": "looking in",
+      "temper": "calm",
+      "second": true,
+      "with": "larva-202612230533",
+      "with_kind": "larva",
+      "stance": "size up",
+      "counts": true
+    },
+    {
+      "id": "neighbours-202612222105",
+      "kind": "neighbours",
+      "day": "2026-12-22",
+      "start": "2026-12-22T20:44:00+00:00",
+      "end": "2026-12-22T21:05:00+00:00",
+      "variant": {
+        "size": 1.02,
+        "hue": 0.029,
+        "mark": "",
+        "age": "",
+        "kind": "pair"
+      },
+      "drive": "a game the knight isn't told the rules of",
+      "temper": "wary",
+      "nb": {
+        "visit": "pair",
+        "spot": "wall",
+        "members": [
+          {
+            "costume": "witch",
+            "name": "Bramble",
+            "wear": 0.0
+          },
+          {
+            "costume": "ghost",
+            "name": "Winnie",
+            "wear": 0.01
+          }
+        ],
+        "parent": false,
+        "stage": 1,
+        "village": "Gloaming",
+        "tells": [],
+        "ambient": null,
+        "beats": [],
+        "sack": true,
+        "asks_in": false
+      },
+      "nature": "neutral"
     }
   ],
   "planned": [
-    "2026-12-12",
     "2026-12-13",
     "2026-12-14",
     "2026-12-15",
@@ -1235,7 +1315,8 @@
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -1245,7 +1326,7 @@
     "hill": "2027-02-01T20:32:00+00:00",
     "thorn": "2026-12-24T16:25:00+00:00",
     "pedlar": "2026-12-28T15:06:00+00:00",
-    "larva": "2026-12-14T03:23:00+00:00",
+    "larva": "2026-12-30T05:33:00+00:00",
     "knight": "2026-12-25T13:48:00+00:00",
     "traveller": "2026-12-20T13:27:00+00:00",
     "crawl": "2027-01-03T15:29:00+00:00",
@@ -1254,7 +1335,8 @@
     "jester": "2026-12-22T18:12:00+00:00",
     "bellcrab": "2026-12-24T19:06:00+00:00",
     "axolotl": "2026-12-24T19:24:15+00:00",
-    "cartographer": "2026-12-26T23:18:00+00:00"
+    "cartographer": "2026-12-26T23:18:00+00:00",
+    "watcher": "2027-01-12T06:29:48+00:00"
   },
   "chains": {},
   "arcs": {
@@ -1367,6 +1449,11 @@
         "names": [
           "Lettice"
         ]
+      },
+      "witch": {
+        "visits": 0,
+        "wear": 0.0,
+        "names": []
       }
     },
     "village": "Gloaming",
