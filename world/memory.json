@@ -80,7 +80,6 @@
   ],
   "last_long": "2026-12-21T02:30:31+00:00",
   "recent_thoughts": [
-    "The fire flickers, stone stays mute.",
     "The fire's crackle feels like a stone sigh.",
     "The books stare back, as mute as the stone walls.",
     "The fire's crackle feels like a stone sigh.",
@@ -91,7 +90,8 @@
     "Stone cool, fire low, mind still restless.",
     "Stone under my hands, cold but steady.",
     "Stone warmth steadies the mind",
-    "The glasshouse glints, cold stone under my boots."
+    "The glasshouse glints, cold stone under my boots.",
+    "Odo seems friendly, sells simple tools, likes his mule."
   ],
   "last_glance": "2026-12-21T14:30:51+00:00",
   "visits_seen_until": "2026-12-21T12:55:38+00:00",
@@ -102,8 +102,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261221",
-  "beings_since": [],
-  "last_encounter": "2026-12-20T00:02:13+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-21T15:00:38+00:00",
+      "kind": "pedlar",
+      "text": "A mule's bell, coming along the old road. You see a pedlar who has stopped on the road outside your south wall with a laden mule, and spread a cloth on the grass with things laid out on it. It is a stout, red-cheeked tinker in a leather apron and a felt hat, with a grey mule hung all over with pots, pans and bundles of iron that clank as it walks. They give their name as Odo Brannock. Laid out on their cloth: a good whetstone, a bundle of iron nails and a brass hand-bell. You chose to watch: I stay where I am and keep an eye on the road. What happened: You watch from the wall, and Odo is easy about it. Odo gives a friendly nod from the grass, letting the knight keep his watch while the tinker's cart sits quiet. Odo says: \"Go on then, no need for me to rush you. I'll just sit here with Pebble.\" You notice something about it: they turn a thing over in their hands and name a price when they"
+    }
+  ],
+  "last_encounter": "2026-12-21T15:03:27+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

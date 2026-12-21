@@ -259,6 +259,17 @@
       "first": "2026-12-16T13:27:00+00:00",
       "count": 1,
       "last": "2026-12-16T13:27:00+00:00"
+    },
+    "pedlar-tinker": {
+      "regard": 0,
+      "tells": [
+        "they turn a thing over in their hands and name a price when they want it; they start packing up when they're done"
+      ],
+      "worked": [
+        "I stay where I am and keep an eye on the road."
+      ],
+      "name": "Odo Brannock, the tinker",
+      "note": "Met Odo Brannock at the south wall. He offered a whetstone, nails, and a brass bell, and was easygoing."
     }
   },
   "neighbours": {

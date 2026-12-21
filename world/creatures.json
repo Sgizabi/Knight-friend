@@ -1222,7 +1222,28 @@
         "a good whetstone",
         "a bundle of iron nails",
         "a brass hand-bell"
-      ]
+      ],
+      "queued": true,
+      "queued_at": "2026-12-21T15:00:38+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-21T15:03:22+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch. Odo goes on with what they came for. The mule brays softly as the cart settles on the grass, and Odo spreads his cloth of whetstones and nails over a flat stone, nodding politely toward the courtyard wall. Odo says: \"Good morning",
+      "caption_at": "2026-12-21T15:03:25+00:00",
+      "met": {
+        "outcome": "neutral",
+        "steps": 3,
+        "time": "2026-12-21T15:03:27+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The tinker's cart rolls up the old road, marking the end of another village loop and the need for a fair trade.",
+        "approach": "friendly",
+        "doing": "Odo guides Pebble to a halt on the grass just beyond the wall, securing the mule's reins to a post. He hops down, brushing dust from his knees, and waves a hand with a bright smile.",
+        "says": "Good morning to you, sir. Hope I did not wake you from a good nap. I saw the smoke and figured a man up here alone might want a little company, or perhaps a..."
+      }
     },
     {
       "id": "larva-202612230533",
