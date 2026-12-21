@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-21T02:30:33+00:00",
+    "since": "2026-12-21T02:33:36+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "tighten the interlocking shape and test it for holding glass shards",
-    "thought": "I’m still thinking about the stone‑fit puzzle I was tweaking earlier. The pieces fit but the bundle isn’t quite tight enough. I’ll keep working on it."
+    "note": "tighten the bundle and test its stability on the shelf",
+    "thought": "I feel a bit restless after the afternoon of puzzles. I want to finish arranging the small stone pieces into a tighter bundle for the glass shards before I call"
   },
   "needs": {
-    "rest": 60.3,
-    "warmth": 77.5,
-    "inspiration": 33.4,
-    "spirit": 77.8
+    "rest": 54.3,
+    "warmth": 79.9,
+    "inspiration": 21.4,
+    "spirit": 82.2
   },
   "needs_prev": {
     "rest": 60.7,
@@ -106,7 +106,7 @@
     "inspiration": 33.4,
     "spirit": 78.5
   },
-  "needs_at": "2026-12-21T02:30:33+00:00",
+  "needs_at": "2026-12-21T02:33:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,128 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "Kindling Holder with Lip",
-        "about": "A small tray with raised edges for kindling, fits on a table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.02,
-              0.2
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.1,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.06,
-              0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.4,
-              0.1,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.06,
-              -0.09
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.1,
-              0.2
-            ],
-            "pos": [
-              -0.19,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.1,
-              0.2
-            ],
-            "pos": [
-              0.19,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.38,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.12,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          }
-        ],
-        "made": "2026-12-15T17:00:43+00:00"
-      },
       {
         "name": "KindlingHolder",
         "about": "small table with a lip to hold kindling",
@@ -2474,6 +2352,166 @@
           }
         ],
         "made": "2026-12-20T23:00:45+00:00"
+      },
+      {
+        "name": "Stone‑Fit Puzzle",
+        "about": "A small wooden‑free puzzle that slots stone pieces together",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              -0.12,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#808080"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.12,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#808080"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.03,
+              0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#707070"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.03,
+              -0.12
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#707070"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.04
+            ],
+            "pos": [
+              -0.06,
+              0.06,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#606060"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.04
+            ],
+            "pos": [
+              0.06,
+              0.06,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#606060"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.04
+            ],
+            "pos": [
+              -0.06,
+              0.06,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#606060"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.025,
+              0.025,
+              0.04
+            ],
+            "pos": [
+              0.06,
+              0.06,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#606060"
+          }
+        ],
+        "made": "2026-12-21T02:30:36+00:00"
       }
     ],
     "buildings": [
@@ -2823,5 +2861,5 @@
       }
     }
   },
-  "exported": "2026-12-21T02:30:33+00:00"
+  "exported": "2026-12-21T02:33:36+00:00"
 }
