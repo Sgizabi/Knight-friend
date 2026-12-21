@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T23:30:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-21T23:30:37+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "update inventory list",
+  "thought": "The stones still have a lot of tiny cracks to note. I could use the quiet to count them again."
 }

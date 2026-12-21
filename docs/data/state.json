@@ -69,7 +69,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T23:00:52+00:00",
+    "applied_until": "2026-12-21T23:30:36+00:00",
     "live_thought": {
       "text": "The fire crackles, stone steadies my mind.",
       "time": "2026-12-21T23:00:52+00:00"
@@ -77,18 +77,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-21T23:30:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-21T23:30:37+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "update inventory list",
+    "thought": "The stones still have a lot of tiny cracks to note. I could use the quiet to count them again."
   },
   "needs": {
-    "rest": 65.5,
-    "warmth": 78.3,
+    "rest": 66.5,
+    "warmth": 79.0,
     "inspiration": 22.1,
-    "spirit": 70.5
+    "spirit": 70.0
   },
   "needs_prev": {
     "rest": 65.5,
@@ -96,7 +96,7 @@
     "inspiration": 22.1,
     "spirit": 70.5
   },
-  "needs_at": "2026-12-21T23:30:34+00:00",
+  "needs_at": "2026-12-21T23:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2867,5 +2867,5 @@
       }
     }
   },
-  "exported": "2026-12-21T23:30:34+00:00"
+  "exported": "2026-12-21T23:30:37+00:00"
 }
