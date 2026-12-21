@@ -78,11 +78,16 @@
           "Watch for any loose stones before the day ends."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-21T16:00:43+00:00",
+    "live_thought": {
+      "text": "Stone under my hands, steady as ever.",
+      "time": "2026-12-21T16:00:43+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-21T15:31:47+00:00",
+    "since": "2026-12-21T16:00:44+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 85.1,
+    "warmth": 74.3,
+    "inspiration": 29.5,
+    "spirit": 81.4
+  },
+  "needs_prev": {
     "rest": 85.3,
     "warmth": 70.6,
     "inspiration": 29.5,
     "spirit": 82.2
   },
-  "needs_prev": {
-    "rest": 91.0,
-    "warmth": 66.1,
-    "inspiration": 41.5,
-    "spirit": 78.3
-  },
-  "needs_at": "2026-12-21T15:31:47+00:00",
+  "needs_at": "2026-12-21T16:00:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2552,7 +2557,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T15:31:47+00:00",
+    "updated": "2026-12-21T16:00:43+00:00",
     "seen_until": "2026-12-21T15:25:40+00:00"
   },
   "gifts": [
@@ -2698,19 +2703,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-21T15:00:00+00:00",
-      "end": "2026-12-21T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "herd",
-        "flock",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-21T16:00:00+00:00",
       "end": "2026-12-21T17:00:00+00:00",
       "kinds": [
@@ -2788,6 +2780,17 @@
         "hares",
         "deer",
         "flock"
+      ]
+    },
+    {
+      "start": "2026-12-21T23:00:00+00:00",
+      "end": "2026-12-22T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "herd",
+        "flock",
+        "ducks"
       ]
     }
   ],
@@ -2881,5 +2884,5 @@
       }
     }
   },
-  "exported": "2026-12-21T15:31:47+00:00"
+  "exported": "2026-12-21T16:00:44+00:00"
 }
