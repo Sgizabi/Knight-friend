@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261219",
-      "items": [
-        {
-          "id": "t20261219-0",
-          "text": "Did the crow watch you stitch the new tongs?"
-        },
-        {
-          "id": "t20261219-1",
-          "text": "How’s the rain‑shield holding up in the storm?"
-        },
-        {
-          "id": "t20261219-2",
-          "text": "Do you ever hear the owl while the fire snaps?"
-        },
-        {
-          "id": "t20261219-3",
-          "text": "What’s the secret to that perfect stone‑fit puzzle?"
-        },
-        {
-          "id": "t20261219-4",
-          "text": "Do you keep the spare lute string for music or luck?"
-        },
-        {
-          "id": "t20261219-5",
-          "text": "Is the bathhouse warm enough for a night‑long soak?"
-        }
-      ]
-    },
-    {
       "date": "20261220",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261220-5",
           "text": "Is the east wall’s frost line your favorite winter art?"
+        }
+      ]
+    },
+    {
+      "date": "20261221",
+      "items": [
+        {
+          "id": "t20261221-0",
+          "text": "Did the crow judge your new stone twist?"
+        },
+        {
+          "id": "t20261221-1",
+          "text": "Why does the magpie stare from the forge roof?"
+        },
+        {
+          "id": "t20261221-2",
+          "text": "Did the fire's louder pop mean the puzzle’s good?"
+        },
+        {
+          "id": "t20261221-3",
+          "text": "Do you ever miss the owl’s night hoots?"
+        },
+        {
+          "id": "t20261221-4",
+          "text": "Is the bathhouse warm enough after the latest repair?"
+        },
+        {
+          "id": "t20261221-5",
+          "text": "Do the stones ever feel too bright in the sun?"
         }
       ]
     }
