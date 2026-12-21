@@ -89,34 +89,34 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T14:30:51+00:00",
+    "applied_until": "2026-12-21T15:00:38+00:00",
     "live_thought": {
       "text": "The glasshouse glints, cold stone under my boots.",
       "time": "2026-12-21T14:30:51+00:00"
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-21T14:30:51+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-21T15:00:42+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am and keep an eye on the road.",
+    "thought": "A mule with a bell? Might be a traveler."
   },
   "needs": {
+    "rest": 91.0,
+    "warmth": 66.1,
+    "inspiration": 28.3,
+    "spirit": 75.9
+  },
+  "needs_prev": {
     "rest": 91.0,
     "warmth": 65.7,
     "inspiration": 26.6,
     "spirit": 76.6
   },
-  "needs_prev": {
-    "rest": 92.0,
-    "warmth": 67.3,
-    "inspiration": 25.2,
-    "spirit": 77.3
-  },
-  "needs_at": "2026-12-21T14:30:51+00:00",
+  "needs_at": "2026-12-21T15:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -174,14 +174,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2694,18 +2694,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-21T14:00:00+00:00",
-      "end": "2026-12-21T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-21T15:00:00+00:00",
       "end": "2026-12-21T16:00:00+00:00",
       "kinds": [
@@ -2786,6 +2774,17 @@
         "flock",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-21T22:00:00+00:00",
+      "end": "2026-12-21T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -2812,6 +2811,11 @@
           "manner": "cheerful, chatty, always mending something",
           "they": "he"
         },
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-21T15:00:42+00:00"
+        },
+        "where": "keep",
         "render": "pedlar",
         "nature": "courteous",
         "times": 0,
@@ -2825,7 +2829,7 @@
     "seeing": 2,
     "traces": [],
     "neighbours": {
-      "soon": false,
+      "soon": true,
       "stage": 1,
       "costumes": {
         "cat": {
@@ -2870,5 +2874,5 @@
       }
     }
   },
-  "exported": "2026-12-21T14:30:51+00:00"
+  "exported": "2026-12-21T15:00:42+00:00"
 }
