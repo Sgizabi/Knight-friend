@@ -1,44 +1,46 @@
 {
-  "start": "2026-12-21T17:31:48+00:00",
-  "mood": "content",
+  "start": "2026-12-21T19:31:45+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Stone chips still on the bench.",
-        "Need sharper edges for the next piece."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Twigs are dry enough.",
-        "Could stack them higher."
+        "Stone feels heavier than I remember"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Warmth spreads slowly.",
-        "Hope the roof holds through night."
+        "Cat still eyeing me"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to catalog the broken shards"
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Roof tiles look fine for now"
       ]
     }
-  ],
-  "applied_until": "2026-12-21T19:00:40+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone steadies me.",
-    "time": "2026-12-21T19:00:40+00:00"
-  }
+  ]
 }
