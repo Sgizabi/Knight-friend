@@ -30,75 +30,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 264,
-    "last_wake": "2026-12-21T01:03:02+00:00",
+    "wakeups": 265,
+    "last_wake": "2026-12-21T02:40:46+00:00",
     "nights_slept_through": 123
   },
   "plan": {
-    "start": "2026-12-21T01:01:59+00:00",
+    "start": "2026-12-21T02:40:46+00:00",
     "mood": "restless",
     "steps": [
       {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Need to keep the shards from rattling."
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "stand",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The shelf leans like it’s tired."
-        ]
-      },
-      {
         "place": "fire",
         "action": "sit",
-        "minutes": 25,
-        "emote": "heart",
+        "minutes": 20,
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Warmth helps the fingers stop shaking."
+          "The fire wants more twigs than I have"
         ]
       },
       {
-        "place": "courtyard",
-        "action": "pace",
+        "place": "window",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "exclaim",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Count steps to make sure the stair stays steady."
+          "Clear sky makes the stones look too bright"
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Hope the roof stays put through the night"
         ]
       }
-    ],
-    "applied_until": "2026-12-21T02:30:32+00:00",
-    "live_thought": {
-      "text": "The fire's crackle feels like a stone sigh.",
-      "time": "2026-12-21T02:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-21T02:39:41+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-21T02:40:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "test the interlocking storage with glass shards on the shelf",
-    "thought": "I feel warm but a bit weary. The fire is steady. I want to see if the stone bundle will hold on the shelf."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 44.3,
-    "warmth": 82.0,
+    "rest": 38.3,
+    "warmth": 83.9,
     "inspiration": 0.0,
-    "spirit": 87.2
+    "spirit": 89.8
   },
   "needs_prev": {
     "rest": 60.7,
@@ -106,7 +91,7 @@
     "inspiration": 33.4,
     "spirit": 78.5
   },
-  "needs_at": "2026-12-21T02:39:41+00:00",
+  "needs_at": "2026-12-21T02:40:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,90 +189,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "KindlingHolder",
-        "about": "A small holder for fire sticks with a side pocket for herbs",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.25,
-              0.05,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.025,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.25,
-              0.1,
-              0.05
-            ],
-            "pos": [
-              0.0,
-              0.075,
-              0.075
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.15
-            ],
-            "pos": [
-              -0.085,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#556B2F"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.12
-            ],
-            "pos": [
-              0.09,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B4513"
-          }
-        ],
-        "made": "2026-12-16T14:00:45+00:00"
-      },
       {
         "name": "RainShield Slider",
         "about": "A sliding wooden cover for the floor kindling holder",
@@ -2512,6 +2413,127 @@
           }
         ],
         "made": "2026-12-21T02:36:40+00:00"
+      },
+      {
+        "name": "Stone‑Fit Puzzle",
+        "about": "A small interlocking stone puzzle for testing stability",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.15,
+              0.03,
+              0.15
+            ],
+            "pos": [
+              -0.07,
+              0.03,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.15,
+              0.03,
+              0.15
+            ],
+            "pos": [
+              0.07,
+              0.03,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.07
+            ],
+            "pos": [
+              -0.07,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.05,
+              0.07
+            ],
+            "pos": [
+              0.07,
+              0.07,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.07,
+              0.07,
+              0.07
+            ],
+            "pos": [
+              0.0,
+              0.12,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.04,
+              0.05
+            ],
+            "pos": [
+              0.0,
+              0.18,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-21T02:39:43+00:00"
       }
     ],
     "buildings": [
@@ -2615,8 +2637,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T02:00:41+00:00",
-    "seen_until": "2026-12-21T00:55:55+00:00"
+    "updated": "2026-12-21T02:40:46+00:00",
+    "seen_until": "2026-12-21T02:25:32+00:00"
   },
   "gifts": [
     "oak"
@@ -2855,5 +2877,5 @@
       }
     }
   },
-  "exported": "2026-12-21T02:39:41+00:00"
+  "exported": "2026-12-21T02:40:47+00:00"
 }

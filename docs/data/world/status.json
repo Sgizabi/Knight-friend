@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-21T02:39:41+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-21T02:40:46+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "test the interlocking storage with glass shards on the shelf",
-  "thought": "I feel warm but a bit weary. The fire is steady. I want to see if the stone bundle will hold on the shelf."
+  "note": "",
+  "thought": ""
 }
