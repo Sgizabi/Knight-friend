@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-21T15:30:39+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-21T15:30:41+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "start a compact stone storage for glass shards using the bell as a latch",
+  "thought": "The fire is steady, the forge hums. Odo left his bell and nails. I could use the bell for timing puzzles or make a new holder for glass shards."
 }
