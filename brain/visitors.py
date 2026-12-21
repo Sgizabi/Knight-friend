@@ -202,6 +202,14 @@ def parse_help(item):
     return m.group(1), m.group(2), m.group(3)
 
 
+def help_from(event):
+    """Older help had only the tag in the item. When both are present they must agree."""
+    parsed = parse_help(event.get("item"))
+    if parsed and (not event.get("who") or parsed[1] == event["who"]):
+        return parsed
+    return None
+
+
 def help_target(aid, world=WORLD):
     """The being this help is for, if it is one visitors can help against (hostile or a nuisance)."""
     try:
@@ -252,7 +260,7 @@ def help_for(a, events, now=None):
     for e in events or []:
         if e.get("kind") != "help":
             continue
-        parsed = parse_help(e.get("item"))
+        parsed = help_from(e)
         if not parsed or parsed[0] != a.get("id"):
             continue
         try:
@@ -481,7 +489,7 @@ def fetch(since, until=None, repo=None, token=None):
     if not repo or os.environ.get("KNIGHT_PRACTICE"):
         return []
     token = token or os.environ.get("GITHUB_TOKEN")
-    events, page = [], 1
+    by_id, page = {}, 1
     created = urllib.parse.quote(f">={since[:10]}")
     while page <= 5:
         url = (f"https://api.github.com/repos/{repo}/actions/workflows/visit.yml/runs"
@@ -495,14 +503,38 @@ def fetch(since, until=None, repo=None, token=None):
         except Exception as err:
             print(f"[visitors: could not read visits: {err}]")
             return None
+        # Pages can overlap while new visits arrive. A rerun has the same id and
+        # creation time. Different visits can have identical titles and seconds.
         for run in runs:
-            parsed = parse_title(run.get("display_title"))
-            at = run.get("created_at", "").replace("Z", "+00:00")
-            if parsed and since < at and (until is None or at <= until):
-                events.append({"kind": parsed[0], "item": parsed[1], "who": parsed[2], "time": at})
+            rid = run.get("id")
+            if type(rid) is not int or rid <= 0:
+                continue
+            source = (run.get("display_title"), run.get("created_at"), run.get("event"),
+                      run.get("head_branch"), run.get("conclusion"))
+            if by_id.setdefault(rid, source) != source:
+                by_id[rid] = None  # conflicting evidence, even if one version turns up again
         if len(runs) < 100:
             break
         page += 1
+    events = []
+    for source in by_id.values():
+        if not source:
+            continue
+        title, created_at, event, branch, result = source
+        if (event, branch, result) != ("workflow_dispatch", "main", "success"):
+            continue
+        if not isinstance(title, str) or not isinstance(created_at, str):
+            continue
+        try:
+            moment = dt.datetime.fromisoformat(created_at)
+        except ValueError:
+            continue
+        if moment.tzinfo is None:
+            continue
+        at = moment.astimezone(dt.timezone.utc).isoformat()
+        parsed = parse_title(title)
+        if parsed and since < at and (until is None or at <= until):
+            events.append({"kind": parsed[0], "item": parsed[1], "who": parsed[2], "time": at})
     return sorted(events, key=lambda e: e["time"])
 
 

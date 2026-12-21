@@ -19,6 +19,8 @@ from unittest.mock import patch
 import knight as k
 import llm
 
+fetch_visits = k.visits.fetch  # exercise the real reader under OfflineWorld's network guard
+
 
 class Clock(dt.datetime):
     @classmethod
@@ -86,6 +88,144 @@ class OfflineWorld(unittest.TestCase):
         with patch.object(k, "FakeBrain", return_value=brain), patch.object(sys, "argv", ["knight", "--fake"]):
             k.main()
         return brain
+
+
+class ReturningVisitorTest(OfflineWorld):
+    A, B = "aaaaaaaaaaaa", "bbbbbbbbbbbb"
+
+    def run_row(self, number, who, kind="gift", item="pebble"):
+        tag = f"@{who} · " if who else ""
+        return {"id": number, "event": "workflow_dispatch", "head_branch": "main",
+                "conclusion": "success", "created_at": k.iso(Clock.at - dt.timedelta(minutes=10)),
+                "display_title": f"Visit · {kind} · {tag}{item}"}
+
+    def deliver(self, *pages):
+        def fetch(since, until):
+            replies = [io.BytesIO(json.dumps({"workflow_runs": rows}).encode()) for rows in pages]
+            with patch.dict(os.environ, {"KNIGHT_PRACTICE": ""}), patch("urllib.request.urlopen", side_effect=replies):
+                return fetch_visits(since, until, repo="fixture/keep")
+
+        self.visits.side_effect = fetch
+        knight = k.Knight(k.FakeBrain(), "short")
+        knight.notice_visits()
+        k.save("memory.json", knight.memory)
+        k.save("needs.json", knight.needs)
+        return knight
+
+    def test_one_gift_across_pages_caps_and_restart(self):
+        gift = self.run_row(810001, self.A)
+        first = self.deliver([gift] * 100, [gift])
+        self.assertEqual(first.memory["visits_today"]["gift"], 1)
+        self.assertEqual(len(k.load("gifts.json", [])), 1)
+        self.assertFalse(first.known_now)
+        Clock.at += dt.timedelta(hours=1)
+        again = self.deliver([gift])
+        self.assertFalse(again.had_visitors)
+        self.assertEqual(k.known.load(self.world)["people"][self.A]["visits"], 1)
+        self.assertEqual(again.needs["spirit"], first.needs["spirit"])
+        Clock.at -= dt.timedelta(hours=1)
+        rewind = self.deliver([gift])
+        self.assertEqual(rewind.memory["visits_seen_until"], again.memory["visits_seen_until"])
+        Clock.at += dt.timedelta(hours=2)
+        more = self.deliver([self.run_row(i, who) for i, who in enumerate([self.A, self.A, self.B], 2)])
+        self.assertEqual(more.memory["visits_today"]["gift"], 3)
+        self.assertEqual(len(k.load("gifts.json", [])), 3)
+        self.assertNotIn(self.B, k.known.load(self.world)["people"])
+
+    def test_return_after_gift_and_shared_name(self):
+        self.deliver([self.run_row(1, self.A), self.run_row(2, self.B, "knock", "-")])
+        Clock.at += dt.timedelta(days=1)
+        visit = self.deliver([self.run_row(3, self.A, "sit", "hands:bye:Mia:-"),
+                              self.run_row(4, self.B, "sit", "stick:bye:Mia:-"),
+                              self.run_row(8, self.A, "game", "tictactoe:won:Mia:5"),
+                              self.run_row(9, "", "game", "tictactoe:drew:Mia:9")])
+        records = {who: (label, rec) for label, who, rec in visit.known_now}
+        self.assertEqual(set(records), {self.A, self.B})
+        self.assertEqual([rec["names"] for _, rec in records.values()], [["Mia"], ["Mia"]])
+        lines = {row[1]: k.known.lines([row]) for row in visit.known_now}
+        self.assertIn("Before: left a smooth pebble", lines[self.A])
+        self.assertNotIn("pebble", lines[self.B])
+        self.assertNotIn(self.A, visit.visit_news)
+        self.assertNotIn(self.B, visit.visit_news)
+        self.assertIn(f"[{records[self.B][0]}] Mia sat with you by the fire (they handed you a stick", visit.visit_news)
+        self.assertIn(f"with [{records[self.A][0]}] Mia, you won", visit.visit_news)
+        self.assertIn("with Mia, a draw", visit.visit_news)
+        self.assertEqual(set(visit.memory["games"]["tictactoe"]["people"]), {"mia"})
+        k.known.settle(self.world, visit.known_now,
+                       [{"who": records[self.A][0], "note": "A smooth stone."}], Clock.at)
+        Clock.at += dt.timedelta(days=1)
+        anonymous = self.deliver([self.run_row(5, "", "sit", "hands:bye:Mia:-")])
+        self.assertFalse(anonymous.known_now)
+        self.assertNotIn("stone", anonymous.visit_news)
+        self.assertNotIn("pebble", anonymous.visit_news)
+        Clock.at += dt.timedelta(hours=1)
+        other = self.deliver([self.run_row(6, self.B, "knock", "-")])
+        self.assertNotIn("stone", other.visit_news)
+        self.assertNotIn("pebble", other.visit_news)
+        Clock.at += dt.timedelta(hours=1)
+        self.assertIn("stone", self.deliver([self.run_row(7, self.A, "knock", "-")]).visit_news)
+
+    def test_uncertain_source_and_anonymous_gift(self):
+        row = self.run_row(1, self.A)
+        visit = self.deliver([row, self.run_row(1, self.B), row,
+                              dict(row, id=None), dict(row, id=2, conclusion="failure"),
+                              dict(row, id=3, head_branch="study"), dict(row, id=4, event="push"),
+                              self.run_row(5, self.A, "help", f"ashwolves-202601050000:{self.B}:Mia"),
+                              self.run_row(6, ""), dict(row, id=7, created_at="bad date")])
+        self.assertEqual(k.known.load(self.world)["people"], {})
+        self.assertEqual(visit.memory["visits_today"]["gift"], 1)
+        self.assertIn("smooth pebble", visit.visit_news)
+        self.assertEqual(set(k.load("gifts.json", [])[0]), {"item", "time"})
+        target = {"id": "ashwolves-202601050000", "start": k.iso(Clock.at - dt.timedelta(minutes=20)),
+                  "end": k.iso(Clock.at + dt.timedelta(minutes=10))}
+        help_row = {"kind": "help", "item": f"{target['id']}:{self.B}:Mia", "time": k.iso()}
+        self.assertEqual(k.visits.help_for(target, [dict(help_row, who=self.A)])["count"], 0)
+        self.assertEqual(k.visits.help_for(target, [help_row])["names"], ["Mia"])
+        self.assertEqual(k.visits.help_for(target, [dict(help_row, who=self.B)])["names"], ["Mia"])
+
+    def test_waiting_memory_is_not_a_new_visit(self):
+        people = [c * 12 for c in "abcd"]
+        self.deliver([self.run_row(i, who, "sit", "hands:bye:Mia:-") for i, who in enumerate(people, 1)])
+        Clock.at += dt.timedelta(days=1)
+        busy = self.deliver([self.run_row(i, who, "knock", "-") for i, who in enumerate(people, 5)])
+        self.assertEqual(len(busy.known_now), 3)
+        k.known.settle(self.world, busy.known_now, [], Clock.at)
+        Clock.at += dt.timedelta(hours=1)
+        quiet = self.deliver([])
+        self.assertEqual(len(quiet.known_now), 1)
+        self.assertFalse(quiet.had_visitors)
+        self.assertNotIn("Since you last looked", quiet.visit_news)
+        Clock.at += dt.timedelta(hours=1)
+        stranger = self.deliver([self.run_row(9, "", "sit", "stick:bye:Mia:-")])
+        self.assertIn("Earlier visits only", stranger.visit_news)
+        self.assertNotIn("[A] Mia sat", stranger.visit_news)
+
+    def test_legacy_save_has_no_inferred_giver(self):
+        gift = {"time": k.iso(Clock.at - dt.timedelta(days=2)), "item": "pebble"}
+        k.save("gifts.json", [gift])
+        old = {"first": gift["time"], "last": gift["time"], "pending": gift["time"],
+               "days": ["20260103", "20260104"], "visits": 2, "times": {"morning": 2},
+               "names": ["Mia"], "did": {"knocked": 2}, "since": ["knocked"],
+               "call": "the early one", "note": "I remember the knock."}
+        k.known.save(self.world, {"people": {self.A: old, "oldtag": dict(old, note="Uncertain.")}})
+        visit = self.deliver([self.run_row(1, self.A, "knock", "-")])
+        self.assertIn("I remember the knock.", visit.visit_news)
+        self.assertNotIn("Uncertain.", visit.visit_news)
+        self.assertNotIn("pebble", visit.visit_news)
+        self.assertEqual(k.load("gifts.json", []), [gift])
+
+    def test_six_months_of_returns(self):
+        for day in range(180):
+            row = self.run_row(day + 1, self.A)
+            visit = self.deliver([row, row])
+            k.known.settle(self.world, visit.known_now, [], Clock.at)
+            Clock.at += dt.timedelta(days=1)
+        rec = k.known.load(self.world)["people"][self.A]
+        self.assertEqual(rec["visits"], 180)
+        self.assertEqual(len(rec["days"]), k.known.DAYS_KEPT)
+        self.assertEqual(len(k.load("gifts.json", [])), 40)
+        self.assertIn("at least 30 different days", visit.visit_news)
+        self.assertIn("at least 30 different days", k.visits.fireside.known_line(rec))
 
 
 class WakeTest(OfflineWorld):

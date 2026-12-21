@@ -43,6 +43,7 @@ import uuid
 from pathlib import Path
 
 import games
+import known
 import weather
 
 # The switch: the Visit tab's fire section (and the keep's guest) stay hidden until released (keeper's say).
@@ -395,7 +396,7 @@ def known_line(rec):
     if not rec or len(rec.get("days") or []) < 2:
         return ""
     did = sorted((rec.get("did") or {}).items(), key=lambda kv: -kv[1])[:4]
-    return (f"You've seen this visitor before: they've come by on {len(rec['days'])} different days "
+    return (f"You've seen this visitor before: they've come by on {known.day_count(rec)} different days "
             f"({'; '.join(k + (f' x{v}' if v > 1 else '') for k, v in did)}).")
 
 

@@ -128,9 +128,10 @@ def update(world, events, describe, name_of, fire=None):
     fire: the fireside module, so a sitting's answers are kept (fire_update)."""
     data = load(world)
     people = data.setdefault("people", {})
+    seen = set()
     for e in events:
         who = e.get("who") or ""
-        if not WHO.fullmatch(who):
+        if not isinstance(who, str) or not WHO.fullmatch(who):
             continue
         at = dt.datetime.fromisoformat(e["time"])
         rec = people.setdefault(who, {"first": e["time"], "last": e["time"], "visits": 0, "days": [],
@@ -138,6 +139,11 @@ def update(world, events, describe, name_of, fire=None):
         rec["visits"] += 1
         rec["last"] = max(rec["last"], e["time"])
         day = _day(at)
+        # A first visit can wait days for a return. Keep earlier deeds in the
+        # totals, but only describe the newest batch/day as recent.
+        if who not in seen or day not in rec["days"]:
+            rec["since"] = []
+            seen.add(who)
         if day not in rec["days"]:
             rec["days"] = (rec["days"] + [day])[-DAYS_KEPT:]
         what = describe(e)
@@ -170,7 +176,7 @@ def for_thoughts(world, now):
     if changed:
         save(world, data)
     ready = [(who, rec) for who, rec in data.get("people", {}).items()
-             if rec.get("pending") and len(rec.get("days", [])) >= REGULAR_DAYS]
+             if WHO.fullmatch(who) and rec.get("pending") and len(rec.get("days", [])) >= REGULAR_DAYS]
     ready.sort(key=lambda wr: (len(wr[1]["days"]), wr[1]["last"]), reverse=True)
     return [(LABELS[i], who, rec) for i, (who, rec) in enumerate(ready[:PER_WAKE])]
 
@@ -182,7 +188,13 @@ def _when(rec):
     top = max(times, key=times.get)
     total = sum(times.values())
     words = {"morning": "in the morning", "afternoon": "in the afternoon", "evening": "in the evening", "night": "at night"}
-    return f", mostly {words[top]}" if times[top] / total >= 0.6 and total >= 3 else ", at all hours"
+    return f", mostly {words[top]}" if total >= 3 and times[top] / total >= 0.6 else ""
+
+
+def day_count(rec):
+    """Only the most recent visiting days are retained."""
+    n = len(rec["days"])
+    return f"at least {n}" if n >= DAYS_KEPT else str(n)
 
 
 def lines(chosen):
@@ -199,8 +211,8 @@ def lines(chosen):
         told = [n["note"] for n in ((rec.get("fire") or {}).get("notes") or [])[-3:] if n.get("note")]
         if told:
             note = f"\n  By your fire they told you: {'; '.join(told)}." + note
-        out.append(f"- [{label}] ({called}{given}): came on {len(rec['days'])} different days since "
-                   f"{first.strftime('%b %d').replace(' 0', ' ')}{_when(rec)}. This time they "
+        out.append(f"- [{label}] ({called}{given}): came on {day_count(rec)} different days since "
+                   f"{first.strftime('%b %d').replace(' 0', ' ')}{_when(rec)}. Recently they "
                    f"{', '.join(now_did) or 'came by'}." + (f" Before: {'; '.join(before)}." if before else "")
                    + note)
     return "\n".join(out)

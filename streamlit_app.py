@@ -133,7 +133,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "fireside", "letterbox", "visitors", "field_guide", "home")
+BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "home")
 
 
 def fresh_brain():
@@ -854,7 +854,7 @@ def help_section(name, state, found, visit):
     helped = state.setdefault("helped", [])
     events = [e for e in (found or []) if e["kind"] == "help"]
     for e in events:                   # what this visitor already helped with, before a reload too
-        parsed = visitors.parse_help(e.get("item"))
+        parsed = visitors.help_from(e)
         if parsed and parsed[1] == me and parsed[0] not in helped:
             helped.append(parsed[0])
     for a in here:

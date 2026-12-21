@@ -1440,7 +1440,7 @@ class Knight:
                             "leave it empty.")
         known_now = getattr(self, "known_now", None) or []
         if known_now:
-            letter_part += ("\nSome who came by have been before (marked " + ", ".join(f"[{l}]" for l, _, _ in known_now)
+            letter_part += ("\nYou remember some visitors (marked " + ", ".join(f"[{l}]" for l, _, _ in known_now)
                             + " above). If you like, note in visitors_noted what you make of any of them: what you "
                             "call them (a few words) and a short note in your own words, to remember them by next "
                             "time. Leave out anyone you've nothing to say about.")
@@ -1564,8 +1564,8 @@ class Knight:
                 held, diary_held, answers, gate_gift, ask_response = True, True, [], "", ""
                 text = "Read what was left at the gate today. Kept my thoughts on it to myself."
         self.settle_ask(ask_response, bool(data.get("close_ask")), new_ask, held)
-        for who, call, note in known.settle(WORLD, known_now, [] if diary_held else data.get("visitors_noted"), now()):
-            print(f"  noted a visitor ({call or who[:4]}): {note}")
+        if known.settle(WORLD, known_now, [] if diary_held else data.get("visitors_noted"), now()):
+            print("  noted a visitor")
         for a in answers:
             append_line("answers.jsonl", {"time": iso(), **a})
             print(f"  answered a card: {a['question']}")
@@ -2258,6 +2258,8 @@ class Knight:
         little. Small kindnesses, small effects: they never decide anything for it."""
         until = iso(now() - dt.timedelta(minutes=5))   # a visit still being checked waits for next time
         since = self.memory.get("visits_seen_until") or iso(now() - dt.timedelta(days=1))
+        if until <= since:                             # never rewind the saved visit boundary
+            return
         found = visits.fetch(since, until)
         if found is None:                               # couldn't look; nothing is skipped
             return
@@ -2267,12 +2269,21 @@ class Knight:
         self.had_visitors = bool(events)
 
         # being known (known.py): each visit against its visitor, then the few who came again
-        helps = [e for e in found if e["kind"] == "help" and visits.parse_help(e.get("item"))]
-        known.update(WORLD, events + helps,
+        helps = [e for e in found if e["kind"] == "help" and visits.help_from(e)]
+        arrivals = sorted(events + helps, key=lambda e: e["time"])
+        known.update(WORLD, arrivals,
                      lambda e: known.deed(e, visits.GIFTS, visits.games),
                      lambda e: known.name_in(e, visits.games, visits.parse_help, visits.fireside),
                      fire=visits.fireside)
         self.known_now = known.for_thoughts(WORLD, now())
+        seen = {e.get("who") for e in arrivals}
+        current = [row for row in self.known_now if row[1] in seen]
+        waiting_visitors = [row for row in self.known_now if row[1] not in seen]
+        labels = {who: label for label, who, _ in current}
+
+        def display_name(event, name):
+            label = labels.get(event.get("who"))
+            return (f"[{label}] " if label else "") + (name or "a visitor")
 
         # questions wait a little while for an answer; it sees at most three at a time
         fresh_after = iso(now() - dt.timedelta(days=2))
@@ -2285,7 +2296,8 @@ class Knight:
         self.memory["questions_waiting"] = waiting[3:][-6:]   # the rest, for another wake-up
         self.read_answers(by_kind["answer"])
 
-        played = [dict(g, time=e["time"]) for e in by_kind["game"] if (g := visits.games.parse_item(e["item"]))]
+        played = [dict(g, time=e["time"], display=display_name(e, g["name"]))
+                  for e in by_kind["game"] if (g := visits.games.parse_item(e["item"]))]
         if played:                                       # games at the stone: kept as a tally, his to look back on
             tally = self.memory.setdefault("games", {})
             for g in played:
@@ -2299,12 +2311,15 @@ class Knight:
                     rec["last"] = g["time"]
                     if len(people) > 50:
                         people.pop(min(people, key=lambda k: people[k].get("last", "")))
-        sat = [s for e in by_kind["sit"] if (s := visits.fireside.parse_item(e["item"]))]
+        sat = [dict(s, name=display_name(e, s["name"]))
+               for e in by_kind["sit"] if (s := visits.fireside.parse_item(e["item"]))]
         if not (by_kind["knock"] or by_kind["gift"] or by_kind["candle"] or self.question_cards or played
                 or self.known_now or sat):
             return
-        news = ["Since you last looked, people came by the gate (visitors who look in on you from "
-                "outside; they come in only if you let one sit by your fire):"]
+        news = []
+        if events or helps:
+            news.append("Since you last looked, people came by the gate (visitors who look in on you from "
+                        "outside; they come in only if you let one sit by your fire):")
         if by_kind["knock"]:
             n = len(by_kind["knock"])
             news.append(f"- {'A knock' if n == 1 else f'{n} knocks'} at the gate. Nobody waited for an answer.")
@@ -2321,18 +2336,22 @@ class Knight:
             how = {"won": "you won", "lost": "they won", "drew": "a draw", "left": "they left before the end"}
             news.append("- Games at the game stone on your low south wall (you sat on your side, they stood "
                         "on the road): " + "; ".join(
-                            f"{visits.games.GAMES[g['game']]['name']} with {g['name'] or 'a visitor'}, {how[g['result']]}"
+                            f"{visits.games.GAMES[g['game']]['name']} with {g['display']}, {how[g['result']]}"
                             for g in played) + ".")
         if sat:
             news.append(visits.fireside.news_line(sat))
-        if self.known_now:
-            news.append("- Some who came today have been by before:\n"
-                        + "\n".join("  " + line for line in known.lines(self.known_now).splitlines()))
         if self.question_cards:
             news.append("- Question cards left at the gate (visitors pick them from a deck; the words are "
                         "the deck's, not theirs):\n" + "\n".join(
                             f"  [{i + 1}] {q['text']}" for i, q in enumerate(self.question_cards)))
-        news.append("They're small kindnesses, nothing more. Make of them whatever you like, or nothing.")
+        if news:
+            news.append("They're small kindnesses, nothing more. Make of them whatever you like, or nothing.")
+        if self.known_now and (played or sat):
+            news.append("Only matching labels link visitors here. Names can be shared.")
+        if current:
+            news.append("Familiar visitors this time:\n" + known.lines(current))
+        if waiting_visitors:
+            news.append("Earlier visits only (no new visit recorded for them):\n" + known.lines(waiting_visitors))
         self.visit_news = "\n".join(news)
 
         # what they do for it, kept small
