@@ -89,15 +89,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-21T14:00:42+00:00",
+    "applied_until": "2026-12-21T14:30:51+00:00",
     "live_thought": {
-      "text": "Stone warmth steadies the mind",
-      "time": "2026-12-21T14:00:42+00:00"
+      "text": "The glasshouse glints, cold stone under my boots.",
+      "time": "2026-12-21T14:30:51+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-21T14:00:42+00:00",
+    "since": "2026-12-21T14:30:51+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -105,18 +105,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 91.0,
+    "warmth": 65.7,
+    "inspiration": 26.6,
+    "spirit": 76.6
+  },
+  "needs_prev": {
     "rest": 92.0,
     "warmth": 67.3,
     "inspiration": 25.2,
     "spirit": 77.3
   },
-  "needs_prev": {
-    "rest": 92.6,
-    "warmth": 62.8,
-    "inspiration": 25.2,
-    "spirit": 78.0
-  },
-  "needs_at": "2026-12-21T14:00:42+00:00",
+  "needs_at": "2026-12-21T14:30:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2548,7 +2548,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-21T14:00:42+00:00",
+    "updated": "2026-12-21T14:30:51+00:00",
     "seen_until": "2026-12-21T12:55:38+00:00"
   },
   "gifts": [
@@ -2870,5 +2870,5 @@
       }
     }
   },
-  "exported": "2026-12-21T14:00:42+00:00"
+  "exported": "2026-12-21T14:30:51+00:00"
 }
