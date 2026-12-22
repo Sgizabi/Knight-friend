@@ -1,8 +1,8 @@
 {
   "date": "2026-12-22",
-  "tokens": 3766,
+  "tokens": 24843,
   "by_model": {
-    "openai/gpt-oss-120b": 3766
+    "openai/gpt-oss-120b": 24843
   },
   "runs": [
     {
@@ -24,6 +24,10 @@
     {
       "note": "Synthetic craft and display",
       "tokens": 417
+    },
+    {
+      "note": "Gift line choice check",
+      "tokens": 21077
     }
   ]
 }
