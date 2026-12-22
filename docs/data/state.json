@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-22T02:33:46+00:00",
+    "since": "2026-12-22T02:36:50+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "Adjust the interlocking pieces on the shelf puzzle to make it tighter and test it for stability.",
-    "thought": "I’m still a bit tired but the fire feels good. The stone puzzle sat on the table and I could tighten a piece. I think I’ll keep at it before I fall asleep."
+    "note": "Secure the interlocking stones on the table, test the fit, and note any wobble for later tweaks.",
+    "thought": "The fire is still chatting, the new stone puzzle feels solid. I could tighten a loose tile while the cat watches."
   },
   "needs": {
-    "rest": 48.6,
-    "warmth": 85.1,
-    "inspiration": 10.1,
-    "spirit": 79.0
+    "rest": 42.6,
+    "warmth": 86.7,
+    "inspiration": 0.0,
+    "spirit": 83.2
   },
   "needs_prev": {
     "rest": 54.5,
@@ -106,7 +106,7 @@
     "inspiration": 22.1,
     "spirit": 74.3
   },
-  "needs_at": "2026-12-22T02:33:47+00:00",
+  "needs_at": "2026-12-22T02:36:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,166 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "KindlingHolder with Herb Pocket",
-        "about": "A small tray that holds kindling sticks and a pocket for dried herbs.",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.02,
-              0.15
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.08,
-              0.15
-            ],
-            "pos": [
-              -0.14,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.08,
-              0.15
-            ],
-            "pos": [
-              0.14,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.08,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              -0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.3,
-              0.08,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.07
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#556B2F"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.12
-            ],
-            "pos": [
-              -0.12,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.01,
-              0.01,
-              0.12
-            ],
-            "pos": [
-              0.12,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8B5A2B"
-          }
-        ],
-        "made": "2026-12-19T15:00:46+00:00"
-      },
       {
         "name": "Kindling Holder with Herb Pocket",
         "about": "A small stand that holds twigs and a zippered herb pouch",
@@ -2550,6 +2390,147 @@
           }
         ],
         "made": "2026-12-22T02:30:46+00:00"
+      },
+      {
+        "name": "StoneFitPuzzle",
+        "about": "A small interlocking stone puzzle for the table",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              -0.06,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.06,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.04,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.04,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.04,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.04,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7f7f7f"
+          }
+        ],
+        "made": "2026-12-22T02:33:49+00:00"
       }
     ],
     "buildings": [
@@ -2922,5 +2903,5 @@
       }
     }
   },
-  "exported": "2026-12-22T02:33:47+00:00"
+  "exported": "2026-12-22T02:36:50+00:00"
 }
