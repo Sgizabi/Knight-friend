@@ -240,6 +240,29 @@ class ReturningVisitorTest(OfflineWorld):
         k.known.update(self.world, crowd[:1], k.known.deed, lambda e: None)
         self.assertEqual(len(k.known.load(self.world)["people"]), k.known.KEEP_MOST)   # still bounded
 
+    def test_someone_new_can_become_known_when_his_memory_is_full(self):
+        known, day = k.known, dt.timedelta(days=1)
+        old = {"first": k.iso(), "last": k.iso(), "visits": 9, "days": [f"2025{i:04d}" for i in range(9)], "did": {},
+               "times": {}, "names": [], "since": [], "call": "", "note": "Came often.", "pending": None}
+        friend = dict(old, note="", days=old["days"][:5], last=k.iso(Clock.at - 40 * day))
+        twice = dict(old, note="", days=old["days"][:2])
+        for crowd in (old, twice):               # full of people he has noted, or of people who came twice
+            known.save(self.world, {"people": {self.B: friend, **{f"{i:012x}": dict(crowd) for i in range(known.KEEP_MOST - 1)}}})
+            for days in (1, 2):
+                Clock.at += day
+                known.update(self.world, [{"kind": "knock", "item": "-", "who": self.A, "time": k.iso()}],
+                             known.deed, lambda e: None)
+            self.assertIn(self.A, [who for _, who, _ in known.for_thoughts(self.world, Clock.at)])
+            self.assertEqual(len(known.load(self.world)["people"]), known.KEEP_MOST)
+        self.assertIn(self.B, known.load(self.world)["people"])      # five days outlast a crowd who came on two
+
+    def test_labels_written_other_ways(self):
+        chosen = [("A", self.A, {"names": ["Mia"]}), ("B", self.B, {})]
+        for wrote, reads in (("[A, B] came.", "Mia and a visitor came."), ("[B & A] came.", "A visitor and Mia came."),
+                             ("Visitor [B] came.", "Visitor came."), ("I waved at the visitor [B].", "I waved at the visitor."),
+                             ("The visitor [A] left.", "The visitor Mia left."), ("[A, D] and list[A, B]", "[A, D] and list[A, B]")):
+            self.assertEqual(k.known.unlabel(wrote, chosen), reads)
+
     def test_help_counts_once_and_within_the_day(self):
         being = "ashwolves-202601050000"
         rows = [self.run_row(i, f"{i:012x}", "help", f"{being}:{i:012x}") for i in range(1, 91)]

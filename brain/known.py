@@ -23,6 +23,7 @@ PER_WAKE = 3        # people who enter his thoughts in one wake-up
 WAIT_DAYS = 3       # someone who came but didn't get a moment waits this long for one
 REGULAR_DAYS = 2    # came on this many different days: someone he might know by now
 KEEP_MOST = 400     # people remembered (see update for who is forgotten first)
+LATEST_KEPT = 100   # of those, the latest to come always have a place, so someone new can still become known
 DEEDS_TOLD = 10     # different things from one visit he is told about at most
 DAYS_KEPT = 30      # distinct visiting days remembered per person
 NOTE_CHARS, CALL_CHARS = 160, 40
@@ -159,11 +160,13 @@ def update(world, events, describe, name_of, fire=None):
         if e.get("kind") == "sit":
             fire_update(rec, e.get("item"), at, fire)
     if len(people) > KEEP_MOST:
-        # Passers-by go first, then regulars, then people he has noted himself. Within each, the longest gone.
+        # The latest to come stay. Of the rest, those who came on the fewest days go first (the longest gone
+        # among them), and people he has noted himself go last.
         def hold(who):
             rec = people[who]
-            return bool(rec.get("note") or rec.get("call")), len(rec.get("days") or []) >= REGULAR_DAYS, rec["last"]
-        for who in sorted(people, key=hold)[:len(people) - KEEP_MOST]:
+            return bool(rec.get("note") or rec.get("call")), len(rec.get("days") or []), rec["last"]
+        earlier = sorted(people, key=lambda w: people[w]["last"], reverse=True)[LATEST_KEPT:]
+        for who in sorted(earlier, key=hold)[:len(people) - KEEP_MOST]:
             del people[who]
     save(world, data)
 
@@ -234,6 +237,10 @@ def unlabel(value, chosen, key=""):
         return [unlabel(v, chosen, key) for v in value]
     if not isinstance(value, str):
         return value
+    here = "".join(label for label, _, _ in chosen)
+    if here:                                      # "[A, B]" is "[A] and [B]"
+        value = re.sub(rf"(?<![\w\])])\[[{here}](?:\s*(?:,|&|and)\s*[{here}])+\]",
+                       lambda m: " and ".join(f"[{l}]" for l in re.findall(rf"[{here}]", m[0])), value)
     for label, _, rec in chosen:
         tag = rf"(?<![\w\])])\[{label}\]"
         if key == "call" and re.fullmatch(tag, value.strip()):
@@ -242,6 +249,8 @@ def unlabel(value, chosen, key=""):
         for name in names:                        # "[A] Mia" and "Mia [A]" already say who
             value = re.sub(rf"{tag}[\s,:]*(?={re.escape(name)}(?!\w))", "", value, flags=re.I)
             value = re.sub(rf"(?<!\w)({re.escape(name)})\s*{tag}", r"\1", value, flags=re.I)
+        if not names:                             # "the visitor [A]" needs no second "visitor"
+            value = re.sub(rf"\b(visitor)\s+{tag}", r"\1", value, flags=re.I)
         stand_in = names[0] if names else "a visitor"
         value = re.sub(rf"(^|[.!?]\s+){tag}", lambda m: m[1] + stand_in[0].upper() + stand_in[1:], value)
         value = re.sub(tag, lambda m: stand_in, value)
