@@ -14,6 +14,8 @@ def serve(route):
         return route.fulfill(path=assets/name, headers={'Access-Control-Allow-Origin':'*'})
     if name == 'keep.html':
         html = (docs/name).read_text('utf8').replace('beingsReady = true;', 'window.lab = {renderer,scene,params,applyState,route,SPOTS,creatureApi,passers,showPassers,showBeings,showAnimals,animalMarks,beings,clock,tick,watchSpeed,plotFrame,PLOTS,buildingZones,weatherTick}; beingsReady = true;')
+        if mode == 'gifts':
+            html = html.replace('window.lab = {', 'window.lab = {GATE_IN,GUEST_SEAT,DOOR_IN,clickables,')
         return route.fulfill(body=html, content_type='text/html')
     if name in ('creatures.js','games.js','clearance.js'):
         js = ((dev if name == 'clearance.js' else docs)/name).read_text('utf8')
@@ -74,6 +76,23 @@ with sync_playwright() as pw:
                     page.evaluate('k.stepCamera(1)')
                 assert old!=page.evaluate("k.camera.position.toArray()"),mobile
                 print('controls passed',mobile)
+        elif mode=='gifts':
+            trial = (dev/'gifts_test.js').read_text('utf8')
+            for width in (920, 390):
+                if width == 390:
+                    page.context.close()
+                    page = open_page(390, 700, True, 'bare')
+                print(page.evaluate(trial))
+                for label, pos, target in [
+                    ('shelf', [.54, 2.36, -3.16], [.425, 2.06, -3.745]),
+                    ('bench', [2.75, 1.4, -3.03], [2.9, .985, -3.635]),
+                    ('hall', [-1.9, 2.25, 2.65], [1.25, 1.22, -3]),
+                    ('door', [-1.5, 1.65, .6], [-5.8, 1.05, 1]),
+                ]:
+                    for hour in (12, 22):
+                        page.evaluate('([p,t,h])=>{k.setHour(h);k.play(.3);k.view(p,t);k.render()}',
+                                      [pos,target,hour])
+                        page.screenshot(path=assets/f'gift-{width}-{label}-{hour}.png')
         elif mode=='history':
             trial = """saved => {
               const s = saved || structuredClone(k.outside.state);
@@ -138,6 +157,6 @@ with sync_playwright() as pw:
                     page.evaluate('h=>{k.setHour(h);k.view([-29,22,-18],[-9,0,-6]); k.play(.2);k.render()}', hour)
                     page.screenshot(path=assets/f'{label}-{hour}.jpg')
         else:
-            raise ValueError('choose test, history, scan, view or perf')
+            raise ValueError('choose test, gifts, history, scan, view or perf')
     browser.close()
     assert not errors, errors

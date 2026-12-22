@@ -541,6 +541,166 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertEqual(state["gifts"], ["pebble"])
         self.assertNotIn(self.A, str(state))
 
+    def test_display_move_draw_store_and_decline(self):
+        self.deliver([self.run_row(1, self.A), self.run_row(2, self.B)])
+        original = k.load("gifts.json", [])
+        for destination in ("bookshelf", None, "workbench", "store"):
+            actor = k.Knight(Script({"activity": "draw" if destination == "workbench" else "rest",
+                                     "reference": "pebble-2", "arrange": ["pebble-2", destination]
+                                     if destination else []}), "short")
+            actor.known_now = [("B", self.B, {"first": original[1]["time"]})]
+            actor.act(actor.decide("", 0))
+            one, two = k.load("gifts.json", [])
+            self.assertEqual(one, original[0])
+            self.assertEqual({key: two[key] for key in original[1]}, original[1])
+            self.assertEqual(two.get("display", "store"), destination or "bookshelf")
+            event = k.read_lines("evidence.jsonl")[-1]
+            self.assertEqual("arrangement" in event, bool(destination))
+            if destination:
+                self.assertEqual(event["arrangement"]["number"], 2)
+                self.assertIn("pebble from [B]", actor.events[-1]["reference_note"])
+            if destination in ("workbench", "store"):
+                self.assertIn("last_use", two)
+            if destination == "workbench":
+                self.assertEqual(event["drawing"], two["last_use"]["file"])
+            view = k.possessions.view([one, two])
+            self.assertEqual(view["gifts"], ["pebble"] * (2 if destination == "store" else 1))
+            self.assertNotIn(self.B, str(view) + str(event))
+        self.assertEqual([e["arrangement"] for e in k.read_lines("evidence.jsonl") if "arrangement" in e],
+                         [{"number": 2, "from": src, "to": dst} for src, dst in
+                          [("store", "bookshelf"), ("bookshelf", "workbench"), ("workbench", "store")]])
+
+    def test_reference_and_decoration_can_be_the_same_or_different(self):
+        actor = self.deliver([self.run_row(1, self.A), self.run_row(2, self.B)])
+        actor.memory["pastimes"] = [{"slug": "sorting", "name": "Sorting", "about": "sorting stones",
+                                     "place": "fire", "action": "sit", "kind": "thoughtful", "times": 1}]
+        actor.brain = Script({"activity": "craft", "subject": "a lantern", "reference": "pebble-2",
+                              "arrange": ["pebble-2", "workbench"]},
+                             {"activity": "sorting", "reference": "pebble-2",
+                              "arrange": ["pebble-1", "bookshelf"]})
+        actor.act(actor.decide("", 0))
+        prompt = actor.brain.prompts["decide"][-1]["content"]
+        self.assertIn("'craft' or an existing pastime", prompt)
+        event = k.read_lines("evidence.jsonl")[-1]
+        self.assertEqual((event["gift_number"], event["arrangement"]["number"]), (2, 2))
+        self.assertEqual(event["object"], actor.keep["objects"][-1]["name"])
+        self.assertIn("that same gift", actor.events[-1]["reference_note"])
+        actor.act(actor.decide("", 1))
+        one, two = k.load("gifts.json", [])
+        self.assertEqual((one["who"], one["display"]), (self.A, "bookshelf"))
+        self.assertNotIn("last_use", one)
+        self.assertEqual((two["who"], two["display"], two["last_use"]["pastime"]),
+                         (self.B, "workbench", "sorting"))
+        event = k.read_lines("evidence.jsonl")[-1]
+        self.assertEqual((event["gift_number"], event["pastime"], event["arrangement"]["number"]),
+                         (2, "sorting", 1))
+        self.assertIn("a different gift", actor.events[-1]["reference_note"])
+        self.assertNotIn("pebble-", actor.events[-1]["reference_note"])
+
+    def test_full_ledges_and_invalid_requests_leave_layout_untouched(self):
+        actor = self.deliver([self.run_row(i, self.A) for i in range(1, 5)])
+        actor.identity["wakeups"] = 0
+        for key, dest in (("pebble-1", "bookshelf"), ("pebble-2", "workbench")):
+            actor.brain = Script({"activity": "rest", "arrange": [key, dest]})
+            actor.act(actor.decide("", 0))
+        original = k.load("gifts.json", [])
+        self.assertEqual(k.possessions.view(original)["display"], {"bookshelf": "pebble", "workbench": "pebble"})
+        for move in (["pebble-3", "bookshelf"], ["pebble-1", "workbench"], ["pebble-1", "bookshelf"],
+                     ["pebble-3", "store"], ["pebble-2", "door"], ["pebble-1", []], True, {},
+                     ["pebble-1", "store", "other"], None):
+            actor.brain = Script({"activity": "rest", "arrange": move, "_arrange": ["forged"]})
+            actor.act(actor.decide("", 0))
+            self.assertNotIn("arrangement", actor.events[-1])
+        for letter, activity in [(True, "rest"), (False, "unavailable")]:
+            actor.keeper_letter = letter
+            actor.brain = Script({"activity": activity, "arrange": ["pebble-1", "store"]})
+            actor.act(actor.decide("", 0))
+        self.assertEqual(k.load("gifts.json", []), original)
+
+    def test_no_arranging_unoffered_legacy_ambiguous_or_stale_gifts(self):
+        actor = self.deliver([self.run_row(i, self.A) for i in range(1, 5)])
+        actor.identity["wakeups"] = 0
+        gifts = k.load("gifts.json", [])
+        actor.brain = Script({"activity": "rest", "arrange": ["pebble-4", "workbench"]},
+                             {"activity": "rest", "arrange": ["pebble-1", "workbench"]})
+        self.assertNotIn("_arrange", actor.decide("", 0))
+        decision = actor.decide("", 0)
+        self.assertIn("_arrange", decision)
+        for replacement in ([dict(gifts[0], who=self.B)], [gifts[0], gifts[0]],
+                            [{"item": "pebble", "time": k.iso()}], [dict(gifts[0], display="bookshelf")]):
+            k.save("gifts.json", replacement)
+            actor.act(decision.copy())
+            self.assertEqual(k.load("gifts.json", []), replacement)
+
+    def test_arrangement_survives_repair_and_interruption(self):
+        self.deliver([self.run_row(1, self.A, item="book:sea")])
+        Clock.at += dt.timedelta(hours=2)
+        request = {"activity": "repair", "subject": "doorway", "arrange": ["book:sea-1", "bookshelf"]}
+        before = snapshot(self.root)
+        with patch.object(k.Knight, "reflect", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.wake(request)
+        self.assertEqual(snapshot(self.root), before)
+        brain = self.wake(request)
+        self.assertIn("on the bookshelf", brain.reflections[-1])
+        self.assertEqual(len([e for e in k.read_lines("evidence.jsonl") if "arrangement" in e]), 1)
+        for _ in range(2):
+            Clock.at += dt.timedelta(hours=2)
+            self.wake({"activity": "repair", "subject": "doorway"})
+        state = json.loads((self.root / "docs/data/state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["keep"]["repairs"]["doorway"]["done"], 3)
+        self.assertEqual(state["display"], {"bookshelf": "book:sea"})
+        self.assertEqual(state["gift_count"], 1)
+        self.assertEqual(state["gifts"], [])
+        self.assertNotIn(self.A, str(state))
+
+    def test_conflicting_locations_do_not_block_the_shelf(self):
+        p = k.possessions
+        gifts = [{"item": "oak", "time": k.iso(), "number": i, "display": "bookshelf"} for i in (1, 2)]
+        self.assertEqual(p.view(gifts)["display"], {})
+        self.assertTrue(p.arrange(gifts, "oak-1", gifts[0], "bookshelf"))
+        self.assertEqual(p.view(gifts)["display"], {"bookshelf": "oak"})
+        self.assertNotIn("display", gifts[1])
+        self.assertTrue(p.arrange(gifts, "oak-2", gifts[1], "workbench"))
+        self.assertEqual(p.view(gifts)["gifts"], [])
+
+    def test_eligible_gift_rotation_ignores_busy_wakes(self):
+        gifts = [{"item": "oak", "time": k.iso(), "number": i} for i in range(1, 41)]
+        k.save("gifts.json", gifts)
+        seen = set()
+        for wake in range(56):
+            actor = k.Knight(Script("rest"), "short")
+            actor.identity["wakeups"] = wake
+            actor.keeper_letter = wake % 4 != 0
+            actor.decide("", 0)
+            keys = re.findall(r"oak-\d+", actor.brain.prompts["decide"][-1]["content"])
+            self.assertEqual(len(keys), 0 if actor.keeper_letter else 3)
+            seen.update(keys)
+            k.save("memory.json", actor.memory)
+        self.assertEqual(seen, set(k.possessions.references(gifts)))
+
+    def test_displayed_gifts_outlast_a_full_pile(self):
+        p = k.possessions
+        memory = {}
+        gifts = p.receive([], [{"item": "oak", "time": k.iso(), "who": self.A},
+                               {"item": "feather", "time": k.iso()}], memory)
+        for g, place in zip(gifts, ("bookshelf", "workbench")):
+            g["display"] = place
+        for day in range(180):
+            gifts = p.receive(gifts, [{"item": "candle", "time": k.iso()}] * 12, memory)
+            offered, _, _ = p.options(gifts, day, [])
+            self.assertTrue({"oak-1", "feather-2"} <= offered.keys())
+            self.assertLessEqual(len(offered), 5)
+            self.assertEqual(len(p.references(gifts)), min(40, 2 + (day + 1) * 12))
+        self.assertEqual(len(gifts), 40)
+        self.assertEqual(p.view(gifts)["gift_count"], 40)
+        self.assertEqual(p.view(gifts)["display"], {"bookshelf": "oak", "workbench": "feather"})
+        self.assertNotIn("who", gifts[1])
+        self.assertTrue(p.arrange(gifts, "oak-1", gifts[0], "store"))
+        gifts = p.receive(gifts, [{"item": "pebble", "time": k.iso()}], memory)
+        self.assertEqual(p.references(gifts)["oak-1"]["who"], self.A)
+        self.assertIn("oak", p.view(gifts)["gifts"])
+
     def test_six_months_of_returns(self):
         for day in range(180):
             row = self.run_row(day + 1, self.A)

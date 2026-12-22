@@ -641,6 +641,7 @@ class Knight:
             outdoors.grow(self.keep)
             outdoors.fresh_fish(self.keep)
         self.events = []  # what happened this session, for reflection
+        self.gift_after = self.memory.get("gift_after", 0)  # same starting point all evening
 
     # --- talking to its own mind -------------------------------------------------
 
@@ -893,9 +894,10 @@ class Knight:
         choices = activities + [p["slug"] for p in pastimes] + [INVENT]
         offered = {}
         if self.personal_room():
-            offered, references = possessions.options(load("gifts.json", []), self.identity.get("wakeups", 0),
-                                                       getattr(self, "known_now", []))
+            offered, references, cursor = possessions.options(load("gifts.json", []), self.gift_after,
+                                                              getattr(self, "known_now", []))
             if offered:
+                self.memory["gift_after"] = cursor
                 extra += "\n" + references
         data = self.ask("decide", (
             f"{context}\n{extra}\n\nYou stir. What do you feel like doing now?\n"
@@ -907,7 +909,7 @@ class Knight:
             "continue, or 'new'.\n"
             'Reply as JSON: {"waking_thought": "", "mood": "", "activity": "", "subject": "", '
             '"project": "", "intention": "", "new_pastime": {}'
-            + (', "reference": ""}' if offered else '}')
+            + (', "reference": "", "arrange": []}' if offered else '}')
         ), max_tokens=1000)
         # Only known IDs go into the record. Attribution belongs to the engine.
         requested = choice(data.get("activity"), choices + ACTIVITIES, None)
@@ -925,6 +927,11 @@ class Knight:
         if (isinstance(key, str) and key in offered
                 and (data["activity"] in ("draw", "craft") or self.pastime(data["activity"]))):
             data["_reference"] = (key, offered[key])
+        move = data.pop("arrange", None)
+        data.pop("_arrange", None)
+        if (isinstance(move, list) and len(move) == 2 and all(isinstance(v, str) for v in move)
+                and move[0] in offered and move[1] in (*possessions.LEDGES, "store")):
+            data["_arrange"] = (move[0], offered[move[0]], move[1])
         if "plot" in data:
             data["plot"] = courtyard.plot_number(data["plot"])
         data["waking_thought"] = str(data.get("waking_thought") or "")[:160]
@@ -1005,6 +1012,23 @@ class Knight:
         if "plan" in result:
             append_line("construction.jsonl", {"time": iso(), **{
                 key: result[key] for key in ("change", "plan", "previous") if key in result}})
+        if decision.get("_arrange") and not fallback and self.personal_room():
+            key, selected, destination = decision["_arrange"]
+            gifts = load("gifts.json", [])
+            move = possessions.arrange(gifts, key, selected, destination)
+            if move:
+                save("gifts.json", gifts)
+                result["arrangement"] = move
+                source = possessions.description(selected, getattr(self, "known_now", []))
+                if result.get("gift_number") == move["number"]:
+                    source = "that same gift"
+                elif "gift_number" in result:
+                    source = f"a different gift ({source})"
+                where = "away" if destination == "store" else "on the " + destination
+                # Temporary visitor labels stay in this evening's context only.
+                result["reference_note"] = result.get("reference_note", "") + f". You also put {source} {where}"
+            else:
+                result["summary"] += ". The gift arrangement stayed as it was"
         result["mood"] = decision["mood"]
         self.events.append(result)
         # evidence for beliefs it may form later ("mending things lifts me"): no AI involved
@@ -1012,6 +1036,7 @@ class Knight:
             "time": iso(), "kind": "did", "activity": activity, "place": place,
             "requested": decision.get("requested", accepted), "accepted": accepted,
             **({"gift_number": result["gift_number"], **result["gift_use"]} if "gift_number" in result else {}),
+            **({"arrangement": result["arrangement"]} if "arrangement" in result else {}),
             **({"fallback": fallback} if fallback else {}),
             "subject": decision["subject"][:80], "ok": result["ok"],
             "mood": decision["mood"], "before": needs_before,

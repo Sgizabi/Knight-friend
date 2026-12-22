@@ -17,6 +17,7 @@ import creatures
 import weather
 import animals
 import outdoors
+import possessions
 
 NEEDS = ["rest", "warmth", "inspiration", "spirit"]
 
@@ -715,7 +716,7 @@ def export_state(world: Path, docs: Path):
         "interests": list((memory.get("interests") or {}).keys())[:5],
         # what visitors left: candles tonight / knocks today, the gifts it kept, what it left back
         "visits": {**_load(world / "visits.json", {}), "seen_until": memory.get("visits_seen_until")},
-        "gifts": [g["item"] for g in _load(world / "gifts.json", [])][-24:],
+        **possessions.view(_load(world / "gifts.json", [])),
         "gate": _load(world / "gate.json", [])[-1:],
         # several failed check-ins in a row (a broken model, key or network): the pages say so
         "health": {k: v for k, v in _load(world / "health.json", {}).items() if k in ("unwell", "failing_since")},

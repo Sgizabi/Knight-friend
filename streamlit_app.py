@@ -941,7 +941,7 @@ def visit_tab():
     state.setdefault("visits_made", {})
     found = todays_visits()
     counts = visit_counts(found) or keep_state.get("visits") or {}
-    pile = keep_state.get("gifts") or []
+    kept = keep_state.get("gift_count", len(keep_state.get("gifts") or []))
     st.markdown(f"Stop by the gate. You can't go in (unless {escape(name)} lets you sit by its fire), but it "
                 "notices who came by when it next wakes (usually within two hours). No passcode needed, "
                 "and nothing you do here can change who it is." if FIRE_SHOWN else
@@ -951,7 +951,7 @@ def visit_tab():
     cols = st.columns(3)
     cols[0].metric("Knocks today", counts.get("knocks_today", 0))
     cols[1].metric("Candles in the window", counts.get("candles_tonight", 0))
-    cols[2].metric("Gifts it has kept", len(pile))
+    cols[2].metric("Gifts it has kept", kept)
     if FIRE_SHOWN:
         fire_section()
 

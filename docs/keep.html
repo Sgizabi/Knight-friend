@@ -572,6 +572,7 @@ function buildWorld(st) {
   });
   placeObjects(g, st?.keep?.objects || []);
   giftPile(g, st?.gifts || []);
+  displayGifts(g, st?.display);
   buildYard(g, st);
 
   finishBake(g);
@@ -1799,6 +1800,57 @@ function paint(mesh, file) {
   fetch(ASSETS + file).then(r => r.ok ? r.text() : '').then(t => { svgCache[file] = t; apply(t); }).catch(() => {});
 }
 
+// One small space between each pair of crafted objects. Even a rotated .30 m
+// square on the bookshelf leaves .325 m in the middle. Keep the bench front free.
+const GIFT_LEDGES = { bookshelf: [.425, 2.005, -3.745], workbench: [2.9, .93, -3.635] };
+function displayGifts(g, display) {
+  for (const [place, [x, y, z]] of Object.entries(GIFT_LEDGES)) {
+    const item = display?.[place];
+    if (!item) continue;
+    const book = Object.hasOwn(BOOK_COLORS, item);
+    if (!book && !['oak', 'feather', 'pebble', 'candle'].includes(item)) continue;
+    // A dark pad with a brass edge sits flush even on the uneven boards.
+    const lay = (geo, material, dx, dy, dz, opts) =>
+      slab(geo, material, [x + dx, y + .018 + dy, z + dz], { jitter: 0, ...opts });
+    const brass = mat('#b99150', .35, .54);
+    lay(box(.28, .024, .214), M.leather, 0, -.017, 0);
+    lay(box(.276, .002, .21), brass, 0, -.004, 0);
+    lay(box(.268, .003, .202), M.tabardD, 0, -.0015, 0);
+    if (book) {
+      const cover = mat(BOOK_COLORS[item], 0, .85);
+      lay(box(.232, .042, .16), M.paper, 0, .029, 0);
+      for (const h of [.004, .054]) lay(box(.246, .008, .174), cover, 0, h, 0);
+      lay(box(.246, .054, .016), cover, 0, .029, .082);
+      for (const a of [-.093, -.078, .078, .093]) lay(box(.006, .056, .017), brass, a, .029, .083);
+      lay(box(.045, .002, .045), brass, 0, .059, 0, {rot: [0, PI/4, 0]});
+    } else if (item === 'candle') {
+      lay(cyl(.026, .03, .135, 10), M.paper, 0, .0675, 0, {jitter: .002});
+      lay(cyl(.028, .027, .008, 10), M.paper, 0, .133, 0, {jitter: .003});
+      lay(cyl(.002, .003, .016, 5), M.visor, .001, .143, 0, {rot: [0, 0, -.15]});
+    } else if (item === 'feather') {
+      lay(cyl(.001, .003, .244, 5), M.paper, 0, .004, 0, {rot: [0, 0, -PI/2]});
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 9; i++) {
+          const w = .012 + .024 * Math.sin((i + 1) * PI / 10);
+          lay(ico(.01), i >= 7 ? M.stoneL : mat(side > 0 ? '#ebe3cf' : '#bfb39c'),
+              -.066 + i * .02, .006, side * w * .46,
+              {scale: [2.5, .4, w * 65], rot: [0, -.58 * side, 0]});
+        }
+      }
+    } else if (item === 'oak') {
+      lay(box(.205, .05, .084), M.woodL, 0, .025, 0, {jitter: .006});
+      lay(box(.2, .042, .008), M.woodD, 0, .025, -.044, {jitter: .006});
+      for (const a of [-.016, .012]) lay(box(.16, .003, .004), M.wood, a, .05, a, {jitter: .002});
+    } else {
+      lay(ico(.058, 1), mat('#94a6ac'), 0, .041, 0, {scale: [1.36, .72, 1], jitter: .004});
+    }
+    const title = book ? 'A book about ' + (item === 'book:sea' ? 'the sea' :
+      item === 'book:tools' ? 'old tools' : item.slice(5)) : GIFT_WORDS[item][0];
+    info(g, [.28, .18, .214], [x, y + .09, z], title[0].toUpperCase() + title.slice(1),
+         'A gift the knight put on the ' + place);
+  }
+}
+
 // objects the knight designed, set into fixed spots around the keep
 const OBJECT_SLOTS = {
   floor: [[-2.0, 0, -1.8], [1.5, 0, -1.7], [-3.4, 0, -.3], [3.0, 0, 3.3], [-.9, 0, 3.1], [1.0, 0, 2.9], [-1.6, 0, -3.3], [-4.3, 0, -.2]],
@@ -2650,7 +2702,7 @@ function applyState(next, fetched = false) {
     if (loading) { loading = false; goalKey = ''; snapCamera = true; }
     return;
   }
-  const key = JSON.stringify([next?.keep, next?.gallery, next?.projects, next?.writings, next?.gifts, !!next?.outside]);
+  const key = JSON.stringify([next?.keep, next?.gallery, next?.projects, next?.writings, next?.gifts, next?.display, !!next?.outside]);
   if (loading && fetched) { loading = false; goalKey = ''; snapCamera = true; }
   state = next;
   showState();

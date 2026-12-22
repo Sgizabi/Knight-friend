@@ -30,6 +30,7 @@ HOSTILE = {"id": "ashwolves-209901010000", "kind": "ashwolves", "start": (_now -
            "end": (_now + _dt.timedelta(minutes=40)).isoformat(), "nature": "hostile", "help": 0, "help_full": 5, "help_open": True}
 _state = json.loads((T / "docs" / "data" / "state.json").read_text(encoding="utf-8"))
 _state["creatures"] = {"current": [HOSTILE], "seeing": 0, "traces": []}
+_state.update(gifts=[], display={"bookshelf": "book:sea"}, gift_count=1)
 (T / "docs" / "data" / "state.json").write_text(json.dumps(_state), encoding="utf-8")
 
 calls = []
@@ -101,6 +102,7 @@ at.secrets["groq_api_key"] = "test-key"
 at.run()
 assert not at.exception, at.exception
 assert sys.modules["llm"].Brain is not brain_before_update, "the page kept brain code from before the update"
+assert next(m.value for m in at.metric if m.label == "Gifts it has kept") == "1"
 
 # 2. a letter, all the way to the mailbox
 fields = {w.label: w for w in at.text_input}
