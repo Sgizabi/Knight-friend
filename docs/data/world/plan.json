@@ -1,6 +1,6 @@
 {
-  "start": "2026-12-21T23:31:40+00:00",
-  "mood": "curious",
+  "start": "2026-12-22T01:31:43+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "courtyard",
@@ -9,43 +9,38 @@
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to tighten that loose slab again."
+        "Need to stack more twigs for steadier heat"
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Bellows squeak louder than the fire."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Inventory list grows faster than the stones."
+        "These interlocks could use a tighter fit"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "question",
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Warmth feels like a coworker on break."
+        "Warmth's decent, but the wind will bite soon"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "A short nap before the night deepens"
       ]
     }
-  ],
-  "applied_until": "2026-12-22T01:00:41+00:00",
-  "live_thought": {
-    "text": "The fire's glow warms the stone beside me.",
-    "time": "2026-12-22T01:00:41+00:00"
-  }
+  ]
 }

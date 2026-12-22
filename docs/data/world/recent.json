@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-14T19:01:52+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I went over the stair again. All stones sit where I left them. One edge felt looser, so I nudged a bit of mortar. A moth fluttered by, ignored me.",
-    "creations": []
-  },
-  {
     "time": "2026-12-14T21:01:42+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -509,6 +500,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I finished the stone count. The east wall slab I fixed yesterday still feels loose when I press. A crow landed on the broken stair and inspected my work. I set the new puzzle aside; the fire flickered louder when I moved it.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-22T01:31:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I placed the new stone puzzle on the table and gave it a quick twist. The pieces settled with a soft click. The cat glanced away, unimpressed. A hawk circled above the courtyard, then vanished. The glass shards in my coat jingled louder as I moved.",
     "creations": []
   }
 ]
