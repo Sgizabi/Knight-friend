@@ -79,7 +79,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-22T01:00:41+00:00",
+    "applied_until": "2026-12-22T01:30:36+00:00",
     "live_thought": {
       "text": "The fire's glow warms the stone beside me.",
       "time": "2026-12-22T01:00:41+00:00"
@@ -87,18 +87,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-22T01:30:35+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-22T01:30:38+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "assemble a fresh handheld stone interlock set for the shelf",
+    "thought": "The fire is chatty again, and the new stone puzzle feels solid. I could tighten a few more pieces or start a new batch."
   },
   "needs": {
-    "rest": 61.3,
-    "warmth": 81.2,
+    "rest": 62.5,
+    "warmth": 81.8,
     "inspiration": 34.1,
-    "spirit": 68.9
+    "spirit": 68.5
   },
   "needs_prev": {
     "rest": 61.3,
@@ -106,7 +106,7 @@
     "inspiration": 34.1,
     "spirit": 68.9
   },
-  "needs_at": "2026-12-22T01:30:35+00:00",
+  "needs_at": "2026-12-22T01:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2867,5 +2867,5 @@
       }
     }
   },
-  "exported": "2026-12-22T01:30:35+00:00"
+  "exported": "2026-12-22T01:30:38+00:00"
 }
