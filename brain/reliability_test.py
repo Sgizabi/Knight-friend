@@ -357,6 +357,88 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertNotEqual(one["last_use"]["file"], two["last_use"]["file"])
         self.assertNotIn("Too glossy.", str(again.brain.prompts))
 
+    def test_a_gift_beside_crafting_and_a_pastime(self):
+        self.deliver([self.run_row(1, self.A), self.run_row(2, self.B)])
+        origin = k.load("gifts.json", [])
+        Clock.at += dt.timedelta(days=1)
+        actor = self.deliver([self.run_row(3, self.B, "knock", "-")])
+        actor.memory["pastimes"] = [{"slug": "stone-counting", "name": "Stone counting", "about": "counting",
+                                     "place": "fire", "action": "sit", "kind": "thoughtful", "times": 3, "strength": 1.0}]
+        label = next(l for l, who, _ in actor.known_now if who == self.B)
+        actor.brain = Script({"activity": "craft", "subject": "a cup", "reference": "pebble-2"},
+                             {"activity": "stone-counting", "reference": "pebble-2"},
+                             {"activity": "craft", "subject": "a bowl"}, {"activity": "stone-counting"},
+                             {"activity": "rest", "reference": "pebble-2"}, {"activity": k.INVENT, "reference": "pebble-2",
+                              "new_pastime": {"name": "Humming", "about": "humming"}})
+        design = {"name": "Cup", "about": "a cup", "placement": "table", "impression": "Cold and round.",
+                  "parts": [{"shape": "box", "size": [.1, .1, .1], "pos": [0, .05, 0], "color": "#888888"}] * 3}
+        real = actor.ask
+        with patch.object(actor, "ask", side_effect=lambda task, *a, **kw: dict(design) if task == "craft"
+                          else real(task, *a, **kw)) as ask, patch.object(actor, "check", return_value=(True, "")) as check:
+            actor.act(actor.decide("", 0))
+            told = next(c.args[1] for c in ask.call_args_list if c.args[0] == "craft")
+            self.assertIn("a smooth pebble left at the gate. It stays as it is.", told)
+            self.assertNotIn(f"[{label}]", told)
+            self.assertIn("Cold and round.", check.call_args.args[2])
+            one, two = k.load("gifts.json", [])
+            self.assertEqual(one, origin[0])
+            self.assertEqual({key: two[key] for key in origin[1]}, origin[1])       # where it came from never changes
+            self.assertEqual((two["impression"], two["last_use"]["object"]), ("Cold and round.", "Cup"))
+            actor.act(actor.decide("", 0))
+            two = k.load("gifts.json", [])[1]
+            self.assertEqual((two["impression"], two["last_use"]["pastime"]), ("Cold and round.", "stone-counting"))
+            for event in actor.events:
+                self.assertIn(f"You had a smooth pebble from [{label}] by you", event["reference_note"])
+                self.assertNotIn("[", event["summary"])
+            for _ in range(4):                       # not chosen, or not an activity it goes with
+                actor.act(actor.decide("", 0))
+                self.assertNotIn("gift_number", actor.events[-1])
+            self.assertNotIn("impression", ask.call_args_list[-1].args[1])
+            self.assertEqual(k.load("gifts.json", [])[1], two)
+        uses = [e for e in k.read_lines("evidence.jsonl") if "gift_number" in e]
+        self.assertEqual([(e["gift_number"], e.get("object"), e.get("pastime")) for e in uses],
+                         [(2, "Cup", None), (2, None, "stone-counting")])
+        self.assertNotIn(self.B, str(uses))
+
+    def test_a_gift_beside_work_that_fails_or_is_held_back(self):
+        self.deliver([self.run_row(1, self.A)])
+        original = k.load("gifts.json", [])
+        for fail in ("craft", "check"):
+            actor = k.Knight(Script({"activity": "craft", "subject": "a cup", "reference": "pebble-1"}, fail=fail), "short")
+            actor.act(actor.decide("", 0))
+            self.assertNotIn("gift_number", actor.events[-1])
+        self.assertEqual(k.load("gifts.json", []), original)
+
+    def test_gift_records_are_only_the_engines(self):
+        known, p = k.known, k.possessions
+        actor = self.deliver([self.run_row(1, self.A)])
+        gift, = k.load("gifts.json", [])
+        actor.brain = Script({"activity": "draw", "_reference": ["pebble-1", gift]}, {"activity": "draw", "reference": "pebble-1"})
+        self.assertNotIn("_reference", actor.decide("", 0))
+        decision = actor.decide("", 0)
+        k.save("gifts.json", [dict(gift, who=self.B)])           # changed since he chose it
+        actor.act(decision)
+        self.assertNotIn("gift_number", actor.events[-1])
+        memory = {"gift_serial": 7}                              # an emptied pile never reuses a number
+        row, = p.receive([], [{"item": "oak", "time": k.iso(), "who": "not a tag"}], memory)
+        self.assertEqual((row["number"], memory["gift_serial"]), (8, 8))
+        self.assertNotIn("who", row)
+
+    def test_impressions_left_out_in_words(self):
+        said = k.possessions.impression
+        for text in (None, "", " ", "...", "none", "None.", "(omitted)", "**", "N/A", "''"):
+            self.assertEqual(said(text), "", text)
+        self.assertEqual(said("** Dull,  but mine. "), "Dull, but mine.")
+        self.assertEqual(said("滑らか"), "滑らか")
+        self.assertEqual(len(said("a" * 500)), 120)
+        self.deliver([self.run_row(1, self.A)])
+        for line, kept in (("**IMPRESSION:** Dull.", "Dull."), ("IMPRESSION: (omitted)", "Dull."), (" *IMPRESSION*: Grey.", "Grey.")):
+            actor = k.Knight(Script({"activity": "draw", "reference": "pebble-1"}), "short")
+            decision = actor.decide("", 0)
+            with patch.object(actor, "ask", return_value=f"TITLE: Stone\n{line}\n```svg\n<svg><circle r='5'/></svg>\n```"):
+                actor.act(decision)
+            self.assertEqual(k.load("gifts.json", [])[0]["impression"], kept)
+
     def test_only_explicit_successful_use_counts(self):
         self.deliver([self.run_row(1, self.A), self.run_row(2, "", item="log")])
         original = k.load("gifts.json", [])

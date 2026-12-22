@@ -1,5 +1,6 @@
 """Gifts kept at the gate. Arrival facts come only from accepted visits."""
 from collections import Counter
+import re
 
 import known
 import visitors
@@ -46,14 +47,22 @@ def description(gift, recognised):
     return visitors.GIFTS[gift["item"]][0] + source
 
 
+def impression(text):
+    """His own few words on an object, or "" when he left them out in so many words."""
+    said = re.sub(r"\s+", " ", str(text or "")).strip().strip("*_\"' ")[:120].strip()
+    plain = re.sub(r"[^\w ]", "", said).strip().lower()
+    return "" if plain in ("", "none", "omit", "omitted", "na", "no impression", "nothing") else said
+
+
 def options(gifts, wake, recognised):
     choices = list(references(gifts).items())
     if not choices:
         return {}, ""
     start = (wake * SHOWN) % len(choices)
     offered = dict((choices[start:] + choices[:start])[:SHOWN])
-    lines = ["For 'draw' only, an optional still-life reference. To use one, put its exact key "
-             "in reference. Omit for any other drawing. Keys are for selection only."]
+    lines = ["For 'draw', 'craft' or a pastime of your own you may have one of these gifts by you: something to "
+             "look at, not used up. To have one, put its exact key in reference; otherwise leave it empty. "
+             "Keys are for selection only."]
     for key, gift in offered.items():
         lines.append(f"{key}: {description(gift, recognised)}")
     return offered, "\n".join(lines)

@@ -922,7 +922,8 @@ class Knight:
         data["subject"] = str(data.get("subject") or "")[:120]
         key = data.pop("reference", None)
         data.pop("_reference", None)
-        if data["activity"] == "draw" and isinstance(key, str) and key in offered:
+        if (isinstance(key, str) and key in offered
+                and (data["activity"] in ("draw", "craft") or self.pastime(data["activity"]))):
             data["_reference"] = (key, offered[key])
         if "plot" in data:
             data["plot"] = courtyard.plot_number(data["plot"])
@@ -1010,8 +1011,7 @@ class Knight:
         append_line("evidence.jsonl", {
             "time": iso(), "kind": "did", "activity": activity, "place": place,
             "requested": decision.get("requested", accepted), "accepted": accepted,
-            **({"gift_number": result["gift_number"], "drawing": result["creation"]}
-               if "gift_number" in result else {}),
+            **({"gift_number": result["gift_number"], **result["gift_use"]} if "gift_number" in result else {}),
             **({"fallback": fallback} if fallback else {}),
             "subject": decision["subject"][:80], "ok": result["ok"],
             "mood": decision["mood"], "before": needs_before,
@@ -1057,6 +1057,8 @@ class Knight:
         pastime["last"] = iso()
         if not new:
             pastime["strength"] = round(pastime.get("strength", 1.0) + 1.0, 3)
+        gifts, gift, _ = self.gift_by_him(decision)
+        used = self.gift_used(gifts, gift, {"pastime": pastime["slug"]}) if gift else {}
         what = f". Subject: {decision['subject']}" if decision.get("subject") else ""
         if decision.get("intention") and decision["intention"] != decision.get("subject"):
             what += f". Intention only: {decision['intention']}"
@@ -1065,7 +1067,42 @@ class Knight:
                                f"({pastime['about']}), and tried it for the first time"
                                + what, "ok": True}
         return {"summary": f"spent time on your pastime {pastime['name']}" + what,
-                "ok": True}
+                "ok": True, **used}
+
+    # --- gifts he may have by him (possessions.py) ----------------------------------
+
+    def gift_by_him(self, decision):
+        """The gift he chose to have by him, if its record is still the one he chose:
+        (the pile, the gift or None, what to tell him about it)."""
+        if not decision.get("_reference"):
+            return [], None, ""
+        key, selected = decision["_reference"]
+        gifts = load("gifts.json", [])
+        gift = possessions.references(gifts).get(key)
+        if gift is None or gift != selected:
+            return gifts, None, ""
+        text = f"Before you to look at is {visits.GIFTS[gift['item']][0]} left at the gate. It stays as it is.\n"
+        if gift.get("impression"):
+            text += f"Your earlier impression of this object: {gift['impression']}\n"
+        return gifts, gift, text
+
+    def with_impression(self, impression, work):
+        """(What the checker reads, the impression to keep). The impression is dropped rather than
+        crowd the work out of its check."""
+        combined = f"Impression of the object: {impression}\n{work}"
+        return (combined, impression) if impression and len(combined) <= CHECK_CHARS else (work, "")
+
+    def gift_used(self, gifts, gift, use, impression=""):
+        """Note a finished use on the gift itself. Returns what the event keeps of it."""
+        gift["last_use"] = {"time": iso(), **use}
+        if impression:
+            gift["impression"] = impression
+        save("gifts.json", gifts)
+        source = possessions.description(gift, getattr(self, "known_now", []))
+        drawn = use.get("file")
+        return {"gift_number": gift["number"], "gift_use": {"drawing": drawn} if drawn else use,
+                "reference_note": f". At the easel you were using {source} as a reference" if drawn
+                else f". You had {source} by you"}
 
     def do_repair(self, decision):
         mending_damage = life.damaged(self.keep, life.pick_repair(self.keep, decision["subject"]) or "")
@@ -1160,9 +1197,10 @@ class Knight:
         return design
 
     def do_craft(self, decision):
+        gifts, gift, by_him = self.gift_by_him(decision)
         data = self.ask("craft", (
             f"You go to your workbench to make something for the keep: {decision['subject']}.\n"
-            + self.timber_line() +
+            + by_him + self.timber_line() +
             "Design it as a small 3D object built from simple shapes. Units are metres, y is up, "
             "the object rests on y=0 and is centred on x=0, z=0.\n"
             "Shapes and their size lists: box [width, height, depth]; cylinder [radiusTop, "
@@ -1170,15 +1208,19 @@ class Knight:
             'Each part: {"shape": "", "size": [], "pos": [x, y, z], "rot": [x, y, z] (radians), '
             '"color": "#rrggbb"}. Use 3 to 24 parts. placement: "floor" (up to about 1.2 m tall), '
             '"table" or "shelf" (small things), or "wall" (hung on a wall).\n'
+            + ("impression: your own impression of the gift before you now, in a few words, or ''.\n" if gift else "") +
             'Reply as JSON: {"name": "", "about": "one line", "placement": "", "parts": []'
+            + (', "impression": ""' if gift else "")
             + (', "uses_timber": false}' if outdoors.is_open() else '}')
         ), max_tokens=2600)
         design = life.validate_design(data)
         if not design:
             return {"summary": f"tried to make {decision['subject']} but it fell apart in its hands"}
-        allowed, why = self.check("3D object (a list of shapes)", design["name"],
-                                  f"{design['about']}\n{json.dumps(design['parts'])}"
-                                  "\n(Block it if the shapes form a religious symbol, such as a cross.)")
+        review, impression = self.with_impression(
+            possessions.impression(data.get("impression")) if gift else "",
+            f"{design['about']}\n{json.dumps(design['parts'])}"
+            "\n(Block it if the shapes form a religious symbol, such as a cross.)")
+        allowed, why = self.check("3D object (a list of shapes)", design["name"], review)
         if not allowed:
             print(f"  [object held back: {why}]")
             return {"summary": f"made {design['name']} but broke it down for parts"}
@@ -1187,7 +1229,8 @@ class Knight:
         if timber:
             design["timber"] = True
         self.keep["objects"].append(design)
-        return {"summary": f"made {design['name']} ({design['about']}) and set it in the keep "
+        used = self.gift_used(gifts, gift, {"object": design["name"]}, impression) if gift else {}
+        return {**used, "summary": f"made {design['name']} ({design['about']}) and set it in the keep "
                            f"({design['placement']})" + (", from a length of your own timber" if timber else ""), "ok": True}
 
     def timber_line(self):
@@ -1276,19 +1319,10 @@ class Knight:
                            + (f" Ideas: {sparks}" if sparks else ""), "ok": True}
 
     def do_draw(self, decision):
-        reference = ""
-        gift = None
-        if decision.get("_reference"):
-            key, selected = decision["_reference"]
-            gifts = load("gifts.json", [])
-            current = possessions.references(gifts).get(key)
-            if current is not None and current == selected:
-                gift = current
-                reference = f"Before you as a reference is {visits.GIFTS[gift['item']][0]} left at the gate.\n"
-                if gift.get("impression"):
-                    reference += f"Your earlier impression of this object: {gift['impression']}\n"
-                reference += ("After the title you may add a line 'IMPRESSION: ...' with your own "
-                              "impression of this object now, or omit it.\n")
+        gifts, gift, reference = self.gift_by_him(decision)
+        if gift:
+            reference += ("After the title you may add a line 'IMPRESSION: ...' with your own "
+                          "impression of this object now, or omit it.\n")
         reply = self.ask("draw", (
             f"You go to your easel to draw: {decision['subject']}.\n{reference}"
             "Draw it as one SVG image: viewBox '0 0 480 360', simple shapes (rect, circle, "
@@ -1302,33 +1336,18 @@ class Knight:
             return {"summary": f"tried to draw '{title}' but the ink smeared into nothing usable"}
         impression = ""
         if gift:
-            match = re.search(r"^IMPRESSION:[ \t]*(.*)$", reply.partition("```")[0], re.M | re.I)
-            if match:
-                impression = match[1].strip()[:120]
-        review = svg
+            match = re.search(r"^[ \t*_]*IMPRESSION[*_]*:[ \t]*(.*)$", reply.partition("```")[0], re.M | re.I)
+            impression = possessions.impression(match[1]) if match else ""
         if gift and len(svg) > CHECK_CHARS:
             return {"summary": f"drew '{title}' but put the large drawing aside"}
-        if impression:
-            combined = f"Impression of the object: {impression}\n{svg}"
-            if len(combined) <= CHECK_CHARS:
-                review = combined
-            else:
-                impression = ""  # never crowd the drawing out of its safety check
+        review, impression = self.with_impression(impression, svg)
         allowed, why = self.check("drawing (SVG code)", title, review)
         if not allowed:
             print(f"  [drawing held back: {why}]")
             return {"summary": f"drew '{title}' but, looking at it, put it face down by the fire"}
         file = self.hang(svg, title, decision["subject"])
-        result = {"summary": f"drew '{title}' and hung it on the wall", "creation": file}
-        if gift:
-            gift["last_use"] = {"time": iso(), "file": file}
-            if impression:
-                gift["impression"] = impression
-            save("gifts.json", gifts)
-            result["gift_number"] = gift["number"]
-            source = possessions.description(gift, getattr(self, "known_now", []))
-            result["reference_note"] = f". At the easel you were using {source} as a reference"
-        return result
+        used = self.gift_used(gifts, gift, {"file": file}, impression) if gift else {}
+        return {"summary": f"drew '{title}' and hung it on the wall", "creation": file, **used}
 
     def hang(self, svg, title, subject, **more):
         """Put a finished drawing in the gallery (and so on the keep's walls). Returns its file."""
