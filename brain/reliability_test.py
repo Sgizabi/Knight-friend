@@ -176,7 +176,7 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertEqual(k.known.load(self.world)["people"], {})
         self.assertEqual(visit.memory["visits_today"]["gift"], 1)
         self.assertIn("smooth pebble", visit.visit_news)
-        self.assertEqual(set(k.load("gifts.json", [])[0]), {"item", "time"})
+        self.assertEqual(set(k.load("gifts.json", [])[0]), {"item", "time", "number"})
         target = {"id": "ashwolves-202601050000", "start": k.iso(Clock.at - dt.timedelta(minutes=20)),
                   "end": k.iso(Clock.at + dt.timedelta(minutes=10))}
         help_row = {"kind": "help", "item": f"{target['id']}:{self.B}:Mia", "time": k.iso()}
@@ -313,6 +313,142 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertNotIn("pebble", visit.visit_news)
         self.assertEqual(k.load("gifts.json", []), [gift])
 
+    def test_two_pebbles_from_same_named_visitors(self):
+        rows = [self.run_row(91, self.A), self.run_row(92, self.B)]
+        first = self.deliver(rows + rows)
+        gifts = k.load("gifts.json", [])
+        self.assertEqual([(g["number"], g["who"]) for g in gifts], [(1, self.A), (2, self.B)])
+        self.assertEqual(gifts[0]["time"], gifts[1]["time"])
+        self.assertFalse(first.known_now)
+        Clock.at += dt.timedelta(days=1)
+        visit = self.deliver([self.run_row(93, self.B, "sit", "hands:bye:Mia:-"),
+                              self.run_row(94, self.A, "sit", "hands:bye:Mia:-")])
+        labels = {who: label for label, who, _ in visit.known_now}
+        visit.brain = Script({"activity": "draw", "subject": "shadows", "reference": "pebble-2",
+                              "who": self.A, "impression": "invented"})
+        decision = visit.decide(visit.context(None, ""), 0)
+        prompt = visit.brain.prompts["decide"][-1]["content"]
+        for n, who in enumerate((self.A, self.B), 1):
+            self.assertIn(f"pebble-{n}: a smooth pebble from [{labels[who]}]", prompt)
+            self.assertNotIn(who, prompt)
+        with patch.object(visit, "ask", return_value="TITLE: Shade\nIMPRESSION: Too glossy.\n"
+                          '```svg\n<svg><circle r="3"/></svg>\n```'), patch.object(
+                              visit, "check", return_value=(True, "")) as check:
+            visit.act(decision)
+        self.assertIn("Too glossy.", str(check.call_args))
+        before, used = k.load("gifts.json", [])
+        self.assertEqual(before, gifts[0])
+        self.assertEqual(used["who"], self.B)
+        self.assertEqual(used["impression"], "Too glossy.")
+        drawing = k.load("gallery.json", [])[-1]
+        self.assertEqual(used["last_use"]["file"], drawing["file"])
+        self.assertNotIn(self.B, str(drawing))
+        self.assertEqual(k.read_lines("evidence.jsonl")[-1]["gift_number"], 2)
+        visit.reflect(decision, "")
+        self.assertIn(f"using a smooth pebble from [{labels[self.B]}] as a reference", visit.brain.reflections[0])
+        self.assertNotIn(self.B, visit.brain.reflections[0])
+        Clock.at += dt.timedelta(days=1)
+        again = self.deliver([self.run_row(95, self.A, "knock", "-")])
+        again.brain = Script({"activity": "draw", "reference": "pebble-1"})
+        again.act(again.decide("", 0))
+        one, two = k.load("gifts.json", [])
+        self.assertEqual(two, used)
+        self.assertEqual(one["who"], self.A)
+        self.assertNotEqual(one["last_use"]["file"], two["last_use"]["file"])
+        self.assertNotIn("Too glossy.", str(again.brain.prompts))
+
+    def test_only_explicit_successful_use_counts(self):
+        self.deliver([self.run_row(1, self.A), self.run_row(2, "", item="log")])
+        original = k.load("gifts.json", [])
+        self.assertEqual(len(original), 1)
+        for activity, ref in [("rest", "pebble-1"), ("draw", None), ("draw", "oak-1"),
+                              ("draw", "pebble-99"), ("draw", ["pebble-1"])]:
+            actor = k.Knight(Script({"activity": activity, "subject": "a smooth pebble",
+                                     "reference": ref, "gift_number": 1}), "short")
+            actor.act(actor.decide("", 0))
+            self.assertNotIn("gift_number", k.read_lines("evidence.jsonl")[-1])
+        for fail in ("draw", "check"):
+            actor = k.Knight(Script({"activity": "draw", "reference": "pebble-1"}, fail=fail), "short")
+            actor.act(actor.decide("", 0))
+            self.assertNotIn("gift_number", k.read_lines("evidence.jsonl")[-1])
+        self.assertEqual(k.load("gifts.json", []), original)
+
+    def test_reference_does_not_displace_checker_input(self):
+        actor = self.deliver([self.run_row(1, self.A)])
+        actor.brain = Script({"activity": "draw", "reference": "pebble-1"})
+        decision = actor.decide("", 0)
+        svg = "<svg><text>" + "x" * 8890 + "MARKER</text></svg>"
+        reply = "TITLE: Ink\nIMPRESSION: " + "a" * 120 + "\n```svg\n" + svg + "\n```"
+        with patch.object(actor, "ask", return_value=reply):
+            actor.act(decision)
+        self.assertIn("MARKER", actor.brain.prompts["check"][-1]["content"])
+        self.assertNotIn("impression", k.load("gifts.json", [])[0])
+        actor.brain = Script({"activity": "draw", "reference": "pebble-1"})
+        decision = actor.decide("", 0)
+        with patch.object(actor, "ask", return_value=reply.replace("MARKER", "z" * 200)):
+            actor.act(decision)
+        self.assertNotIn("check", actor.brain.prompts)
+        self.assertNotIn("gift_number", actor.events[-1])
+
+    def test_impression_can_change_without_changing_origin(self):
+        self.deliver([self.run_row(1, self.A)])
+        original, = k.load("gifts.json", [])
+        prior = None
+        for line, expected in [("Dull.", "Dull."), ("", "Dull."), ("Interesting.", "Interesting.")]:
+            actor = k.Knight(Script({"activity": "draw", "reference": "pebble-1"}), "short")
+            decision = actor.decide("", 0)
+            reply = f"TITLE: Stone\nIMPRESSION: {line}\n```svg\n<svg><circle r='5'/></svg>\n```"
+            with patch.object(actor, "ask", return_value=reply) as ask:
+                actor.act(decision)
+            if prior:
+                self.assertIn(prior, ask.call_args.args[1])
+            gift, = k.load("gifts.json", [])
+            self.assertEqual(gift.pop("impression"), expected)
+            gift.pop("last_use")
+            self.assertEqual(gift, original)
+            prior = expected
+
+    def test_unavailable_objects_and_forgotten_giver(self):
+        actor = self.deliver([self.run_row(i, self.A, item=item)
+                              for i, item in enumerate(("oak", "pebble", "candle", "feather"), 1)])
+        gifts = k.load("gifts.json", [])
+        actor.identity["wakeups"] = 0
+        actor.known_now = [("A", self.A, {"first": k.iso()})]  # first known after these gifts
+        actor.brain = Script({"activity": "draw", "reference": "feather-4"},
+                             {"activity": "draw", "reference": "oak-1"},
+                             {"activity": "draw", "reference": "oak-1"})
+        actor.act(actor.decide("", 0))
+        self.assertNotIn("from [A]", actor.brain.prompts["decide"][-1]["content"])
+        self.assertNotIn("gift_number", actor.events[-1])
+        actor.keeper_letter = True
+        actor.act(actor.decide("", 0))
+        self.assertNotIn("oak-1", actor.brain.prompts["decide"][-1]["content"])
+        self.assertNotIn("gift_number", actor.events[-1])
+        actor.keeper_letter = False
+        decision = actor.decide("", 0)
+        k.save("gifts.json", gifts + [dict(gifts[0], who=self.B)])
+        actor.act(decision)
+        self.assertNotIn("gift_number", actor.events[-1])
+        self.assertNotIn("oak-1", k.possessions.references(k.load("gifts.json", [])))
+
+    def test_interrupted_drawing_and_restart(self):
+        self.deliver([self.run_row(1, self.A)])
+        Clock.at += dt.timedelta(hours=2)
+        request = {"activity": "draw", "reference": "pebble-1"}
+        before = snapshot(self.root)
+        with patch.object(k.Knight, "reflect", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.wake(request)
+        self.assertEqual(snapshot(self.root), before)
+        self.wake(request)
+        gift, = k.load("gifts.json", [])
+        self.assertEqual(gift["who"], self.A)
+        self.assertTrue((self.root / "docs" / gift["last_use"]["file"]).is_file())
+        self.assertEqual([e["gift_number"] for e in k.read_lines("evidence.jsonl") if "gift_number" in e], [1])
+        state = json.loads((self.root / "docs/data/state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["gifts"], ["pebble"])
+        self.assertNotIn(self.A, str(state))
+
     def test_six_months_of_returns(self):
         for day in range(180):
             row = self.run_row(day + 1, self.A)
@@ -323,6 +459,7 @@ class ReturningVisitorTest(OfflineWorld):
         self.assertEqual(rec["visits"], 180)
         self.assertEqual(len(rec["days"]), k.known.DAYS_KEPT)
         self.assertEqual(len(k.load("gifts.json", [])), 40)
+        self.assertEqual([g["number"] for g in k.load("gifts.json", [])], list(range(141, 181)))
         self.assertIn("at least 30 different days", visit.visit_news)
         self.assertIn("at least 30 different days", k.visits.fireside.known_line(rec))
 

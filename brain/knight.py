@@ -43,6 +43,7 @@ import neighbours  # noqa: E402
 import people  # noqa: E402
 import outdoors  # noqa: E402
 import known  # noqa: E402
+import possessions  # noqa: E402
 from llm import (PUBLIC_POLICY, Brain, DailyLimit, FakeBrain, LLMError, chosen_models, parse_json, read_meta, read_verdict,  # noqa: E402
                  TPM_LIMIT, diary_excerpt, tests_today, write_meta)
 
@@ -61,6 +62,7 @@ LONG_GAP_HOURS = 20  # the long evening session happens at most once a night
 # Small enough that rewriting a whole page fits in one request on Groq's free plan.
 PAGE_TARGET = 6000
 PAGE_LIMIT = 7500
+CHECK_CHARS = 9000  # existing content limit for the public checker
 LETTERS_REMEMBERED = 3  # earlier letters (and its replies) it is reminded of when a new one comes
 REPLY_LENGTH = ("Let the length of a reply follow the letter: a quick note gets a line or two; a long or "
                 "personal letter (a story, something that matters to them) deserves more, up to a short "
@@ -680,7 +682,7 @@ class Knight:
         """A second model reads anything public before it is published."""
         policy = PUBLIC_POLICY
         messages = [{"role": "system", "content": policy},
-                    {"role": "user", "content": f"TASK: check\n\nA {kind} titled {title!r}:\n\n{content[:9000]}"}]
+                    {"role": "user", "content": f"TASK: check\n\nA {kind} titled {title!r}:\n\n{content[:CHECK_CHARS]}"}]
         try:
             reply = self.brain.chat(messages, max_tokens=600, model="check", effort="low",
                                     temperature=0.2, json_mode=True)
@@ -840,7 +842,7 @@ class Knight:
             extra = (f"\nThis is a long evening by the fire: round {round_no + 1} of {LONG_ROUNDS}. "
                      "You may keep working on one thing across rounds, or change course.")
         if self.events:
-            extra += "\nEarlier this evening: " + "; ".join(e["summary"] for e in self.events)
+            extra += "\nEarlier this evening: " + "; ".join(e["summary"] + e.get("reference_note", "") for e in self.events)
         if not round_no:
             page, self.bookmark_page = continuity.recall(self.diary, self.memory.get("bookmark_after", 0))
             for item in (continuity.reminders(self.memory, continuity.today(now())), page):
@@ -889,6 +891,12 @@ class Knight:
             extra += ("\n\nYou are utterly spent. Heavy work (repairing, building, crafting, raising, felling) is "
                       "beyond you until you've slept.")
         choices = activities + [p["slug"] for p in pastimes] + [INVENT]
+        offered = {}
+        if self.personal_room():
+            offered, references = possessions.options(load("gifts.json", []), self.identity.get("wakeups", 0),
+                                                       getattr(self, "known_now", []))
+            if offered:
+                extra += "\n" + references
         data = self.ask("decide", (
             f"{context}\n{extra}\n\nYou stir. What do you feel like doing now?\n"
             f"activity must be one of {choices}. mood must be one of {MOODS}.\n"
@@ -898,7 +906,8 @@ class Knight:
             "project: for 'build', the [slug] of an unfinished workshop project to "
             "continue, or 'new'.\n"
             'Reply as JSON: {"waking_thought": "", "mood": "", "activity": "", "subject": "", '
-            '"project": "", "intention": "", "new_pastime": {}}'
+            '"project": "", "intention": "", "new_pastime": {}'
+            + (', "reference": ""}' if offered else '}')
         ), max_tokens=1000)
         # Only known IDs go into the record. Attribution belongs to the engine.
         requested = choice(data.get("activity"), choices + ACTIVITIES, None)
@@ -911,6 +920,10 @@ class Knight:
             data["activity"] = "rest"
         data["mood"] = choice(data.get("mood"), MOODS, "content")
         data["subject"] = str(data.get("subject") or "")[:120]
+        key = data.pop("reference", None)
+        data.pop("_reference", None)
+        if data["activity"] == "draw" and isinstance(key, str) and key in offered:
+            data["_reference"] = (key, offered[key])
         if "plot" in data:
             data["plot"] = courtyard.plot_number(data["plot"])
         data["waking_thought"] = str(data.get("waking_thought") or "")[:160]
@@ -997,6 +1010,8 @@ class Knight:
         append_line("evidence.jsonl", {
             "time": iso(), "kind": "did", "activity": activity, "place": place,
             "requested": decision.get("requested", accepted), "accepted": accepted,
+            **({"gift_number": result["gift_number"], "drawing": result["creation"]}
+               if "gift_number" in result else {}),
             **({"fallback": fallback} if fallback else {}),
             "subject": decision["subject"][:80], "ok": result["ok"],
             "mood": decision["mood"], "before": needs_before,
@@ -1261,8 +1276,21 @@ class Knight:
                            + (f" Ideas: {sparks}" if sparks else ""), "ok": True}
 
     def do_draw(self, decision):
+        reference = ""
+        gift = None
+        if decision.get("_reference"):
+            key, selected = decision["_reference"]
+            gifts = load("gifts.json", [])
+            current = possessions.references(gifts).get(key)
+            if current is not None and current == selected:
+                gift = current
+                reference = f"Before you as a reference is {visits.GIFTS[gift['item']][0]} left at the gate.\n"
+                if gift.get("impression"):
+                    reference += f"Your earlier impression of this object: {gift['impression']}\n"
+                reference += ("After the title you may add a line 'IMPRESSION: ...' with your own "
+                              "impression of this object now, or omit it.\n")
         reply = self.ask("draw", (
-            f"You go to your easel to draw: {decision['subject']}.\n"
+            f"You go to your easel to draw: {decision['subject']}.\n{reference}"
             "Draw it as one SVG image: viewBox '0 0 480 360', simple shapes (rect, circle, "
             "ellipse, path, polygon, line, text, gradients). Under 5000 characters. No images, "
             "links or scripts. Your own style; it can be clumsy, odd or lovely.\n"
@@ -1272,12 +1300,35 @@ class Knight:
         svg = craft.sanitize_svg(reply)
         if not svg:
             return {"summary": f"tried to draw '{title}' but the ink smeared into nothing usable"}
-        allowed, why = self.check("drawing (SVG code)", title, svg)
+        impression = ""
+        if gift:
+            match = re.search(r"^IMPRESSION:[ \t]*(.*)$", reply.partition("```")[0], re.M | re.I)
+            if match:
+                impression = match[1].strip()[:120]
+        review = svg
+        if gift and len(svg) > CHECK_CHARS:
+            return {"summary": f"drew '{title}' but put the large drawing aside"}
+        if impression:
+            combined = f"Impression of the object: {impression}\n{svg}"
+            if len(combined) <= CHECK_CHARS:
+                review = combined
+            else:
+                impression = ""  # never crowd the drawing out of its safety check
+        allowed, why = self.check("drawing (SVG code)", title, review)
         if not allowed:
             print(f"  [drawing held back: {why}]")
             return {"summary": f"drew '{title}' but, looking at it, put it face down by the fire"}
         file = self.hang(svg, title, decision["subject"])
-        return {"summary": f"drew '{title}' and hung it on the wall", "creation": file}
+        result = {"summary": f"drew '{title}' and hung it on the wall", "creation": file}
+        if gift:
+            gift["last_use"] = {"time": iso(), "file": file}
+            if impression:
+                gift["impression"] = impression
+            save("gifts.json", gifts)
+            result["gift_number"] = gift["number"]
+            source = possessions.description(gift, getattr(self, "known_now", []))
+            result["reference_note"] = f". At the easel you were using {source} as a reference"
+        return result
 
     def hang(self, svg, title, subject, **more):
         """Put a finished drawing in the gallery (and so on the keep's walls). Returns its file."""
@@ -1374,7 +1425,7 @@ class Knight:
                 "creation": f"workshop/{project['slug']}.html"}
 
     def reflect(self, decision, letter):
-        happened = "\n".join(f"- {e['summary']}" for e in self.events)
+        happened = "\n".join(f"- {e['summary']}{e.get('reference_note', '')}" for e in self.events)
         # its letters were answered just before, each on its own (answer_letters); here it only
         # knows what it wrote back, so its diary can mention them if it likes
         visitors = getattr(self, "visitors", None) or []
@@ -2364,9 +2415,8 @@ class Knight:
                 + min(8, 2 * len(played)) + min(8, 3 * len(sat)))
         life.change(self.needs, {"warmth": min(18, 6 * logs), "inspiration": min(12, 4 * books),
                                  "spirit": min(12, lift)}, self.keep)
-        kept = [{"item": e["item"], "time": e["time"]} for e in by_kind["gift"] if e["item"] != "log"]
-        if kept:
-            save("gifts.json", (load("gifts.json", []) + kept)[-40:])
+        if books or others:
+            save("gifts.json", possessions.receive(load("gifts.json", []), by_kind["gift"], self.memory))
         if events:
             print("  visits: " + ", ".join(f"{len(v)} {k}" for k, v in by_kind.items() if v))
 
