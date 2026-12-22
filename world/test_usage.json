@@ -1,13 +1,21 @@
 {
   "date": "2026-12-22",
-  "tokens": 972,
+  "tokens": 2392,
   "by_model": {
-    "openai/gpt-oss-120b": 972
+    "openai/gpt-oss-120b": 2392
   },
   "runs": [
     {
       "note": "Session 6B synthetic gift reference",
       "tokens": 972
+    },
+    {
+      "note": "Synthetic gift placement check",
+      "tokens": 697
+    },
+    {
+      "note": "Synthetic gift placement check",
+      "tokens": 723
     }
   ]
 }
