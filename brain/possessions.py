@@ -48,8 +48,10 @@ def description(gift, recognised):
 
 
 def impression(text):
-    """His own few words on an object, or "" when he left them out in so many words."""
-    said = re.sub(r"\s+", " ", str(text or "")).strip().strip("*_\"' ")[:120].strip()
+    """His own few words on an object, or "" when he left them out in so many words (or it isn't words at all)."""
+    if not isinstance(text, str):
+        return ""
+    said = re.sub(r"\s+", " ", text).strip().strip("*_\"' ")[:120].strip()
     plain = re.sub(r"[^\w ]", "", said).strip().lower()
     return "" if plain in ("", "none", "omit", "omitted", "na", "no impression", "nothing") else said
 

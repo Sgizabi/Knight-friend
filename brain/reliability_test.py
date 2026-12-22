@@ -409,6 +409,16 @@ class ReturningVisitorTest(OfflineWorld):
             self.assertNotIn("gift_number", actor.events[-1])
         self.assertEqual(k.load("gifts.json", []), original)
 
+    def test_a_pastime_never_done_before_still_tells_of_the_gift(self):
+        self.deliver([self.run_row(1, self.A)])
+        actor = k.Knight(Script({"activity": "sorting", "reference": "pebble-1"}), "short")
+        actor.memory["pastimes"] = [{"slug": "sorting", "name": "Sorting", "about": "sorting", "place": "fire",
+                                     "action": "sit", "kind": "thoughtful", "times": 0, "strength": 1.0}]
+        actor.act(actor.decide("", 0))
+        self.assertEqual(k.load("gifts.json", [])[0]["last_use"]["pastime"], "sorting")
+        self.assertEqual(k.read_lines("evidence.jsonl")[-1]["gift_number"], 1)
+        self.assertIn("You had a smooth pebble", actor.events[-1]["reference_note"])
+
     def test_gift_records_are_only_the_engines(self):
         known, p = k.known, k.possessions
         actor = self.deliver([self.run_row(1, self.A)])
@@ -426,7 +436,7 @@ class ReturningVisitorTest(OfflineWorld):
 
     def test_impressions_left_out_in_words(self):
         said = k.possessions.impression
-        for text in (None, "", " ", "...", "none", "None.", "(omitted)", "**", "N/A", "''"):
+        for text in (None, True, 7, {"a": "b"}, ["x"], "", " ", "...", "none", "None.", "(omitted)", "**", "N/A", "''"):
             self.assertEqual(said(text), "", text)
         self.assertEqual(said("** Dull,  but mine. "), "Dull, but mine.")
         self.assertEqual(said("滑らか"), "滑らか")

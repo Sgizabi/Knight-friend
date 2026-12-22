@@ -1065,7 +1065,7 @@ class Knight:
         if new:
             return {"summary": f"came up with a new pastime of your own, {pastime['name']} "
                                f"({pastime['about']}), and tried it for the first time"
-                               + what, "ok": True}
+                               + what, "ok": True, **used}
         return {"summary": f"spent time on your pastime {pastime['name']}" + what,
                 "ok": True, **used}
 
