@@ -42,5 +42,10 @@
         "Warmth feels like a coworker on break."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-22T00:00:42+00:00",
+  "live_thought": {
+    "text": "The forge's heat hums, blade waiting for a strike.",
+    "time": "2026-12-22T00:00:42+00:00"
+  }
 }
