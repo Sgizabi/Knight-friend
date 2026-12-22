@@ -1326,10 +1326,51 @@
         "asks_in": false
       },
       "nature": "neutral"
+    },
+    {
+      "id": "jester-202612240327",
+      "kind": "jester",
+      "day": "2026-12-23",
+      "start": "2026-12-24T03:27:00+00:00",
+      "end": "2026-12-24T04:27:00+00:00",
+      "variant": {
+        "size": 1.02,
+        "hue": -0.04,
+        "mark": "scarred",
+        "age": "",
+        "kind": "cheeky"
+      },
+      "drive": "passing between shows, and stopping because someone was watching",
+      "temper": "wary",
+      "nature": "nuisance"
+    },
+    {
+      "id": "traveller-202612232227",
+      "kind": "traveller",
+      "day": "2026-12-23",
+      "start": "2026-12-23T22:27:00+00:00",
+      "end": "2026-12-23T23:04:00+00:00",
+      "variant": {
+        "size": 1.0,
+        "hue": -0.016,
+        "mark": "",
+        "age": "",
+        "kind": "woodcutter"
+      },
+      "drive": "on the way to cut wood at the forest edge",
+      "temper": "calm",
+      "nature": "gentle",
+      "person": {
+        "id": "traveller-2026-12-23-153",
+        "kind": "traveller",
+        "form": "woodcutter",
+        "name": "Hob",
+        "who": "a woodcutter",
+        "they": "he"
+      }
     }
   ],
   "planned": [
-    "2026-12-13",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
@@ -1338,7 +1379,8 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -1350,11 +1392,11 @@
     "pedlar": "2026-12-28T15:06:00+00:00",
     "larva": "2026-12-30T05:33:00+00:00",
     "knight": "2026-12-25T13:48:00+00:00",
-    "traveller": "2026-12-20T13:27:00+00:00",
+    "traveller": "2026-12-27T22:27:00+00:00",
     "crawl": "2027-01-03T15:29:00+00:00",
     "brood": "2026-12-14T04:36:00+00:00",
     "glassbeak": "2027-01-02T17:14:00+00:00",
-    "jester": "2026-12-22T18:12:00+00:00",
+    "jester": "2026-12-31T03:27:00+00:00",
     "bellcrab": "2026-12-24T19:06:00+00:00",
     "axolotl": "2026-12-24T19:24:15+00:00",
     "cartographer": "2026-12-26T23:18:00+00:00",
@@ -1448,6 +1490,14 @@
       "they": "he",
       "visits": 1,
       "last": "2026-12-21T15:06:00+00:00"
+    },
+    "traveller-2026-12-23-153": {
+      "id": "traveller-2026-12-23-153",
+      "kind": "traveller",
+      "form": "woodcutter",
+      "name": "Hob",
+      "who": "a woodcutter",
+      "they": "he"
     }
   },
   "neighbours": {

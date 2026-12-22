@@ -35,82 +35,41 @@
     "nights_slept_through": 127
   },
   "plan": {
-    "start": "2026-12-22T02:40:59+00:00",
+    "start": "2026-12-22T05:00:38+00:00",
     "mood": "content",
+    "applied_until": "2026-12-22T05:00:38+00:00",
     "steps": [
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Stiff bellows need a little oil.",
-          "Hope the metal doesn't bite back."
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "stand",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Shelf still leans a bit.",
-          "Maybe I can shim it later."
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 30,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Fire's chatter is oddly soothing.",
-          "Warmth keeps the chill at bay."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 40,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Rest will bring the rest back.",
-          "Dream of fewer loose stones."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-22T04:30:38+00:00",
-    "live_thought": {
-      "text": "The fire's glow steadies me, stone cold at my feet.",
-      "time": "2026-12-22T04:30:38+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-22T04:30:39+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-22T05:00:38+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 45.5,
+    "warmth": 89.7,
+    "inspiration": 2.9,
+    "spirit": 84.7
+  },
+  "needs_prev": {
     "rest": 44.3,
     "warmth": 89.4,
     "inspiration": 2.9,
     "spirit": 85.6
   },
-  "needs_prev": {
-    "rest": 35.3,
-    "warmth": 90.6,
-    "inspiration": 1.1,
-    "spirit": 86.6
-  },
-  "needs_at": "2026-12-22T04:30:39+00:00",
+  "needs_at": "2026-12-22T05:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2752,7 +2711,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-22T04:30:38+00:00",
+    "updated": "2026-12-22T05:00:38+00:00",
     "seen_until": "2026-12-22T02:25:42+00:00"
   },
   "gifts": [
@@ -2910,14 +2869,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-22T04:00:00+00:00",
-      "end": "2026-12-22T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-22T05:00:00+00:00",
       "end": "2026-12-22T06:00:00+00:00",
       "kinds": [
@@ -2974,6 +2925,18 @@
         "deer",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-22T12:00:00+00:00",
+      "end": "2026-12-22T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -3026,5 +2989,5 @@
       }
     }
   },
-  "exported": "2026-12-22T04:30:39+00:00"
+  "exported": "2026-12-22T05:00:38+00:00"
 }

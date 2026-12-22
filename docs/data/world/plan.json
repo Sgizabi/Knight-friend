@@ -1,55 +1,14 @@
 {
-  "start": "2026-12-22T02:40:59+00:00",
+  "start": "2026-12-22T05:00:38+00:00",
   "mood": "content",
+  "applied_until": "2026-12-22T05:00:38+00:00",
   "steps": [
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Stiff bellows need a little oil.",
-        "Hope the metal doesn't bite back."
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "stand",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Shelf still leans a bit.",
-        "Maybe I can shim it later."
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Fire's chatter is oddly soothing.",
-        "Warmth keeps the chill at bay."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 40,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Rest will bring the rest back.",
-        "Dream of fewer loose stones."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-22T04:30:38+00:00",
-  "live_thought": {
-    "text": "The fire's glow steadies me, stone cold at my feet.",
-    "time": "2026-12-22T04:30:38+00:00"
-  }
+  ]
 }
