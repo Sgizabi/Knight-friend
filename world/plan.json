@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-22T01:31:43+00:00",
+  "start": "2026-12-22T02:40:59+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "forge",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to stack more twigs for steadier heat"
+        "Stiff bellows need a little oil.",
+        "Hope the metal doesn't bite back."
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
+      "place": "bookshelf",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "These interlocks could use a tighter fit"
+        "Shelf still leans a bit.",
+        "Maybe I can shim it later."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 20,
-      "emote": "cloud",
+      "minutes": 30,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Warmth's decent, but the wind will bite soon"
+        "Fire's chatter is oddly soothing.",
+        "Warmth keeps the chill at bay."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
+      "action": "sleep",
+      "minutes": 40,
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "A short nap before the night deepens"
+        "Rest will bring the rest back.",
+        "Dream of fewer loose stones."
       ]
     }
-  ],
-  "applied_until": "2026-12-22T02:00:46+00:00",
-  "live_thought": {
-    "text": "Stone under my hand, cold as the night.",
-    "time": "2026-12-22T02:00:46+00:00"
-  }
+  ]
 }

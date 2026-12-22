@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-14T21:01:42+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I ran my thumb over each stone again. No movement. A crow hopped onto the hearth rim, stared, then flew. The wind rattled the repaired roof a bit louder. I noted the mortar lines, nothing else.",
-    "creations": []
-  },
-  {
     "time": "2026-12-14T23:02:03+00:00",
     "activity": "craft",
     "mood": "content",
@@ -508,6 +499,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I placed the new stone puzzle on the table and gave it a quick twist. The pieces settled with a soft click. The cat glanced away, unimpressed. A hawk circled above the courtyard, then vanished. The glass shards in my coat jingled louder as I moved.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-22T02:40:59+00:00",
+    "activity": "evening",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I finished the shelf puzzle and set it beside the desk. The pieces fit tighter than the table version, which surprised me. The cat sniffed it, then walked away as if it had better things to do. I checked the forge tools; the bellows are still a bit stiff, so I gave the main rod a quick turn. The wind outside rattles the east wall a little, but the roof holds. I stared at the low clouds and wondered if the rain will soak the wood in the woodshed. The fire crackled steady, a reliable coworker tonight.",
     "creations": []
   }
 ]
