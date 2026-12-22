@@ -22,4 +22,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python brain/visitor_safety_test.py     # visitors' words, tried with hostile input
       - run: python brain/apptest.py

@@ -573,6 +573,48 @@ def choice_prompt(state, game, name, today, first, record=""):
             '{"play": true or false, "line": "what you say to them over the wall, one short sentence"}')
 
 
+# The board in words comes from the player's own browser (docs/games.js, describe()), so it could say anything.
+# Only that game's own fixed wording gets to him: these patterns must match the whole of it, or it is dropped.
+# Change describe() and these together (reliability_test checks real boards from docs/games.js against them).
+_CH = r"(?:pawn|knight|bishop|rook|queen|king)"
+_CHS, _TFS = r"[a-h][1-8]", r"[a-k](?:1[01]|[1-9])"
+_CH_LIST = rf"(?:nothing|(?:a|\d) {_CH}s?(?:, (?:a|\d) {_CH}s?){{0,4}})"
+_MM_HOW = r"(?:\d on the board and \d still to place|down to 3, flying|\d on the board)"
+_DR_HOW = r"\d{1,2}(?: \(\d{1,2} kings?\))?"
+BOARD_WORDS = {
+    "tictactoe": r"(?: [XO.] \| [XO.] \| [XO.]\n){3}\(You draw [XO], the visitor draws [XO]\. The top row is the one nearest you\.\)",
+    "morris": rf"Your stones \((?:dark|pale) stones\): {_MM_HOW}\. The visitor's \((?:dark|pale) stones\): {_MM_HOW}\."
+              r"(?: You have a mill ready to close\.)?(?: The visitor has a mill ready to close\.)?",
+    "draughts": rf"Your pieces \((?:dark|pale)\): {_DR_HOW}\. The visitor's \((?:dark|pale)\): {_DR_HOW}\."
+                r"(?: (?:You|The visitor) must jump next\.)?",
+    "foxgeese": r"You play the (?:geese|fox); the visitor plays the (?:geese|fox)\. \d{1,2} geese left "
+                r"\(the fox wins if it brings them down to \d\)\. The fox has \d{1,2} moves?(?:, and could jump a goose)?\.",
+    "chess": rf"You play (?:white|black)\. Besides the kings, you have {_CH_LIST}; the visitor has {_CH_LIST}\. "
+             r"(?:You are \d{1,3} points? (?:ahead|behind) in material \(pawn 1, knight or bishop 3, rook 5, queen 9\)\.|Material is even\.)"
+             rf"(?: Last move: (?:your|their) (?:king castled on the (?:king|queen)'s side|{_CH} from {_CHS} to {_CHS})"
+             rf"(?:, taking (?:your|their) {_CH})?(?:, and it became a {_CH})?\."
+             rf"(?: That {_CH} now attacks (?:your|their) {_CH} on {_CHS}(?: and (?:your|their) {_CH} on {_CHS}){{0,15}}\.)?)?"
+             r"(?: (?:Your|Their) king is in check\.)?",
+    "hnefatafl": r"You play the (?:attackers|defenders and their king); the visitor plays the (?:attackers|defenders and their king)\. "
+                 r"Attackers left: \d{1,2} of 24\. Defenders left: \d{1,2} of 12, besides the king\. "
+                 rf"The king is on {_TFS}(?: \(the throne\))?, \d{{1,2}} squares from the nearest corner"
+                 r"(?:, on the board's edge, where he can't be captured\.|, shut in on \d of his four sides \(all four captures him\)\.)"
+                 r"(?: The king has a clear road to (?:two corners|a corner)\.)?"
+                 rf"(?: Last move: (?:your|their) (?:attacker|defender|king) from {_TFS} to {_TFS}"
+                 r"(?:, taking (?:one|\d) of (?:theirs|yours))?\.)?",
+}
+_WHY = (r"(?: The game is over: (?:checkmate|stalemate|fifty moves without a capture or a pawn move|the same position three times"
+        r"|too few pieces left to mate|a very long game|the king escaped to a corner|the king was captured"
+        r"|the (?:defenders|attackers) had no move left)\.)?")
+BOARD_WORDS = {g: re.compile(p + _WHY) for g, p in BOARD_WORDS.items()}
+
+
+def board_words(game, text):
+    """The board as the player's screen described it, if it is only that game's own wording; else ''."""
+    text = str(text or "")
+    return text if game in BOARD_WORDS and len(text) <= 900 and BOARD_WORDS[game].fullmatch(text) else ""
+
+
 def line_prompt(table, moment, board, mover, state):
     g = GAMES[table["game"]]
     who = table["name"] or "the visitor"
@@ -636,7 +678,8 @@ DICE_GAMES = {"tali": (tali_state, _tali_throw, tali_moment, tali_board),
 class Table:
     """The one game stone. Every method is safe to call from any viewer's thread."""
 
-    def __init__(self, speak=None, record=None, clock=time.time):
+    def __init__(self, speak=None, record=None, clock=time.time, check=None):
+        self.check = check         # check(text) -> True if his line may be shown; no clear yes, no line
         self.lock = threading.Lock()
         self.t = None              # the game on the stone (None: free)
         self.speak = speak         # speak(system, prompt, max_tokens, json_mode) -> text or None (no allowance left)
@@ -668,7 +711,7 @@ class Table:
         """A visitor asks him to play. Returns (ok, message for the visitor)."""
         if game not in GAMES:
             return False, "That game isn't at the stone."
-        name = name if name and NAME.match(name) else ""
+        name = name if name and NAME.fullmatch(name) else ""
         no = world_says_no(state)
         with self.lock:
             self._expire()
@@ -704,6 +747,7 @@ class Table:
                 line = clean_line(str(data.get("line") or ""))
             except (AttributeError, ValueError):
                 play = None
+        line = line if line and play is not None and self._may_say(line) else ""
         with self.lock:
             t = self.t
             if not t or t["id"] != table_id or t["status"] != "asking":
@@ -741,6 +785,9 @@ class Table:
                 moment, board = dice[2](before, move, after), dice[3](after, his)
                 end = (None if not after["over"] else "draw" if after["winner"] is None
                        else "rooken" if after["winner"] == his else "visitor")
+            else:      # (from the player's screen: only what this game can mean, in its own words)
+                moment = moment if isinstance(moment, str) and moment_text(t["game"], moment) else ""
+                board = board_words(t["game"], board)
             now = self.clock()
             t["moves"].append(move)
             t["seen"] = now
@@ -792,6 +839,7 @@ class Table:
         try:
             reply = self.speak(system, prompt, LINE_TOKENS, False) if self.speak else None
             text = clean_line(reply or "")
+            text = text if text and self._may_say(text) else ""
         finally:
             with self.lock:
                 t = self.t
@@ -802,6 +850,13 @@ class Table:
                     if text and (not late or moment in ("win", "draw")):
                         t["lines"].append({"text": text, "n": n, "at": self.clock(), "id": uuid.uuid4().hex[:6]})
                         t["spoke_at"] = self.clock()
+
+    def _may_say(self, text):
+        """Everyone on the page sees his lines, so each is checked first, like anything else of his that's public."""
+        try:
+            return bool(self.check) and self.check(text) is True
+        except Exception:
+            return False
 
     def leave(self, sid):
         with self.lock:
@@ -880,7 +935,7 @@ class Table:
 
 def visit_item(snapshot):
     """The Visit run's item for a finished game: game:result:name:moves (result from his side)."""
-    name = snapshot["name"] if NAME.match(snapshot.get("name") or "") else "-"
+    name = snapshot["name"] if NAME.fullmatch(snapshot.get("name") or "") else "-"
     return f"{snapshot['game']}:{snapshot['result']}:{name}:{len(snapshot['moves'])}"
 
 

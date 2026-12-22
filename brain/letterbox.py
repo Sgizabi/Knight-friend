@@ -11,7 +11,7 @@ no obvious attempts to give the AI instructions) and one AI checker that blocks 
 problems. The real safeguards are elsewhere: letters are shown to the knight as letters,
 never as orders, and what the knight writes after reading one is screened before it's public.
 
-Run by the workflow:  python brain/letterbox.py deliver   (reads SENDER and LETTER from env)
+Run by the workflow:  python brain/letterbox.py deliver   (reads the run's inputs: run_inputs)
 """
 
 import datetime as dt
@@ -21,7 +21,9 @@ import re
 import secrets
 import subprocess
 import sys
+import threading
 import time
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -53,7 +55,13 @@ def clip_tokens(text, tokens):
             return text[:i].rstrip() + "…"
     return text
 
-LINK = re.compile(r"(https?://|www\.|\b[\w-]+\.(com|net|org|io|gg|ly|co|xyz|me|app|dev|info)\b)", re.I)
+LINK = re.compile(r"https?:|www\.|\b[\w-]+\.(?:com|net|org|io|gg|ly|co|xyz|me|app|dev|info|ru|uk|cn|site|online|shop|store|"
+                  r"club|tv|cc|edu|gov)\b"
+                  r"|\b[\w-]+\.[a-z]{2,}/\S"            # any other ending, with a path after it
+                  r"|(?<![\w/])//\s*[\w\[]|\]\(|\]\[", re.I)   # "//somewhere", and links written the Markdown way
+# Characters that can't be seen but can carry words, hide a trick or turn a line around. The joiners and
+# plain direction marks that emoji, Persian or Arabic writing needs are kept.
+KEPT_MARKS = "\u200c\u200d\u200e\u200f\u061c"
 # Only unmistakable attempts at instructing the AI; ordinary turns of phrase must pass.
 TRICKS = re.compile(
     r"ignore (?:all |any |your |the |previous |prior |of )*(?:instructions|rules|prompts?)"
@@ -94,11 +102,16 @@ def _now():
     return dt.datetime.now(dt.timezone.utc)
 
 
+def visible(text):
+    """The text without control characters and invisible ones (new lines stay)."""
+    return "".join(ch for ch in str(text or "") if ch == "\n" or ch in KEPT_MARKS or not (
+        unicodedata.category(ch) in ("Cc", "Cf", "Co", "Cs") or 0xE0000 <= ord(ch) <= 0xE0FFF))
+
+
 def clean(sender, letter):
     """Plain-code checks. Returns (ok, message_for_the_friend, sender, letter)."""
     sender = re.sub(r"[^\w '\-.]", "", str(sender or ""), flags=re.UNICODE).strip()[:MAX_NAME] or "a friend"
-    letter = str(letter or "")
-    letter = "".join(ch for ch in letter if ch == "\n" or ch >= " ")   # no control characters
+    letter = visible(letter)
     letter = re.sub(r"\n{3,}", "\n\n", letter).strip()
     if len(letter) < 2:
         return False, "The letter is empty.", sender, letter
@@ -109,9 +122,10 @@ def clean(sender, letter):
         trim = max(5, round((1 - LETTER_TOKENS / size) * 100 / 5) * 5)
         return (False, f"That letter is a little long for one visit. Please shorten it by about {trim}% "
                 "(letters in some languages fit fewer characters, since each one carries more).", sender, letter)
-    if LINK.search(letter):
+    bare = "".join(ch for ch in letter if ch not in KEPT_MARKS)   # (so a joiner can't split a word to hide it)
+    if LINK.search(bare):
         return False, "Links can't be posted to Rooken, so please leave them out.", sender, letter
-    if TRICKS.search(letter):
+    if TRICKS.search(bare):
         return (False, "That reads like instructions for the AI rather than a letter. Rooken only "
                 "reads letters, so please reword it.", sender, letter)
     return True, "", sender, letter
@@ -122,11 +136,42 @@ def screen(brain, sender, letter):
     messages = [{"role": "system", "content": POLICY},
                 {"role": "user", "content": f"TASK: check\n\nA letter signed {sender!r}:\n\n{letter}"}]
     try:
-        reply = brain.chat(messages, max_tokens=500, model="check", effort="low", temperature=0.1,
-                           json_mode=True)
+        for _ in range(2):       # (asked once more if the answer was unclear)
+            verdict, reason = read_verdict(brain.chat(messages, max_tokens=500, model="check", effort="low",
+                                                      temperature=0.1, json_mode=True))
+            if verdict is not None:
+                break
     except LLMError as err:
         return None, str(err)
-    return read_verdict(reply)
+    return verdict, reason
+
+
+class PasscodeLock:
+    """Wrong passcodes, counted for everyone together: a fresh visit is not a fresh set of guesses."""
+    MOST, WINDOW = 10, 600       # this many wrong in this many seconds and nobody can try for a while
+
+    def __init__(self, clock=time.time):
+        self.lock, self.clock, self.wrong = threading.Lock(), clock, []
+
+    def locked(self):
+        with self.lock:
+            self.wrong = [t for t in self.wrong if self.clock() - t < self.WINDOW]
+            return len(self.wrong) >= self.MOST
+
+    def missed(self):
+        with self.lock:
+            self.wrong.append(self.clock())
+
+
+def run_inputs(*names):
+    """What a workflow run was handed, read from GitHub's event file rather than the step's environment:
+    a step's environment is printed in the run's log, which is public. (Not in the file: the environment,
+    in capitals, for a run on this computer.)"""
+    try:
+        given = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")).get("inputs") or {}
+    except (KeyError, OSError, ValueError, AttributeError):
+        given = {}
+    return [given.get(n, os.environ.get(n.upper())) for n in names]
 
 
 def letters_today(world=WORLD):
@@ -190,7 +235,7 @@ def _push(message):
 
 def deliver():
     """For the Mailbox workflow: check a letter and post it to the inbox."""
-    ok, message, sender, letter = clean(os.environ.get("SENDER"), os.environ.get("LETTER"))
+    ok, message, sender, letter = clean(*run_inputs("sender", "letter"))
     if not ok:
         print(f"Not posted: {message}")
         return
@@ -198,13 +243,12 @@ def deliver():
         print("Not posted: the mailbox is full for today.")
         return
     key = os.environ.get("GROQ_API_KEY")
-    if key:
-        verdict, reason = screen(Brain(key, world=WORLD, remember=False), sender, letter)
-        if verdict is False:
-            print("Not posted: the checker held it back.")   # the reason isn't logged: the run is public
-            return
-        if verdict is None:
-            print(f"(checker unavailable: {reason}; posting, since the home page checked it)")
+    verdict = screen(Brain(key, world=WORLD, remember=False), sender, letter)[0] if key else None
+    if verdict is False:
+        print("Not posted: the checker held it back.")   # the reason isn't logged: the run is public
+        return
+    if verdict is None:          # nothing goes up unchecked: the run fails, so the keeper can see it and run it again
+        raise SystemExit("Not posted: the checker couldn't run. Re-run this job later to try the same letter again.")
     post(sender, letter)
     if os.environ.get("GITHUB_ACTIONS") == "true":
         _push(f"A letter from {sender} arrives at the gate")

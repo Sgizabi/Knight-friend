@@ -476,7 +476,7 @@ def test_room(planned, note="test", world=None, read=None, now=None):
     """Call before a test makes any real Groq call. planned: the most this test will spend, as a number
     (all on his own model) or {"main": n, "check": n, "beings": n, or a model's name: n}. For each model:
     today's use (his + recorded tests) + the room kept for his talk with visitors (games.GAMES_BUDGET)
-    + planned must fit the day's allowance; if not, it says so and raises TestBudget: the test waits for
+    and for checking their words (visitors.DOOR_BUDGET) + planned must fit the day's allowance; if not, it says so and raises TestBudget: the test waits for
     another day (or a smaller plan). If it fits, real calls are allowed up to the plan, in this process and
     in any it starts (the plan goes in the environment). read: a stand-in for _read_today (selftest).
     His evening too (keeper, 2026-12-11): a test on his model must also leave him what he usually uses
@@ -492,9 +492,11 @@ def test_room(planned, note="test", world=None, read=None, now=None):
         raise TestBudget("Plan a size for the test (tokens), e.g. test_room(20000, 'what it is').")
     try:
         import games
-        reserve = {models["main"]: games.GAMES_BUDGET["main"], models["check"]: games.GAMES_BUDGET["check"]}
+        import visitors
+        reserve = {models["main"]: games.GAMES_BUDGET["main"],
+                   models["check"]: games.GAMES_BUDGET["check"] + sum(visitors.DOOR_BUDGET.values())}
     except Exception:          # (games can't load: keep the same room it would)
-        reserve = {models["main"]: 40000, models["check"]: 45000}
+        reserve = {models["main"]: 40000, models["check"]: 95000}
     limits = read_meta(world).get("daily_limits") or {}
     his, tests = (read or _read_today)(world)
     lines, short = [], []

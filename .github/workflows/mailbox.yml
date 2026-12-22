@@ -29,11 +29,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check and post the letter
-        # The letter reaches the script as data (environment variables), never as part of a
-        # command, so nothing written in a letter can run as a command.
+        # The script reads the letter from GitHub's event file. It is never part of a command, so
+        # nothing in it can run as one, and never in "env", which the public log would print.
         env:
-          SENDER: ${{ inputs.sender }}
-          LETTER: ${{ inputs.letter }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           KNIGHT_MODEL: ${{ vars.KNIGHT_MODEL }}              # optional repo variables; empty = built-in list
           KNIGHT_CHECK_MODEL: ${{ vars.KNIGHT_CHECK_MODEL }}

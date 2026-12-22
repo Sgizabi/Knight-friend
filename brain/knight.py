@@ -1542,18 +1542,25 @@ class Knight:
         diary_held = False
         if visitors or getattr(self, "ask_texts", []):   # it read visitors' own words: check what it wrote
             replies_text = ""   # its replies were checked as they were written (answer_letters)
-            thoughts_text = "\n".join(str(t) for s in (data.get("plan") or []) if isinstance(s, dict)
-                                      for t in (s.get("thoughts") or []))
+            steps = [s for s in (data.get("plan") or [])[:6] if isinstance(s, dict)]    # (as much as clean_plan keeps)
+            thoughts_text = "\n".join(str(t).strip()[:140] for s in steps for t in (s.get("thoughts") or [])[:4])
+            # and what outlasts the diary: how he sees himself goes into every later wake
+            lasting = (f"How he describes himself: {str(data.get('self_description') or '').strip()[:400]}"
+                       f"\nOn his mind: {', '.join(str(t).strip()[:40] for t in (data.get('interests') or [])[:5])}"
+                       f"\nHis next step on a project: {str(data.get('project_note') or '')[:300]}"
+                       f"\nNotes in his plan: {' / '.join(str(s.get('note') or '')[:100] for s in steps)}")
             answers_text = "\n".join(f"Asked: {a['question']} Answered: {a['answer']}" for a in answers)
             allowed, why = self.check("diary entry and passing thoughts",
                                       self.identity.get("name", ""),
-                                      f"Diary: {text}\n\nThoughts:\n{thoughts_text}\n\n{replies_text}"
+                                      f"Diary: {text}\n\n{lasting}\n\nThoughts:\n{thoughts_text}\n\n{replies_text}"
                                       f"\n\n{answers_text}\n\nLeft at the gate: {gate_gift}"
                                       f"\n\nResponse to visitors' answers: {ask_response}"
                                       + "".join(f"\nA note on a visitor: {n.get('call', '')}: {n.get('note', '')}"
                                                 for n in (data.get("visitors_noted") or []) if isinstance(n, dict)))
             if not allowed:
-                print(f"  [diary and replies held back: {why}]")
+                print("  [diary and replies held back]")     # (not why: the log is public, and it may quote a visitor)
+                project = getattr(self, "last_project", None) or {}
+                data.update(self_description="", interests=[], project_note=project.get("next", ""))   # as he was before
                 held, diary_held, answers, gate_gift, ask_response = True, True, [], "", ""
                 text = "Read what was left at the gate today. Kept my thoughts on it to myself."
         self.settle_ask(ask_response, bool(data.get("close_ask")), new_ask, held)
@@ -1694,7 +1701,7 @@ class Knight:
                 "action": action,
                 "minutes": max(5, min(longest, int(minutes))) if isinstance(minutes, (int, float)) else 20,
                 "emote": choice(step.get("emote"), EMOTES, emote),
-                "note": str(step.get("note") or "")[:100],
+                "note": "" if held else str(step.get("note") or "")[:100],
                 "thoughts": thoughts,
             })
         return steps
@@ -1773,7 +1780,7 @@ class Knight:
             else:
                 self.letter_replies["visitors"][slot] = reply
             if reply:
-                print(f"  wrote back to {who}: {reply[:100]}")
+                print("  wrote back to a letter")     # (its words wait for the check below: the log is public)
         # it read visitors' own words: each reply is checked on its own before it's public, so one
         # that went wrong holds back only that letter (it and its reply), not everyone's
         for i, (v, r) in enumerate(zip(visitors, self.letter_replies["visitors"])):
@@ -1781,7 +1788,7 @@ class Knight:
                 continue
             allowed, why = self.check("reply to a letter", self.identity.get("name", ""), f"To {v['from']}: {r}")
             if not allowed:
-                print(f"  [a reply held back: {why}]")
+                print("  [a reply held back]")
                 self.letter_replies["visitors"][i], self.held_each[i], self.letters_held = "", True, True
 
     def condense(self):

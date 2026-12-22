@@ -687,7 +687,7 @@ def _speak(system, prompt, tokens, json_mode):
     _said.append((prompt.split("\n")[0], json_mode))
     return '{"play": true, "line": "Go on then."}' if json_mode else "Nice one."
 _clock = [1000.0]
-_tb = games.Table(speak=_speak, record=_recorded.append, clock=lambda: _clock[0])
+_tb = games.Table(speak=_speak, record=_recorded.append, clock=lambda: _clock[0], check=lambda text: True)
 _tb.context(_awake, {"name": "Rooken"})
 _ok, _ = _tb.invite("me", "Ada", "tictactoe", _awake, {"name": "Rooken"})
 assert _ok and not _tb.invite("you", "", "tictactoe", _awake, {})[0]                # one game at a time

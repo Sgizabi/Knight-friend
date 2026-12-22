@@ -19,6 +19,7 @@ import os
 import random
 import re
 import sys
+import threading
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -392,6 +393,46 @@ def screen_name(brain, name):
     return read_verdict(reply)[0]
 
 
+DOOR_BUDGET = {"name": 15000, "answer": 15000, "letter": 20000}   # tokens a day for checking each kind of
+                                                                  # visitors' words on the page, all visitors together
+
+
+class DoorChecks:
+    """Checks of visitors' words on the home page, within a daily allowance and a few tries a visit, so nobody
+    can use up the checker Rooken's own work needs. Each kind has its own pot: a flood of names can't
+    stop a letter. The same words are only paid for once a day. (Kept in the app's memory; a restart forgets it.)"""
+    TRIES = 12           # a visit, per kind and day
+    HOLD = 700           # set aside while a check runs, so many at once can't slip past the allowance
+
+    def __init__(self, budget=None):
+        self.lock, self.budget = threading.Lock(), budget or DOOR_BUDGET
+        self.date = None
+
+    def ask(self, kind, visit, words, run):
+        """run() -> (verdict, tokens). Returns True, False, or None (it couldn't run, or no room left today)."""
+        key = (kind, words)
+        with self.lock:
+            if self.date != keeper_date():
+                self.date, self.used, self.tries, self.known = keeper_date(), {}, {}, {}
+            day = self.date
+            if key in self.known:
+                return self.known[key]
+            if self.tries.get((visit, kind), 0) >= self.TRIES or self.used.get(kind, 0) + self.HOLD > self.budget[kind]:
+                return None
+            self.tries[visit, kind] = self.tries.get((visit, kind), 0) + 1
+            self.used[kind] = self.used.get(kind, 0) + self.HOLD
+        verdict, tokens = None, self.HOLD
+        try:
+            verdict, tokens = run()
+        finally:
+            with self.lock:
+                if self.date == day:
+                    self.used[kind] += tokens - self.HOLD
+                    if verdict is not None:
+                        self.known[key] = verdict
+        return verdict
+
+
 def valid(kind, item, world=WORLD, at=None):
     item = (item or "-").strip()
     if kind == "help":
@@ -518,32 +559,29 @@ def display_counts():
 
 def check():
     """For the Visit workflow: fail the run unless the visit is valid (an invalid visit is ignored)."""
-    kind, item = os.environ.get("KIND", ""), os.environ.get("ITEM", "-")
-    who = os.environ.get("WHO", "").strip()
+    import letterbox
+    kind, item, who = (str(v or "") for v in letterbox.run_inputs("kind", "item", "who"))
+    item, who = item or "-", who.strip()
     if who and not WHO.fullmatch(who):
         sys.exit("not a valid visitor")
     if not valid(kind, item):
         sys.exit("not a valid visit")
     if kind == "candle" and not is_candle_time():
         sys.exit("candles are for the evening and the night")
-    if kind == "answer" and parse_answer(item)[1] == "text" and os.environ.get("GROQ_API_KEY"):
-        import letterbox
+    # Words a visitor chose (a written answer, a name) need a clear yes: a visit whose words can't be
+    # checked doesn't count. (The page checked them first, and leaves out a name it couldn't check.)
+    parsed = parse_answer(item) if kind == "answer" else None
+    words = parsed[2] if parsed and parsed[1] == "text" else ""
+    name = {"game": lambda: games.parse_item(item)["name"], "sit": lambda: fireside.parse_item(item)["name"],
+            "help": lambda: parse_help(item)[2]}.get(kind, lambda: "")()
+    if words or name:
         from llm import Brain
-        verdict, _ = letterbox.screen(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), "a visitor", parse_answer(item)[2])
-        if verdict is False:
-            sys.exit("the checker held this answer back")   # the reason isn't logged: the run is public
-    if kind == "game" and games.parse_item(item)["name"] and os.environ.get("GROQ_API_KEY"):
-        from llm import Brain
-        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), games.parse_item(item)["name"]) is False:
-            sys.exit("the checker held this name back")
-    if kind == "sit" and fireside.parse_item(item)["name"] and os.environ.get("GROQ_API_KEY"):
-        from llm import Brain
-        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), fireside.parse_item(item)["name"]) is False:
-            sys.exit("the checker held this name back")
-    if kind == "help" and parse_help(item)[2] and os.environ.get("GROQ_API_KEY"):
-        from llm import Brain
-        if screen_name(Brain(os.environ["GROQ_API_KEY"], world=WORLD, remember=False), parse_help(item)[2]) is False:
-            sys.exit("the checker held this name back")
+        key = os.environ.get("GROQ_API_KEY")
+        brain = Brain(key, world=WORLD, remember=False) if key else None
+        verdict = (None if not brain else letterbox.screen(brain, "a visitor", words)[0] if words
+                   else screen_name(brain, name))
+        if verdict is not True:      # the reason isn't logged: the run is public
+            sys.exit(f"the checker {'held this back' if verdict is False else 'could not run'}")
     print(f"A visit: {kind}")
 
 

@@ -34,6 +34,7 @@ _state["creatures"] = {"current": [HOSTILE], "seeing": 0, "traces": []}
 
 calls = []
 sent = []
+groq_down = []        # (anything in it: the checker can't be reached)
 
 
 class _Reply(io.BytesIO):
@@ -60,6 +61,8 @@ def fake_urlopen(request, timeout=0):
                 "quiet": "", "bye": "Mind the step."}
         return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps(said)}, "finish_reason": "stop"}],
                                   "usage": {"total_tokens": 10}}).encode())
+    if "groq.com" in url and groq_down:
+        raise OSError("offline")
     if "groq.com" in url:
         return _Reply(json.dumps({"choices": [{"message": {"content": json.dumps({"verdict": "allow", "reason": "fine"})}, "finish_reason": "stop"}],
                                   "usage": {"total_tokens": 10}}).encode())
@@ -75,6 +78,12 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 # the test runner can't mount the Games tab's two-way board bridge ("not registered"), so it
 # gets a stand-in that mounts nothing and reports no move; the rest of the tab still runs
 _v2.component = lambda name, **kw: (lambda **kw2: None)
+
+
+def shown(at):
+    """What st.html put on the page (plain words) and what st.markdown did."""
+    return [h.proto.body for h in at.get("html")] + [m.value for m in at.markdown]
+
 
 # 1. a page that has been up a while: brain code loaded, then an update lands underneath
 sys.path.insert(0, str(T / "brain"))
@@ -113,6 +122,58 @@ assert not at.exception, at.exception
 assert any(c.endswith("/visit.yml/dispatches") for c in calls), calls
 assert sum("groq.com" in c for c in calls) >= 2, "the letter and the answer should both have been checked"
 
+# 3b. hostile answers already up are words on the page, never links or pictures; and nothing goes up unchecked
+_asks = json.loads((T / "world" / "asks.json").read_text(encoding="utf-8"))
+_evil = ["![x](//evil.example/a.png)", "[a song](//evil.example/b)", "<img src=x onerror=alert(1)>"]
+_open = json.loads(json.dumps(_asks))
+_open["current"]["said"] = [{"text": t, "time": _now.isoformat()} for t in _evil]
+(T / "world" / "asks.json").write_text(json.dumps(_open), encoding="utf-8")
+import streamlit as _st  # noqa: E402
+_st.cache_data.clear()
+ev = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
+for _k, _v in (("mailbox_passcode", "test passcode"), ("github_token", "test-token"), ("groq_api_key", "test-key")):
+    ev.secrets[_k] = _v
+ev.run()
+assert not ev.exception, ev.exception
+_said = next(h.proto.body for h in ev.get("html") if "Visitors said" in h.proto.body)
+assert all(t in _said for t in _evil[:2]) and "&lt;img" in _said and "<img" not in _said, _said
+assert not any("evil.example" in m.value for m in list(ev.markdown) + list(ev.caption))
+groq_down.append(1)
+time_sleep, time.sleep = time.sleep, lambda s: time_sleep(min(s, .02))        # (its retries needn't really wait)
+_before = len(sent)
+{w.label: w for w in ev.text_input}["Your answer"].input("The roof, before the rain.")
+next(b for b in ev.button if b.label == "Leave your answer").click()
+ev.run()
+assert any("can't be checked just now" in i.value for i in ev.info), [i.value for i in ev.info]
+{w.label: w for w in ev.text_input}["Your first name or a nickname (shown publicly)"].input("Tester")
+{w.label: w for w in ev.text_input}["Mailbox passcode (from the keeper)"].input("test passcode")
+ev.text_area[0].input("Hello Rooken, a second letter for you.")
+next(b for b in ev.button if b.label == "Send to Rooken").click()
+ev.run()
+assert any("yours wasn't sent" in i.value for i in ev.info), [i.value for i in ev.info]
+ev.text_input(key=f"helpname-{HOSTILE['id']}").input("Bramble")
+next(b for b in ev.button if b.label == "📣 Help drive it off").click()
+ev.run()
+_new = [b for b in sent[_before:] if '"inputs"' in b]
+assert len(_new) == 1 and '"kind": "help"' in _new[0] and "Bramble" not in _new[0], _new   # (the help counts, without the name)
+groq_down.clear()
+# wrong passcodes are counted for everyone: a fresh visit is no fresh set of guesses
+_tried = 0
+for _ in range(3):
+    g = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
+    g.secrets["mailbox_passcode"], g.secrets["github_token"] = "test passcode", "test-token"
+    g.run()
+    for _ in range(4):
+        {w.label: w for w in g.text_input}["Mailbox passcode (from the keeper)"].input("wrong")
+        next(b for b in g.button if b.label == "Send to Rooken").click()
+        g.run()
+        assert not g.exception, g.exception
+        _tried += any("isn't right" in e.value for e in g.error)
+assert _tried == sys.modules["letterbox"].PasscodeLock.MOST, _tried
+time.sleep = time_sleep
+(T / "world" / "asks.json").write_text(json.dumps(_asks), encoding="utf-8")
+_st.cache_data.clear()
+
 # 4. helping drive off a hostile being, with a name to be remembered by
 at.text_input(key=f"helpname-{HOSTILE['id']}").input("Kitty")   # by key: the Games tab has a field with the same label
 next(b for b in at.button if b.label == "📣 Help drive it off").click()
@@ -138,7 +199,6 @@ _state["creatures"] = {"current": [COMING, NUISANCE, LATER], "seeing": 0, "trace
     "deeds": [{"time": (_now - _dt.timedelta(days=1)).isoformat(), "being": "the Ashwolves", "deed": "drove off",
                "names": ["Kitty", "cc"], "unnamed": 1}], "counts": {"Kitty": 2, "cc": 1}}}
 (T / "docs" / "data" / "state.json").write_text(json.dumps(_state), encoding="utf-8")
-import streamlit as _st  # noqa: E402
 _st.cache_data.clear()                     # (the page keeps what it read for two minutes)
 at = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
 at.secrets["github_token"] = "test-token"
@@ -222,13 +282,13 @@ assert "Absent Pack" not in _prompt
 assert "rest by default" in _prompt
 _pick.click()
 at.run()
-_until(lambda: any(f"About {_pick.key[5:]}, then." in m.value for m in at.markdown), "answered")
-assert all("&lt;" not in m.value for m in at.markdown if "About" in m.value)
+_until(lambda: any(f"About {_pick.key[5:]}, then." in t for t in shown(at)), "answered")
+assert all("&lt;" not in t for t in shown(at) if "About" in t)
 _until(lambda: any(b.key == "fire_r1" and not b.disabled for b in at.button), "asked the visitor something")   # he asks them back
 assert any(b.key == "fire_smile" for b in at.button) and not any(b.key == _pick.key for b in at.button)
 next(b for b in at.button if b.key == "fire_r1").click()
 at.run()
-_until(lambda: any("Glad you said 1." in m.value for m in at.markdown), "reacted to the answer")
+_until(lambda: any("Glad you said 1." in t for t in shown(at)), "reacted to the answer")
 next(b for b in at.button if b.key == "fire_bye").click()
 at.run()
 _until(lambda: any('"kind": "sit"' in b for b in sent), "sent the sitting")

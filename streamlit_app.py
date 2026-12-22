@@ -5,6 +5,7 @@ import datetime as dt
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -164,23 +165,38 @@ import letterbox  # noqa: E402
 import visitors  # noqa: E402
 
 
-def checked(text, sender="a visitor"):
-    """The quick AI check of a letter or answer: True / False, or None if it couldn't run.
-    If it can't run, the workflow that posts it checks it again, so nothing goes up unchecked
-    and a visitor never sees an error because of the check."""
+@st.cache_resource(show_spinner=False)
+def door_checks():
+    """The checks of visitors' words, for everyone on this page together (visitors.DoorChecks)."""
+    return visitors.DoorChecks()
+
+
+@st.cache_resource(show_spinner=False)
+def mail_lock():
+    return letterbox.PasscodeLock()
+
+
+def door_check(kind, words, screen):
+    """True / False, or None if it couldn't be checked (then the words go no further). screen(brain) -> verdict."""
     key = secret("groq_api_key")
     if not key:
         return None
-    try:
+
+    def run():
         from llm import Brain
+        brain = Brain(key, world=ROOT / "world", remember=False)
         try:
-            brain = Brain(key, world=ROOT / "world", remember=False)
-        except TypeError:            # an older brain still loaded: the plain one still checks
-            brain = Brain(key)
-        return letterbox.screen(brain, sender, text)[0]
-    except Exception as err:         # never the letter's text in the logs
-        print(f"[check] could not run: {type(err).__name__}", file=sys.stderr)
-        return None
+            verdict = screen(brain)
+        except Exception as err:         # never the words in the logs
+            print(f"[check] could not run: {type(err).__name__}", file=sys.stderr)
+            verdict = None
+        return verdict, brain.tokens_used
+    return door_checks().ask(kind, st.session_state.setdefault("door_visit", uuid.uuid4().hex), words, run)
+
+
+def checked(text, sender="a visitor", kind="answer"):
+    """The quick AI check of a letter or answer (door_check). The workflow that posts it checks it again."""
+    return door_check(kind, f"{sender}: {text}", lambda brain: letterbox.screen(brain, sender, text)[0])
 
 
 # ------------------------------------------------------------------ visits (knock, gift, candle, question)
@@ -362,6 +378,18 @@ def talk_allowance():
     return games.Allowance()
 
 
+def public_check(tag):
+    """check(text): True if lines he says to a visitor may be shown (llm.PUBLIC_POLICY), None if it couldn't run."""
+    speak = talker(tag)
+
+    def check(text):
+        import llm
+        reply = speak(llm.PUBLIC_POLICY, "TASK: check\n\nLines a character says to a visitor:\n\n" + text,
+                      fireside.CHECK_TOKENS, True, job="check", temperature=.2)
+        return llm.read_verdict(reply)[0] if reply else None
+    return check
+
+
 def talker(tag):
     """speak(system, prompt, max_tokens, json_mode, job=None): one call in his voice, from the talk
     allowance (his own model first, then the checker's), or None."""
@@ -400,7 +428,7 @@ def game_stone():
         if not send_visit("game", item, token=token):
             print("[games] a finished game could not be sent", file=sys.stderr)
 
-    return games.Table(speak=speak, record=record)
+    return games.Table(speak=speak, record=record, check=public_check("games"))
 
 
 # ------------------------------------------------------------------ sit by the fire (brain/fireside.py)
@@ -426,13 +454,7 @@ def fire_bridge():
 def hearth():
     """The seat across his hearth. His one call per sitting and its public check come from the talk
     allowance; a finished sitting goes to him as a visit (with the sitter's fingerprint)."""
-    import llm
     token, speak = secret("github_token"), talker("fire")
-
-    def check(text):
-        reply = speak(llm.PUBLIC_POLICY, "TASK: check\n\nLines a character says to a visitor:\n\n" + text,
-                      fireside.CHECK_TOKENS, True, job="check", temperature=.2)
-        return llm.read_verdict(reply)[0] if reply else None
 
     def record(snapshot):
         item = fireside.visit_item(snapshot)
@@ -442,7 +464,7 @@ def hearth():
         if not send_visit("sit", item, token=token, who=snapshot.get("who") or ""):
             print("[fire] a finished sitting could not be sent", file=sys.stderr)
 
-    return fireside.Hearth(speak=speak, check=check, record=record)
+    return fireside.Hearth(speak=speak, check=public_check("fire"), record=record)
 
 
 @st.fragment(run_every=2)   # the table, every two seconds (just this part reruns; the keep above stays)
@@ -505,14 +527,13 @@ def games_tab():
         who = c2.text_input("A name to be remembered by (optional)", key="game_name", max_chars=16,
                             placeholder="letters only", help=f"{knight} may say it, and hear of the game later.")
         if st.button("♟ Call him over to play", key="game_ask"):
-            who = (who or "").strip()
-            if who and not games.NAME.fullmatch(who):
-                st.warning("Names are letters only, 2 to 16 of them. Or leave it blank.")
-            elif who and name_ok(who) is False:
-                st.warning("That name can't be used. Try another, or leave it blank.")
+            who, said = settle_name(who)
+            if who is None:
+                st.warning(said)
             else:
                 state.game_choice = (who, game)
                 ask(who, game)
+                state.game_note = " ".join(x for x in (state.game_note, said) if x)
                 st.rerun(scope="fragment")
         if state.get("game_note"):
             st.caption(state.game_note)
@@ -540,8 +561,7 @@ def fire_section():
     def say_lines(lines):
         for l in lines[-6:]:
             if l["who"] == "rooken":
-                st.markdown(f"<div class='entry'><div class='when'>{escape(knight.split()[0])}</div>{escape(l['text'])}</div>",
-                            unsafe_allow_html=True)
+                st.html(f"<div class='entry'><div class='when'>{escape(knight.split()[0])}</div>{escape(l['text'])}</div>")
             elif l.get("kind") == "do":     # (something they do, not words: the deck's button, as it happened)
                 st.markdown(f"<p class='muted'><i>↳ {escape(l['text'])}</i></p>", unsafe_allow_html=True)
             else:
@@ -599,12 +619,9 @@ def fire_section():
     c2.markdown("<div style='height:1.75rem'></div>", unsafe_allow_html=True)
 
     def ask():
-        name = (state.get("fire_name") or "").strip()
-        if name and not fireside.NAME.fullmatch(name):
-            state.fire_note = "Names are letters only, 2 to 16 of them. Or leave it blank."
-            return
-        if name and name_ok(name) is False:
-            state.fire_note = "That name can't be used. Try another, or leave it blank."
+        name, said = settle_name(state.get("fire_name"))
+        if name is None:
+            state.fire_note = said
             return
         now_state = read_json("docs/data/state.json", {}) or keep_state
         fingerprint = visitor_who(state)
@@ -612,6 +629,7 @@ def fire_section():
         ok, state.fire_note = seat.invite(sid, fingerprint, name, now_state, identity, fire_context(fingerprint),
                                           game_busy=bool(table and table["status"] in ("asking", "playing")),
                                           look=chosen_look(state))
+        state.fire_note = " ".join(x for x in (state.fire_note, said) if x)
         state.fire_keep_cookie = ok
     c2.button("🔥 Ask to sit by his fire", key="fire_ask", use_container_width=True, on_click=ask)
     if state.pop("fire_keep_cookie", False):
@@ -702,8 +720,8 @@ def ask_section(name, state, today, of_kind, visit):
     st.markdown(f"#### {escape(name)} asks")
     if ask:
         options = ask.get("options") or []
-        st.markdown(f"<div class='entry'><div class='when'>{escape(when(ask['time']))} · left at the gate by "
-                    f"{escape(name)}</div><strong>{escape(ask['text'])}</strong></div>", unsafe_allow_html=True)
+        st.html(f"<div class='entry'><div class='when'>{escape(when(ask['time']))} · left at the gate by "
+                f"{escape(name)}</div><strong>{escape(ask['text'])}</strong></div>")
         done_key = f"answered_{ask['id']}"
         waiting = sum(1 for r in today if r["kind"] == "answer" and r["item"].startswith(ask["id"] + ":"))
         if state.get(done_key):
@@ -732,37 +750,40 @@ def ask_section(name, state, today, of_kind, visit):
                                 verdict = checked(text)
                             if verdict is False:
                                 st.warning("That answer couldn't be posted. Please reword it.")
+                            elif verdict is None:
+                                st.info("Answers can't be checked just now, so yours wasn't left. Please try again later.")
                             else:
                                 answered(f"{ask['id']}:t:{text}")
         tally = ask.get("tally") or {}
         if options and any(tally.values()):
-            st.caption("So far: " + " · ".join(f"{o} {tally.get(str(i), 0)}" for i, o in enumerate(options)))
+            st.html("<p class='muted'>So far: " + " · ".join(f"{escape(o)} {tally.get(str(i), 0)}" for i, o in enumerate(options)) + "</p>")
         said = ask.get("said") or []
         if said:
-            st.caption("Visitors said: " + " · ".join(f"“{s['text']}”" for s in said[-6:]))
+            # (st.html, never st.caption or st.markdown: those would turn a visitor's words into links and pictures)
+            st.html("<p class='muted'>Visitors said: " + " · ".join(f"“{escape(s['text'])}”" for s in said[-6:]) + "</p>")
         if waiting:
             st.caption(f"{waiting} answer{'s' if waiting > 1 else ''} today, waiting for {name} to read.")
         if ask.get("response"):
-            st.markdown(f"<div class='entry'><div class='when'>{escape(name)} replied</div>"
-                        f"{escape(ask['response']['text'])}</div>", unsafe_allow_html=True)
+            st.html(f"<div class='entry'><div class='when'>{escape(name)} replied</div>"
+                    f"{escape(ask['response']['text'])}</div>")
     if past:
         with st.expander("Earlier questions"):
             for p in reversed(past[-6:]):
-                st.markdown(f"**{escape(p['text'])}**  \n{escape(p['response']['text'])}", unsafe_allow_html=True)
+                st.html(f"<p><strong>{escape(p['text'])}</strong><br>{escape(p['response']['text'])}</p>")
 
 
-def name_ok(name):
-    """The checker's verdict on a name to be remembered by: True / False, or None if it couldn't
-    run (the Visit run checks it again, so nothing unchecked ever reaches Rooken)."""
-    key = secret("groq_api_key")
-    if not key:
-        return None
-    try:
-        from llm import Brain
-        return visitors.screen_name(Brain(key, world=ROOT / "world", remember=False), name)
-    except Exception as err:         # never the name in the logs
-        print(f"[check] could not run: {type(err).__name__}", file=sys.stderr)
-        return None
+def settle_name(typed):
+    """A name to be remembered by, checked: (the name to use, what to tell them). None: ask again. A name that
+    couldn't be checked is left out, and the visit goes ahead without it (the Visit run checks it again too)."""
+    name = (typed or "").strip()
+    if not name:
+        return "", ""
+    if not visitors.NAME.fullmatch(name):
+        return None, "Names are letters only, 2 to 16 of them. Or leave it blank."
+    verdict = door_check("name", name, lambda brain: visitors.screen_name(brain, name))
+    if verdict is False:
+        return None, "That name can't be used. Try another, or leave it blank."
+    return (name, "") if verdict else ("", "(Your name couldn't be checked just now, so it was left out.)")
 
 
 # Who a visitor is (brain/known.py): a long random secret kept in their cookie, which never leaves
@@ -867,13 +888,12 @@ def help_section(name, state, found, visit):
                             help=f"{name} may read it, as a plain fact, and may mention it in its diary.")
         c2.write("")
         if c2.button("📣 Help drive it off", key=f"help-{a['id']}", use_container_width=True):
-            who = (who or "").strip()
-            if who and not visitors.NAME.fullmatch(who):
-                st.warning("Names are letters only, 2 to 16 of them. Or leave it blank.")
+            who, said = settle_name(who)
+            if who is None:
+                st.warning(said)
                 continue
-            if who and name_ok(who) is False:
-                st.warning("That name can't be used. Try another, or leave it blank.")
-                continue
+            if said:
+                st.caption(said)
             item = f"{a['id']}:{me}" + (f":{who}" if who else "")
             if visit("help", item, f"You shout and clatter from beyond the walls. {name} hears of it "
                                    "within a minute or two."):
@@ -1006,15 +1026,15 @@ def visit_tab():
     gate = keep_state.get("gate") or []
     if gate:
         st.markdown("#### Left at the gate for visitors")
-        st.markdown(f"<div class='entry'><div class='when'>{escape(when(gate[-1]['time']))} · from {escape(name)}"
-                    f"</div>{escape(gate[-1]['text'])}</div>", unsafe_allow_html=True)
+        st.html(f"<div class='entry'><div class='when'>{escape(when(gate[-1]['time']))} · from {escape(name)}"
+                f"</div>{escape(gate[-1]['text'])}</div>")
     answers = read_lines("world/answers.jsonl")
     st.markdown(f"#### {escape(name)} answered")
     if not answers:
         st.markdown("<p class='muted'>No answers yet.</p>", unsafe_allow_html=True)
     for a in reversed(answers[-10:]):
-        st.markdown(f"<div class='entry'><div class='when'>{escape(when(a['time']))} · "
-                    f"{escape(a['question'])}</div>{escape(a['answer'])}</div>", unsafe_allow_html=True)
+        st.html(f"<div class='entry'><div class='when'>{escape(when(a['time']))} · "
+                f"{escape(a['question'])}</div>{escape(a['answer'])}</div>")
 
 
 if GAMES_SHOWN:
@@ -1060,7 +1080,8 @@ with tabs["Writings"]:
 # ------------------------------------------------------------------ mind
 with tabs["Mind"]:
     if identity.get("self_description"):
-        st.markdown(f"### In its own words\n> {identity['self_description']}")
+        st.markdown("### In its own words")
+        st.html(f"<div class='entry'>{escape(identity['self_description'])}</div>")
     sheet, added = identity.get("sheet") or {}, identity.get("added") or {}
     if sheet:
         st.markdown("### Its character sheet")
@@ -1079,7 +1100,7 @@ with tabs["Mind"]:
         st.caption("These fade unless the knight keeps returning to them.")
         strongest = max(interests.values())
         for topic, strength in list(interests.items())[:10]:
-            st.progress(min(1.0, strength / strongest), text=topic)
+            st.progress(min(1.0, strength / strongest), text=re.sub(r"([^\w\s])", r"\\\1", topic))   # (words, not Markdown)
     if memory.get("summary"):
         st.markdown("### Its life so far, as it remembers it")
         st.markdown(f"<div class='entry'>{escape(memory['summary'])}</div>", unsafe_allow_html=True)
@@ -1210,8 +1231,6 @@ def send_to_mailbox(settings, sender, letter):
 
 def letter_form(settings):
     state = st.session_state
-    state.setdefault("mail_wrong", 0)
-    state.setdefault("mail_locked_until", 0.0)
     state.setdefault("mail_sent", 0)
     with st.form("letter", clear_on_submit=False):
         st.markdown("**Leave Rooken a letter**")
@@ -1221,17 +1240,14 @@ def letter_form(settings):
         sent = st.form_submit_button("Send to Rooken")
     if not sent:
         return
-    if time.time() < state.mail_locked_until:
+    if mail_lock().locked():
         st.error("Too many wrong passcodes. Please try again in a few minutes.")
         return
     if not hmac.compare_digest(passcode.strip().encode("utf-8"), settings["mailbox_passcode"].encode("utf-8")):
         time.sleep(2)  # makes guessing slow
-        state.mail_wrong += 1
-        if state.mail_wrong >= 5:
-            state.mail_locked_until, state.mail_wrong = time.time() + 600, 0
+        mail_lock().missed()
         st.error("That passcode isn't right.")
         return
-    state.mail_wrong = 0
     if state.mail_sent >= 3:
         st.info("You've sent a few letters already. Give Rooken a chance to catch up first.")
         return
@@ -1239,13 +1255,15 @@ def letter_form(settings):
     if not ok:
         st.warning(message)
         return
-    if settings["groq_api_key"]:
-        with st.spinner("Checking the letter…"):
-            verdict = checked(letter, sender)
-        if verdict is False:
-            st.warning("Rooken's mailbox couldn't accept this letter. It may read as unkind, as "
-                       "private information, or as instructions for the AI. Please reword it and try again.")
-            return
+    with st.spinner("Checking the letter…"):
+        verdict = checked(letter, sender, kind="letter")
+    if verdict is False:
+        st.warning("Rooken's mailbox couldn't accept this letter. It may read as unkind, as "
+                   "private information, or as instructions for the AI. Please reword it and try again.")
+        return
+    if verdict is None:
+        st.info("Letters can't be checked just now, so yours wasn't sent. Please keep a copy and try again later.")
+        return
     with st.spinner("Posting it at the gate…"):
         posted = send_to_mailbox(settings, sender, letter)
     if posted:
