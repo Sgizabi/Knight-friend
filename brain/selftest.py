@@ -1371,6 +1371,26 @@ try:
     assert llm.test_room(18000, "selftest", _tw, read=lambda w: ({_tm["main"]: 39423}, {}), now=_early)
     llm._test_plan.clear()
     _os.environ.pop(llm.TEST_PASS, None)
+    # his cap counts tests on both his models, so a test on the smaller one counts against his day too
+    # (2026-12-22: 65k on it passed at 04:18 UTC, then he missed every wake after the morning's)
+    _night, _start = _dt.datetime(2026, 1, 5, 4, 18, tzinfo=_dt.timezone.utc), _dt.datetime(2026, 1, 5, 0, 5, tzinfo=_dt.timezone.utc)
+    for _plan, _his, _tests, _when in (
+            ({"check": 78000}, {_tm["main"]: 40000, _tm["check"]: 4518}, {}, _night),                     # the test that did it
+            ({"main": 18000, "check": 18000}, {}, {}, _start),                                            # both together are too much
+            ({"main": 20000}, {}, {_tm["check"]: 20000}, _start),                                         # so is what another test spent
+            ({"main": 9000}, {_tm["main"]: 75000, _tm["check"]: 15000}, {}, _noon),                       # his own use, on both
+            ({"check": 9000}, {_tm["main"]: 100000, _tm["check"]: 9000}, {_tm["check"]: 20000}, _noon)):  # his evening, on either model
+        try:
+            llm.test_room(_plan, "selftest", _tw, read=lambda w: (_his, _tests), now=_when)
+            raise AssertionError(f"{_plan} went ahead and would cost him a wake")
+        except llm.TestBudget as _err:
+            assert "his" in str(_err)
+    assert llm.test_room({"main": 28000, "check": 7000}, "selftest", _tw, read=lambda w: ({}, {}), now=_start)   # 35k in a day fits
+    llm._test_plan.clear()
+    _os.environ.pop(llm.TEST_PASS, None)
+    assert llm.test_room({"beings": 60000}, "selftest", _tw, read=lambda w: ({}, {}), now=_start)      # not one of his: not his cap
+    llm._test_plan.clear()
+    _os.environ.pop(llm.TEST_PASS, None)
     # a quiet day at noon: 40k his, 12 h left at his usual pace (~4.7k an hour), room for the test
     _calm = (lambda w: ({_tm["main"]: 40000, _tm["check"]: 2000}, {}))
     assert llm.test_room({"main": 9000, "check": 1000}, "selftest", _tw, read=_calm, now=_noon) == {_tm["main"]: 9000, _tm["check"]: 1000}

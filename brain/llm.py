@@ -383,6 +383,8 @@ def tests_today(world, models=None):
 LIVE = os.environ.get("GITHUB_ACTIONS") == "true"   # his runs and the visit runs (the live app sets it too)
 GROQ_DAY = 200000                  # each model's free daily allowance (a limit Groq told him about wins)
 HIS_TYPICAL_DAY = 112000           # his heaviest real day in the two weeks to 2026-12-11 (87k-112k): his evening is kept at this pace
+HIS_DAY_KEPT = 125000              # tests leave him this much of his own cap: he had used up to 109k before a day's last wake-up
+                                   # (two weeks to 2026-12-22), and a wake-up needs 15k left to start
 TEST_PASS = "KNIGHT_TEST_ROOM"     # env: a passed check, handed to a child process (a local run of the app)
 _test_plan = {}                    # model -> tokens this test may spend (set by test_room)
 _test_spent = {}                   # model -> tokens every Brain in this process has spent
@@ -479,9 +481,11 @@ def test_room(planned, note="test", world=None, read=None, now=None):
     and for checking their words (visitors.DOOR_BUDGET) + planned must fit the day's allowance; if not, it says so and raises TestBudget: the test waits for
     another day (or a smaller plan). If it fits, real calls are allowed up to the plan, in this process and
     in any it starts (the plan goes in the environment). read: a stand-in for _read_today (selftest).
-    His evening too (keeper, 2026-12-11): a test on his model must also leave him what he usually uses
-    in the hours left of his day (UTC, so until 7 PM US Eastern), under his own cap, which counts tests,
-    so a test never sends him to bed early. now: a stand-in for the time (selftest)."""
+    His evening too (keeper, 2026-12-11): a test must also leave him what he usually uses in the hours left
+    of his day (UTC, so until 7 PM US Eastern), under his own cap, so it never sends him to bed early.
+    That cap counts tests on his main and check models together (knight.spent_today), so this does too, and
+    all the day's tests must leave him HIS_DAY_KEPT (keeper, 2026-12-22, after a test on the check model
+    cost him most of a day). now: a stand-in for the time (selftest)."""
     from pathlib import Path
     world = Path(world or Path(__file__).resolve().parent.parent / "world")
     models = chosen_models(world)
@@ -510,12 +514,15 @@ def test_room(planned, note="test", world=None, read=None, now=None):
             short.append(f"{model} is {total - limit} over")
     print(f"[test room for '{note}', today {_utc_day()} (UTC)]")
     print("\n".join(lines))
-    if models["main"] in plan and not short:
+    capped = {models["main"], models["check"]}      # what his own cap counts
+    ours = sum(plan.get(m, 0) for m in capped)
+    if ours and not short:
         import datetime
         now = now or datetime.datetime.now(datetime.timezone.utc)
         hours_left = (24 - now.hour - now.minute / 60)
         hours_gone = 24 - hours_left
-        mine = his.get(models["main"], 0)
+        mine = sum(his.get(m, 0) for m in capped)
+        before = sum(tests.get(m, 0) for m in capped)
         # his own pace only once 8 hours of his day have gone (keeper, 2026-12-11): wake-ups come in lumps of ~20k, so
         # two early ones (39k in his first 3 h) read as 270k for the day; until then his heaviest real day's pace
         pace = max(HIS_TYPICAL_DAY / 24, mine / hours_gone if hours_gone >= 8 else 0)
@@ -525,11 +532,15 @@ def test_room(planned, note="test", world=None, read=None, now=None):
             cap = knight.daily_budget()
         except Exception:      # (knight can't load: his cap as set in knight.py)
             cap = 160000
-        total = mine + tests.get(models["main"], 0) + plan[models["main"]] + evening
-        print(f"  his own day: Rooken {mine} + tests {tests.get(models['main'], 0)} + this test {plan[models['main']]}"
+        total = mine + before + ours + evening
+        print(f"  his own day, both models: Rooken {mine} + tests {before} + this test {ours}"
               f" + his evening {evening} (~{int(pace)} an hour x {hours_left:.1f} h left) = {total} of his {cap}")
         if total > cap:
             short.append(f"it would leave him {total - cap} short for the rest of today; his day starts again at 00:00 UTC (7 PM Eastern)")
+        room = max(0, cap - HIS_DAY_KEPT)
+        print(f"  all of today's tests: {before + ours} of the {room} his cap can spare")
+        if before + ours > room:
+            short.append(f"today's tests would be {before + ours - room} over what his day can spare ({room} for both models together)")
     if short:
         raise TestBudget(f"No room for this test now ({'; '.join(short)}): it waits, or a smaller plan.")
     _test_plan.clear()

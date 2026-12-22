@@ -110,10 +110,11 @@ llm.test_room(20000, "what this test is")    # or {"main": n, "check": n, "being
 It fetches today's use from GitHub (Rooken's `usage.json` and the recorded tests), adds the room
 kept for his talk with visitors (40k on his model, `games.GAMES_BUDGET`) and the planned size, and
 goes ahead only if that fits Groq's 200k a day for each model. If not, it says by how much and stops
-the test: it waits, or a smaller plan. It also keeps **his evening**: a test on his model must leave
-him what he usually uses in the hours left of his day (at least 112k a day's pace, ~4.7k an hour,
-or his own pace today if higher) under his own cap, which counts tests, so a test never sends him to
-bed early. His day is UTC: it starts again at 7 PM US Eastern, so a test refused late in the day
+the test: it waits, or a smaller plan. It also keeps **his evening**: a test must leave him what he
+usually uses in the hours left of his day (at least 112k a day's pace, ~4.7k an hour, or his own pace
+today if higher) under his own cap, so it never sends him to bed early. That cap counts tests on his
+main and check models **together**, so this does too, and all of one day's tests on them may use 35k at
+most (`llm.HIS_DAY_KEPT`: the 125k he needs on his heaviest days). His day is UTC: it starts again at 7 PM US Eastern, so a test refused late in the day
 usually only waits until then. Once it passes, the test's calls stop when they reach the plan. A program the
 test starts (the local app in `docs/dev/games_local.py`) inherits the plan. `--fake` needs no check.
 Ready-made tests that already do this: `brain/voicetest.py` (beings' voices) and `brain/firetest.py`
