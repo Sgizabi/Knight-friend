@@ -1,6 +1,7 @@
 """Read-only selection of field illustrations. No encounter or visitor lookups."""
 from base64 import b64encode
 from functools import lru_cache
+from html import escape
 from pathlib import Path
 
 import animals
@@ -8,6 +9,10 @@ import creatures
 import neighbours
 
 ART = Path(__file__).with_name("plates")
+# Pencil and watercolour pages (keeper, 2026-12-22). Only beings he has met are in the project:
+# add each new one here when he meets it, so the files never give a surprise away.
+PAGES = Path(__file__).parent.parent / "docs" / "plates"
+BASE = ""  # where the website serves docs/ (set by streamlit_app)
 # Bestiary records are by kind, not by variant. Use one representative
 # illustration unless the record itself identifies a particular design.
 REPRESENTATIVE = dict(parent="neighbours-parent2", jester="jester-friendly",
@@ -53,14 +58,33 @@ def records(book):
         if key not in PORTRAITS or key not in creatures.ROAD or not witnessed(entry):
             continue
         plate = PORTRAITS[key]
-        if key == "pedlar" and form in creatures.KINDS[key]["forms"]:
+        forms = creatures.KINDS[key].get("forms") or {}
+        if key == "traveller":  # the record's key has no trade, but his name for them may
+            form = next((f for f in forms if f in str(entry.get("name") or "").lower()), "")
+        if key != "knight" and form in forms:
             plate += "-" + form
         rows.append((plate, entry))
     return sorted(rows, key=lambda row: row[1].get("last") or row[1].get("first") or "~", reverse=True)
 
 
+def page(plate):
+    """The address of its journal page, or "" when there is none."""
+    return f"{BASE}plates/{plate}.webp" if BASE and (PAGES / (plate + ".webp")).is_file() else ""
+
+
+def image(plate, title=""):
+    """A journal page if there is one (loaded only when it scrolls into view), else the older drawing.
+    With a title, the page opens full size."""
+    address = page(plate)
+    if not address:
+        return drawing(plate)
+    picture = f'<img class="plate page" loading="lazy" alt="{escape(title and "Drawing: " + title)}" src="{escape(address)}">'
+    return (f'<a class="plate-link" href="{escape(address)}" target="_blank" rel="noopener">{picture}</a>'
+            if title else picture)
+
+
 @lru_cache(maxsize=128)
-def image(plate):
+def drawing(plate):
     file = ART / (plate + ".svg")
     if not file.is_file():
         return ""

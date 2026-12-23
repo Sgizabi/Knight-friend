@@ -288,13 +288,14 @@ if live_counts:
 svgs = {g["file"]: read_text(f"docs/{g['file']}") or "" for g in keep_state.get("gallery", [])}
 keep_page = (APP / "docs" / "keep.html").read_text(encoding="utf-8")
 # In the browser the keep re-reads its state from the website (GitHub Pages) every minute.
-payload = json.dumps({"state": keep_state, "svgs": svgs,
-                      "asset_base": os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)})   # (KEEP_ASSET_BASE: local tests)
+asset_base = os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)   # (KEEP_ASSET_BASE: local tests)
+payload = json.dumps({"state": keep_state, "svgs": svgs, "asset_base": asset_base})
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
 GALLERY_SHOWN = bool(gallery)
 tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
               + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
 records = home.field_guide.records(bestiary)
+home.field_guide.BASE = asset_base or ""   # the drawings load from the website, only as they scroll into view
 style = (APP / "brain" / "home.css").read_text(encoding="utf-8")
 st.html(f"<style>{style}\n{home.navigation(tab_labels)}</style>")
 # Only trusted, static code enters the viewer. Writing and correspondence stay in sanitised st.html.
@@ -1194,7 +1195,7 @@ with tabs["Bestiary"]:
                 if cuts:
                     parts.append(f'<div class="costumes">{cuts}</div>')
             st.html(f"<article class='entry specimen' id='field-{index}'>"
-                    f"{home.field_guide.image(plate)}{''.join(parts)}</article>")
+                    f"{home.field_guide.image(plate, title)}{''.join(parts)}</article>")
     else:
         st.markdown("<p class='muted'>No beings recorded in the bestiary yet.</p>", unsafe_allow_html=True)
 

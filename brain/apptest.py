@@ -364,6 +364,24 @@ for _plate in ("glassbeak", "axolotl", "crawl", "jester-friendly"):
     assert _guide.image(_plate), _plate
 _missing = home.highlights([], [("unillustrated", _seen)])
 assert "&lt;Heron&gt;" in _missing and "read-field" in _missing and "<img" not in _missing
+# Journal pages: only for a being that has one, never hiding the older drawing when the website is unknown.
+_base, _guide.BASE = _guide.BASE, "https://example.test/x/"
+try:
+    assert 'src="https://example.test/x/plates/glassbeak.webp"' in _guide.image("glassbeak")
+    assert _guide.image("glassbeak", '"><b>').count("<") == 3 and "<b>" not in _guide.image("glassbeak", '"><b>')
+    assert not _guide.image("reaper") and not _guide.image("../../world/known")
+    # the lute belongs to a minstrel, the pots to a tinker: nobody else is shown with them
+    _road = {"people": {"traveller-1": {"name": "Yolande the minstrel", "count": 1}, "traveller-2": {"name": "Mab, messenger", "count": 1},
+                        "traveller-3": {"count": 1}, "pedlar-tinker": {"count": 1}, "pedlar-spicer": {"count": 1}}}
+    assert sorted(p for p, _ in _guide.records(_road) if _guide.image(p)) == ["pedlar-tinker", "traveller-minstrel"]
+finally:
+    _guide.BASE = _base
+# A page in the project is public, so each one must be of a being he has met.
+_book = json.loads((REPO / "world" / "bestiary.json").read_text(encoding="utf-8"))
+_met = {p for p, _ in _guide.records(_book)} | set(_guide.recognised_costumes(_book))
+for _file in _guide.PAGES.glob("*"):
+    assert _file.suffix == ".webp" and _file.stem in _met, f"{_file.name}: he hasn't met this one yet"
+    assert _file.stat().st_size < 160000, _file
 for _file in _guide.ART.glob("*.svg"):
     assert _file.stat().st_size < 24000, _file
     for _node in _xml.parse(_file).iter():

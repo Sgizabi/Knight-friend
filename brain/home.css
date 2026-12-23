@@ -152,6 +152,10 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .costumes { display: flex; flex-wrap: wrap; clear: both; }
 .specimen .costumes .plate { width: min(24%,7rem); margin: 0; }
 .specimen .plate { width: min(35%,15rem); margin-top: 0; }
+.plate.page { aspect-ratio: 800/1000; object-fit: cover; background: #f6eadb; border-radius: 2px; box-shadow: 0 1px 2px #0008, 0 .6rem 1.6rem #0006; }
+.specimen .plate-link .plate { width: min(46%,21rem); margin: .3rem 0 1rem 1.6rem; }
+.plate-link:focus-visible .plate { outline: 2px solid var(--brass); outline-offset: 3px; }
+.specimen .costumes { gap: .8rem; clear: none; margin-top: 1rem; }
 .cut { width: 2.6rem; color: #8a9d84; margin-top: 1rem; }
 .day, .entry, .gal, .muted { font: 1.125rem/1.65 var(--book); overflow-wrap: anywhere; }
 .day { margin: 0 0 2rem; }
@@ -237,6 +241,7 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .st-key-keep [data-testid=stElementContainer], .st-key-keep iframe { height: calc(clamp(300px,79vw,440px) + 56px); }
 }
 @media (max-width: 44rem) {
+  .specimen .plate-link .plate { float: none; display: block; width: 100%; max-width: 21rem; margin: 0 auto 1.1rem; }
   .mast { display: block; margin: 0; }
   .mast h1 { font-size: clamp(1.42rem,7.2vw,2.2rem); }
   .intro { font-size: .96rem; }
