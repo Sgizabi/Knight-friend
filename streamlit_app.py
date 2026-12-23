@@ -375,8 +375,9 @@ def archive_tab():
     st.html(home.journal_heading(entries))
     if not saved or chronicle.moment(saved["born"]) != chronicle.moment(identity.get("born")):
         st.caption("The older crafts and building sketches are unavailable in this copy.")
-    section = st.segmented_control("Collection", ["All", "Keep", "Works", "Bestiary"],
-                                   default="All", key="archive_section", label_visibility="collapsed")
+    chooser = st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", gap="xsmall")
+    section = chooser.segmented_control("Collection", ["All", "Keep", "Works", "Bestiary"], width="content",
+                                        default="All", key="archive_section", label_visibility="collapsed")
     selected = [e for e in entries if section in (None, "All", e.section)]
     if not selected:
         st.caption("No dated entries in this collection yet.")
@@ -390,6 +391,8 @@ def archive_tab():
         st.session_state[key] = max(0, min(len(pages) - 1, st.session_state[key] + step))
 
     if len(pages) > 1:
+        chooser.button("Latest", key="archive_latest", help="Go to the newest page", on_click=turn, args=(len(pages),),
+                       disabled=st.session_state.get(key) == len(pages) - 1)
         with st.container(horizontal=True, vertical_alignment="center", gap="small"):
             st.button("←", key="archive_back", help="Previous page", on_click=turn, args=(-1,),
                       disabled=not st.session_state.get(key))
@@ -400,6 +403,10 @@ def archive_tab():
     else:
         leaf = 0
     st.html(home.journal_page(pages[leaf][1], leaf + 1, len(pages)))
+    if len(pages) > 1:   # (brain/observatory.html returns you to the top of the leaf when these turn it)
+        with st.container(horizontal=True, horizontal_alignment="distribute"):
+            st.button("← Earlier", key="archive_end_back", on_click=turn, args=(-1,), disabled=leaf == 0)
+            st.button("Later →", key="archive_end_forward", on_click=turn, args=(1,), disabled=leaf == len(pages) - 1)
 
 
 with tabs["Archive"]:

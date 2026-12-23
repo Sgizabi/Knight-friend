@@ -220,6 +220,13 @@ assert "portrait" not in " ".join(m.value for m in at.markdown).lower()
 (T / "docs" / "gallery").mkdir(parents=True, exist_ok=True)
 (T / "docs" / "gallery" / "x.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'><rect width='9' height='9'/></svg>", encoding="utf-8")
 (T / "world" / "gallery.json").write_text(json.dumps([{"file": "gallery/x.svg", "title": "Stair stones", "time": "2026-01-01T09:00:00+00:00", "subject": "stones"}]), encoding="utf-8")
+# (and an archive with two crafts on each of thirty days, for turning its pages)
+_born = _now - _dt.timedelta(days=40)
+_who = json.loads((T / "world" / "identity.json").read_text(encoding="utf-8"))
+(T / "world" / "identity.json").write_text(json.dumps({**_who, "born": _born.isoformat()}), encoding="utf-8")
+(T / "docs" / "data" / "archive.json").write_text(json.dumps({"born": _born.isoformat(), "maps": [], "objects": [
+    [(_born.replace(hour=15, minute=m) + _dt.timedelta(days=d)).isoformat(), "Oak peg", ""] for d in range(1, 31) for m in (0, 30)]}),
+    encoding="utf-8")
 _st.cache_data.clear()
 at = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
 at.secrets["github_token"] = "test-token"
@@ -229,6 +236,27 @@ _labels = [x.label for x in at.tabs]
 assert _labels.index("Gallery") == _labels.index("Workshop") + 1
 assert _labels.index("Archive") == _labels.index("Bestiary") + 1
 assert any("The first waking" in item and 'class="journal"' in item for item in shown(at))
+def leaf():
+    return next(item for item in shown(at) if 'class="journal"' in item)
+
+
+def turned():   # what the reader sees after turning: the page shown, and which arrows are closed
+    keys = ("archive_back", "archive_forward", "archive_latest", "archive_end_back", "archive_end_forward")
+    assert not at.exception, at.exception
+    number, total = map(int, _re.search(r"Page (\d+) of (\d+)", leaf()).groups())
+    return number, total, "".join("x" if at.button(key=k).disabled else "o" for k in keys)
+
+
+_total = turned()[1]   # (his own records are in there too, so the number of pages grows)
+assert _total > 2 and turned()[::2] == (1, "xooxo"), turned()
+at.button(key="archive_end_forward").click().run()
+assert turned() == (2, _total, "ooooo"), turned()
+at.button(key="archive_latest").click().run()
+assert turned() == (_total, _total, "oxxox") and "The first waking" not in leaf(), turned()
+at.button(key="archive_end_back").click().run()
+assert turned() == (_total - 1, _total, "ooooo"), turned()
+at.selectbox(key="archive_leaf_All").set_value(0).run()
+assert turned()[::2] == (1, "xooxo"), turned()
 assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
 
 # 7. sitting by the fire (?fire): he lets them in, they ask one thing and say goodbye; it goes to him as a visit

@@ -303,12 +303,29 @@ def journal_heading(entries):
             'Names and illustrations come from today’s books.</div></div>')
 
 
+def journal_moments(entries):
+    """One list per place on the page: a day's crafts share the place of its first craft, everything else stands alone."""
+    moments, days = [], {}
+    for entry in entries:
+        if entry.label != "Craft":
+            moments.append([entry])
+            continue
+        day = keep_time(entry.stamp.isoformat()).date()
+        if day in days:
+            days[day].append(entry)
+        else:
+            days[day] = [entry]
+            moments.append(days[day])
+    return moments
+
+
 def journal_pages(entries, size=12):
     """Page breaks stay fixed as new work arrives. Each leaf carries its own dates."""
     result = []
-    for start in range(0, len(entries), size):
-        page = entries[start:start + size]
-        a, b = [keep_time(e.stamp.isoformat()).date() for e in (page[0], page[-1])]
+    moments = journal_moments(entries)
+    for start in range(0, len(moments), size):
+        page = moments[start:start + size]
+        a, b = [keep_time(m[0].stamp.isoformat()).date() for m in (page[0], page[-1])]
         span = b.strftime("%d %b %Y")
         if a != b:
             start_format = "%d %b %Y" if a.year != b.year else "%d %b" if a.month != b.month else "%d"
@@ -321,23 +338,36 @@ def survey(layout):
     # Only occupied plots in this export. The hall is a landmark, not a repair history.
     buildings = [{"plot": i, "finished": done} for i, _, done in layout]
     art = landscape({"buildings": buildings}).replace("currentColor", "#76684b")
-    key = "".join(f'<li>Plot {i} · {escape(name)} · {"built" if done else "under construction"}</li>'
-                  for i, name, done in layout)
+    key = "".join(f'<li>{escape(name[:1].upper() + name[1:])} · {"built" if done else "under construction"}</li>'
+                  for _, name, done in layout)
     return (f'<figure>{cut_image(art, "survey")}<figcaption>Plot sketch · buildings only</figcaption></figure>'
             + (f"<ul>{key}</ul>" if key else "No buildings on the recorded plots."))
 
 
-def journal_page(entries, number, total):
+def days_crafts(crafts):
+    """Several crafts from one day, folded. Each keeps its own time, name and description."""
+    items = "".join(f'<li><time>{keep_time(c.stamp.isoformat()):%H:%M}</time><div><strong dir="auto">{escape(c.title)}</strong>'
+                    + (f'<div dir="auto">{escape(c.text)}</div>' if c.text else "") + "</div></li>" for c in crafts)
+    return (f'<small>Crafts</small><h4>Made {len(crafts)} things</h4>'
+            f'<details><summary>See each one</summary><ul class="made">{items}</ul></details>')
+
+
+def journal_page(moments, number, total):
     parts = []
     day = None
     cuts = {"Craft": "craft", "Drawing": "draw", "Writing": "write", "Workshop": "build",
             "Building completed": "raise", "First recorded visit": "study", "Awakening": "rest"}
-    for entry in entries:
+    for entry, *more in moments:
         time = keep_time(entry.stamp.isoformat())
         if time.date() != day:
             day = time.date()
             parts.append(f'<h3>{date_label(day)} <small>{day.strftime("%A")}</small></h3>')
         mark = margin({"activity": cuts.get(entry.label.split(" · ")[0])})
+        if more:
+            until = keep_time(more[-1].stamp.isoformat())
+            parts.append(f'<article><aside>{time:%H:%M}<span class="until">to {until:%H:%M}</span>{mark}</aside>'
+                         f'<div>{days_crafts([entry, *more])}</div></article>')
+            continue
         picture = field_guide.image(entry.plate, entry.title) if entry.plate else ""
         body = f'<div class="prose" dir="auto">{escape(entry.text)}</div>' if entry.text else ""
         if entry.label == "Writing":

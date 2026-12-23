@@ -60,7 +60,8 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(entries, sorted(set(entries)))
         self.assertFalse(any(90 <= (e.stamp - START).days < 98 for e in entries))
         self.assertEqual([e.stamp for e in entries if e.label == "Building completed"], [c.moment(stamp(5))])
-        self.assertEqual([e for _, page in leaves for e in page], entries)
+        self.assertEqual(sorted(e for _, page in leaves for moment in page for e in moment), entries)
+        self.assertEqual(sum(len(page) for _, page in leaves), 357 + 5)   # (two crafts a day share one place)
         self.assertEqual(html.count("<article>"), 12)
         self.assertLess(len(html.encode()), 50000)
         self.assertEqual(saved, c.index_exports(states[::-1]))
@@ -76,7 +77,7 @@ class ArchiveTest(unittest.TestCase):
         work = dict(title="Winding stair", slug="stairs", started=stamp(3), updated=stamp(4), next="PRIVATE")
         gallery = [dict(file="gallery/oak.svg", title="Oak", time=stamp(6), subject="PRIVATE")]
         entries = c.timeline(NOW, IDENTITY, book, [work, work], private + [piece, piece], gallery, {})
-        html = home.journal_page(entries, 1, 1)
+        html = home.journal_page(home.journal_moments(entries), 1, 1)
         self.assertNotIn("PRIVATE", html)
         self.assertNotIn("<script>", html)
         self.assertIn("&lt;ink&gt;", html)
@@ -90,7 +91,38 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(len(entries), 2)
         self.assertEqual(c.timeline(NOW, {}, [], [], [], [], {}), [])
         late = c.timeline(NOW, {}, [], [], [dict(time=stamp(1, -5), title="Ink", text="Blue")], [], {})
-        self.assertIn("January 1, 2025", home.journal_page(late, 1, 1))
+        self.assertIn("January 1, 2025", home.journal_page([late], 1, 1))
+
+    def test_days_crafts(self):
+        def craft(day, hour, name, text=""):
+            return c.Entry(c.moment(stamp(day, hour)), "Works", "Craft", name, text)
+
+        one, other = craft(1, 0, "Oak spoon"), craft(3, 0, "Late night peg")
+        visit = c.Entry(c.moment(stamp(2, 3)), "Bestiary", "First recorded visit", "The Fool")
+        three = [craft(2, 2, "<b>Peg</b>", "Whittled & smoothed"), craft(2, 4, "Peg"), craft(2, 20, "Peg", "From pine")]
+        entries = sorted([one, visit, *three, other])
+        moments = home.journal_moments(entries)
+        # 20 hours past START is 04:00 UTC the next day: still the same day by the keep's clock
+        self.assertEqual(moments, [[one], three, [visit], [other]])
+        html = home.journal_page(moments, 1, 1)
+        self.assertIn("Made 3 things", html)
+        self.assertNotIn("Made 1 thing", html)
+        self.assertEqual(html.count("<li>"), 3)
+        self.assertEqual(html.count("<article>"), 4)
+        for shown in ("<time>05:00</time>", "<time>07:00</time>", "<time>23:00</time>", "to 23:00",
+                      "&lt;b&gt;Peg&lt;/b&gt;", "Whittled &amp; smoothed", "From pine"):
+            self.assertIn(shown, html)
+        self.assertNotIn("<b>Peg", html)
+        # another craft joins its own day, so nothing already on a leaf moves
+        for extra in (craft(1, 5, "Oak bowl"), craft(2, 6, "Oak lid")):
+            after = home.journal_moments(sorted([*entries, extra]))
+            self.assertEqual([m[0] for m in after], [m[0] for m in moments])
+
+    def test_building_names(self):
+        html = home.survey(((0, "the forge", stamp(1)), (3, "<bath>", "")))
+        self.assertIn("<li>The forge · built</li>", html)
+        self.assertIn("<li>&lt;bath&gt; · under construction</li>", html)
+        self.assertNotIn("Plot 0", html)
 
     def test_no_guessed_map(self):
         b = dict(plot=2, name="The workshop", finished=None)

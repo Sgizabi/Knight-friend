@@ -97,11 +97,29 @@
       if (field != null) target.scrollIntoView({block:'center'});
     });
   }
+  // The arrows below an archive leaf: once the new leaf is in place, start reading it from its top.
+  let turning;
+  abort.signal.addEventListener('abort', () => turning?.disconnect());
+  function leafTop(panel) {
+    const label = () => panel?.querySelector('.journal footer')?.textContent, was = label();
+    if (!was) return;
+    turning?.disconnect();
+    turning = new MutationObserver(() => {
+      if (!label() || label() === was) return;
+      turning.disconnect();
+      const leaf = panel.querySelector('.journal');
+      leaf.tabIndex = -1;
+      leaf.focus({preventScroll:true});
+      leaf.scrollIntoView({block:'start'});
+    });
+    turning.observe(panel, {childList:true, subtree:true, characterData:true});
+  }
   host.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b && b === menu()) return openMenu(b.getAttribute('aria-expanded') !== 'true');
     if (b?.matches('.stTabs [role=tab]')) return destination();
     if (!e.target.closest('[role=tablist]')) openMenu(false);
+    if (b?.closest('.st-key-archive_end_back,.st-key-archive_end_forward')) return leafTop(b.closest('[role=tabpanel]'));
     const name = b?.matches('.brand') ? 'Keep' : b?.matches('.read-diary') ? 'Diary' : b?.matches('.read-field') ? 'Bestiary' : '';
     if (name) {
       // The Jester can temporarily change labels. These slots precede both optional tabs.
