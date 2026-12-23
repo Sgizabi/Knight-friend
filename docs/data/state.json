@@ -73,17 +73,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-23T02:30:33+00:00",
+    "since": "2026-12-23T02:33:35+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "count each stone in the courtyard walls, note their sizes and any odd shapes, to give the mind a simple task and maybe find material for future repairs",
-    "thought": "I've been stitching stone puzzles all night. My mind's still buzzing, but the fire's crackle is pulling me toward the walls. I could use a change."
+    "note": "continue counting each stone, noting size and odd shapes for future repairs",
+    "thought": "The wind is loud and the fire crackles. I’m restless after a lot of crafting. I’ll get back to the simple stone counting I started earlier this evening."
   },
   "needs": {
-    "rest": 86.2,
+    "rest": 83.2,
     "warmth": 91.0,
-    "inspiration": 5.8,
+    "inspiration": 17.8,
     "spirit": 76.5
   },
   "needs_prev": {
@@ -92,7 +92,7 @@
     "inspiration": 5.8,
     "spirit": 77.1
   },
-  "needs_at": "2026-12-23T02:30:33+00:00",
+  "needs_at": "2026-12-23T02:33:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3095,5 +3095,5 @@
       }
     }
   },
-  "exported": "2026-12-23T02:30:33+00:00"
+  "exported": "2026-12-23T02:33:35+00:00"
 }
