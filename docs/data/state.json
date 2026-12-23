@@ -72,15 +72,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-23T04:00:45+00:00",
+    "applied_until": "2026-12-23T04:30:34+00:00",
     "live_thought": {
-      "text": "The fire crackles, stones stay cold, I watch the sparks.",
-      "time": "2026-12-23T04:00:45+00:00"
+      "text": "The fire crackles, cold stone under my boots, I stare at the flames.",
+      "time": "2026-12-23T04:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-23T04:00:45+00:00",
+    "since": "2026-12-23T04:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -88,18 +88,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 72.5,
+    "warmth": 89.2,
+    "inspiration": 53.8,
+    "spirit": 74.2
+  },
+  "needs_prev": {
     "rest": 71.7,
     "warmth": 88.9,
     "inspiration": 53.8,
     "spirit": 74.8
   },
-  "needs_prev": {
-    "rest": 71.5,
-    "warmth": 89.5,
-    "inspiration": 53.8,
-    "spirit": 75.4
-  },
-  "needs_at": "2026-12-23T04:00:45+00:00",
+  "needs_at": "2026-12-23T04:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -157,14 +157,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2834,7 +2834,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T04:00:45+00:00",
+    "updated": "2026-12-23T04:30:34+00:00",
     "seen_until": "2026-12-23T02:25:32+00:00"
   },
   "gift_count": 1,
@@ -3068,7 +3068,32 @@
         "with": "watcher-202612230709",
         "render": "larva",
         "nature": "gentle",
-        "times": 1
+        "times": 1,
+        "stance": "size up",
+        "stance_says": "They are sizing each other up."
+      },
+      {
+        "id": "watcher-202612230709",
+        "kind": "watcher",
+        "start": "2026-12-23T06:29:48+00:00",
+        "end": "2026-12-23T07:13:48+00:00",
+        "variant": {
+          "size": 0.91,
+          "hue": 0.035,
+          "mark": "scarred",
+          "age": ""
+        },
+        "with": "larva-202612230533",
+        "render": "watcher",
+        "nature": "hostile",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "a shadow across the window, far too high",
+        "stance": "size up",
+        "stance_says": "They are sizing each other up."
       }
     ],
     "seeing": 2,
@@ -3119,5 +3144,5 @@
       }
     }
   },
-  "exported": "2026-12-23T04:00:45+00:00"
+  "exported": "2026-12-23T04:30:34+00:00"
 }
