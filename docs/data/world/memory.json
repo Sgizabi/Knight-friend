@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the courtyard doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.234,
-    "craft": 24.234
+    "repair": 24.265,
+    "craft": 24.265
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 5,
+  "entries_since_condense": 6,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 138,
-      "strength": 11.049,
+      "strength": 10.607,
       "last": "2026-12-23T02:39:41+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-15T23:00:46+00:00",
       "times": 2,
-      "strength": 0.321,
+      "strength": 0.308,
       "last": "2026-12-18T02:30:35+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 22,
-      "strength": 6.192,
+      "strength": 5.944,
       "last": "2026-12-21T02:33:37+00:00"
     },
     {
@@ -74,7 +74,7 @@
       "kind": "creative",
       "invented": "2026-12-19T13:00:48+00:00",
       "times": 1,
-      "strength": 0.318,
+      "strength": 0.305,
       "last": "2026-12-19T13:00:49+00:00"
     }
   ],
@@ -94,26 +94,15 @@
     "Wind rattles the window, I’ll tighten it soon."
   ],
   "last_glance": "2026-12-23T13:00:49+00:00",
-  "visits_seen_until": "2026-12-23T02:25:32+00:00",
+  "visits_seen_until": "2026-12-23T13:25:34+00:00",
   "visits_today": {
     "date": "20261216",
     "gift_each": {},
     "game": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261222",
-  "beings_since": [
-    {
-      "time": "2026-12-23T06:30:40+00:00",
-      "kind": "larva",
-      "text": "It woke you in the night. A streak of light crosses the sky and something comes down on the plain with a thud you feel in your chest. A soft glow moving through the long grass. A faint chirring, like a cricket singing underwater. Then you see it: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. And it is not alone: a face at the window, far too high up, long and pale, watching without blinking. They are sizing each other up. the Starfallen Larva: It uncoils its vast, glowing bulk and sways its massive head toward the high window, the gale pressing against its skin as it studies the pale figure. the Window Watcher: It presses its pale form flat against the high window glass and holds its posture rigid, its old scar pale against the dark stone as it gazes down at the glowing grub wi"
-    },
-    {
-      "time": "2026-12-23T07:00:36+00:00",
-      "kind": "watcher",
-      "text": "It woke you in the night. A shadow across the window, far too high. The glass fogs from the outside. Then you see it: a face at the window, far too high up, long and pale, watching without blinking. And it is not alone: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. They are sizing each other up. The other one is here too, and you have met it already. You chose to watch: I stay where I am and keep my eyes on the face. What happened: You watch. The long pale face presses against the high glass, and the wind shatters the pane, letting the gale tear at the keep's interior. It does some harm to the keep."
-    }
-  ],
+  "questions_date": "20261223",
+  "beings_since": [],
   "last_encounter": "2026-12-23T07:00:42+00:00",
   "games": {
     "tictactoe": {

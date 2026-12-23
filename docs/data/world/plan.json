@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-23T11:30:34+00:00",
-  "mood": "restless",
-  "applied_until": "2026-12-23T13:00:49+00:00",
+  "start": "2026-12-23T13:32:41+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "fire",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The wind keeps testing the roof."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to check the forge bellows again."
+      ]
+    },
+    {
+      "place": "window",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "cloud",
+      "note": "",
+      "thoughts": [
+        "Wonder if the larva will return."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Count the stones before the next storm."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Wind rattles the window, I’ll tighten it soon.",
-    "time": "2026-12-23T13:00:49+00:00"
-  }
+  ]
 }

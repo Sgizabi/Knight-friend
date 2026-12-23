@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-15T15:01:47+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "music",
-    "text": "I checked the stair again. Mortar still holds, no shift. A mouse darted across the floor near the hearth, snatched a crumb, then vanished. The fire crackled steady, no complaints.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T17:01:47+00:00",
     "activity": "craft",
     "mood": "content",
@@ -506,6 +497,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I kept counting the courtyard stones while the gale hammered the roof. Most blocks are the same size, but a few are oddly rounded, like someone tried to smooth them with a stone. The wind slipped a loose slab a millimeter and I nudged it back. A hare darted across the yard, ears flat, and vanished into the plain. The fire crackled louder whenever I shifted a stone, like it wanted credit. I found a tiny chip that could become a replacement for a missing corner. I slipped it into my pocket instead of a glass shard this time. The night feels louder than usual.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T13:32:41+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I set the new handheld stone puzzle on the table. The pieces lock together without any wobble. The fire popped a little as the wind pushed harder against the roof. A crow landed on the low wall and stared at me for a moment before taking off. I slipped the puzzle into the desk drawer after testing it, then swept a stray glass shard from the floor into my coat pocket.",
     "creations": []
   }
 ]
