@@ -1286,7 +1286,8 @@
         "doing": "It uncurls slowly, dragging its pale bulk through the crater mud toward the south wall. It presses its head against the cold stone, listening for the thump of the internal gear.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "watcher-202612230709",

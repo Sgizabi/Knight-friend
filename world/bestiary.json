@@ -1,5 +1,5 @@
 {
-  "points": 100,
+  "points": 102,
   "step": 2,
   "kinds": {
     "fog": {
@@ -80,8 +80,8 @@
       "name": "Glowing Chrysalis",
       "note": "I stayed by the hearth and called out. It pressed its flank to the wall, soaking up the fire’s heat, and its light grew steadier.",
       "first": "2026-12-07T03:23:00+00:00",
-      "count": 1,
-      "last": "2026-12-07T03:23:00+00:00",
+      "count": 2,
+      "last": "2026-12-23T05:33:00+00:00",
       "tells": [
         "it glows brighter when it is content"
       ]

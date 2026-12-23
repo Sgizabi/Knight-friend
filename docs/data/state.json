@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 277,
-    "last_wake": "2026-12-23T05:00:45+00:00",
-    "nights_slept_through": 132
+    "last_wake": "2026-12-23T07:30:36+00:00",
+    "nights_slept_through": 133
   },
   "plan": {
-    "start": "2026-12-23T07:30:36+00:00",
+    "start": "2026-12-23T09:30:50+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-23T07:30:36+00:00",
+    "applied_until": "2026-12-23T09:30:50+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -50,7 +50,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-23T07:30:36+00:00",
+    "since": "2026-12-23T09:30:50+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -58,18 +58,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 97.5,
+    "warmth": 78.0,
+    "inspiration": 80.4,
+    "spirit": 65.2
+  },
+  "needs_prev": {
     "rest": 79.8,
     "warmth": 84.0,
     "inspiration": 76.1,
     "spirit": 66.5
   },
-  "needs_prev": {
-    "rest": 79.2,
-    "warmth": 83.5,
-    "inspiration": 76.1,
-    "spirit": 66.9
-  },
-  "needs_at": "2026-12-23T07:30:36+00:00",
+  "needs_at": "2026-12-23T09:30:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2807,7 +2807,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T07:30:36+00:00",
+    "updated": "2026-12-23T09:30:50+00:00",
     "seen_until": "2026-12-23T02:25:32+00:00"
   },
   "gift_count": 1,
@@ -2897,6 +2897,12 @@
         "end": "2026-12-24T15:24:30+00:00",
         "kind": "cloudy",
         "intensity": 1.0
+      },
+      {
+        "start": "2026-12-24T15:24:30+00:00",
+        "end": "2026-12-24T20:48:22+00:00",
+        "kind": "clear",
+        "intensity": 0.87
       }
     ],
     "effects": {
@@ -2967,16 +2973,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-23T07:00:00+00:00",
-      "end": "2026-12-23T08:00:00+00:00",
-      "kinds": []
-    },
-    {
-      "start": "2026-12-23T08:00:00+00:00",
-      "end": "2026-12-23T09:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-23T09:00:00+00:00",
       "end": "2026-12-23T10:00:00+00:00",
       "kinds": []
@@ -3040,36 +3036,33 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-23T15:00:00+00:00",
+      "end": "2026-12-23T16:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-23T16:00:00+00:00",
+      "end": "2026-12-23T17:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "larva-202612230533",
-        "kind": "larva",
-        "start": "2026-12-23T05:33:00+00:00",
-        "end": "2026-12-23T07:42:00+00:00",
-        "variant": {
-          "size": 1.12,
-          "hue": -0.005,
-          "mark": "",
-          "age": ""
-        },
-        "arrival": "meteor",
-        "with": "watcher-202612230709",
-        "caption": "You go closer, and it allows it. The pale grub uncurls its heavy body and presses its soft flank against the cool stone, its internal starlight flaring into a steady, warm amber as it rests there. You notice something about it: it glows bri",
-        "caption_at": "2026-12-23T06:33:21+00:00",
-        "chose": {
-          "choice": "approach",
-          "at": "2026-12-23T06:33:19+00:00"
-        },
-        "where": "keep",
-        "render": "larva",
-        "nature": "gentle",
-        "met": true,
-        "times": 1
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3124,5 +3117,5 @@
       }
     }
   },
-  "exported": "2026-12-23T07:30:36+00:00"
+  "exported": "2026-12-23T09:30:50+00:00"
 }
