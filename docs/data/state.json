@@ -3046,8 +3046,8 @@
         },
         "arrival": "meteor",
         "with": "watcher-202612230709",
-        "caption": "You speak; if it hears, it gives no sign. It presses its glowing flank against the cold stone, letting the warmth seep into its soft body without lifting its head further.",
-        "caption_at": "2026-12-23T06:30:44+00:00",
+        "caption": "You watch. It goes on with whatever it came for. The pale grub uncurls its massive body and shuffles slowly toward the base of the keep, its internal light pulsing softly against the dark stone. What it seems to want: food.",
+        "caption_at": "2026-12-23T06:32:03+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-23T06:32:01+00:00"
@@ -3136,5 +3136,5 @@
       }
     }
   },
-  "exported": "2026-12-23T06:32:01+00:00"
+  "exported": "2026-12-23T06:32:03+00:00"
 }
