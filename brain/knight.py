@@ -32,6 +32,7 @@ import continuity  # noqa: E402
 import field_journal  # noqa: E402
 import letterbox  # noqa: E402
 import site_builder  # noqa: E402
+import chronicle  # noqa: E402
 import visitors as visits  # noqa: E402
 import wake_store  # noqa: E402
 import weather  # noqa: E402
@@ -2721,6 +2722,7 @@ def run_session(args, mode):
                 for file in (DOCS / "data/world").glob("*"):
                     file.unlink()
                 print(f"::warning::Display mirror stale ({err})")
+            chronicle.update_index(ROOT, DOCS)
             wake_store.prepare(ROOT, work, inbox)
         finally:
             WORLD, DOCS = original

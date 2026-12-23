@@ -227,6 +227,8 @@ at.run()
 assert not at.exception, at.exception
 _labels = [x.label for x in at.tabs]
 assert _labels.index("Gallery") == _labels.index("Workshop") + 1
+assert _labels.index("Archive") == _labels.index("Bestiary") + 1
+assert any("The first waking" in item and 'class="journal"' in item for item in shown(at))
 assert any("Stair stones" in m.value for m in at.tabs[_labels.index("Gallery")].markdown)
 
 # 7. sitting by the fire (?fire): he lets them in, they ask one thing and say goodbye; it goes to him as a visit

@@ -133,7 +133,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "home")
+BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home")
 
 
 def fresh_brain():
@@ -160,6 +160,7 @@ except Exception:
     pass
 import fireside  # noqa: E402
 import home  # noqa: E402
+import chronicle  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
@@ -292,7 +293,7 @@ asset_base = os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RA
 payload = json.dumps({"state": keep_state, "svgs": svgs, "asset_base": asset_base})
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
 GALLERY_SHOWN = bool(gallery)
-tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
+tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Archive", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
               + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
 records = home.field_guide.records(bestiary)
 home.field_guide.BASE = asset_base or ""   # the drawings load from the website, only as they scroll into view
@@ -351,6 +352,58 @@ with tabs["Diary"]:
         st.markdown("<p class='muted'>The diary is empty.</p>", unsafe_allow_html=True)
     else:
         st.html(home.daybook(diary, when))
+
+
+# The archive uses the deployed index. No extra network wait on Keep or Visit.
+@st.cache_data(max_entries=2, show_spinner=False)
+def saved_archive(path, version):
+    return chronicle.read_index(path)
+
+
+@st.fragment
+def archive_tab():
+    path = ROOT / "docs/data/archive.json"
+    try:
+        saved = saved_archive(path, path.stat().st_mtime_ns)
+    except OSError:
+        saved = {}
+    entries = chronicle.timeline(page_time, identity, records, memory.get("projects"),
+                                 writings, gallery, saved)
+    if not entries:
+        st.caption("No dated public entries are available yet.")
+        return
+    st.html(home.journal_heading(entries))
+    if not saved or chronicle.moment(saved["born"]) != chronicle.moment(identity.get("born")):
+        st.caption("The older crafts and building sketches are unavailable in this copy.")
+    section = st.segmented_control("Collection", ["All", "Keep", "Works", "Bestiary"],
+                                   default="All", key="archive_section", label_visibility="collapsed")
+    selected = [e for e in entries if section in (None, "All", e.section)]
+    if not selected:
+        st.caption("No dated entries in this collection yet.")
+        return
+    pages = home.journal_pages(selected)
+    key = "archive_leaf_" + (section or "All")
+    if st.session_state.get(key, 0) >= len(pages):
+        st.session_state[key] = 0
+
+    def turn(step):
+        st.session_state[key] = max(0, min(len(pages) - 1, st.session_state[key] + step))
+
+    if len(pages) > 1:
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.button("←", key="archive_back", help="Previous page", on_click=turn, args=(-1,),
+                      disabled=not st.session_state.get(key))
+            leaf = st.selectbox("Archive page", range(len(pages)), format_func=lambda i: pages[i][0],
+                                key=key, label_visibility="collapsed")
+            st.button("→", key="archive_forward", help="Next page", on_click=turn, args=(1,),
+                      disabled=leaf == len(pages) - 1)
+    else:
+        leaf = 0
+    st.html(home.journal_page(pages[leaf][1], leaf + 1, len(pages)))
+
+
+with tabs["Archive"]:
+    archive_tab()
 
 
 # ------------------------------------------------------------------ games: the game stone (brain/games.py, docs/games.js)

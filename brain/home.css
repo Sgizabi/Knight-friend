@@ -269,3 +269,41 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .rail .brand { font-size: 1.07rem; gap: .35rem; }
   .rail .menu { margin-right: 1.7rem; gap: .25rem; }
 }
+
+/* Dated journal leaves, shared with the field guide. */
+.journal-intro { display:flex; align-items:center; gap:1rem; color:var(--ash); font:1.06rem/1.4 var(--book); }
+.journal-intro strong { display:block; color:var(--paper); font:1.38rem/1.5 var(--display); }
+.journal-crest { width:3.3rem; flex:none; }
+.journal {
+  --ink:#322925; --rust:#843e2c;
+  color:var(--ink); background:linear-gradient(95deg,#dfcba8,#f4e9ce 3%,#f5ecd6 70%,#eee0c2);
+  padding:clamp(1rem,4vw,3rem); font:1.12rem/1.52 var(--book); overflow-wrap:anywhere;
+  border-radius:2px; box-shadow:0 3px #978262,0 5px #ddc9a9,0 12px 25px #0004;
+}
+.stTabs .journal h3, .stTabs .journal h4 { color:var(--ink); margin:0; padding:0; }
+.stTabs .journal h3 {
+  font-size:clamp(1.4rem,3vw,1.8rem); padding-bottom:.4rem; border-bottom:1px solid #a58c66;
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:0 1rem; justify-content:space-between;
+}
+.stTabs .journal article + h3 { margin-top:1.5rem; }
+.stTabs .journal h4 { font-size:1.38rem; line-height:1.25; margin:.17rem 0 .42rem; }
+.journal article { display:grid; grid-template-columns:5rem minmax(0,1fr); }
+.journal article > div { border-left:1px solid #b8a582; padding:1.05rem 0 .55rem 1.4rem; display:flow-root; }
+.journal aside { font-variant-numeric:tabular-nums; padding-top:1.2rem; color:#604f3d; }
+.journal .cut { display:block; width:2.15rem; margin-top:.5rem; filter:brightness(.48); }
+.journal small, .journal figcaption, .journal footer {
+  font:600 .78rem/1.45 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--rust);
+}
+.journal .plate { width:min(32%,9rem); margin:0 0 .5rem 1rem; }
+.journal figure { margin:.5rem 0; }
+.journal .survey { display:block; width:100%; max-width:26rem; }
+.journal ul { padding-left:1.25rem; margin:.6rem 0; }
+.journal summary { cursor:pointer; color:var(--rust); font-style:italic; padding-block:.45rem; }
+.journal footer { text-align:center; border-top:1px solid #b8a582; padding-top:.85rem; margin-top:1.5rem; }
+@media(max-width:35rem) {
+  .journal article { grid-template-columns:3.55rem minmax(0,1fr); }
+  .journal article > div { padding-left:.8rem; }
+  .journal .plate { float:none; display:block; width:7rem; margin:0 0 .8rem; }
+  .journal-crest { width:2.4rem; }
+  .journal-intro strong { font-size:1.13rem; }
+}

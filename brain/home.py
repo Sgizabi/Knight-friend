@@ -27,6 +27,7 @@ CREST = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 76" width="64
 # label order so the absence of a gallery or a games table shifts no sign.
 SIGNS = {
     "Keep": "M2 8l10-4 10 4 M5 7v13h14V7 M9 20v-7h3v7 M15 10h1v3h-1z M2 20h20",
+    "Archive": "M4 3h16v5H4zM6 8v13h12V8M10 12h4M8 3v5M16 3v5",
     "Diary": "M3 4l6-1 3 2 4-2 5 1v15l-5-1-4 2-4-2-5 1z M12 5v15 M6 8l3 1 M6 12l3 1",
     "Visit": "M3 21V4h4v3h3V3h4v4h3V4h4v17H3 M8 21v-7l4-3 4 3v7 M12 12v9",
     "Games": "M2 19l5-10h11l4 10z M8 14h10 M10 10l-2 9 M15 10l1 9 M12 8V4l2-2 2 2v4z",
@@ -129,7 +130,7 @@ def landscape(keep):
 
 
 def cut_image(svg, style):
-    markup = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    markup = svg if "xmlns=" in svg else svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
     data = b64encode(markup.encode()).decode("ascii")
     return f'<img alt="" class="{style}" src="data:image/svg+xml;base64,{data}">'
 
@@ -289,3 +290,62 @@ def correspondence(item, when):
         reply = '<div class="muted">It read this, but didn’t write back.</div>'
     # The wake recorded in letters.jsonl can be later than the visitor's submission.
     return dated(item, f"From {who} · recorded", body + f'<div class="reply">{reply}</div>', when, "letter")
+
+
+def journal_heading(entries):
+    first = keep_time(entries[0].stamp.isoformat())
+    last = keep_time(entries[-1].stamp.isoformat())
+    span = date_label(first)
+    if last.date() != first.date():
+        span += " – " + date_label(last)
+    return (f'<div class="journal-intro">{cut_image(CREST, "journal-crest")}'
+            f'<div><strong>{span}</strong>Dated records only · keep time (UTC−5). '
+            'Names and illustrations come from today’s books.</div></div>')
+
+
+def journal_pages(entries, size=12):
+    """Page breaks stay fixed as new work arrives. Each leaf carries its own dates."""
+    result = []
+    for start in range(0, len(entries), size):
+        page = entries[start:start + size]
+        a, b = [keep_time(e.stamp.isoformat()).date() for e in (page[0], page[-1])]
+        span = b.strftime("%d %b %Y")
+        if a != b:
+            start_format = "%d %b %Y" if a.year != b.year else "%d %b" if a.month != b.month else "%d"
+            span = a.strftime(start_format) + "–" + span
+        result.append((f"{len(result) + 1}  ·  {span}", page))
+    return result
+
+
+def survey(layout):
+    # Only occupied plots in this export. The hall is a landmark, not a repair history.
+    buildings = [{"plot": i, "finished": done} for i, _, done in layout]
+    art = landscape({"buildings": buildings}).replace("currentColor", "#76684b")
+    key = "".join(f'<li>Plot {i} · {escape(name)} · {"built" if done else "under construction"}</li>'
+                  for i, name, done in layout)
+    return (f'<figure>{cut_image(art, "survey")}<figcaption>Plot sketch · buildings only</figcaption></figure>'
+            + (f"<ul>{key}</ul>" if key else "No buildings on the recorded plots."))
+
+
+def journal_page(entries, number, total):
+    parts = []
+    day = None
+    cuts = {"Craft": "craft", "Drawing": "draw", "Writing": "write", "Workshop": "build",
+            "Building completed": "raise", "First recorded visit": "study", "Awakening": "rest"}
+    for entry in entries:
+        time = keep_time(entry.stamp.isoformat())
+        if time.date() != day:
+            day = time.date()
+            parts.append(f'<h3>{date_label(day)} <small>{day.strftime("%A")}</small></h3>')
+        mark = margin({"activity": cuts.get(entry.label.split(" · ")[0])})
+        picture = field_guide.image(entry.plate, entry.title) if entry.plate else ""
+        body = f'<div class="prose" dir="auto">{escape(entry.text)}</div>' if entry.text else ""
+        if entry.label == "Writing":
+            body = f'<details><summary>Read the piece</summary>{body}</details>'
+        if entry.label == "Recorded layout":
+            body = survey(entry.layout)
+        parts.append(f'<article><aside>{time:%H:%M}{mark}</aside><div>{picture}'
+                     f'<small>{escape(entry.label)}</small><h4 dir="auto">{escape(entry.title)}</h4>'
+                     f'{body}</div></article>')
+    return (f'<section class="journal">{"".join(parts)}'
+            f'<footer>Page {number} of {total}</footer></section>')
