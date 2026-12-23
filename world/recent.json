@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-15T13:01:45+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "music",
-    "text": "I inspected the stair once more, tapped a wobbling stone and smoothed it with fresh mortar. A sparrow inspected the new holder, pecked briefly and flew off. The wind nudged the roof boards but they stayed. I placed another shard of glass into the jar on the desk.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T15:01:47+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -507,6 +498,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I dropped the wooden floor puzzle into the slot near the hearth. It fit snug, no wiggle. The wind slammed the roof, rattling the new boards. A mouse darted under the bench and stole a crumb. I slipped another glass shard into my coat before it clanged.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T02:40:43+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I kept counting the courtyard stones while the gale hammered the roof. Most blocks are the same size, but a few are oddly rounded, like someone tried to smooth them with a stone. The wind slipped a loose slab a millimeter and I nudged it back. A hare darted across the yard, ears flat, and vanished into the plain. The fire crackled louder whenever I shifted a stone, like it wanted credit. I found a tiny chip that could become a replacement for a missing corner. I slipped it into my pocket instead of a glass shard this time. The night feels louder than usual.",
     "creations": []
   }
 ]

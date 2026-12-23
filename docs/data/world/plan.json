@@ -1,35 +1,38 @@
 {
-  "start": "2026-12-23T02:02:03+00:00",
-  "mood": "content",
+  "start": "2026-12-23T02:40:43+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "courtyard",
+      "action": "stand",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "Check stone edges for chips",
       "thoughts": [
-        "The wind sounds like a broken drum"
+        "These wind‑blown stones need extra care",
+        "Hope the hare didn’t steal any pieces"
       ]
     },
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "minutes": 25,
+      "emote": "spark",
+      "note": "Sharpen bellows rod",
       "thoughts": [
-        "Do I need more mortar on the east wall?"
+        "Tool feels dull, like my jokes",
+        "Fire’s mood matches the storm"
       ]
     },
     {
       "place": "bedroll",
-      "action": "sleep",
-      "minutes": 20,
+      "action": "sit",
+      "minutes": 15,
       "emote": "zzz",
-      "note": "",
+      "note": "Rest a bit before night deepens",
       "thoughts": [
-        "Hope the roof holds through the gale"
+        "Warmth still decent",
+        "Will the roof hold"
       ]
     }
   ]

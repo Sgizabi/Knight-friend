@@ -30,60 +30,62 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 276,
-    "last_wake": "2026-12-23T02:02:03+00:00",
+    "wakeups": 277,
+    "last_wake": "2026-12-23T02:40:43+00:00",
     "nights_slept_through": 131
   },
   "plan": {
-    "start": "2026-12-23T02:02:03+00:00",
-    "mood": "content",
+    "start": "2026-12-23T02:40:43+00:00",
+    "mood": "restless",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
+        "place": "courtyard",
+        "action": "stand",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "Check stone edges for chips",
         "thoughts": [
-          "The wind sounds like a broken drum"
+          "These wind‑blown stones need extra care",
+          "Hope the hare didn’t steal any pieces"
         ]
       },
       {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
+        "minutes": 25,
+        "emote": "spark",
+        "note": "Sharpen bellows rod",
         "thoughts": [
-          "Do I need more mortar on the east wall?"
+          "Tool feels dull, like my jokes",
+          "Fire’s mood matches the storm"
         ]
       },
       {
         "place": "bedroll",
-        "action": "sleep",
-        "minutes": 20,
+        "action": "sit",
+        "minutes": 15,
         "emote": "zzz",
-        "note": "",
+        "note": "Rest a bit before night deepens",
         "thoughts": [
-          "Hope the roof holds through the gale"
+          "Warmth still decent",
+          "Will the roof hold"
         ]
       }
-    ],
-    "applied_until": "2026-12-23T02:30:32+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-23T02:39:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-23T02:40:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting stones in the courtyard walls, noting sizes and odd shapes for future repairs",
-    "thought": "The wind is howling and the fire crackles. I’ve been counting stones all evening and the numbers are boring me. I could keep at it, but I’d rather switch to som"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.2,
+    "rest": 74.2,
     "warmth": 91.0,
-    "inspiration": 41.8,
+    "inspiration": 53.8,
     "spirit": 76.5
   },
   "needs_prev": {
@@ -92,7 +94,7 @@
     "inspiration": 5.8,
     "spirit": 77.1
   },
-  "needs_at": "2026-12-23T02:39:39+00:00",
+  "needs_at": "2026-12-23T02:40:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2827,8 +2829,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T02:02:03+00:00",
-    "seen_until": "2026-12-23T01:55:56+00:00"
+    "updated": "2026-12-23T02:40:43+00:00",
+    "seen_until": "2026-12-23T02:25:32+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3095,5 +3097,5 @@
       }
     }
   },
-  "exported": "2026-12-23T02:39:39+00:00"
+  "exported": "2026-12-23T02:40:43+00:00"
 }

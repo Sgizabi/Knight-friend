@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T02:39:39+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-23T02:40:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue counting stones in the courtyard walls, noting sizes and odd shapes for future repairs",
-  "thought": "The wind is howling and the fire crackles. I’ve been counting stones all evening and the numbers are boring me. I could keep at it, but I’d rather switch to som"
+  "note": "",
+  "thought": ""
 }
