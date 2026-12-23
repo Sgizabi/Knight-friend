@@ -30,75 +30,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 280,
-    "last_wake": "2026-12-23T17:32:45+00:00",
+    "wakeups": 281,
+    "last_wake": "2026-12-23T19:31:45+00:00",
     "nights_slept_through": 135
   },
   "plan": {
-    "start": "2026-12-23T17:31:43+00:00",
-    "mood": "content",
+    "start": "2026-12-23T19:31:45+00:00",
+    "mood": "restless",
     "steps": [
       {
         "place": "courtyard",
         "action": "pace",
         "minutes": 20,
-        "emote": "spark",
-        "note": "",
+        "emote": "question",
+        "note": "check roof boards for movement",
         "thoughts": [
-          "These boards feel tighter than yesterday"
+          "These boards feel like a jittery table"
         ]
       },
       {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
-        "note": "",
+        "emote": "question",
+        "note": "tighten bolts on bellows",
         "thoughts": [
-          "Forge bellows need a tighter screw"
+          "Bellows should stop sighing"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
+        "note": "collect twigs for fire",
+        "thoughts": [
+          "Twigs are the cheap coffee of the hearth"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
-        "note": "",
+        "emote": "question",
+        "note": "let warmth settle in my arms",
         "thoughts": [
-          "The heat still fights the wind"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Add the new puzzle to the inventory list"
+          "Fire still acts like a picky supervisor"
         ]
       }
-    ],
-    "applied_until": "2026-12-23T19:30:40+00:00",
-    "live_thought": {
-      "text": "Stone warm, fire steady, wind rattles window.",
-      "time": "2026-12-23T19:00:42+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-23T19:30:42+00:00",
-    "place": "repair:window",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-23T19:31:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Seal the crack to stop drafts and raise my inspiration when I look out.",
-    "thought": "The cracked window still lets the wind in and drags my inspiration down. I should mend it before the gale gets worse."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.3,
-    "warmth": 75.9,
+    "rest": 68.3,
+    "warmth": 80.1,
     "inspiration": 69.6,
-    "spirit": 71.6
+    "spirit": 81.9
   },
   "needs_prev": {
     "rest": 76.6,
@@ -106,7 +101,7 @@
     "inspiration": 69.6,
     "spirit": 72.1
   },
-  "needs_at": "2026-12-23T19:30:42+00:00",
+  "needs_at": "2026-12-23T19:31:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -187,8 +182,7 @@
       },
       "window": {
         "done": 2,
-        "needed": 2,
-        "damaged": true
+        "needed": 2
       },
       "stair": {
         "done": 3,
@@ -203,9 +197,7 @@
         "needed": 4
       }
     },
-    "damage": {
-      "window": "cracked across"
-    },
+    "damage": {},
     "objects": [
       {
         "name": "Stone‑Fit Puzzle",
@@ -2807,8 +2799,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T19:00:42+00:00",
-    "seen_until": "2026-12-23T17:25:36+00:00"
+    "updated": "2026-12-23T19:31:45+00:00",
+    "seen_until": "2026-12-23T19:25:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3108,5 +3100,5 @@
       }
     }
   },
-  "exported": "2026-12-23T19:30:42+00:00"
+  "exported": "2026-12-23T19:31:45+00:00"
 }

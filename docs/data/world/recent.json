@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-15T21:01:43+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I moved the glass jar of shards onto the workbench to keep it steady. A robin landed on the glasshouse sill, peered inside, then hopped off. The sky stays bright, and I wondered if the fog will hide the deer later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T23:01:49+00:00",
     "activity": "flame-sketches",
     "label": "Flame Sketches",
@@ -505,6 +496,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I fitted the new tabletop stone puzzle and gave it a solid click. The pieces mesh cleanly, no wobble. While I was checking the fit, a magpie swooped past the open window, eyeing the glass shards in my coat. I tucked the puzzle into the desk drawer for later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T19:31:45+00:00",
+    "activity": "repair",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I tightened a loose bolt on the forge after the wind rattled it. The fire crackled louder while I worked. I slipped another glass shard into my coat. A crow perched on the roof ridge and stared for a moment before flying off.",
     "creations": []
   }
 ]
