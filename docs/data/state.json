@@ -46,22 +46,26 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "It just pressed against the stone and glowed brighter when warm.",
+      "time": "2026-12-23T06:33:23+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-23T06:33:19+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step closer, keeping my back to the hearth, and watch the chrysalis inch toward the wall.",
-    "thought": "This thing looks like it just wants a snack, maybe I can help"
+    "awake": false,
+    "since": "2026-12-23T06:33:24+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "back to sleep",
+    "thought": ""
   },
   "needs": {
     "rest": 84.9,
     "warmth": 85.0,
-    "inspiration": 63.9,
-    "spirit": 72.0
+    "inspiration": 74.7,
+    "spirit": 75.5
   },
   "needs_prev": {
     "rest": 73.3,
@@ -69,7 +73,7 @@
     "inspiration": 53.8,
     "spirit": 73.6
   },
-  "needs_at": "2026-12-23T06:33:19+00:00",
+  "needs_at": "2026-12-23T06:33:24+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2804,7 +2808,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T05:00:45+00:00",
+    "updated": "2026-12-23T06:33:23+00:00",
     "seen_until": "2026-12-23T02:25:32+00:00"
   },
   "gift_count": 1,
@@ -3055,6 +3059,7 @@
         "where": "keep",
         "render": "larva",
         "nature": "gentle",
+        "met": true,
         "times": 1,
         "stance": "size up",
         "stance_says": "They are sizing each other up."
@@ -3136,5 +3141,5 @@
       }
     }
   },
-  "exported": "2026-12-23T06:33:21+00:00"
+  "exported": "2026-12-23T06:33:24+00:00"
 }

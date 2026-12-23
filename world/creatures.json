@@ -1264,7 +1264,29 @@
       "with": "watcher-202612230709",
       "with_kind": "watcher",
       "stance": "size up",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-23T06:30:40+00:00",
+      "chose": {
+        "choice": "approach",
+        "at": "2026-12-23T06:33:19+00:00"
+      },
+      "where": "keep",
+      "caption": "You go closer, and it allows it. The pale grub uncurls its heavy body and presses its soft flank against the cool stone, its internal starlight flaring into a steady, warm amber as it rests there. You notice something about it: it glows bri",
+      "caption_at": "2026-12-23T06:33:21+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-23T06:33:23+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "A thin cold bites its soft belly; it craves the thick heat of the stone walls.",
+        "approach": "careful",
+        "doing": "It uncurls slowly, dragging its pale bulk through the crater mud toward the south wall. It presses its head against the cold stone, listening for the thump of the internal gear.",
+        "says": ""
+      },
+      "reacted": true
     },
     {
       "id": "watcher-202612230709",
@@ -1284,7 +1306,13 @@
       "with": "larva-202612230533",
       "with_kind": "larva",
       "stance": "size up",
-      "counts": true
+      "counts": true,
+      "help": {
+        "count": 0,
+        "names": [],
+        "unnamed": 0
+      },
+      "reacted": true
     },
     {
       "id": "neighbours-202612222105",
@@ -1448,7 +1476,8 @@
   "relations": {
     "bloom|golem": 0,
     "axolotl|bellcrab": 1,
-    "bloom|cartographer": 1
+    "bloom|cartographer": 1,
+    "larva|watcher": 0
   },
   "people": {
     "pedlar-spicer": {

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T06:33:19+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I step closer, keeping my back to the hearth, and watch the chrysalis inch toward the wall.",
-  "thought": "This thing looks like it just wants a snack, maybe I can help"
+  "awake": false,
+  "since": "2026-12-23T06:33:24+00:00",
+  "place": "bedroll",
+  "action": "sleep",
+  "emote": "zzz",
+  "note": "back to sleep",
+  "thought": ""
 }

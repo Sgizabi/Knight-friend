@@ -80,7 +80,6 @@
   ],
   "last_long": "2026-12-23T02:30:30+00:00",
   "recent_thoughts": [
-    "The ink waits, the stone feels cold under my hand.",
     "The fire's glow warms the stone beside me.",
     "Stone under my hand, cold as the night.",
     "The fire flickers, stone stays cold, I watch the sparks.",
@@ -91,7 +90,8 @@
     "Stone cold, fire steady, mind drifts.",
     "The wind hammers the stones, I stare at the flickering fire.",
     "The fire crackles, stones stay cold, I watch the sparks.",
-    "The fire crackles, cold stone under my boots, I stare at the flames."
+    "The fire crackles, cold stone under my boots, I stare at the flames.",
+    "It just pressed against the stone and glowed brighter when warm."
   ],
   "last_glance": "2026-12-23T04:30:34+00:00",
   "visits_seen_until": "2026-12-23T02:25:32+00:00",
@@ -102,8 +102,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261222",
-  "beings_since": [],
-  "last_encounter": "2026-12-21T15:03:27+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-23T06:30:40+00:00",
+      "kind": "larva",
+      "text": "It woke you in the night. A streak of light crosses the sky and something comes down on the plain with a thud you feel in your chest. A soft glow moving through the long grass. A faint chirring, like a cricket singing underwater. Then you see it: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. And it is not alone: a face at the window, far too high up, long and pale, watching without blinking. They are sizing each other up. the Starfallen Larva: It uncoils its vast, glowing bulk and sways its massive head toward the high window, the gale pressing against its skin as it studies the pale figure. the Window Watcher: It presses its pale form flat against the high window glass and holds its posture rigid, its old scar pale against the dark stone as it gazes down at the glowing grub wi"
+    }
+  ],
+  "last_encounter": "2026-12-23T06:33:23+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

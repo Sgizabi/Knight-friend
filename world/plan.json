@@ -1,7 +1,7 @@
 {
   "start": "2026-12-23T05:00:45+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-23T05:00:45+00:00",
+  "applied_until": "2026-12-23T06:30:40+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -10,5 +10,9 @@
       "emote": "zzz",
       "note": "asleep for the night"
     }
-  ]
+  ],
+  "live_thought": {
+    "text": "It just pressed against the stone and glowed brighter when warm.",
+    "time": "2026-12-23T06:33:23+00:00"
+  }
 }
