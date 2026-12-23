@@ -78,22 +78,23 @@
           "Fire still acts like a picky supervisor"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-23T21:30:34+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-23T21:30:33+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-23T21:30:36+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Make another handheld stone puzzle that slots into the floor, then store it safely.",
+    "thought": "The wind rattles the roof but the forge is steady. I could fit another stone puzzle piece and keep the shards safe."
   },
   "needs": {
-    "rest": 68.3,
-    "warmth": 80.1,
+    "rest": 67.5,
+    "warmth": 81.5,
     "inspiration": 69.6,
-    "spirit": 81.9
+    "spirit": 78.8
   },
   "needs_prev": {
     "rest": 68.3,
@@ -101,7 +102,7 @@
     "inspiration": 69.6,
     "spirit": 81.9
   },
-  "needs_at": "2026-12-23T21:30:33+00:00",
+  "needs_at": "2026-12-23T21:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3129,5 +3130,5 @@
       }
     }
   },
-  "exported": "2026-12-23T21:30:33+00:00"
+  "exported": "2026-12-23T21:30:36+00:00"
 }
