@@ -1989,7 +1989,9 @@ const skyDome = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 24), new THREE.
     }`,
 }));
 skyDome.frustumCulled = false; skyDome.renderOrder = -100; scene.add(skyDome);
-// The moon: a face with soft grey seas, and a small halo.
+// The moon: a face with soft grey seas, and a small halo. It belongs to the sky: always the same way off and the same size,
+// wherever the camera goes (skyFinal places it), behind the mountains and every being. The way and the size are what you
+// saw from the courtyard when it was a small ball hung 43 metres off.
 const moon = new THREE.Mesh(new THREE.SphereGeometry(.85, 24, 16), new THREE.MeshBasicMaterial({ color: '#d6cfbc', fog: false, transparent: true, map: paintTex(128, 128, g => {
   g.fillStyle = '#fff6e2'; g.fillRect(0, 0, 128, 128);
   const r = mulberry(91);
@@ -1998,7 +2000,8 @@ const moon = new THREE.Mesh(new THREE.SphereGeometry(.85, 24, 16), new THREE.Mes
     gr.addColorStop(0, `rgba(120,112,104,${.18 + r() * .22})`); gr.addColorStop(1, 'rgba(120,112,104,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   }
 }) }));
-moon.position.set(-14, 26, -30); scene.add(moon);
+const MOON_DIR = new THREE.Vector3(-7, 24.4, -34.6).normalize(), MOON_FAR = 380, MOON_NEAR = 42.9;   // (from there the Second Moon never covers it)
+moon.scale.setScalar(MOON_FAR / MOON_NEAR); moon.position.copy(MOON_DIR).multiplyScalar(MOON_FAR); scene.add(moon);
 const moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, map: paintTex(128, 128, g => {
   const hr = g.createRadialGradient(64, 64, 6, 64, 64, 64);
   hr.addColorStop(0, 'rgba(200,215,245,.3)'); hr.addColorStop(.2, 'rgba(150,180,230,.07)'); hr.addColorStop(1, 'rgba(120,160,230,0)');
@@ -2107,7 +2110,7 @@ function skyBase(t = SKY_U.t.value, dt = 0, w = wxNow()) {
 function updateSky() {   // now, between frames (the clock's minute, a new state, a test's hour, a being leaving)
   const w = wxNow(); skyBase(undefined, 0, w); weatherTag(w);
 }
-const _fd = new THREE.Vector3(), _fq = new THREE.Quaternion(), _fg = new THREE.Vector3(), _mv = new THREE.Vector3(), _as = new THREE.Color();
+const _fd = new THREE.Vector3(), _fq = new THREE.Quaternion(), _fg = new THREE.Vector3(), _as = new THREE.Color();
 // Just before each frame is drawn, after the beings have moved (so the sky always shows the air they left), and also
 // while the world is held still (the camera may still move): the sky's air, lightning, the moon's glow, the viewpoint light.
 function skyFinal() {
@@ -2117,7 +2120,7 @@ function skyFinal() {
   const bg = scene.background;   // lightning brightens the background; the dome takes the flash
   if (bg?.isColor) SKY_U.flash.value.set(Math.max(0, bg.r - wxBaseBg.r), Math.max(0, bg.g - wxBaseBg.g), Math.max(0, bg.b - wxBaseBg.b));
   SKY_U.moonOn.value = moon.visible ? moon.material.opacity * (1 - skyNow.sun) : 0;
-  moon.getWorldPosition(_mv); SKY_U.moonDir.value.copy(_mv.sub(camera.position)).normalize();
+  moon.position.copy(camera.position).addScaledVector(MOON_DIR, MOON_FAR); SKY_U.moonDir.value.copy(MOON_DIR);
   {   // the viewpoint light: by day from up and to the right of you; at dusk and night held level, like a lantern at eye
       // height, so it lights what faces you and only grazes the courtyard floor however far down you look
     const k = 1 - skyNow.day;
@@ -5624,7 +5627,7 @@ const creatureApi = () => ({
   shy: { get allowed() { return !noTricks(); }, ask: cb => shyAsk(cb), answer: a => shyAnswer(a), close: hold => shyClose(hold), get curtain() { return shyCurtainState(); } },   // (the jester gone camera shy)
   fencePose, aimBlade, get bout() { return boutNow; },   // (a visiting knight: moving to the same bout as him)
   hold: { start: f => { held = f; }, end: () => { held = null; }, get on() { return !!held; } },   // (the celestial reaper: the world held still)
-  takeMoon(on) { moonTaken = !!on; updateSky(); }, moonAt: moon.position,   // (the celestial reaper: its blade is the moon)
+  takeMoon(on) { moonTaken = !!on; updateSky(); }, get moonAt() { return camera.position.clone().addScaledVector(MOON_DIR, MOON_NEAR); },   // (the celestial reaper: its blade is the moon; where it hangs as you see it, near enough to reach)
   renderer,   // (the Between's doorway: it draws the Owner's room into a target of its own, while the doorway is open)
   gate: { get g() { return gate.g; }, get open() { return gate.open; } }, get knightName() { return firstName(); },   // (the Neighbours' tricks: the gate chalked, tied)
   outside: { get pile() { return shed.info?.getWorldPosition(new THREE.Vector3()) || null; } },   // (and the woodpile pulled down)
