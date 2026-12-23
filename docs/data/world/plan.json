@@ -35,5 +35,10 @@
         "Will the roof hold"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-23T03:30:34+00:00",
+  "live_thought": {
+    "text": "The wind hammers the stones, I stare at the flickering fire.",
+    "time": "2026-12-23T03:30:34+00:00"
+  }
 }
