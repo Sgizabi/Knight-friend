@@ -1,5 +1,16 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202612232131",
+    "time": "2026-12-23T21:31:41+00:00",
+    "text": "Best way to keep glass shards from rattling loose?",
+    "options": [
+      "pouch",
+      "cloth wrap",
+      "metal case"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",

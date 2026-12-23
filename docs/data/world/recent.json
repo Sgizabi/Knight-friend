@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-15T23:01:49+00:00",
-    "activity": "flame-sketches",
-    "label": "Flame Sketches",
-    "mood": "restless",
-    "emote": "spark",
-    "text": "I tried the flame sketches. Charcoal smudged the paper, but the shapes looked like twisted roots. The fire flickered and I laughed at how serious I felt. I set the sketch aside and stacked the kindling holders, noticing one leg wobble a bit.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T23:32:40+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -504,6 +495,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I tightened a loose bolt on the forge after the wind rattled it. The fire crackled louder while I worked. I slipped another glass shard into my coat. A crow perched on the roof ridge and stared for a moment before flying off.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T21:31:41+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I placed the new handheld stone puzzle on the table. The wind kept thumping the roof, so the fire was a bit shy. I nudged a stray glass shard back into my coat when it rattled out.",
     "creations": []
   }
 ]

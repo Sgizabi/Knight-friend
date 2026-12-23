@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T21:30:36+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-23T21:31:41+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Make another handheld stone puzzle that slots into the floor, then store it safely.",
-  "thought": "The wind rattles the roof but the forge is steady. I could fit another stone puzzle piece and keep the shards safe."
+  "note": "",
+  "thought": ""
 }
