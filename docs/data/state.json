@@ -30,12 +30,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 275,
-    "last_wake": "2026-12-23T00:01:52+00:00",
+    "wakeups": 276,
+    "last_wake": "2026-12-23T02:02:03+00:00",
     "nights_slept_through": 131
   },
   "plan": {
-    "start": "2026-12-23T00:01:52+00:00",
+    "start": "2026-12-23T02:02:03+00:00",
     "mood": "content",
     "steps": [
       {
@@ -45,7 +45,7 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The fire's chatter feels like a coworker on break"
+          "The wind sounds like a broken drum"
         ]
       },
       {
@@ -55,17 +55,7 @@
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Can I tighten the bellows without extra oil?"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Seedlings look like tiny green soldiers"
+          "Do I need more mortar on the east wall?"
         ]
       },
       {
@@ -75,30 +65,25 @@
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "Rest will bring the rest back up"
+          "Hope the roof holds through the gale"
         ]
       }
-    ],
-    "applied_until": "2026-12-23T02:00:56+00:00",
-    "live_thought": {
-      "text": "Stone cold, fire steady, mind drifts.",
-      "time": "2026-12-23T01:30:32+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-23T02:00:57+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-23T02:02:03+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Add the new piece to the table puzzle and test its stability",
-    "thought": "The wind howls, the fire crackles, I have a fresh stone piece that could fit the table puzzle better."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 92.5,
-    "warmth": 89.1,
-    "inspiration": 17.8,
-    "spirit": 71.4
+    "rest": 86.5,
+    "warmth": 90.2,
+    "inspiration": 5.8,
+    "spirit": 77.1
   },
   "needs_prev": {
     "rest": 92.2,
@@ -106,7 +91,7 @@
     "inspiration": 17.8,
     "spirit": 71.9
   },
-  "needs_at": "2026-12-23T02:00:57+00:00",
+  "needs_at": "2026-12-23T02:02:03+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,164 +189,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "StoneFit Puzzle",
-        "about": "A handheld stone puzzle with tighter lock and ergonomic grip",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [
-              0.03,
-              0.03,
-              0.12
-            ],
-            "pos": [
-              0.0,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#808080"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.015,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.115,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#a0a0a0"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.005,
-              0.02
-            ],
-            "pos": [
-              -0.035,
-              0.07,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#707070"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.005,
-              0.02
-            ],
-            "pos": [
-              0.035,
-              0.07,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#707070"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.04
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#909090"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.07
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              -0.04
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#909090"
-          },
-          {
-            "shape": "torus",
-            "size": [
-              0.025,
-              0.005
-            ],
-            "pos": [
-              0.0,
-              0.08,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#606060"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.015,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#505050"
-          }
-        ],
-        "made": "2026-12-20T17:00:43+00:00"
-      },
       {
         "name": "Stone Twist Puzzle",
         "about": "A handheld stone puzzle with interlocking rotating cylinders",
@@ -2702,6 +2529,200 @@
           }
         ],
         "made": "2026-12-23T00:00:50+00:00"
+      },
+      {
+        "name": "StoneFit Puzzle",
+        "about": "A handheld wooden puzzle that fits into the stone floor slots",
+        "placement": "floor",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.12,
+              0.02
+            ],
+            "pos": [
+              -0.04,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.12,
+              0.02
+            ],
+            "pos": [
+              0.04,
+              0.06,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.08
+            ],
+            "pos": [
+              -0.02,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.08
+            ],
+            "pos": [
+              0.02,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.09,
+              -0.03
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.015,
+              0.03
+            ],
+            "pos": [
+              -0.04,
+              0.07,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.015,
+              0.03
+            ],
+            "pos": [
+              0.04,
+              0.07,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          },
+          {
+            "shape": "sphere",
+            "size": [
+              0.01
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b5a2b"
+          }
+        ],
+        "made": "2026-12-23T02:01:00+00:00"
       }
     ],
     "buildings": [
@@ -2805,8 +2826,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T01:30:32+00:00",
-    "seen_until": "2026-12-22T23:55:45+00:00"
+    "updated": "2026-12-23T02:02:03+00:00",
+    "seen_until": "2026-12-23T01:55:56+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3073,5 +3094,5 @@
       }
     }
   },
-  "exported": "2026-12-23T02:00:57+00:00"
+  "exported": "2026-12-23T02:02:03+00:00"
 }
