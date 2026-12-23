@@ -73,17 +73,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-23T02:36:37+00:00",
+    "since": "2026-12-23T02:39:39+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "continue counting each stone in the courtyard walls, note sizes and odd shapes for future repairs",
-    "thought": "I've been making puzzles all night. The wind's loud, the fire's busy. I need a break from crafting."
+    "note": "continue counting stones in the courtyard walls, noting sizes and odd shapes for future repairs",
+    "thought": "The wind is howling and the fire crackles. I’ve been counting stones all evening and the numbers are boring me. I could keep at it, but I’d rather switch to som"
   },
   "needs": {
-    "rest": 80.2,
+    "rest": 77.2,
     "warmth": 91.0,
-    "inspiration": 29.8,
+    "inspiration": 41.8,
     "spirit": 76.5
   },
   "needs_prev": {
@@ -92,7 +92,7 @@
     "inspiration": 5.8,
     "spirit": 77.1
   },
-  "needs_at": "2026-12-23T02:36:37+00:00",
+  "needs_at": "2026-12-23T02:39:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3095,5 +3095,5 @@
       }
     }
   },
-  "exported": "2026-12-23T02:36:37+00:00"
+  "exported": "2026-12-23T02:39:39+00:00"
 }
