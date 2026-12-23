@@ -1312,7 +1312,28 @@
         "names": [],
         "unnamed": 0
       },
-      "reacted": true
+      "reacted": true,
+      "queued": true,
+      "queued_at": "2026-12-23T07:00:36+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-23T07:00:37+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch. The long pale face presses against the high glass, and the wind shatters the pane, letting the gale tear at the keep's interior. It does some harm to the keep.",
+      "caption_at": "2026-12-23T07:00:40+00:00",
+      "met": {
+        "outcome": "bad",
+        "steps": 1,
+        "time": "2026-12-23T07:00:42+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The wind screams like a warning; it wants to see if the light inside the stone still holds.",
+        "approach": "distant",
+        "doing": "It appears on the highest ledge, long and pale, facing the window. It does not move or blink, only staring into the gloom where the knight sleeps.",
+        "says": ""
+      }
     },
     {
       "id": "neighbours-202612222105",

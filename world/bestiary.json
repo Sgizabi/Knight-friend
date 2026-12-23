@@ -206,6 +206,14 @@
       "first": "2026-12-19T23:18:00+00:00",
       "count": 1,
       "last": "2026-12-19T23:18:00+00:00"
+    },
+    "watcher": {
+      "regard": 0,
+      "failed": [
+        "I stay where I am and keep my eyes on the face."
+      ],
+      "name": "High Window Face and Cart-size Grub",
+      "note": "I watched the pale face press on the high glass. Wind shattered it and blew cold into the keep."
     }
   },
   "people": {

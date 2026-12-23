@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T07:00:37+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am and keep my eyes on the face.",
-  "thought": "That pale thing looks like a misplaced statue, but it’s staring."
+  "awake": false,
+  "since": "2026-12-23T07:00:42+00:00",
+  "place": "bedroll",
+  "action": "sleep",
+  "emote": "zzz",
+  "note": "back to sleep",
+  "thought": ""
 }

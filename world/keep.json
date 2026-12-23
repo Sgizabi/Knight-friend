@@ -19258,7 +19258,12 @@
       "finished": "2026-11-22T17:00:32+00:00"
     }
   ],
-  "damage": {},
+  "damage": {
+    "window": {
+      "left": 1,
+      "how": "cracked across"
+    }
+  },
   "wood": {
     "logs": 30.0,
     "at": "2026-12-06T07:00:24+00:00",

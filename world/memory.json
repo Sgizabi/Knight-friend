@@ -80,7 +80,6 @@
   ],
   "last_long": "2026-12-23T02:30:30+00:00",
   "recent_thoughts": [
-    "The fire's glow warms the stone beside me.",
     "Stone under my hand, cold as the night.",
     "The fire flickers, stone stays cold, I watch the sparks.",
     "The fire flickers, stone stays cold, I watch the sparks.",
@@ -91,7 +90,8 @@
     "The wind hammers the stones, I stare at the flickering fire.",
     "The fire crackles, stones stay cold, I watch the sparks.",
     "The fire crackles, cold stone under my boots, I stare at the flames.",
-    "It just pressed against the stone and glowed brighter when warm."
+    "It just pressed against the stone and glowed brighter when warm.",
+    "Glass broke, wind rushed in, stone got a cold slap"
   ],
   "last_glance": "2026-12-23T04:30:34+00:00",
   "visits_seen_until": "2026-12-23T02:25:32+00:00",
@@ -107,9 +107,14 @@
       "time": "2026-12-23T06:30:40+00:00",
       "kind": "larva",
       "text": "It woke you in the night. A streak of light crosses the sky and something comes down on the plain with a thud you feel in your chest. A soft glow moving through the long grass. A faint chirring, like a cricket singing underwater. Then you see it: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. And it is not alone: a face at the window, far too high up, long and pale, watching without blinking. They are sizing each other up. the Starfallen Larva: It uncoils its vast, glowing bulk and sways its massive head toward the high window, the gale pressing against its skin as it studies the pale figure. the Window Watcher: It presses its pale form flat against the high window glass and holds its posture rigid, its old scar pale against the dark stone as it gazes down at the glowing grub wi"
+    },
+    {
+      "time": "2026-12-23T07:00:36+00:00",
+      "kind": "watcher",
+      "text": "It woke you in the night. A shadow across the window, far too high. The glass fogs from the outside. Then you see it: a face at the window, far too high up, long and pale, watching without blinking. And it is not alone: a pale, soft grub as big as a cart, lit from inside with starlight, curled in a crater beyond the south wall, lifting its head toward the warmth of the keep. They are sizing each other up. The other one is here too, and you have met it already. You chose to watch: I stay where I am and keep my eyes on the face. What happened: You watch. The long pale face presses against the high glass, and the wind shatters the pane, letting the gale tear at the keep's interior. It does some harm to the keep."
     }
   ],
-  "last_encounter": "2026-12-23T06:33:23+00:00",
+  "last_encounter": "2026-12-23T07:00:42+00:00",
   "games": {
     "tictactoe": {
       "played": 7,
