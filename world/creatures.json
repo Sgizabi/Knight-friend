@@ -1325,7 +1325,11 @@
         "sack": true,
         "asks_in": false
       },
-      "nature": "neutral"
+      "nature": "neutral",
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "jester-202612240327",
@@ -1501,7 +1505,7 @@
     }
   },
   "neighbours": {
-    "seen": 3,
+    "seen": 4,
     "costumes": {
       "cat": {
         "visits": 1,
@@ -1511,10 +1515,11 @@
         ]
       },
       "ghost": {
-        "visits": 1,
-        "wear": 0.01,
+        "visits": 2,
+        "wear": 0.02,
         "names": [
-          "Mabel"
+          "Mabel",
+          "Winnie"
         ]
       },
       "robot": {
@@ -1525,9 +1530,11 @@
         ]
       },
       "witch": {
-        "visits": 0,
-        "wear": 0.0,
-        "names": []
+        "visits": 1,
+        "wear": 0.01,
+        "names": [
+          "Bramble"
+        ]
       }
     },
     "village": "Gloaming",

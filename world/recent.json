@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-15T01:01:49+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I positioned the new holder by the hearth. It sat steady despite the gusts. No twig rolled off this time. A robin hopped onto the lip, pecked briefly, then left. The fire crackled louder as the wind slammed the roof. I noted the extra weight might help it stay put.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T02:40:45+00:00",
     "activity": "evening",
     "mood": "content",
@@ -507,6 +499,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I set the new StoneFit puzzle on the table. It clicks into place without a wobble. The cat walked by, uninterested. A crow landed on the roof edge and stared at me for a moment.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T00:01:52+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I placed the new table puzzle and gave it a firm press. It stayed solid, no wobble. The fire cracked a bit louder as the wind pushed rain upward. A fox slipped past the courtyard wall, ears twitching. I slipped a glass shard into my pocket before it clattered again.",
     "creations": []
   }
 ]

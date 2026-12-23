@@ -1,17 +1,7 @@
 {
-  "start": "2026-12-22T13:01:51+00:00",
+  "start": "2026-12-23T00:01:52+00:00",
   "mood": "content",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Bellows still a bit stiff"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
@@ -19,17 +9,37 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Grey sky makes the fire feel lazy"
+        "The fire's chatter feels like a coworker on break"
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to update the stone inventory list"
+        "Can I tighten the bellows without extra oil?"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Seedlings look like tiny green soldiers"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Rest will bring the rest back up"
       ]
     }
   ]
