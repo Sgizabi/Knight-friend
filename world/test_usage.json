@@ -1,13 +1,17 @@
 {
   "date": "2026-12-23",
-  "tokens": 22410,
+  "tokens": 31110,
   "by_model": {
-    "openai/gpt-oss-120b": 22410
+    "openai/gpt-oss-120b": 31110
   },
   "runs": [
     {
       "note": "Life story and interests, evening 1",
       "tokens": 22410
+    },
+    {
+      "note": "Life story rewrite (third call estimated)",
+      "tokens": 8700
     }
   ]
 }
