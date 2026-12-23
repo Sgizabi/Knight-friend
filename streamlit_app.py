@@ -1191,9 +1191,17 @@ with tabs["Bestiary"]:
                 parts.append(f"<div class='when' style='margin-top:8px'>{'<br>'.join(escape(d) for d in details)}</div>")
             if plate.startswith("neighbours-") and plate != "neighbours-parent2":
                 others = home.field_guide.recognised_costumes(bestiary)[1:]
-                cuts = "".join(home.field_guide.image(p) for p in others)
+                cuts = ""
+                for other in others:
+                    costume, came, company = home.field_guide.last_came(bestiary, other)
+                    moment = home.keep_time(came)
+                    line = moment.strftime("%B %d").replace(" 0", " ") if moment else ""
+                    if company:
+                        line += (", with " if line else "With ") + " and ".join(company)
+                    cuts += (f"<figure>{home.field_guide.image(other, costume)}<figcaption>{escape(costume.capitalize())}"
+                             f"<small>{escape(line)}</small></figcaption></figure>")
                 if cuts:
-                    parts.append(f'<div class="costumes">{cuts}</div>')
+                    parts.append(f'<div class="others">Other Neighbours he has met</div><div class="costumes">{cuts}</div>')
             st.html(f"<article class='entry specimen' id='field-{index}'>"
                     f"{home.field_guide.image(plate, title)}{''.join(parts)}</article>")
     else:

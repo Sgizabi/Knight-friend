@@ -36,6 +36,20 @@ def recognised_costumes(book):
     return ["neighbours-" + k for k in sorted(seen, key=lambda k: costumes[k].get("last") or "", reverse=True)]
 
 
+def last_came(book, plate):
+    """(costume, the start of its latest visit, who shared that visit). By costume, since the children take
+    a new name every time. A visit's start is the same for all who came, so company is only what is on record."""
+    costumes = book["neighbours"]["costumes"]
+    key = plate.removeprefix("neighbours-")
+    last = costumes[key].get("last") or ""
+    company = ["the " + neighbours.COSTUMES[k][2] for k in neighbours.COSTUMES
+               if last and k != key and witnessed(costumes.get(k)) and costumes[k].get("last") == last]
+    parent = (book.get("kinds") or {}).get("parent")
+    if last and witnessed(parent) and last in (parent.get("first"), parent.get("last")):
+        company.insert(0, "the Parent")
+    return neighbours.COSTUMES[key][2], last, company
+
+
 def records(book):
     rows = []
     try:

@@ -376,6 +376,14 @@ try:
     assert sorted(p for p, _ in _guide.records(_road) if _guide.image(p)) == ["pedlar-tinker", "traveller-minstrel"]
 finally:
     _guide.BASE = _base
+# The other children are told apart by costume, with the company the record shows and no more.
+_kids = {"kinds": {"parent": {"first": "2026-12-14T21:32:00+00:00", "last": "2026-12-20T21:32:00+00:00", "count": 2}},
+         "neighbours": {"costumes": {"cat": {"count": 1, "last": "2026-12-14T21:32:00+00:00"},
+                                     "witch": {"count": 1, "last": "2026-12-22T20:44:00+00:00"}, "robot": {"count": 1},
+                                     "ghost": {"count": 2, "last": "2026-12-22T20:44:00+00:00"}, "fish": {}}}}
+assert _guide.last_came(_kids, "neighbours-witch") == ("witch", "2026-12-22T20:44:00+00:00", ["the sheet ghost"])
+assert _guide.last_came(_kids, "neighbours-cat")[2] == ["the Parent"]
+assert _guide.last_came(_kids, "neighbours-robot") == ("cardboard-box robot", "", [])
 # A page in the project is public, so each one must be of a being he has met.
 _book = json.loads((REPO / "world" / "bestiary.json").read_text(encoding="utf-8"))
 _met = {p for p, _ in _guide.records(_book)} | set(_guide.recognised_costumes(_book))

@@ -150,12 +150,16 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .plate { float: right; width: min(42%,12rem); margin: 1rem 0 .4rem 1rem; }
 .small-hill { display: none; }
 .costumes { display: flex; flex-wrap: wrap; clear: both; }
-.specimen .costumes .plate { width: min(24%,7rem); margin: 0; }
 .specimen .plate { width: min(35%,15rem); margin-top: 0; }
 .plate.page { aspect-ratio: 800/1000; object-fit: cover; background: #f6eadb; border-radius: 2px; box-shadow: 0 1px 2px #0008, 0 .6rem 1.6rem #0006; }
 .specimen .plate-link .plate { width: min(46%,21rem); margin: .3rem 0 1rem 1.6rem; }
 .plate-link:focus-visible .plate { outline: 2px solid var(--brass); outline-offset: 3px; }
-.specimen .costumes { gap: .8rem; clear: none; margin-top: 1rem; }
+.specimen .others { margin-top: 1.3rem; color: var(--ash); font-size: 1rem; }
+.specimen .costumes { gap: .9rem; clear: none; margin-top: .6rem; }
+.costumes figure { width: min(7rem, calc(33.3% - .65rem)); margin: 0; }
+.specimen .costumes .plate { float: none; display: block; width: 100%; margin: 0 0 .5rem; }
+.costumes figcaption { font-size: 1rem; line-height: 1.3; }
+.costumes small { display: block; color: var(--ash); font-size: .9rem; }
 .cut { width: 2.6rem; color: #8a9d84; margin-top: 1rem; }
 .day, .entry, .gal, .muted { font: 1.125rem/1.65 var(--book); overflow-wrap: anywhere; }
 .day { margin: 0 0 2rem; }
