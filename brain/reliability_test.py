@@ -679,6 +679,13 @@ class ReturningVisitorTest(OfflineWorld):
             k.save("memory.json", actor.memory)
         self.assertEqual(seen, set(k.possessions.references(gifts)))
 
+    def test_a_damaged_claim_does_not_revive_when_its_rival_ages_out(self):
+        gifts = [{"item": "pebble", "time": str(n), "number": n + 1} for n in range(40)]
+        gifts[0]["display"] = gifts[20]["display"] = "bookshelf"      # two claims: neither is on view
+        kept = k.possessions.receive(gifts, [{"item": "oak", "time": "new"}], {})
+        self.assertNotIn(1, [g["number"] for g in kept])               # the first aged out ...
+        self.assertEqual(k.possessions.displayed(kept), {})            # ... and the other didn't appear by itself
+
     def test_displayed_gifts_outlast_a_full_pile(self):
         p = k.possessions
         memory = {}
