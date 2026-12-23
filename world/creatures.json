@@ -1333,7 +1333,8 @@
         "approach": "distant",
         "doing": "It appears on the highest ledge, long and pale, facing the window. It does not move or blink, only staring into the gloom where the knight sleeps.",
         "says": ""
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "neighbours-202612222105",

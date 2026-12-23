@@ -1,5 +1,5 @@
 {
-  "points": 92,
+  "points": 100,
   "step": 2,
   "kinds": {
     "fog": {
@@ -213,7 +213,10 @@
         "I stay where I am and keep my eyes on the face."
       ],
       "name": "High Window Face and Cart-size Grub",
-      "note": "I watched the pale face press on the high glass. Wind shattered it and blew cold into the keep."
+      "note": "I watched the pale face press on the high glass. Wind shattered it and blew cold into the keep.",
+      "first": "2026-12-23T06:29:48+00:00",
+      "count": 1,
+      "last": "2026-12-23T06:29:48+00:00"
     }
   },
   "people": {
