@@ -81,12 +81,12 @@
     ]
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-23T19:31:45+00:00",
+    "awake": true,
+    "since": "2026-12-23T21:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -96,12 +96,12 @@
     "spirit": 81.9
   },
   "needs_prev": {
-    "rest": 76.6,
-    "warmth": 75.1,
+    "rest": 68.3,
+    "warmth": 80.1,
     "inspiration": 69.6,
-    "spirit": 72.1
+    "spirit": 81.9
   },
-  "needs_at": "2026-12-23T19:31:45+00:00",
+  "needs_at": "2026-12-23T21:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +159,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2889,6 +2889,12 @@
         "end": "2026-12-25T02:06:14+00:00",
         "kind": "wind",
         "intensity": 0.8
+      },
+      {
+        "start": "2026-12-25T02:06:14+00:00",
+        "end": "2026-12-25T06:01:54+00:00",
+        "kind": "gale",
+        "intensity": 0.88
       }
     ],
     "effects": {
@@ -2959,26 +2965,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-23T19:00:00+00:00",
-      "end": "2026-12-23T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "flock",
-        "hawk"
-      ]
-    },
-    {
-      "start": "2026-12-23T20:00:00+00:00",
-      "end": "2026-12-23T21:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-23T21:00:00+00:00",
       "end": "2026-12-23T22:00:00+00:00",
       "kinds": [
@@ -3042,10 +3028,53 @@
         "fox",
         "cat"
       ]
+    },
+    {
+      "start": "2026-12-24T03:00:00+00:00",
+      "end": "2026-12-24T04:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox",
+        "cat"
+      ]
+    },
+    {
+      "start": "2026-12-24T04:00:00+00:00",
+      "end": "2026-12-24T05:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox",
+        "cat"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "traveller-202612232227",
+        "kind": "traveller",
+        "start": "2026-12-23T22:27:00+00:00",
+        "end": "2026-12-23T23:04:00+00:00",
+        "variant": {
+          "size": 1.0,
+          "hue": -0.016,
+          "mark": "",
+          "age": "",
+          "kind": "woodcutter"
+        },
+        "person": {
+          "id": "traveller-2026-12-23-153",
+          "kind": "traveller",
+          "form": "woodcutter",
+          "name": "Hob",
+          "who": "a woodcutter",
+          "they": "he"
+        },
+        "render": "traveller",
+        "nature": "gentle",
+        "times": 0
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -3100,5 +3129,5 @@
       }
     }
   },
-  "exported": "2026-12-23T19:31:45+00:00"
+  "exported": "2026-12-23T21:30:33+00:00"
 }
