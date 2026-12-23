@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-15T17:01:47+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I set the new Kindling Holder with Lip on the table and dropped a pinecone in it. The cone sat firm. A moth fluttered near the flame, then veered away. The sky is clear, so the light is bright. I noted the holder feels sturdy enough for the next batch of twigs.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T19:01:55+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -505,6 +497,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I set the new handheld stone puzzle on the table. The pieces lock together without any wobble. The fire popped a little as the wind pushed harder against the roof. A crow landed on the low wall and stared at me for a moment before taking off. I slipped the puzzle into the desk drawer after testing it, then swept a stray glass shard from the floor into my coat pocket.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T15:32:00+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I paced the courtyard again, tapping each slab with my thumb. Two blocks felt a bit undersized, maybe they need a shim. A sparrow landed on fresh mortar and pecked at a crumb. The wind slipped through the roof opening, cooling the hearth a touch.",
     "creations": []
   }
 ]

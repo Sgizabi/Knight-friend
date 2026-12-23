@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T15:30:57+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-23T15:32:00+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Count each stone, note any odd shapes, and see if the sizes suggest a pattern that could help future repairs.",
-  "thought": "I’m still half‑done with the puzzles and the wind keeps rattling the roof. I’d like to step back and just count the stones in the courtyard wall for a bit."
+  "note": "",
+  "thought": ""
 }

@@ -30,74 +30,79 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 278,
-    "last_wake": "2026-12-23T13:32:41+00:00",
+    "wakeups": 279,
+    "last_wake": "2026-12-23T15:32:00+00:00",
     "nights_slept_through": 135
   },
   "plan": {
-    "start": "2026-12-23T13:32:41+00:00",
-    "mood": "content",
+    "start": "2026-12-23T15:32:00+00:00",
+    "mood": "restless",
     "steps": [
       {
-        "place": "fire",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "The wind keeps testing the roof."
-        ]
-      },
-      {
-        "place": "workbench",
+        "place": "courtyard",
         "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to check the forge bellows again."
+          "That crack keeps stealing my focus"
         ]
       },
       {
-        "place": "window",
-        "action": "gaze",
+        "place": "forge",
+        "action": "work",
         "minutes": 20,
-        "emote": "cloud",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Wonder if the larva will return."
+          "Forge finally getting useful heat"
         ]
       },
       {
-        "place": "courtyard",
-        "action": "pace",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Count the stones before the next storm."
+          "Must log the extra glass shards"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Twigs are scarce, will have to ration fire"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Fire finally feels cooperative"
         ]
       }
-    ],
-    "applied_until": "2026-12-23T15:30:55+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stone stays cold, I just watch it.",
-      "time": "2026-12-23T15:00:52+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-23T15:30:57+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-23T15:32:00+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Count each stone, note any odd shapes, and see if the sizes suggest a pattern that could help future repairs.",
-    "thought": "I’m still half‑done with the puzzles and the wind keeps rattling the roof. I’d like to step back and just count the stones in the courtyard wall for a bit."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 91.6,
+    "rest": 88.6,
     "warmth": 70.6,
-    "inspiration": 75.4,
+    "inspiration": 81.6,
     "spirit": 68.7
   },
   "needs_prev": {
@@ -106,7 +111,7 @@
     "inspiration": 75.4,
     "spirit": 69.1
   },
-  "needs_at": "2026-12-23T15:30:57+00:00",
+  "needs_at": "2026-12-23T15:32:00+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2845,8 +2850,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T15:00:52+00:00",
-    "seen_until": "2026-12-23T13:25:34+00:00"
+    "updated": "2026-12-23T15:32:00+00:00",
+    "seen_until": "2026-12-23T15:25:55+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3150,5 +3155,5 @@
       }
     }
   },
-  "exported": "2026-12-23T15:30:57+00:00"
+  "exported": "2026-12-23T15:32:00+00:00"
 }

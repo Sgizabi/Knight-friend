@@ -1,51 +1,56 @@
 {
-  "start": "2026-12-23T13:32:41+00:00",
-  "mood": "content",
+  "start": "2026-12-23T15:32:00+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "fire",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The wind keeps testing the roof."
-      ]
-    },
-    {
-      "place": "workbench",
+      "place": "courtyard",
       "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to check the forge bellows again."
+        "That crack keeps stealing my focus"
       ]
     },
     {
-      "place": "window",
-      "action": "gaze",
+      "place": "forge",
+      "action": "work",
       "minutes": 20,
-      "emote": "cloud",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Wonder if the larva will return."
+        "Forge finally getting useful heat"
       ]
     },
     {
-      "place": "courtyard",
-      "action": "pace",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Count the stones before the next storm."
+        "Must log the extra glass shards"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Twigs are scarce, will have to ration fire"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Fire finally feels cooperative"
       ]
     }
-  ],
-  "applied_until": "2026-12-23T15:00:52+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone stays cold, I just watch it.",
-    "time": "2026-12-23T15:00:52+00:00"
-  }
+  ]
 }
