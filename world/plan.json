@@ -1,44 +1,14 @@
 {
-  "start": "2026-12-23T02:40:43+00:00",
+  "start": "2026-12-23T05:00:45+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-23T05:00:45+00:00",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "Check stone edges for chips",
-      "thoughts": [
-        "These wind‑blown stones need extra care",
-        "Hope the hare didn’t steal any pieces"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 25,
-      "emote": "spark",
-      "note": "Sharpen bellows rod",
-      "thoughts": [
-        "Tool feels dull, like my jokes",
-        "Fire’s mood matches the storm"
-      ]
-    },
-    {
       "place": "bedroll",
-      "action": "sit",
-      "minutes": 15,
+      "action": "sleep",
+      "minutes": 120,
       "emote": "zzz",
-      "note": "Rest a bit before night deepens",
-      "thoughts": [
-        "Warmth still decent",
-        "Will the roof hold"
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-23T04:30:34+00:00",
-  "live_thought": {
-    "text": "The fire crackles, cold stone under my boots, I stare at the flames.",
-    "time": "2026-12-23T04:30:34+00:00"
-  }
+  ]
 }
