@@ -42,5 +42,10 @@
         "Count the stones before the next storm."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-23T14:01:01+00:00",
+  "live_thought": {
+    "text": "Wind rattles the window, but the stone feels steady.",
+    "time": "2026-12-23T14:01:01+00:00"
+  }
 }

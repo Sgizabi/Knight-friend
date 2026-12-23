@@ -78,11 +78,16 @@
           "Count the stones before the next storm."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-23T14:01:01+00:00",
+    "live_thought": {
+      "text": "Wind rattles the window, but the stone feels steady.",
+      "time": "2026-12-23T14:01:01+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-23T13:32:41+00:00",
+    "since": "2026-12-23T14:01:01+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 93.6,
+    "warmth": 73.4,
+    "inspiration": 74.6,
+    "spirit": 69.9
+  },
+  "needs_prev": {
     "rest": 94.0,
     "warmth": 69.6,
     "inspiration": 74.6,
     "spirit": 70.3
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 67.5,
-    "inspiration": 86.0,
-    "spirit": 63.1
-  },
-  "needs_at": "2026-12-23T13:32:42+00:00",
+  "needs_at": "2026-12-23T14:01:01+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2840,7 +2845,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T13:32:41+00:00",
+    "updated": "2026-12-23T14:01:01+00:00",
     "seen_until": "2026-12-23T13:25:34+00:00"
   },
   "gift_count": 1,
@@ -3000,18 +3005,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-23T13:00:00+00:00",
-      "end": "2026-12-23T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2026-12-23T14:00:00+00:00",
       "end": "2026-12-23T15:00:00+00:00",
       "kinds": [
@@ -3085,6 +3078,15 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-23T21:00:00+00:00",
+      "end": "2026-12-23T22:00:00+00:00",
+      "kinds": [
+        "songbirds",
+        "deer",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -3143,5 +3145,5 @@
       }
     }
   },
-  "exported": "2026-12-23T13:32:42+00:00"
+  "exported": "2026-12-23T14:01:01+00:00"
 }
