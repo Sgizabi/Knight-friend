@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-15T19:01:55+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I walked the repaired stair again, tapping each joint with my thumb. No movement. A beetle crawled across the new mortar and vanished under a stone. The fire stayed steady, no complaints. I added a fresh twig to the jar of glass shards, just because I could.",
-    "creations": []
-  },
-  {
     "time": "2026-12-15T21:01:43+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -506,6 +497,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I paced the courtyard again, tapping each slab with my thumb. Two blocks felt a bit undersized, maybe they need a shim. A sparrow landed on fresh mortar and pecked at a crumb. The wind slipped through the roof opening, cooling the hearth a touch.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-23T17:31:43+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I fitted the new tabletop stone puzzle and gave it a solid click. The pieces mesh cleanly, no wobble. While I was checking the fit, a magpie swooped past the open window, eyeing the glass shards in my coat. I tucked the puzzle into the desk drawer for later.",
     "creations": []
   }
 ]

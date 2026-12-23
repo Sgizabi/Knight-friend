@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-23T17:30:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-23T17:32:45+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "Create a portable interlocking stone container for glass shards",
-  "thought": "The wind keeps rattling the roof and the fire flickers. I have a lot of glass shards and need a better way to keep them safe."
+  "note": "",
+  "thought": ""
 }

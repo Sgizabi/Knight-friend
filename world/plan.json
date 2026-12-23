@@ -1,61 +1,46 @@
 {
-  "start": "2026-12-23T15:32:00+00:00",
-  "mood": "restless",
+  "start": "2026-12-23T17:31:43+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "These boards feel tighter than yesterday"
+      ]
+    },
+    {
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "That crack keeps stealing my focus"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Forge finally getting useful heat"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Must log the extra glass shards"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Twigs are scarce, will have to ration fire"
+        "Forge bellows need a tighter screw"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "question",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Fire finally feels cooperative"
+        "The heat still fights the wind"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Add the new puzzle to the inventory list"
       ]
     }
-  ],
-  "applied_until": "2026-12-23T17:00:43+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone stays cool, I watch the wind dance.",
-    "time": "2026-12-23T17:00:43+00:00"
-  }
+  ]
 }
