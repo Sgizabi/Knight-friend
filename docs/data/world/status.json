@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-23T19:30:39+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-23T19:30:42+00:00",
+  "place": "repair:window",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Seal the crack to stop drafts and raise my inspiration when I look out.",
+  "thought": "The cracked window still lets the wind in and drags my inspiration down. I should mend it before the gale gets worse."
 }
