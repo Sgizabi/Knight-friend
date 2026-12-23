@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-23T00:30:32+00:00",
+    "applied_until": "2026-12-23T01:00:40+00:00",
     "live_thought": {
-      "text": "The rain climbs, stone stays solid, I work on the bench.",
-      "time": "2026-12-23T00:30:32+00:00"
+      "text": "The glass panes shiver, wind rattles the stone, I watch the night.",
+      "time": "2026-12-23T01:00:40+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-23T00:30:32+00:00",
+    "since": "2026-12-23T01:00:40+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 90.4,
+    "warmth": 89.6,
+    "inspiration": 16.2,
+    "spirit": 72.4
+  },
+  "needs_prev": {
     "rest": 91.6,
     "warmth": 91.1,
     "inspiration": 13.3,
     "spirit": 73.0
   },
-  "needs_prev": {
-    "rest": 92.0,
-    "warmth": 90.3,
-    "inspiration": 13.3,
-    "spirit": 73.5
-  },
-  "needs_at": "2026-12-23T00:30:32+00:00",
+  "needs_at": "2026-12-23T01:00:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2805,7 +2805,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-23T00:30:32+00:00",
+    "updated": "2026-12-23T01:00:40+00:00",
     "seen_until": "2026-12-22T23:55:45+00:00"
   },
   "gift_count": 1,
@@ -2965,17 +2965,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-23T00:00:00+00:00",
-      "end": "2026-12-23T01:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "deer",
-        "fox",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-23T01:00:00+00:00",
       "end": "2026-12-23T02:00:00+00:00",
       "kinds": [
@@ -3025,6 +3014,11 @@
     {
       "start": "2026-12-23T07:00:00+00:00",
       "end": "2026-12-23T08:00:00+00:00",
+      "kinds": []
+    },
+    {
+      "start": "2026-12-23T08:00:00+00:00",
+      "end": "2026-12-23T09:00:00+00:00",
       "kinds": []
     }
   ],
@@ -3078,5 +3072,5 @@
       }
     }
   },
-  "exported": "2026-12-23T00:30:32+00:00"
+  "exported": "2026-12-23T01:00:40+00:00"
 }
