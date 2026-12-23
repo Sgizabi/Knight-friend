@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-23T05:00:45+00:00",
-  "place": "bedroll",
-  "action": "sleep",
-  "emote": "zzz",
-  "note": "asleep for the night",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-23T06:30:42+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out, asking why it wants the fire. I stay near the hearth.",
+  "thought": "A glowing slug and a stare, not my usual midnight snack"
 }

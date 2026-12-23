@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 277,
-    "last_wake": "2026-12-23T02:40:43+00:00",
-    "nights_slept_through": 131
+    "last_wake": "2026-12-23T05:00:45+00:00",
+    "nights_slept_through": 132
   },
   "plan": {
     "start": "2026-12-23T05:00:45+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-23T05:00:45+00:00",
+    "applied_until": "2026-12-23T06:30:40+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -49,27 +49,27 @@
     ]
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-23T05:00:45+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-23T06:30:42+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I call out, asking why it wants the fire. I stay near the hearth.",
+    "thought": "A glowing slug and a stare, not my usual midnight snack"
   },
   "needs": {
+    "rest": 84.9,
+    "warmth": 85.0,
+    "inspiration": 60.3,
+    "spirit": 72.0
+  },
+  "needs_prev": {
     "rest": 73.3,
     "warmth": 89.5,
     "inspiration": 53.8,
     "spirit": 73.6
   },
-  "needs_prev": {
-    "rest": 72.5,
-    "warmth": 89.2,
-    "inspiration": 53.8,
-    "spirit": 74.2
-  },
-  "needs_at": "2026-12-23T05:00:45+00:00",
+  "needs_at": "2026-12-23T06:30:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -127,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2964,11 +2964,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-23T05:00:00+00:00",
-      "end": "2026-12-23T06:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-23T06:00:00+00:00",
       "end": "2026-12-23T07:00:00+00:00",
       "kinds": []
@@ -3022,6 +3017,18 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-23T13:00:00+00:00",
+      "end": "2026-12-23T14:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -3039,6 +3046,11 @@
         },
         "arrival": "meteor",
         "with": "watcher-202612230709",
+        "chose": {
+          "choice": "speak",
+          "at": "2026-12-23T06:30:42+00:00"
+        },
+        "where": "keep",
         "render": "larva",
         "nature": "gentle",
         "times": 1,
@@ -3064,13 +3076,18 @@
         "help_full": 5,
         "help_open": true,
         "help_sends": true,
-        "sign": "a shadow across the window, far too high",
         "stance": "size up",
         "stance_says": "They are sizing each other up."
       }
     ],
     "seeing": 2,
-    "traces": [],
+    "traces": [
+      {
+        "kind": "meteor",
+        "id": "larva-202612230533",
+        "since": "2026-12-23T05:33:00+00:00"
+      }
+    ],
     "neighbours": {
       "soon": false,
       "stage": 1,
@@ -3117,5 +3134,5 @@
       }
     }
   },
-  "exported": "2026-12-23T05:00:45+00:00"
+  "exported": "2026-12-23T06:30:42+00:00"
 }
