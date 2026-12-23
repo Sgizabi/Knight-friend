@@ -322,10 +322,10 @@ def settle_ended(state, asleep_at, now, seeing):
             if c.get("trace"):
                 news.append({"time": a["start"], "kind": a["kind"],
                              "text": f"You slept through it. On waking you found {c['trace']}."})
-        elif a.get("glance"):                          # only seen (the Parent walking by): the plain facts of it
+        elif a.get("glance"):                          # only seen (the Parent walking by, the Long Walk): the plain facts of it
             a["met"] = {"outcome": "glimpsed"}
             news.append({"time": a["start"], "kind": a["kind"],
-                         "text": neighbours.sighting_text(a, seeing)})
+                         "text": neighbours.sighting_text(a, seeing) if a.get("nb") else c.get("sighting") or f"You saw {c.get('looks', 'something strange')}."})
         else:
             a["met"] = {"outcome": "glimpsed"}
             news.append({"time": a["start"], "kind": a["kind"], "text": f"You glimpsed {c.get('looks', 'something strange')}, and then it was gone."})

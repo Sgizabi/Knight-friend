@@ -1107,6 +1107,30 @@ try:
 finally:
     outdoors.OPEN = _was
 
+# THE LONG WALK: only ever seen, from very far off. No meeting is due, nothing is paired with it, he is told the plain facts
+# of it if he was awake, and only what it left if he slept.
+assert "longwalk" in creatures.RELEASED and creatures.KINDS["longwalk"]["glance"]
+_lwd = _dt.date(2026, 12, 28)
+_lw = creatures._appearance("longwalk", _lwd, creatures._day_start(_lwd) + _dt.timedelta(hours=22), __import__("random").Random(4), {"appearances": [], "planned": []})
+assert _lw["glance"] and _dt.timedelta(minutes=20) <= creatures._parse(_lw["end"]) - creatures._parse(_lw["start"]) <= _dt.timedelta(minutes=30)
+_lww = Path(tempfile.mkdtemp())
+(_lww / "creatures.json").write_text(__import__("json").dumps({"appearances": [_lw], "planned": [], "cooldowns": {}, "chains": {}, "arcs": {}}), encoding="utf-8")
+_lwm = creatures._parse(_lw["start"]) + _dt.timedelta(minutes=5)
+_lws = creatures.load(_lww)
+assert creatures.current(_lws, _lwm) and encounters.due(_lww, False, _lwm) is None and encounters.due(_lww, True, _lwm) is None
+_lwe = creatures._parse(_lw["end"]) + _dt.timedelta(minutes=1)
+_n = encounters.settle_ended(creatures.load(_lww), lambda t: False, _lwe, 1)
+assert len(_n) == 1 and _n[0]["text"] == encounters.character("longwalk")["sighting"] and "never came nearer" in _n[0]["text"]
+_ls = creatures.load(_lww)
+_n = encounters.settle_ended(_ls, lambda t: True, _lwe, 1)
+assert len(_n) == 1 and _n[0]["text"].startswith("You slept through it.") and "giants" not in _n[0]["text"] and _ls["appearances"][0]["seen"] is False
+class _First(__import__("random").Random):                                  # (whatever comes second that day, inside its stay)
+    def random(self):
+        return .01
+for _i in range(40):
+    _b = creatures.second_spawn({"appearances": [_lw], "planned": [], "cooldowns": {}, "chains": {}, "arcs": {}}, dict(_lw), weather.update(_lww, _lwm), 4, _First(_i))
+    assert _b is None or not _b.get("with")
+
 # THE NEIGHBOURS (neighbours.py; the keeper's decisions: docs/dev/neighbours-book.md). Not live until the keeper adds them.
 import neighbours  # noqa: E402
 import random as _nr  # noqa: E402

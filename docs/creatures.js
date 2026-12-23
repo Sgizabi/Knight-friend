@@ -17541,6 +17541,288 @@ function dhFogPuff(color, op) { const m = new T.SpriteMaterial({ map: puff(), co
   m.customProgramCacheKey = () => 'dhFog'; return m; }
 
 
+// ================================================================ THE SCULPTING KIT (12-23: for the Long Walk, and creatures to come)
+// Bodies as one surface instead of tubes with balls at the joints. A body is described as soft shapes (tapered capsules
+// and ellipsoids, added or carved away) that melt into each other; the surface of the whole is found once, at build time,
+// on a grid (surface nets), and pulled exactly onto the shape. Each point follows the bones of the shapes nearest it, so
+// skin stretches over a joint. A bone is a point, the way it runs and a hint of its front, set afresh every frame.
+const skC = (a, b, ra, rb, o = {}) => ({ t: 0, a, b, ra, rb: rb ?? ra, k: .03, bone: 0, ...o });          // a capsule from a to b
+const skE = (c, r, o = {}) => ({ t: 1, c, r, k: .03, bone: 0, ...o });                                      // an ellipsoid (o.rot: euler)
+function skCompile(p) {
+  if (p.t === 0) { const [ax, ay, az] = p.a, bx = p.b[0] - ax, by = p.b[1] - ay, bz = p.b[2] - az, l2 = bx * bx + by * by + bz * bz || 1e-9, { ra, rb } = p;
+    const m = Math.max(ra, rb); p.lo = [0, 1, 2].map(i => Math.min(p.a[i], p.b[i]) - m); p.hi = [0, 1, 2].map(i => Math.max(p.a[i], p.b[i]) + m);
+    p.d = (x, y, z) => { x -= ax; y -= ay; z -= az; let h = (x * bx + y * by + z * bz) / l2; h = h < 0 ? 0 : h > 1 ? 1 : h; x -= bx * h; y -= by * h; z -= bz * h; return Math.sqrt(x * x + y * y + z * z) - ra - (rb - ra) * h; }; }
+  else { const [cx, cy, cz] = p.c, [rx, ry, rz] = p.r, m = Math.max(rx, ry, rz); p.lo = p.c.map(v => v - m); p.hi = p.c.map(v => v + m);
+    let e = null; if (p.rot) e = new T.Matrix4().makeRotationFromEuler(new T.Euler(...p.rot)).invert().elements;
+    p.d = (x, y, z) => { x -= cx; y -= cy; z -= cz; if (e) { const X = e[0] * x + e[4] * y + e[8] * z, Y = e[1] * x + e[5] * y + e[9] * z; z = e[2] * x + e[6] * y + e[10] * z; x = X; y = Y; }
+      const a = x / rx, b = y / ry, c = z / rz, k0 = Math.sqrt(a * a + b * b + c * c); if (k0 < 1e-5) return -Math.min(rx, ry, rz);
+      const u = a / rx, v = b / ry, w = c / rz; return k0 * (k0 - 1) / Math.sqrt(u * u + v * v + w * w); }; }
+  return p;
+}
+// prims -> geometry. o: cell (grid size), soft (how far skin is shared between bones), paint(p, n, open, out): the colour
+// of a point (open: 1 out in the open, 0 deep in a fold), warp(x, y, z): a little unevenness added to the whole
+// A big body takes a while (half a second for a giant), so it can also be made a little at a time: skSculptBits gives way
+// after every block of the grid, and skLater, when it is a list, collects bodies to be made over the next frames.
+let skLater = null;
+function skSculpt(prims, o) { const w = skSculptBits(prims, o); for (;;) { const r = w.next(); if (r.done) return r.value; } }
+function skSoon(prims, o, mesh) { if (!skLater) { mesh.geometry = skSculpt(prims, o); return; } skLater.push({ work: skSculptBits(prims, o), mesh, done: false }); }
+function skWork(jobs, ms) { const until = performance.now() + ms; while (jobs.length && performance.now() < until) { const j = jobs[0], r = j.work.next(); if (r.done) { j.mesh.geometry.dispose(); j.mesh.geometry = r.value; j.done = true; jobs.shift(); } } }
+function* skSculptBits(prims, o) {
+  const h = o.cell, add = prims.filter(p => !p.sub).map(skCompile), sub = prims.filter(p => p.sub).map(skCompile), B = 6;
+  const kmax = Math.max(...prims.map(p => p.k)), lo = [0, 1, 2].map(i => Math.min(...add.map(p => p.lo[i])) - kmax - 2 * h), hi = [0, 1, 2].map(i => Math.max(...add.map(p => p.hi[i])) + kmax + 2 * h);
+  const nb = [0, 1, 2].map(i => Math.ceil((hi[i] - lo[i]) / h / B)), n = nb.map(v => v * B + 1), sy = n[0], sz = n[0] * n[1], F = new Float32Array(n[0] * n[1] * n[2]).fill(1e3);
+  const field = (x, y, z, L) => { let d = 1e3;
+    for (const p of L.a) { const e = p.d(x, y, z), q = p.k - Math.abs(d - e); d = Math.min(d, e) - (q > 0 ? q * q / (4 * p.k) : 0); }
+    for (const p of L.s) { const e = -p.d(x, y, z), q = p.k - Math.abs(d - e); d = Math.max(d, e) + (q > 0 ? q * q / (4 * p.k) : 0); }
+    return o.warp ? d + o.warp(x, y, z) : d; };
+  const lists = new Map(), R = B * h * .87, near = p => { const m = p.t ? 1.6 : 1; return R * m + p.k + 3 * h; };
+  for (let bk = 0; bk < nb[2]; bk++) for (let bj = 0; bj < nb[1]; bj++) for (let bi = 0; bi < nb[0]; bi++) {
+    const cx = lo[0] + (bi + .5) * B * h, cy = lo[1] + (bj + .5) * B * h, cz = lo[2] + (bk + .5) * B * h, a = add.filter(p => p.d(cx, cy, cz) < near(p)); if (!a.length) continue;
+    const L = { a, s: sub.filter(p => p.d(cx, cy, cz) < near(p)) }; lists.set(bi + nb[0] * (bj + nb[1] * bk), L);
+    for (let k = bk * B; k <= bk * B + B; k++) for (let j = bj * B; j <= bj * B + B; j++) for (let i = bi * B; i <= bi * B + B; i++) F[i + sy * j + sz * k] = field(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h, L);
+    yield;
+  }
+  const id = new Map(), pos = [], nor = [], col = [], si = [], sw = [], idx = [], CO = [0, 1, sy, sy + 1, sz, sz + 1, sz + sy, sz + sy + 1], ED = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], out = [1, 1, 1];
+  const soft = o.soft ?? 2 * kmax, cells = [];
+  for (const [bid, L] of lists) { const bi = bid % nb[0], bj = Math.floor(bid / nb[0]) % nb[1], bk = Math.floor(bid / nb[0] / nb[1]);
+    for (let k = bk * B; k < bk * B + B; k++) for (let j = bj * B; j < bj * B + B; j++) for (let i = bi * B; i < bi * B + B; i++) {
+      const c = i + sy * j + sz * k; let m = 0; for (let q = 0; q < 8; q++) if (F[c + CO[q]] < 0) m |= 1 << q; if (!m || m === 255) continue;
+      let x = 0, y = 0, z = 0, w = 0; for (const [a, b] of ED) if ((m >> a & 1) !== (m >> b & 1)) { const fa = F[c + CO[a]], fb = F[c + CO[b]], t = fa / (fa - fb); x += (a & 1) + ((b & 1) - (a & 1)) * t; y += (a >> 1 & 1) + ((b >> 1 & 1) - (a >> 1 & 1)) * t; z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; w++; }
+      x = lo[0] + (i + x / w) * h; y = lo[1] + (j + y / w) * h; z = lo[2] + (k + z / w) * h;
+      let nx, ny, nz_; const e = h * .35;
+      for (let it = 0; it < 3; it++) { nx = field(x + e, y, z, L) - field(x - e, y, z, L); ny = field(x, y + e, z, L) - field(x, y - e, z, L); nz_ = field(x, y, z + e, L) - field(x, y, z - e, L);
+        const l = Math.hypot(nx, ny, nz_) || 1; nx /= l; ny /= l; nz_ /= l; if (it < 2) { const f = Math.max(-h * .5, Math.min(h * .5, field(x, y, z, L))); x -= nx * f; y -= ny * f; z -= nz_ * f; } }
+      id.set(c, pos.length / 3); cells.push(c); pos.push(x, y, z); nor.push(nx, ny, nz_);
+      const r = 2.6 * h, open = Math.max(0, Math.min(1, field(x + nx * r, y + ny * r, z + nz_ * r, L) / r));
+      out[0] = out[1] = out[2] = 1; o.paint?.([x, y, z], [nx, ny, nz_], open, out); const s = .35 + .65 * open; col.push(out[0] * s, out[1] * s, out[2] * s);
+      const W = new Map(); let dm = 1e9; for (const p of L.a) dm = Math.min(dm, p.dd = p.d(x, y, z)); for (const p of L.a) W.set(p.bone, Math.max(W.get(p.bone) || 0, Math.exp(-(p.dd - dm) / soft * 3)));
+      const best = [...W].sort((a, b) => b[1] - a[1]).slice(0, 4), sum = best.reduce((a, b) => a + b[1], 0); for (let q = 0; q < 4; q++) { si.push(best[q]?.[0] ?? 0); sw.push((best[q]?.[1] ?? 0) / sum); }
+    } yield; }
+  for (const c of cells) { const s0 = F[c] < 0; for (const [ax, u, v] of [[1, sy, sz], [sy, sz, 1], [sz, 1, sy]]) { if (s0 === F[c + ax] < 0) continue;
+      const a = id.get(c), b = id.get(c - u), d = id.get(c - v), e = id.get(c - u - v); if (a === undefined || b === undefined || d === undefined || e === undefined) continue; s0 ? idx.push(a, b, e, a, e, d) : idx.push(a, e, b, a, d, e); } }
+  const g = new T.BufferGeometry(), f3 = a => new T.Float32BufferAttribute(a, 3);
+  g.setAttribute('position', f3(pos)); g.setAttribute('normal', f3(nor)); g.setAttribute('color', f3(col)); g.setAttribute('aRest', f3(pos));
+  g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4)); g.setIndex(idx); return g;
+}
+// noise for skins and mist (on the graphics card)
+const SK_GLSL = `
+float skH(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float skN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(skH(i), skH(i + vec3(1., 0., 0.)), f.x), mix(skH(i + vec3(0., 1., 0.)), skH(i + vec3(1., 1., 0.)), f.x), f.y),
+  mix(mix(skH(i + vec3(0., 0., 1.)), skH(i + vec3(1., 0., 1.)), f.x), mix(skH(i + vec3(0., 1., 1.)), skH(i + vec3(1., 1., 1.)), f.x), f.y), f.z); }`;
+const skBasis = (along, hint, q) => { const y = along.clone().normalize(), z = hint.clone().addScaledVector(y, -hint.dot(y)); if (z.lengthSq() < 1e-6) z.set(y.y, y.z, y.x).addScaledVector(y, -(y.y * y.x + y.z * y.y + y.x * y.z)); z.normalize(); return q.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0, 0, 0).crossVectors(y, z), y, z)); };
+// the mesh and its bones; rest: [[point, along, hint], ...] as the sculpture was made. set(i, point, along, hint, thick, long)
+function skRig(parent, geo, mat, rest) {
+  const bones = rest.map(([p, a, h]) => { const b = new T.Object3D(); b.position.set(...p); skBasis(V(...a), V(...h), b.quaternion); parent.add(b); return b; });
+  parent.updateWorldMatrix(true, true); const mesh = new T.SkinnedMesh(geo, mat); parent.add(mesh); mesh.updateWorldMatrix(true, false); mesh.bind(new T.Skeleton(bones)); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
+  return { mesh, bones, set(i, p, along, hint, thick = 1, long = 1) { const b = bones[i]; b.position.copy(p); skBasis(along, hint, b.quaternion); b.scale.set(thick, long, thick); } };
+}
+
+// ================================================================ THE LONG WALK (keeper kept it 12-23)
+// Giants, forty to ninety metres tall, woken and walking in single file along the far edge of the land, from the north-east
+// round by the north and away into the west. They are only ever far off: nothing here comes nearer than a hundred and fifty metres. A
+// bank of pale mist walks behind them, and they are dark against it; their legs go down into it and are lost. Each carries
+// something. One place in the line is empty, and nothing says why. (One used to stand alone, staring at the keep: the keeper
+// had it taken out, 12-23. The rest care nothing for the keep, and that is what is frightening; so is the one time they stop.)
+const LW = { cx: -6, cz: 0, r: 164, a0: -.12, a1: -3.75 };
+// how each is made (heights in metres; lengths as parts of the height). at: how far behind the first it walks
+const LW_KIN = [
+  { id: 'gate', H: 84, at: 0, leg: .5, arm: .5, sh: .085, r: .017, hunch: .62, neck: .1, head: 'long', roots: 9, hole: 1 },
+  { id: 'house', H: 55, at: 40, leg: .42, arm: .46, sh: .16, r: .038, hunch: .85, neck: .03, head: 'sunk', roots: 6 },
+  { id: 'cage', H: 78, at: 78, leg: .52, arm: .47, sh: .08, r: .0165, hunch: .42, neck: .12, head: 'maw', roots: 7, mast: 1 },
+  { id: 'kin', H: 70, at: 114, leg: .5, arm: .5, sh: .095, r: .021, hunch: .5, neck: .08, head: 'stump', roots: 8, hole: 1 },
+  { id: 'boat', H: 88, at: 184, leg: .5, arm: .52, sh: .085, r: .0165, hunch: .2, neck: .07, head: 'long', roots: 10, tree: 1 },
+  { id: 'ladder', H: 50, at: 220, leg: .41, arm: .5, sh: .17, r: .04, hunch: .72, neck: .04, head: 'sunk', roots: 6, pikes: 1 },
+  { id: 'empty', H: 80, at: 256, leg: .53, arm: .48, sh: .075, r: .0155, hunch: .55, neck: .14, head: 'maw', roots: 12, back: 1, hole: 1 },
+];
+// (the empty place in the line is between the fourth and the fifth)
+function lwMat(U, own) {
+  return new T.ShaderMaterial({ uniforms: { ...U, ...own, uBones: { value: null } }, transparent: true, side: T.DoubleSide, fog: false, vertexColors: true, extensions: { derivatives: true },
+    vertexShader: `varying vec3 vP, vRest; varying vec3 vC; attribute vec3 aRest;
+      #ifdef USE_SKINNING
+        uniform mat4 bindMatrix, bindMatrixInverse, uBones[17];   // (the bones sent plainly: three.js's own way draws nothing on a browser without WebGL 2)
+        mat4 getBoneMatrix(const in float i) { return uBones[int(i)]; }
+      #endif
+      void main() { vec3 transformed = position; vRest = aRest; vC = color;
+        #include <skinbase_vertex>
+        #include <skinning_vertex>
+        vec4 w = modelMatrix * vec4(transformed, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform vec3 air, rock, tint, keyDir; uniform float t, grey, uFade, uDark, uGlow; varying vec3 vP, vRest, vC; ${SK_GLSL}
+      void main() { vec3 N = normalize(cross(dFdx(vP), dFdy(vP))), vd = normalize(vP - cameraPosition); if (dot(N, vd) > 0.) N = -N;
+        float key = max(0., dot(N, keyDir)), up = max(0., N.y), far = length(vP.xz - cameraPosition.xz);
+        float turf = smoothstep(.45, .8, N.y + .3 * skN(vRest * .35) - .1);
+        vec3 col = rock * mix(vec3(1.), vec3(.62, .78, .5), turf) * (.13 + .62 * key + .12 * up) * tint * vC * uDark;
+        float lay = skN(vec3(vP.x * .03 + t * .05, vP.y * .12, vP.z * .03 - t * .03)), low = 1. - smoothstep(4., 40., vP.y + 14. * (lay - .5));
+        col = mix(col, air, clamp(.02 + (far - 90.) * .0012 + .6 * low + grey * .3, 0., 1.)); col += uGlow * vec3(1., .62, .25);
+        float a = smoothstep(1., 24., vP.y + 13. * (lay - .5)) * uFade; if (a < .01) discard;
+        gl_FragColor = vec4(col, a);
+        #include <colorspace_fragment>
+      }` });
+}
+// a geometry of plain pieces: [[size], [at], [rot], shade] boxes, or a ready geometry in place of the size
+function lwPieces(list) { const pos = [], col = []; for (const [g0, at, rot = [0, 0, 0], sh = 1] of list) { const g = (Array.isArray(g0) ? new T.BoxGeometry(...g0) : g0).toNonIndexed(), m = new T.Matrix4().compose(V(...at), new T.Quaternion().setFromEuler(new T.Euler(...rot)), V(1, 1, 1)), p = V(0, 0, 0), a = g.attributes.position;
+    for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i).applyMatrix4(m); pos.push(p.x, p.y, p.z); col.push(sh, sh, sh); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('aRest', g.attributes.position.clone()); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return g; }
+const lwBeam = (a, b, w, sh = 1) => { const A1 = V(...a), B1 = V(...b), d = B1.clone().sub(A1), l = d.length(), e = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())); return [new T.CylinderGeometry(w * .8, w, l, 5, 1), A1.add(B1).multiplyScalar(.5).toArray(), [e.x, e.y, e.z], sh]; };
+// one giant, standing straight with its arms out, so the sculpture can bend anywhere: +y up, +z the way it walks, +x its left
+function lwBody(host, K, mat) {
+  const H = K.H, L = K.leg * H, th = L * .5, to = H * (.93 - K.leg - K.neck) * .82, nk = K.neck * H, hd = H * .075, r = K.r * H, sw = K.sh * H, hw = Math.max(r * 1.3, sw * .5), au = K.arm * H * .47, af = K.arm * H * .53, ft = H * .062, hn = H * .07;
+  const hip = L, ch = hip + to * .55, top = hip + to, Z = [0, 0, 1], dg = Math.SQRT1_2, P = [], rest = [[[0, hip, 0], [0, 1, 0], Z], [[0, hip + to * .2, 0], [0, 1, 0], Z], [[0, ch, 0], [0, 1, 0], Z], [[0, top, 0], [0, 1, 0], Z], [[0, top + nk, 0], [0, 1, 0], Z]];   // hips, belly, chest, neck, head
+  const legs = {}, arms = {}, s0 = [1, -1], rs = seed => nz(seed + H);
+  for (const s of s0) { const x = s * hw; legs[s] = rest.length; rest.push([[x, hip, 0], [0, -1, 0], Z], [[x, th, 0], [0, -1, 0], Z], [[x, 0, 0], [0, 0, 1], [0, 1, 0]]); }
+  for (const s of s0) { const a = [s * sw, top - r, 0], b = [a[0] + s * au * dg, a[1] - au * dg, 0], c = [b[0] + s * af * dg, b[1] - af * dg, 0], d = [s * dg, -dg, 0]; arms[s] = rest.length; rest.push([a, d, Z], [b, d, Z], [c, d, Z]); }
+  const mid = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  for (const s of s0) { const q = legs[s], a = rest[q][0], b = rest[q + 1][0], c = rest[q + 2][0], R = r * 1.1;   // legs: long shafts, great uneven knees
+    P.push(skC(a, mid(a, b, .45), R * 1.5, R * .95, { bone: q, k: r }), skC(mid(a, b, .45), b, R * .95, R * .85, { bone: q, k: r }), skE([b[0], b[1], r * .25], [R * 1.25, R * 1.7, R * 1.35], { bone: q + 1, k: r }), skC(b, mid(b, c, .35), R * .9, R * 1.05, { bone: q + 1, k: r }), skC(mid(b, c, .35), c, R * 1.05, R * .75, { bone: q + 1, k: r }),
+      skC([c[0], r * .5, -ft * .25], [c[0] + s * r * .3, r * .35, ft], R * 1.0, R * .7, { bone: q + 2, k: r })); }
+  const lean = K.head === 'sunk' ? 1.5 : 1;
+  P.push(skE([0, hip, 0], [hw * 1.25, r * 1.9, r * 1.6 * lean], { bone: 0, k: r * 1.3 }), skC([0, hip, -r * .3], [0, ch, -r * .5], r * 1.2 * lean, r * .95 * lean, { bone: 1, k: r * 1.2 }));   // the belly: only the spine, and cords in front of it
+  if (K.hole) for (const x of [-.55, .5]) P.push(skC([x * hw, hip + r, r * 1.2], [x * hw * 1.3, ch + r, r * 2.1], r * .42, r * .36, { bone: 1, k: r * .5 })); else P.push(skE([0, hip + to * .3, r * .5], [hw * 1.15, to * .24, r * 1.9 * lean], { bone: 1, k: r * 1.5 }));
+  P.push(skE([0, ch + to * .22, 0], [sw * .8, to * .27, r * 2.5 * lean], { bone: 2, k: r * 1.5 }), skC([-sw, top - r, 0], [sw, top - r, 0], r * 1.35, r * 1.35, { bone: 2, k: r * 1.4 }));
+  for (let i = 0; i < 4; i++) { const y = ch + to * (.02 + i * .11); P.push(skC([0, y, -r * 1.7 * lean], [0, y - r * .5, -r * (3 + rs(i) * 1.4) * lean], r * .8, r * .22, { bone: i < 1 ? 1 : 2, k: r * .7 })); }   // spines of its back, like broken stones
+  P.push(skC([0, top - r, r * .2], [0, top + nk, 0], r * 1.15, r * .8, { bone: 3, k: r * 1.2 }));
+  for (const s of s0) { const q = arms[s], a = rest[q][0], b = rest[q + 1][0], c = rest[q + 2][0], R = r * .85, D = [s * dg, -dg, 0];
+    P.push(skE(a, [R * 1.7, R * 1.7, R * 1.7], { bone: q, k: r }), skC(a, b, R * 1.15, R * .75, { bone: q, k: r }), skE(b, [R * 1.2, R * 1.2, R * 1.35], { bone: q + 1, k: r * .8 }), skC(b, mid(b, c, .4), R * .8, R * .95, { bone: q + 1, k: r }), skC(mid(b, c, .4), c, R * .95, R * .6, { bone: q + 1, k: r }));
+    for (let f = -1; f <= 1; f++) P.push(skC(c, [c[0] + D[0] * hn, c[1] + D[1] * hn, f * r * 1.25], R * .75, R * .3, { bone: q + 2, k: r * .5 })); P.push(skC(c, [c[0] + D[0] * hn * .5 , c[1] + D[1] * hn * .5, r * 2], R * .5, R * .3, { bone: q + 2, k: r * .4 })); }
+  // the head: profile first, with places the sky shows through
+  const hy = top + nk, h4 = o => ({ bone: 4, k: hd * .22, ...o });
+  if (K.head === 'long') P.push(skE([0, hy + hd * .35, 0], [hd * .42, hd * .55, hd * .6], h4()), skC([0, hy + hd * .4, hd * .2], [0, hy - hd * .35, hd * 1.75], hd * .42, hd * .2, h4()), skC([0, hy - hd * .1, hd * .25], [0, hy - hd * 1.15, hd * 1.25], hd * .2, hd * .11, h4({ k: hd * .1 })), skE([0, hy + hd * .38, hd * .5], [hd * 2, hd * .15, hd * .2], h4({ sub: 1, k: hd * .06 })));
+  if (K.head === 'maw') P.push(skE([0, hy + hd * .65, hd * .15], [hd * .42, hd * .5, hd * .85], h4()), skC([0, hy + hd * .2, -hd * .15], [0, hy - hd * .75, hd * .85], hd * .2, hd * .15, h4({ k: hd * .12 })), skC([0, hy - hd * .75, hd * .85], [0, hy - hd * .4, hd * 1.15], hd * .14, hd * .07, h4({ k: hd * .1 })), skE([0, hy + hd * .72, hd * .52], [hd * 2, hd * .17, hd * .15], h4({ sub: 1, k: hd * .06 })), ...[0, 1, 2].map(i => skC([0, hy + hd * (.95 - i * .1), -hd * (.2 + i * .25)], [0, hy + hd * (1.7 - i * .3), -hd * (.8 + i * .35)], hd * .13, hd * .06, h4({ k: hd * .1 }))));
+  if (K.head === 'stump') P.push(skC([0, hy - hd * .2, 0], [0, hy + hd * .5, hd * .1], hd * .5, hd * .62, h4()), ...[[-.45, 1.5], [0, 2.0], [.3, 1.25], [.6, 1.65]].map(([z, y]) => skC([0, hy + hd * .5, z * hd * .7], [z * hd * .3, hy + hd * y, z * hd * 1.1], hd * .24, hd * .07, h4({ k: hd * .12 }))), skE([0, hy + hd * .55, hd * .15], [hd * 2, hd * .26, hd * .14], h4({ sub: 1, k: hd * .06 })));
+  if (K.head === 'sunk') P.push(skE([0, hy + hd * .1, hd * .5], [hd * .75, hd * .62, hd * .85], h4()), skC([0, hy + hd * .4, hd * .4], [0, hy + hd * .15, hd * 1.35], hd * .3, hd * .24, h4()), skC([0, hy - hd * .25, hd * .6], [0, hy - hd * .6, hd * 1.35], hd * .2, hd * .16, h4()), skE([0, hy + hd * .1, hd * .88], [hd * 2, hd * .11, hd * .17], h4({ sub: 1, k: hd * .05 })));
+  const cell = Math.max(.34, H / 190), thin = v => Math.max(v, cell * .85);
+  // roots grown out of its back and shoulders, and turf still lying on it
+  for (let i = 0; i < K.roots; i++) { const u = .1 + .85 * rs(i * 3.1), y = hip + to * u, b0 = u < .5 ? 1 : 2, x = (rs(i * 5.7) - .5) * sw * 1.3, l = H * (.05 + .1 * rs(i * 2.3)), up = rs(i * 7.9) * 1.3 - .45; let p = [x, y, -r * 1.3 * lean]; let q = [x * 1.1, y + l * .3 * up, -r * 2 - l * .55], e = [x * 1.25, y + l * (.8 * up - .15), -r * 2 - l * (.7 + .4 * rs(i))]; P.push(skC(p, q, thin(r * .5), thin(r * .3), { bone: b0, k: r * .5 }), skC(q, e, thin(r * .3), thin(r * .15), { bone: b0, k: r * .2 })); if (i % 2) P.push(skC(q, [q[0], q[1] - l * .5, q[2] - l * .3], thin(r * .24), thin(r * .13), { bone: b0, k: r * .2 })); }
+  for (const x of [-.7, 0, .75]) P.push(skE([x * sw, top + r * .35, -r * .4], [sw * .42, r * 1.15, r * 2.1 * lean], { bone: 2, k: r }));
+  const w = 2.2 / (r * 2), shape = { cell: cell * (innerWidth < 700 ? 1.3 : 1), soft: r * 2.4, warp: (x, y, z) => (Math.sin(x * w * 1.3 + 1.7 * Math.sin(y * w * .7)) * Math.sin(y * w + z * w * .9) * .16 + Math.sin(x * w * 2.7 + 2) * Math.sin(y * w * 2.3) * Math.sin(z * w * 2.9 + 1) * .09) * r };   // (a coarser grid on a phone: nobody can see it at this distance)
+  const rig = skRig(host, new T.BufferGeometry(), mat, rest); skSoon(P, shape, rig.mesh); rig.mesh.raycast = () => {}; const sk = rig.mesh.skeleton; mat.uniforms.uBones.value = sk.boneMatrices; rig.mesh.onBeforeRender = () => { mat.uniforms.uBones.value = sk.boneMatrices; }; rig.mesh.castShadow = rig.mesh.receiveShadow = false;
+  return { rig, legs, arms, L, th, to, nk, hd, r, sw, hw, au, af, hn, H, lean };
+}
+// what they carry: made in the chest's own frame (from the top of the back: +x its left, +y up its spine, +z ahead)
+function lwLoad(K, B, own, U) { const { H, r, sw } = B, g = new T.Group(), out = { g, hold: {} }, add = (list, dark = 1) => { const m = new T.Mesh(lwPieces(list), lwMat(U, { ...own, uDark: { value: dark } })); m.frustumCulled = false; g.add(m); return m; };
+  if (K.id === 'gate') { const w = H * .3, h = H * .42, L = [], b = H * .011; for (let i = 0; i <= 5; i++) L.push([[b, h * (i % 5 ? 1.08 : 1), b * 1.5], [0, -h * .04 * (i % 5 ? 1 : 0), -w / 2 + w * i / 5]]); for (let j = 0; j <= 5; j++) L.push([[b * .9, b, w], [0, -h / 2 + h * j / 5, 0]]); for (let i = 1; i < 5; i++) L.push([new T.ConeGeometry(b * .8, H * .03, 4), [0, -h * .6, -w / 2 + w * i / 5], [Math.PI, 0, 0]]);   // a castle's gate, iron teeth and all, flat to the way it walks
+    L.push([[b, h * .3, w * .21], [0, h * .24, w * .39], [0, 0, .04]], [[b, h * .16, w * .2], [0, -h * .3, -w * .1], [0, 0, -.05]]); const m = add(L); m.position.set(0, H * .06, -H * .12); m.rotation.x = -K.hunch * .72; out.gate = m; out.hold = { [1]: [sw * .6, H * .075, H * .045], [-1]: [-sw * .6, H * .06, H * .05] }; }
+  if (K.id === 'house') { const w = H * .34, L = [[[w * .7, w * .62, w], [0, 0, 0]], [[w * .8, w * .05, w * 1.12], [0, -w * .33, 0]], [[w * .13, w * .5, w * .13], [w * .1, w * .62, -w * .3], [.12, 0, .05]], [[w * .1, w * .07, w * .1], [w * .1, w * .87, -w * .335], [.12, 0, .05]]];
+    for (const s of [-1, 1]) L.push([[w * .56, w * .05, w * 1.14], [s * w * .2, w * .47, 0], [0, 0, -s * .72]]); const pr = new T.CylinderGeometry(.01, w * .43, w * .33, 4, 1); pr.rotateY(Math.PI / 4); L.push([pr, [0, w * .47, w * .1]]); for (let i = 0; i < 6; i++) L.push([[w * .045, w * (.18 + .3 * nz(i * 3)), w * .045], [(nz(i) - .5) * w * .6, -w * (.42 + .1 * nz(i * 3)), -w * .45 + w * .18 * i], [.12 * (nz(i * 7) - .5), 0, .1]]);
+    L.push([[w * .3, w * .04, w * .5], [w * .12, -w * .34, w * .72], [.25, .1, 0]]); const m = add(L); m.position.set(0, H * .16, -H * .13); m.rotation.x = -K.hunch * .9; out.house = m;   // a house, pulled up with its floor and the posts under it. Someone left a light on
+    const wd = new T.Mesh(lwPieces([[[w * .72, w * .16, w * .13], [0, w * .02, w * .2]]]), lwMat(U, { ...own, uDark: { value: 1 }, uGlow: { value: .95 } })); wd.frustumCulled = false; m.add(wd); const gl = new T.Sprite(new T.SpriteMaterial({ map: puff(), color: '#ff9a3c', transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, opacity: .5 })); gl.position.set(w * .42, w * .02, w * .2); gl.scale.setScalar(w * .75); m.add(gl); out.glow = gl; out.hold = { [1]: [sw * .75, H * .02, -H * .02], [-1]: [-sw * .75, H * .02, -H * .02] }; }
+  if (K.id === 'cage') { const tip = [sw * .35, H * .2, -H * .3], butt = [sw * .5, -H * .03, H * .2]; add([lwBeam(butt, tip, H * .007)]); out.tip = V(...tip); out.hold = { [1]: butt, [-1]: [-sw * .3, -H * .02, H * .1] };
+    const R = H * .075, ch = H * .19, L = [[[H * .003, H * .07, H * .003], [0, -H * .035, 0]]]; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, c = Math.cos(a) * R, s = Math.sin(a) * R; L.push(lwBeam([c, -H * .07 - ch, s], [c, -H * .07 - R * .6, s], H * .0026), lwBeam([c, -H * .07 - R * .6, s], [0, -H * .066, 0], H * .0026)); } for (const y of [0, .5, 1]) L.push([new T.TorusGeometry(R, H * .0034, 4, 14), [0, -H * .07 - R * .6 - (ch - R * .6) * y, 0], [Math.PI / 2, 0, 0]]); L.push([new T.CylinderGeometry(R, R, H * .006, 12), [0, -H * .07 - ch, 0]]);
+    const by = -H * .066 - ch, q = H * .03; L.push(lwBeam([0, by, -q], [0, by + q * 1.7, -q * .7], q * .3), lwBeam([0, by + q * 1.6, -q * .7], [0, by + q * 2.2, q * .1], q * .24), [new T.IcosahedronGeometry(q * .42, 0), [0, by + q * 2.35, q * .4]], lwBeam([0, by + q * .2, -q], [0, by + q * 1.5, q * .6], q * .16), lwBeam([0, by + q * 1.5, q * .6], [0, by, q * .9], q * .13), lwBeam([0, by + q * 1.7, -q * .5], [0, by + q * 1.9, R * .97], q * .1));   // someone in it, knees drawn up, one arm out between the bars
+    const m = new T.Mesh(lwPieces(L), lwMat(U, { ...own, uDark: { value: 1 } })); m.frustumCulled = false; out.cage = m; out.world = [m]; }
+  if (K.id === 'boat') { const l = H * .46, w = H * .085, d = H * .06, N = 10, v = [], id = []; for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, k = Math.sqrt(Math.max(.0, 1 - Math.abs(u) ** 2.6)), z = u * l / 2, sh = d * (.55 * u * u); for (const [x, y] of [[-w * k, sh], [-w * .72 * k, sh * .5 - d * .55 * k], [0, sh * .4 - d * (k * .8 + .2)], [w * .72 * k, sh * .5 - d * .55 * k], [w * k, sh]]) v.push(x, -y, z); } for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { const a = i * 5 + j; id.push(a, a + 5, a + 1, a + 1, a + 5, a + 6); }
+    const hull = new T.BufferGeometry(); hull.setAttribute('position', new T.Float32BufferAttribute(v, 3)); hull.setIndex(id); const L = [[hull, [0, 0, 0]]]; for (const i of [-.6, -.25, .15, .5]) L.push([[w * 1.7, H * .005, H * .012], [0, 0, i * l / 2]]); L.push(lwBeam([w * .6, -H * .0, l * .1], [w * 1.0, -H * .15, l * .26], H * .0035), [[H * .003, H * .05, H * .014], [w * 1.03, -H * .165, l * .275], [-.35, 0, 0]], lwBeam([-w * .3, 0, -l * .34], [-w * .3, -H * .17, -l * .33], H * .002), lwBeam([-w * .5, 0, -l * .22], [-w * .5, -H * .11, -l * .22], H * .002));
+    const m = add(L); m.position.set(0, H * .25, H * .02); m.rotation.x = -K.hunch + .05; out.boat = m; out.hold = { [1]: [sw * .8, H * .235, H * .11], [-1]: [-sw * .8, H * .235, -H * .07] }; }   // a boat, keel to the sky, held up over its head with both hands
+  if (K.id === 'ladder') { const l = H * 1.05, L = [], w = H * .06; for (const s of [-1, 1]) L.push([[H * .009, w * .15 + H * .004, l], [0, s * w / 2, 0]]); for (let i = 0; i < 17; i++) if (![5, 6, 13].includes(i)) L.push([[H * .007, w, H * .008], [0, 0, -l / 2 + l * (i + .5) / 17], [i === 9 ? .5 : 0, 0, 0]]); const m = add(L); m.position.set(sw * .75, H * .065, -H * .02); m.rotation.x = -K.hunch + .16; out.hold = { [1]: [sw * .85, H * .055, H * .14], [-1]: [-sw * .1, -H * .06, H * .13] }; }
+  if (K.id === 'kin') { const q = H * .036, P = [skC([0, 0, -q * 2.2], [0, q * .5, q * 1.6], q * .95, q * .75, { k: q }), skE([0, q * .1, 0], [q * 1.2, q * .8, q * 1.6], { k: q })];   // one of its own, smaller, over its shoulder: head and arms down its back, legs down its front
+    for (const s of [-1, 1]) P.push(skC([s * q * .6, 0, q * 1.7], [s * q * .7, -q * 3.4, q * 2.9], q * .42, q * .32, { k: q * .4 }), skE([s * q * .7, -q * 3.4, q * 2.9], [q * .45, q * .5, q * .45], { k: q * .3 }), skC([s * q * .7, -q * 3.4, q * 2.9], [s * q * .75, -q * 6.6, q * 2.3], q * .32, q * .2, { k: q * .3 }), skC([s * q * .75, -q * 6.6, q * 2.3], [s * q * .75, -q * 7.3, q * 2.8], q * .22, q * .14, { k: q * .2 }), skC([s * q * 1.1, 0, -q * 2.2], [s * q * 1.3, -q * 2.9, -q * 3.0], q * .32, q * .24, { k: q * .3 }), skC([s * q * 1.3, -q * 2.9, -q * 3.0], [s * q * 1.2, -q * (5.8 + s * .5), -q * 2.9], q * .24, q * .14, { k: q * .2 }), skC([s * q * 1.2, -q * (5.8 + s * .5), -q * 2.9], [s * q * 1.1, -q * (6.9 + s * .5), -q * 3.1], q * .2, q * .08, { k: q * .2 }));
+    P.push(skC([0, -q * .1, -q * 2.4], [0, -q * 1.6, -q * 3.6], q * .32, q * .24, { k: q * .3 }), skE([0, -q * 2.2, -q * 4.0], [q * .5, q * .85, q * .55], { k: q * .3, rot: [.3, 0, 0] })); const m = new T.Mesh(new T.BufferGeometry(), lwMat(U, { ...own, uDark: { value: 1 } })); skSoon(P, { cell: q * .3, soft: q }, m); m.frustumCulled = false; m.position.set(sw * .75, r * 3.2, -r * .4); m.rotation.x = -K.hunch * .92; g.add(m); out.kin = m; out.hold = { [1]: [sw * .8, -H * .02, H * .1], [-1]: [-sw * .25, H * .0, H * .1] }; }
+  // what has been driven through them, long ago
+  if (K.mast) { const L = [lwBeam([sw * .2, -H * .13, H * .2], [-sw * .3, H * .1, -H * .27], H * .0095), lwBeam([-sw * .3, H * .1, -H * .27], [-sw * .33, H * .115, -H * .3], H * .012)]; for (let i = 0; i < 7; i++) { const u = i / 6; L.push(lwBeam([-sw * .1 - u * sw * .2, H * (.02 + u * .08), -H * (.1 + u * .165)], [-sw * .3, -H * (.06 + .05 * nz(i * 3)) - H * .05 * u, -H * (.12 + u * .17)], H * .0014)); } for (let i = 0; i < 4; i++) L.push([[H * .002, H * (.035 + .05 * nz(i * 5)), H * .036], [-sw * .3, H * (.0 + i * .02) - H * .02, -H * (.13 + i * .038)], [.15 * (nz(i) - .5), 0, 0]]); add(L); }   // a ship's mast, with some of its rigging and its sail
+  if (K.pikes) add([[.0, .27, -.02, -.33, .2], [-.4, .26, .1, .2, -.33], [.5, .24, -.1, -.24, -.12]].map(([x, y, y2, z, z2]) => lwBeam([x * sw, -H * .03 + H * y2, H * .02 + H * z2 * .12], [x * sw * 1.2, H * (y + .02), H * z * .8], H * .006)));   // siege pikes, still in its back
+  if (K.tree) { const L = [lwBeam([sw * .95, H * .0, -r * .6], [sw * 1.05, H * .13, -r * 2.6], H * .008), lwBeam([sw * 1.05, H * .13, -r * 2.6], [sw * .95, H * .2, -r * 2.2], H * .005)]; for (let i = 0; i < 9; i++) { const u = .3 + .7 * i / 9, a = i * 2.4; L.push(lwBeam([sw, H * .19 * u, -r * (.6 + 2 * u)], [sw + Math.cos(a) * H * .03, H * (.19 * u + .035), -r * (.6 + 2 * u) + Math.sin(a) * H * .055 * (1.3 - u * .6)], H * .0025)); } add(L); }   // a dead tree, rooted in its shoulder
+  return out; }
+function longWalk(root) {
+  const S0 = window.__sky?.SKY_U || {}, val = (k, d) => S0[k] || { value: d }, U = { air: val('air', new T.Color('#3a4a63')), rock: val('rock', V(.14, .16, .206)), tint: val('tint', new T.Color('#fff')), keyDir: val('keyDir', V(-.4, .8, .4)), t: { value: 0 }, grey: val('grey', 0) };
+  const flat = new T.Group(); root.add(flat); const UP = V(0, 1, 0), tmp = V(0, 0, 0), q0 = new T.Quaternion(), m4 = new T.Matrix4();
+  const place = (s, side, out) => { const a = LW.a0 - s / LW.r, R = LW.r - side; return out.set(LW.cx + Math.cos(a) * R, 0, LW.cz + Math.sin(a) * R); }, LEN = (LW.a0 - LW.a1) * LW.r;   // (s: metres along the way; side: toward the keep)
+  const mk = K => { const own = { uFade: { value: 0 }, uGlow: { value: 0 }, uDark: { value: 1 } }, B = lwBody(flat, K, lwMat(U, own)), load = lwLoad(K, B, own, U); flat.add(load.g); (load.world || []).forEach(m => flat.add(m)); const n = 22;
+    return { K, B, load, own, step: B.L * .5, ph: nz(K.H) , yaw: 0, pit: 0, sw: V(0, 0, 0), swv: V(0, 0, 0), F: V(0, 0, 0), X: V(0, 0, 0), Cp: V(0, 0, 0), Hp: V(0, 0, 0), feet: {}, wr: {}, reach: { [1]: true, [-1]: true },
+      str: Array.from({ length: n }, (_, i) => { const u = nz(i * 3.7 + K.H), w = i % 4; return { b: w === 0 ? 4 : w === 1 ? 'arm' : 2, s: i % 2 ? 1 : -1, u, x: (nz(i * 1.9) - .5) * 1.5, l: K.H * (.04 + .1 * nz(i * 5.3 + K.H)), w: K.H * (.0022 + .003 * nz(i * 2.1)), ph: i * 1.3 }; }) }; };
+  // live, they are made a few milliseconds a frame while the mist comes in, the first of them first; in a preview, at once
+  const jobs = []; if (root.userData.appearance?.start) skLater = jobs; let file; try { file = LW_KIN.map(K => { const n = jobs.length, g = mk(K); g.jobs = jobs.slice(n); g.rd = g.jobs.length ? 0 : 1; return g; }); } finally { skLater = null; } const all = file;
+  for (const g of file) { g.hit = new T.Mesh(new T.BoxGeometry(g.K.H * .3, g.K.H, g.K.H * .3), new T.MeshBasicMaterial({ visible: false })); g.hit.visible = false; flat.add(g.hit); }   // (what a click lands on)
+  // roots and torn cloth hanging from them: ribbons, all in one mesh
+  const NS = 5, tot = all.reduce((a, g) => a + g.str.length, 0), rp = new Float32Array(tot * NS * 2 * 3), rc = new Float32Array(tot * NS * 2 * 3).fill(.85), ri = []; for (let k = 0; k < tot; k++) for (let i = 0; i < NS - 1; i++) { const a = (k * NS + i) * 2; ri.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const rib = all.map(g => { const n = g.str.length, geo = new T.BufferGeometry(), id = []; for (let k = 0; k < n; k++) for (let i = 0; i < NS - 1; i++) { const a = (k * NS + i) * 2; id.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } geo.setAttribute('position', new T.BufferAttribute(new Float32Array(n * NS * 6), 3)); geo.setAttribute('aRest', new T.BufferAttribute(new Float32Array(n * NS * 6), 3)); geo.setAttribute('color', new T.BufferAttribute(new Float32Array(n * NS * 6).fill(.9), 3)); geo.setIndex(id); const m = new T.Mesh(geo, lwMat(U, { ...g.own, uDark: { value: 1 } })); m.frustumCulled = false; flat.add(m); return m; });
+  // earth falling from them, and the birds that go with them
+  const ND = 220, dp = new Float32Array(ND * 3), dust = Array.from({ length: ND }, (_, i) => ({ t: nz(i) * 9, g: file[i % file.length], x: 0, y: -99, z: 0, vx: 0 })), dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp, 3)); const dM = new T.PointsMaterial({ color: '#1a222e', size: 1.1, sizeAttenuation: true, transparent: true, opacity: .8, fog: false }), dustP = new T.Points(dg, dM); dustP.frustumCulled = false; flat.add(dustP);
+  const NB = 34, bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(new Float32Array(NB * 12), 3)); { const id = []; for (let i = 0; i < NB; i++) { const a = i * 4; id.push(a, a + 1, a + 2, a, a + 2, a + 3); } bg.setIndex(id); } const bM = new T.MeshBasicMaterial({ color: '#0b1018', side: T.DoubleSide, fog: false, transparent: true }), birds = new T.Mesh(bg, bM); birds.frustumCulled = false; flat.add(birds);
+  // the mist that walks with them: a bank behind the line, lit from within by whatever light the sky has
+  const NA = 72, mp = [], mu = [], mi = []; for (let i = 0; i <= NA; i++) { const a = LW.a0 + .35 + (LW.a1 - LW.a0 - .7) * i / NA; for (let j = 0; j <= 1; j++) { mp.push(LW.cx + Math.cos(a) * (LW.r + 17), -14 + j * 150, LW.cz + Math.sin(a) * (LW.r + 17)); mu.push((LW.a0 - a) * LW.r, j); } if (i) { const q = i * 2; mi.push(q - 2, q, q - 1, q - 1, q, q + 1); } }
+  const mg = new T.BufferGeometry(); mg.setAttribute('position', new T.Float32BufferAttribute(mp, 3)); mg.setAttribute('uv', new T.Float32BufferAttribute(mu, 2)); mg.setIndex(mi); const mU = { uA: { value: 0 }, uB: { value: 0 }, uOn: { value: 1 } };
+  const bank = new T.Mesh(mg, new T.ShaderMaterial({ uniforms: { ...U, ...mU }, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false, vertexShader: 'varying vec2 vU; varying vec3 vP; void main() { vU = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform vec3 air, tint; uniform float t, uA, uB, uOn, grey; varying vec2 vU; varying vec3 vP; ${SK_GLSL}
+      void main() { float y = vU.y, s = vU.x; vec3 q = vec3(s * .021 - t * .012, y * 3.2 - t * .008, t * .02); float n = skN(q) * .55 + skN(q * 2.3 + 4.) * .3 + skN(q * 5.1 + 9.) * .15;
+        float along = smoothstep(uB - 70., uB + 25., s) * (1. - smoothstep(uA - 5., uA + 75., s));
+        float h = 1. - smoothstep(.1, .95, y + (n - .5) * .75), a = along * h * (.75 + .7 * n) * uOn;
+        vec3 col = air * (1.75 + .8 * n) + vec3(.014, .019, .03); gl_FragColor = vec4(col, clamp(a, 0., .92));
+        #include <colorspace_fragment>
+      }` })); bank.frustumCulled = false; bank.renderOrder = -1; flat.add(bank);
+  const st = { s: 330, v: 3.1, want: 3.1, mode: 'walk', at: 0, look: 0 }, DUTY = .6; let rt = 0;
+  const setB = (rig, i, p, al, hint) => rig.set(i, p, al, hint);
+  const lb = V(0, 0, 0), kn = V(0, 0, 0), pv = V(0, 0, 0), a1 = V(0, 0, 0), a2 = V(0, 0, 0), a3 = V(0, 0, 0);
+  function pose(g, dt) { const { K, B } = g, { rig, legs, arms } = B, H = K.H;
+    const s = st.s - K.at; let fade;
+    place(s, 0, g.base ??= V(0, 0, 0)); place(s + 1, 0, g.F).sub(g.base).normalize(); fade = smooth(8, 70, s) * (1 - smooth(LEN - 70, LEN - 8, s)) * (st.on ?? 1) * g.rd;
+    if (g.rd < 1 && g.jobs.every(j => j.done)) g.rd = Math.min(1, g.rd + dt / 3);
+    g.own.uFade.value = fade; g.on = fade > .004; g.hit.visible = g.on; g.hit.position.set(g.base.x, H / 2, g.base.z); rig.mesh.visible = g.load.g.visible = g.on; (g.load.world || []).forEach(m => m.visible = g.on); if (!g.on) return;
+    g.X.crossVectors(UP, g.F); const F = g.F, X = g.X, p0 = s / (2 * g.step) + g.ph, mv = 1, br = Math.sin(rt * .5 + g.ph * 9);
+    // where the weight is: over the foot that is down
+    const swy = Math.sin((p0 - DUTY / 2) * 6.283 + Math.PI / 2) * B.hw * .75 * mv, bob = Math.cos((p0 - DUTY / 2) * 12.566) * .012 * B.L * mv, hipY = B.L * .935 + bob;
+    const Hp = g.Hp.copy(g.base).addScaledVector(X, swy); Hp.y = hipY;
+    const roll = -swy / B.hw * .05, bend = (k, f) => { const a = K.hunch * k + mv * .035 * Math.sin((p0 * 2 - f) * 6.283) + .012 * br; return V(0, 0, 0).addScaledVector(UP, Math.cos(a)).addScaledVector(F, Math.sin(a)).addScaledVector(X, roll + mv * .03 * Math.sin((p0 - f) * 6.283)).normalize(); };
+    const u0 = bend(.25, .05), u1 = bend(.8, .1), u2 = bend(1.05, .16), hF = al => tmp.copy(F).addScaledVector(al, -F.dot(al)).normalize();
+    setB(rig, 0, Hp, u0, F); const b1 = a1.copy(Hp).addScaledVector(u0, B.to * .2); setB(rig, 1, b1, u1, F); const b2 = g.Cp.copy(b1).addScaledVector(u1, B.to * .35), tw = mv * .07 * Math.sin((p0 - .1) * 6.283), cF = hF(u2).clone().applyAxisAngle(u2, tw); setB(rig, 2, b2, u2, cF);
+    const top = a2.copy(b2).addScaledVector(u2, B.to * .45);
+    // the chest's own frame, for what it carries (from the top of its back)
+    const cX = V(0, 0, 0).crossVectors(u2, cF).normalize(); g.load.g.position.copy(top); g.load.g.quaternion.setFromRotationMatrix(m4.makeBasis(cX, u2, cF)); g.load.g.updateMatrixWorld(true);
+    // neck and head: the head stays level as it goes, and turns only slowly
+    const wantYaw = (K.back ? 1.15 : 0) + st.look * smooth(0, 1, st.lookT - K.at * .011) * (K.back ? .1 : 1.25); g.yaw += Math.max(-.22 * dt, Math.min(.22 * dt, (Math.min(1.3, wantYaw) - g.yaw) * Math.min(1, dt * .8)));
+    const na = K.hunch * (K.head === 'sunk' ? 1.5 : 1.25) + .1, nU = V(0, 0, 0).addScaledVector(UP, Math.cos(na)).addScaledVector(F, Math.sin(na)).addScaledVector(X, roll * .5 + .25 * Math.sin(g.yaw) * Math.sin(na)).normalize(), nF = hF(nU).clone().applyAxisAngle(UP, g.yaw * .4); setB(rig, 3, top, nU, nF);
+    const hb = a3.copy(top).addScaledVector(nU, B.nk), ha = .12 + .05 * Math.sin((p0 * 2 - .3) * 6.283) * mv, dF = F.clone().applyAxisAngle(UP, g.yaw), hU = V(0, 0, 0).addScaledVector(UP, Math.cos(ha)).addScaledVector(dF, Math.sin(ha)).applyAxisAngle(dF, .04 * Math.sin((p0 - .3) * 6.283)); setB(rig, 4, hb, hU, dF); g.hb = (g.hb ??= V(0, 0, 0)).copy(hb); g.dF = dF; g.hU = hU;
+    // legs: each foot stays where it was put down until the other has taken the weight
+    for (const sd of [1, -1]) { const q = legs[sd]; let rel = 0, lift = 0, tilt = 0; { const p = p0 + (sd > 0 ? 0 : .5), f = p - Math.floor(p); if (f < DUTY) rel = g.step * 2 * DUTY * (.5 - f / DUTY); else { const u = (f - DUTY) / (1 - DUTY), e = u * u * (3 - 2 * u), m = 2 * (1 - DUTY) * g.step; rel = g.step * DUTY * (2 * e - 1) + m * (e - u); lift = Math.sin(u * Math.PI) ** 1.3 * B.L * .13; tilt = -.55 * Math.sin(u * Math.PI) * (1 - u); } }
+      const fp = place(s + rel, 0, kn); fp.addScaledVector(X, sd * B.hw * .8); fp.y = lift + B.r * .6; const hp = pv.copy(Hp).addScaledVector(X, sd * B.hw); g.feet[sd] = (g.feet[sd] ??= V(0, 0, 0)).copy(fp);
+      const k = V(0, 0, 0); g.okL = bwTwoBone(hp, fp, B.th, B.th, F, k); setB(rig, q, hp, k.clone().sub(hp), F); setB(rig, q + 1, k, fp.clone().sub(k), F); setB(rig, q + 2, fp, F.clone().addScaledVector(UP, tilt), UP); }
+    // arms: holding what they hold; or hanging, long and loose, a beat behind the legs
+    for (const sd of [1, -1]) { const q = arms[sd], S = V(sd * B.sw, -B.r, 0).applyMatrix4(g.load.g.matrixWorld), h = g.load.hold[sd], W = V(0, 0, 0), pole = V(0, 0, 0); let hd2, hh;
+      if (h) { W.set(...h).applyMatrix4(g.load.g.matrixWorld); pole.copy(X).multiplyScalar(sd * .9).addScaledVector(UP, K.id === 'boat' ? -.2 : -.9).addScaledVector(F, K.id === 'boat' ? .5 : .35); }
+      else if (K.id === 'empty') { W.copy(S).addScaledVector(F, H * .2).addScaledVector(X, -sd * B.sw * .55).addScaledVector(UP, -H * (.17 - .008 * Math.sin((p0 * 2) * 6.283))); pole.copy(UP).negate().addScaledVector(X, sd * .8).addScaledVector(F, -.4); }   // (its hands are held out, cupped, as if they were full)
+      else { const a = .22 * Math.sin((p0 + (sd > 0 ? .5 : 0) - .12) * 6.283), l = (B.au + B.af) * .985; W.copy(S).addScaledVector(UP, -Math.cos(a) * l).addScaledVector(F, Math.sin(a) * l + H * .01).addScaledVector(X, sd * H * .018); pole.copy(F).negate().addScaledVector(X, sd * .5); }
+      const e = V(0, 0, 0); g.reach[sd] = bwTwoBone(S, W, B.au, B.af, pole, e); const wr = e.clone().add(W.clone().sub(e).setLength(B.af)); setB(rig, q, S, e.clone().sub(S), F); setB(rig, q + 1, e, wr.clone().sub(e), F); g.wr[sd] = wr;
+      if (K.id === 'empty') { hd2 = F.clone().multiplyScalar(.9).addScaledVector(X, -sd * .5).addScaledVector(UP, .35); hh = UP; } else if (h) { hd2 = wr.clone().sub(e).normalize().addScaledVector(K.id === 'boat' ? UP : F, .7); hh = K.id === 'boat' ? F : UP; } else { hd2 = wr.clone().sub(e).normalize().addScaledVector(F, .15); hh = F; } setB(rig, q + 2, wr, hd2, hh); }
+    // the cage swings from its pole, a little behind every step
+    if (g.load.cage) { const c = g.load.cage, tip = g.load.tip.clone().applyMatrix4(g.load.g.matrixWorld), l = H * .2; if (!g.tip0) { g.tip0 = tip.clone(); g.tv = V(0, 0, 0); } const v = tip.clone().sub(g.tip0).divideScalar(Math.max(dt, 1e-3)); if (v.length() > 40) v.set(0, 0, 0); const acc = v.clone().sub(g.tv).divideScalar(Math.max(dt, 1e-3)).clampLength(0, 4); g.tv.copy(v); g.tip0.copy(tip); for (const k of ['x', 'z']) { g.swv[k] += (-9.8 / l * g.sw[k] - .18 * g.swv[k] - acc[k] / l) * dt; g.sw[k] += g.swv[k] * dt; g.sw[k] = Math.max(-.4, Math.min(.4, g.sw[k])); }
+      c.position.copy(tip); c.quaternion.setFromUnitVectors(tmp.set(0, -1, 0), a1.set(g.sw.x, -1, g.sw.z).normalize()).multiply(q0.setFromAxisAngle(UP, .4 + .2 * Math.sin(rt * .11))); }
+    if (g.load.glow) g.load.glow.material.opacity = fade * (.42 + .05 * Math.sin(rt * 5.1) * Math.sin(rt * 1.7)); }
+  const vR = V(0, 0, 0);
+  function strands(g, m, k0) { m.visible = g.on; if (!g.on) return; const a = m.geometry.attributes.position, { K, B } = g, H = K.H; g.str.forEach((o, k) => { const p = vR;
+      if (o.b === 4) p.copy(g.hb).addScaledVector(g.dF, B.hd * (o.u * .6 - .1)).addScaledVector(g.hU, B.hd * .3); else if (o.b === 'arm') { const S = pv.set(o.s * B.sw, -B.r, 0).applyMatrix4(g.load.g.matrixWorld); p.copy(S).lerp(g.wr[o.s], .05 + .35 * o.u * (g.load.hold[o.s] ? .4 : 1)); } else p.set(o.x * B.sw * .8, -B.to * .4 * o.u, -B.r * (1.2 + o.u * 1.6) * B.lean).applyMatrix4(g.load.g.matrixWorld);
+      for (let i = 0; i < NS; i++) { const u = i / (NS - 1), sway = (Math.sin(rt * .55 + o.ph - u * 1.6) * .1 + Math.sin(rt * .23 + o.ph * 2) * .07) * u * o.l - st.v * .045 * u * u * o.l, w = o.w * (1 - .85 * u), x = p.x + g.F.x * sway, y = p.y - u * o.l, z = p.z + g.F.z * sway, j = (k * NS + i) * 2; a.setXYZ(j, x - g.F.x * w, y, z - g.F.z * w); a.setXYZ(j + 1, x + g.F.x * w, y + w * .4, z + g.F.z * w); } }); a.needsUpdate = true; }
+  function go(m) { if (m === 'arrive') { st.s = 6; st.v = st.want = 3.1; st.look = 0; st.mode = 'walk'; } if (m === 'halt') { st.mode = 'halt'; st.at = 0; } }
+  // At the live keep the line goes by the clock, so everyone sees the same moment of it. They walk round the edge of the
+  // land and round again (about five minutes a round); once in a visit, on the second round, all of them stop. The mist
+  // brings them and takes them. (clock: seconds since they came; at(clock): where that puts the line)
+  const seen = root.userData.appearance || {}, T0 = Date.parse(seen.start), T1 = Date.parse(seen.end), HALT = 434, LOST = 107, LOOP = LEN + 326; let last = 0;
+  const lineAt = c => { const d = c < HALT ? 3.1 * c : c < HALT + 46 ? 3.1 * HALT + Math.max(0, 3.1 * (c - HALT) - LOST) : 3.1 * c - LOST; return ((6 + d + 30) % LOOP) - 30; };
+  function clock(dt) { const real = performance.now() / 1000, away = !last || real - last > 3; last = real; const c = (Date.now() - T0) / 1000;
+    if (away) { st.s = lineAt(c); st.v = 3.1; st.mode = 'walk'; st.look = 0; st.halted = c > HALT; if (c > HALT && c < HALT + 40) { st.mode = 'halt'; st.at = c - HALT; st.v = 0; } }
+    else if (!st.halted && c > HALT) { st.halted = true; go('halt'); }
+    st.on = smooth(0, 25, c) * (T1 ? smooth(0, 25, (T1 - Date.now()) / 1000) : 1); }
+  function tick(t, dt) { dt = Math.min(dt, .1); rt += dt; U.t.value = rt; if (jobs.length) skWork(jobs, 6); if (T0) clock(dt); st.at += dt; st.lookT = st.at - 7; mU.uOn.value = st.on ?? 1;
+    if (st.mode === 'halt') { st.want = st.at < 34 ? 0 : 3.1; st.look = st.at > 7 && st.at < 31 ? 1 : 0; if (st.at > 46) st.mode = 'walk'; }
+    st.v += Math.max(-.62 * dt, Math.min(.5 * dt, st.want - st.v)); st.s += st.v * dt; if (st.s - 256 > LEN + 40) st.s -= LEN + 326;
+    all.forEach((g, i) => { pose(g, dt); strands(g, rib[i]); });
+    mU.uA.value = Math.min(st.s, LEN); mU.uB.value = Math.max(0, st.s - 256);
+    const air = U.air.value; dM.color.setRGB(air.r * .35, air.g * .36, air.b * .4); bM.color.setRGB(air.r * .16, air.g * .17, air.b * .2);
+    dust.forEach((o, i) => { o.t -= dt; if (o.t <= 0 || o.y < 2) { if (o.g.on && !((o.g.B.H * 7 + i) % 3 > 2.4)) { o.t = 4 + nz(i + rt) * 6; const g = o.g, p = vR.set((nz(i * 1.3 + rt) - .5) * 2 * g.B.sw, g.B.r, -g.B.r * nz(i + rt * 2) * 3).applyMatrix4(g.load.g.matrixWorld); o.x = p.x; o.y = p.y; o.z = p.z; o.vy = 0; o.f = g.own.uFade.value; } else o.y = -99; } else { o.vy = Math.max(-14, (o.vy || 0) - 6 * dt); o.y += o.vy * dt; } dp[i * 3] = o.x; dp[i * 3 + 1] = o.y; dp[i * 3 + 2] = o.z; }); dg.attributes.position.needsUpdate = true;
+    { const a = bg.attributes.position, hosts = [file[0], file[4], file[6]]; for (let i = 0; i < NB; i++) { const g = hosts[i % 3], w = 1.5 + nz(i) * .9, sp = .16 + .1 * nz(i * 3), an = rt * sp * (i % 5 ? 1 : -1) + i * 2.4, R = g.K.H * (.1 + .16 * nz(i * 7)), c = g.on && g.own.uFade.value > .3 ? g.hb : null; if (!c) { for (let k = 0; k < 4; k++) a.setXYZ(i * 4 + k, 0, -90, 0); continue; }
+        const x = c.x + Math.cos(an) * R, z = c.z + Math.sin(an) * R, y = c.y + g.K.H * (.08 + .13 * nz(i * 11)) * Math.sin(an * 1.3 + i) + g.K.H * .05, dx = -Math.sin(an) * (i % 5 ? 1 : -1), dz = Math.cos(an) * (i % 5 ? 1 : -1), gl = smooth(-.2, .5, Math.sin(rt * .4 + i)), fl = Math.sin(rt * (5 + nz(i * 5)) + i) * w * .55 * gl + w * .12; a.setXYZ(i * 4, x + dx * w * .4, y, z + dz * w * .4); a.setXYZ(i * 4 + 1, x - dz * w, y + fl, z + dx * w); a.setXYZ(i * 4 + 2, x - dx * w * .3, y, z - dz * w * .3); a.setXYZ(i * 4 + 3, x + dz * w, y + fl, z - dx * w); } a.needsUpdate = true; } }
+  tick(0, 1 / 60); return { tick, go, st, file, all, U, LEN };
+}
+BEASTS.longwalk = {
+  name: 'The Long Walk', hour: 22,
+  blurb: 'Giants, forty to ninety metres tall, walking in single file along the far edge of the land with a bank of pale mist behind them. They have been in the ground a long time: roots grow out of their backs, turf slides off their shoulders, and some of them still have things driven through them. Each carries something: a castle gate, a house with a light on, a cage, one of its own, a boat, a ladder. The last holds out its empty hands. They never come near. One place in the line is empty.',
+  triggers: [['arrive', 'the mist comes, and the line comes with it'], ['halt', 'they all stop, and look this way']],
+  view: [[-7, 2.6, 13], [-34, 23, -60]],
+  knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something walking along the edge of the world' },
+  build(root) { const W = longWalk(root); root.userData.lw = W; window.__lw = W; root.userData.trigger = W.go;
+    // (the page: where Rooken keeps glancing; where to look from, since nobody can go to them; and where the line is now)
+    root.userData.hint = 'the far edge of the land'; root.userData.vista = () => { const c = root.userData.focus().center, on = W.file.filter(g => g.on && g.own.uFade.value > .5).sort((a, b) => Math.hypot(a.base.x - c.x, a.base.z - c.z) - Math.hypot(b.base.x - c.x, b.base.z - c.z))[0]?.base || c; return [[-7, 5, 13], [on.x, 34, on.z]]; };   // (the one nearest the middle of the line, not the gap in it)
+    root.userData.focus = () => { const on = W.file.filter(g => g.on), c = V(0, 0, 0); if (on.length) { on.forEach(g => c.add(g.base)); c.multiplyScalar(1 / on.length); } else c.set(LW.cx + LW.r, 0, LW.cz - 40); c.y = 40; return { center: c, size: 60 }; };   // (none in sight just now: where they come in)
+    return (t, dt = 1 / 60) => W.tick(t, dt); },
+};
+
 const ORDER = Object.keys(BEASTS);
 // beings that come young, grown or old, each age its own design (brain/creatures.py AGED: keep the two in step)
 const AGED = ['axolotl', 'bellcrab', 'glassbeak', 'ashwolves', 'dragon', 'dragon2', 'whale', 'thorn', 'basilisk', 'wyrm', 'larva',

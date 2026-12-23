@@ -455,7 +455,7 @@ def wet_before(sky, t):
 # the road folk keep to the road, and sky beings are seen from anywhere.
 MEET_FOREST = {"thorn", "bloom", "listener", "ashwolves", "glassbeak", "basilisk", "lanternheads", "warden", "barrow"}
 MEET_LAKE = {"bellcrab", "bloom", "listener", "ashwolves", "glassbeak", "basilisk", "lanternheads", "warden"}
-SKY = {"hill", "whale", "moon2", "ninefold", "stitched"}
+SKY = {"hill", "whale", "moon2", "ninefold", "stitched", "longwalk"}
 
 
 def where_met(kind, out_place, arrived_out):

@@ -130,6 +130,19 @@ CHARACTERS = {
               "nine eyes set into it, no two alike, each looking at something different",
         tell="now and then all nine eyes turn to the same thing, one after another, and the ring stops turning", likes=["stillness", "look back", "light"],
         danger=0, gifts=["a dream you can't stop thinking about"], trace="a ring of flattened grass on the plain"),
+    "longwalk": B(
+        traits=["vast", "slow", "silent", "far off", "always walking"],
+        drives=["walking round the edge of the land", "carrying what they carry", "keeping the empty place in the line"],
+        signs=["a pale mist rises along the far edge of the land", "a slow footfall, very far away, then another"],
+        looks="giants, taller than any tower, walking in single file through the mist along the far edge of the land",
+        tell="they keep a gap in the line, one giant wide, and never close it", likes=[],
+        # (only ever seen: this is what he saw, told plainly. What it means is his to say, or not)
+        sighting="You saw giants, taller than any tower, walking in single file through the mist along the far edge of the "
+                 "land. Roots grew down out of their backs. Each carried something: a castle gate, a house with a light on, "
+                 "a cage, a boat, a ladder, one of their own; the last held out empty hands. One place in the line was "
+                 "empty, and they kept it. Once they all stopped and turned their heads this way. Then they walked on. "
+                 "They never came nearer.",
+        danger=0, gifts=[], trace="a line of dints, each as wide as a pond, far out along the edge of the land, already filling with mist"),
     "moon2": B(
         traits=["vast", "silent", "drifting"],
         drives=["it rises", "small things fall from it tonight"],
@@ -843,6 +856,7 @@ REACTS = {
             "The fog rolls in close, cold and wet, the eyes all around you."),
     "ninefold": ("One by one the nine eyes turn away, and the night eases.",
                  "All nine eyes turn to you at once, and your knees give a little."),
+    "longwalk": ("They walk on, along the edge of the land.", "They walk on, along the edge of the land."),
     "moon2": ("A small light falls from it, slow as a leaf, and lands somewhere near.",
               "The green light grows heavy and strange, and you can't shake a dull dread."),
     "larva": ("It glows brighter, chirrs, and noses closer to the warmth.",

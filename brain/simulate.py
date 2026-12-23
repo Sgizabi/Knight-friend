@@ -122,9 +122,9 @@ def run(years, policy, seed=1, detail=False):
                 if not encounters.leads(a, {x["id"]: x for x in state["appearances"]}):   # met with the one that leads
                     a["met"], a["with_met"], changed = {"outcome": "with"}, True, True
                     continue
-                if a.get("glance"):                          # the Neighbours' Parent walking by: only seen, never met
+                if a.get("glance"):                          # only seen, never met: the Neighbours' Parent walking by, the Long Walk
                     a["met"], a["seen"], changed = {"outcome": "glimpsed"}, not asleep_at(start), True
-                    year["nb_glances"] += 1
+                    year["nb_glances" if a.get("nb") else "far_seen"] += 1
                     continue
                 changed = True
                 kind = a["kind"]

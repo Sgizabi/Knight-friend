@@ -2975,6 +2975,7 @@ function aboutList() {
 function whatsHere(list = aboutList()) {
   for (let n = 0; n < list.length; n++) {
     const [obj, name] = list[hereI++ % list.length], box = new THREE.Box3();
+    if (obj.userData.vista) { const [from, at] = obj.userData.vista(); return glideTo(new THREE.Vector3(...from), new THREE.Vector3(...at), list.length > 1 ? `${name} (📍 again for the next)` : name); }   // (only ever far off: seen from the keep)
     if (obj.userData.focus) {   // (far life, drawn in batches: it says where it is itself, or that it is not showing just now)
       const f = obj.userData.focus(); if (!f) continue;
       box.setFromCenterAndSize(f.center, new THREE.Vector3(f.size, f.size * .4, f.size));
@@ -3092,6 +3093,11 @@ renderer.domElement.addEventListener('pointerup', e => {
     if (a?.person) {                                          // someone on the road: they look up at you and nod
       b.root.userData.greet?.();
       card.innerHTML = `${esc(personLabel(a))}<small>They look up at you and nod, then go back to talking with ${name}.</small>`;
+      card.style.display = 'block'; clearTimeout(cardTimer); cardTimer = setTimeout(() => card.style.display = 'none', 7000);
+      return;
+    }
+    if (b.root.userData.vista) {                              // (far off along the edge of the land: nothing here reaches them)
+      card.innerHTML = 'Something is out there<small>It is a very long way off. If it knows you are here, it gives no sign.</small>';
       card.style.display = 'block'; clearTimeout(cardTimer); cardTimer = setTimeout(() => card.style.display = 'none', 7000);
       return;
     }
@@ -5709,7 +5715,7 @@ async function showBeings() {
   }
 }
 // where a being is, roughly (for a glance its way)
-const beingAt = b => new THREE.Box3().setFromObject(b.root).getCenter(new THREE.Vector3());
+const beingAt = b => b.root.userData.focus?.()?.center || new THREE.Box3().setFromObject(b.root).getCenter(new THREE.Vector3());
 function noticeBeing(b, a, seconds) {
   const n = a.nature, glyph = seconds < 4 ? '' : n === 'gentle' ? '♥' : ['hostile', 'nuisance', 'proud'].includes(n) ? '!' : '?';
   notice(beingAt(b), glyph, n === 'hostile' || n === 'proud', seconds);
@@ -5726,6 +5732,7 @@ const trackAt = new THREE.Vector3();
 function firstName() { return (state?.identity?.name || 'Rooken').split(' ')[0]; }   // (hoisted: the help text is written before this line is reached)
 function bodyBox(root) {   // its body, without mist or glow sprites
   const box = new THREE.Box3(); root.updateMatrixWorld(true);
+  if (root.userData.focus) { const f = root.userData.focus(); return f ? box.setFromCenterAndSize(f.center, new THREE.Vector3(f.size, f.size, f.size)) : box; }
   root.traverse(o => { if (!o.isMesh || o.isSprite) return; for (let v = o; v; v = v.parent) if (!v.visible) return; box.union(new THREE.Box3().setFromObject(o)); });
   return box;
 }

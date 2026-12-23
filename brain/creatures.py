@@ -75,6 +75,9 @@ KINDS = {
     "stranger":     dict(name="the stranger in the trees", nature="hostile", rarity="rare", step=2, when="dusk", minutes=(30, 60),
                          forms={"cape": 21, "woodsman": 21, "bark": 21, "traveller": 21, "bare": 16}, fresh=True,
                          natures=["hostile", "hostile", "neutral"]),
+    # giants walking round the far edge of the land in the mist. glance: only ever seen, never met (no meeting, no
+    # choice, no dice: he knows what he saw, encounters.settle_ended), and never paired with whatever else is about.
+    "longwalk":     dict(name="the Long Walk", nature="neutral", rarity="rare", step=1, when="night", needs="clear", minutes=(20, 30), glance=True),
     # the jester: a performer who knows he is watched. Each visit comes in a mood (its form), and the mood is its nature
     # this visit (form_natures): friendly (gentle), cheeky (a nuisance) or, now and then, hostile (bells silent). A
     # hostile mood is drawn only when the hostile caps allow it then, and then it counts like any hostile visit.
@@ -205,6 +208,7 @@ RELEASED = {"fog", "axolotl", "bellcrab", "glassbeak", "ashwolves", "dragon", "l
             "kite1", "kite2", "kite3", "kite4",                                                     #   the Kitemakers
             "traveller", "pedlar", "knight",                                                         # people on the road
             "jester",                                                                                # the showpiece (keeper released him 2026-12-06)
+            "longwalk",                                                                              # the Long Walk, only ever far off (keeper, 2026-12-23)
             "neighbours", "parent"}                                                                  # the Neighbours and their Parent (keeper released them 2026-12-10)
 
 
@@ -443,6 +447,8 @@ def _appearance(kind, day, t, rng, state, chain=None):
          "start": _iso(begin), "end": _iso(end), "variant": variant,
          "drive": rng.choice(drives),                              # why it came this time
          "temper": rng.choice(["calm", "calm", "wary", "bold"])}   # its mood this visit
+    if k.get("glance"):                            # only seen, from far off: never a meeting
+        a["glance"] = True
     if k.get("natures"):
         a["nature"] = rng.choice(k["natures"])
     if k.get("form_natures"):                      # its mood is its nature this visit
@@ -739,7 +745,7 @@ def second_spawn(state, lead, sched, step, rng, keep=None):
         b["start"] = _iso(t)
         b["end"] = _iso(t + duration)
         b["second"] = True
-        if _parse(b["start"]) < end and start < _parse(b["end"]):
+        if _parse(b["start"]) < end and start < _parse(b["end"]) and not (lead.get("glance") or b.get("glance")):
             link_pair(state, lead, b, rng)
         return b
     return None
