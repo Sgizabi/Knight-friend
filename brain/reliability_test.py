@@ -1355,6 +1355,23 @@ class DecisionTest(OfflineWorld):
         self.wake()
         self.assertEqual(k.read_lines("encounters.jsonl")[-1]["with"], "axolotl")
 
+    def test_names_one_of_two(self):
+        self.appearances(("axolotl", 16, 18, {"with": "golem", "with_kind": "golem", "stance": "team up"}),
+                         ("golem", 16, 18, {"with": "axolotl", "with_kind": "axolotl", "second": True}))
+        seen = {}
+        for _ in range(2):
+            brain = self.wake()
+            seen[k.read_lines("encounters.jsonl")[-1]["kind"]] = brain.prompts["encounter_after"][1]["content"]
+        self.assertEqual(set(seen), {"axolotl", "golem"})
+        for kind, other in (("axolotl", "golem"), ("golem", "axolotl")):
+            line = next(x for x in seen[kind].splitlines() if "This record is about one" in x)
+            self.assertIn(k.encounters.character(kind)["looks"], line)
+            self.assertNotIn(k.encounters.character(other)["looks"], line)
+
+    def test_names_the_only_one(self):
+        self.appearances(("axolotl", 16, 18, {}))
+        self.assertNotIn("This record is about", self.wake().prompts["encounter_after"][1]["content"])
+
     def test_repair_after_damage(self):
         knight = k.Knight(Script("repair"), "short")
         knight.keep["repairs"] = {key: r["needed"] for key, r in k.life.REPAIRS.items()}

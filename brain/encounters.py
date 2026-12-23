@@ -377,6 +377,18 @@ def person_scene(a, entry, ph, history):
     return " ".join(lines)
 
 
+def looks_of(kind, seeing):
+    c = character(kind)
+    return c.get("looks_seeing") if seeing >= 2 and c.get("looks_seeing") else c.get("looks", "something strange")
+
+
+def which_one(a, seeing):
+    """After a meeting with two beings: which of them his name and note are for (else he names the pair)."""
+    if not a.get("with_kind") or is_person(a) or is_neighbour(a):
+        return ""
+    return f"Two of them were here. This record is about one: {looks_of(a['kind'], seeing)}. The other is a separate being.\n"
+
+
 def scene(a, entry, seeing, ph, history, best=None):
     """What he notices, in plain words: signs first, then the being itself."""
     kind, c = a["kind"], character(a["kind"])
@@ -392,8 +404,7 @@ def scene(a, entry, seeing, ph, history, best=None):
             lines.append("A pale light comes down over the hills, without a sound.")
         lines += [f"{s[0].upper()}{s[1:]}." for s in c.get("signs", [])[:2]]
     if ph == "here":
-        looks = c.get("looks_seeing") if seeing >= 2 and c.get("looks_seeing") else c.get("looks", "something strange")
-        lines.append(f"Then you see it: {looks}.")
+        lines.append(f"Then you see it: {looks_of(kind, seeing)}.")
         age, mark = age_of(a), (a.get("variant") or {}).get("mark")
         if age:
             own = beings.AGE_LOOKS.get(a["kind"], {}).get(age)

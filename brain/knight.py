@@ -2197,7 +2197,7 @@ class Knight:
             f"- {recount(h)}" for h in history)
         try:
             after = self.ask("encounter_after", (
-                f"{story}\n\nIt is over, for now.\n{journal_prompt}\n"
+                f"{story}\n\nIt is over, for now.\n{encounters.which_one(a, best['step'])}{journal_prompt}\n"
                 'Reply as JSON: {"thought": "under 15 words, in your voice", ' +
                 (f'"name": "who they are to you, a few words (their name, if they gave it){" (you have called them " + entry["name"] + "; keep it unless you have a reason)" if entry.get("name") else ""}", '
                  '"note": "one or two plain sentences for your own record of the people you meet on the road: who they are, '
