@@ -1,38 +1,13 @@
 {
-  "date": "2026-12-22",
-  "tokens": 90005,
+  "date": "2026-12-23",
+  "tokens": 22410,
   "by_model": {
-    "openai/gpt-oss-120b": 24843,
-    "openai/gpt-oss-20b": 65162
+    "openai/gpt-oss-120b": 22410
   },
   "runs": [
     {
-      "note": "Session 6B synthetic gift reference",
-      "tokens": 972
-    },
-    {
-      "note": "Synthetic gift placement check",
-      "tokens": 697
-    },
-    {
-      "note": "Synthetic gift placement check",
-      "tokens": 723
-    },
-    {
-      "note": "Synthetic craft and display",
-      "tokens": 957
-    },
-    {
-      "note": "Synthetic craft and display",
-      "tokens": 417
-    },
-    {
-      "note": "Gift line choice check",
-      "tokens": 21077
-    },
-    {
-      "note": "Gift line choice check, smaller model",
-      "tokens": 65162
+      "note": "Life story and interests, evening 1",
+      "tokens": 22410
     }
   ]
 }
