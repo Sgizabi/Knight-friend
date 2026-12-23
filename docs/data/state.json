@@ -50,17 +50,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-23T06:32:01+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I keep my eyes on the chrysalis while staying near the hearth.",
-    "thought": "It’s big, warm‑loving, but weird. Let it stay and see what it does."
+    "since": "2026-12-23T06:33:19+00:00",
+    "place": "courtyard",
+    "action": "stand",
+    "emote": "question",
+    "note": "I step closer, keeping my back to the hearth, and watch the chrysalis inch toward the wall.",
+    "thought": "This thing looks like it just wants a snack, maybe I can help"
   },
   "needs": {
     "rest": 84.9,
     "warmth": 85.0,
-    "inspiration": 60.3,
+    "inspiration": 63.9,
     "spirit": 72.0
   },
   "needs_prev": {
@@ -69,7 +69,7 @@
     "inspiration": 53.8,
     "spirit": 73.6
   },
-  "needs_at": "2026-12-23T06:32:01+00:00",
+  "needs_at": "2026-12-23T06:33:19+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3049,8 +3049,8 @@
         "caption": "You watch. It goes on with whatever it came for. The pale grub uncurls its massive body and shuffles slowly toward the base of the keep, its internal light pulsing softly against the dark stone. What it seems to want: food.",
         "caption_at": "2026-12-23T06:32:03+00:00",
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-23T06:32:01+00:00"
+          "choice": "approach",
+          "at": "2026-12-23T06:33:19+00:00"
         },
         "where": "keep",
         "render": "larva",
@@ -3136,5 +3136,5 @@
       }
     }
   },
-  "exported": "2026-12-23T06:32:03+00:00"
+  "exported": "2026-12-23T06:33:19+00:00"
 }
