@@ -3084,6 +3084,8 @@
           "age": ""
         },
         "with": "larva-202612230533",
+        "caption": "You watch. The long pale face presses against the high glass, and the wind shatters the pane, letting the gale tear at the keep's interior. It does some harm to the keep.",
+        "caption_at": "2026-12-23T07:00:40+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-23T07:00:37+00:00"
@@ -3154,5 +3156,5 @@
       }
     }
   },
-  "exported": "2026-12-23T07:00:37+00:00"
+  "exported": "2026-12-23T07:00:40+00:00"
 }
