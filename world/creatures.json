@@ -1418,7 +1418,8 @@
         "approach": "bold",
         "doing": "It rolls up the gate lane on two long legs, bells ringing like loose teeth. It stops three paces from the wall, tips a mock bow, and waves a gloved hand.",
         "says": "Evening, stone heart. Did you polish the gate, or just the fear?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "traveller-202612232227",

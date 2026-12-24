@@ -1,5 +1,5 @@
 {
-  "points": 102,
+  "points": 104,
   "step": 2,
   "kinds": {
     "fog": {
@@ -149,8 +149,8 @@
       "name": "Bell‑masked Wanderer",
       "note": "It stepped to the fire, tipped its cap, then spun away and vanished. It said the line about fire and surprise and took the StoneFitPuzzle.",
       "first": "2026-12-15T18:12:00+00:00",
-      "count": 1,
-      "last": "2026-12-15T18:12:00+00:00",
+      "count": 2,
+      "last": "2026-12-24T03:27:00+00:00",
       "failed": [
         "I stay where I am and keep my eyes on the wanderer. I keep the fire steady."
       ]
