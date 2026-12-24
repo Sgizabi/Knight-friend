@@ -1296,6 +1296,31 @@ class DecisionTest(OfflineWorld):
             self.assertEqual(len(knight.memory["beings_since"]), 3)
             self.assertEqual(k.creatures.load_bestiary(self.world)["kinds"]["golem"]["count"], 1)
 
+    def test_diary_told_who_came(self):
+        self.appearances(("axolotl", 13, 14, {}))        # glimpsed before this wake
+        brain = self.wake("write")
+        diary, choice = brain.reflections[-1], brain.prompts["decide"][1]["content"]
+        news = "Since your last diary entry, beings came to the keep:"
+        self.assertEqual((diary.count(news), choice.count(news)), (1, 1))      # told once in each
+        did, came, may, write = (diary.index(x) for x in (
+            "What you did just now:", news, "Your diary can mention this or not, as you like.", "write in your diary"))
+        self.assertTrue(did < came < may < write)
+        self.assertIn("glimpsed", diary[came:may])
+        self.assertNotIn("can mention this or not", choice)                     # (only where he writes)
+        self.assertEqual(k.load("memory.json", {})["beings_since"], [])
+        Clock.at += dt.timedelta(hours=2)
+        self.assertNotIn(news, self.wake("write").reflections[-1])              # nothing came: nothing said
+
+    def test_diary_after_a_night_visit(self):
+        knight = k.Knight(Script(), "short")
+        knight.memory["beings_since"] = [{"time": k.iso(), "kind": "thorn",
+                                          "text": "You slept through it. On waking you found a torn hedge."}]
+        knight.events = [{"activity": "rest", "summary": "rested by the fire", "ok": True}]
+        knight.reflect({"activity": "rest", "waking_thought": "", "mood": "content"}, None)
+        text = knight.brain.reflections[-1]
+        self.assertIn("a torn hedge", text)
+        self.assertNotIn(k.creatures.KINDS["thorn"]["name"], text[text.index("What you did just now:"):])   # never told what it was
+
     def test_late_planning(self):
         os.environ["KNIGHT_CREATURES"] = "on"
         k.save("creatures.json", {"planned": ["2026-01-06"]})

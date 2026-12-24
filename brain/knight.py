@@ -699,7 +699,11 @@ class Knight:
         return [e["activity"] for e in self.diary[-count:]
                 if e.get("activity") and not e.get("fallback") and not e.get("attempt")]
 
-    def context(self, encounter, letter, on_his_mind=True):
+    def beings_news(self):
+        """What came to the keep since his last diary entry, in the words the world told him."""
+        return "\n".join(f"- {ago(b['time'])}: {b['text']}" for b in self.memory.get("beings_since", [])[-4:])
+
+    def context(self, encounter, letter, on_his_mind=True, beings=True):
         parts = [f"It is {part_of_day()}. {weather.describe(self.sky)} {animals.line(self.sky)} {creatures.places_line(WORLD)}".strip(), life.describe_needs(self.needs),
                  life.describe_keep(self.keep)]
         outside = " ".join(x for x in (outdoors.pile_line(self.keep), outdoors.fish_line(self.keep)) if x)
@@ -707,9 +711,8 @@ class Knight:
             parts.append(outside)
         if self.body["injuries"]:
             parts.append(encounters.describe_body(self.body))
-        if self.memory.get("beings_since"):
-            parts.append("Since your last diary entry, beings came to the keep:\n" + "\n".join(
-                f"- {ago(b['time'])}: {b['text']}" for b in self.memory["beings_since"][-4:]))
+        if beings and self.beings_news():
+            parts.append("Since your last diary entry, beings came to the keep:\n" + self.beings_news())
         if self.needs["rest"] < EXHAUSTED:
             parts.append(f"You are exhausted (rest {round(self.needs['rest'])}/100). Your body won't keep "
                          "going much longer without proper sleep.")
@@ -1482,6 +1485,10 @@ class Knight:
             letter_part = ("\nYou read your letters today and already wrote back"
                            + (":\n" + "\n".join(sent) if sent else " to none of them.")
                            + "\nYour diary can mention them or not, as you like.")
+        # What came by stands next to what he did, with the same choice his letters get. Higher up, among
+        # the weather and his needs, it reached about a third of his entries (28 meetings to 2026-12-23).
+        beings_part = (f"\nSince your last diary entry, beings came to the keep:\n{self.beings_news()}\n"
+                       "Your diary can mention this or not, as you like.\n") if self.beings_news() else ""
         worn = recent_phrases(self.diary)
         worn_part = ("\nWords your recent entries keep using (find new ones this time): "
                      + "; ".join(f"'{p}'" for p in worn) + ".") if worn else ""
@@ -1564,7 +1571,7 @@ class Knight:
         # Don't turn incoming correspondence into persistent goals or anniversaries.
         personal = not letter and self.personal_room()
         data = self.ask("reflect", (
-            f"{self.context(None, letter, on_his_mind=False)}\n\nWhat you did just now:\n{happened}\n{letter_part}"
+            f"{self.context(None, letter, on_his_mind=False, beings=False)}\n\nWhat you did just now:\n{happened}\n{beings_part}{letter_part}"
             f"{project_part}\n\nBefore you settle, write in your diary (first person, honest, "
             f"in your own voice, {length}). Write only about what is new since your last entry: "
             "what you did, noticed, thought or changed your mind about. Let the length follow "
