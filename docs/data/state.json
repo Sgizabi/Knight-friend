@@ -2964,8 +2964,8 @@
           "mark": "",
           "age": ""
         },
-        "caption": "You watch. It goes on with whatever it came for. It steps into the garden, where its hooves press the soil and a single white bloom rises from the fresh earth. It lowers its head to gaze at the green shoots, antler-branches rising and falli",
-        "caption_at": "2026-12-24T20:00:38+00:00",
+        "caption": "You watch, and it lets you. The great stag lowers its heavy, flowering antlers once in a slow nod before turning its back. It steps away, and fresh green shoots pop up in the soil where its hooves have been.",
+        "caption_at": "2026-12-24T20:01:57+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-24T20:01:55+00:00"
@@ -3030,5 +3030,5 @@
       }
     }
   },
-  "exported": "2026-12-24T20:01:55+00:00"
+  "exported": "2026-12-24T20:01:57+00:00"
 }
