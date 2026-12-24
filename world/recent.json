@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-16T14:01:48+00:00",
-    "activity": "craft",
-    "mood": "amused",
-    "emote": "exclaim",
-    "text": "I placed the new kindling holder with herb pocket on the floor near the hearth. A sparrow hopped onto the lip, inspected the twigs, then flew off when the wind gusted. The holder stayed steady, no twigs escaped. I noted the pocket might hold dried sage later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T16:01:43+00:00",
     "activity": "craft",
     "mood": "curious",
@@ -504,6 +496,14 @@
     "mood": "sleepy",
     "emote": "zzz",
     "text": "I tightened the last piece of the workbench puzzle and dropped a few glass shards inside. The shards clinked and settled, surprisingly snug. While I was checking the fit, a rabbit hopped close, sniffed the fresh mortar, then darted away. The fire sputtered a bit; I added a dry twig and it steadied. I heard a low creak from the roof as I shifted my weight, but the board held. The owl hooted from the dead tree, barely audible over the wind. I noted the new board seems firm enough for now. I set the puzzle aside and let the fire keep me company.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T13:01:51+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I dropped the new floor puzzle into the stone slab. The pieces slid together with a soft click. The fire looked mildly annoyed at the extra work, so I tossed a twig its way. A crow landed on the low wall and stared, then flew off.",
     "creations": []
   }
 ]

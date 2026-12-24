@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-24T11:00:58+00:00",
-  "mood": "sleepy",
-  "applied_until": "2026-12-24T12:30:38+00:00",
+  "start": "2026-12-24T13:01:51+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "courtyard",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "check puzzle alignment",
+      "thoughts": [
+        "Will it stay when the wind gusts?"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "sharpen hammer",
+      "thoughts": [
+        "Hammer needs a sharper edge than my jokes."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "update inventory list",
+      "thoughts": [
+        "Glass shards still clink in my coat."
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 15,
+      "emote": "heart",
+      "note": "warm up",
+      "thoughts": [
+        "Stone is stubborn, fire is demanding coworker."
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "The fire crackles, stone still cold.",
-    "time": "2026-12-24T12:30:38+00:00"
-  }
+  ]
 }
