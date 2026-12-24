@@ -82,11 +82,16 @@
           "Warmth is decent today."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-24T17:30:46+00:00",
+    "live_thought": {
+      "text": "The bellows hiss, stone still cold, I grin at the grind.",
+      "time": "2026-12-24T17:30:46+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T17:02:49+00:00",
+    "since": "2026-12-24T17:30:46+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 78.5,
+    "warmth": 74.5,
+    "inspiration": 60.0,
+    "spirit": 74.0
+  },
+  "needs_prev": {
     "rest": 80.5,
     "warmth": 75.1,
     "inspiration": 60.0,
     "spirit": 74.6
   },
-  "needs_prev": {
-    "rest": 83.0,
-    "warmth": 74.3,
-    "inspiration": 48.0,
-    "spirit": 75.2
-  },
-  "needs_at": "2026-12-24T17:02:50+00:00",
+  "needs_at": "2026-12-24T17:30:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2708,7 +2713,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T17:02:49+00:00",
+    "updated": "2026-12-24T17:30:46+00:00",
     "seen_until": "2026-12-24T16:55:43+00:00"
   },
   "gift_count": 1,
@@ -3008,5 +3013,5 @@
       }
     }
   },
-  "exported": "2026-12-24T17:02:50+00:00"
+  "exported": "2026-12-24T17:30:46+00:00"
 }

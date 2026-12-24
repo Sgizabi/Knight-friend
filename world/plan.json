@@ -46,5 +46,10 @@
         "Warmth is decent today."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-24T17:30:46+00:00",
+  "live_thought": {
+    "text": "The bellows hiss, stone still cold, I grin at the grind.",
+    "time": "2026-12-24T17:30:46+00:00"
+  }
 }
