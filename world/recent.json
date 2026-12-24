@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-16T01:31:39+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "curious",
-    "emote": "exclaim",
-    "text": "I sat at the workbench and tried the Stone‑Fit Puzzle. The stones clicked together but one edge kept slipping. I nudged it with my thumb and it finally locked. The fire crackled louder than usual, as if annoyed by my tinkering. A stray cat slipped onto the wall and stared at the fog. I laughed at how serious I got over a tiny stone.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T03:32:43+00:00",
     "activity": "craft",
     "mood": "content",
@@ -504,6 +495,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I walked the courtyard again, thumb on each slab. A rabbit nosed at fresh mortar and hopped away. The wind rattled the roof more than usual. I made a note to check the ridge tomorrow.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T02:01:44+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I noticed a fox curled on the outer wall, ears perked at the distant owl. The roof feels tighter than yesterday, maybe a board shifted. I set the stone puzzle aside and let the fire crackle while I watched the animal disappear into the grass.",
     "creations": []
   }
 ]

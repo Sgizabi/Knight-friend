@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-24T00:01:47+00:00",
-  "mood": "curious",
+  "start": "2026-12-24T02:01:44+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Stone sizes still mostly match"
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Bolt still a bit loose"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Fox looked like it owned the keep"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "That bolt was looser than a gossip"
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "pace",
+      "minutes": 20,
       "emote": "spark",
       "note": "",
       "thoughts": [
-        "Wind makes the flames dance"
+        "Check the ridge before it decides to fall"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Warmth from fire still in my bones"
       ]
     }
-  ],
-  "applied_until": "2026-12-24T01:30:44+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone stays cool, I watch the sparks dance.",
-    "time": "2026-12-24T01:30:44+00:00"
-  }
+  ]
 }
