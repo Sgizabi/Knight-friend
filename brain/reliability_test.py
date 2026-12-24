@@ -1311,6 +1311,27 @@ class DecisionTest(OfflineWorld):
         Clock.at += dt.timedelta(hours=2)
         self.assertNotIn(news, self.wake("write").reflections[-1])              # nothing came: nothing said
 
+    def test_diary_told_how_it_ended(self):
+        ends = iter(["It bows. " * 60 + "First.", "It turns. " * 60 + "Second.", "It leaves a bright pebble."])
+        scene = k.encounters.scene
+        self.appearances(("axolotl", 16, 17, {}))
+        real = k.encounters.resolve
+
+        def told_at_length(*a, **kw):
+            out = real(*a, **kw)
+            out["text"] = next(ends)
+            out["ends"] = "pebble" in out["text"]
+            return out
+
+        with patch.object(k.encounters, "resolve", told_at_length), patch.object(k.minds, "can_think", return_value=False), \
+                patch.object(k.encounters, "scene", lambda *a, **kw: scene(*a, **kw) + " Mist." * 200):
+            self.wake()
+        text = k.load("memory.json", {})["beings_since"][0]["text"]
+        self.assertLessEqual(len(text), k.NEWS_CHARS)
+        for part in ("First.", "Second.", "It leaves a bright pebble."):
+            self.assertIn(part, text)
+        self.assertTrue(text.endswith("It leaves a bright pebble."))
+
     def test_diary_after_a_night_visit(self):
         knight = k.Knight(Script(), "short")
         knight.memory["beings_since"] = [{"time": k.iso(), "kind": "thorn",

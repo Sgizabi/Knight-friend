@@ -63,6 +63,7 @@ LONG_GAP_HOURS = 20  # the long evening session happens at most once a night
 # Small enough that rewriting a whole page fits in one request on Groq's free plan.
 PAGE_TARGET = 6000
 PAGE_LIMIT = 7500
+NEWS_CHARS = 2000   # a meeting as he is told it for his next diary entry (his longest so far: about 1,500 of what happened)
 CHECK_CHARS = 9000  # existing content limit for the public checker
 LETTERS_REMEMBERED = 3  # earlier letters (and its replies) it is reminded of when a new one comes
 REPLY_LENGTH = ("Let the length of a reply follow the letter: a quick note gets a line or two; a long or "
@@ -2306,13 +2307,18 @@ class Knight:
                                   **({"exchange": exchange} if exchange else {}),
                                   **({"helped_by": helped} if helped["count"] else {}),
                                   **({"with": a["with_kind"], "stance": a.get("stance")} if a.get("with_kind") else {})})
-        told = " ".join(recount(h) for h in history)
-        self.memory["beings_since"].append({"time": iso(start), "kind": kind, "text": (
-            ("It woke you in the night. " if woke else "It interrupted your nap. " if nap else "")
-            + (outdoors.where_words(where, out_place) + " " if out_place else "")
-            + observed
-            + (f" Visitors outside the walls tried to help drive it off: {visits.helpers_line(helped)}." if helped["count"] else "")
-            + (" " + exchange_text if exchange_text else "") + " " + told)[:900]})
+        # What happened comes first when room is short: cut from the end at 900, 20 of his first 28 accounts
+        # stopped before it did (he was never told the glassbeak left him a pebble). The scene gives way.
+        told = " ".join(recount(h) for h in history)[:NEWS_CHARS]
+        seen = (("It woke you in the night. " if woke else "It interrupted your nap. " if nap else "")
+                + (outdoors.where_words(where, out_place) + " " if out_place else "")
+                + observed
+                + (f" Visitors outside the walls tried to help drive it off: {visits.helpers_line(helped)}." if helped["count"] else "")
+                + (" " + exchange_text if exchange_text else ""))
+        room = NEWS_CHARS - len(told) - 1
+        if len(seen) > room:
+            seen = seen[:max(0, room - 3)].rsplit(" ", 1)[0] + "..."
+        self.memory["beings_since"].append({"time": iso(start), "kind": kind, "text": f"{seen} {told}".strip()})
         if after.get("thought"):
             thought = str(after["thought"]).strip()[:140]
             self.memory["recent_thoughts"] = (self.memory.get("recent_thoughts", []) + [thought])[-12:]
