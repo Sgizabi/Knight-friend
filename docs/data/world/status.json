@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-24T02:00:38+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-24T02:00:41+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "catalogue each slab size and note any that need shims",
+  "thought": "The wind rattles the roof again, but the fire is steady. I could keep counting the slabs while the night settles."
 }
