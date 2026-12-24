@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-24T19:30:36+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-24T20:00:36+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay where I am, keep the fire low, and watch the stag.",
+  "thought": "Better watch it than stir up a thorny mess"
 }
