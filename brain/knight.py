@@ -2308,7 +2308,7 @@ class Knight:
                                   **({"helped_by": helped} if helped["count"] else {}),
                                   **({"with": a["with_kind"], "stance": a.get("stance")} if a.get("with_kind") else {})})
         # What happened comes first when room is short: cut from the end at 900, 20 of his first 28 accounts
-        # stopped before it did (he was never told the glassbeak left him a pebble). The scene gives way.
+        # stopped before it did (his diary was never told the glassbeak left a pebble, though his own note was). The scene gives way.
         told = " ".join(recount(h) for h in history)[:NEWS_CHARS]
         seen = (("It woke you in the night. " if woke else "It interrupted your nap. " if nap else "")
                 + (outdoors.where_words(where, out_place) + " " if out_place else "")
