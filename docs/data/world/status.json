@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-24T17:00:41+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-24T17:00:44+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The wind rattles the roof a bit, but the fire is steady and the puzzles are ready."
 }
