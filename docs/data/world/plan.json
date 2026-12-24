@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-24T15:01:52+00:00",
+  "start": "2026-12-24T17:01:47+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The fire needs a fresh twig soon."
-      ]
-    },
-    {
-      "place": "workbench",
+      "place": "courtyard",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "Check roof tiles for loosened pieces.",
       "thoughts": [
-        "Check the mortar on the east wall while the fire settles."
+        "Hope the wind doesn't pry them off again.",
+        "Stone still stubborn."
       ]
     },
     {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Count the stones again, just in case."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
+      "place": "forge",
+      "action": "work",
       "minutes": 20,
       "emote": "music",
-      "note": "",
+      "note": "Heat the bellows and sharpen the hammer.",
       "thoughts": [
-        "Add the new puzzle to the inventory list."
+        "Fire needs a steady hand.",
+        "Maybe I can forge a small hook."
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "Skim a manual on stone joints.",
+      "thoughts": [
+        "Old tricks still work.",
+        "Counting stones feels like counting minutes."
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 10,
+      "emote": "heart",
+      "note": "Take a short break, watch the flames.",
+      "thoughts": [
+        "Fire is a noisy coworker.",
+        "Warmth is decent today."
       ]
     }
-  ],
-  "applied_until": "2026-12-24T16:30:36+00:00",
-  "live_thought": {
-    "text": "Stone cold, fire warm, I watch the sparks dance",
-    "time": "2026-12-24T16:30:36+00:00"
-  }
+  ]
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-16T18:01:47+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "exclaim",
-    "text": "I set the herb pocket tray by the hearth and nudged the twigs into place. A sparrow inspected it, then pecked at a stray seed before flying off. The tray feels steady, but the wind rattles the roof a bit more than I like.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T20:01:39+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -504,6 +496,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I finished the new handheld stone puzzle and put it on the table. The fire gave a brief pop when I set it down. A crow perched on the low wall and watched me for a moment before hopping away.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T17:01:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I walked the courtyard again, thumb on each stone, and the wind knocked a loose tile loose. I nudged it back and muttered that the stone still thinks it's a puzzle. A sparrow perched on the new fence and stared before flitting off.",
     "creations": []
   }
 ]

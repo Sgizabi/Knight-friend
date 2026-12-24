@@ -30,74 +30,73 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 287,
-    "last_wake": "2026-12-24T15:01:52+00:00",
+    "wakeups": 288,
+    "last_wake": "2026-12-24T17:02:49+00:00",
     "nights_slept_through": 139
   },
   "plan": {
-    "start": "2026-12-24T15:01:52+00:00",
+    "start": "2026-12-24T17:01:47+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The fire needs a fresh twig soon."
-        ]
-      },
-      {
-        "place": "workbench",
+        "place": "courtyard",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "",
+        "note": "Check roof tiles for loosened pieces.",
         "thoughts": [
-          "Check the mortar on the east wall while the fire settles."
+          "Hope the wind doesn't pry them off again.",
+          "Stone still stubborn."
         ]
       },
       {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 15,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Count the stones again, just in case."
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
+        "place": "forge",
+        "action": "work",
         "minutes": 20,
         "emote": "music",
-        "note": "",
+        "note": "Heat the bellows and sharpen the hammer.",
         "thoughts": [
-          "Add the new puzzle to the inventory list."
+          "Fire needs a steady hand.",
+          "Maybe I can forge a small hook."
+        ]
+      },
+      {
+        "place": "bookshelf",
+        "action": "read",
+        "minutes": 15,
+        "emote": "dots",
+        "note": "Skim a manual on stone joints.",
+        "thoughts": [
+          "Old tricks still work.",
+          "Counting stones feels like counting minutes."
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 10,
+        "emote": "heart",
+        "note": "Take a short break, watch the flames.",
+        "thoughts": [
+          "Fire is a noisy coworker.",
+          "Warmth is decent today."
         ]
       }
-    ],
-    "applied_until": "2026-12-24T17:00:43+00:00",
-    "live_thought": {
-      "text": "Stone cold, fire warm, I watch the sparks dance",
-      "time": "2026-12-24T16:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-24T17:00:44+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-24T17:02:49+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The wind rattles the roof a bit, but the fire is steady and the puzzles are ready."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 83.5,
+    "rest": 80.5,
     "warmth": 75.1,
-    "inspiration": 48.0,
+    "inspiration": 60.0,
     "spirit": 74.6
   },
   "needs_prev": {
@@ -106,7 +105,7 @@
     "inspiration": 48.0,
     "spirit": 75.2
   },
-  "needs_at": "2026-12-24T17:00:44+00:00",
+  "needs_at": "2026-12-24T17:02:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2709,8 +2708,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T16:30:36+00:00",
-    "seen_until": "2026-12-24T14:55:45+00:00"
+    "updated": "2026-12-24T17:02:49+00:00",
+    "seen_until": "2026-12-24T16:55:43+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3009,5 +3008,5 @@
       }
     }
   },
-  "exported": "2026-12-24T17:00:44+00:00"
+  "exported": "2026-12-24T17:02:50+00:00"
 }
