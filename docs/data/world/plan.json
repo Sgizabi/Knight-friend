@@ -1,49 +1,35 @@
 {
-  "start": "2026-12-23T21:31:41+00:00",
-  "mood": "content",
+  "start": "2026-12-24T00:01:47+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 25,
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
       "emote": "question",
-      "note": "Check puzzle fit",
+      "note": "",
       "thoughts": [
-        "Do the blocks need a tiny shim?",
-        "Stone still feels stubborn."
+        "Stone sizes still mostly match"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Bolt still a bit loose"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "Warm up",
-      "thoughts": [
-        "Wind makes the flames nervous.",
-        "Hope the roof holds."
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "read",
       "minutes": 20,
-      "emote": "music",
-      "note": "Catalog broken glass",
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Counted 12 shards today.",
-        "Maybe I should label them."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "Clear loose stones",
-      "thoughts": [
-        "One slab still shifts.",
-        "The wind loves this spot."
+        "Wind makes the flames dance"
       ]
     }
   ]

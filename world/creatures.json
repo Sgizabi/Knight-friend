@@ -1422,7 +1422,11 @@
         "name": "Hob",
         "who": "a woodcutter",
         "they": "he"
-      }
+      },
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "brood-202612250514",

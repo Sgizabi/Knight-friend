@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-15T23:32:40+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I went back to the courtyard wall again. The mortar looks as solid as it did an hour ago. I ran my thumb over a joint and felt the same snug fit. While I was at it, a sparrow swooped low, pecked at a stray twig, then took off. I wondered if the fog will settle thick enough to hide the deer tomorrow. The fire in the hearth kept its low hiss, but I didn’t lean on it for warmth this time. I set the stone slab I was checking aside and noted a tiny chip on the edge that I’ll need to fill later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T01:31:39+00:00",
     "activity": "stone-fit-puzzle",
     "label": "Stone‑Fit Puzzle",
@@ -503,6 +495,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I placed the new handheld stone puzzle on the table. The wind kept thumping the roof, so the fire was a bit shy. I nudged a stray glass shard back into my coat when it rattled out.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T00:01:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I walked the courtyard again, thumb on each slab. A rabbit nosed at fresh mortar and hopped away. The wind rattled the roof more than usual. I made a note to check the ridge tomorrow.",
     "creations": []
   }
 ]
