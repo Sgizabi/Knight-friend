@@ -69,15 +69,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-24T01:00:41+00:00",
+    "applied_until": "2026-12-24T01:30:44+00:00",
     "live_thought": {
-      "text": "The fire's crackle holds the night steady.",
-      "time": "2026-12-24T01:00:41+00:00"
+      "text": "The fire flickers, stone stays cool, I watch the sparks dance.",
+      "time": "2026-12-24T01:30:44+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T01:00:42+00:00",
+    "since": "2026-12-24T01:30:44+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -85,18 +85,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 58.7,
+    "warmth": 83.9,
+    "inspiration": 71.0,
+    "spirit": 76.9
+  },
+  "needs_prev": {
     "rest": 57.4,
     "warmth": 83.3,
     "inspiration": 71.0,
     "spirit": 77.6
   },
-  "needs_prev": {
-    "rest": 57.3,
-    "warmth": 79.6,
-    "inspiration": 71.0,
-    "spirit": 78.3
-  },
-  "needs_at": "2026-12-24T01:00:42+00:00",
+  "needs_at": "2026-12-24T01:30:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -154,14 +154,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2775,7 +2775,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T01:00:41+00:00",
+    "updated": "2026-12-24T01:30:44+00:00",
     "seen_until": "2026-12-23T23:55:43+00:00"
   },
   "gift_count": 1,
@@ -2794,12 +2794,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-22T19:57:11+00:00",
-        "end": "2026-12-22T23:08:17+00:00",
-        "kind": "snow",
-        "intensity": 0.55
-      },
       {
         "start": "2026-12-22T23:08:17+00:00",
         "end": "2026-12-23T00:57:52+00:00",
@@ -3004,7 +2998,29 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "jester-202612240327",
+        "kind": "jester",
+        "start": "2026-12-24T03:27:00+00:00",
+        "end": "2026-12-24T04:27:00+00:00",
+        "variant": {
+          "size": 1.02,
+          "hue": -0.04,
+          "mark": "scarred",
+          "age": "",
+          "kind": "cheeky"
+        },
+        "render": "jester",
+        "nature": "nuisance",
+        "times": 1,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": false,
+        "sign": "a playbill pasted to the old post by the road, with no name on it"
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -3059,5 +3075,5 @@
       }
     }
   },
-  "exported": "2026-12-24T01:00:42+00:00"
+  "exported": "2026-12-24T01:30:44+00:00"
 }
