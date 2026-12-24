@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-24T11:00:58+00:00",
     "mood": "sleepy",
-    "applied_until": "2026-12-24T12:00:44+00:00",
+    "applied_until": "2026-12-24T12:30:38+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "The stone is cool, the fire's warmth lingers.",
-      "time": "2026-12-24T12:00:44+00:00"
+      "text": "The fire crackles, stone still cold.",
+      "time": "2026-12-24T12:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T12:00:44+00:00",
+    "since": "2026-12-24T12:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 63.7,
+    "inspiration": 70.4,
+    "spirit": 67.2
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 65.2,
     "inspiration": 68.7,
     "spirit": 67.6
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 68.2,
-    "inspiration": 64.9,
-    "spirit": 68.4
-  },
-  "needs_at": "2026-12-24T12:00:44+00:00",
+  "needs_at": "2026-12-24T12:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2713,7 +2713,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T12:00:44+00:00",
+    "updated": "2026-12-24T12:30:38+00:00",
     "seen_until": "2026-12-24T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -3011,5 +3011,5 @@
       }
     }
   },
-  "exported": "2026-12-24T12:00:44+00:00"
+  "exported": "2026-12-24T12:30:38+00:00"
 }
