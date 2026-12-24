@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-24T17:01:47+00:00",
+  "start": "2026-12-24T19:01:46+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "courtyard",
-      "action": "work",
+      "action": "stand",
       "minutes": 20,
       "emote": "question",
-      "note": "Check roof tiles for loosened pieces.",
+      "note": "",
       "thoughts": [
-        "Hope the wind doesn't pry them off again.",
-        "Stone still stubborn."
+        "Wind keeps testing my fixes"
       ]
     },
     {
       "place": "forge",
       "action": "work",
-      "minutes": 20,
+      "minutes": 25,
       "emote": "music",
-      "note": "Heat the bellows and sharpen the hammer.",
+      "note": "",
       "thoughts": [
-        "Fire needs a steady hand.",
-        "Maybe I can forge a small hook."
+        "Need to sharpen the hammer"
       ]
     },
     {
-      "place": "bookshelf",
-      "action": "read",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 15,
       "emote": "dots",
-      "note": "Skim a manual on stone joints.",
+      "note": "",
       "thoughts": [
-        "Old tricks still work.",
-        "Counting stones feels like counting minutes."
+        "Those seedlings look hopeful"
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 10,
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
       "emote": "heart",
-      "note": "Take a short break, watch the flames.",
+      "note": "",
       "thoughts": [
-        "Fire is a noisy coworker.",
-        "Warmth is decent today."
+        "Catalog the new stone measurements"
       ]
     }
-  ],
-  "applied_until": "2026-12-24T18:30:55+00:00",
-  "live_thought": {
-    "text": "The fire's glow feels like a quiet friend.",
-    "time": "2026-12-24T18:30:55+00:00"
-  }
+  ]
 }

@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-16T20:01:39+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I counted the courtyard wall stones again. Most are the same size, but one slab is oddly thin. It feels like it might crack soon if the wind pushes hard. I made a note of its position. The gale rattles the roof louder than usual.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T22:01:41+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -505,6 +496,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I walked the courtyard again, thumb on each stone, and the wind knocked a loose tile loose. I nudged it back and muttered that the stone still thinks it's a puzzle. A sparrow perched on the new fence and stared before flitting off.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T19:01:46+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I checked the lower wall again. A gust nudged a loose slab and it fell back into place when I pressed it. The stone still acts like a lazy apprentice. A hawk swooped low over the roof, then vanished.",
     "creations": []
   }
 ]

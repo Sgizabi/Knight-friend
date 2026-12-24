@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-24T19:00:43+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-24T19:01:46+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "note any loose stones and record their sizes",
-  "thought": "The wind is strong, but the roof holds. I feel steady enough to keep measuring the stones."
+  "note": "",
+  "thought": ""
 }
