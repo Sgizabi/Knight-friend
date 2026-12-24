@@ -83,15 +83,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-24T03:30:38+00:00",
+    "applied_until": "2026-12-24T04:00:40+00:00",
     "live_thought": {
-      "text": "That mask was just a swirl of night.",
-      "time": "2026-12-24T03:30:43+00:00"
+      "text": "The fire's glow keeps the stone warm.",
+      "time": "2026-12-24T04:00:40+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T03:30:44+00:00",
+    "since": "2026-12-24T04:00:40+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +99,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 42.0,
+    "warmth": 85.2,
+    "inspiration": 39.1,
+    "spirit": 75.7
+  },
+  "needs_prev": {
     "rest": 35.5,
     "warmth": 87.0,
     "inspiration": 37.7,
     "spirit": 76.3
   },
-  "needs_prev": {
-    "rest": 39.3,
-    "warmth": 87.5,
-    "inspiration": 37.7,
-    "spirit": 85.8
-  },
-  "needs_at": "2026-12-24T03:30:44+00:00",
+  "needs_at": "2026-12-24T04:00:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2750,7 +2750,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T03:30:43+00:00",
+    "updated": "2026-12-24T04:00:40+00:00",
     "seen_until": "2026-12-24T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -2904,15 +2904,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T03:00:00+00:00",
-      "end": "2026-12-24T04:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-24T04:00:00+00:00",
       "end": "2026-12-24T05:00:00+00:00",
       "kinds": [
@@ -2959,6 +2950,18 @@
         "songbirds",
         "deer",
         "owl"
+      ]
+    },
+    {
+      "start": "2026-12-24T11:00:00+00:00",
+      "end": "2026-12-24T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock",
+        "ducks"
       ]
     }
   ],
@@ -3047,5 +3050,5 @@
       }
     }
   },
-  "exported": "2026-12-24T03:30:44+00:00"
+  "exported": "2026-12-24T04:00:40+00:00"
 }
