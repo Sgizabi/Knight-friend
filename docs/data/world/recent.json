@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-17T00:01:41+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "content",
-    "emote": "exclaim",
-    "text": "I tried the Stone‑Fit Puzzle again. The pieces slipped into place faster this time, maybe the breeze helped. The fire crackled a bit, but not annoyingly. A crow perched nearby and watched me work.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T02:01:41+00:00",
     "activity": "stone-fit-puzzle",
     "label": "Stone‑Fit Puzzle",
@@ -504,6 +495,16 @@
     "mood": "content",
     "emote": "spark",
     "text": "I placed the new workbench puzzle on the table and gave it a quick test. The pieces settled without a hitch. A crow swooped down, inspected it, then hopped away. The wind rattled the east wall a bit, reminded me to check the mortar later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T23:01:50+00:00",
+    "activity": "craft",
+    "attempt": true,
+    "label": "craft attempt",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I took the latest Stone‑Fit Puzzle apart again, sorting the blocks into piles. The wind slammed the east wall, shaking a few loose stones I hadn't noticed. A stray cat slipped onto the low wall and stared at the pieces before hopping away. I set the parts aside for later rebuilding.",
     "creations": []
   }
 ]

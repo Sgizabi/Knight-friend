@@ -1,45 +1,45 @@
 {
-  "start": "2026-12-24T21:01:47+00:00",
-  "mood": "content",
+  "start": "2026-12-24T23:01:50+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "workbench",
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "The fire is grumbling, like a coworker on a bad day."
+      ]
+    },
+    {
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Does this fit tighter than the last one?"
+        "Twigs are short; I need longer logs for a steadier heat."
       ]
     },
     {
-      "place": "courtyard",
-      "action": "stand",
-      "minutes": 15,
-      "emote": "sigh",
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "That gust could knock a loose slab loose again."
+        "The fast‑growing seed has sprouted a tiny leaf."
       ]
     },
     {
-      "place": "forge",
-      "action": "stand",
-      "minutes": 25,
-      "emote": "music",
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Maybe I can heat a new tool while I’m here."
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Warmth is good, but the fire could use more dry wood."
+        "The wind is loud, but the roof holds—for now."
       ]
     }
   ]
