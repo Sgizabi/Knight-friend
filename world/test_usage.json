@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "tokens": 19722,
+  "tokens": 33282,
   "by_model": {
-    "openai/gpt-oss-120b": 19722
+    "openai/gpt-oss-120b": 33282
   },
   "runs": [
     {
@@ -12,6 +12,14 @@
     {
       "note": "Interests, last answers not shown",
       "tokens": 10775
+    },
+    {
+      "note": "Life story retry, after the fixes",
+      "tokens": 6036
+    },
+    {
+      "note": "Interests retry, clearer question",
+      "tokens": 7524
     }
   ]
 }
