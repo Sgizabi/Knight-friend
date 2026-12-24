@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-24T13:01:51+00:00",
+  "start": "2026-12-24T15:01:52+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "check puzzle alignment",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Will it stay when the wind gusts?"
+        "The fire needs a fresh twig soon."
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "sharpen hammer",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Hammer needs a sharper edge than my jokes."
+        "Check the mortar on the east wall while the fire settles."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Count the stones again, just in case."
       ]
     },
     {
       "place": "desk",
       "action": "write",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "update inventory list",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
       "thoughts": [
-        "Glass shards still clink in my coat."
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 15,
-      "emote": "heart",
-      "note": "warm up",
-      "thoughts": [
-        "Stone is stubborn, fire is demanding coworker."
+        "Add the new puzzle to the inventory list."
       ]
     }
-  ],
-  "applied_until": "2026-12-24T14:30:41+00:00",
-  "live_thought": {
-    "text": "Fire crackles, stone cold, I feel content.",
-    "time": "2026-12-24T14:30:41+00:00"
-  }
+  ]
 }

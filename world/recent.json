@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-16T16:01:43+00:00",
-    "activity": "craft",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I slipped the RainShield Slider under the floor holder and nudged it into place. The wind slammed the south wall, shaking the sheet ghost for a second. Mabel stared at me, then turned and vanished with the gust. The slider holds firm, no drift.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T18:01:47+00:00",
     "activity": "craft",
     "mood": "content",
@@ -504,6 +496,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I dropped the new floor puzzle into the stone slab. The pieces slid together with a soft click. The fire looked mildly annoyed at the extra work, so I tossed a twig its way. A crow landed on the low wall and stared, then flew off.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T15:01:52+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I finished the new handheld stone puzzle and put it on the table. The fire gave a brief pop when I set it down. A crow perched on the low wall and watched me for a moment before hopping away.",
     "creations": []
   }
 ]
