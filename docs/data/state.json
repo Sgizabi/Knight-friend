@@ -82,30 +82,31 @@
           "Hope the roof stays steady while I nap."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-24T03:30:38+00:00"
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-24T02:40:49+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
-    "thought": ""
+    "awake": true,
+    "since": "2026-12-24T03:30:39+00:00",
+    "place": "window",
+    "action": "gaze",
+    "emote": "exclaim",
+    "note": "I stay where I am and keep my eyes on the wanderer. I keep the fire steady.",
+    "thought": "Looks like the same trick again, but I’m too tired to chase"
   },
   "needs": {
+    "rest": 38.5,
+    "warmth": 87.0,
+    "inspiration": 37.7,
+    "spirit": 84.3
+  },
+  "needs_prev": {
     "rest": 39.3,
     "warmth": 87.5,
     "inspiration": 37.7,
     "spirit": 85.8
   },
-  "needs_prev": {
-    "rest": 56.9,
-    "warmth": 84.4,
-    "inspiration": 79.7,
-    "spirit": 76.2
-  },
-  "needs_at": "2026-12-24T02:40:49+00:00",
+  "needs_at": "2026-12-24T03:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -163,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2765,12 +2766,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-12-22T23:08:17+00:00",
-        "end": "2026-12-23T00:57:52+00:00",
-        "kind": "upward_rain",
-        "intensity": 1.0
-      },
-      {
         "start": "2026-12-23T00:57:52+00:00",
         "end": "2026-12-23T04:31:26+00:00",
         "kind": "wind",
@@ -2905,16 +2900,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T02:00:00+00:00",
-      "end": "2026-12-24T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "owl",
-        "fox",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-24T03:00:00+00:00",
       "end": "2026-12-24T04:00:00+00:00",
       "kinds": [
@@ -2961,6 +2946,16 @@
       "kinds": [
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-24T10:00:00+00:00",
+      "end": "2026-12-24T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -2977,14 +2972,18 @@
           "age": "",
           "kind": "cheeky"
         },
+        "chose": {
+          "choice": "watch",
+          "at": "2026-12-24T03:30:39+00:00"
+        },
+        "where": "keep",
         "render": "jester",
         "nature": "nuisance",
         "times": 1,
         "help": 0,
         "help_full": 5,
         "help_open": true,
-        "help_sends": false,
-        "sign": "a playbill pasted to the old post by the road, with no name on it"
+        "help_sends": false
       }
     ],
     "seeing": 2,
@@ -3041,5 +3040,5 @@
       }
     }
   },
-  "exported": "2026-12-24T02:40:49+00:00"
+  "exported": "2026-12-24T03:30:39+00:00"
 }
