@@ -1,55 +1,14 @@
 {
-  "start": "2026-12-24T02:40:49+00:00",
+  "start": "2026-12-24T05:00:39+00:00",
   "mood": "sleepy",
+  "applied_until": "2026-12-24T05:00:39+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Fire's warmth is decent but could be better.",
-        "Counting the logs feels like inventory again."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to verify the puzzle really holds shards.",
-        "Maybe I should label the compartments."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Roof boards still creak a bit.",
-        "The fox might return at night."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Sleep will bring the rest rating up.",
-        "Hope the roof stays steady while I nap."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-24T04:30:34+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone is solid.",
-    "time": "2026-12-24T04:30:34+00:00"
-  }
+  ]
 }
