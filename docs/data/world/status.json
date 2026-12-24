@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-24T20:01:55+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am, keep the fire low, and keep my eyes on the Brambled Stag.",
-  "thought": "It’s just a weird deer, I’ll keep watching."
+  "awake": false,
+  "since": "2026-12-24T20:01:59+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

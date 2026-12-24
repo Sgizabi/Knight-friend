@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-24T02:30:36+00:00",
   "recent_thoughts": [
-    "The stone is cool, the fire's warmth lingers.",
     "The fire crackles, stone still cold.",
     "The hammer sings, stone stays cool.",
     "The fire crackles, stone stays cool.",
@@ -67,7 +66,8 @@
     "The bellows hiss, stone still cold, I grin at the grind.",
     "Flames dance, stone stays cold, I watch.",
     "The fire's glow feels like a quiet friend.",
-    "The bellows hiss, stone stays cold, I grin at the grind."
+    "The bellows hiss, stone stays cold, I grin at the grind.",
+    "A walking garden, more curious than dangerous"
   ],
   "last_glance": "2026-12-24T19:30:36+00:00",
   "visits_seen_until": "2026-12-24T18:55:42+00:00",
@@ -78,8 +78,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261224",
-  "beings_since": [],
-  "last_encounter": "2026-12-24T03:30:43+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-24T20:00:35+00:00",
+      "kind": "thorn",
+      "text": "Brambles spring up overnight along the path. The smell of crushed green leaves. Then you see it: a great stag woven of brambles and thorn, flowers in its antlers, brambles springing up where it steps. You chose to watch: I stay where I am, keep the fire low, and watch the stag. What happened: You watch. It goes on with whatever it came for. It steps into the garden, where its hooves press the soil and a single white bloom rises from the fresh earth. It lowers its head to gaze at the green shoots, antler-branches rising and falling with the wind. What it seems to want: to see what has been planted. You chose to watch: I stay where I am, keep the fire low, and keep my eyes on the Brambled Stag. What happened: You watch, and it lets you. The great stag lowers its heavy, flowering antlers once in a slow nod before turning its back. It steps away, and fresh green shoots pop up in the soil whe"
+    }
+  ],
+  "last_encounter": "2026-12-24T20:01:59+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

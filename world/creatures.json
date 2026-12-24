@@ -1479,7 +1479,28 @@
       },
       "drive": "to see what has been planted",
       "temper": "calm",
-      "second": true
+      "second": true,
+      "queued": true,
+      "queued_at": "2026-12-24T20:00:35+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-24T20:01:55+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch, and it lets you. The great stag lowers its heavy, flowering antlers once in a slow nod before turning its back. It steps away, and fresh green shoots pop up in the soil where its hooves have been.",
+      "caption_at": "2026-12-24T20:01:57+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-24T20:01:59+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "to see what has been planted",
+        "approach": "curious",
+        "doing": "It steps from the tree line, brambles rustling like dry leaves. It lowers its great head to sniff the air near the glasshouse.",
+        "says": ""
+      }
     },
     {
       "id": "whale-202612260518",
