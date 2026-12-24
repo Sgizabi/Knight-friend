@@ -86,12 +86,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-24T20:30:50+00:00",
+    "awake": true,
+    "since": "2026-12-24T21:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -101,12 +101,12 @@
     "spirit": 73.6
   },
   "needs_prev": {
-    "rest": 72.8,
-    "warmth": 78.1,
-    "inspiration": 82.2,
-    "spirit": 74.2
+    "rest": 72.3,
+    "warmth": 76.7,
+    "inspiration": 82.3,
+    "spirit": 73.6
   },
-  "needs_at": "2026-12-24T20:30:50+00:00",
+  "needs_at": "2026-12-24T21:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2863,18 +2863,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T20:00:00+00:00",
-      "end": "2026-12-24T21:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-24T21:00:00+00:00",
       "end": "2026-12-24T22:00:00+00:00",
       "kinds": [
@@ -2949,34 +2937,15 @@
       "start": "2026-12-25T03:00:00+00:00",
       "end": "2026-12-25T04:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-25T04:00:00+00:00",
+      "end": "2026-12-25T05:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "thorn-202612242023",
-        "kind": "thorn",
-        "start": "2026-12-24T20:00:00+00:00",
-        "end": "2026-12-24T20:40:00+00:00",
-        "variant": {
-          "size": 1.05,
-          "hue": 0.017,
-          "mark": "",
-          "age": ""
-        },
-        "caption": "You watch, and it lets you. The great stag lowers its heavy, flowering antlers once in a slow nod before turning its back. It steps away, and fresh green shoots pop up in the soil where its hooves have been.",
-        "caption_at": "2026-12-24T20:01:57+00:00",
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-24T20:01:55+00:00"
-        },
-        "where": "keep",
-        "render": "thorn",
-        "nature": "neutral",
-        "met": true,
-        "times": 1
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3031,5 +3000,5 @@
       }
     }
   },
-  "exported": "2026-12-24T20:30:50+00:00"
+  "exported": "2026-12-24T21:00:39+00:00"
 }
