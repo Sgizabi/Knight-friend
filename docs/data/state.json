@@ -83,18 +83,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-24T02:33:42+00:00",
+    "since": "2026-12-24T02:36:44+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
     "note": "complete the interlocking stone puzzle and test its fit for storing glass shards",
-    "thought": "The fire is steady and the puzzle is half done. I could finish the tabletop version."
+    "thought": "The fire is humming, the fox has vanished, and the roof feels tighter. I think I'll finish the stone puzzle and see if it holds the glass shards."
   },
   "needs": {
-    "rest": 51.3,
+    "rest": 47.3,
     "warmth": 87.5,
-    "inspiration": 67.7,
-    "spirit": 80.5
+    "inspiration": 57.7,
+    "spirit": 82.5
   },
   "needs_prev": {
     "rest": 56.9,
@@ -102,7 +102,7 @@
     "inspiration": 79.7,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-24T02:33:42+00:00",
+  "needs_at": "2026-12-24T02:36:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3038,5 +3038,5 @@
       }
     }
   },
-  "exported": "2026-12-24T02:33:42+00:00"
+  "exported": "2026-12-24T02:36:44+00:00"
 }
