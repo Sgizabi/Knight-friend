@@ -78,11 +78,16 @@
           "Stone is stubborn, fire is demanding coworker."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-24T13:30:37+00:00",
+    "live_thought": {
+      "text": "The hammer sings, stone stays cool.",
+      "time": "2026-12-24T13:30:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T13:01:52+00:00",
+    "since": "2026-12-24T13:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 92.0,
+    "warmth": 65.9,
+    "inspiration": 60.0,
+    "spirit": 72.9
+  },
+  "needs_prev": {
     "rest": 94.0,
     "warmth": 66.2,
     "inspiration": 60.0,
     "spirit": 73.4
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 63.7,
-    "inspiration": 70.4,
-    "spirit": 67.2
-  },
-  "needs_at": "2026-12-24T13:01:52+00:00",
+  "needs_at": "2026-12-24T13:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2703,7 +2708,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T13:01:52+00:00",
+    "updated": "2026-12-24T13:30:37+00:00",
     "seen_until": "2026-12-24T12:55:44+00:00"
   },
   "gift_count": 1,
@@ -2781,6 +2786,12 @@
         "end": "2026-12-25T19:27:13+00:00",
         "kind": "snow",
         "intensity": 0.59
+      },
+      {
+        "start": "2026-12-25T19:27:13+00:00",
+        "end": "2026-12-26T01:58:30+00:00",
+        "kind": "snow",
+        "intensity": 0.78
       }
     ],
     "effects": {
@@ -3002,5 +3013,5 @@
       }
     }
   },
-  "exported": "2026-12-24T13:01:52+00:00"
+  "exported": "2026-12-24T13:30:38+00:00"
 }
