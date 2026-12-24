@@ -78,22 +78,23 @@
           "Warmth is good, but the fire could use more dry wood."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-24T23:00:43+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-24T23:00:41+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-24T23:00:45+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "make another handheld interlocking stone puzzle for the desk",
+    "thought": "The wind is loud but the fire is steady. I feel warm enough to keep working."
   },
   "needs": {
-    "rest": 67.1,
-    "warmth": 79.8,
+    "rest": 66.4,
+    "warmth": 84.0,
     "inspiration": 70.3,
-    "spirit": 78.4
+    "spirit": 75.7
   },
   "needs_prev": {
     "rest": 67.1,
@@ -101,7 +102,7 @@
     "inspiration": 70.3,
     "spirit": 78.4
   },
-  "needs_at": "2026-12-24T23:00:41+00:00",
+  "needs_at": "2026-12-24T23:00:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3090,5 +3091,5 @@
       }
     }
   },
-  "exported": "2026-12-24T23:00:41+00:00"
+  "exported": "2026-12-24T23:00:45+00:00"
 }
