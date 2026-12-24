@@ -2972,6 +2972,8 @@
           "age": "",
           "kind": "cheeky"
         },
+        "caption": "You watch. The lanky figure pauses at the edge of the light, tilts its head sharply, and vanishes into the darkness with a sudden, silent spin. It says: \"The knight keeps the fire, the fool keeps the surprise.\" It makes off with StoneFitPuz",
+        "caption_at": "2026-12-24T03:30:42+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-24T03:30:39+00:00"
@@ -3040,5 +3042,5 @@
       }
     }
   },
-  "exported": "2026-12-24T03:30:39+00:00"
+  "exported": "2026-12-24T03:30:42+00:00"
 }
