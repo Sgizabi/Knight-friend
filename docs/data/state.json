@@ -78,22 +78,23 @@
           "Warmth from fire still in my bones"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-24T02:30:38+00:00"
   },
   "status": {
     "awake": true,
-    "since": "2026-12-24T02:30:36+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-24T02:30:39+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Finish the portable stone interlocking storage for my glass shards and test its fit on the desk.",
+    "thought": "The fire feels like a coworker who needs a break, and the new stone puzzle is almost done."
   },
   "needs": {
-    "rest": 56.9,
-    "warmth": 84.4,
+    "rest": 57.3,
+    "warmth": 86.0,
     "inspiration": 79.7,
-    "spirit": 76.2
+    "spirit": 75.6
   },
   "needs_prev": {
     "rest": 56.9,
@@ -101,7 +102,7 @@
     "inspiration": 79.7,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-24T02:30:36+00:00",
+  "needs_at": "2026-12-24T02:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3076,5 +3077,5 @@
       }
     }
   },
-  "exported": "2026-12-24T02:30:36+00:00"
+  "exported": "2026-12-24T02:30:39+00:00"
 }
