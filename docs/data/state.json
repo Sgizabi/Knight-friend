@@ -83,7 +83,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-24T18:30:55+00:00",
+    "applied_until": "2026-12-24T19:00:42+00:00",
     "live_thought": {
       "text": "The fire's glow feels like a quiet friend.",
       "time": "2026-12-24T18:30:55+00:00"
@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-24T19:00:40+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-24T19:00:43+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "note any loose stones and record their sizes",
+    "thought": "The wind is strong, but the roof holds. I feel steady enough to keep measuring the stones."
   },
   "needs": {
-    "rest": 77.9,
-    "warmth": 76.9,
+    "rest": 78.6,
+    "warmth": 77.6,
     "inspiration": 61.1,
-    "spirit": 72.8
+    "spirit": 72.3
   },
   "needs_prev": {
     "rest": 77.9,
@@ -110,7 +110,7 @@
     "inspiration": 61.1,
     "spirit": 72.8
   },
-  "needs_at": "2026-12-24T19:00:40+00:00",
+  "needs_at": "2026-12-24T19:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3028,5 +3028,5 @@
       }
     }
   },
-  "exported": "2026-12-24T19:00:40+00:00"
+  "exported": "2026-12-24T19:00:43+00:00"
 }
