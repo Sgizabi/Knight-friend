@@ -1,5 +1,5 @@
 {
-  "points": 104,
+  "points": 108,
   "step": 2,
   "kinds": {
     "fog": {
@@ -69,8 +69,8 @@
       "name": "Brambled Stag",
       "note": "It stepped into the garden. A white bloom rose where its hooves pressed and it stared at the shoots.",
       "first": "2026-12-04T16:25:00+00:00",
-      "count": 1,
-      "last": "2026-12-04T16:25:00+00:00"
+      "count": 2,
+      "last": "2026-12-24T20:00:00+00:00"
     },
     "larva": {
       "regard": 2,

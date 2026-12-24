@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-24T19:01:46+00:00",
+  "start": "2026-12-24T21:01:47+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "courtyard",
-      "action": "stand",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Wind keeps testing my fixes"
+        "Does this fit tighter than the last one?"
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "That gust could knock a loose slab loose again."
       ]
     },
     {
       "place": "forge",
-      "action": "work",
+      "action": "stand",
       "minutes": 25,
       "emote": "music",
       "note": "",
       "thoughts": [
-        "Need to sharpen the hammer"
+        "Maybe I can heat a new tool while I’m here."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Those seedlings look hopeful"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
+      "place": "fire",
+      "action": "sit",
+      "minutes": 30,
       "emote": "heart",
       "note": "",
       "thoughts": [
-        "Catalog the new stone measurements"
+        "Warmth is good, but the fire could use more dry wood."
       ]
     }
-  ],
-  "applied_until": "2026-12-24T20:30:50+00:00",
-  "live_thought": {
-    "text": "Stone warm, fire steady, mind drifts.",
-    "time": "2026-12-24T20:30:50+00:00"
-  }
+  ]
 }

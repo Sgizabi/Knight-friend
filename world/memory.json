@@ -1,8 +1,8 @@
 {
   "summary": "I wake on cold stone and count each step on the broken stair before I climb. I talk to the fire like a coworker while I measure wood and stone with my thumb. Cracked glass shards fill my pockets; I sweep them up when they rattle. I clear the courtyard doorway slab by slab, nudging loose stones back into place and noting crack patterns. I patch windows, trim wicks, tighten hearth stones and mark where the roof gap lets wind in. I added mortar to the east wall, built a forge, tightened bolts on the bellows and replaced roof boards one at a time. My desk holds a leaky lantern, a rusted dagger and a half‑full ink bottle. I write inventory lists and catalog broken things. I joke that the stone is stubborn and the fire a demanding supervisor. I fear the roof collapsing and being forgotten. I value practicality, quiet work and keeping the keep tidy one small repair at a time.",
   "interests": {
-    "repair": 24.53,
-    "craft": 24.53
+    "repair": 24.549,
+    "craft": 24.549
   },
   "projects": [
     {
@@ -27,7 +27,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 1,
+  "entries_since_condense": 2,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -38,7 +38,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 143,
-      "strength": 10.824,
+      "strength": 10.391,
       "last": "2026-12-24T19:00:45+00:00"
     },
     {
@@ -50,7 +50,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 25,
-      "strength": 6.24,
+      "strength": 5.99,
       "last": "2026-12-24T02:39:47+00:00"
     }
   ],
@@ -70,7 +70,7 @@
     "Stone warm, fire steady, mind drifts."
   ],
   "last_glance": "2026-12-24T20:30:50+00:00",
-  "visits_seen_until": "2026-12-24T18:55:42+00:00",
+  "visits_seen_until": "2026-12-24T20:55:41+00:00",
   "visits_today": {
     "date": "20261216",
     "gift_each": {},
@@ -78,13 +78,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261224",
-  "beings_since": [
-    {
-      "time": "2026-12-24T20:00:35+00:00",
-      "kind": "thorn",
-      "text": "Brambles spring up overnight along the path. The smell of crushed green leaves. Then you see it: a great stag woven of brambles and thorn, flowers in its antlers, brambles springing up where it steps. You chose to watch: I stay where I am, keep the fire low, and watch the stag. What happened: You watch. It goes on with whatever it came for. It steps into the garden, where its hooves press the soil and a single white bloom rises from the fresh earth. It lowers its head to gaze at the green shoots, antler-branches rising and falling with the wind. What it seems to want: to see what has been planted. You chose to watch: I stay where I am, keep the fire low, and keep my eyes on the Brambled Stag. What happened: You watch, and it lets you. The great stag lowers its heavy, flowering antlers once in a slow nod before turning its back. It steps away, and fresh green shoots pop up in the soil whe"
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-24T20:01:59+00:00",
   "games": {
     "tictactoe": {

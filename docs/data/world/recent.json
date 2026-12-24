@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-16T22:01:41+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I nudged a loose slab on the east wall and saw a thin crack spreading a bit. I wedged a scrap of metal behind it as a makeshift brace. A sparrow landed on the roof edge, stared, then took off. The fire popped louder than usual, maybe the wind found another opening.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T00:01:41+00:00",
     "activity": "stone-fit-puzzle",
     "label": "Stone‑Fit Puzzle",
@@ -505,6 +496,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I checked the lower wall again. A gust nudged a loose slab and it fell back into place when I pressed it. The stone still acts like a lazy apprentice. A hawk swooped low over the roof, then vanished.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T21:01:47+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I placed the new workbench puzzle on the table and gave it a quick test. The pieces settled without a hitch. A crow swooped down, inspected it, then hopped away. The wind rattled the east wall a bit, reminded me to check the mortar later.",
     "creations": []
   }
 ]
