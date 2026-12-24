@@ -56,7 +56,6 @@
   ],
   "last_long": "2026-12-24T02:30:36+00:00",
   "recent_thoughts": [
-    "Wind rattles the window, but the stone feels steady.",
     "Wind rattles the window, stone still holds steady",
     "The fire flickers, stone stays cold, I just watch it.",
     "The forge heat hums, stone stays cool.",
@@ -67,7 +66,8 @@
     "Stone warm, fire steady, wind rattles window.",
     "Forge heat hums, stone stays cool.",
     "The fire's crackle holds the night steady.",
-    "The fire flickers, stone stays cool, I watch the sparks dance."
+    "The fire flickers, stone stays cool, I watch the sparks dance.",
+    "That mask was just a swirl of night."
   ],
   "last_glance": "2026-12-24T01:30:44+00:00",
   "visits_seen_until": "2026-12-24T02:25:38+00:00",
@@ -78,8 +78,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261223",
-  "beings_since": [],
-  "last_encounter": "2026-12-23T07:00:42+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-24T03:30:38+00:00",
+      "kind": "jester",
+      "text": "A playbill pasted to the old post by the road, with no name on it. Bells, faint, from somewhere out past the wall. Then you see it: a lanky figure in saffron-and-teal motley with a bell on every point of its cap, and a white mask with closed, smiling eyes and a wide grin that never changes; behind the mask, where a face should be, there is nothing but a slow swirl of stars. It is in a sly mood: chin down, a fist on its hip, and every trick seems to be aimed at you. This one has an old scar. It looks as if it could talk. You chose to watch: I stay where I am and keep my eyes on the wanderer. I keep the fire steady. What happened: You watch. The lanky figure pauses at the edge of the light, tilts its head sharply, and vanishes into the darkness with a sudden, silent spin. It says: \"The knight keeps the fire, the fool keeps the surprise.\" It makes off with StoneFitPuzzle."
+    }
+  ],
+  "last_encounter": "2026-12-24T03:30:43+00:00",
   "games": {
     "tictactoe": {
       "played": 7,

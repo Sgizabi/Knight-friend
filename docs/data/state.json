@@ -83,22 +83,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-24T03:30:38+00:00"
+    "applied_until": "2026-12-24T03:30:38+00:00",
+    "live_thought": {
+      "text": "That mask was just a swirl of night.",
+      "time": "2026-12-24T03:30:43+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-24T03:30:39+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and keep my eyes on the wanderer. I keep the fire steady.",
-    "thought": "Looks like the same trick again, but I’m too tired to chase"
+    "awake": false,
+    "since": "2026-12-24T03:30:44+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 38.5,
+    "rest": 35.5,
     "warmth": 87.0,
     "inspiration": 37.7,
-    "spirit": 84.3
+    "spirit": 76.3
   },
   "needs_prev": {
     "rest": 39.3,
@@ -106,7 +110,7 @@
     "inspiration": 37.7,
     "spirit": 85.8
   },
-  "needs_at": "2026-12-24T03:30:39+00:00",
+  "needs_at": "2026-12-24T03:30:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -204,6 +208,147 @@
     },
     "damage": {},
     "objects": [
+      {
+        "name": "Glass Shard Puzzle Box",
+        "about": "A small box with rotating compartments to hold broken glass safely",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.12,
+              0.04,
+              0.12
+            ],
+            "pos": [
+              0.0,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              -0.035,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#aaaaaa"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.04
+            ],
+            "pos": [
+              0.035,
+              0.04,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#aaaaaa"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              -0.035,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.035,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.005
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.005
+            ],
+            "pos": [
+              0.0,
+              0.025,
+              -0.06
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#333333"
+          }
+        ],
+        "made": "2026-12-21T02:36:40+00:00"
+      },
       {
         "name": "Stone‑Fit Puzzle",
         "about": "A small interlocking stone puzzle for testing stability",
@@ -1048,147 +1193,6 @@
           }
         ],
         "made": "2026-12-22T02:30:46+00:00"
-      },
-      {
-        "name": "StoneFitPuzzle",
-        "about": "A small interlocking stone puzzle for the table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              -0.06,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.06,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              -0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.04,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.04,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              0.02
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.04,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.04,
-              -0.02
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          }
-        ],
-        "made": "2026-12-22T02:33:49+00:00"
       },
       {
         "name": "StoneFit Puzzle",
@@ -2746,7 +2750,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T02:40:49+00:00",
+    "updated": "2026-12-24T03:30:43+00:00",
     "seen_until": "2026-12-24T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -2981,10 +2985,11 @@
         "where": "keep",
         "render": "jester",
         "nature": "nuisance",
+        "met": true,
         "times": 1,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": false
       }
     ],
@@ -3042,5 +3047,5 @@
       }
     }
   },
-  "exported": "2026-12-24T03:30:42+00:00"
+  "exported": "2026-12-24T03:30:44+00:00"
 }

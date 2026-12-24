@@ -1397,7 +1397,28 @@
       },
       "drive": "passing between shows, and stopping because someone was watching",
       "temper": "wary",
-      "nature": "nuisance"
+      "nature": "nuisance",
+      "queued": true,
+      "queued_at": "2026-12-24T03:30:38+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-24T03:30:39+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch. The lanky figure pauses at the edge of the light, tilts its head sharply, and vanishes into the darkness with a sudden, silent spin. It says: \"The knight keeps the fire, the fool keeps the surprise.\" It makes off with StoneFitPuz",
+      "caption_at": "2026-12-24T03:30:42+00:00",
+      "met": {
+        "outcome": "bad",
+        "steps": 1,
+        "time": "2026-12-24T03:30:43+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The night is quiet, and the stars behind the mask are hungry for a new trick.",
+        "approach": "bold",
+        "doing": "It rolls up the gate lane on two long legs, bells ringing like loose teeth. It stops three paces from the wall, tips a mock bow, and waves a gloved hand.",
+        "says": "Evening, stone heart. Did you polish the gate, or just the fear?"
+      }
     },
     {
       "id": "traveller-202612232227",

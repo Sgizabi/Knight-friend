@@ -147,10 +147,13 @@
         "I clear the table, bank the fire, and reinforce the gate."
       ],
       "name": "Bell‑masked Wanderer",
-      "note": "It stood on the grass, silent bells catching light, rolled its wrist before a trick. It said the wrist betrays the hand and later mentioned cold air.",
+      "note": "It stepped to the fire, tipped its cap, then spun away and vanished. It said the line about fire and surprise and took the StoneFitPuzzle.",
       "first": "2026-12-15T18:12:00+00:00",
       "count": 1,
-      "last": "2026-12-15T18:12:00+00:00"
+      "last": "2026-12-15T18:12:00+00:00",
+      "failed": [
+        "I stay where I am and keep my eyes on the wanderer. I keep the fire steady."
+      ]
     },
     "neighbours": {
       "regard": 1,
