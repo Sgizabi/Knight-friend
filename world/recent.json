@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-16T03:32:43+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I assembled the new Kindling Holder on the floor. The lip holds the twigs snug, no rolls. While I was fitting it, a moth drifted near the flame and veered away. The fog presses against the walls, making the stone feel colder than the hearth. I laughed at my own carefulness.",
-    "creations": []
-  },
-  {
     "time": "2026-12-16T14:01:48+00:00",
     "activity": "craft",
     "mood": "amused",
@@ -504,6 +496,14 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I noticed a fox curled on the outer wall, ears perked at the distant owl. The roof feels tighter than yesterday, maybe a board shifted. I set the stone puzzle aside and let the fire crackle while I watched the animal disappear into the grass.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-24T02:40:49+00:00",
+    "activity": "evening",
+    "mood": "sleepy",
+    "emote": "zzz",
+    "text": "I tightened the last piece of the workbench puzzle and dropped a few glass shards inside. The shards clinked and settled, surprisingly snug. While I was checking the fit, a rabbit hopped close, sniffed the fresh mortar, then darted away. The fire sputtered a bit; I added a dry twig and it steadied. I heard a low creak from the roof as I shifted my weight, but the board held. The owl hooted from the dead tree, barely audible over the wind. I noted the new board seems firm enough for now. I set the puzzle aside and let the fire keep me company.",
     "creations": []
   }
 ]

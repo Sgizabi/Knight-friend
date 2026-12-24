@@ -30,22 +30,23 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 284,
-    "last_wake": "2026-12-24T02:01:44+00:00",
+    "wakeups": 285,
+    "last_wake": "2026-12-24T02:40:49+00:00",
     "nights_slept_through": 135
   },
   "plan": {
-    "start": "2026-12-24T02:01:44+00:00",
-    "mood": "content",
+    "start": "2026-12-24T02:40:49+00:00",
+    "mood": "sleepy",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Fox looked like it owned the keep"
+          "Fire's warmth is decent but could be better.",
+          "Counting the logs feels like inventory again."
         ]
       },
       {
@@ -55,46 +56,48 @@
         "emote": "question",
         "note": "",
         "thoughts": [
-          "That bolt was looser than a gossip"
+          "Need to verify the puzzle really holds shards.",
+          "Maybe I should label the compartments."
         ]
       },
       {
-        "place": "tower",
+        "place": "courtyard",
         "action": "pace",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Check the ridge before it decides to fall"
+          "Roof boards still creak a bit.",
+          "The fox might return at night."
         ]
       },
       {
         "place": "bedroll",
-        "action": "sit",
+        "action": "sleep",
         "minutes": 20,
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "Warmth from fire still in my bones"
+          "Sleep will bring the rest rating up.",
+          "Hope the roof stays steady while I nap."
         ]
       }
-    ],
-    "applied_until": "2026-12-24T02:30:38+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-24T02:39:46+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-24T02:40:49+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "finish assembling the interlocking stone puzzle and verify it holds glass shards securely",
-    "thought": "The fire is steady but the roof still creaks. I’m still not done testing the stone puzzle for glass shards."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 43.3,
+    "rest": 39.3,
     "warmth": 87.5,
-    "inspiration": 47.7,
-    "spirit": 84.2
+    "inspiration": 37.7,
+    "spirit": 85.8
   },
   "needs_prev": {
     "rest": 56.9,
@@ -102,7 +105,7 @@
     "inspiration": 79.7,
     "spirit": 76.2
   },
-  "needs_at": "2026-12-24T02:39:46+00:00",
+  "needs_at": "2026-12-24T02:40:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2742,8 +2745,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T02:01:44+00:00",
-    "seen_until": "2026-12-24T01:55:40+00:00"
+    "updated": "2026-12-24T02:40:49+00:00",
+    "seen_until": "2026-12-24T02:25:38+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3038,5 +3041,5 @@
       }
     }
   },
-  "exported": "2026-12-24T02:39:46+00:00"
+  "exported": "2026-12-24T02:40:49+00:00"
 }
