@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-24T15:30:40+00:00",
+    "applied_until": "2026-12-24T16:00:45+00:00",
     "live_thought": {
-      "text": "The stone feels solid under my hands.",
-      "time": "2026-12-24T15:30:40+00:00"
+      "text": "The fire flickers, stone cool under my hand.",
+      "time": "2026-12-24T16:00:45+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T15:30:40+00:00",
+    "since": "2026-12-24T16:00:45+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 83.4,
+    "warmth": 75.2,
+    "inspiration": 48.0,
+    "spirit": 75.8
+  },
+  "needs_prev": {
     "rest": 85.0,
     "warmth": 77.6,
     "inspiration": 48.0,
     "spirit": 76.5
   },
-  "needs_prev": {
-    "rest": 85.2,
-    "warmth": 74.5,
-    "inspiration": 48.0,
-    "spirit": 77.1
-  },
-  "needs_at": "2026-12-24T15:30:40+00:00",
+  "needs_at": "2026-12-24T16:00:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2709,7 +2709,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T15:30:40+00:00",
+    "updated": "2026-12-24T16:00:45+00:00",
     "seen_until": "2026-12-24T14:55:45+00:00"
   },
   "gift_count": 1,
@@ -2857,19 +2857,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T15:00:00+00:00",
-      "end": "2026-12-24T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-24T16:00:00+00:00",
       "end": "2026-12-24T17:00:00+00:00",
       "kinds": [
@@ -2947,6 +2934,18 @@
         "hares",
         "flock"
       ]
+    },
+    {
+      "start": "2026-12-24T23:00:00+00:00",
+      "end": "2026-12-25T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "cat",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -3005,5 +3004,5 @@
       }
     }
   },
-  "exported": "2026-12-24T15:30:40+00:00"
+  "exported": "2026-12-24T16:00:45+00:00"
 }
