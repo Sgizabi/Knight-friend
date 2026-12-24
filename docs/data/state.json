@@ -31,13 +31,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 285,
-    "last_wake": "2026-12-24T07:00:44+00:00",
-    "nights_slept_through": 137
+    "last_wake": "2026-12-24T09:00:40+00:00",
+    "nights_slept_through": 138
   },
   "plan": {
-    "start": "2026-12-24T09:00:40+00:00",
+    "start": "2026-12-24T11:00:58+00:00",
     "mood": "sleepy",
-    "applied_until": "2026-12-24T09:00:40+00:00",
+    "applied_until": "2026-12-24T11:00:58+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -50,7 +50,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T09:00:41+00:00",
+    "since": "2026-12-24T11:00:58+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -59,17 +59,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 68.2,
+    "inspiration": 64.9,
+    "spirit": 68.4
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 74.2,
     "inspiration": 56.3,
     "spirit": 70.2
   },
-  "needs_prev": {
-    "rest": 86.5,
-    "warmth": 80.2,
-    "inspiration": 47.7,
-    "spirit": 72.2
-  },
-  "needs_at": "2026-12-24T09:00:41+00:00",
+  "needs_at": "2026-12-24T11:00:58+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -127,14 +127,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2709,7 +2709,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T09:00:40+00:00",
+    "updated": "2026-12-24T11:00:58+00:00",
     "seen_until": "2026-12-24T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -2728,12 +2728,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-23T04:31:26+00:00",
-        "end": "2026-12-23T08:51:43+00:00",
-        "kind": "gale",
-        "intensity": 0.96
-      },
       {
         "start": "2026-12-23T08:51:43+00:00",
         "end": "2026-12-23T12:46:00+00:00",
@@ -2863,23 +2857,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T09:00:00+00:00",
-      "end": "2026-12-24T10:00:00+00:00",
-      "kinds": [
-        "fox"
-      ]
-    },
-    {
-      "start": "2026-12-24T10:00:00+00:00",
-      "end": "2026-12-24T11:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "deer",
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-24T11:00:00+00:00",
       "end": "2026-12-24T12:00:00+00:00",
       "kinds": [
@@ -2950,6 +2927,28 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-24T17:00:00+00:00",
+      "end": "2026-12-24T18:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "flock",
+        "hawk"
+      ]
+    },
+    {
+      "start": "2026-12-24T18:00:00+00:00",
+      "end": "2026-12-24T19:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -3008,5 +3007,5 @@
       }
     }
   },
-  "exported": "2026-12-24T09:00:41+00:00"
+  "exported": "2026-12-24T11:00:58+00:00"
 }
