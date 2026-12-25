@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T00:00:41+00:00",
+    "applied_until": "2026-12-25T00:30:37+00:00",
     "live_thought": {
-      "text": "The glass glints, wind rattles the panes, I watch the storm.",
-      "time": "2026-12-25T00:00:41+00:00"
+      "text": "The flames flicker, reminding me the stone will cool soon.",
+      "time": "2026-12-25T00:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T00:00:41+00:00",
+    "since": "2026-12-25T00:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.6,
+    "warmth": 83.9,
+    "inspiration": 62.8,
+    "spirit": 68.4
+  },
+  "needs_prev": {
     "rest": 59.6,
     "warmth": 84.8,
     "inspiration": 61.2,
     "spirit": 68.8
   },
-  "needs_prev": {
-    "rest": 60.4,
-    "warmth": 85.7,
-    "inspiration": 58.3,
-    "spirit": 69.7
-  },
-  "needs_at": "2026-12-25T00:00:41+00:00",
+  "needs_at": "2026-12-25T00:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2823,7 +2823,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T00:00:41+00:00",
+    "updated": "2026-12-25T00:30:37+00:00",
     "seen_until": "2026-12-24T22:55:43+00:00"
   },
   "gift_count": 1,
@@ -3090,5 +3090,5 @@
       }
     }
   },
-  "exported": "2026-12-25T00:00:41+00:00"
+  "exported": "2026-12-25T00:30:37+00:00"
 }
