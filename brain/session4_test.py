@@ -1,4 +1,7 @@
 """Offline Session 4 drills. All world, visitor, Git and model I/O is isolated."""
+import contextlib
+import inspect
+import io
 import datetime as dt
 import json
 import random
@@ -11,6 +14,7 @@ from unittest.mock import patch
 
 import continuity
 import courtyard
+import field_guide
 import field_journal as journal
 from reliability_test import Clock, OfflineWorld, Script, k, snapshot
 
@@ -21,6 +25,8 @@ def plan(op, **kw):
 
 DESIGN = dict(place="forge", purpose="reading", fitting="bench")
 
+
+LIFE = " I keep the fire, mend what the wind takes and count the stones by the gate." * 3     # (long enough for a life story)
 
 class Projects(OfflineWorld):
     def setUp(self):
@@ -258,16 +264,205 @@ class Projects(OfflineWorld):
     def test_blank_condensation(self):
         n = k.Knight(Script(), "short")
         identity = deepcopy(n.identity)
-        reply = dict(summary=" ", add=[dict(section="traits", text="new")])
+        n.diary[-1]["text"] = "I count the stairs twice, always."
+        n.memory["entries_since_condense"] = 1
+        reply = dict(summary=" ", add=[dict(section="traits", text="new", seen="count the stairs")])
         with patch.object(n, "ask", return_value=reply):
             for _ in range(2):
                 with self.assertRaises(k.LLMError):
                     n.condense()
                 self.assertEqual(n.identity, identity)
-            reply["summary"] = "My story"
+            reply["summary"] = "My story." + LIFE
             reply["add"] *= 2
             n.condense()
             self.assertEqual(len(n.identity["added"]["traits"]), 1)
+
+    def test_retelling_sees_his_records_and_keeps_old_versions(self):
+        n = k.Knight(Script(), "short")
+        n.diary = [dict(time=k.iso(), text=f"page {i}.", activity="rest") for i in range(60)]
+        n.memory.update(summary="The old story.", pastimes=[
+            dict(slug="a", name="Kite Mending", times=1, invented="2026-12-01T00:00:00+00:00"),
+            dict(slug="b", name="Never Tried", times=0, invented="2026-12-01T00:00:00+00:00")])
+        k.save("bestiary.json", {"kinds": {"fog": {"name": "Old Grey", "first": "2026-11-22T00:00:00+00:00", "count": 2},
+                                           "golem": {"name": "", "first": "2026-11-24T00:00:00+00:00", "count": 1},
+                                           "hill": {"name": "Unmet Hill", "count": 0}}})
+        prompts = []
+
+        def ask(task, prompt, **_):
+            prompts.append(prompt)
+            return dict(summary=f"Story {len(prompts)}." + LIFE, add=[], drop=[])
+        with patch.object(n, "ask", side_effect=ask):
+            for _ in range(4):
+                n.memory["entries_since_condense"] = 8
+                n.condense()
+        for p in prompts:
+            self.assertIn("Kite Mending (since 2026-12-01, 1 time)", p)
+            self.assertIn("Old Grey (2026-11-22, 2 times)", p)
+            for absent in ("Never Tried", "Unmet Hill", "None"):
+                self.assertNotIn(absent, p)
+        # from pages and records, never beside his last version (he copies it word for word) ...
+        for p, last in zip(prompts, ("The old story.", "Story 1.", "Story 2.", "Story 3.")):
+            self.assertIn("older pages of your diary:\n- 2026-01-05 UTC: page ", p)
+            self.assertNotIn(last, p)
+        # ... unless there are no older pages yet
+        n.diary = n.diary[:8]
+        n.memory["entries_since_condense"] = 8
+        with patch.object(n, "ask", side_effect=ask):
+            n.condense()
+        self.assertIn("Story 4.", prompts[4])
+        self.assertEqual([s["text"] for s in k.read_lines("stories.jsonl")],
+                         ["The old story."] + [f"Story {i}." + LIFE for i in range(1, 5)])
+        k.wake_store.validate(k.WORLD)
+
+    def test_retelling_records_leave_visitors_out_and_stay_short(self):
+        source = inspect.getsource(continuity.records)
+        for name in ("gifts", "letters", "load(", "read_lines"):
+            self.assertNotIn(name, source)
+        best = {"people": {f"pedlar-{i}": {"name": f"Pedlar number {i} of the long road", "first": "2027-01-01",
+                                           "last": f"2027-01-{i % 28 + 1:02}", "count": 9, "note": "x" * 400} for i in range(500)}}
+        keep = {"repairs": {}, "buildings": [], "objects": [{"name": "a stool"}] * 900}
+        text = continuity.records(keep, best, {"pastimes": []}, [{"title": f"Tale {i}"} for i in range(300)])
+        self.assertNotIn("900", text)
+        self.assertLess(len(text), 3500)
+        text = continuity.records({"repairs": {}}, {}, {}, [{"title": "To Fire", "form": "Letter", "time": "2026-12-03T01:00"}])
+        self.assertIn("To Fire (letter, 2026-12-03)", text)
+        self.assertEqual(continuity.records({"repairs": {}}, {}, {}, []), "")
+        self.assertEqual(continuity.older([], 0), "")
+
+    def test_new_trait_needs_a_page_that_shows_it(self):
+        n = k.Knight(Script(), "short")
+        n.diary = [dict(time=k.iso(), text=t, activity="rest") for t in
+                   ["Quiet day.", "Quiet day.", "I hummed at the forge.", *("Quiet day." for _ in range(18)), "I count the stairs\u2019 edge, twice."]]
+        for seen, kept in (("", 0), (None, 0), (["x"], 0), ("the stairs", 0), ("I hum while I work", 0),
+                           ("Quiet day. I count", 0), ("Quiet day. Quiet day", 0),
+                           ("2026-01-05 UTC", 0), ("UTC: I hummed at", 0), ("Count the stairs' edge", 1), ("hummed at the FORGE", 1)):
+            n.identity["added"] = {}
+            n.memory["entries_since_condense"] = 1
+            reply = dict(summary="Me." + LIFE, add=[dict(section="quirks", text="new", seen=seen)], drop=[])
+            with patch.object(n, "ask", return_value=reply):
+                n.condense()
+            self.assertEqual(len(n.identity["added"]["quirks"]), kept, seen)
+
+    def test_interests_are_answered_unseen(self):
+        n = k.Knight(Script(), "short")
+        n.memory["interests"] = {"repair": 24.0, "craft": 24.0}
+        n.events = [dict(activity="rest", summary="You rested.", ok=True)]
+        self.assertIn("repair (24.0)", n.context(None, None))              # (he still sees them when he decides)
+        prompts = []
+
+        def ask(task, prompt, **_):
+            prompts.append(prompt)
+            return dict(diary="A day.", mood="content", interests=["Kites", ""], plan=[])
+        with patch.object(n, "ask", side_effect=ask):
+            n.reflect(dict(activity="rest", mood="content", waking_thought="", intention=""), None)
+        self.assertNotIn("on your mind lately", prompts[0])
+        self.assertNotIn("24.0", prompts[0])
+        self.assertEqual(n.memory["interests"], {"repair": 23.04, "craft": 23.04, "kites": 1.0})
+
+    def test_an_odd_record_never_costs_him_the_wake(self):
+        n = k.Knight(Script(), "short")
+        n.diary = [dict(time=k.iso(), text=f"page {i}.", activity="rest") for i in range(30)]
+        k.save("bestiary.json", {"kinds": {"fog": {"name": "Grey", "first": "2026-12-01", "count": None}}})
+        n.memory["entries_since_condense"] = 8
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), patch.object(n, "ask", return_value=dict(summary="Me." + LIFE, add=[], drop=[])) as ask:
+            n.condense()
+        self.assertEqual(n.memory["summary"], "Me." + LIFE)
+        self.assertIn("without the records list", out.getvalue())
+        self.assertIn("older pages", ask.call_args.args[1])
+
+    def test_interests_in_odd_shapes(self):
+        for said, want in ((None, {}), ("roof", {}), ({"a": 1}, {}), (5, {}), ([None, 3, ["x"], " Kites "], {"kites": 1.0}),
+                           (["Kites", "kites ", "KITES", "Roof"], {"kites": 1.0, "roof": 1.0})):
+            n = k.Knight(Script(), "short")
+            n.memory["interests"] = {}
+            n.events = [dict(activity="rest", summary="You rested.", ok=True)]
+            with patch.object(n, "ask", return_value=dict(diary="A day.", mood="content", interests=said, plan=[])):
+                n.reflect(dict(activity="rest", mood="content", waking_thought="", intention=""), None)
+            self.assertEqual(n.memory["interests"], want, said)
+
+    def test_older_pages_move_along(self):
+        diary = [dict(time=k.iso(), text=f"p{i}.", activity="rest") for i in range(300)]
+        tellings = [re.findall(r"p(\d+)\.", continuity.older(diary, 8, turn)) for turn in range(60)]
+        for picks in tellings:
+            self.assertEqual(len(set(picks)), 6)
+            self.assertEqual(picks, sorted(picks, key=int))
+            self.assertLess(int(picks[-1]), 292)
+        seen = [p for picks in tellings for p in picks]
+        self.assertLess(max(seen.count(p) for p in seen), 8)               # (of 60: none is always there)
+        self.assertGreater(len(set(seen)), 200)                            # ... and most of his days come round
+        for size in range(9, 20):
+            self.assertEqual(len(continuity.older(diary[:size], 8, 3).splitlines()), min(6, size - 8))
+
+    def test_echo_is_noticed_and_only_logged(self):
+        memory, out = {}, io.StringIO()
+        story = "I woke on cold stone and mended the roof in the rain before supper."
+        with contextlib.redirect_stdout(out):
+            for _ in range(continuity.SAME_STORY - 1):
+                continuity.notice_echo(memory, "story", story, story)
+            for _ in range(continuity.SAME_INTERESTS + 5):
+                continuity.notice_echo(memory, "interests", [], [])         # blank is an answer, not an echo
+            self.assertEqual(out.getvalue(), "")
+            continuity.notice_echo(memory, "story", story, story.replace("supper", "dinner"))
+        self.assertIn("::warning::His story came out the same 3 times", out.getvalue())
+        continuity.notice_echo(memory, "story", story, "Something else entirely happened to me today.")
+        self.assertEqual(memory["echo"], {"story": 0, "interests": 0})
+        n = k.Knight(Script(), "short")
+        n.memory["echo"] = {"story": 9, "interests": 99}
+        self.assertNotIn("99", n.context(None, None))
+
+    def test_a_damaged_echo_count_starts_again(self):
+        for echo in (None, [], "x", 5, {"story": "x"}, {"story": None}):
+            memory = {"echo": echo}
+            continuity.notice_echo(memory, "story", "the same words", "the same words")
+            self.assertEqual(memory["echo"], {"story": 1}, echo)
+
+    def test_a_scrap_never_replaces_his_story(self):
+        n = k.Knight(Script(), "short")
+        n.diary = [dict(time=k.iso(), text=f"page {i}.", activity="rest") for i in range(30)]
+        n.memory.update(summary="The old story.", entries_since_condense=8)
+        added = dict(n.identity.get("added") or {})
+        with patch.object(n, "ask", return_value=dict(summary="I mend things.", add=[], drop=[])):
+            with self.assertRaises(k.LLMError):                             # (the wake carries on: he tries next time)
+                n.condense()
+        self.assertEqual((n.memory["summary"], n.memory["entries_since_condense"]), ("The old story.", 8))
+        self.assertEqual(n.identity.get("added") or {}, added)
+        self.assertEqual(k.read_lines("stories.jsonl"), [])
+        with patch.object(n, "ask", return_value=dict(summary="I mended the old roof at dusk. " * 200, add=[], drop=[])):
+            n.condense()
+        self.assertLessEqual(len(n.memory["summary"]), 2000)
+        self.assertTrue(n.memory["summary"].endswith("roof at dusk."))
+        self.assertEqual(continuity.whole("x" * 2500), "x" * 2000)
+
+    def test_the_same_story_twice_still_moves_his_sources(self):
+        n = k.Knight(Script(), "short")
+        n.diary = [dict(time=k.iso(), text=f"p{i}.", activity="rest") for i in range(60)]
+        k.save("bestiary.json", {"kinds": {kind: {"name": f"Name-{i}", "note": f"Mine {i}.", "first": "2026-12-01", "count": 1}
+                                           for i, kind in enumerate(list(field_guide.PORTRAITS)[:12])}})
+        with patch.object(n, "ask", return_value=dict(summary="Me." + LIFE, add=[], drop=[])) as ask:
+            for _ in range(2):
+                n.memory["entries_since_condense"] = 8
+                n.condense()
+                n.diary += [dict(time=k.iso(), text="new.", activity="rest") for _ in range(8)]
+        first, second = (set(re.findall(r"Mine \d+\.", call.args[1])) for call in ask.call_args_list)
+        self.assertEqual(len(first), 4)
+        self.assertNotEqual(first, second)
+
+    def test_retelling_brings_every_note_round(self):
+        for size in (1, 3, 4, 7, 22):
+            kinds = list(field_guide.PORTRAITS)[:size]
+            best = {"kinds": {kind: {"name": f"Name-{i}.", "note": f"Mine {i}.", "first": f"2026-12-{i + 1:02}", "count": 1}
+                              for i, kind in enumerate(kinds)}}
+            seen = set()
+            for turn in range(size + 4):
+                text = continuity.records({"repairs": {}}, best, {}, [], turn)
+                notes = re.findall(r"Your note on Name-(\d+)\.: Mine \1\.", text)
+                self.assertEqual(len(notes), len(set(notes)))
+                self.assertEqual(len(notes), min(4, size))
+                seen.update(notes)
+            self.assertEqual(len(seen), size)
+        best = {"kinds": {"fog": {"name": "Old Grey", "note": "Seen with the hill: mist.", "first": "2026-12-01", "count": 1}}}
+        self.assertNotIn("Your note", continuity.records({"repairs": {}}, best, {}, []))
 
     def test_light_review_fixes(self):
         """Codex's light review, 12-20: odd digits in a plot, the north path when a design is declined,
@@ -461,6 +656,7 @@ class Projects(OfflineWorld):
         self.assertIn("[study attempt] page 996.", story)
         self.assertNotIn("page 1006.", story)
         self.assertNotIn("sea-glass", story)
+        self.assertNotIn("Earlier diary you marked", story)
         n.decide(n.context(None, None), 0)
         self.assertIn("sea-glass", brain.prompts["decide"][1]["content"])
         for _ in range(180):

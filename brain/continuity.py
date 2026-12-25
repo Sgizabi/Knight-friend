@@ -1,5 +1,7 @@
 """Dated first-person records. No model calls, need effects or automated goals."""
 import datetime as dt
+import difflib
+import re
 from zoneinfo import ZoneInfo
 
 from llm import diary_excerpt
@@ -8,6 +10,7 @@ from llm import diary_excerpt
 BOOKMARKS = True
 GOALS = True
 CALENDAR = True
+RECORDS = True          # he tells his life story from older pages and records, not from its last version
 
 
 def pending(diary, count):
@@ -16,6 +19,109 @@ def pending(diary, count):
     batch = diary[len(diary) - count:][:10]
     text = "\n".join(f"- {e['time'][:10]} UTC: {diary_excerpt(e, 380)}" for e in batch)
     return text, count - len(batch)
+
+
+def older(diary, count, turn=0, pages=6):
+    """A few pages spread evenly over the days before the unprocessed ones, oldest first. turn moves the
+    places along each telling, so no page is always there (his first was, and every story opened with it)."""
+    past = diary[:max(0, len(diary) - count)]
+    if not past:
+        return ""
+    n = min(pages, len(past))
+    along = turn * 0.382 % 1                  # (steps that never settle into a short cycle)
+    picks = [past[int((i + along) * len(past) / n)] for i in range(n)]
+    return "\n".join(f"- {e['time'][:10]} UTC: {diary_excerpt(e, 240)}" for e in picks)
+
+
+def records(keep, bestiary, memory, writings, turn=0):
+    """What the world has on record about his days, as a flat dated list: no ranking, nothing about visitors
+    (known.py: his story never reads those), nothing he hasn't done or met. Sizes stay bounded as years pass.
+    turn: goes up as his diary grows, which moves his few Bestiary notes along (all come round)."""
+    import field_guide
+    import life
+
+    def day(stamp):
+        return str(stamp or "")[:10]
+
+    def times(n):
+        return f"{n} time" + ("" if n == 1 else "s")
+
+    lines = []
+    mended = [life.MENDED_NAMES[k] for k in life.REPAIRS if life.repaired(keep, k)]
+    if mended:
+        lines.append("Mended: " + ", ".join(mended))
+    raised = [f"{b['name']} ({day(b['finished'])})" for b in keep.get("buildings", []) if b.get("finished")]
+    if raised:
+        lines.append("Raised: " + ", ".join(raised))
+    going = [b["name"] for b in keep.get("buildings", []) if not b.get("finished")]
+    if going:
+        lines.append("Begun, not finished: " + ", ".join(going))
+    things = [o["name"] for o in keep.get("objects", []) if o.get("name")]
+    if things:
+        lines.append("Made lately: " + ", ".join(dict.fromkeys(things[-4:])))   # (no count: he recited it)
+    pastimes = [f"{p['name']} (since {day(p.get('invented'))}, {times(p['times'])})"
+                for p in memory.get("pastimes", []) if p.get("times")]
+    if pastimes:
+        lines.append("Pastimes you came up with: " + ", ".join(pastimes))
+    # (with its form: from the title alone he took a letter for a sketch)
+    wrote = [f"{w['title']} ({', '.join(filter(None, [str(w.get('form') or '').lower(), day(w.get('time'))]))})"
+             for w in writings if w.get("title")]
+    if wrote:
+        lines.append(f"Written: {len(wrote)}, the latest " + ", ".join(wrote[-6:]))
+    met = sorted((e for _, e in field_guide.records(bestiary)), key=lambda e: str(e.get("last") or ""))[-24:]
+    met = sorted(met, key=lambda e: str(e.get("first") or ""))
+    names = [f"{e['name']} ({day(e.get('first'))}" + (f", {times(e['count'])})" if e.get("count", 1) > 1 else ")")
+             for e in met if e.get("name") and e.get("first")]    # (a dated meeting, not only a name)
+    if names:
+        lines.append("Beings met, by the names you gave them: " + ", ".join(names))
+    # Four of his own notes, by turns and not by weight. ("Seen with" notes are the world's words, not his.)
+    noted = [e for e in met if e.get("name") and e.get("first") and str(e.get("note") or "").strip()
+             and not e["note"].startswith("Seen with ")]
+    step = max(1, len(noted) // 4)
+    for i in dict.fromkeys((turn + j * step) % len(noted) for j in range(4) if noted):
+        lines.append(f"Your note on {noted[i]['name']}: {noted[i]['note'].strip()[:200]}")
+    return "\n".join("- " + line for line in lines)
+
+
+STORY_WORDS = 40        # a reply shorter than this is no life story (120-220 asked; his own run 158 to 170)
+
+
+def whole(text, limit=2000):
+    """At most limit characters, ending with a finished sentence where there is one."""
+    if len(text) <= limit:
+        return text
+    ends = [m.end() for m in re.finditer(r"[.!?][\"'\u2019\u201d]?(?=\s)", text[:limit + 1])]
+    return text[:ends[-1] if ends else limit]
+
+
+def shown(quote, pages):
+    """Are these words (three or more) really in one of the pages he was shown? Case, spacing and quote marks
+    aside; the date before a page isn't his words. It proves he wrote them, not that they prove the trait."""
+    def plain(text):
+        return " ".join("".join(c if c.isalnum() else " " for c in str(text).casefold()).split())
+    words = plain(quote)
+    return len(words.split()) >= 3 and any(
+        f" {words} " in f" {plain(page)} " for page in re.split(r"(?:^|\n)- \d{4}-\d\d-\d\d UTC: ", pages))
+
+
+SAME_STORY = 3          # retellings in a row that hardly change
+SAME_INTERESTS = 40     # diary steps in a row with the very same answer (about five days)
+
+
+def notice_echo(memory, kind, before, after):
+    """Count how long an answer has only repeated the last one, and say so in the run's log when it has gone
+    on long enough to be worth a look. Never shown to him, and it changes nothing: he may simply mean it."""
+    if kind == "story":
+        same = bool(before) and difflib.SequenceMatcher(None, before.split(), after.split()).ratio() >= 0.9
+        limit = SAME_STORY
+    else:
+        same = bool(after) and before == after
+        limit = SAME_INTERESTS
+    echo = memory["echo"] = memory["echo"] if isinstance(memory.get("echo"), dict) else {}
+    so_far = echo.get(kind)
+    echo[kind] = (so_far if type(so_far) is int else 0) + 1 if same else 0     # (a damaged count starts again)
+    if echo[kind] >= limit:
+        print(f"::warning::His {kind} came out the same {echo[kind]} times in a row. Worth a look (WATCHLIST.md).")
 
 
 def recall(diary, after=0):

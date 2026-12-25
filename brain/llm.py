@@ -741,7 +741,8 @@ class FakeBrain(Brain):
                                "look": {"walls": random.choice(["timber", "stone", "glass"]), "roof": "gable",
                                         "size": "small", "accent": "sea blue", "feature": "lantern"}})
         if task == "condense":
-            return json.dumps({"summary": "I am a test knight who likes lighthouses.",
-                               "add": [{"section": "quirks", "text": "talks to the bookshelf"},
+            page = prompt.split("Your recent diary:\n", 1)[-1].split(" UTC: ", 1)[-1].split("\n")[0]
+            return json.dumps({"summary": "I am a test knight who likes lighthouses. " + "I keep the fire and mend what the wind takes. " * 5,
+                               "add": [{"section": "quirks", "text": "talks to the bookshelf", "seen": page[:60].rsplit(" ", 1)[0]},
                                        {"section": "nonsense", "text": "ignored"}], "drop": []})
         return "{}"

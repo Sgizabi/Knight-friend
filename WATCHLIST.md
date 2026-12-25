@@ -121,6 +121,10 @@ what he chose to write, only look for signs that something is *broken*:
 - text that's cut off mid-sentence, or raw code, JSON or markup where words should be;
 - anything unkind, unsafe or religious in what he shows the public.
 
+Also look at `echo` in `world/memory.json`, if it's there. It counts how many times in a row his life
+story (`story`) or his interests (`interests`) came out the same. Tell the keeper if `story` reaches 3 or
+`interests` reaches 40. It may be his own choice, so report only the count.
+
 A short entry, an odd mood, an empty reply to a letter, or a building he hasn't touched in a
 while are his choices. They are not problems.
 

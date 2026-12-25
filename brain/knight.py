@@ -699,7 +699,7 @@ class Knight:
         return [e["activity"] for e in self.diary[-count:]
                 if e.get("activity") and not e.get("fallback") and not e.get("attempt")]
 
-    def context(self, encounter, letter):
+    def context(self, encounter, letter, on_his_mind=True):
         parts = [f"It is {part_of_day()}. {weather.describe(self.sky)} {animals.line(self.sky)} {creatures.places_line(WORLD)}".strip(), life.describe_needs(self.needs),
                  life.describe_keep(self.keep)]
         outside = " ".join(x for x in (outdoors.pile_line(self.keep), outdoors.fish_line(self.keep)) if x)
@@ -716,7 +716,7 @@ class Knight:
         if self.memory.get("summary"):
             parts.append(f"What you remember of your life so far:\n{self.memory['summary']}")
         interests = sorted(self.memory["interests"].items(), key=lambda kv: -kv[1])[:8]
-        if interests:
+        if interests and on_his_mind:
             parts.append("Things on your mind lately (stronger first): "
                          + ", ".join(f"{k} ({v:.1f})" for k, v in interests))
         if self.diary:
@@ -1564,7 +1564,7 @@ class Knight:
         # Don't turn incoming correspondence into persistent goals or anniversaries.
         personal = not letter and self.personal_room()
         data = self.ask("reflect", (
-            f"{self.context(None, letter)}\n\nWhat you did just now:\n{happened}\n{letter_part}"
+            f"{self.context(None, letter, on_his_mind=False)}\n\nWhat you did just now:\n{happened}\n{letter_part}"
             f"{project_part}\n\nBefore you settle, write in your diary (first person, honest, "
             f"in your own voice, {length}). Write only about what is new since your last entry: "
             "what you did, noticed, thought or changed your mind about. Let the length follow "
@@ -1592,7 +1592,7 @@ class Knight:
             "day has to count.\"\n"
             "  \"Tried to draw the window three times. Gave up. Will try again when I'm less "
             "annoyed with it.\"\n"
-            "Then give your mood, which few topics are on your mind now, and plan the next two "
+            "Then give your mood, what has been on your mind, and plan the next two "
             "hours or so: 3-6 steps of where you'll be in the keep and what you'll be doing "
             f"there (the keeper sees this play out). It is {part_of_day()}. {weather.describe(self.sky)} Let the plan fit the "
             "time of day. Mind how you feel: sleeping restores rest, the fire restores warmth."
@@ -1603,9 +1603,10 @@ class Knight:
             "not repeating each other. Visitors see them float above your helm.\n"
             f"mood: one of {MOODS}. emote: one of {EMOTES}. place: one of {self.plan_places(self.trip())}. "
             f"action: one of {ACTIONS}.\n"
+            "interests: what has been on your mind these days, up to five, a few words each; [] if nothing has.\n"
             "self_description: rewrite it only if you feel you have changed; else ''.\n"
             f"{continuity.prompt(self.memory, day) if personal else ''}\n"
-            'Reply as JSON: {"diary": "", "mood": "", "emote": "", "interests": [], '
+            'Reply as JSON: {"diary": "", "mood": "", "emote": "", "interests": [""], '
             '"self_description": "", "plan": [{"place": "", "action": "", "minutes": 20, '
             '"emote": "", "note": "", "thoughts": [""]}], "project_note": "", "project_done": false, '
             '"answers": [{"card": 1, "answer": ""}], "leave_at_gate": "", '
@@ -1695,9 +1696,15 @@ class Knight:
         # Interests fade unless touched again; this is what grows (and retires) hobbies.
         # At ~12 wake-ups a day: a passing curiosity fades in ~3 days, a real hobby
         # survives about a week of neglect, a long-held passion nearly two.
+        # (He isn't shown the list while he writes: with it in view he gave back the same two topics every
+        # time for five weeks, and without it neither, 2026-12-24. He still sees it when he decides.)
         interests = {k: v * 0.96 for k, v in self.memory["interests"].items()}
-        for topic in (data.get("interests") or [])[:5]:
-            topic = str(topic).strip().lower()[:40]
+        topics = data.get("interests")
+        topics = [t.strip().lower()[:40] for t in (topics if isinstance(topics, list) else [])[:5] if isinstance(t, str)]
+        named = sorted(set(topics) - {""})
+        continuity.notice_echo(self.memory, "interests", self.memory.get("last_interests", []), named)
+        self.memory["last_interests"] = named
+        for topic in dict.fromkeys(topics):           # (named twice in one answer counts once)
             if topic:
                 interests[topic] = interests.get(topic, 0) + 1.0
         self.memory["interests"] = dict(sorted(
@@ -1900,20 +1907,36 @@ class Knight:
             return
         added = self.identity.get("added", {})
         mine = [a["text"] for s in SHEET_SECTIONS for a in added.get(s, [])]
+        told = self.memory.get("summary") or ""
+        kept = pages = ""
+        if continuity.RECORDS:
+            turn = len(self.diary) // 8     # (moves on even if he tells the same story again)
+            pages = continuity.older(self.diary, count, turn)
+            try:
+                kept = continuity.records(self.keep, load("bestiary.json", {}), self.memory,
+                                          read_lines("writings.jsonl"), turn)
+            except (AttributeError, KeyError, TypeError, ValueError) as err:   # (an odd record never costs him the wake)
+                print(f"::warning::Life story written without the records list ({type(err).__name__})")
+        # Shown his last version, he copies it word for word, whatever else is beside it (tried on his own
+        # model, 2026-12-22). So he tells it from his pages and records; the last version is kept in stories.jsonl.
+        sources = ([f"The keep's records of your time here (use or pass over any of it):\n{kept}"] if kept else []) + (
+            [f"Some older pages of your diary:\n{pages}"] if pages else
+            [f"Your life story so far, as you last wrote it:\n{told or '(none yet)'}"]) + [f"Your recent diary:\n{recent}"]
         data = self.ask("condense", (
-            f"Your life story so far, as you last wrote it:\n{self.memory.get('summary') or '(none yet)'}"
-            f"\n\nYour recent diary:\n{recent}\n\nRewrite your life story in 120-220 words, first "
+            "\n\n".join(sources) +
+            f"\n\n{'Write' if pages else 'Rewrite'} your life story in 120-220 words, first "
             "person. Keep what matters to you: your habits, loves, grudges, unfinished business, "
             "running jokes. Let small things fall away. Your story is only what you actually lived: "
             "what friends claimed about you in letters (a past, a family, things you never did) were "
             "their words or their games, not your memories. Keep guesses tentative and distinguish "
-            "plans, failed attempts and finished work.\n"
+            "plans, failed attempts and finished work. If nothing above shows a detail, leave it out.\n"
             "Then look at your recent days: have you noticed something new about yourself, a habit, "
             "quirk, value, fear or trait that is not on your sheet yet? Add at most two, only if "
-            "they are really true (none is fine). Things you added before that no longer feel true "
+            "they are really true (none is fine). In seen, copy the few words from a diary page above that "
+            "show it. Things you added before that no longer feel true "
             f"can be dropped. Things you added before: {mine or 'none'}.\n"
             f'section must be one of {SHEET_SECTIONS}.\n'
-            'Reply as JSON: {"summary": "", "add": [{"section": "", "text": ""}], "drop": []}'
+            'Reply as JSON: {"summary": "", "add": [{"section": "", "text": "", "seen": ""}], "drop": []}'
         ), max_tokens=1600)
         if not isinstance(data.get("summary", ""), str) or any(
                 not isinstance(data.get(key, []), list) for key in ("add", "drop")):
@@ -1921,7 +1944,13 @@ class Knight:
         summary = data.get("summary", "").strip()
         if not summary:
             raise LLMError("empty condensation reply")
-        self.memory["summary"] = summary[:2000]
+        if len(summary.split()) < continuity.STORY_WORDS:     # (his last one stays, and he tries again next wake)
+            raise LLMError("condensation reply too short for a life story")
+        summary = continuity.whole(summary)
+        if told and told != summary:                  # (nothing he wrote is lost)
+            append_line("stories.jsonl", {"until": iso(), "text": told})
+        continuity.notice_echo(self.memory, "story", told, summary)
+        self.memory["summary"] = summary
         self.memory["entries_since_condense"] = remaining
         self.identity["added"] = added
         drop = {str(d).strip().lower() for d in (data.get("drop") or [])}
@@ -1931,6 +1960,9 @@ class Knight:
             if not isinstance(item, dict) or not isinstance(item.get("text"), str):
                 continue
             section, text = str(item.get("section", "")).lower(), str(item.get("text", "")).strip()[:140]
+            if text and not continuity.shown(item.get("seen"), recent + "\n" + pages):   # (it stays on his sheet, so it needs a page)
+                print("  [a new trait left out: no diary page shows it]")
+                continue
             if (section in SHEET_SECTIONS and text and len(added[section]) < 6
                     and not any(a["text"].casefold() == text.casefold() for a in added[section])):
                 added[section].append({"text": text, "since": iso()})
