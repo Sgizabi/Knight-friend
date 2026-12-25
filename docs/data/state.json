@@ -35,42 +35,42 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 298,
-    "last_wake": "2026-12-25T21:01:47+00:00",
+    "wakeups": 299,
+    "last_wake": "2026-12-25T23:02:00+00:00",
     "nights_slept_through": 143
   },
   "plan": {
-    "start": "2026-12-25T21:01:47+00:00",
+    "start": "2026-12-25T23:02:00+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "fire",
+        "action": "sit",
         "minutes": 20,
-        "emote": "question",
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Stone fits are still oddly satisfying"
+          "The fire is stubbornly warm"
         ]
       },
       {
         "place": "fire",
-        "action": "stand",
+        "action": "gaze",
         "minutes": 15,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Cold fingers need a warmer blaze"
+          "Those pieces look oddly satisfying"
         ]
       },
       {
-        "place": "bookshelf",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "music",
+        "place": "desk",
+        "action": "write",
+        "minutes": 25,
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need a better spot for the glass shards"
+          "Need to note the mouse route"
         ]
       },
       {
@@ -80,26 +80,25 @@
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "Snow outside makes the fire sound louder"
+          "Snow will be louder tomorrow"
         ]
       }
-    ],
-    "applied_until": "2026-12-25T23:00:54+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-25T23:00:55+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-25T23:02:00+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "tighten the interlocking pieces and add a small slot for extra glass shards",
-    "thought": "The snow presses the roof flat, the fire crackles, and the puzzle pieces are still snug. I could tighten the fit a bit more."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 68.6,
-    "warmth": 54.7,
-    "inspiration": 83.6,
-    "spirit": 71.2
+    "rest": 62.6,
+    "warmth": 58.9,
+    "inspiration": 71.6,
+    "spirit": 77.0
   },
   "needs_prev": {
     "rest": 70.3,
@@ -107,7 +106,7 @@
     "inspiration": 83.6,
     "spirit": 71.6
   },
-  "needs_at": "2026-12-25T23:00:55+00:00",
+  "needs_at": "2026-12-25T23:02:00+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -205,185 +204,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "StoneFit Puzzle",
-        "about": "A small interlocking stone puzzle for the table",
-        "placement": "table",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              -0.06,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.06,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.08
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              -0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#7f7f7f"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.03
-            ],
-            "pos": [
-              -0.06,
-              0.025,
-              0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.03
-            ],
-            "pos": [
-              0.06,
-              0.025,
-              0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.03
-            ],
-            "pos": [
-              -0.06,
-              0.025,
-              -0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.02,
-              0.02,
-              0.03
-            ],
-            "pos": [
-              0.06,
-              0.025,
-              -0.06
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#555555"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.01,
-              0.04
-            ],
-            "pos": [
-              0.0,
-              0.035,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#999999"
-          }
-        ],
-        "made": "2026-12-22T02:36:53+00:00"
-      },
       {
         "name": "Stone‑Fit Puzzle Table",
         "about": "A low stone table with interlocking wooden pieces for a puzzle",
@@ -2769,6 +2589,127 @@
           }
         ],
         "made": "2026-12-25T19:00:42+00:00"
+      },
+      {
+        "name": "Stone‑Fit Puzzle",
+        "about": "A handheld wooden‑free puzzle of interlocking stone shapes",
+        "placement": "shelf",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              -0.15,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.1,
+              0.02,
+              0.1
+            ],
+            "pos": [
+              0.15,
+              0.02,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              -0.07,
+              0.04,
+              0.05
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.03,
+              0.08
+            ],
+            "pos": [
+              0.07,
+              0.04,
+              -0.05
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#777777"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.02,
+              0.06
+            ],
+            "pos": [
+              0.0,
+              0.08,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#999999"
+          },
+          {
+            "shape": "cone",
+            "size": [
+              0.04,
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#555555"
+          }
+        ],
+        "made": "2026-12-25T23:00:57+00:00"
       }
     ],
     "buildings": [
@@ -2868,15 +2809,15 @@
   "interests": [
     "repair",
     "craft",
-    "fire maintenance",
     "stone puzzles",
+    "fire maintenance",
     "crows"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T21:01:47+00:00",
-    "seen_until": "2026-12-25T20:55:43+00:00"
+    "updated": "2026-12-25T23:02:00+00:00",
+    "seen_until": "2026-12-25T22:55:54+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3148,5 +3089,5 @@
       }
     }
   },
-  "exported": "2026-12-25T23:00:55+00:00"
+  "exported": "2026-12-25T23:02:00+00:00"
 }
