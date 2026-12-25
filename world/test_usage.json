@@ -1,13 +1,17 @@
 {
   "date": "2026-12-25",
-  "tokens": 12461,
+  "tokens": 25732,
   "by_model": {
-    "openai/gpt-oss-120b": 12461
+    "openai/gpt-oss-120b": 25732
   },
   "runs": [
     {
       "note": "Naming one of two beings",
       "tokens": 12461
+    },
+    {
+      "note": "What came by, in his diary",
+      "tokens": 13271
     }
   ]
 }
