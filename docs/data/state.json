@@ -89,7 +89,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T14:30:32+00:00",
+    "applied_until": "2026-12-25T15:00:36+00:00",
     "live_thought": {
       "text": "Cold stone, glasshouse glints, I watch snow",
       "time": "2026-12-25T14:30:32+00:00"
@@ -97,18 +97,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-25T15:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-25T15:00:37+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count and record the size of each stone in the courtyard walls",
+    "thought": "Snow is piling up outside, the crows are restless, but the keep feels solid after all the repairs. I think I’ll just count the stones in the courtyard walls whi"
   },
   "needs": {
     "rest": 92.0,
-    "warmth": 49.5,
-    "inspiration": 71.8,
-    "spirit": 71.0
+    "warmth": 50.0,
+    "inspiration": 73.0,
+    "spirit": 70.5
   },
   "needs_prev": {
     "rest": 92.0,
@@ -116,7 +116,7 @@
     "inspiration": 71.8,
     "spirit": 71.0
   },
-  "needs_at": "2026-12-25T15:00:34+00:00",
+  "needs_at": "2026-12-25T15:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3117,5 +3117,5 @@
       }
     }
   },
-  "exported": "2026-12-25T15:00:34+00:00"
+  "exported": "2026-12-25T15:00:37+00:00"
 }
