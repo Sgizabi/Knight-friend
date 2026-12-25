@@ -1,45 +1,25 @@
 {
-  "start": "2026-12-25T17:01:45+00:00",
+  "start": "2026-12-25T19:01:45+00:00",
   "mood": "content",
   "steps": [
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
+      "minutes": 30,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "These blocks still fit tighter than I thought"
+        "Need to test the divider hold"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Fire is a bit shy today"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Seedlings look eager under the snow"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Ink is running low, but list grows"
+        "Fire's glow is decent, but could be warmer"
       ]
     },
     {
@@ -49,13 +29,18 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Snow piles feel heavier each step"
+        "Check the roof snow load"
+      ]
+    },
+    {
+      "place": "window",
+      "action": "gaze",
+      "minutes": 15,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Watch the crow's next move"
       ]
     }
-  ],
-  "applied_until": "2026-12-25T18:30:52+00:00",
-  "live_thought": {
-    "text": "Snow drifts over the courtyard, cold bites my boots.",
-    "time": "2026-12-25T18:30:52+00:00"
-  }
+  ]
 }
