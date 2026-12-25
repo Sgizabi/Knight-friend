@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T04:00:55+00:00",
+    "applied_until": "2026-12-25T04:30:32+00:00",
     "live_thought": {
-      "text": "Wind rattles, stone sighs, I’ll linger a bit longer.",
-      "time": "2026-12-25T04:00:55+00:00"
+      "text": "The fire crackles, wind hammers the stones, I stay warm.",
+      "time": "2026-12-25T04:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T04:00:55+00:00",
+    "since": "2026-12-25T04:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 48.4,
+    "warmth": 81.8,
+    "inspiration": 52.9,
+    "spirit": 79.5
+  },
+  "needs_prev": {
     "rest": 44.6,
     "warmth": 81.9,
     "inspiration": 52.2,
     "spirit": 80.3
   },
-  "needs_prev": {
-    "rest": 39.2,
-    "warmth": 84.8,
-    "inspiration": 50.8,
-    "spirit": 81.1
-  },
-  "needs_at": "2026-12-25T04:00:55+00:00",
+  "needs_at": "2026-12-25T04:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2835,7 +2835,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T04:00:55+00:00",
+    "updated": "2026-12-25T04:30:32+00:00",
     "seen_until": "2026-12-25T02:25:46+00:00"
   },
   "gift_count": 1,
@@ -3117,5 +3117,5 @@
       }
     }
   },
-  "exported": "2026-12-25T04:00:55+00:00"
+  "exported": "2026-12-25T04:30:33+00:00"
 }
