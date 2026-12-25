@@ -83,7 +83,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T16:28:19+00:00",
+    "applied_until": "2026-12-25T17:00:40+00:00",
     "live_thought": {
       "text": "Cold stone bites, fire fights the chill",
       "time": "2026-12-25T16:28:19+00:00"
@@ -91,18 +91,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-25T17:00:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-25T17:00:42+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The snow outside is thick, the crows are perched and I can feel the cold in the stones. I think I’ll go around the courtyard and count the slabs again, maybe sp"
   },
   "needs": {
-    "rest": 86.4,
-    "warmth": 49.6,
+    "rest": 86.8,
+    "warmth": 51.0,
     "inspiration": 81.1,
-    "spirit": 69.1
+    "spirit": 68.6
   },
   "needs_prev": {
     "rest": 86.4,
@@ -110,7 +110,7 @@
     "inspiration": 81.1,
     "spirit": 69.1
   },
-  "needs_at": "2026-12-25T17:00:39+00:00",
+  "needs_at": "2026-12-25T17:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3112,5 +3112,5 @@
       }
     }
   },
-  "exported": "2026-12-25T17:00:39+00:00"
+  "exported": "2026-12-25T17:00:42+00:00"
 }
