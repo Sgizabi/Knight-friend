@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-17T15:01:43+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I ran my thumb over the courtyard stones again. Nothing shifted, but a thin line of moss has grown on the lowest slab. The rain sounds louder now, like someone hammering the roof. I wondered if the moss will make the stone slippery for my boots. The fire crackled a bit, reminding me it’s still doing its job.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T17:01:41+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -504,6 +495,15 @@
     "mood": "content",
     "emote": "sigh",
     "text": "I spent the morning packing the latest stone puzzle into a small box. The pieces fit tighter than I expected, so I added a thin wooden divider. Snow drifts against the window, and a crow perched on the eaves watching me work. I noticed a faint crack near the hearth that I’ll seal later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-25T15:01:40+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I walked the courtyard again, thumb on each slab, and found a new crack near the north corner. I slipped a shard into my pouch. Snow piles look heavy.",
     "creations": []
   }
 ]

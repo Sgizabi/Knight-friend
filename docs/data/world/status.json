@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-25T15:00:37+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-25T15:01:40+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "count and record the size of each stone in the courtyard walls",
-  "thought": "Snow is piling up outside, the crows are restless, but the keep feels solid after all the repairs. I think I’ll just count the stones in the courtyard walls whi"
+  "note": "",
+  "thought": ""
 }

@@ -30,84 +30,73 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 294,
-    "last_wake": "2026-12-25T13:01:40+00:00",
+    "wakeups": 295,
+    "last_wake": "2026-12-25T15:01:40+00:00",
     "nights_slept_through": 143
   },
   "plan": {
-    "start": "2026-12-25T13:01:40+00:00",
+    "start": "2026-12-25T15:01:40+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "courtyard",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
+        "note": "inspect roof edge",
+        "thoughts": [
+          "Will the snow overload the repaired tiles?",
+          "Stone still feels stiff."
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "music",
+        "note": "warm hands",
+        "thoughts": [
+          "Fire still complains about twigs",
+          "A crow watches me like a supervisor."
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
         "emote": "dots",
-        "note": "",
+        "note": "sort puzzle pieces",
         "thoughts": [
-          "These blocks really do like snug spaces"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Twigs burn faster than I thought"
+          "Need to label the blocks better",
+          "These stones never stay still."
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "music",
-        "note": "",
+        "emote": "spark",
+        "note": "update inventory",
         "thoughts": [
-          "Need to note that new crack"
-        ]
-      },
-      {
-        "place": "tower",
-        "action": "pace",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "",
-        "thoughts": [
-          "Counting steps feels like a ritual"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "Seedlings look perkier in the cold"
+          "Add new glass shards count",
+          "Maybe draft a new puzzle design."
         ]
       }
-    ],
-    "applied_until": "2026-12-25T15:00:36+00:00",
-    "live_thought": {
-      "text": "Cold stone, glasshouse glints, I watch snow",
-      "time": "2026-12-25T14:30:32+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-25T15:00:37+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-25T15:01:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count and record the size of each stone in the courtyard walls",
-    "thought": "Snow is piling up outside, the crows are restless, but the keep feels solid after all the repairs. I think I’ll just count the stones in the courtyard walls whi"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 92.0,
+    "rest": 89.0,
     "warmth": 50.0,
-    "inspiration": 73.0,
+    "inspiration": 81.1,
     "spirit": 70.5
   },
   "needs_prev": {
@@ -116,7 +105,7 @@
     "inspiration": 71.8,
     "spirit": 71.0
   },
-  "needs_at": "2026-12-25T15:00:37+00:00",
+  "needs_at": "2026-12-25T15:01:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2841,15 +2830,15 @@
   "interests": [
     "repair",
     "craft",
-    "puzzle design",
     "glass shards",
-    "roof checks"
+    "snow",
+    "stone counting"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T14:30:32+00:00",
-    "seen_until": "2026-12-25T12:55:35+00:00"
+    "updated": "2026-12-25T15:01:40+00:00",
+    "seen_until": "2026-12-25T14:55:36+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3117,5 +3106,5 @@
       }
     }
   },
-  "exported": "2026-12-25T15:00:37+00:00"
+  "exported": "2026-12-25T15:01:41+00:00"
 }

@@ -1,61 +1,50 @@
 {
-  "start": "2026-12-25T13:01:40+00:00",
+  "start": "2026-12-25T15:01:40+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
+      "note": "inspect roof edge",
+      "thoughts": [
+        "Will the snow overload the repaired tiles?",
+        "Stone still feels stiff."
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "music",
+      "note": "warm hands",
+      "thoughts": [
+        "Fire still complains about twigs",
+        "A crow watches me like a supervisor."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
       "emote": "dots",
-      "note": "",
+      "note": "sort puzzle pieces",
       "thoughts": [
-        "These blocks really do like snug spaces"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Twigs burn faster than I thought"
+        "Need to label the blocks better",
+        "These stones never stay still."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "music",
-      "note": "",
+      "emote": "spark",
+      "note": "update inventory",
       "thoughts": [
-        "Need to note that new crack"
-      ]
-    },
-    {
-      "place": "tower",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Counting steps feels like a ritual"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Seedlings look perkier in the cold"
+        "Add new glass shards count",
+        "Maybe draft a new puzzle design."
       ]
     }
-  ],
-  "applied_until": "2026-12-25T14:30:32+00:00",
-  "live_thought": {
-    "text": "Cold stone, glasshouse glints, I watch snow",
-    "time": "2026-12-25T14:30:32+00:00"
-  }
+  ]
 }
