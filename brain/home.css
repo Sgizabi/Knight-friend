@@ -132,34 +132,24 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .stTabs .destination { margin: 0; padding: 0; font-size: 2.2rem; color: var(--brass); }
 .stTabs [role=tabpanel] [data-testid=stMarkdownContainer] p { overflow-wrap: anywhere; }
 .stTabs [data-testid=stForm] { border-color: var(--rule); background: #1a2520; }
-/* The notes under the keep: what is going on now, and what you missed or who he is (brain/welcome.py). */
-.today { display: grid; grid-template-columns: 56.2% 1fr; margin: 1.1rem 0 .4rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
-.today > * { min-width: 0; overflow-wrap: anywhere; font: 1.1rem/1.45 var(--book); }
-.today .happening { padding-right: 3.2vw; }
-.today .happening:only-child { grid-column: 1/-1; padding-right: 0; }
-.today .happening + * { border-left: 1px solid var(--rule); padding-left: 3.2vw; }
-.today details { grid-column: 2; border-left: 1px solid var(--rule); padding: .5rem 0 0 3.2vw; }
+/* What's New: what is going on now, and what you missed (brain/whatsnew.py). */
+.stTabs [role=tabpanel]:has(.today) { max-width: 72rem; }
+.today { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+.today > * { min-width: 0; overflow-wrap: anywhere; font: 1.14rem/1.45 var(--book); }
+.today .happening { padding-right: 3vw; }
+.today .since { border-left: 1px solid var(--rule); padding-left: 3vw; }
 .today .section-mark { margin-bottom: .35rem; }
-.today .section-mark:focus { outline: none; }
 .today p { margin: 0 0 .5rem; }
 .today ul { list-style: none; margin: 0; padding: 0; }
 .today li { display: flex; align-items: center; justify-content: space-between; gap: .2rem 1.2rem; margin: 0; padding: .42rem 0; min-height: 44px; box-sizing: border-box; }
 .today li + li { border-top: 1px solid #263430; }
 .today li em { display: block; color: var(--ash); font-size: .98rem; }
-.today .welcome li { min-height: 0; }
 .today button {
   flex: none; min-height: 44px; margin: -.42rem 0; padding: 0 .1rem; border: 0; background: none; cursor: pointer;
   color: var(--brass); font: italic 1.05rem var(--book); text-align: right;
 }
 .today button:hover { text-decoration: underline; }
-.today :is(button, summary):focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
-.today .ways { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .35rem; }
-.today .ways button { margin: 0; }
-.today .close-welcome { color: var(--ash); }
-.today summary { cursor: pointer; color: var(--ash); font-style: italic; padding: .55rem 0; }
-.met .today .welcome { display: none; }
-.met .today:not(:has(.since)) { grid-template-columns: 1fr; }
-.met .today:not(:has(.since)) .happening { padding-right: 0; }
+.today button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .stTabs .invite { font: 1.12rem/1.5 var(--book); color: var(--ash); margin: .1rem 0 .4rem; }
 .leaves { display: grid; grid-template-columns: 56.2% 1fr; margin-top: 1rem; }
 .leaves article { overflow-wrap: anywhere; min-width: 0; font: 1.43rem/1.48 var(--book); }
@@ -255,6 +245,9 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .hill { display: none; }
   .stTabs [role=tablist] { padding-top: 0; }
 }
+@media (max-height: 48rem) and (min-width: 57.01rem) {
+  .stTabs [role=tab] { height: 2.4rem; }   /* every tab in sight on a small laptop */
+}
 @media (max-width: 69rem) {
   .leaves article { font-size: 1.22rem; }
   .field .plate { width: 38%; margin-top: 2rem; }
@@ -282,11 +275,10 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .sky { margin-top: .55rem; gap: .55rem; font-size: .8rem; }
   .weather-cut { width: 1.85rem; }
   .sky time { display: inline; font-size: 1rem; margin-right: .6rem; }
-  .today { display: block; margin-top: .6rem; padding-bottom: .9rem; }
+  .today { display: block; margin-top: .6rem; }
   .today > * { font-size: 1.05rem; }
   .today .happening { padding: 0; }
-  .today .happening + *, .today details { border-left: none; border-top: 1px solid var(--rule); padding: .9rem 0 0; margin-top: .6rem; }
-  .today details { padding-top: .2rem; }
+  .today .since { border-left: none; border-top: 1px solid var(--rule); padding: .9rem 0 0; margin-top: .6rem; }
   .leaves { display: block; margin-top: .25rem; }
   .leaves article, .leaves .field { font-size: 1.08rem; }
   .leaves article + .field { border-left: none; padding: 1rem 0 0; margin-top: .85rem; border-top: 1px solid var(--rule); }

@@ -366,18 +366,18 @@ for _optional in ([], ["Gallery"], ["Games"], ["Games", "Gallery"]):
         assert _rules[_i - 1] == home.signs([_tab]).splitlines()[1].replace("nth-child(1)", f"nth-child({_i})")
 # The notes under the keep: only what his records say, after the visitor's own last visit.
 import chronicle  # noqa: E402
-import welcome  # noqa: E402
+import whatsnew  # noqa: E402
 
 _t = _dt.datetime(2026, 12, 25, 12, tzinfo=_dt.timezone.utc)
 _s = int(_t.timestamp())
 _ago = lambda **k: (_t - _dt.timedelta(**k)).isoformat()
-assert welcome.last_visit(f"0-{_s - 60}", _t) is None                      # still the first visit
-assert welcome.last_visit(f"0-{_s - 7200}", _t).timestamp() == _s - 7200   # back after a while
-assert welcome.last_visit(f"{_s - 90000}-{_s - 60}", _t).timestamp() == _s - 90000   # a reload keeps the news
-assert welcome.last_visit(f"{_s - 90000}-{_s + 9000}", _t).timestamp() == _s - 90000   # a fast clock
+assert whatsnew.last_visit(f"0-{_s - 60}", _t) is None                      # still the first visit
+assert whatsnew.last_visit(f"0-{_s - 7200}", _t).timestamp() == _s - 7200   # back after a while
+assert whatsnew.last_visit(f"{_s - 90000}-{_s - 60}", _t).timestamp() == _s - 90000   # a reload keeps the news
+assert whatsnew.last_visit(f"{_s - 90000}-{_s + 9000}", _t).timestamp() == _s - 90000   # a fast clock
 for _bad in ("", None, "x", "1-2", f"0-{_s + 9000}", "<b>-1", "-", "1--2", "9" * 40 + "-1", "²-³", f"{_s}"):
-    assert welcome.last_visit(_bad, _t) is None, _bad
-_say = home.titles(["Keep", "Diary", "Bestiary", "Archive", "Workshop", "Writings", "Visit", "Letters", "About"], {"name": "<Ro> of"})
+    assert whatsnew.last_visit(_bad, _t) is None, _bad
+_say = home.titles(["Keep", "New", "Diary", "Bestiary", "Archive", "Workshop", "Writings", "Visit", "Letters", "About"], {"name": "<Ro> of"})
 _tabs = list(_say)
 assert _say["Visit"] == "Visit <Ro>" and _say["Diary"] == "Diary" and home.titles(["Visit"], {})["Visit"] == "Visit the knight"
 assert "&lt;Ro&gt;" in home.destination("Visit", _say["Visit"]) and "invite" not in home.destination("Diary", "Diary")
@@ -391,22 +391,28 @@ _pages = [{"time": _ago(days=3), "text": "old"}, {"time": _ago(hours=2), "text":
 _post = [{"kind": "visitor", "from": "PRIVATE", "time": _ago(hours=1), "reply": "hi"},
          {"kind": "visitor", "from": "PRIVATE", "time": _ago(hours=1), "reply": "no", "held": True},
          {"kind": "visitor", "from": "PRIVATE", "time": _ago(days=5), "reply": "old"}]
-_news = welcome.news(_t - _dt.timedelta(days=1), _t, _pages, _made, _book, _post, [{"time": _ago(hours=1)}], [], most=9)
+_news, _newest = whatsnew.news(_t - _dt.timedelta(days=1), _t, _pages, _made, _book, _post, [{"time": _ago(hours=1)}], [])
 assert [x for x, _ in _news] == ["He wrote 1 diary entry.", "New in his Bestiary: &lt;Mist&gt;.", "New in his writings: A page.",
-                                 "Made for the keep: Bowl.", "He answered 1 letter.", "He answered 1 question card.",
+                                 "He answered 1 letter.", "He answered 1 question card.", "Made for the keep: Bowl.",
                                  "Seen again: Heron."], _news
-assert welcome.named(["Stone\u2011Fit <P>", "StoneFit <p>", "Bowl", "Cup"]) == "Stone\u2011Fit &lt;P&gt;, Bowl and 1 more"
-assert "more than 2" in welcome.news(_t - _dt.timedelta(days=9), _t, _pages, [], [], [], [], [])[0][0]
-assert welcome.news(_t, _t, _pages, _made, _book, _post, [], []) == []
-_panel = welcome.since_panel(_t - _dt.timedelta(days=1), _news, _tabs, _say, lambda x: "1 day ago")
-assert "PRIVATE" not in _panel and f'value="{_tabs.index("Letters")}"' in _panel and "Write to &lt;Ro&gt;" in _panel
-assert "Nothing new" in welcome.since_panel(_t, [], _tabs, _say, str)
-_new = welcome.newcomer({"name": "<Ro> of", "born": _ago(days=20), "wakeups": 3}, {"interests": {"<i>glass</i>": 2}}, _made,
-                        _t, _tabs, _say, lambda x: "then")
-assert "&lt;Ro&gt; is an AI knight" in _new and "20 days and woken 3 times" in _new and "&lt;i&gt;glass" in _new
-assert "The last thing he made: A page, then." in _new and "<i>glass" not in _new
-assert "He has lived" not in welcome.newcomer({}, {}, [], _t, _tabs, _say, str)
-assert any('class="happening"' in t and "New here?" in t and "Since you were here" not in t for t in shown(at))
+# the dot: for the newest thing that isn't an everyday one, until this browser has been shown it
+assert _newest == _s - 3600
+_daily = whatsnew.news(_t - _dt.timedelta(days=1), _t, _pages, [e for e in _made if e.label == "Craft"], _book[1:], [], [], [])
+assert len(_daily[0]) == 3 and _daily[1] == 0, _daily
+assert whatsnew.news(_t - _dt.timedelta(days=1), _t, [], [], [], [], [], [{"time": _ago(hours=2)}])[1] == _s - 7200
+assert whatsnew.unread(_s, None) and whatsnew.unread(_s, str(_s - 1)) and whatsnew.unread(_s, "x") and whatsnew.unread(_s, "9" * 40)
+assert not whatsnew.unread(_s, str(_s)) and not whatsnew.unread(0, None)
+assert whatsnew.named(["Stone\u2011Fit <P>", "StoneFit <p>", "Bowl", "Cup"], 2) == "Stone\u2011Fit &lt;P&gt;, Bowl and 1 more"
+assert "more than 2" in whatsnew.news(_t - _dt.timedelta(days=9), _t, _pages, [], [], [], [], [])[0][0][0]
+assert whatsnew.news(_t, _t, _pages, _made, _book, _post, [], []) == ([], 0)
+_page = whatsnew.page(_t - _dt.timedelta(days=1), _news, _newest, _tabs, _say, lambda x: "1 day ago")
+assert "PRIVATE" not in _page and f'value="{_tabs.index("Letters")}"' in _page and "Write to &lt;Ro&gt;" in _page
+assert "Nothing new" in whatsnew.page(_t, [], 0, _tabs, _say, str) and "Next time you come by" in whatsnew.page(None, [], 0, _tabs, _say, str)
+assert _labels[1] == "What's New" and _labels[-1] == "About Rooken"
+assert any("Next time you come by" in h.proto.body for h in at.tabs[1].get("html"))
+assert not any("happening" in h.proto.body for h in at.tabs[0].get("html"))
+# (brain/observatory.html opens these two by their place)
+assert (_labels.index("Diary"), _labels.index("Bestiary")) == (2, 4)
 # 9. Only the public Bestiary can reveal an illustration. The record can
 # contain writing before the encounter ends and its count is filled in.
 from xml.etree import ElementTree as _xml  # noqa: E402

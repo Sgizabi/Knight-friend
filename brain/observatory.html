@@ -117,16 +117,15 @@
   host.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b && b === menu()) return openMenu(b.getAttribute('aria-expanded') !== 'true');
-    if (b?.matches('.stTabs [role=tab]')) return destination();
+    if (b?.matches('.stTabs [role=tab]')) { setTimeout(happening, 80); return destination(); }
     if (!e.target.closest('[role=tablist]')) openMenu(false);
     if (b?.closest('.st-key-archive_end_back,.st-key-archive_end_forward')) return leafTop(b.closest('[role=tabpanel]'));
     if (b?.matches('.go')) return tabs()[Number(b.value)]?.click();
     if (b?.matches('.look')) return look(b.value);
-    if (b?.matches('.close-welcome')) return met(true);
     const name = b?.matches('.brand') ? 'Keep' : b?.matches('.read-diary') ? 'Diary' : b?.matches('.read-field') ? 'Bestiary' : '';
     if (name) {
       // The Jester can temporarily change labels. These slots precede both optional tabs.
-      tabs()[{Keep:0, Diary:1, Bestiary:3}[name]]?.click();
+      tabs()[{Keep:0, Diary:2, Bestiary:4}[name]]?.click();
       if (name === 'Bestiary') destination(Number(b.value));
     }
   }, options);
@@ -148,7 +147,7 @@
     }
   }, {...options, capture:true});
 
-  // ---- the notes under the keep (brain/welcome.py)
+  // ---- the What's New tab (brain/whatsnew.py)
   // When you were last here: "before-latest", in seconds, kept only in this browser's cookie. Coming back after
   // GAP starts a new visit; until then it is the same one. The page reads it when it is next opened.
   const GAP = 45 * 60;
@@ -159,19 +158,15 @@
     const now = Math.floor(Date.now() / 1000), [, before, latest] = /^(\d{1,11})-(\d{1,11})$/.exec(cookie('keep_seen') || '') || [];
     keep('keep_seen', `${!latest ? 0 : now - latest > GAP ? latest : before}-${now}`);
   }
-  // (once closed, "New here?" stays closed: the class hides it now, the cookie keeps the page from writing it again)
-  function met(now) {
-    if (now) keep('keep_met', '1');
-    if (!now && cookie('keep_met') !== '1') return;
-    host.documentElement.classList.add('met');
-    if (now) { const next = find('.today .section-mark'); if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } }
-  }
-  seen(); met();
+  seen();
   // "Happening now": the keep says what is going on (keepNow in docs/keep.html); shown as plain text, row by row,
   // so a row that hasn't changed is left alone (and keeps the focus).
   function happening() {
     const list = find('.happening ul');
     if (!list || host.hidden || !list.offsetParent) return;
+    // (opened: the dot goes out, and stays out until something newer than the newest thing here)
+    const newest = Number(find('.today').dataset.newest), root = host.documentElement;
+    if (newest && !root.classList.contains('news-read')) { root.classList.add('news-read'); keep('keep_read', newest); }
     let rows = null;
     try { rows = window.keepNow?.(); } catch (e) { console.warn('happening', e); }
     if (!rows) return;

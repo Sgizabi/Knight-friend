@@ -27,6 +27,7 @@ CREST = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 76" width="64
 # label order so the absence of a gallery or a games table shifts no sign.
 SIGNS = {
     "Keep": "M2 8l10-4 10 4 M5 7v13h14V7 M9 20v-7h3v7 M15 10h1v3h-1z M2 20h20",
+    "New": "M5 17l2-3V9l3-4h4l3 4v5l2 3z M10 20h4 M12 5V2",
     "Archive": "M4 3h16v5H4zM6 8v13h12V8M10 12h4M8 3v5M16 3v5",
     "Diary": "M3 4l6-1 3 2 4-2 5 1v15l-5-1-4 2-4-2-5 1z M12 5v15 M6 8l3 1 M6 12l3 1",
     "Visit": "M3 21V4h4v3h3V3h4v4h3V4h4v17H3 M8 21v-7l4-3 4 3v7 M12 12v9",
@@ -52,8 +53,8 @@ def signs(labels):
     return "\n".join(rules)
 
 
-# What three of the tabs say. The code, the signs and the groups below keep the short names.
-TITLES = {"Visit": "Visit {}", "Games": "Play with {}", "Letters": "Write to {}"}
+# What some of the tabs say. The code, the signs and the groups below keep the short names.
+TITLES = {"New": "What's New", "Visit": "Visit {}", "Games": "Play with {}", "Letters": "Write to {}", "About": "About {}"}
 INVITES = {
     "Visit": "Knock, leave a gift, light a candle, or ask to sit by his fire.",
     "Games": "Call him over to the game stone. He may say yes, or not today.",
@@ -83,7 +84,7 @@ def navigation(labels):
         tab = f".stTabs [role=tab]:nth-child({i})"
         if label in GROUPS:
             rules.append(f'{tab}{{margin-top:2.75rem}}{tab}::after{{content:"{GROUPS[label]}"}}')
-        if label in ("Keep", "Visit", "Games"):
+        if label in ("Keep", "New", "Visit", "Games"):
             rules.append(f'body:has({tab}[aria-selected=true]) .st-key-keep{{display:block}}')
     return "\n".join(rules)
 

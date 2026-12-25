@@ -4617,8 +4617,8 @@ function teaseInit() {
 const noTricks = () => store.get('keep.noTricks') === '1';
 const jesterHere = () => CREATURE === 'jester' || (state?.creatures?.current || []).some(c => c.kind === 'jester');   // (the option shows only where he can be)
 $('help').addEventListener('change', e => { if (e.target.id === 'notricks') { store.set('keep.noTricks', e.target.checked ? '1' : '0'); if (e.target.checked) takeBack(); } });
-const takeTab = t => t.startsWith('Visit ') ? 'Visit' : t.startsWith('Play with ') ? 'Games' : t.startsWith('Write to ') ? 'Letters' : t;   // (home.TITLES)
-const TAKE = { tabs: { Diary: "Jester's Diary", Visit: 'Visit ME', Games: 'Rigged Games', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
+const takeTab = t => t.startsWith('Visit ') ? 'Visit' : t.startsWith('Play with ') ? 'Games' : t.startsWith('Write to ') ? 'Letters' : t.startsWith('About ') ? 'About' : t;   // (home.TITLES)
+const TAKE = { tabs: { "What's New": 'News of Me', Diary: "Jester's Diary", Visit: 'Visit ME', Games: 'Rigged Games', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
     Mind: 'Mischief Mind', Bestiary: 'Bestiary (+1: me)', Letters: 'Fan Letters', About: 'About Me!' },
   own: { name: n => n + ' & the Jester', places: () => '🎪', logbtn: () => '🤹', helpbtn: () => '?!' }, title: "The Jester's Keep ✶",
   css: "font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#c8463c;display:inline-block;transform:rotate(VAR);transition:transform .2s" };

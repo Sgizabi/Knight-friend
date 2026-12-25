@@ -133,7 +133,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home", "welcome")
+BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home", "whatsnew")
 
 
 def fresh_brain():
@@ -164,7 +164,7 @@ import chronicle  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
-import welcome  # noqa: E402
+import whatsnew  # noqa: E402
 
 
 @st.cache_resource(show_spinner=False)
@@ -295,7 +295,7 @@ payload = json.dumps({"state": keep_state, "svgs": svgs, "asset_base": asset_bas
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
 FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params
 GALLERY_SHOWN = bool(gallery)
-tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Archive", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
+tab_labels = (["Keep", "New", "Diary", "Mind", "Bestiary", "Archive", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
               + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
 records = home.field_guide.records(bestiary)
 home.field_guide.BASE = asset_base or ""   # the drawings load from the website, only as they scroll into view
@@ -343,7 +343,7 @@ def saved_archive(path, version):
 
 
 def archive_entries():
-    """(every dated public entry, the saved index), for the Archive and the notes under the keep."""
+    """(every dated public entry, the saved index), for the Archive and What's New."""
     path = ROOT / "docs/data/archive.json"
     try:
         saved = saved_archive(path, path.stat().st_mtime_ns)
@@ -353,33 +353,24 @@ def archive_entries():
                               writings, gallery, saved), saved
 
 
-def notes_under_the_keep():
-    """What is going on now, and what they missed or who he is (brain/welcome.py). The cookies are read once
-    a session, so what this page says about their last visit doesn't move while they look around."""
+def whats_new():
+    """What is going on now, and what they missed (brain/whatsnew.py). The cookies are read once a session, so
+    what this page says about their last visit doesn't move while they look around."""
     state, cookies = st.session_state, st.context.cookies or {}
-    if "notes_for" not in state:
-        # (someone who has knocked or chosen a look before these notes existed isn't new here)
-        state.notes_for = (welcome.last_visit(cookies.get(welcome.SEEN), page_time),
-                           any(cookies.get(c) for c in (welcome.MET, "keep_visitor", "keep_look")))
-    since, known = state.notes_for
-    if not identity.get("name"):
-        return welcome.notes()
-    entries, _ = archive_entries()
-    second = ""
+    if "last_here" not in state:
+        state.last_here = whatsnew.last_visit(cookies.get(whatsnew.SEEN), page_time)
+    since, lines, newest = state.last_here, [], 0
     if since:
-        lines = welcome.news(since, page_time, diary, entries, records, letters,
-                             read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
-        second = welcome.since_panel(since, lines, tab_labels, titles, when)
-    if not known:
-        second += welcome.newcomer(identity, memory, entries, page_time, tab_labels, titles, when,
-                                   folded=bool(since))
-    return welcome.notes(second)
+        lines, newest = whatsnew.news(since, page_time, diary, archive_entries()[0], records, letters,
+                                      read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
+    if whatsnew.unread(newest, cookies.get(whatsnew.READ)):
+        st.html(whatsnew.dot(tab_labels.index("New") + 1))
+    st.html(whatsnew.page(since, lines, newest, tab_labels, titles, when))
 
 
 titles = home.titles(tab_labels, identity)   # (what the tabs say; the code keeps the short names)
 tabs = dict(zip(tab_labels, st.tabs([titles[label] for label in tab_labels])))
 with tabs["Keep"]:
-    st.html(notes_under_the_keep())
     leaves = home.highlights(diary, records)
     if leaves:
         st.html(leaves)
@@ -391,6 +382,9 @@ for label, panel in tabs.items():
     if label != "Keep":
         with panel:
             st.html(home.destination(label, titles[label], FIRE_SHOWN))
+
+with tabs["New"]:
+    whats_new()
 
 # ------------------------------------------------------------------ diary
 with tabs["Diary"]:
@@ -1440,6 +1434,7 @@ as scrolls on his desk, and the objects he designs appear in the keep.
 ### What you can do
 
 - **Watch him.** The camera follows him by default; press **F** (or use WASD) to fly around freely.
+- **See what you missed** on the *{titles["New"]}* tab. A small dot there means something has happened since you last came.
 - **Say hello.** Click him and he waves. Click things in the keep to learn what they are.
 - **Come to the gate** (the *{titles["Visit"]}* tab, no passcode): knock, leave a small gift by the door, light a
   candle in the window in the evening, or leave a question card. He notices on his next wake-up,
@@ -1456,8 +1451,7 @@ are public, so sign with a first name or nickname.
 
 ### What this page remembers about you
 
-When you were last here, whether you've closed the *New here?* note, and how you chose to look by the
-fire. These stay in small cookies in your own browser. The page doesn't save them anywhere else, and
+When you were last here, how far you've read in *{titles["New"]}*, and how you chose to look by the fire. These stay in small cookies in your own browser. The page doesn't save them anywhere else, and
 when you were last here never reaches {escape(name)}. If you knock, leave something or sit by the fire,
 a random code is kept there too, so he can know you've come before.
 
