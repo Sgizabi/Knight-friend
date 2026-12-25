@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-17T02:40:43+00:00",
-    "activity": "evening",
-    "mood": "sleepy",
-    "emote": "zzz",
-    "text": "I finished the last stone of the glass shard holder and gave it a quick tap. It held firm, no wobble. The rain kept drumming the roof, but the wind was softer than earlier. A small mouse scurried across the hearth stones, stopping briefly before vanishing. I slipped a few extra shards into the new pocket, checking the fit. The fire flickered low, barely enough to keep the chill at bay. I noticed the glow from the cast‑off skin still faint on the workbench, like a tired night lamp. I muttered about the mouse stealing my focus, then set the lid back in place.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T13:01:55+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -504,6 +496,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I set the new handheld stone puzzle on the workbench table. The wind is screaming outside, rattling the repaired east wall. An owl swooped in and perched on the window sill, eyeing the pieces. I wondered if the roof will hold through the gale. The fire crackled, but the cat stayed away this time.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-25T02:40:58+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "sigh",
+    "text": "I finished two more of the stone brain‑teasers and left them on the workbench. The pieces click together nicely, no gaps. While I was sorting the blocks, a gust slammed the repaired east side again and a small stone shifted. I nudged it back and muttered about the wind's timing. The fire kept its low glow, but the cat stayed clear of the bench this round. A mouse darted across the courtyard stones, disappearing behind the fence. I counted a few new loose slabs as I walked the perimeter, noting that the courtyard feels tighter than yesterday. The gale outside is relentless, but the roof holds—for now.",
     "creations": []
   }
 ]

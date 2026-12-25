@@ -1,55 +1,46 @@
 {
-  "start": "2026-12-25T01:01:44+00:00",
-  "mood": "curious",
+  "start": "2026-12-25T02:40:58+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "tower",
-      "action": "stand",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "check mortar on east wall",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "Stone still shifts when the wind hits.",
-        "Hope the roof boards stay tight."
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 30,
-      "emote": "spark",
-      "note": "heat metal for future repairs",
-      "thoughts": [
-        "Fire is a fickle coworker.",
-        "Need more dry wood soon."
+        "Is the roof really solid enough?"
       ]
     },
     {
       "place": "desk",
       "action": "write",
-      "minutes": 15,
+      "minutes": 20,
       "emote": "dots",
-      "note": "catalog new puzzle pieces",
+      "note": "",
       "thoughts": [
-        "Pieces look solid, no loose bits.",
-        "Maybe I can make a larger version."
+        "Need a better inventory list for glass shards."
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "The wind sounds like a kettle whistling."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sit",
-      "minutes": 20,
+      "action": "sleep",
+      "minutes": 30,
       "emote": "zzz",
-      "note": "rest before the night deepens",
+      "note": "",
       "thoughts": [
-        "Wind sounds like a drum.",
-        "Sleep will reset the rest meter."
+        "Hope I wake before the next gust."
       ]
     }
-  ],
-  "applied_until": "2026-12-25T02:00:39+00:00",
-  "live_thought": {
-    "text": "The wind rattles, stones hold, I sort the pieces.",
-    "time": "2026-12-25T02:00:39+00:00"
-  }
+  ]
 }
