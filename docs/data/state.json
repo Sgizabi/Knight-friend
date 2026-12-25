@@ -90,12 +90,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-25T02:00:39+00:00",
+    "awake": true,
+    "since": "2026-12-25T02:30:45+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -105,12 +105,12 @@
     "spirit": 73.2
   },
   "needs_prev": {
-    "rest": 60.2,
-    "warmth": 84.0,
+    "rest": 58.3,
+    "warmth": 84.7,
     "inspiration": 50.8,
-    "spirit": 73.8
+    "spirit": 73.2
   },
-  "needs_at": "2026-12-25T02:00:39+00:00",
+  "needs_at": "2026-12-25T02:30:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2845,12 +2845,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-12-23T19:03:33+00:00",
-        "end": "2026-12-24T00:12:11+00:00",
-        "kind": "wind",
-        "intensity": 0.59
-      },
-      {
         "start": "2026-12-24T00:12:11+00:00",
         "end": "2026-12-24T07:22:25+00:00",
         "kind": "cloudy",
@@ -3076,5 +3070,5 @@
       }
     }
   },
-  "exported": "2026-12-25T02:00:39+00:00"
+  "exported": "2026-12-25T02:30:45+00:00"
 }
