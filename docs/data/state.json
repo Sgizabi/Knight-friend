@@ -78,11 +78,16 @@
           "Hope I wake before the next gust."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-25T03:30:49+00:00",
+    "live_thought": {
+      "text": "The wind hammers stone, I watch from the tower.",
+      "time": "2026-12-25T03:30:49+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T02:40:58+00:00",
+    "since": "2026-12-25T03:30:49+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 39.2,
+    "warmth": 84.8,
+    "inspiration": 50.8,
+    "spirit": 81.1
+  },
+  "needs_prev": {
     "rest": 39.5,
     "warmth": 86.1,
     "inspiration": 50.8,
     "spirit": 82.5
   },
-  "needs_prev": {
-    "rest": 58.3,
-    "warmth": 84.7,
-    "inspiration": 50.8,
-    "spirit": 73.2
-  },
-  "needs_at": "2026-12-25T02:40:58+00:00",
+  "needs_at": "2026-12-25T03:30:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2830,7 +2835,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T02:40:58+00:00",
+    "updated": "2026-12-25T03:30:49+00:00",
     "seen_until": "2026-12-25T02:25:46+00:00"
   },
   "gift_count": 1,
@@ -2972,14 +2977,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-25T02:00:00+00:00",
-      "end": "2026-12-25T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "deer"
-      ]
-    },
-    {
       "start": "2026-12-25T03:00:00+00:00",
       "end": "2026-12-25T04:00:00+00:00",
       "kinds": []
@@ -3017,10 +3014,41 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-25T10:00:00+00:00",
+      "end": "2026-12-25T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "brood-202612250514",
+        "kind": "brood",
+        "start": "2026-12-25T05:14:00+00:00",
+        "end": "2026-12-25T06:33:00+00:00",
+        "variant": {
+          "size": 0.89,
+          "hue": -0.016,
+          "mark": "",
+          "age": ""
+        },
+        "render": "brood",
+        "nature": "nuisance",
+        "times": 1,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": false,
+        "sign": "little scrabbling sounds in the dark"
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -3075,5 +3103,5 @@
       }
     }
   },
-  "exported": "2026-12-25T02:40:58+00:00"
+  "exported": "2026-12-25T03:30:49+00:00"
 }
