@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-17T02:01:41+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I kept the puzzle in the same spot and let the rain tap the roof while I fit the last stone. The piece settled with a faint click, no rush from the wind. A moth fluttered near the fire and landed on the edge of the shelf. I nudged it away, muttering that even insects need a break from my work.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T02:40:43+00:00",
     "activity": "evening",
     "mood": "sleepy",
@@ -505,6 +496,14 @@
     "mood": "curious",
     "emote": "question",
     "text": "I took the latest Stone‑Fit Puzzle apart again, sorting the blocks into piles. The wind slammed the east wall, shaking a few loose stones I hadn't noticed. A stray cat slipped onto the low wall and stared at the pieces before hopping away. I set the parts aside for later rebuilding.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-25T01:01:44+00:00",
+    "activity": "craft",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I set the new handheld stone puzzle on the workbench table. The wind is screaming outside, rattling the repaired east wall. An owl swooped in and perched on the window sill, eyeing the pieces. I wondered if the roof will hold through the gale. The fire crackled, but the cat stayed away this time.",
     "creations": []
   }
 ]

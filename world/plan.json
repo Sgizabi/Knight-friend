@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-24T23:01:50+00:00",
+  "start": "2026-12-25T01:01:44+00:00",
   "mood": "curious",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "tower",
+      "action": "stand",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "sigh",
+      "note": "check mortar on east wall",
       "thoughts": [
-        "The fire is grumbling, like a coworker on a bad day."
+        "Stone still shifts when the wind hits.",
+        "Hope the roof boards stay tight."
       ]
     },
     {
-      "place": "woodshed",
+      "place": "forge",
       "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "minutes": 30,
+      "emote": "spark",
+      "note": "heat metal for future repairs",
       "thoughts": [
-        "Twigs are short; I need longer logs for a steadier heat."
+        "Fire is a fickle coworker.",
+        "Need more dry wood soon."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "place": "desk",
+      "action": "write",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "catalog new puzzle pieces",
       "thoughts": [
-        "The fast‑growing seed has sprouted a tiny leaf."
+        "Pieces look solid, no loose bits.",
+        "Maybe I can make a larger version."
       ]
     },
     {
       "place": "bedroll",
-      "action": "sleep",
+      "action": "sit",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "zzz",
+      "note": "rest before the night deepens",
       "thoughts": [
-        "The wind is loud, but the roof holds—for now."
+        "Wind sounds like a drum.",
+        "Sleep will reset the rest meter."
       ]
     }
-  ],
-  "applied_until": "2026-12-25T00:30:37+00:00",
-  "live_thought": {
-    "text": "The flames flicker, reminding me the stone will cool soon.",
-    "time": "2026-12-25T00:30:37+00:00"
-  }
+  ]
 }
