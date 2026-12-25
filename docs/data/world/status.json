@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-25T17:00:42+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-25T17:02:48+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The snow outside is thick, the crows are perched and I can feel the cold in the stones. I think I’ll go around the courtyard and count the slabs again, maybe sp"
+  "note": "",
+  "thought": ""
 }

@@ -25,83 +25,89 @@
     },
     "added": {
       "traits": [],
-      "values": [],
+      "values": [
+        {
+          "text": "Pays attention to animal behavior around the keep",
+          "since": "2026-12-25T17:02:48+00:00"
+        }
+      ],
       "fears": [],
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 295,
-    "last_wake": "2026-12-25T15:01:40+00:00",
+    "wakeups": 296,
+    "last_wake": "2026-12-25T17:02:48+00:00",
     "nights_slept_through": 143
   },
   "plan": {
-    "start": "2026-12-25T15:01:40+00:00",
+    "start": "2026-12-25T17:01:45+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "courtyard",
-        "action": "stand",
+        "place": "workbench",
+        "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "inspect roof edge",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Will the snow overload the repaired tiles?",
-          "Stone still feels stiff."
+          "These blocks still fit tighter than I thought"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "music",
-        "note": "warm hands",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Fire still complains about twigs",
-          "A crow watches me like a supervisor."
+          "Fire is a bit shy today"
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "glasshouse",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "dots",
-        "note": "sort puzzle pieces",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Need to label the blocks better",
-          "These stones never stay still."
+          "Seedlings look eager under the snow"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "spark",
-        "note": "update inventory",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Add new glass shards count",
-          "Maybe draft a new puzzle design."
+          "Ink is running low, but list grows"
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Snow piles feel heavier each step"
         ]
       }
-    ],
-    "applied_until": "2026-12-25T17:00:40+00:00",
-    "live_thought": {
-      "text": "Cold stone bites, fire fights the chill",
-      "time": "2026-12-25T16:28:19+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-25T17:00:42+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-25T17:02:48+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The snow outside is thick, the crows are perched and I can feel the cold in the stones. I think I’ll go around the courtyard and count the slabs again, maybe sp"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 86.8,
+    "rest": 83.8,
     "warmth": 51.0,
-    "inspiration": 81.1,
+    "inspiration": 86.8,
     "spirit": 68.6
   },
   "needs_prev": {
@@ -110,7 +116,7 @@
     "inspiration": 81.1,
     "spirit": 69.1
   },
-  "needs_at": "2026-12-25T17:00:42+00:00",
+  "needs_at": "2026-12-25T17:02:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2837,13 +2843,13 @@
     "craft",
     "glass shards",
     "snow",
-    "stone counting"
+    "stone puzzles"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T16:28:19+00:00",
-    "seen_until": "2026-12-25T14:55:36+00:00"
+    "updated": "2026-12-25T17:02:48+00:00",
+    "seen_until": "2026-12-25T16:55:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3112,5 +3118,5 @@
       }
     }
   },
-  "exported": "2026-12-25T17:00:42+00:00"
+  "exported": "2026-12-25T17:02:48+00:00"
 }
