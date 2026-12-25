@@ -78,11 +78,16 @@
           "The wind is loud, but the roof holds—for now."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-25T00:00:41+00:00",
+    "live_thought": {
+      "text": "The glass glints, wind rattles the panes, I watch the storm.",
+      "time": "2026-12-25T00:00:41+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-24T23:01:50+00:00",
+    "since": "2026-12-25T00:00:41+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -90,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 59.6,
+    "warmth": 84.8,
+    "inspiration": 61.2,
+    "spirit": 68.8
+  },
+  "needs_prev": {
     "rest": 60.4,
     "warmth": 85.7,
     "inspiration": 58.3,
     "spirit": 69.7
   },
-  "needs_prev": {
-    "rest": 67.1,
-    "warmth": 79.8,
-    "inspiration": 70.3,
-    "spirit": 78.4
-  },
-  "needs_at": "2026-12-24T23:01:50+00:00",
+  "needs_at": "2026-12-25T00:00:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2818,7 +2823,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-24T23:01:50+00:00",
+    "updated": "2026-12-25T00:00:41+00:00",
     "seen_until": "2026-12-24T22:55:43+00:00"
   },
   "gift_count": 1,
@@ -2966,18 +2971,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-24T23:00:00+00:00",
-      "end": "2026-12-25T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "deer",
-        "cat",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2026-12-25T00:00:00+00:00",
       "end": "2026-12-25T01:00:00+00:00",
       "kinds": [
@@ -3032,6 +3025,13 @@
       "start": "2026-12-25T06:00:00+00:00",
       "end": "2026-12-25T07:00:00+00:00",
       "kinds": []
+    },
+    {
+      "start": "2026-12-25T07:00:00+00:00",
+      "end": "2026-12-25T08:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -3090,5 +3090,5 @@
       }
     }
   },
-  "exported": "2026-12-24T23:01:50+00:00"
+  "exported": "2026-12-25T00:00:41+00:00"
 }
