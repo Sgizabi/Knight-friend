@@ -46,5 +46,10 @@
         "Sleep will reset the rest meter."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-25T01:30:45+00:00",
+  "live_thought": {
+    "text": "The bellows hiss, stone stays cold, I grin at the grind.",
+    "time": "2026-12-25T01:30:45+00:00"
+  }
 }
