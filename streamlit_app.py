@@ -354,20 +354,36 @@ def archive_entries():
 
 
 # Streamlit's hosting keeps a page's own cookies from the app (st.context.cookies is empty there, though not on
-# your own computer), so the browser hands these two over itself, once, as "seen|read".
-LAST_HERE_JS = """
+# your own computer), so never read them that way: the browser hands them over itself, once, a moment after the
+# page opens. Everything that needs one reads kept_note, and copes with not knowing yet.
+VISITOR_COOKIE, LOOK_COOKIE = "keep_visitor", "keep_look"
+NOTES = (whatsnew.SEEN, whatsnew.READ, VISITOR_COOKIE, LOOK_COOKIE)
+NOTES_JS = """
 export default function (component) {
   const { data, setStateValue } = component;
   if (data) return;   // (already told)
-  const kept = name => (document.cookie.split('; ').find(c => c.startsWith(name + '=')) || '').slice(name.length + 1, name.length + 40);
-  setStateValue('kept', kept('%s') + '|' + kept('%s'));
+  const kept = name => (document.cookie.split('; ').find(c => c.startsWith(name + '=')) || '').slice(name.length + 1, name.length + 41);
+  setStateValue('kept', %s.map(kept).join('|'));
 }
-""" % (whatsnew.SEEN, whatsnew.READ)
+""" % json.dumps(NOTES)
 
 
 @st.cache_resource(show_spinner=False)
-def last_here_bridge():
-    return st.components.v2.component("last_here_bridge", js=LAST_HERE_JS)
+def notes_bridge():
+    return st.components.v2.component("notes_bridge", js=NOTES_JS)
+
+
+def hear_notes(state):
+    """Take in what this browser has kept (the same page, its own visitor only). True once it has answered."""
+    told = notes_bridge()(data="told" if "kept" in state else "", key="notes_bridge", on_kept_change=lambda: None)
+    said = getattr(told, "kept", None)
+    if "kept" not in state and isinstance(said, str) and said.count("|") == len(NOTES) - 1:
+        state.kept = dict(zip(NOTES, (part[:40] for part in said.split("|"))))
+    return "kept" in state
+
+
+def kept_note(state, name):
+    return (state.get("kept") or {}).get(name, "")
 
 
 @st.fragment   # the browser's answer reruns only this part, so the keep above doesn't reload
@@ -375,18 +391,16 @@ def whats_new():
     """What is going on now, and what they missed (brain/whatsnew.py). Their last visit is worked out once a
     session, so what this page says about it doesn't move while they look around."""
     state, notes = st.session_state, st.container()
-    told = last_here_bridge()(data=state.get("kept_here") or "", key="last_here_bridge", on_kept_change=lambda: None)
-    if "kept_here" not in state and isinstance(getattr(told, "kept", None), str):
-        state.kept_here = told.kept[:90]
-        state.last_here = whatsnew.last_visit(told.kept.partition("|")[0], page_time)
-    if "kept_here" not in state:
+    if not hear_notes(state):
         notes.html(whatsnew.page(None, None, 0, tab_labels, titles, when))
         return
+    if "last_here" not in state:
+        state.last_here = whatsnew.last_visit(kept_note(state, whatsnew.SEEN), page_time)
     since, lines, newest = state.last_here, [], 0
     if since:
         lines, newest = whatsnew.news(since, page_time, diary, archive_entries()[0], records, letters,
                                       read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
-    if whatsnew.unread(newest, state.kept_here.partition("|")[2]):
+    if whatsnew.unread(newest, kept_note(state, whatsnew.READ)):
         notes.html(whatsnew.dot(tab_labels.index("New") + 1))
     notes.html(whatsnew.page(since, lines, newest, tab_labels, titles, when))
 
@@ -753,21 +767,23 @@ def fire_section():
 # never swapped mid-sitting), in plain words with no picture. Kept only in their own cookie on this page, beside
 # their secret: never in the visit's record, its run title or anywhere on GitHub. Left to chance, the fingerprint
 # picks, as before.
-LOOK_COOKIE = "keep_look"
 LOOK_PARTS = (("fire_hair", "Hair", fireside.LOOK_HAIR), ("fire_build", "Build", fireside.LOOK_BUILD),
               ("fire_cloak", "Cloak", fireside.LOOK_CLOAK))
 
 
 def chosen_look(state):
     """This visitor's choice as fireside.look_choice gives it: what they set on this page (fire_look, which outlives
-    the boxes while they sit), else what their cookie remembered when the page opened."""
+    the boxes while they sit), else what their browser had kept when the page opened."""
     if "fire_look" in state:
         return state.fire_look
-    return fireside.look_choice(str((st.context.cookies or {}).get(LOOK_COOKIE, "")))
+    return fireside.look_choice(kept_note(state, LOOK_COOKIE))
 
 
 def look_section(state):
-    if "fire_hair" not in state:                     # (the boxes start at what they chose before)
+    # (the boxes start at what they chose before, once the browser has said; never over a choice made meanwhile)
+    if "fire_hair" not in state or ("kept" in state and "look_filled" not in state and "fire_look" not in state):
+        if "kept" in state:
+            state.look_filled = True
         for (key, _, opts), v in zip(LOOK_PARTS, chosen_look(state)):
             state[key] = opts[v - 1] if v else fireside.CHANCE
 
@@ -903,7 +919,6 @@ def settle_name(typed):
 # into a secret, and the page only ever takes a secret, never a fingerprint. Nothing about the
 # person: just a random code. An old 6-character tag (before 2026-12; it was public in the visit
 # titles) is replaced quietly with a new secret on the next visit.
-VISITOR_COOKIE = "keep_visitor"
 SECRET_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
 
 
@@ -923,12 +938,11 @@ def visitor_who(state):
     """This visitor's fingerprint ('' if the page can't make one). Reads (or makes) their secret."""
     import hashlib
     import secrets as _secrets
-    if "visitor_secret" not in state:
-        kept = str((st.context.cookies or {}).get(VISITOR_COOKIE, ""))
-        if len(kept) == 32 and set(kept) <= SECRET_CHARS:
-            state.visitor_secret, state.secret_kept = kept, True
-        else:
-            state.visitor_secret, state.secret_kept = _secrets.token_urlsafe(24), False
+    kept = kept_note(state, VISITOR_COOKIE)
+    if not state.get("secret_kept") and len(kept) == 32 and set(kept) <= SECRET_CHARS:
+        state.visitor_secret, state.secret_kept = kept, True      # (also when the browser answered only just now)
+    elif "visitor_secret" not in state:
+        state.visitor_secret, state.secret_kept = _secrets.token_urlsafe(24), False
     key = visitor_key()
     if not key:
         return ""
@@ -938,13 +952,14 @@ def visitor_who(state):
 def remember_visitor(state):
     """Keep the secret in a cookie on the home page (a year) once they've done something, so a
     reload, or coming back next week, is the same visitor. The same tiny same-page script as
-    react_in_keep."""
+    react_in_keep. A secret already there is never replaced: someone quicker than hear_notes stays who they were."""
     if state.get("secret_kept") or "visitor_secret" not in state:
         return
-    st.iframe("<script>try{window.parent.document.cookie="
+    st.iframe("<script>try{const d=window.parent.document;"
+              f"if(!/(^|; ){VISITOR_COOKIE}=[\\w-]{{32}}(;|$)/.test(d.cookie))d.cookie="
               f"'{VISITOR_COOKIE}={state.visitor_secret}; max-age=31536000; path=/; SameSite=Lax; Secure'"
               "}catch(e){}</script>", height=1)
-    state.secret_kept = True
+    state.secret_kept = "kept" in state   # (not settled until the browser has said what it had)
 
 
 def help_section(name, state, found, visit):

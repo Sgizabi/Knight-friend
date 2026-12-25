@@ -78,9 +78,10 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 # the test runner can't mount the Games tab's two-way board bridge ("not registered"), so it
 # gets a stand-in that mounts nothing and reports no move; the rest of the tab still runs
-# (and for What's New, a browser that has never been here)
+# (and what the visitor's browser has kept: at first nothing, a browser that has never been here)
 from types import SimpleNamespace  # noqa: E402
-_v2.component = lambda name, **kw: (lambda **kw2: SimpleNamespace(kept="|") if name == "last_here_bridge" else None)
+browser = {"kept": "|||"}
+_v2.component = lambda name, **kw: (lambda **kw2: SimpleNamespace(**browser) if name == "notes_bridge" else None)
 
 
 def shown(at):
@@ -192,6 +193,48 @@ _who = _re.search(r'"who": "([0-9a-f]{12})"', helps[-1])
 assert _who and f":{_who.group(1)}:Kitty" in helps[-1], helps[-1]          # the fingerprint, never the cookie's secret
 assert "secret_kept" in at.session_state and len(at.session_state["visitor_secret"]) == 32
 assert at.session_state["visitor_secret"] not in " ".join(sent)
+
+# 4b. coming back: the browser hands over what it kept (Streamlit's hosting hides cookies from the app), so he
+# knows them again. Someone quicker than their browser is a stranger only until it answers, and nothing kept
+# is ever replaced; damaged notes make a stranger, never an error.
+assert "st.context.cookies or" not in (T / "streamlit_app.py").read_text(encoding="utf-8")
+
+
+def _comes(kept):
+    browser["kept"] = kept
+    who = AppTest.from_file(str(T / "streamlit_app.py"), default_timeout=90)
+    for k in ("github_token", "groq_api_key"):
+        who.secrets[k] = "test-token"
+    who.query_params["fire"] = "1"
+    who.run()
+    assert not who.exception, who.exception
+    return who
+
+
+def _knocks(who):
+    who.session_state["visits_made"] = {}   # (past the few knocks allowed in one visit)
+    before = len(sent)
+    next(b for b in who.button if b.label == "🚪 Knock on the gate").click()
+    who.run()
+    assert not who.exception and len(sent) > before, who.exception
+    return _re.search(r'"who": "([0-9a-f]{12})"', [b for b in sent if '"kind": "knock"' in b][-1]).group(1)
+
+
+_wren, _was = "Wren" * 8, "0-1790000000"
+_first, _again = _comes(f"{_was}||{_wren}|4.0.5"), _comes(f"{_was}||{_wren}|4.0.5")
+assert _knocks(_first) == _knocks(_again) and _first.session_state["visitor_secret"] == _wren
+assert _again.selectbox(key="fire_hair").value == "shaved" and _again.selectbox(key="fire_cloak").value == "plum"
+assert any("Since you were here <i>" in h.proto.body for h in _again.tabs[1].get("html"))
+_known = _knocks(_first)
+_quick = _comes(None)
+assert _knocks(_quick) != _known and not _quick.session_state["secret_kept"]
+browser["kept"] = f"{_was}||{_wren}|4.0.5"
+_quick.run()
+assert _knocks(_quick) == _known and _quick.selectbox(key="fire_hair").value == "shaved"
+for _bad in ("|||", "||abc123|9.9.9", "junk", "||" + "<" * 32 + "|x", "|" * 9):
+    assert _knocks(_comes(_bad)) != _known, _bad
+assert _wren not in " ".join(sent)
+browser["kept"] = "|||"
 
 # 5. help opens when the signs begin; past the weekly send-away, and for a nuisance, help only
 # improves his odds (and the page says so); the roll of helpers shows screened names only
