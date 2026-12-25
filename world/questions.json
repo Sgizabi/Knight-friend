@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261223",
-      "items": [
-        {
-          "id": "t20261223-0",
-          "text": "How's the new StoneFit puzzle holding up?"
-        },
-        {
-          "id": "t20261223-1",
-          "text": "Did the cat ever finish sniffing that puzzle?"
-        },
-        {
-          "id": "t20261223-2",
-          "text": "Why do you keep slipping glass shards into your coat?"
-        },
-        {
-          "id": "t20261223-3",
-          "text": "Did the crow's stare feel like a warning?"
-        },
-        {
-          "id": "t20261223-4",
-          "text": "Is the cracked window still dimming your inspiration?"
-        },
-        {
-          "id": "t20261223-5",
-          "text": "Do you enjoy the bathhouse after the forge work?"
-        }
-      ]
-    },
-    {
       "date": "20261224",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261224-5",
           "text": "Did the fire like the extra twig you tossed?"
+        }
+      ]
+    },
+    {
+      "date": "20261225",
+      "items": [
+        {
+          "id": "t20261225-0",
+          "text": "Did the hawk that swooped by leave a clue?"
+        },
+        {
+          "id": "t20261225-1",
+          "text": "How’s the east wall holding after that gust?"
+        },
+        {
+          "id": "t20261225-2",
+          "text": "Did the cat stare at your puzzle for a reason?"
+        },
+        {
+          "id": "t20261225-3",
+          "text": "What’s the secret behind the glowing skin you got?"
+        },
+        {
+          "id": "t20261225-4",
+          "text": "Is the new bathhouse’s water as warm as you like?"
+        },
+        {
+          "id": "t20261225-5",
+          "text": "Do you ever miss the sound of the wind on the roof?"
         }
       ]
     }

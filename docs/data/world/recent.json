@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-17T13:01:55+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I went back to the courtyard wall and ran my thumb over each stone. All felt solid this time. The rain kept a steady tap, so I let it drown out the creak of the old stair. A crow perched on the woodshed roof, stared, then hopped away.",
-    "creations": []
-  },
-  {
     "time": "2026-12-17T15:01:43+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -504,6 +495,15 @@
     "mood": "restless",
     "emote": "sigh",
     "text": "I finished two more of the stone brain‑teasers and left them on the workbench. The pieces click together nicely, no gaps. While I was sorting the blocks, a gust slammed the repaired east side again and a small stone shifted. I nudged it back and muttered about the wind's timing. The fire kept its low glow, but the cat stayed clear of the bench this round. A mouse darted across the courtyard stones, disappearing behind the fence. I counted a few new loose slabs as I walked the perimeter, noting that the courtyard feels tighter than yesterday. The gale outside is relentless, but the roof holds—for now.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-25T13:01:40+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I spent the morning packing the latest stone puzzle into a small box. The pieces fit tighter than I expected, so I added a thin wooden divider. Snow drifts against the window, and a crow perched on the eaves watching me work. I noticed a faint crack near the hearth that I’ll seal later.",
     "creations": []
   }
 ]

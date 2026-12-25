@@ -30,42 +30,80 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 293,
-    "last_wake": "2026-12-25T11:00:36+00:00",
+    "wakeups": 294,
+    "last_wake": "2026-12-25T13:01:40+00:00",
     "nights_slept_through": 143
   },
   "plan": {
-    "start": "2026-12-25T11:00:36+00:00",
-    "mood": "restless",
-    "applied_until": "2026-12-25T13:00:35+00:00",
+    "start": "2026-12-25T13:01:40+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "These blocks really do like snug spaces"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Twigs burn faster than I thought"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Need to note that new crack"
+        ]
+      },
+      {
+        "place": "tower",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Counting steps feels like a ritual"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Seedlings look perkier in the cold"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Stone still warm, wind keeps tapping the window.",
-      "time": "2026-12-25T12:30:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-25T13:00:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-25T13:01:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Keep the glass shards safe and make a tidy portable holder.",
-    "thought": "The wind is still rattling the east wall, but the puzzle pieces are neat and the fire is humming like a coworker."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 96.0,
     "warmth": 58.9,
-    "inspiration": 80.8,
-    "spirit": 69.4
+    "inspiration": 70.8,
+    "spirit": 72.5
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +111,7 @@
     "inspiration": 79.7,
     "spirit": 69.9
   },
-  "needs_at": "2026-12-25T13:00:37+00:00",
+  "needs_at": "2026-12-25T13:01:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2797,13 +2835,16 @@
   ],
   "interests": [
     "repair",
-    "craft"
+    "craft",
+    "puzzle design",
+    "glass shards",
+    "roof checks"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T12:30:37+00:00",
-    "seen_until": "2026-12-25T02:25:46+00:00"
+    "updated": "2026-12-25T13:01:40+00:00",
+    "seen_until": "2026-12-25T12:55:35+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3070,5 +3111,5 @@
       }
     }
   },
-  "exported": "2026-12-25T13:00:37+00:00"
+  "exported": "2026-12-25T13:01:41+00:00"
 }
