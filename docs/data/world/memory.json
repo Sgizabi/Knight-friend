@@ -78,7 +78,13 @@
   },
   "questions_waiting": [],
   "questions_date": "20261224",
-  "beings_since": [],
+  "beings_since": [
+    {
+      "time": "2026-12-25T05:14:00+00:00",
+      "kind": "brood",
+      "text": "You slept through it. On waking you found small pale handprints, and something missing."
+    }
+  ],
   "last_encounter": "2026-12-24T20:01:59+00:00",
   "games": {
     "tictactoe": {

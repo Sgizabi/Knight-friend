@@ -1463,7 +1463,10 @@
         "age": ""
       },
       "drive": "tools",
-      "temper": "bold"
+      "temper": "bold",
+      "slept": true,
+      "seen": false,
+      "witnessed": false
     },
     {
       "id": "thorn-202612242023",
