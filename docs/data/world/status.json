@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-25T21:00:44+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2026-12-25T21:01:47+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "record the size and position of the crack and add the shard to my collection",
-  "thought": "Snow keeps piling, the roof feels heavy but the fire is steady. I see a new crack near the north slab that I want to note."
+  "note": "",
+  "thought": ""
 }

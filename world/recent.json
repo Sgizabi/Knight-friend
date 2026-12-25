@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-17T22:01:39+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "restless",
-    "emote": "sigh",
-    "text": "I set the puzzle back on the shelf and let the wind tap the roof while I fit the next piece. The stone settled with a soft click. A hawk swooped past the tower and vanished. I nudged a stray shard out of the way, muttering that the stone never learns.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T00:01:52+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -503,6 +494,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I placed the new stone puzzle on the workbench. The pieces fit tighter than I expected, so I added a thin wooden divider. The snow keeps piling against the window and the wind rattles the east wall a bit more than usual.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-25T21:01:47+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I traced the fresh crack on the north slab, measured it with my thumb, and slipped the shard into my pocket. Snow presses the roof flat; the wind rattles the repaired wall louder than before. A hare hopped by the doorway, paused, then vanished.",
     "creations": []
   }
 ]
