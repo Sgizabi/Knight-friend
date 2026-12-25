@@ -84,7 +84,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T20:30:37+00:00",
+    "applied_until": "2026-12-25T21:00:43+00:00",
     "live_thought": {
       "text": "Stone warm, fire steady, snow rattles the east wall.",
       "time": "2026-12-25T20:30:37+00:00"
@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-25T21:00:41+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-25T21:00:44+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "record the size and position of the crack and add the shard to my collection",
+    "thought": "Snow keeps piling, the roof feels heavy but the fire is steady. I see a new crack near the north slab that I want to note."
   },
   "needs": {
-    "rest": 72.5,
-    "warmth": 53.1,
+    "rest": 73.3,
+    "warmth": 54.4,
     "inspiration": 76.6,
-    "spirit": 72.1
+    "spirit": 71.6
   },
   "needs_prev": {
     "rest": 72.5,
@@ -111,7 +111,7 @@
     "inspiration": 76.6,
     "spirit": 72.1
   },
-  "needs_at": "2026-12-25T21:00:41+00:00",
+  "needs_at": "2026-12-25T21:00:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3155,5 +3155,5 @@
       }
     }
   },
-  "exported": "2026-12-25T21:00:41+00:00"
+  "exported": "2026-12-25T21:00:44+00:00"
 }
