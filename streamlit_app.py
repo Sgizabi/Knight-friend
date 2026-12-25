@@ -353,19 +353,42 @@ def archive_entries():
                               writings, gallery, saved), saved
 
 
+# Streamlit's hosting keeps a page's own cookies from the app (st.context.cookies is empty there, though not on
+# your own computer), so the browser hands these two over itself, once, as "seen|read".
+LAST_HERE_JS = """
+export default function (component) {
+  const { data, setStateValue } = component;
+  if (data) return;   // (already told)
+  const kept = name => (document.cookie.split('; ').find(c => c.startsWith(name + '=')) || '').slice(name.length + 1, name.length + 40);
+  setStateValue('kept', kept('%s') + '|' + kept('%s'));
+}
+""" % (whatsnew.SEEN, whatsnew.READ)
+
+
+@st.cache_resource(show_spinner=False)
+def last_here_bridge():
+    return st.components.v2.component("last_here_bridge", js=LAST_HERE_JS)
+
+
+@st.fragment   # the browser's answer reruns only this part, so the keep above doesn't reload
 def whats_new():
-    """What is going on now, and what they missed (brain/whatsnew.py). The cookies are read once a session, so
-    what this page says about their last visit doesn't move while they look around."""
-    state, cookies = st.session_state, st.context.cookies or {}
-    if "last_here" not in state:
-        state.last_here = whatsnew.last_visit(cookies.get(whatsnew.SEEN), page_time)
+    """What is going on now, and what they missed (brain/whatsnew.py). Their last visit is worked out once a
+    session, so what this page says about it doesn't move while they look around."""
+    state, notes = st.session_state, st.container()
+    told = last_here_bridge()(data=state.get("kept_here") or "", key="last_here_bridge", on_kept_change=lambda: None)
+    if "kept_here" not in state and isinstance(getattr(told, "kept", None), str):
+        state.kept_here = told.kept[:90]
+        state.last_here = whatsnew.last_visit(told.kept.partition("|")[0], page_time)
+    if "kept_here" not in state:
+        notes.html(whatsnew.page(None, None, 0, tab_labels, titles, when))
+        return
     since, lines, newest = state.last_here, [], 0
     if since:
         lines, newest = whatsnew.news(since, page_time, diary, archive_entries()[0], records, letters,
                                       read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
-    if whatsnew.unread(newest, cookies.get(whatsnew.READ)):
-        st.html(whatsnew.dot(tab_labels.index("New") + 1))
-    st.html(whatsnew.page(since, lines, newest, tab_labels, titles, when))
+    if whatsnew.unread(newest, state.kept_here.partition("|")[2]):
+        notes.html(whatsnew.dot(tab_labels.index("New") + 1))
+    notes.html(whatsnew.page(since, lines, newest, tab_labels, titles, when))
 
 
 titles = home.titles(tab_labels, identity)   # (what the tabs say; the code keeps the short names)

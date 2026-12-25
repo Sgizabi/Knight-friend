@@ -78,7 +78,9 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 # the test runner can't mount the Games tab's two-way board bridge ("not registered"), so it
 # gets a stand-in that mounts nothing and reports no move; the rest of the tab still runs
-_v2.component = lambda name, **kw: (lambda **kw2: None)
+# (and for What's New, a browser that has never been here)
+from types import SimpleNamespace  # noqa: E402
+_v2.component = lambda name, **kw: (lambda **kw2: SimpleNamespace(kept="|") if name == "last_here_bridge" else None)
 
 
 def shown(at):
@@ -407,6 +409,7 @@ assert "more than 2" in whatsnew.news(_t - _dt.timedelta(days=9), _t, _pages, []
 assert whatsnew.news(_t, _t, _pages, _made, _book, _post, [], []) == ([], 0)
 _page = whatsnew.page(_t - _dt.timedelta(days=1), _news, _newest, _tabs, _say, lambda x: "1 day ago")
 assert "PRIVATE" not in _page and f'value="{_tabs.index("Letters")}"' in _page and "Write to &lt;Ro&gt;" in _page
+assert "Next time" not in whatsnew.page(None, None, 0, _tabs, _say, str)
 assert "Nothing new" in whatsnew.page(_t, [], 0, _tabs, _say, str) and "Next time you come by" in whatsnew.page(None, [], 0, _tabs, _say, str)
 assert _labels[1] == "What's New" and _labels[-1] == "About Rooken"
 assert any("Next time you come by" in h.proto.body for h in at.tabs[1].get("html"))

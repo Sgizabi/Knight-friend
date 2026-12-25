@@ -107,8 +107,11 @@ def row(line, tab, labels, says):
 
 
 def page(since, lines, newest, labels, says, when):
-    """Both notes. The first is a placeholder until the keep says what is going on."""
-    if not since:
+    """Both notes. The first is a placeholder until the keep says what is going on; the second is empty (lines
+    None) until the browser says when they were last here."""
+    if lines is None:
+        away = "<p>…</p>"
+    elif not since:
         away = "<p>Next time you come by, what happened while you were away will be listed here.</p>"
     elif lines:
         away = "<ul>" + "".join(row(line, tab, labels, says) for line, tab in lines) + "</ul>"
