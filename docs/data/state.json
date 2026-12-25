@@ -83,11 +83,16 @@
           "Watch the crow's next move"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-25T19:30:45+00:00",
+    "live_thought": {
+      "text": "Stone puzzle pieces click, snow hammers the walls.",
+      "time": "2026-12-25T19:30:45+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T19:01:45+00:00",
+    "since": "2026-12-25T19:30:46+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +100,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.2,
+    "warmth": 52.3,
+    "inspiration": 75.9,
+    "spirit": 73.1
+  },
+  "needs_prev": {
     "rest": 75.2,
     "warmth": 54.6,
     "inspiration": 75.9,
     "spirit": 73.6
   },
-  "needs_prev": {
-    "rest": 81.2,
-    "warmth": 51.5,
-    "inspiration": 87.9,
-    "spirit": 67.4
-  },
-  "needs_at": "2026-12-25T19:01:45+00:00",
+  "needs_at": "2026-12-25T19:30:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +169,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2874,7 +2879,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T19:01:45+00:00",
+    "updated": "2026-12-25T19:30:45+00:00",
     "seen_until": "2026-12-25T18:55:38+00:00"
   },
   "gift_count": 1,
@@ -3150,5 +3155,5 @@
       }
     }
   },
-  "exported": "2026-12-25T19:01:45+00:00"
+  "exported": "2026-12-25T19:30:46+00:00"
 }

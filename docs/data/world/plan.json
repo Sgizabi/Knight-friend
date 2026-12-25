@@ -42,5 +42,10 @@
         "Watch the crow's next move"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-25T19:30:45+00:00",
+  "live_thought": {
+    "text": "Stone puzzle pieces click, snow hammers the walls.",
+    "time": "2026-12-25T19:30:45+00:00"
+  }
 }
