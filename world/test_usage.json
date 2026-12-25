@@ -1,25 +1,13 @@
 {
-  "date": "2026-12-24",
-  "tokens": 33282,
+  "date": "2026-12-25",
+  "tokens": 12461,
   "by_model": {
-    "openai/gpt-oss-120b": 33282
+    "openai/gpt-oss-120b": 12461
   },
   "runs": [
     {
-      "note": "Three life story rewrites",
-      "tokens": 8947
-    },
-    {
-      "note": "Interests, last answers not shown",
-      "tokens": 10775
-    },
-    {
-      "note": "Life story retry, after the fixes",
-      "tokens": 6036
-    },
-    {
-      "note": "Interests retry, clearer question",
-      "tokens": 7524
+      "note": "Naming one of two beings",
+      "tokens": 12461
     }
   ]
 }
