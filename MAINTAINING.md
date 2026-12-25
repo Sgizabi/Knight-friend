@@ -121,6 +121,12 @@ Ready-made tests that already do this: `brain/voicetest.py` (beings' voices) and
 (six sittings by the fire, round 2: `py -X utf8 brain/firetest.py`, ~18k on his model + ~6k check; writes
 docs/dev/fireside-round2-test.md).
 
+**One test at a time.** A passed check leaves a "test running" note in the project's shared `.git` folder
+(`test-running.json`), which every worktree on this computer sees. Until that test is recorded and
+pushed, `test_room` refuses any other test on his allowance and names the one in the way. A check that
+makes no real call takes its note away when the program ends. If your own test was cut off before it spent
+anything, run `llm.end_test()`. Never clear someone else's.
+
 Then record what it spent, so Rooken's daily cap counts it too. Add one line at the end of the
 test script:
 

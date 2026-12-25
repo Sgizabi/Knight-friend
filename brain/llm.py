@@ -343,6 +343,9 @@ def record_test_usage(brain, note="test", push=True, repo=None):
         git("pull", "--rebase", "--autostash", "--quiet")       # start from the knight's latest
     total = add()
     print(f"[test usage: {sum(spent.values())} tokens recorded ({total} by tests today)]")
+    running = _note_path(repo)
+    if running and set(spent) & set(_read_note(running).get("plan") or {}):     # its note goes once this is pushed
+        _mark_note(running, recorded=total, until=today)
     if push:
         git("add", "world/test_usage.json")
         git("commit", "--quiet", "-m", f"Testing used {sum(spent.values())} tokens ({note})", "--", "world/test_usage.json")
@@ -386,6 +389,8 @@ HIS_TYPICAL_DAY = 112000           # his heaviest real day in the two weeks to 2
 HIS_DAY_KEPT = 125000              # tests leave him this much of his own cap: he had used up to 109k before a day's last wake-up
                                    # (two weeks to 2026-12-22), and a wake-up needs 15k left to start
 TEST_PASS = "KNIGHT_TEST_ROOM"     # env: a passed check, handed to a child process (a local run of the app)
+TEST_NOTE = "KNIGHT_TEST_NOTE"     # env: where this test's "test running" note is (a child process marks the same one)
+_ME = os.urandom(8).hex()          # this process, on its note (Windows gives old process numbers out again)
 _test_plan = {}                    # model -> tokens this test may spend (set by test_room)
 _test_spent = {}                   # model -> tokens every Brain in this process has spent
 
@@ -398,6 +403,76 @@ class TestBudget(RuntimeError):
 def _utc_day():
     import datetime
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
+def _note_path(repo):
+    """The "test running" note. One place for every worktree of this project (its shared .git folder), so
+    sessions testing at the same time see each other (keeper, 2026-12-25). None outside a git project."""
+    import subprocess
+    from pathlib import Path
+    found = subprocess.run(["git", "-C", str(repo), "rev-parse", "--git-common-dir"], capture_output=True, text=True)
+    return (Path(repo) / found.stdout.strip()).resolve() / "test-running.json" if found.returncode == 0 else None
+
+
+def _read_note(path):
+    """The note, {} if there is none. A note that can't be read still counts as a test (fails closed)."""
+    try:
+        note = json.loads(path.read_text(encoding="utf-8"))
+        return note if isinstance(note, dict) and note else {"note": "unreadable note"}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        return {"note": "unreadable note"}
+
+
+def _other_test(path, seen):
+    """Why another test is in the way, or "". A test's tokens count for the others only once they are
+    recorded and pushed, so its note stands until then. seen: today's recorded test tokens as read now."""
+    note = _read_note(path) if path else {}
+    if not note or note.get("by") == _ME:
+        return ""
+    if note.get("until", _utc_day()) < _utc_day() and note.get("started", 0) < time.time() - 7200:
+        return ""                                     # yesterday's allowance (and not one running past midnight)
+    if "recorded" in note:
+        if note.get("until") != _utc_day() or seen >= note["recorded"]:
+            return ""
+        return f"'{note.get('note')}' is recorded but not pushed yet: push it, then check again"
+    return (f"another test is running or not recorded yet: '{note.get('note')}', started {note.get('at', '?')} UTC in "
+            f"{note.get('where', '?')}. Wait for it. If it is yours and over, record it (llm.record_test_usage), or "
+            "llm.end_test() if it made no real call")
+
+
+def end_test(repo=None):
+    """Take the "test running" note away. Only for your own test, and only if it spent nothing: otherwise
+    record_test_usage does it."""
+    from pathlib import Path
+    path = _note_path(repo or Path(__file__).resolve().parent.parent)
+    if path:
+        path.unlink(missing_ok=True)
+
+
+def _leave_unused(path):
+    """At exit: a check that led to no real call leaves no note behind."""
+    note = _read_note(path)
+    if note.get("by") == _ME and not note.get("used"):
+        path.unlink(missing_ok=True)
+
+
+def _mark_note(path, **changes):
+    from pathlib import Path
+    path = Path(path)
+    note = _read_note(path)
+    if note:
+        fresh = path.with_name(f"{path.name}.{os.getpid()}")
+        fresh.write_text(json.dumps({**note, **changes}), encoding="utf-8")
+        for last in (False, False, True):             # (whole or not at all: another session may be reading it)
+            try:
+                os.replace(fresh, path)
+                break
+            except PermissionError:
+                if last:
+                    raise
+                time.sleep(0.1)
 
 
 def _plan_now():
@@ -426,6 +501,8 @@ def _guard_test(model):
     if _test_spent.get(model, 0) >= plan[model]:
         raise TestBudget(f"This test has spent what it planned on {model} ({_test_spent[model]} of {plan[model]}): "
                          "stopping here. Check again with a bigger plan if there's room.")
+    if os.environ.get(TEST_NOTE) and not _test_spent.get(model):
+        _mark_note(os.environ[TEST_NOTE], used=True)
 
 
 def _read_today(world):
@@ -541,8 +618,27 @@ def test_room(planned, note="test", world=None, read=None, now=None):
         print(f"  all of today's tests: {before + ours} of the {room} his cap can spare")
         if before + ours > room:
             short.append(f"today's tests would be {before + ours - room} over what his day can spare ({room} for both models together)")
+    path = _note_path(world.parent) if ours else None      # (only his own allowance is shared this way)
+    other = _other_test(path, sum(tests.values()))
+    if other:
+        raise TestBudget(f"No room for this test now ({other}).")
     if short:
         raise TestBudget(f"No room for this test now ({'; '.join(short)}): it waits, or a smaller plan.")
+    if path:
+        old = _read_note(path)
+        mine = {"note": str(note)[:60], "by": _ME, "until": _utc_day(), "started": time.time(),
+                "at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "where": world.parent.name, "plan": plan,
+                "used": old.get("by") == _ME and bool(old.get("used"))}
+        try:
+            if old:
+                path.unlink(missing_ok=True)              # (its own, or one that no longer counts)
+            with path.open("x", encoding="utf-8") as f:   # (two at the very same moment: only one gets it)
+                json.dump(mine, f)
+        except FileExistsError:
+            raise TestBudget("No room for this test now (another test started this very moment): it waits.") from None
+        os.environ[TEST_NOTE] = str(path)
+        import atexit
+        atexit.register(_leave_unused, path)
     _test_plan.clear()
     _test_plan.update(plan)
     os.environ[TEST_PASS] = _utc_day() + ":" + ",".join(f"{m}={n}" for m, n in plan.items())

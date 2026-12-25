@@ -1409,6 +1409,54 @@ try:
         raise AssertionError("a test went past its plan")
     except llm.TestBudget:
         pass
+    # one test at a time, across worktrees: the first one's note stands until it is recorded and pushed (keeper, 2026-12-25)
+    import subprocess as _sp
+    import types as _ty
+    _repo = Path(tempfile.mkdtemp())
+    _sp.run(["git", "init", "-q", str(_repo)], check=True)
+    (_repo / "world").mkdir()
+    _seen, _was = {}, llm._ME
+    _room = (lambda: llm.test_room({"main": 9000}, "a test", _repo / "world", read=lambda w: ({}, dict(_seen)), now=_start))
+
+
+    def _blocked(why):
+        try:
+            _room()
+        except llm.TestBudget as _err:
+            assert why in str(_err), _err
+        else:
+            raise AssertionError(f"two tests at once ({why})")
+
+
+    _note = llm._note_path(_repo)
+    _room()
+    _room()                                                                                           # (its own: it may check again)
+    llm._test_spent.clear()
+    llm._guard_test(_tm["main"])
+    assert llm._read_note(_note)["used"]
+    llm._leave_unused(_note)                                                                          # it made a call: the note stays
+    llm._ME = "another session"
+    _blocked("'a test'")
+    llm.record_test_usage(_ty.SimpleNamespace(tokens_by_model={_tm["beings"]: 50}), "voices", push=False, repo=_repo)
+    _blocked("not recorded yet")                                                                      # (someone else's record clears nothing)
+    (_repo / "world" / "test_usage.json").unlink()
+    llm.record_test_usage(_ty.SimpleNamespace(tokens_by_model={_tm["main"]: 700}), "a test", push=False, repo=_repo)
+    _blocked("not pushed yet")
+    _seen[_tm["main"]] = 700                                                                          # pushed: everyone counts it now
+    _room()
+    llm._leave_unused(_note)                                                                          # a check with no call after it
+    assert not _note.exists()
+    _note.write_text("{", encoding="utf-8")
+    _blocked("unreadable")
+    llm.end_test(_repo)
+    _note.write_text(_json.dumps({"note": "old", "until": "2000-01-01", "started": 0}), encoding="utf-8")
+    _room()                                                                                           # yesterday's stands in nobody's way
+    assert llm.test_room({"beings": 9000}, "voices", _repo / "world", read=lambda w: ({}, {}), now=_start)
+    llm.end_test(_repo)
+    llm._ME = _was
+    llm._test_plan.clear()
+    llm._test_spent.clear()
+    _os.environ.pop(llm.TEST_NOTE, None)
     _os.environ[llm.TEST_PASS] = "2000-01-01:" + _tm["main"] + "=9000"
     assert llm._plan_now() == {}                                                                      # yesterday's check is no check
 finally:
@@ -1416,6 +1464,7 @@ finally:
     llm._test_plan.clear()
     llm._test_spent.clear()
     _os.environ.pop(llm.TEST_PASS, None)
+    _os.environ.pop(llm.TEST_NOTE, None)
     if _env is not None:
         _os.environ[llm.TEST_PASS] = _env
 # every test script that records real tokens checks today's room first
