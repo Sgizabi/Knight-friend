@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-25T01:00:35+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-25T01:00:38+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "assemble the latest Stone‑Fit Puzzle, sort the blocks, and test the interlock.",
+  "thought": "The wind is loud but the fire seems fine. I have a half‑done stone puzzle on the bench."
 }
