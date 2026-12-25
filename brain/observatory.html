@@ -120,6 +120,9 @@
     if (b?.matches('.stTabs [role=tab]')) return destination();
     if (!e.target.closest('[role=tablist]')) openMenu(false);
     if (b?.closest('.st-key-archive_end_back,.st-key-archive_end_forward')) return leafTop(b.closest('[role=tabpanel]'));
+    if (b?.matches('.go')) return tabs()[Number(b.value)]?.click();
+    if (b?.matches('.look')) return look(b.value);
+    if (b?.matches('.close-welcome')) return met(true);
     const name = b?.matches('.brand') ? 'Keep' : b?.matches('.read-diary') ? 'Diary' : b?.matches('.read-field') ? 'Bestiary' : '';
     if (name) {
       // The Jester can temporarily change labels. These slots precede both optional tabs.
@@ -144,6 +147,67 @@
       list[(list.indexOf(tab) + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length].focus();
     }
   }, {...options, capture:true});
+
+  // ---- the notes under the keep (brain/welcome.py)
+  // When you were last here: "before-latest", in seconds, kept only in this browser's cookie. Coming back after
+  // GAP starts a new visit; until then it is the same one. The page reads it when it is next opened.
+  const GAP = 45 * 60;
+  const cookie = name => host.cookie.split('; ').find(c => c.startsWith(name + '='))?.slice(name.length + 1);
+  const keep = (name, value) => { try { host.cookie = `${name}=${value}; max-age=31536000; path=/; SameSite=Lax; Secure`; } catch { } };
+  function seen() {
+    if (host.hidden) return;
+    const now = Math.floor(Date.now() / 1000), [, before, latest] = /^(\d{1,11})-(\d{1,11})$/.exec(cookie('keep_seen') || '') || [];
+    keep('keep_seen', `${!latest ? 0 : now - latest > GAP ? latest : before}-${now}`);
+  }
+  // (once closed, "New here?" stays closed: the class hides it now, the cookie keeps the page from writing it again)
+  function met(now) {
+    if (now) keep('keep_met', '1');
+    if (!now && cookie('keep_met') !== '1') return;
+    host.documentElement.classList.add('met');
+    if (now) { const next = find('.today .section-mark'); if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } }
+  }
+  seen(); met();
+  // "Happening now": the keep says what is going on (keepNow in docs/keep.html); shown as plain text, row by row,
+  // so a row that hasn't changed is left alone (and keeps the focus).
+  function happening() {
+    const list = find('.happening ul');
+    if (!list || host.hidden || !list.offsetParent) return;
+    let rows = null;
+    try { rows = window.keepNow?.(); } catch (e) { console.warn('happening', e); }
+    if (!rows) return;
+    const old = new Map([...list.children].map(li => [li.dataset.key, li]));
+    rows.forEach((r, i) => {
+      let li = old.get(r.key);
+      const as = JSON.stringify(r);
+      if (li) old.delete(r.key);
+      else { li = host.createElement('li'); li.dataset.key = r.key; li.append(host.createElement('span')); }
+      if (li.dataset.as !== as) {
+        li.dataset.as = as;
+        const words = li.firstElementChild;
+        words.textContent = r.text;
+        if (r.note) { const em = host.createElement('em'); em.textContent = r.note; words.append(em); }
+        let b = li.querySelector('button');
+        if (!r.go) b?.remove();
+        else {
+          if (!b) { b = host.createElement('button'); b.className = 'look'; li.append(b); }
+          b.value = r.go;
+          b.textContent = r.go === 'him' ? 'Follow him' : r.go === 'visit' ? 'Help' : r.look;
+          b.setAttribute('aria-label', b.textContent + ': ' + r.text);
+        }
+      }
+      if (list.children[i] !== li) list.insertBefore(li, list.children[i] || null);
+    });
+    for (const li of old.values()) li.remove();
+  }
+  function look(go) {
+    if (get('dock').inert) return;   // (someone else is holding the camera just now)
+    if (go === 'visit') return tabs().find(t => /^Visit/.test(t.textContent.trim()))?.click();
+    window.keepLook?.(go);
+    box.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  }
+  setInterval(seen, 60000);
+  setInterval(happening, 2000);
+  host.addEventListener('visibilitychange', () => { seen(); happening(); }, options);
 
   addEventListener('focus', () => openMenu(false));
   const details = get('details'), expand = get('expand'), tools = get('tools'), presence = get('presence');

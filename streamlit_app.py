@@ -133,7 +133,7 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home")
+BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home", "welcome")
 
 
 def fresh_brain():
@@ -164,6 +164,7 @@ import chronicle  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
 import visitors  # noqa: E402
+import welcome  # noqa: E402
 
 
 @st.cache_resource(show_spinner=False)
@@ -292,6 +293,7 @@ keep_page = (APP / "docs" / "keep.html").read_text(encoding="utf-8")
 asset_base = os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)   # (KEEP_ASSET_BASE: local tests)
 payload = json.dumps({"state": keep_state, "svgs": svgs, "asset_base": asset_base})
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
+FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params
 GALLERY_SHOWN = bool(gallery)
 tab_labels = (["Keep", "Diary", "Mind", "Bestiary", "Archive", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
               + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
@@ -322,7 +324,7 @@ def seems_unwell(state):
 
 if seems_unwell(keep_state):
     st.markdown(f"<p class='muted' style='text-align:center;color:#d9a7a0'>{escape(identity.get('name', 'The knight').split()[0])} "
-                "seems unwell: its last few check-ins didn't go through. It should be back soon.</p>",
+                "seems unwell: his last few check-ins didn't go through. He should be back soon.</p>",
                 unsafe_allow_html=True)
 # How fresh this page is, and where it got its data (handy when something looks out of date).
 sources = sorted({read_source(rel)[1] for rel in ("world/identity.json", "world/recent.json",
@@ -332,8 +334,52 @@ if sources:
     fresh += " · read from " + " and ".join(sources)
 links = (f' · <a href="{escape(pages_url)}keep.html" target="_blank" rel="noopener">Open full screen ↗</a>'
          if pages_url else "")
-tabs = dict(zip(tab_labels, st.tabs(tab_labels)))
+
+
+# The archive uses the deployed index. No extra network wait on Keep or Visit.
+@st.cache_data(max_entries=2, show_spinner=False)
+def saved_archive(path, version):
+    return chronicle.read_index(path)
+
+
+def archive_entries():
+    """(every dated public entry, the saved index), for the Archive and the notes under the keep."""
+    path = ROOT / "docs/data/archive.json"
+    try:
+        saved = saved_archive(path, path.stat().st_mtime_ns)
+    except OSError:
+        saved = {}
+    return chronicle.timeline(page_time, identity, records, memory.get("projects"),
+                              writings, gallery, saved), saved
+
+
+def notes_under_the_keep():
+    """What is going on now, and what they missed or who he is (brain/welcome.py). The cookies are read once
+    a session, so what this page says about their last visit doesn't move while they look around."""
+    state, cookies = st.session_state, st.context.cookies or {}
+    if "notes_for" not in state:
+        # (someone who has knocked or chosen a look before these notes existed isn't new here)
+        state.notes_for = (welcome.last_visit(cookies.get(welcome.SEEN), page_time),
+                           any(cookies.get(c) for c in (welcome.MET, "keep_visitor", "keep_look")))
+    since, known = state.notes_for
+    if not identity.get("name"):
+        return welcome.notes()
+    entries, _ = archive_entries()
+    second = ""
+    if since:
+        lines = welcome.news(since, page_time, diary, entries, records, letters,
+                             read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
+        second = welcome.since_panel(since, lines, tab_labels, titles, when)
+    if not known:
+        second += welcome.newcomer(identity, memory, entries, page_time, tab_labels, titles, when,
+                                   folded=bool(since))
+    return welcome.notes(second)
+
+
+titles = home.titles(tab_labels, identity)   # (what the tabs say; the code keeps the short names)
+tabs = dict(zip(tab_labels, st.tabs([titles[label] for label in tab_labels])))
 with tabs["Keep"]:
+    st.html(notes_under_the_keep())
     leaves = home.highlights(diary, records)
     if leaves:
         st.html(leaves)
@@ -344,7 +390,7 @@ with tabs["Keep"]:
 for label, panel in tabs.items():
     if label != "Keep":
         with panel:
-            st.html(f'<h2 class="destination">{label}</h2>')
+            st.html(home.destination(label, titles[label], FIRE_SHOWN))
 
 # ------------------------------------------------------------------ diary
 with tabs["Diary"]:
@@ -354,21 +400,9 @@ with tabs["Diary"]:
         st.html(home.daybook(diary, when))
 
 
-# The archive uses the deployed index. No extra network wait on Keep or Visit.
-@st.cache_data(max_entries=2, show_spinner=False)
-def saved_archive(path, version):
-    return chronicle.read_index(path)
-
-
 @st.fragment
 def archive_tab():
-    path = ROOT / "docs/data/archive.json"
-    try:
-        saved = saved_archive(path, path.stat().st_mtime_ns)
-    except OSError:
-        saved = {}
-    entries = chronicle.timeline(page_time, identity, records, memory.get("projects"),
-                                 writings, gallery, saved)
+    entries, saved = archive_entries()
     if not entries:
         st.caption("No dated public entries are available yet.")
         return
@@ -496,7 +530,6 @@ def game_stone():
 # One seat across his hearth, shared by everyone on this page like the game stone: the Visit tab hands the
 # sitting to the keep above every two seconds (window.__fireBridge); the keep walks the guest in and shows
 # what is said. Hidden until released (fireside.OPEN), or with ?fire in the address (a preview).
-FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params
 FIRE_BRIDGE_JS = """
 export default function (component) {
   const { data } = component;
@@ -786,12 +819,12 @@ def ask_section(name, state, today, of_kind, visit):
         done_key = f"answered_{ask['id']}"
         waiting = sum(1 for r in today if r["kind"] == "answer" and r["item"].startswith(ask["id"] + ":"))
         if state.get(done_key):
-            st.caption(f"Thanks for answering! {name} reads answers when it next wakes.")
+            st.caption(f"Thanks for answering! {name} reads answers when he next wakes.")
         elif of_kind("answer") >= visitors.DAILY_CAPS["answer"]:
             st.caption(f"{name} has had plenty of answers today. Come back tomorrow!")
         else:
             def answered(item):
-                if visit("answer", item, f"Answer left at the gate. {name} reads answers when it next wakes."):
+                if visit("answer", item, f"Answer left at the gate. {name} reads answers when he next wakes."):
                     state[done_key] = True
             if options:
                 cols = st.columns(len(options))
@@ -946,7 +979,7 @@ def help_section(name, state, found, visit):
         c1, c2 = st.columns([3, 2])
         who = c1.text_input("A name to be remembered by (optional)", key=f"helpname-{a['id']}", max_chars=16,
                             placeholder="letters only, not your real name",
-                            help=f"{name} may read it, as a plain fact, and may mention it in its diary.")
+                            help=f"{name} may read it, as a plain fact, and may mention it in his diary.")
         c2.write("")
         if c2.button("📣 Help drive it off", key=f"help-{a['id']}", use_container_width=True):
             who, said = settle_name(who)
@@ -1002,16 +1035,16 @@ def visit_tab():
     found = todays_visits()
     counts = visit_counts(found) or keep_state.get("visits") or {}
     kept = keep_state.get("gift_count", len(keep_state.get("gifts") or []))
-    st.markdown(f"Stop by the gate. You can't go in (unless {escape(name)} lets you sit by its fire), but it "
-                "notices who came by when it next wakes (usually within two hours). No passcode needed, "
-                "and nothing you do here can change who it is." if FIRE_SHOWN else
-                f"Stop by the gate. You can't go in, and {escape(name)} won't come out to chat, but it "
-                "notices who came by when it next wakes (usually within two hours). No passcode needed, "
-                "and nothing you do here can change who it is.")
+    st.markdown(f"Stop by the gate. You can't go in (unless {escape(name)} lets you sit by his fire), but he "
+                "notices who came by when he next wakes (usually within two hours). No passcode needed, "
+                "and nothing you do here can change who he is." if FIRE_SHOWN else
+                f"Stop by the gate. You can't go in, and {escape(name)} won't come out to chat, but he "
+                "notices who came by when he next wakes (usually within two hours). No passcode needed, "
+                "and nothing you do here can change who he is.")
     cols = st.columns(3)
     cols[0].metric("Knocks today", counts.get("knocks_today", 0))
     cols[1].metric("Candles in the window", counts.get("candles_tonight", 0))
-    cols[2].metric("Gifts it has kept", kept)
+    cols[2].metric("Gifts he has kept", kept)
     if FIRE_SHOWN:
         fire_section()
 
@@ -1052,7 +1085,7 @@ def visit_tab():
     st.markdown("#### Knock, or light a candle")
     left, right = st.columns(2)
     if left.button("🚪 Knock on the gate", use_container_width=True):
-        visit("knock", "-", f"Knock knock. {name} will hear about it when it next wakes.")
+        visit("knock", "-", f"Knock knock. {name} will hear about it when he next wakes.")
     evening = visitors.is_candle_time()
     if right.button("🕯️ Light a candle in the window", use_container_width=True, disabled=not evening,
                     help=None if evening else "Candles are for the evening and night (6 PM to 7 AM, US Eastern)."):
@@ -1066,12 +1099,12 @@ def visit_tab():
         g1, g2 = st.columns([3, 2])
         picked = g1.selectbox("Gift", list(choices), label_visibility="collapsed")
         if g2.button("Leave it by the door", use_container_width=True):
-            visit("gift", choices[picked], f"Left by the door. {name} will find it when it next wakes.")
+            visit("gift", choices[picked], f"Left by the door. {name} will find it when he next wakes.")
     else:
         st.markdown("<p class='muted'>The doorstep is full for today.</p>", unsafe_allow_html=True)
 
     st.markdown("#### Leave a question card")
-    st.caption(f"Pick one of three cards. {name} may answer when it wakes, or may not; answers appear below.")
+    st.caption(f"Pick one of three cards. {name} may answer when he wakes, or may not; answers appear below.")
     pool = read_json("world/questions.json", {"days": []})
     if "cards" not in state:
         state.cards = visitors.draw_cards(pool=pool)
@@ -1079,7 +1112,7 @@ def visit_tab():
     chosen = st.radio("Cards", list(texts), format_func=texts.get, label_visibility="collapsed")
     q1, q2 = st.columns(2)
     if q1.button("Leave this card at the gate", use_container_width=True):
-        visit("question", chosen, f"Card left at the gate. {name} may answer it when it next wakes.")
+        visit("question", chosen, f"Card left at the gate. {name} may answer it when he next wakes.")
     if q2.button("Draw three other cards", use_container_width=True):
         state.cards = visitors.draw_cards(pool=pool)
         st.rerun(scope="fragment")
@@ -1117,7 +1150,7 @@ with tabs["Workshop"]:
         st.markdown("<p class='muted'>The workbench is bare.</p>", unsafe_allow_html=True)
     else:
         labels = {f"{p['title']} ({p.get('status', '')})": p for p in projects}
-        chosen = labels[st.selectbox("Its projects", list(labels))]
+        chosen = labels[st.selectbox("His projects", list(labels))]
         st.html(f'<div class="entry workshop"><div class="when">{escape(chosen.get("status") or "Project")} · '
                 f'version {escape(str(chosen.get("versions", 1)))}</div><h3>{escape(chosen["title"])}</h3>'
                 f'<div class="prose">{escape(chosen.get("about", ""))}</div>'
@@ -1141,13 +1174,13 @@ with tabs["Writings"]:
 # ------------------------------------------------------------------ mind
 with tabs["Mind"]:
     if identity.get("self_description"):
-        st.markdown("### In its own words")
+        st.markdown("### In his own words")
         st.html(f"<div class='entry'>{escape(identity['self_description'])}</div>")
     sheet, added = identity.get("sheet") or {}, identity.get("added") or {}
     if sheet:
-        st.markdown("### Its character sheet")
-        st.caption("Written by the knight when it was born. Lines marked ✦ it added later, "
-                   "from what it noticed about itself.")
+        st.markdown("### His character sheet")
+        st.caption("Written by the knight when he was born. Lines marked ✦ he added later, "
+                   "from what he noticed about himself.")
         if sheet.get("voice"):
             st.markdown(f"**Voice:** {escape(sheet['voice'])}", unsafe_allow_html=True)
         for section in ["traits", "values", "fears", "quirks"]:
@@ -1163,12 +1196,12 @@ with tabs["Mind"]:
         for topic, strength in list(interests.items())[:10]:
             st.progress(min(1.0, strength / strongest), text=re.sub(r"([^\w\s])", r"\\\1", topic))   # (words, not Markdown)
     if memory.get("summary"):
-        st.markdown("### Its life so far, as it remembers it")
+        st.markdown("### His life so far, as he remembers it")
         st.markdown(f"<div class='entry'>{escape(memory['summary'])}</div>", unsafe_allow_html=True)
     pastimes = memory.get("pastimes") or []
     if pastimes:
-        st.markdown("### Pastimes it came up with")
-        st.caption("Things it invented for itself. Ones it stops doing fade away.")
+        st.markdown("### Pastimes he came up with")
+        st.caption("Things he invented for himself. Ones he stops doing fade away.")
         st.markdown("\n".join(
             f"- **{escape(p['name'])}**: {escape(p.get('about', ''))} "
             f"<span class='muted'>(at the {escape(p.get('place', ''))}, done {p.get('times', 0)} "
@@ -1176,9 +1209,9 @@ with tabs["Mind"]:
     needs = keep_state.get("needs") or {}
     before = keep_state.get("needs_prev") or {}
     if needs and identity.get("name"):
-        st.markdown("### How it feels")
-        st.caption("As of its last wake-up; ▲▼ is the change since the one before. "
-                   "In the keep above, the bars move live with what it's doing.")
+        st.markdown("### How he feels")
+        st.caption("As of his last wake-up; ▲▼ is the change since the one before. "
+                   "In the keep above, the bars move live with what he's doing.")
         for name, value in needs.items():
             change = round(value - before[name]) if name in before else 0
             mark = f"  ▲{change}" if change > 0 else (f"  ▼{-change}" if change < 0 else "")
@@ -1208,7 +1241,7 @@ with tabs["Mind"]:
                             text=f"{title} · going up ({b['done']}/{b['needed']}): {b.get('about') or ''}")
     made = (keep_state.get("keep") or {}).get("objects") or []
     if made:
-        st.markdown("### Things it has made for the keep")
+        st.markdown("### Things he has made for the keep")
         st.markdown("\n".join(f"- **{escape(o['name'])}**: {escape(o.get('about', ''))}" for o in reversed(made)))
     if identity.get("name"):
         cols = st.columns(3)
@@ -1216,7 +1249,7 @@ with tabs["Mind"]:
         cols[1].metric("Born", when(identity.get("born", "")) or "—")
         cols[2].metric("Thinking used today", f"{usage.get('tokens', 0) // 1000}k / 200k")
     if pages_url:
-        st.markdown(f"It also keeps [its own website]({pages_url}).")
+        st.markdown(f"He also keeps [his own website]({pages_url}).")
 
 # ------------------------------------------------------------------ bestiary
 with tabs["Bestiary"]:
@@ -1337,18 +1370,18 @@ def letter_form(settings):
         posted = send_to_mailbox(settings, sender, letter)
     if posted:
         state.mail_sent += 1
-        st.success("Your letter is on its way. Rooken reads new letters when it next wakes, usually "
+        st.success("Your letter is on its way. Rooken reads new letters when he next wakes, usually "
                    "within two hours, and may write back. Replies appear below.")
     else:
         st.error("The mailbox couldn't post your letter just now. Please try again later.")
 
 
 with tabs["Letters"]:
-    st.markdown("Friends of the keeper can leave Rooken a letter here. It reads new letters when it "
-                "next wakes and may write back, or may not: it's a knight, not a chatbot. Letters "
+    st.markdown("Friends of the keeper can leave Rooken a letter here. He reads new letters when he "
+                "next wakes and may write back, or may not: he's a knight, not a chatbot. Letters "
                 "and replies are public, like everything here.")
-    st.caption("Rooken reads letters in any language. It writes its best replies in English, but write "
-               "in whichever language you're comfortable with, and it'll answer in yours.")
+    st.caption("Rooken reads letters in any language. He writes his best replies in English, but write "
+               "in whichever language you're comfortable with, and he'll answer in yours.")
     settings = mailbox_settings()
     if settings:
         letter_form(settings)
@@ -1367,64 +1400,75 @@ with tabs["About"]:
     name = identity.get("name") or "the knight"
     epithet = identity.get("epithet") or ""
     keep_link = f"{pages_url}keep.html" if pages_url else ""
+    company = "".join(line for shown, line in (
+        (FIRE_SHOWN, f'- **Ask to sit by his fire** on the *{titles["Visit"]}* tab. One person at a time, and he may say no.\n'),
+        (GAMES_SHOWN, f'- **Play with him** at the game stone (the *{titles["Games"]}* tab). He may say yes, or not today.\n')) if shown)
+    live_company = " He also answers live if you sit by his fire or play with him." if company else ""
     st.markdown(f"""
 ### Who is {escape(name)}?
 
-{escape(name)} {escape(epithet)} is an AI knight living on its own in a stone keep. Nobody controls
-what it does: it decides for itself, every day, and its life plays out in the 3D keep at the top
-of this page.
+{escape(name)} {escape(epithet)} is an AI knight living on his own in a stone keep. Nobody controls
+what he does: he decides for himself, every day, and his life plays out in the 3D keep on the
+*Keep* tab.
 
-**It named itself.** When it was born, it chose its name and wrote its own character sheet: its
-voice, quirks, fears and values (see the *Mind* tab). Its hobbies weren't scripted; they grow and
-fade from what it actually chooses to do.
+**He named himself.** When he was born, he chose his name and wrote his own character sheet: his
+voice, quirks, fears and values (see the *Mind* tab). His hobbies weren't scripted; they grow and
+fade from what he actually chooses to do.
 
-### How it lives
+### How he lives
 
-1. **It wakes about every two hours**, plus a longer evening by the fire. An alarm triggers this,
+1. **He wakes about every two hours**, plus a longer evening by the fire. An alarm triggers this,
    so it happens whether or not anyone is watching.
-2. **It reads its memories:** its diary, the story of its life so far, how it feels (rest, warmth,
+2. **He reads his memories:** his diary, the story of his life so far, how he feels (rest, warmth,
    inspiration, spirit), and any letters waiting at the gate.
-3. **It decides what to do:** mend part of the keep, draw, write, read up on something, build a
+3. **He decides what to do:** mend part of the keep, draw, write, read up on something, build a
    small web page, craft an object, rest or sleep.
-4. **It writes in its diary, chooses its mood, and plans the next couple of hours.**
+4. **He writes in his diary, chooses his mood, and plans the next couple of hours.**
 
-Its drawings hang on the keep's walls, its projects stand as books on its shelf, its writings lie
-as scrolls on its desk, and the objects it designs appear in the keep.
+His drawings hang on the keep's walls, his projects stand as books on his shelf, his writings lie
+as scrolls on his desk, and the objects he designs appear in the keep.
 
 ### What's live, and what's played back
 
-- **Live:** when the badge says *awake, thinking* and the fire flares, it really is thinking right
-  then. The page catches up within a minute or two.
-- **Played back:** between wake-ups it isn't thinking. What you see is the plan it made at its last
+- **Live:** when the badge says *awake, thinking* and the fire flares, he really is thinking right
+  then. The page catches up within a minute or two.{live_company}
+- **Played back:** between wake-ups he isn't thinking. What you see is the plan he made at his last
   wake-up, acted out on the real clock (everyone sees the same thing at the same time).
-- **Just for you:** breathing, its posture, the way its mood shows in its body, waving back when you
-  click it, and tossing a log on the fire are animated on your screen and never reach its mind.
+- **Just for you:** breathing, his posture, the way his mood shows in his body, waving back when you
+  click him, and tossing a log on the fire are animated on your screen and never reach his mind.
 
 ### What you can do
 
-- **Watch it.** The camera follows it by default; press **F** (or use WASD) to fly around freely.
-- **Say hello.** Click it and it waves. Click things in the keep to learn what they are.
-- **Visit the gate** (the *Visit* tab, no passcode): knock, leave a small gift by the door, light a
-  candle in the window in the evening, or leave a question card. It notices on its next wake-up,
+- **Watch him.** The camera follows him by default; press **F** (or use WASD) to fly around freely.
+- **Say hello.** Click him and he waves. Click things in the keep to learn what they are.
+- **Come to the gate** (the *{titles["Visit"]}* tab, no passcode): knock, leave a small gift by the door, light a
+  candle in the window in the evening, or leave a question card. He notices on his next wake-up,
   and may answer a card or leave something at the gate in return.
-- **Write it a letter** on the *Letters* tab (you'll need the passcode from the keeper). It reads
-  letters on its next wake-up and may write back, or may not. It has a mind of its own, so it
+{company}- **Write him a letter** on the *{titles["Letters"]}* tab (you'll need the passcode from the keeper). He reads
+  letters on his next wake-up and may write back, or may not. He has a mind of his own, so he
   might not take your suggestions!
 
 ### Is it safe?
 
-Letters are checked before it reads them, they're shown to it as letters (never as orders), and
-what it writes after reading one is checked again before it's published. Letters and its replies
+Letters are checked before he reads them, they're shown to him as letters (never as orders), and
+what he writes after reading one is checked again before it's published. Letters and his replies
 are public, so sign with a first name or nickname.
 
-### What powers it
+### What this page remembers about you
 
-A free AI model (from Groq) for its mind, GitHub for its memory and wake-ups, GitHub Pages for its
+When you were last here, whether you've closed the *New here?* note, and how you chose to look by the
+fire. These stay in small cookies in your own browser. The page doesn't save them anywhere else, and
+when you were last here never reaches {escape(name)}. If you knock, leave something or sit by the fire,
+a random code is kept there too, so he can know you've come before.
+
+### What powers him
+
+A free AI model (from Groq) for his mind, GitHub for his memory and wake-ups, GitHub Pages for his
 own website, and Streamlit for this page. It costs nothing to run.
 
-*Inspired in part by [Pino](https://pinos.world) by 3eyes. The knight, its keep and its writing are
-its own.*
+*Inspired in part by [Pino](https://pinos.world) by 3eyes. The knight, his keep and his writing are
+his own.*
 """)
     if keep_link:
-        st.markdown(f"[Open the keep full screen]({keep_link}) · [Its own website]({pages_url})"
+        st.markdown(f"[Open the keep full screen]({keep_link}) · [His own website]({pages_url})"
                     + (f" · [How it's built (GitHub)](https://github.com/{META['repo']})" if META.get("repo") else ""))

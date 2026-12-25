@@ -437,7 +437,7 @@ function buildWorld(st) {
   slab(cyl(.135, .17, GAME_SEAT - .02, 10), M.wood, [GAME_X, (GAME_SEAT - .02) / 2, GAME_Z], { jitter: .01 });
   for (const y of [.07, GAME_SEAT - .1]) slab(cyl(.168 - y * .09, .172 - y * .09, .025, 12), M.iron, [GAME_X, y, GAME_Z]);
   slab(box(.05, .012, .012), M.paper, [GAME_X + .41, GAME_TOP + .006, 4.33], { rot: [0, .5, 0] });             // a stub of chalk
-  info(g, [1.0, .5, .9], [GAME_X, GAME_TOP - .1, 4.05], ...(GAMES_OPEN ? ['The game stone', 'where the knight plays visitors over the wall (the Games tab)']
+  info(g, [1.0, .5, .9], [GAME_X, GAME_TOP - .1, 4.05], ...(GAMES_OPEN ? ['The game stone', 'where the knight plays visitors over the wall (the Play with Rooken tab)']
                                                                          : ['A flat stone on the low wall', '']));
   slab(cyl(.16, .24, 2.4, 6), M.woodD, [-8.8, 1.2, -2.2], { jitter: .05 });
   for (const [ry, rz, l, y] of [[.3, .9, 1.1, 1.9], [2.4, -.8, .9, 2.2], [4.2, .7, .8, 1.5], [1.2, -1.0, .7, 2.5]])
@@ -2811,8 +2811,8 @@ function setCam(mode, note) {
     + '<br>Press <b>F</b> to switch. Click things to learn what they are. 📍 goes somewhere, or finds what is about; double-click (or double-tap) the ground to go there.'
     + (touchy ? '<br>On a phone: the stick at the bottom left flies, ▲ ▼ go up and down, drag anywhere else to look.' : '')
     + '<br>Click Rooken to say hello. 🪵 tosses a log on the fire. (Both just for you: they don\'t reach Rooken.)'
-    + (injected ? '<br>To knock, leave a gift, light a candle or leave a question (these do reach it), use the <b>Visit</b> tab.'
-                : `<br>To knock, leave a gift, light a candle or leave a question (these do reach it), visit <a href="${HOME}" target="_blank">its home page</a>.`)
+    + (injected ? '<br>To knock, leave a gift, light a candle or leave a question (these do reach him), use the <b>' + esc(`Visit ${firstName()}`) + '</b> tab.'
+                : `<br>To knock, leave a gift, light a candle or leave a question (these do reach him), visit <a href="${HOME}" target="_blank">his home page</a>.`)
     + (jesterHere() ? '<br><label><input type="checkbox" id="notricks"> <b>No tricks, please</b></label>: the jester stays in the keep and leaves this page alone.' : '');
   if ($('notricks')) $('notricks').checked = noTricks();
   if (note) toast(note);
@@ -2951,7 +2951,7 @@ const PLACES = [['The keep', [7, 5, 11], [0, 1.4, 0]], ['The courtyard', [-6.5, 
   ['The north path'], ['High above', [10, 20, 32], [-4, 0, 2]]];
 const ANIMAL_NAMES = { crows: 'Crows', songbirds: 'Small birds', hares: 'Hares', deer: 'Deer', butterflies: 'Butterflies', owl: 'An owl', bats: 'Bats', fox: 'A fox', fish: 'Fish in the lake', cat: 'A stray cat',
   herd: 'A herd of deer, far out on the plain', flock: 'A flock over the forest', ducks: 'Ducks on the lake', hawk: 'A hawk over the hills', geese: 'Geese going south', fireflies: 'Fireflies over the meadow' };
-let hereI = 0;
+let hereI = 0, nowDoing = null;   // (nowDoing: what the caption says he is doing, for keepNow)
 // someone on the road, in a few words: a pedlar or a knight by name, a traveller by their trade
 const TRADE_SAYS = { minstrel: 'A minstrel', woodcutter: 'A woodcutter', herbalist: 'A herb-gatherer', messenger: 'A messenger', scholar: 'A wandering scholar' };
 function personLabel(a) {
@@ -2960,15 +2960,19 @@ function personLabel(a) {
   if (a.kind === 'knight') return `${p.name}, a knight on the road`;
   return `${TRADE_SAYS[p.form] || 'A traveller'} on the road`;
 }
-function whatsHere() {
+// everything about, nearest matters first: [its object, a few words, what sort it is, its id]
+function aboutList() {
   const list = [];
-  for (const [id, b] of beings) if (b?.root) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : 'Something is here']); }
-  for (const [k, m] of animalMarks) if (m?.root) list.push([m.root, ANIMAL_NAMES[k] || k]);
-  for (const m of passers.values()) if (m.root?.visible) list.push([m.root, `${m.label || 'Someone'}, passing along the road`]);
+  for (const [id, b] of beings) if (b?.root) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : 'Something is here', 'being', id]); }
+  for (const [k, m] of animalMarks) if (m?.root) list.push([m.root, ANIMAL_NAMES[k] || k, 'animal', k]);
+  for (const [id, m] of passers) if (m.root?.visible) list.push([m.root, `${m.label || 'Someone'}, passing along the road`, 'road', id]);
   const TRACE_SAYS = [[/-village-/, 'A village of reeds, on the lake'], [/-hollow-/, 'A hollow of glowing mushrooms, on the plain'],
     [/^burrow1-/, 'A hole in the courtyard, where something came up'], [/^burrow2-/, 'A line of fresh mounds, across the plain'],
     [/^kite[13]-/, 'A scrap of patterned silk, snagged on the stones']];
-  for (const [id, m] of traceMarks) if (m?.root) list.push([m.root, TRACE_SAYS.find(([re]) => re.test(id))?.[1] || 'Something left a mark here']);
+  for (const [id, m] of traceMarks) if (m?.root) list.push([m.root, TRACE_SAYS.find(([re]) => re.test(id))?.[1] || 'Something left a mark here', 'trace', id]);
+  return list;
+}
+function whatsHere(list = aboutList()) {
   for (let n = 0; n < list.length; n++) {
     const [obj, name] = list[hereI++ % list.length], box = new THREE.Box3();
     if (obj.userData.focus) {   // (far life, drawn in batches: it says where it is itself, or that it is not showing just now)
@@ -2988,6 +2992,39 @@ function whatsHere() {
   }
   toast('Nothing much about just now');
 }
+// What is going on, in a few rows, for the home page's "Happening now" (brain/observatory.html shows them as
+// plain text): only what this page is showing or has been told, never a guess. null while it is still loading.
+// A row's go is what its button does: 'him', 'look:sort:id', 'game', 'fire' or 'visit' (the way to help).
+const showing = o => { if (o.userData.focus) return !!o.userData.focus(); let v = false; if (o.visible) o.traverseVisible(x => { v ||= x.isMesh && !x.isSprite; }); return v; };
+const inWords = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
+const plainName = n => { const w = n.split(',')[0]; return w[0].toLowerCase() + w.slice(1); };
+window.keepNow = () => {
+  if (loading || !state?.identity?.name || !nowDoing) return null;
+  const now = Date.now(), rows = [{ key: 'him', text: nowDoing.text, note: nowDoing.note, go: 'him' }];
+  const list = aboutList().filter(([o]) => showing(o)), told = beingCaption(now), here = list.filter(l => l[2] === 'being');
+  for (const [o, name, , id] of here.slice(0, 2)) rows.push({ key: 'being-' + id, go: 'look:being:' + id, look: o.userData.horror ? 'Watch him' : 'Look',
+    text: o.userData.horror ? `Something is here. ${firstName()} keeps looking toward ${o.userData.hint || 'something'}.` : name + '.' });
+  if (told && !(here[0]?.[0].userData.horror && told.includes('keeps glancing'))) rows.push({ key: 'told', text: told.replace(/ \(📣[^)]*\)$/u, ''), go: (state?.creatures?.current || []).some(a => a.sign && a.help_open !== false && now < Date.parse(a.end) && Date.parse(a.start) - SIGNS_BEFORE <= now) ? 'visit' : '' });
+  if (G.table && ['asking', 'playing'].includes(G.table.status)) rows.push({ key: 'game', go: G.me === 'player' ? '' : 'game', look: 'Watch',
+    text: `${G.table.name || 'A visitor'} ${G.table.status === 'asking' ? 'is asking him to play' : 'is playing'} ${G.game?.name.toLowerCase() || 'a game'}${G.table.status === 'asking' ? '' : ' with him at the game stone'}.` });
+  if (FS.sit && ['coming', 'sitting', 'leaving'].includes(FS.sit.status)) rows.push({ key: 'fire', go: 'fire', look: 'Watch',
+    text: FS.me === 'sitter' ? 'You are sitting with him by the fire.' : `${FS.sit.name || 'A visitor'} is sitting with him by the fire.` });
+  const road = list.find(l => l[2] === 'road'), mark = list.find(l => l[2] === 'trace'), small = list.filter(l => l[2] === 'animal');
+  if (road) rows.push({ key: 'road', text: road[1] + '.', go: 'look:road:' + road[3], look: 'Look' });
+  if (small.length) rows.push({ key: 'small', text: `Also about: ${inWords(small.length > 4 ? [...small.slice(0, 3).map(l => plainName(l[1])), 'more'] : small.map(l => plainName(l[1])))}.`, go: 'look:animal:', look: 'Look' });
+  if (mark) rows.push({ key: 'mark', text: mark[1] + '.', go: 'look:trace:' + mark[3], look: 'Look' });
+  const w = wxNow(), sky = wxWords(w);
+  if (!['clear', 'cloudy'].includes(w.kind)) rows.push({ key: 'sky', text: `Outside: ${sky}.`, go: '' });
+  if (candlesNow > 0) rows.push({ key: 'candles', text: `${candlesNow === 1 ? 'A candle is' : candlesNow + ' candles are'} lit in the window.`, go: '' });
+  return rows.slice(0, 7);
+};
+window.keepLook = go => {
+  if (go === 'him') return setCam('follow');
+  if (go === 'game') { G.watch = true; G.closed = null; return gamePanel(); }
+  if (go === 'fire') { if (!FS.watch) { FS.watch = true; fireChip(); } return; }
+  const [, sort, id] = go.match(/^look:(\w+):(.*)$/) || [];
+  if (sort) whatsHere(aboutList().filter(([o, , s, i]) => s === sort && (!id || i === id) && showing(o)));
+};
 { const menu = $('placesMenu');
   menu.innerHTML = `<button data-i="here">✨ What is about?</button><button data-i="helped">📣 Who helped</button>` + PLACES.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
   menu.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -4102,6 +4139,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const caption = (state?.identity?.name || DEMO ? `${first} is ${doing.trim()}.${goal.note ? `<em>${esc(goal.note)}</em>` : ''}`
                                                  : `A knight sleeps in the ruined keep.<em>${esc(goal.note)}</em>`)
                   + (beingLine ? `<span class="being">${esc(beingLine)}</span>` : '');
+  nowDoing = { text: goal.awake ? `${first} is awake, thinking.` : `${first} is ${doing.trim()}.`, note: goal.note || '' };
   if (caption !== lastCaption) { $('caption').innerHTML = caption; lastCaption = caption; }
   const unwell = !goal.awake && seemsUnwell();
   $('badge').className = goal.awake ? 'awake' : unwell ? 'unwell' : '';
@@ -4579,6 +4617,7 @@ function teaseInit() {
 const noTricks = () => store.get('keep.noTricks') === '1';
 const jesterHere = () => CREATURE === 'jester' || (state?.creatures?.current || []).some(c => c.kind === 'jester');   // (the option shows only where he can be)
 $('help').addEventListener('change', e => { if (e.target.id === 'notricks') { store.set('keep.noTricks', e.target.checked ? '1' : '0'); if (e.target.checked) takeBack(); } });
+const takeTab = t => t.startsWith('Visit ') ? 'Visit' : t.startsWith('Play with ') ? 'Games' : t.startsWith('Write to ') ? 'Letters' : t;   // (home.TITLES)
 const TAKE = { tabs: { Diary: "Jester's Diary", Visit: 'Visit ME', Games: 'Rigged Games', Gallery: 'Gallery of Me', Workshop: 'Prop Workshop', Writings: 'My Writings',
     Mind: 'Mischief Mind', Bestiary: 'Bestiary (+1: me)', Letters: 'Fan Letters', About: 'About Me!' },
   own: { name: n => n + ' & the Jester', places: () => '🎪', logbtn: () => '🤹', helpbtn: () => '?!' }, title: "The Jester's Keep ✶",
@@ -4619,7 +4658,7 @@ function takeover(ms = 9000) {
   if (noTricks() || takeOn()) return false;
   const tilt = () => ((Math.random() - .5) * 5).toFixed(1) + 'deg', style = () => TAKE.css.replace('VAR', tilt());
   const P = takeParent(), items = [];
-  if (P) for (const p of P.document.querySelectorAll('[role="tab"] p, [role="tab"] div > p')) { const t = p.textContent.trim(); if (TAKE.tabs[t]) items.push({ el: p, mine: TAKE.tabs[t], style: style() }); }
+  if (P) for (const p of P.document.querySelectorAll('[role="tab"] p, [role="tab"] div > p')) { const t = takeTab(p.textContent.trim()); if (TAKE.tabs[t]) items.push({ el: p, mine: TAKE.tabs[t], style: style() }); }
   // (on its own, as the full-screen keep, this page is the one with the browser tab: it plants the same script in itself)
   const host = P || (() => { if (!window.__jesterTO) { const s = document.createElement('script'); s.textContent = TAKE_PARENT; document.head.appendChild(s); } return window; })();
   takeHost = host; host.__jesterTO.start(items, TAKE.title, maskIcon(), ms);
@@ -5684,7 +5723,7 @@ function noticeBeing(b, a, seconds) {
 // People on the road have their own choreography, so for them only the occasional glance.
 let trackUntil = -10, trackGuard = false, hideUntil = -10, nextLook = 0;
 const trackAt = new THREE.Vector3();
-const firstName = () => (state?.identity?.name || 'Rooken').split(' ')[0];
+function firstName() { return (state?.identity?.name || 'Rooken').split(' ')[0]; }   // (hoisted: the help text is written before this line is reached)
 function bodyBox(root) {   // its body, without mist or glow sprites
   const box = new THREE.Box3(); root.updateMatrixWorld(true);
   root.traverse(o => { if (!o.isMesh || o.isSprite) return; for (let v = o; v; v = v.parent) if (!v.visible) return; box.union(new THREE.Box3().setFromObject(o)); });
@@ -5738,7 +5777,7 @@ function beingCaption(now) {
   return hid && current(now).action !== 'sleep' ? `${firstName()} keeps glancing toward ${beings.get(hid.id).root.userData.hint}.` : '';
 }
 const SIGNS_BEFORE = 20 * 60000;   // its signs begin this long before it arrives (visitors.HELP_SIGNS)
-const visitWhere = () => window.parent !== window ? 'the Visit tab below' : 'the Visit tab on its home page';
+const visitWhere = () => window.parent !== window ? `the Visit ${firstName()} tab` : `the Visit ${firstName()} tab on his home page`;
 // The roll of helpers (state.creatures.helpers, from Rooken's encounter log): recent deeds, newest
 // first, with a small count of each name's deeds. Not a ranking, and only screened names.
 function rollLine(d, counts, knight) {

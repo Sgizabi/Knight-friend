@@ -52,6 +52,28 @@ def signs(labels):
     return "\n".join(rules)
 
 
+# What three of the tabs say. The code, the signs and the groups below keep the short names.
+TITLES = {"Visit": "Visit {}", "Games": "Play with {}", "Letters": "Write to {}"}
+INVITES = {
+    "Visit": "Knock, leave a gift, light a candle, or ask to sit by his fire.",
+    "Games": "Call him over to the game stone. He may say yes, or not today.",
+    "Letters": "Leave a letter at the gate. You'll need the keeper's passcode.",
+}
+
+
+def titles(labels, identity):
+    first = (str(identity.get("name") or "").split() or ["the knight"])[0]
+    return {label: TITLES.get(label, "{}").format(first if label in TITLES else label) for label in labels}
+
+
+def destination(label, title, fire=True):
+    invite = INVITES.get(label)
+    if label == "Visit" and not fire:   # (his fire isn't open to visitors: never offer it)
+        invite = "Knock, leave a gift, light a candle, or leave him a question."
+    return (f'<h2 class="destination">{escape(title)}</h2>'
+            + (f'<p class="invite">{escape(invite)}</p>' if invite else ""))
+
+
 GROUPS = {"Keep": "Life", "Workshop": "His work", "Visit": "Company"}
 
 

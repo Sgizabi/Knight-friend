@@ -9,7 +9,7 @@
   --wood: #1c2c26;
   --book: Georgia, "Times New Roman", serif;
   --display: "Baskerville Old Face", Baskerville, "Palatino Linotype", Georgia, serif;
-  --rail: clamp(12rem, 16.5vw, 16rem);
+  --rail: clamp(13.6rem, 16.5vw, 16rem);
   --edge: clamp(1.4rem, 3vw, 4rem);
 }
 [data-testid=stAppViewContainer], .stApp { background: var(--ground); color: var(--paper); }
@@ -88,7 +88,7 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   gap: 0;
   align-items: stretch;
   overflow: auto;
-  padding: 1.4rem 1.1rem 1rem;
+  padding: 1.4rem .5rem 1rem 1.1rem;
   scrollbar-width: thin;
 }
 .stTabs [role=tab] {
@@ -97,7 +97,8 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   justify-content: flex-start;
   gap: .9rem;
   height: 2.8rem;
-  padding: 0 .7rem;
+  padding: 0 .3rem 0 .7rem;
+  white-space: nowrap;
   color: var(--paper);
   border-radius: 0;
   overflow: visible;
@@ -105,7 +106,7 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .stTabs [role=tab]:last-child { margin-top: 1.4rem; }
 .stTabs [role=tab] p { font: 1.16rem/1.2 var(--book); color: inherit; }
 .stTabs [role=tab]::before {
-  content: ""; width: 1.35rem; height: 1.35rem;
+  content: ""; flex: none; width: 1.35rem; height: 1.35rem;
   background: #a2b69d;
   mask: var(--sign) center / contain no-repeat;
 }
@@ -131,6 +132,35 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .stTabs .destination { margin: 0; padding: 0; font-size: 2.2rem; color: var(--brass); }
 .stTabs [role=tabpanel] [data-testid=stMarkdownContainer] p { overflow-wrap: anywhere; }
 .stTabs [data-testid=stForm] { border-color: var(--rule); background: #1a2520; }
+/* The notes under the keep: what is going on now, and what you missed or who he is (brain/welcome.py). */
+.today { display: grid; grid-template-columns: 56.2% 1fr; margin: 1.1rem 0 .4rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
+.today > * { min-width: 0; overflow-wrap: anywhere; font: 1.1rem/1.45 var(--book); }
+.today .happening { padding-right: 3.2vw; }
+.today .happening:only-child { grid-column: 1/-1; padding-right: 0; }
+.today .happening + * { border-left: 1px solid var(--rule); padding-left: 3.2vw; }
+.today details { grid-column: 2; border-left: 1px solid var(--rule); padding: .5rem 0 0 3.2vw; }
+.today .section-mark { margin-bottom: .35rem; }
+.today .section-mark:focus { outline: none; }
+.today p { margin: 0 0 .5rem; }
+.today ul { list-style: none; margin: 0; padding: 0; }
+.today li { display: flex; align-items: center; justify-content: space-between; gap: .2rem 1.2rem; margin: 0; padding: .42rem 0; min-height: 44px; box-sizing: border-box; }
+.today li + li { border-top: 1px solid #263430; }
+.today li em { display: block; color: var(--ash); font-size: .98rem; }
+.today .welcome li { min-height: 0; }
+.today button {
+  flex: none; min-height: 44px; margin: -.42rem 0; padding: 0 .1rem; border: 0; background: none; cursor: pointer;
+  color: var(--brass); font: italic 1.05rem var(--book); text-align: right;
+}
+.today button:hover { text-decoration: underline; }
+.today :is(button, summary):focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.today .ways { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .35rem; }
+.today .ways button { margin: 0; }
+.today .close-welcome { color: var(--ash); }
+.today summary { cursor: pointer; color: var(--ash); font-style: italic; padding: .55rem 0; }
+.met .today .welcome { display: none; }
+.met .today:not(:has(.since)) { grid-template-columns: 1fr; }
+.met .today:not(:has(.since)) .happening { padding-right: 0; }
+.stTabs .invite { font: 1.12rem/1.5 var(--book); color: var(--ash); margin: .1rem 0 .4rem; }
 .leaves { display: grid; grid-template-columns: 56.2% 1fr; margin-top: 1rem; }
 .leaves article { overflow-wrap: anywhere; min-width: 0; font: 1.43rem/1.48 var(--book); }
 .leaves article:first-child:not(:only-child) { padding-right: 4vw; }
@@ -252,6 +282,11 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .sky { margin-top: .55rem; gap: .55rem; font-size: .8rem; }
   .weather-cut { width: 1.85rem; }
   .sky time { display: inline; font-size: 1rem; margin-right: .6rem; }
+  .today { display: block; margin-top: .6rem; padding-bottom: .9rem; }
+  .today > * { font-size: 1.05rem; }
+  .today .happening { padding: 0; }
+  .today .happening + *, .today details { border-left: none; border-top: 1px solid var(--rule); padding: .9rem 0 0; margin-top: .6rem; }
+  .today details { padding-top: .2rem; }
   .leaves { display: block; margin-top: .25rem; }
   .leaves article, .leaves .field { font-size: 1.08rem; }
   .leaves article + .field { border-left: none; padding: 1rem 0 0; margin-top: .85rem; border-top: 1px solid var(--rule); }
