@@ -1,51 +1,14 @@
 {
-  "start": "2026-12-25T02:40:58+00:00",
+  "start": "2026-12-25T05:00:38+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-25T05:00:38+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Is the roof really solid enough?"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need a better inventory list for glass shards."
-      ]
-    },
-    {
-      "place": "tower",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "The wind sounds like a kettle whistling."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 30,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope I wake before the next gust."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-25T04:30:32+00:00",
-  "live_thought": {
-    "text": "The fire crackles, wind hammers the stones, I stay warm.",
-    "time": "2026-12-25T04:30:32+00:00"
-  }
+  ]
 }
