@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-25T13:00:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-25T13:00:37+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "Keep the glass shards safe and make a tidy portable holder.",
+  "thought": "The wind is still rattling the east wall, but the puzzle pieces are neat and the fire is humming like a coworker."
 }

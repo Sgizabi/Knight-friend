@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-25T11:00:36+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-25T12:30:37+00:00",
+    "applied_until": "2026-12-25T13:00:35+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -54,18 +54,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-25T13:00:34+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-25T13:00:37+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Keep the glass shards safe and make a tidy portable holder.",
+    "thought": "The wind is still rattling the east wall, but the puzzle pieces are neat and the fire is humming like a coworker."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 60.4,
-    "inspiration": 79.7,
-    "spirit": 69.9
+    "warmth": 58.9,
+    "inspiration": 80.8,
+    "spirit": 69.4
   },
   "needs_prev": {
     "rest": 100.0,
@@ -73,7 +73,7 @@
     "inspiration": 79.7,
     "spirit": 69.9
   },
-  "needs_at": "2026-12-25T13:00:34+00:00",
+  "needs_at": "2026-12-25T13:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3070,5 +3070,5 @@
       }
     }
   },
-  "exported": "2026-12-25T13:00:34+00:00"
+  "exported": "2026-12-25T13:00:37+00:00"
 }
