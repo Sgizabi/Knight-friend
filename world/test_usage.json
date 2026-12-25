@@ -1,8 +1,8 @@
 {
   "date": "2026-12-25",
-  "tokens": 25732,
+  "tokens": 43381,
   "by_model": {
-    "openai/gpt-oss-120b": 25732
+    "openai/gpt-oss-120b": 43381
   },
   "runs": [
     {
@@ -12,6 +12,10 @@
     {
       "note": "What came by, in his diary",
       "tokens": 13271
+    },
+    {
+      "note": "Choices with a new story, three moments",
+      "tokens": 17649
     }
   ]
 }
