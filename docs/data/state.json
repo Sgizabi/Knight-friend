@@ -37,7 +37,7 @@
   "plan": {
     "start": "2026-12-25T11:00:36+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-25T12:00:43+00:00",
+    "applied_until": "2026-12-25T12:30:37+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -48,13 +48,13 @@
       }
     ],
     "live_thought": {
-      "text": "The stone feels warm, the wind's ticking keeps me awake.",
-      "time": "2026-12-25T12:00:43+00:00"
+      "text": "Stone still warm, wind keeps tapping the window.",
+      "time": "2026-12-25T12:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T12:00:43+00:00",
+    "since": "2026-12-25T12:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -63,17 +63,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 60.4,
+    "inspiration": 79.7,
+    "spirit": 69.9
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 61.9,
     "inspiration": 78.5,
     "spirit": 70.4
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 64.9,
-    "inspiration": 75.9,
-    "spirit": 71.4
-  },
-  "needs_at": "2026-12-25T12:00:43+00:00",
+  "needs_at": "2026-12-25T12:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -131,14 +131,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2802,7 +2802,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T12:00:43+00:00",
+    "updated": "2026-12-25T12:30:37+00:00",
     "seen_until": "2026-12-25T02:25:46+00:00"
   },
   "gift_count": 1,
@@ -3074,5 +3074,5 @@
       }
     }
   },
-  "exported": "2026-12-25T12:00:43+00:00"
+  "exported": "2026-12-25T12:30:37+00:00"
 }
