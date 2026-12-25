@@ -79,15 +79,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-25T03:30:49+00:00",
+    "applied_until": "2026-12-25T04:00:55+00:00",
     "live_thought": {
-      "text": "The wind hammers stone, I watch from the tower.",
-      "time": "2026-12-25T03:30:49+00:00"
+      "text": "Wind rattles, stone sighs, I’ll linger a bit longer.",
+      "time": "2026-12-25T04:00:55+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-25T03:30:49+00:00",
+    "since": "2026-12-25T04:00:55+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -95,18 +95,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 44.6,
+    "warmth": 81.9,
+    "inspiration": 52.2,
+    "spirit": 80.3
+  },
+  "needs_prev": {
     "rest": 39.2,
     "warmth": 84.8,
     "inspiration": 50.8,
     "spirit": 81.1
   },
-  "needs_prev": {
-    "rest": 39.5,
-    "warmth": 86.1,
-    "inspiration": 50.8,
-    "spirit": 82.5
-  },
-  "needs_at": "2026-12-25T03:30:49+00:00",
+  "needs_at": "2026-12-25T04:00:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -164,14 +164,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2835,7 +2835,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-25T03:30:49+00:00",
+    "updated": "2026-12-25T04:00:55+00:00",
     "seen_until": "2026-12-25T02:25:46+00:00"
   },
   "gift_count": 1,
@@ -2907,6 +2907,12 @@
         "end": "2026-12-26T09:42:57+00:00",
         "kind": "clear",
         "intensity": 0.87
+      },
+      {
+        "start": "2026-12-26T09:42:57+00:00",
+        "end": "2026-12-26T16:11:57+00:00",
+        "kind": "rain",
+        "intensity": 0.36
       }
     ],
     "effects": {
@@ -2977,11 +2983,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-25T03:00:00+00:00",
-      "end": "2026-12-25T04:00:00+00:00",
-      "kinds": []
-    },
-    {
       "start": "2026-12-25T04:00:00+00:00",
       "end": "2026-12-25T05:00:00+00:00",
       "kinds": []
@@ -3022,6 +3023,19 @@
         "crows",
         "songbirds",
         "herd",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-25T11:00:00+00:00",
+      "end": "2026-12-25T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "flock",
         "ducks"
       ]
     }
@@ -3103,5 +3117,5 @@
       }
     }
   },
-  "exported": "2026-12-25T03:30:49+00:00"
+  "exported": "2026-12-25T04:00:55+00:00"
 }
