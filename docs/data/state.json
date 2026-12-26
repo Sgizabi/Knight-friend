@@ -96,17 +96,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-26T17:30:41+00:00",
+    "since": "2026-12-26T17:31:59+00:00",
     "place": "window",
     "action": "gaze",
     "emote": "exclaim",
-    "note": "I stay at the workbench and keep my eyes on the axolotl.",
-    "thought": "Another weird critter. Better watch it for now."
+    "note": "I keep my eyes on the axolotl from the bench. I note its gills glow brighter as it drifts nearer.",
+    "thought": "It looks like it just wants the heat, nothing else."
   },
   "needs": {
     "rest": 77.0,
     "warmth": 71.3,
-    "inspiration": 88.7,
+    "inspiration": 89.7,
     "spirit": 72.3
   },
   "needs_prev": {
@@ -115,7 +115,7 @@
     "inspiration": 88.7,
     "spirit": 72.8
   },
-  "needs_at": "2026-12-26T17:30:41+00:00",
+  "needs_at": "2026-12-26T17:31:59+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3002,7 +3002,7 @@
         "caption_at": "2026-12-26T17:30:42+00:00",
         "chose": {
           "choice": "watch",
-          "at": "2026-12-26T17:30:41+00:00"
+          "at": "2026-12-26T17:31:59+00:00"
         },
         "where": "keep",
         "render": "axolotl",
@@ -3089,5 +3089,5 @@
       }
     }
   },
-  "exported": "2026-12-26T17:30:42+00:00"
+  "exported": "2026-12-26T17:31:59+00:00"
 }
