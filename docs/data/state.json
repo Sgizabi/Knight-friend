@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T20:00:43+00:00",
+    "applied_until": "2026-12-26T20:30:47+00:00",
     "live_thought": {
-      "text": "The pages feel like cool stone under my fingers.",
-      "time": "2026-12-26T20:00:43+00:00"
+      "text": "Stone cold, fire warm, mind still ticking",
+      "time": "2026-12-26T20:30:47+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-26T20:00:43+00:00",
+    "since": "2026-12-26T20:30:47+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.8,
+    "warmth": 73.0,
+    "inspiration": 82.5,
+    "spirit": 69.1
+  },
+  "needs_prev": {
     "rest": 64.7,
     "warmth": 68.2,
     "inspiration": 82.5,
     "spirit": 69.5
   },
-  "needs_prev": {
-    "rest": 66.4,
-    "warmth": 67.0,
-    "inspiration": 82.1,
-    "spirit": 70.0
-  },
-  "needs_at": "2026-12-26T20:00:43+00:00",
+  "needs_at": "2026-12-26T20:30:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2744,7 +2744,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T20:00:43+00:00",
+    "updated": "2026-12-26T20:30:47+00:00",
     "seen_until": "2026-12-26T18:55:58+00:00"
   },
   "gift_count": 1,
@@ -3036,5 +3036,5 @@
       }
     }
   },
-  "exported": "2026-12-26T20:00:43+00:00"
+  "exported": "2026-12-26T20:30:47+00:00"
 }
