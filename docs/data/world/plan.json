@@ -1,51 +1,56 @@
 {
-  "start": "2026-12-26T13:01:44+00:00",
-  "mood": "content",
+  "start": "2026-12-26T15:01:42+00:00",
+  "mood": "curious",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to sharpen the chisel again"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up hands",
       "thoughts": [
-        "Rain makes the flame dance oddly"
+        "The fire's hiss sounds like a tired engine."
       ]
     },
     {
-      "place": "bookshelf",
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "tighten the shelf brackets",
+      "thoughts": [
+        "These bolts are as stubborn as a mule."
+      ]
+    },
+    {
+      "place": "glasshouse",
       "action": "gaze",
       "minutes": 20,
       "emote": "heart",
-      "note": "",
+      "note": "check seed sprout",
       "thoughts": [
-        "Wonder if the shelf will hold another puzzle"
+        "That seed is pushing up like a tiny skyscraper."
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "",
+      "emote": "music",
+      "note": "update inventory list",
       "thoughts": [
-        "Logs are still too dry for a strong fire"
+        "Need a better spot for the broken shards."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "inspect roof tiles",
+      "thoughts": [
+        "Hope the rain doesn't find a new hole."
       ]
     }
-  ],
-  "applied_until": "2026-12-26T14:30:36+00:00",
-  "live_thought": {
-    "text": "Rain taps stone, I watch the fire.",
-    "time": "2026-12-26T14:30:36+00:00"
-  }
+  ]
 }

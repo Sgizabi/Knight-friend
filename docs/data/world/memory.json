@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I measure stone with my thumb and count each step on the cracked stair before I climb. I keep the fire like a coworker, talking to it while I work. I mend the courtyard doorway, the hearth, the window, the tower stair, the east wall and the roof, and I raised the forge, woodshed, glasshouse and bathhouse last month. I built the Stone‑Fit Puzzle and play it often, counting stones since November. I collect broken glass shards in my pocket and store them for later repairs. I watch the birds and crows that linger, noting their timing. I fear the roof collapsing and being forgotten. I keep a list of repairs and inventory, and I write letters about odd visitors like fog‑eyed mist and the bell‑crab. Snow piles on the roof, wind rattles the east wall, and I keep adjusting the mortar. I finish puzzles, pack them tight, and slip new shards into my pouch when I find cracks.",
   "interests": {
-    "repair": 17.037,
-    "craft": 17.037,
-    "stone puzzles": 4.405,
-    "glass shards": 3.395,
-    "fire maintenance": 2.666,
-    "crows": 2.599,
-    "puzzle design": 1.572,
-    "snow": 1.474,
-    "rain sounds": 1.0,
-    "stone shards": 0.96,
-    "glasshouse upkeep": 0.96,
-    "rain effect on roof": 0.96,
-    "moth behavior": 0.96,
-    "animal behavior": 0.922
+    "repair": 16.356,
+    "craft": 16.356,
+    "stone puzzles": 5.229,
+    "glass shards": 4.259,
+    "fire maintenance": 2.559,
+    "crows": 2.495,
+    "puzzle design": 1.509,
+    "snow": 1.415,
+    "rain patterns": 1.0,
+    "bird behavior": 1.0,
+    "rain sounds": 0.96,
+    "stone shards": 0.922,
+    "glasshouse upkeep": 0.922,
+    "rain effect on roof": 0.922
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 6,
+  "entries_since_condense": 7,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 151,
-      "strength": 12.711,
+      "strength": 12.203,
       "last": "2026-12-26T02:36:47+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 26,
-      "strength": 4.363,
+      "strength": 4.188,
       "last": "2026-12-25T13:00:38+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Rain taps stone, I watch the fire."
   ],
   "last_glance": "2026-12-26T14:30:36+00:00",
-  "visits_seen_until": "2026-12-26T12:55:39+00:00",
+  "visits_seen_until": "2026-12-26T14:55:38+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "crows",
-    "fire maintenance",
+    "bird behavior",
     "glass shards",
-    "rain sounds",
+    "rain patterns",
     "stone puzzles"
   ]
 }

@@ -35,75 +35,80 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 302,
-    "last_wake": "2026-12-26T13:01:45+00:00",
+    "wakeups": 303,
+    "last_wake": "2026-12-26T15:01:42+00:00",
     "nights_slept_through": 147
   },
   "plan": {
-    "start": "2026-12-26T13:01:44+00:00",
-    "mood": "content",
+    "start": "2026-12-26T15:01:42+00:00",
+    "mood": "curious",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need to sharpen the chisel again"
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "sigh",
+        "note": "warm up hands",
         "thoughts": [
-          "Rain makes the flame dance oddly"
+          "The fire's hiss sounds like a tired engine."
         ]
       },
       {
-        "place": "bookshelf",
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "tighten the shelf brackets",
+        "thoughts": [
+          "These bolts are as stubborn as a mule."
+        ]
+      },
+      {
+        "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
         "emote": "heart",
-        "note": "",
+        "note": "check seed sprout",
         "thoughts": [
-          "Wonder if the shelf will hold another puzzle"
+          "That seed is pushing up like a tiny skyscraper."
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "music",
+        "note": "update inventory list",
         "thoughts": [
-          "Logs are still too dry for a strong fire"
+          "Need a better spot for the broken shards."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "inspect roof tiles",
+        "thoughts": [
+          "Hope the rain doesn't find a new hole."
         ]
       }
-    ],
-    "applied_until": "2026-12-26T15:00:38+00:00",
-    "live_thought": {
-      "text": "Rain taps stone, I watch the fire.",
-      "time": "2026-12-26T14:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-26T15:00:39+00:00",
-    "place": "raise:4",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-26T15:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue building the north‑path stone nook",
-    "thought": "The rain taps steady, the fire hums, the stone puzzle sits ready. I could add another piece or get the Stone Nook a bit further along."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 91.6,
-    "warmth": 59.9,
+    "rest": 82.6,
+    "warmth": 66.9,
     "inspiration": 82.4,
-    "spirit": 72.4
+    "spirit": 75.2
   },
   "needs_prev": {
     "rest": 91.3,
@@ -111,7 +116,7 @@
     "inspiration": 82.4,
     "spirit": 72.9
   },
-  "needs_at": "2026-12-26T15:00:39+00:00",
+  "needs_at": "2026-12-26T15:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2673,7 +2678,7 @@
         "about": "a place to sort and catalog broken glass pieces",
         "place": "stone-nook",
         "plot": 4,
-        "done": 1,
+        "done": 2,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -2740,8 +2745,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T14:30:36+00:00",
-    "seen_until": "2026-12-26T12:55:39+00:00"
+    "updated": "2026-12-26T15:01:42+00:00",
+    "seen_until": "2026-12-26T14:55:38+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3031,5 +3036,5 @@
       }
     }
   },
-  "exported": "2026-12-26T15:00:39+00:00"
+  "exported": "2026-12-26T15:01:42+00:00"
 }
