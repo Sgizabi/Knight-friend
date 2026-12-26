@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-18T02:01:38+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I nudged the last piece into the shelf slot. It fit with a dull thud. The fire popped, as if annoyed. I saw a tiny icicle hanging from the window frame, dripping onto the desk. I wondered if the glasshouse seedlings will survive the night.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T02:40:44+00:00",
     "activity": "evening",
     "mood": "content",
@@ -502,6 +493,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I put the new stone puzzle on the shelf. It sits among the books, a quiet stack. Snow keeps piling against the window, thick and bright. A mouse darted past the hearth and vanished under a crate. I told the fire it could take a break, but it kept crackling. The shelf feels sturdier than I thought.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-26T01:01:40+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "music",
+    "text": "I measured the north slab crack again. It’s still the same width, so I tucked the shard deeper. A fox slipped past the roof edge, its tail a dark flash against the snow. The sky is bright, almost blinding, but the cold stays manageable.",
     "creations": []
   }
 ]

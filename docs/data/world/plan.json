@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-25T23:02:00+00:00",
+  "start": "2026-12-26T01:01:40+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Need to update the crack log"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Sharpening tools feels oddly satisfying"
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire is stubbornly warm"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Those pieces look oddly satisfying"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 25,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to note the mouse route"
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Snow will be louder tomorrow"
+        "Snow makes the flames look like tiny lanterns"
       ]
     }
-  ],
-  "applied_until": "2026-12-26T00:30:48+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone warm, snow whispers outside.",
-    "time": "2026-12-26T00:30:48+00:00"
-  }
+  ]
 }
