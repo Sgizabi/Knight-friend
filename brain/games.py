@@ -464,6 +464,11 @@ NO_LINES = {   # (shown by the page, not said by him: he never hears the ask)
 }
 
 
+def invitation_choice(value):
+    """Only an explicit yes or no is a choice. A missing or garbled answer stays quiet."""
+    return {"true": True, "false": False}.get(str(value).lower())
+
+
 def practice(row):
     """What his games of one kind have taught him: a loss teaches twice what a win or a draw does; at most +.08
     (about 20 games' worth: past that, practice alone doesn't make him better)."""
@@ -743,7 +748,7 @@ class Table:
         if reply:
             try:
                 data = json.loads(re.search(r"\{[\s\S]*\}", reply).group(0))
-                play = data.get("play") is True or str(data.get("play")).lower() == "true"
+                play = invitation_choice(data.get("play"))
                 line = clean_line(str(data.get("line") or ""))
             except (AttributeError, ValueError):
                 play = None

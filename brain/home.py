@@ -310,7 +310,7 @@ def correspondence(item, when):
         reply = (f'<div class="when">Rooken replied</div>'
                  f'<div class="prose" dir="auto">{escape(item["reply"])}</div>')
     else:
-        reply = '<div class="muted">It read this, but didn’t write back.</div>'
+        reply = '<div class="muted">No reply was recorded.</div>'
     # The wake recorded in letters.jsonl can be later than the visitor's submission.
     return dated(item, f"From {who} · recorded", body + f'<div class="reply">{reply}</div>', when, "letter")
 

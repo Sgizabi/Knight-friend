@@ -555,7 +555,9 @@ def read_reply(reply, plan):
         return None, None
     if not isinstance(data, dict):
         return None, None
-    sit = data.get("sit") is True or str(data.get("sit")).lower() == "true"
+    sit = games.invitation_choice(data.get("sit"))
+    if sit is None:
+        return None, None
     things = data.get("things") if isinstance(data.get("things"), dict) else {}
     out = {"open": clean(data.get("open")), "quiet": clean(data.get("quiet")), "bye": clean(data.get("bye"), 160),
            "things": {t: w for t in plan["things"] if (w := clean(things.get(t)))}}
@@ -636,6 +638,8 @@ class Hearth:
             public["age"] = round(now - s["since"], 2)
             public["lines"] = [{k: l[k] for k in ("id", "who", "text", "kind", "act")} for l in s["lines"] if l["at"] <= now][-8:]
             if mine:
+                if s["status"] == "declined":
+                    public["reason"] = s["reason"]
                 q = s.get("question")
                 if q and q["at"] <= now:
                     public["replies"] = [[f"r{i}", say] for i, (_, say) in enumerate(q["opt"]["replies"], 1)] + [[SMILE, SMILE_SAY]]
@@ -689,7 +693,11 @@ class Hearth:
         reply = self.speak(system, sit_prompt(state, name, plan, today, context), SIT_TOKENS, True) if self.speak else None
         sit, said = read_reply(reply, plan)
         if said is not None and self.check:
-            if self.check("\n".join(f"- {t}" for t in public_lines(said))) is not True:
+            if sit is False:
+                # Only the opening can be spoken. Withholding it doesn't undo his no.
+                if said["open"] and self.check(f"- {said['open']}") is not True:
+                    said["open"] = ""
+            elif self.check("\n".join(f"- {t}" for t in public_lines(said))) is not True:
                 sit, said = None, None     # the check wouldn't pass it (or couldn't run): no sitting
         with self.lock:
             s = self.s

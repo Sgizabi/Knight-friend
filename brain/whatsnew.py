@@ -1,11 +1,14 @@
 """The What's New tab: "Since you were here", counted from his own public records at page load, beside "Happening
-now", which brain/observatory.html fills in from what the keep itself is showing. No model is asked. Nothing about
-the visitor is saved but two times in their own browser: when they were last here (SEEN), and the newest thing they
-have been shown here (READ), so the dot on the tab goes out."""
+now", which brain/observatory.html fills in from what the keep itself is showing. Gift news uses the existing
+browser code. Only two times are kept for news: last visit (SEEN) and newest announcement shown (READ)."""
 import datetime as dt
 from html import escape
 
 import chronicle
+import home
+import known
+import possessions
+import visitors
 
 SEEN, READ = "keep_seen", "keep_read"
 GAP = 45 * 60   # seconds away before coming back counts as another visit (the same number in observatory.html)
@@ -85,6 +88,57 @@ def news(since, now, diary, entries, records, letters, answers, gate):
     return lines, int(max(big).timestamp()) if big else 0
 
 
+def gift_news(now, who, gifts, gallery, pastimes):
+    """Latest completed use per retained gift. Match before filtering by giver, so even
+    a duplicate number on someone else's gift rules it out. Never read his impression."""
+    if (not isinstance(who, str) or not known.WHO.fullmatch(who)
+            or not isinstance(gifts, list) or len(gifts) > possessions.KEPT
+            or not all(isinstance(g, dict) and isinstance(g.get("item"), str) for g in gifts)):
+        return []
+    found = []
+    for gift in possessions.references(gifts).values():
+        if gift.get("who") != who or not chronicle.public(gift):
+            continue
+        use = gift.get("last_use")
+        arrived = chronicle.moment(gift.get("time"))
+        used = chronicle.moment(use.get("time")) if chronicle.public(use) else None
+        if not (arrived and used and arrived <= used <= now):
+            continue
+        item = escape(visitors.GIFTS[gift["item"]][0].removeprefix("a "))
+        tab = None
+        if use.keys() == {"time", "object"} and (title := chronicle.words(use["object"])):
+            line = f'He kept your {item} nearby while he made “{escape(title)}”.'
+        elif use.keys() == {"time", "file"} and chronicle.words(use["file"]).startswith("gallery/"):
+            drawings = [g for g in gallery if isinstance(g, dict) and g.get("file") == use["file"]]
+            if len(drawings) != 1 or not chronicle.public(drawings[0]):
+                continue
+            drawing = drawings[0]
+            made, title = chronicle.moment(drawing.get("time")), chronicle.words(drawing.get("title"))
+            if not (title and made and arrived <= made <= used):
+                continue
+            line = f'He used your {item} as a reference for “{escape(title)}”.'
+            tab = "Gallery" if drawing in gallery[-48:] else "Archive"
+        elif use.keys() == {"time", "pastime"} and chronicle.words(use["pastime"]):
+            # A forgotten pastime's slug may belong to a different pastime today.
+            matches = [p for p in chronicle.rows(pastimes) if p.get("slug") == use["pastime"]]
+            line = f"He kept your {item} nearby during one of his pastimes."
+            if len(matches) == 1:
+                start = chronicle.moment(matches[0].get("invented"))
+                last = chronicle.moment(matches[0].get("last"))
+                title = chronicle.words(matches[0].get("name"))
+                if start and last and start <= used <= last <= now and title:
+                    line = f'He kept your {item} nearby during “{escape(title)}”.'
+                    tab = "Mind"
+        else:
+            continue
+        left, date = home.keep_time(gift["time"]), home.keep_time(use["time"])
+        if left and date:
+            year = f", {left.year}" if left.year != date.year else ""
+            dates = f"Left {left:%b} {left.day}{year} · Used {date:%b} {date.day}, {date.year}"
+            found.append((used, f"{line}<em>{dates}</em>", tab))
+    return sorted(found, key=lambda row: row[0], reverse=True)
+
+
 def unread(newest, cookie):
     """Whether the dot is lit: something worth it happened, and this browser hasn't been shown it yet."""
     read = str(cookie or "")
@@ -106,17 +160,23 @@ def row(line, tab, labels, says):
     return f"<li><span>{line}</span>{go}</li>"
 
 
-def page(since, lines, newest, labels, says, when):
+def page(since, lines, newest, labels, says, when, gifts=()):
     """Both notes. The first is a placeholder until the keep says what is going on; the second is empty (lines
     None) until the browser says when they were last here."""
+    def listing(items):
+        return "<ul>" + "".join(row(line, tab, labels, says) for line, tab in items) + "</ul>"
+
     if lines is None:
         away = "<p>…</p>"
     elif not since:
         away = "<p>Next time you come by, what happened while you were away will be listed here.</p>"
-    elif lines:
-        away = "<ul>" + "".join(row(line, tab, labels, says) for line, tab in lines) + "</ul>"
     else:
-        away = "<p>Nothing new in his records yet. He hasn't written in his diary since then.</p>"
+        recent = [(line, tab) for used, line, tab in gifts if used > since] + lines
+        away = listing(recent) if recent else "<p>Nothing new in his records yet. He hasn't written in his diary since then.</p>"
+        # A use may reach the site late, or the visitor may not have opened this tab last time.
+        earlier = [(line, tab) for used, line, tab in gifts if used <= since]
+        if earlier:
+            away += f"<details><summary>Earlier uses of your gifts</summary>{listing(earlier)}</details>"
     ago = f" <i>{escape(when(since.isoformat()))}</i>" if since else ""
     return (f'<section class="today" data-newest="{newest}">'
             '<article class="happening"><div class="section-mark">Happening now</div>'

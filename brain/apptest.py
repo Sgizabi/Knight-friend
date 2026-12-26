@@ -226,6 +226,30 @@ assert _knocks(_first) == _knocks(_again) and _first.session_state["visitor_secr
 assert _again.selectbox(key="fire_hair").value == "shaved" and _again.selectbox(key="fire_cloak").value == "plum"
 assert any("Since you were here <i>" in h.proto.body for h in _again.tabs[1].get("html"))
 _known = _knocks(_first)
+# Same cached pile, two browsers. Give the two pebbles distinct, unmistakable uses.
+_other = "Finch" * 6 + "xx"
+_second = _knocks(_comes(f"{_was}||{_other}|"))
+assert _known != _second
+_gift_at = (_now - _dt.timedelta(days=2)).isoformat()
+_used_at = (_now - _dt.timedelta(minutes=5)).isoformat()
+_pile = [{"item": "pebble", "number": i, "who": tag, "time": _gift_at, "impression": "PRIVATE",
+          "last_use": {"time": _used_at, "object": title}}
+         for i, (tag, title) in enumerate([(_known, "Small <Ladle>"), (_second, "Wren's Cup")], 1)]
+(T / "world" / "gifts.json").write_text(json.dumps(_pile), encoding="utf-8")
+_st.cache_data.clear()
+_seen = f"0-{int(_now.timestamp()) - 86400}"
+
+
+def gift_page(code):
+    return " ".join(h.proto.body for h in _comes(f"{_seen}||{code}|").tabs[1].get("html"))
+
+
+_one, _two = gift_page(_wren), gift_page(_other)
+assert "Small &lt;Ladle&gt;" in _one and "Wren&#x27;s Cup" in _two
+assert all(x not in _one + _two for x in (_known, _second, _wren, _other, "PRIVATE"))
+assert "Wren&#x27;s Cup" not in _one and "Small &lt;Ladle&gt;" not in _two
+for _stranger in ("", _known, "Wren", "X" * 32):
+    assert "your smooth pebble" not in gift_page(_stranger)
 _quick = _comes(None)
 assert _knocks(_quick) != _known and not _quick.session_state["secret_kept"]
 browser["kept"] = f"{_was}||{_wren}|4.0.5"
@@ -380,6 +404,23 @@ assert _looks == [(4, 0, 5)], _looks                                      # how 
 assert all(w not in _sit for w in ("shaved", "plum", "4.0.5", "look"))    # and never the record sent to GitHub
 _fs.look_of = _look_of
 
+# Missing replies are never described as choices. An old seat may still be cached during an update.
+from unittest.mock import patch  # noqa: E402
+
+for _reason, _fire_text, _game_text in [
+    ("choice", "He declined company", "He chose not to play"),
+    ("quiet", "No answer from the hall", "No answer came from the wall"),
+    (None, "Not this time.", "No answer came from the wall"),
+]:
+    _seat = {"status": "declined", "lines": [], **({"reason": _reason} if _reason else {})}
+    _stone = {"status": "declined", "reason": _reason or "quiet"}
+    with patch.object(_fs.Hearth, "view", return_value={"me": "sitter", "sit": _seat}), \
+            patch.object(_fs.games.Table, "view", return_value={"me": "player", "table": _stone}):
+        at.run()
+        assert not at.exception, at.exception
+        assert any(_fire_text in m.value for m in at.info), at.info
+        assert any(_game_text in m.value for m in at.info), at.info
+
 # 8. Public writing uses the keeper's day (05:00 UTC boundary), even for
 # equivalent stamps with offsets. No Markdown interpretation of a letter.
 import home  # noqa: E402
@@ -402,6 +443,7 @@ _posted = home.correspondence(dict(_letter, held=False, received=_rows[0]["time"
 assert "recorded · January 2, 2026" in _posted and "example.invalid" in _posted and "<a " not in _posted
 assert "Rooken replied" in home.correspondence({"reply": "hello"}, str)
 assert "Rooken replied" not in home.correspondence({}, str)
+assert "No reply was recorded" in home.correspondence({"letter": "Hello"}, str)
 assert "&lt;title&gt;" in home.writing({"title": "<title>", "text": "body"}, str)
 for _optional in ([], ["Gallery"], ["Games"], ["Games", "Gallery"]):
     _tabs = ["Diary", "Visit"] + _optional + ["Workshop"]
@@ -416,6 +458,38 @@ import whatsnew  # noqa: E402
 _t = _dt.datetime(2026, 12, 25, 12, tzinfo=_dt.timezone.utc)
 _s = int(_t.timestamp())
 _ago = lambda **k: (_t - _dt.timedelta(**k)).isoformat()
+# The latest use lives on the physical gift. No match on item, day, display name or score.
+_drawing = dict(time=_ago(hours=3), title="Sea & sky", file="gallery/test.svg")
+_habit = dict(invented=_ago(days=2), last=_ago(hours=1), name="Sorting", slug="sorting")
+_pebble = dict(_pile[0], time=_ago(days=2), last_use=dict(time=_ago(hours=3), file=_drawing["file"]))
+_book = dict(_pebble, number=2, item="book:sea", last_use=dict(time=_ago(hours=1), pastime="sorting"))
+
+
+def updates(*pile, gallery=(_drawing,), habit=_habit):
+    return whatsnew.gift_news(_t, _known, list(pile), list(gallery), [habit])
+
+
+_notes = updates(_pebble, _book)
+assert [tab for _, _, tab in _notes] == ["Mind", "Gallery"]
+assert "your book about the sea" in _notes[0][1] and "Sorting" in _notes[0][1]
+assert "your smooth pebble as a reference for “Sea &amp; sky”" in _notes[1][1]
+for _old in (dict(_habit, invented=_t.isoformat()), dict(_habit, last=_ago(hours=2))):
+    assert "Sorting" not in updates(_book, habit=_old)[0][1]
+_split = whatsnew.page(_t - _dt.timedelta(hours=3), [], 0, [], {}, str, _notes)
+assert _split.index("Sorting") < _split.index("<details>") < _split.index("Sea &amp; sky")
+assert _split.count("smooth pebble") == 1 and 'data-newest="0"' in _split
+assert not updates(_pebble, dict(_pebble, who=_second))
+for _bad in (dict(_drawing, held=True), dict(_drawing, file="gallery/other.svg"), dict(_drawing, time=_t.isoformat())):
+    assert not updates(_pebble, gallery=[_bad])
+assert not updates(_pebble, gallery=[_drawing, _drawing])
+for _change in (dict(who=""), dict(who=_second), dict(number=None), dict(number=True), dict(number=0),
+                dict(time="bad"), dict(time=_ago(hours=2)), dict(item="log"), dict(item=[]), dict(held=True),
+                dict(last_use={}), dict(last_use=None), dict(last_use=dict(_pebble["last_use"], object="Cup")),
+                *(dict(last_use=dict(time=stamp, object="Cup")) for stamp in
+                  ("bad", _ago(days=3), _ago(hours=-1)))):
+    assert not updates(dict(_pebble, **_change)), _change
+assert not updates(None) and not updates()
+assert updates(dict(_book, last_use=dict(time=_t.isoformat(), object="Cup")))
 assert whatsnew.last_visit(f"0-{_s - 60}", _t) is None                      # still the first visit
 assert whatsnew.last_visit(f"0-{_s - 7200}", _t).timestamp() == _s - 7200   # back after a while
 assert whatsnew.last_visit(f"{_s - 90000}-{_s - 60}", _t).timestamp() == _s - 90000   # a reload keeps the news
@@ -434,6 +508,7 @@ _made = chronicle.timeline(_t, {"born": _ago(days=20)}, _book, [],
     {"born": _ago(days=20), "maps": [], "objects": [[_ago(hours=5), "Bowl", ""], [_ago(hours=4), "Bowl", ""]]})
 _pages = [{"time": _ago(days=3), "text": "old"}, {"time": _ago(hours=2), "text": "new"}]
 _post = [{"kind": "visitor", "from": "PRIVATE", "time": _ago(hours=1), "reply": "hi"},
+         {"kind": "visitor", "from": "PRIVATE", "time": _ago(minutes=10), "reply": ""},
          {"kind": "visitor", "from": "PRIVATE", "time": _ago(hours=1), "reply": "no", "held": True},
          {"kind": "visitor", "from": "PRIVATE", "time": _ago(days=5), "reply": "old"}]
 _news, _newest = whatsnew.news(_t - _dt.timedelta(days=1), _t, _pages, _made, _book, _post, [{"time": _ago(hours=1)}], [])

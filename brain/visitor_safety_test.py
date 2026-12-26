@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import games
+import fireside
 import knight as k
 import letterbox
 import llm
@@ -46,6 +47,35 @@ def until(true):
             return True
         time.sleep(.02)
     return False
+
+
+class Invitations(unittest.TestCase):
+    def test_decline_and_no_answer_leave_no_visit(self):
+        for choice, reason in [(False, "choice"), ("false", "choice"), (None, "quiet"), ("maybe", "quiet")]:
+            with self.subTest(choice=choice), patch.object(games.threading.Thread, "start", games.threading.Thread.run):
+                def speak(*args):
+                    return json.dumps({"play": choice, "sit": choice})
+
+                stone = games.Table(speak=speak, record=self.fail)
+                seat = fireside.Hearth(speak=speak, record=self.fail, check=self.fail)
+                with patch.object(games, "world_says_no", return_value=None):
+                    self.assertTrue(stone.invite("me", "Mia", "chess", {}, {})[0])
+                with patch.object(fireside, "world_says_no", return_value=None):
+                    self.assertTrue(seat.invite("me", "", "Mia", {}, {})[0])
+                for view in (stone.view("me")["table"], seat.view("me")["sit"]):
+                    self.assertEqual((view["status"], view["reason"], view["lines"]), ("declined", reason, []))
+                self.assertNotIn("reason", seat.view("watcher")["sit"])
+                self.assertFalse(stone.today or seat.sat)
+
+    def test_decline_with_unpublishable_words(self):
+        with patch.object(games.threading.Thread, "start", games.threading.Thread.run), \
+                patch.object(fireside, "world_says_no", return_value=None):
+            for verdict in (False, None):
+                seat = fireside.Hearth(speak=lambda *args: '{"sit":false,"open":"Withheld."}',
+                                       check=lambda text: verdict, record=self.fail)
+                self.assertTrue(seat.invite("me", "", "", {}, {})[0])
+                view = seat.view("me")["sit"]
+                self.assertEqual((view["reason"], view["lines"]), ("choice", []))
 
 
 class GameStone(unittest.TestCase):

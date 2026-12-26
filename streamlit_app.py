@@ -49,7 +49,10 @@ def read_source(rel):
     """(text, where it came from). Fresh from the knight's website first, then GitHub's raw
     files, then this app's own copy of the repository (which can be hours old)."""
     remote = []
-    if PAGES:
+    # Gifts aren't mirrored to Pages. If GitHub is unavailable, skip the personal
+    # line rather than attributing an old copy of the pile to a returning browser.
+    gifts = rel == "world/gifts.json"
+    if PAGES and not gifts:
         site_path = rel[len("docs/"):] if rel.startswith("docs/") else f"data/{rel}"
         remote.append(("its website", f"{PAGES}{site_path}?t={int(time.time())}"))
     if RAW:
@@ -59,6 +62,8 @@ def read_source(rel):
             return _fetch(url), label
         except Exception as err:  # shows in the app's logs (Manage app → logs)
             print(f"[home page] couldn't read {rel} from {label}: {err}", file=sys.stderr)
+    if gifts and remote:
+        return None, ""
     path = ROOT / rel
     if path.exists():
         if remote:
@@ -133,7 +138,8 @@ if META.get("repo"):
 # whose file has changed since it was loaded is loaded again, along with those after it in
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
-BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "field_guide", "chronicle", "home", "whatsnew")
+BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "possessions",
+                 "field_guide", "chronicle", "home", "whatsnew")
 
 
 def fresh_brain():
@@ -396,13 +402,17 @@ def whats_new():
         return
     if "last_here" not in state:
         state.last_here = whatsnew.last_visit(kept_note(state, whatsnew.SEEN), page_time)
-    since, lines, newest = state.last_here, [], 0
+    since, lines, newest, gifts = state.last_here, [], 0, []
     if since:
         lines, newest = whatsnew.news(since, page_time, diary, archive_entries()[0], records, letters,
                                       read_lines("world/answers.jsonl"), keep_state.get("gate") or [])
+        # Only the pile is cached. Match it privately on each run, without minting a visitor code.
+        if kept_secret(state) and (who := visitor_who(state)):
+            gifts = whatsnew.gift_news(page_time, who, read_json("world/gifts.json", []),
+                                       gallery, memory.get("pastimes"))
     if whatsnew.unread(newest, kept_note(state, whatsnew.READ)):
         notes.html(whatsnew.dot(tab_labels.index("New") + 1))
-    notes.html(whatsnew.page(since, lines, newest, tab_labels, titles, when))
+    notes.html(whatsnew.page(since, lines, newest, tab_labels, titles, when, gifts))
 
 
 titles = home.titles(tab_labels, identity)   # (what the tabs say; the code keeps the short names)
@@ -419,9 +429,6 @@ for label, panel in tabs.items():
     if label != "Keep":
         with panel:
             st.html(home.destination(label, titles[label], FIRE_SHOWN))
-
-with tabs["New"]:
-    whats_new()
 
 # ------------------------------------------------------------------ diary
 with tabs["Diary"]:
@@ -637,9 +644,12 @@ def games_tab():
         elif table["status"] == "playing":
             st.success("You're at the stone. Play on the board over the keep above.")
         elif table["status"] == "declined":
-            st.info("Not this time. You can ask again later, or for a different game.")
+            st.info("He chose not to play this time." if table["reason"] == "choice"
+                    else "No answer came from the wall this time.")
         else:
             st.info("The game is over. The board above has the end of it.")
+    elif table and table["status"] == "declined":
+        st.info("No game started this time.")
     elif table:
         who = escape(table.get("name") or "A visitor")
         game_name = games.GAMES[table["game"]]["name"]
@@ -649,8 +659,8 @@ def games_tab():
         c1, c2 = st.columns([3, 2])
         game = c1.radio("Game", list(games.GAMES), format_func=lambda g: games.GAMES[g]["name"].capitalize(),
                         horizontal=True, key="game_pick")
-        who = c2.text_input("A name to be remembered by (optional)", key="game_name", max_chars=16,
-                            placeholder="letters only", help=f"{knight} may say it, and hear of the game later.")
+        who = c2.text_input("Name for this game (optional)", key="game_name", max_chars=16,
+                            placeholder="letters only", help=f"{knight} may say it. Anyone using the same name shares its game record.")
         if st.button("♟ Call him over to play", key="game_ask"):
             who, said = settle_name(who)
             if who is None:
@@ -699,7 +709,9 @@ def fire_section():
             st.info("You've asked at the gate. He's thinking about it…")
         elif status == "declined":
             say_lines(sitting["lines"])
-            st.info("Not this time." if sitting["lines"] else "No answer from the hall this time. You can try again later.")
+            # A sitting already cached during an update may have no reason.
+            st.info({"choice": "He declined company this time.",
+                     "quiet": "No answer from the hall this time."}.get(sitting.get("reason"), "Not this time."))
         elif status in ("coming", "sitting"):
             st.success("He lets you in. You're on the log across the hearth from him: watch the keep above."
                        if status == "sitting" else "He lets you in. You walk in through the gate and his doorway…")
@@ -934,12 +946,16 @@ def visitor_key():
     return hmac.new(gate.encode("utf-8"), b"keep-visitor-v1", hashlib.sha256).digest() if gate else b""
 
 
+def kept_secret(state):
+    kept = kept_note(state, VISITOR_COOKIE)
+    return kept if len(kept) == 32 and set(kept) <= SECRET_CHARS else ""
+
+
 def visitor_who(state):
     """This visitor's fingerprint ('' if the page can't make one). Reads (or makes) their secret."""
     import hashlib
     import secrets as _secrets
-    kept = kept_note(state, VISITOR_COOKIE)
-    if not state.get("secret_kept") and len(kept) == 32 and set(kept) <= SECRET_CHARS:
+    if not state.get("secret_kept") and (kept := kept_secret(state)):
         state.visitor_secret, state.secret_kept = kept, True      # (also when the browser answered only just now)
     elif "visitor_secret" not in state:
         state.visitor_secret, state.secret_kept = _secrets.token_urlsafe(24), False
@@ -947,6 +963,10 @@ def visitor_who(state):
     if not key:
         return ""
     return hmac.new(key, state.visitor_secret.encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+
+
+with tabs["New"]:
+    whats_new()
 
 
 def remember_visitor(state):
@@ -1131,7 +1151,9 @@ def visit_tab():
         g1, g2 = st.columns([3, 2])
         picked = g1.selectbox("Gift", list(choices), label_visibility="collapsed")
         if g2.button("Leave it by the door", use_container_width=True):
-            visit("gift", choices[picked], f"Left by the door. {name} will find it when he next wakes.")
+            item = choices[picked]
+            note = "" if item == "log" else " If he uses it later, check What’s New in this browser."
+            visit("gift", item, "Sent to the gate." + note)
     else:
         st.markdown("<p class='muted'>The doorstep is full for today.</p>", unsafe_allow_html=True)
 
@@ -1491,7 +1513,9 @@ are public, so sign with a first name or nickname.
 
 When you were last here, how far you've read in *{titles["New"]}*, and how you chose to look by the fire. These stay in small cookies in your own browser. The page doesn't save them anywhere else, and
 when you were last here never reaches {escape(name)}. If you knock, leave something or sit by the fire,
-a random code is kept there too, so he can know you've come before.
+a random code is kept there too, so he can know you've come before. If he uses a gift you left,
+*{titles["New"]}* can show its latest use while he still has it.
+Anyone sharing this browser can see the same updates. Game records go by the name you give.
 
 ### What powers him
 
