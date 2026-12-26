@@ -2998,6 +2998,8 @@
           "age": ""
         },
         "with": "wyrm-202612261821",
+        "caption": "You watch. It goes on with whatever it came for. The giant pink axolotl wades deeper into the flooded meadow, its wide smile fixed on the stone keep as it drifts toward the faint warmth rising from the forge vents. What it seems to want: wa",
+        "caption_at": "2026-12-26T17:30:42+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-26T17:30:41+00:00"
@@ -3087,5 +3089,5 @@
       }
     }
   },
-  "exported": "2026-12-26T17:30:41+00:00"
+  "exported": "2026-12-26T17:30:42+00:00"
 }
