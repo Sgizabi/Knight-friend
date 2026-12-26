@@ -99,12 +99,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-26T18:30:37+00:00",
+    "awake": true,
+    "since": "2026-12-26T19:00:57+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -114,12 +114,12 @@
     "spirit": 67.5
   },
   "needs_prev": {
-    "rest": 72.1,
-    "warmth": 68.9,
-    "inspiration": 92.0,
-    "spirit": 67.9
+    "rest": 70.9,
+    "warmth": 66.5,
+    "inspiration": 92.1,
+    "spirit": 67.5
   },
-  "needs_at": "2026-12-26T18:30:37+00:00",
+  "needs_at": "2026-12-26T19:00:57+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -177,14 +177,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2896,16 +2896,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-26T18:00:00+00:00",
-      "end": "2026-12-26T19:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-26T19:00:00+00:00",
       "end": "2026-12-26T20:00:00+00:00",
       "kinds": [
@@ -2988,67 +2978,18 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-27T02:00:00+00:00",
+      "end": "2026-12-27T03:00:00+00:00",
+      "kinds": [
+        "hares",
+        "owl"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "axolotl-202612261722",
-        "kind": "axolotl",
-        "start": "2026-12-26T17:22:00+00:00",
-        "end": "2026-12-26T18:55:00+00:00",
-        "variant": {
-          "size": 0.91,
-          "hue": -0.002,
-          "mark": "scarred",
-          "age": ""
-        },
-        "with": "wyrm-202612261821",
-        "caption": "It seems to listen. The giant axolotl stops its slow wading and raises its wide, smiling face toward the stone keep, its gills pulsing with a soft pink light as it regards the knight with gentle trust. It settles its massive body into the s",
-        "caption_at": "2026-12-26T17:33:19+00:00",
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-26T17:33:17+00:00"
-        },
-        "where": "keep",
-        "render": "axolotl",
-        "nature": "gentle",
-        "met": true,
-        "times": 1,
-        "stance": "uneasy truce",
-        "stance_says": "They keep an uneasy peace between them."
-      },
-      {
-        "id": "wyrm-202612261821",
-        "kind": "wyrm",
-        "start": "2026-12-26T17:59:56+00:00",
-        "end": "2026-12-26T18:44:56+00:00",
-        "variant": {
-          "size": 1.15,
-          "hue": -0.005,
-          "mark": "",
-          "age": ""
-        },
-        "with": "axolotl-202612261722",
-        "caption": "You watch. It slams its heavy, blind body against the knight's flank, leaving a dull red mark on the armor before slithering back into the earth. You come away with a bruised side.",
-        "caption_at": "2026-12-26T18:00:41+00:00",
-        "chose": {
-          "choice": "watch",
-          "at": "2026-12-26T18:00:39+00:00"
-        },
-        "where": "keep",
-        "render": "wyrm",
-        "nature": "hostile",
-        "met": true,
-        "times": 0,
-        "help": 0,
-        "help_full": 5,
-        "help_open": false,
-        "help_sends": true,
-        "stance": "size up",
-        "stance_says": "They are sizing each other up."
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3103,5 +3044,5 @@
       }
     }
   },
-  "exported": "2026-12-26T18:30:37+00:00"
+  "exported": "2026-12-26T19:00:57+00:00"
 }
