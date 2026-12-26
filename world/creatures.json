@@ -1541,7 +1541,28 @@
       "with": "wyrm-202612261821",
       "with_kind": "wyrm",
       "stance": "uneasy truce",
-      "counts": false
+      "counts": false,
+      "queued": true,
+      "queued_at": "2026-12-26T17:30:39+00:00",
+      "chose": {
+        "choice": "speak",
+        "at": "2026-12-26T17:33:17+00:00"
+      },
+      "where": "keep",
+      "caption": "It seems to listen. The giant axolotl stops its slow wading and raises its wide, smiling face toward the stone keep, its gills pulsing with a soft pink light as it regards the knight with gentle trust. It settles its massive body into the s",
+      "caption_at": "2026-12-26T17:33:19+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 3,
+        "time": "2026-12-26T17:33:21+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The swamp mud is cooling; I seek the heat radiating from his forge.",
+        "approach": "friendly",
+        "doing": "It wades to the base of the south wall and rests its heavy, scarred chin on the wet stones. It tilts its head, glowing gills pulsing softly, and waits.",
+        "says": ""
+      }
     },
     {
       "id": "wyrm-202612261821",

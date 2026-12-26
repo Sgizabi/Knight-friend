@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-26T17:33:17+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I call out to the axolotl, telling it the fire is warm. I keep watching its gills glow.",
-  "thought": "That smile looks like it wants my fire."
+  "awake": false,
+  "since": "2026-12-26T17:33:21+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

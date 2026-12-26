@@ -92,22 +92,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T17:30:39+00:00"
+    "applied_until": "2026-12-26T17:30:39+00:00",
+    "live_thought": {
+      "text": "Warmth draws it, but I stay still",
+      "time": "2026-12-26T17:33:21+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-26T17:33:17+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I call out to the axolotl, telling it the fire is warm. I keep watching its gills glow.",
-    "thought": "That smile looks like it wants my fire."
+    "awake": false,
+    "since": "2026-12-26T17:33:21+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 77.0,
     "warmth": 71.3,
-    "inspiration": 90.6,
-    "spirit": 72.3
+    "inspiration": 91.8,
+    "spirit": 76.5
   },
   "needs_prev": {
     "rest": 77.0,
@@ -115,7 +119,7 @@
     "inspiration": 88.7,
     "spirit": 72.8
   },
-  "needs_at": "2026-12-26T17:33:17+00:00",
+  "needs_at": "2026-12-26T17:33:21+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2744,7 +2748,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T17:02:48+00:00",
+    "updated": "2026-12-26T17:33:21+00:00",
     "seen_until": "2026-12-26T16:55:41+00:00"
   },
   "gift_count": 1,
@@ -3007,6 +3011,7 @@
         "where": "keep",
         "render": "axolotl",
         "nature": "gentle",
+        "met": true,
         "times": 1,
         "stance": "uneasy truce",
         "stance_says": "They keep an uneasy peace between them."
@@ -3089,5 +3094,5 @@
       }
     }
   },
-  "exported": "2026-12-26T17:33:19+00:00"
+  "exported": "2026-12-26T17:33:21+00:00"
 }

@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-26T02:30:39+00:00",
   "recent_thoughts": [
-    "Stone's warm, fire crackles, snow taps the window.",
     "The glass glints, rain whispers, I could mend the shelf.",
     "Rain taps stone, I keep pacing.",
     "Rain taps stone, fire keeps me warm.",
@@ -79,7 +78,8 @@
     "Rain taps stone, I watch the fire.",
     "Stone under my hands, rain drums, shelves wait.",
     "Rain drums on stone, glasshouse glints, ideas bloom.",
-    "The tiles feel cold, like old jokes underfoot."
+    "The tiles feel cold, like old jokes underfoot.",
+    "Warmth draws it, but I stay still"
   ],
   "last_glance": "2026-12-26T16:30:40+00:00",
   "visits_seen_until": "2026-12-26T16:55:41+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261226",
-  "beings_since": [],
-  "last_encounter": "2026-12-24T20:01:59+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-26T17:30:39+00:00",
+      "kind": "axolotl",
+      "text": "A wet slap of something heavy in the puddles. A soft pink shape in the flooded meadow beyond the south wall. Then you see it: a huge pink axolotl, longer than you are tall, wading in the flooded meadow beyond the south wall after heavy rain, its feathery gills glowing, smiling its wide smile. This one has an old scar. You chose to watch: I stay at the workbench and keep my eyes on the axolotl. What happened: You watch. It goes on with whatever it came for. The giant pink axolotl wades deeper into the flooded meadow, its wide smile fixed on the stone keep as it drifts toward the faint warmth rising from the forge vents. What it seems to want: warmth. You chose to watch: I keep my eyes on the axolotl from the bench. I note its gills glow brighter as it drifts nearer. What happened: You watch. It goes on with whatever it came for. The axolotl sinks its broad head deeper into the warm, shall"
+    }
+  ],
+  "last_encounter": "2026-12-26T17:33:21+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

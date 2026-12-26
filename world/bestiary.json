@@ -182,16 +182,17 @@
       "last": "2026-12-17T19:06:00+00:00"
     },
     "axolotl": {
-      "regard": 0,
+      "regard": 1,
       "tells": [
         "its gills flush pink when it is happy"
       ],
       "worked": [
         "I stay where I am and watch them through the cracked stone.",
-        "I stay where I am and keep my eyes on the axolotl and the crab."
+        "I stay where I am and keep my eyes on the axolotl and the crab.",
+        "I call out to the axolotl, telling it the fire is warm. I keep watching its gills glow."
       ],
-      "name": "Axolotl and Bell‑Crab",
-      "note": "The axolotl smiles at the fire and its gills turn pink when happy. The bell‑crab just crawls slowly, indifferent.",
+      "name": "Pink Axolotl",
+      "note": "It waded toward the forge heat, gills glowing pink. It paused, stared at me, then settled.",
       "first": "2026-12-17T19:24:15+00:00",
       "count": 1,
       "last": "2026-12-17T19:24:15+00:00"
