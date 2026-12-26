@@ -1,21 +1,13 @@
 {
-  "date": "2026-12-25",
-  "tokens": 43381,
+  "date": "2026-12-26",
+  "tokens": 3953,
   "by_model": {
-    "openai/gpt-oss-120b": 43381
+    "openai/gpt-oss-120b": 3953
   },
   "runs": [
     {
-      "note": "Naming one of two beings",
-      "tokens": 12461
-    },
-    {
       "note": "What came by, in his diary",
-      "tokens": 13271
-    },
-    {
-      "note": "Choices with a new story, three moments",
-      "tokens": 17649
+      "tokens": 3953
     }
   ]
 }
