@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
-  "tokens": 14814,
+  "tokens": 27115,
   "by_model": {
-    "openai/gpt-oss-120b": 14477,
+    "openai/gpt-oss-120b": 26778,
     "openai/gpt-oss-20b": 337
   },
   "runs": [
@@ -17,6 +17,10 @@
     {
       "note": "Meeting two callers",
       "tokens": 4712
+    },
+    {
+      "note": "Past craft choices without the recent list",
+      "tokens": 12301
     }
   ]
 }
