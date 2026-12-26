@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-26T17:02:48+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-26T17:30:41+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay at the workbench and keep my eyes on the axolotl.",
+  "thought": "Another weird critter. Better watch it for now."
 }
