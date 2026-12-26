@@ -1,8 +1,9 @@
 {
   "date": "2026-12-26",
-  "tokens": 10102,
+  "tokens": 14814,
   "by_model": {
-    "openai/gpt-oss-120b": 10102
+    "openai/gpt-oss-120b": 14477,
+    "openai/gpt-oss-20b": 337
   },
   "runs": [
     {
@@ -12,6 +13,10 @@
     {
       "note": "Meeting two callers",
       "tokens": 6149
+    },
+    {
+      "note": "Meeting two callers",
+      "tokens": 4712
     }
   ]
 }
