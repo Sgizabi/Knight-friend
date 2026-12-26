@@ -1519,7 +1519,10 @@
         "age": ""
       },
       "drive": "singing",
-      "temper": "bold"
+      "temper": "bold",
+      "slept": true,
+      "seen": false,
+      "witnessed": false
     },
     {
       "id": "axolotl-202612261722",

@@ -90,7 +90,13 @@
   },
   "questions_waiting": [],
   "questions_date": "20261225",
-  "beings_since": [],
+  "beings_since": [
+    {
+      "time": "2026-12-26T05:18:00+00:00",
+      "kind": "whale",
+      "text": "You slept through it. On waking you found a long, thin cloud in the shape of a fin."
+    }
+  ],
   "last_encounter": "2026-12-24T20:01:59+00:00",
   "games": {
     "tictactoe": {
