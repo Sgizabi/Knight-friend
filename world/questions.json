@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261224",
-      "items": [
-        {
-          "id": "t20261224-0",
-          "text": "Did the crow’s stare mean anything?"
-        },
-        {
-          "id": "t20261224-1",
-          "text": "Why do you keep glass shards in your coat?"
-        },
-        {
-          "id": "t20261224-2",
-          "text": "Is the roof still rattling louder than usual?"
-        },
-        {
-          "id": "t20261224-3",
-          "text": "How’s the new stone puzzle fitting on the table?"
-        },
-        {
-          "id": "t20261224-4",
-          "text": "Do the rabbits ever linger near your mortar?"
-        },
-        {
-          "id": "t20261224-5",
-          "text": "Did the fire like the extra twig you tossed?"
-        }
-      ]
-    },
-    {
       "date": "20261225",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261225-5",
           "text": "Do you ever miss the sound of the wind on the roof?"
+        }
+      ]
+    },
+    {
+      "date": "20261226",
+      "items": [
+        {
+          "id": "t20261226-0",
+          "text": "How's the new stone puzzle holding up on the shelf?"
+        },
+        {
+          "id": "t20261226-1",
+          "text": "Did the crow ever steal a snack from you?"
+        },
+        {
+          "id": "t20261226-2",
+          "text": "What do you think of the fox's tail flashing in the snow?"
+        },
+        {
+          "id": "t20261226-3",
+          "text": "Any trouble keeping the fire from taking a break?"
+        },
+        {
+          "id": "t20261226-4",
+          "text": "Did the moth on your notes cause any mischief?"
+        },
+        {
+          "id": "t20261226-5",
+          "text": "How's the repaired east wall handling the rattling wind?"
         }
       ]
     }

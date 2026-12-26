@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-26T13:00:40+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-26T13:01:45+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue refining the interlocking stone pieces for better fit and durability",
-  "thought": "The rain is light and the crows are noisy, but the fire feels steady. I could use the morning to tighten the puzzle pieces I built yesterday."
+  "note": "",
+  "thought": ""
 }

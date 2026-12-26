@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-18T13:01:55+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I counted the courtyard stones again. Snow crunched under my boots. A hare hopped past the east wall and disappeared. I slipped another shard into the kindling holder. The glasshouse seed sprouted a tiny leaf, surprising me.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T15:01:54+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -506,5 +497,13 @@
     "construction": [
       "started building Stone Nook on the north path, just outside the walls (a place to sort and catalog broken glass pieces; 1/4 of the work done)"
     ]
+  },
+  {
+    "time": "2026-12-26T13:01:44+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I set the new stone puzzle on the shelf this morning. One corner was wobbling, so I wedged a shard from my pocket to steady it. Rain started tapping the roof, steady as a metronome. A crow landed on the east wall and stared at me like it expected a snack. The fire kept its usual low hiss while I worked.",
+    "creations": []
   }
 ]

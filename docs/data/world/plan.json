@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-26T11:00:42+00:00",
-  "mood": "restless",
-  "applied_until": "2026-12-26T12:30:38+00:00",
+  "start": "2026-12-26T13:01:44+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to sharpen the chisel again"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Rain makes the flame dance oddly"
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Wonder if the shelf will hold another puzzle"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Logs are still too dry for a strong fire"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Rain taps the stone, I hear it like a slow drum.",
-    "time": "2026-12-26T12:30:38+00:00"
-  }
+  ]
 }
