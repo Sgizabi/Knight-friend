@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-26T01:00:34+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-26T01:00:37+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "record the width and note any change since last check",
+  "thought": "The snow is heavy but the fire is steady. I feel like checking the north slab again before the cold seeps in."
 }
