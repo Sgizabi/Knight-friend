@@ -87,11 +87,16 @@
           "Fire’s hiss sounds like a coworker sighing"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-26T19:30:37+00:00",
+    "live_thought": {
+      "text": "Forge heat hums, bruise throbs, but ideas blaze.",
+      "time": "2026-12-26T19:30:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-26T19:02:03+00:00",
+    "since": "2026-12-26T19:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.4,
+    "warmth": 67.0,
+    "inspiration": 82.1,
+    "spirit": 70.0
+  },
+  "needs_prev": {
     "rest": 67.8,
     "warmth": 67.4,
     "inspiration": 82.1,
     "spirit": 70.4
   },
-  "needs_prev": {
-    "rest": 70.9,
-    "warmth": 66.5,
-    "inspiration": 92.1,
-    "spirit": 67.5
-  },
-  "needs_at": "2026-12-26T19:02:03+00:00",
+  "needs_at": "2026-12-26T19:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +173,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2739,7 +2744,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T19:02:03+00:00",
+    "updated": "2026-12-26T19:30:37+00:00",
     "seen_until": "2026-12-26T18:55:58+00:00"
   },
   "gift_count": 1,
@@ -3035,5 +3040,5 @@
       }
     }
   },
-  "exported": "2026-12-26T19:02:03+00:00"
+  "exported": "2026-12-26T19:30:37+00:00"
 }
