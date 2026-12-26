@@ -1,35 +1,38 @@
 {
-  "start": "2026-12-26T19:02:03+00:00",
-  "mood": "curious",
+  "start": "2026-12-26T21:01:45+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "tower",
       "action": "stand",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Need a fresh wedge for the puzzle"
+        "How many steps left before the top?",
+        "Stone feels colder up here."
       ]
     },
     {
-      "place": "forge",
+      "place": "workbench",
       "action": "work",
       "minutes": 25,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Warmth might coax the axolotl closer"
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "read",
-      "minutes": 15,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Log the wyrm’s size for later"
+        "Need a new wedge for the shelf.",
+        "Maybe I can reuse that smooth shard."
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Seedlings look thirsty.",
+        "Hope the fog won’t linger too long."
       ]
     },
     {
@@ -39,13 +42,9 @@
       "emote": "heart",
       "note": "",
       "thoughts": [
-        "Fire’s hiss sounds like a coworker sighing"
+        "Warmth back where it belongs.",
+        "Fire’s hiss is oddly soothing."
       ]
     }
-  ],
-  "applied_until": "2026-12-26T20:30:47+00:00",
-  "live_thought": {
-    "text": "Stone cold, fire warm, mind still ticking",
-    "time": "2026-12-26T20:30:47+00:00"
-  }
+  ]
 }

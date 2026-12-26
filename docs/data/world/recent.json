@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-18T21:01:51+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I counted the stones again, but this time a crow landed on the repaired roof and stared at me. The snow piled a bit more on the kindling holder, making the wood slip. I noted the extra drift and moved a few stones back.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T23:01:48+00:00",
     "activity": "craft",
     "mood": "content",
@@ -508,6 +499,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I kept my eyes on the pink axolotl as it drifted toward the forge heat. The pale wyrm slipped out of a crack in the courtyard stones and stared at the newcomer. I noted the axolotl’s gills pulsing brighter. The stone seemed to hold its breath.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-26T21:01:45+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "music",
+    "text": "I measured a few stones on the north wall this afternoon. One slab felt looser than usual, so I nudged it with a shard. A beetle crawled across the stone and I watched it struggle up the rough edge. Nothing cracked, but the stone gave a tiny sigh under my touch.",
     "creations": []
   }
 ]
