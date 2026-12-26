@@ -2963,7 +2963,7 @@ function personLabel(a) {
 // everything about, nearest matters first: [its object, a few words, what sort it is, its id]
 function aboutList() {
   const list = [];
-  for (const [id, b] of beings) if (b?.root) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : 'Something is here', 'being', id]); }
+  for (const [id, b] of beings) if (b?.root && b.root.userData.inSight?.() !== false) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : b.root.userData.vista ? 'Something is moving, a very long way off' : 'Something is here', 'being', id]); }
   for (const [k, m] of animalMarks) if (m?.root) list.push([m.root, ANIMAL_NAMES[k] || k, 'animal', k]);
   for (const [id, m] of passers) if (m.root?.visible) list.push([m.root, `${m.label || 'Someone'}, passing along the road`, 'road', id]);
   const TRACE_SAYS = [[/-village-/, 'A village of reeds, on the lake'], [/-hollow-/, 'A hollow of glowing mushrooms, on the plain'],

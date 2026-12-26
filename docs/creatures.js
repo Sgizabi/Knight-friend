@@ -17818,7 +17818,8 @@ BEASTS.longwalk = {
   knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'something walking along the edge of the world' },
   build(root) { const W = longWalk(root); root.userData.lw = W; window.__lw = W; root.userData.trigger = W.go;
     // (the page: where Rooken keeps glancing; where to look from, since nobody can go to them; and where the line is now)
-    root.userData.hint = 'the far edge of the land'; root.userData.vista = () => { const c = root.userData.focus().center, on = W.file.filter(g => g.on && g.own.uFade.value > .5).sort((a, b) => Math.hypot(a.base.x - c.x, a.base.z - c.z) - Math.hypot(b.base.x - c.x, b.base.z - c.z))[0]?.base || c; return [[-7, 5, 13], [on.x, 34, on.z]]; };   // (the one nearest the middle of the line, not the gap in it)
+    root.userData.hint = 'the far edge of the land'; root.userData.inSight = () => W.file.some(g => g.on && g.own.uFade.value > .5);   // (between two rounds nobody is to be seen: nothing to point at then)
+    root.userData.vista = () => { const c = root.userData.focus().center, on = W.file.filter(g => g.on && g.own.uFade.value > .5).sort((a, b) => Math.hypot(a.base.x - c.x, a.base.z - c.z) - Math.hypot(b.base.x - c.x, b.base.z - c.z))[0]?.base || c; return [[-7, 5, 13], [on.x, 34, on.z]]; };   // (the one nearest the middle of the line, not the gap in it)
     root.userData.focus = () => { const on = W.file.filter(g => g.on), c = V(0, 0, 0); if (on.length) { on.forEach(g => c.add(g.base)); c.multiplyScalar(1 / on.length); } else c.set(LW.cx + LW.r, 0, LW.cz - 40); c.y = 40; return { center: c, size: 60 }; };   // (none in sight just now: where they come in)
     return (t, dt = 1 / 60) => W.tick(t, dt); },
 };
