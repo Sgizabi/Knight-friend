@@ -84,7 +84,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T14:30:36+00:00",
+    "applied_until": "2026-12-26T15:00:38+00:00",
     "live_thought": {
       "text": "Rain taps stone, I watch the fire.",
       "time": "2026-12-26T14:30:36+00:00"
@@ -92,18 +92,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-26T15:00:37+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-26T15:00:39+00:00",
+    "place": "raise:4",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue building the north‑path stone nook",
+    "thought": "The rain taps steady, the fire hums, the stone puzzle sits ready. I could add another piece or get the Stone Nook a bit further along."
   },
   "needs": {
-    "rest": 91.3,
-    "warmth": 58.6,
+    "rest": 91.6,
+    "warmth": 59.9,
     "inspiration": 82.4,
-    "spirit": 72.9
+    "spirit": 72.4
   },
   "needs_prev": {
     "rest": 91.3,
@@ -111,7 +111,7 @@
     "inspiration": 82.4,
     "spirit": 72.9
   },
-  "needs_at": "2026-12-26T15:00:37+00:00",
+  "needs_at": "2026-12-26T15:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3031,5 +3031,5 @@
       }
     }
   },
-  "exported": "2026-12-26T15:00:37+00:00"
+  "exported": "2026-12-26T15:00:39+00:00"
 }
