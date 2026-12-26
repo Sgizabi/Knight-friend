@@ -42,7 +42,7 @@
   "plan": {
     "start": "2026-12-26T11:00:42+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-26T12:00:48+00:00",
+    "applied_until": "2026-12-26T12:30:38+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -53,13 +53,13 @@
       }
     ],
     "live_thought": {
-      "text": "Rain taps stone, I keep pacing.",
-      "time": "2026-12-26T12:00:48+00:00"
+      "text": "Rain taps the stone, I hear it like a slow drum.",
+      "time": "2026-12-26T12:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-26T12:00:49+00:00",
+    "since": "2026-12-26T12:30:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -68,17 +68,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 55.2,
+    "inspiration": 93.3,
+    "spirit": 68.8
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 56.7,
     "inspiration": 92.8,
     "spirit": 69.2
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 59.7,
-    "inspiration": 91.7,
-    "spirit": 70.1
-  },
-  "needs_at": "2026-12-26T12:00:49+00:00",
+  "needs_at": "2026-12-26T12:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -136,14 +136,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2710,7 +2710,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T12:00:48+00:00",
+    "updated": "2026-12-26T12:30:38+00:00",
     "seen_until": "2026-12-26T02:25:41+00:00"
   },
   "gift_count": 1,
@@ -2992,5 +2992,5 @@
       }
     }
   },
-  "exported": "2026-12-26T12:00:49+00:00"
+  "exported": "2026-12-26T12:30:39+00:00"
 }
