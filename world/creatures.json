@@ -1562,7 +1562,8 @@
         "approach": "friendly",
         "doing": "It wades to the base of the south wall and rests its heavy, scarred chin on the wet stones. It tilts its head, glowing gills pulsing softly, and waits.",
         "says": ""
-      }
+      },
+      "reacted": true
     },
     {
       "id": "wyrm-202612261821",
@@ -1582,7 +1583,34 @@
       "with": "axolotl-202612261722",
       "with_kind": "axolotl",
       "stance": "size up",
-      "counts": true
+      "counts": true,
+      "help": {
+        "count": 0,
+        "names": [],
+        "unnamed": 0
+      },
+      "queued": true,
+      "queued_at": "2026-12-26T18:00:37+00:00",
+      "chose": {
+        "choice": "watch",
+        "at": "2026-12-26T18:00:39+00:00"
+      },
+      "where": "keep",
+      "caption": "You watch. It slams its heavy, blind body against the knight's flank, leaving a dull red mark on the armor before slithering back into the earth. You come away with a bruised side.",
+      "caption_at": "2026-12-26T18:00:41+00:00",
+      "met": {
+        "outcome": "bad",
+        "steps": 1,
+        "time": "2026-12-26T18:00:43+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The ground shakes with a heavy, wet rhythm beyond the wall, and hunger pulls toward the vibration.",
+        "approach": "bold",
+        "doing": "The courtyard stones crack and split as a pale, massive bulk splits the earth, rising into the air with a gaping, ringed mouth. It senses the vibration from the south and twists its blind head toward the flooded meadow.",
+        "says": ""
+      },
+      "reacted": true
     },
     {
       "id": "burrow1-202612272249",
@@ -1706,7 +1734,8 @@
     "bloom|golem": 0,
     "axolotl|bellcrab": 1,
     "bloom|cartographer": 1,
-    "larva|watcher": 0
+    "larva|watcher": 0,
+    "axolotl|wyrm": 1
   },
   "people": {
     "pedlar-spicer": {

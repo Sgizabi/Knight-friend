@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-26T02:30:39+00:00",
   "recent_thoughts": [
-    "The glass glints, rain whispers, I could mend the shelf.",
     "Rain taps stone, I keep pacing.",
     "Rain taps stone, fire keeps me warm.",
     "Rain taps stone, I keep pacing.",
@@ -79,7 +78,8 @@
     "Stone under my hands, rain drums, shelves wait.",
     "Rain drums on stone, glasshouse glints, ideas bloom.",
     "The tiles feel cold, like old jokes underfoot.",
-    "Warmth draws it, but I stay still"
+    "Warmth draws it, but I stay still",
+    "That thing hit my side, then vanished."
   ],
   "last_glance": "2026-12-26T16:30:40+00:00",
   "visits_seen_until": "2026-12-26T16:55:41+00:00",
@@ -95,9 +95,14 @@
       "time": "2026-12-26T17:30:39+00:00",
       "kind": "axolotl",
       "text": "A wet slap of something heavy in the puddles. A soft pink shape in the flooded meadow beyond the south wall. Then you see it: a huge pink axolotl, longer than you are tall, wading in the flooded meadow beyond the south wall after heavy rain, its feathery gills glowing, smiling its wide smile. This one has an old scar. You chose to watch: I stay at the workbench and keep my eyes on the axolotl. What happened: You watch. It goes on with whatever it came for. The giant pink axolotl wades deeper into the flooded meadow, its wide smile fixed on the stone keep as it drifts toward the faint warmth rising from the forge vents. What it seems to want: warmth. You chose to watch: I keep my eyes on the axolotl from the bench. I note its gills glow brighter as it drifts nearer. What happened: You watch. It goes on with whatever it came for. The axolotl sinks its broad head deeper into the warm, shall"
+    },
+    {
+      "time": "2026-12-26T18:00:37+00:00",
+      "kind": "wyrm",
+      "text": "A tremor, then another, closer. Cracks spreading across the courtyard flagstones. Then you see it: a great pale worm-like wyrm bursting up through the courtyard, ringed mouth wide, feeling the air. And it is not alone: a huge pink axolotl, longer than you are tall, wading in the flooded meadow beyond the south wall after heavy rain, its feathery gills glowing, smiling its wide smile. They are sizing each other up. The other one is here too, and you have met it already. the giant axolotl: The giant pink axolotl stops wading and lowers its broad head, its feathery gills pulsing slowly as it watches the pale wyrm with a wide, unblinking smile. the deep wyrm: The pale wyrm coils low in the cracked stone, its blind, ringed mouth drifting toward the axolotl's slow wading vibrations. You chose to watch: I stay where I am and watch them from the bookshelf. What happened: You watch. It slams its "
     }
   ],
-  "last_encounter": "2026-12-26T17:33:21+00:00",
+  "last_encounter": "2026-12-26T18:00:43+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

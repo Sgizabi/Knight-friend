@@ -94,24 +94,24 @@
     ],
     "applied_until": "2026-12-26T18:00:37+00:00",
     "live_thought": {
-      "text": "Warmth draws it, but I stay still",
-      "time": "2026-12-26T17:33:21+00:00"
+      "text": "That thing hit my side, then vanished.",
+      "time": "2026-12-26T18:00:43+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-26T18:00:39+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay where I am and watch them from the bookshelf.",
-    "thought": "Two giant critters, one looks like a worm, the other a smiling salamander."
+    "awake": false,
+    "since": "2026-12-26T18:00:43+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 75.1,
+    "rest": 72.1,
     "warmth": 68.9,
     "inspiration": 92.0,
-    "spirit": 75.9
+    "spirit": 67.9
   },
   "needs_prev": {
     "rest": 77.0,
@@ -119,7 +119,7 @@
     "inspiration": 91.8,
     "spirit": 76.5
   },
-  "needs_at": "2026-12-26T18:00:39+00:00",
+  "needs_at": "2026-12-26T18:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2748,7 +2748,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T17:33:21+00:00",
+    "updated": "2026-12-26T18:00:43+00:00",
     "seen_until": "2026-12-26T16:55:41+00:00"
   },
   "gift_count": 1,
@@ -3039,10 +3039,11 @@
         "where": "keep",
         "render": "wyrm",
         "nature": "hostile",
+        "met": true,
         "times": 0,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": true,
         "stance": "size up",
         "stance_says": "They are sizing each other up."
@@ -3102,5 +3103,5 @@
       }
     }
   },
-  "exported": "2026-12-26T18:00:41+00:00"
+  "exported": "2026-12-26T18:00:43+00:00"
 }

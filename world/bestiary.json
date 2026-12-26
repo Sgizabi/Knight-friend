@@ -222,6 +222,14 @@
       "first": "2026-12-23T06:29:48+00:00",
       "count": 1,
       "last": "2026-12-23T06:29:48+00:00"
+    },
+    "wyrm": {
+      "regard": 0,
+      "failed": [
+        "I stay where I am and watch them from the bookshelf."
+      ],
+      "name": "Pale courtyard wyrm",
+      "note": "It burst through the cracked flagstones, slammed into my armor, left a dull red bruise, then slipped back into the earth."
     }
   },
   "people": {
