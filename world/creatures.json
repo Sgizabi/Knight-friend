@@ -1559,10 +1559,83 @@
       "with_kind": "axolotl",
       "stance": "size up",
       "counts": true
+    },
+    {
+      "id": "burrow1-202612272249",
+      "kind": "burrow1",
+      "day": "2026-12-27",
+      "start": "2026-12-27T22:49:00+00:00",
+      "end": "2026-12-27T23:31:00+00:00",
+      "variant": {
+        "size": 0.93,
+        "hue": -0.029,
+        "mark": "",
+        "age": ""
+      },
+      "drive": "following the smell of bread down through the earth",
+      "temper": "calm",
+      "arrival": "hole",
+      "regard": 0,
+      "with": "bloom-202612272305",
+      "with_kind": "bloom",
+      "stance": "uneasy truce",
+      "counts": false
+    },
+    {
+      "id": "bloom-202612272305",
+      "kind": "bloom",
+      "day": "2026-12-27",
+      "start": "2026-12-27T22:59:49+00:00",
+      "end": "2026-12-27T23:45:49+00:00",
+      "variant": {
+        "size": 1.07,
+        "hue": -0.027,
+        "mark": "",
+        "age": ""
+      },
+      "drive": "to trade stories",
+      "temper": "bold",
+      "second": true,
+      "with": "burrow1-202612272249",
+      "with_kind": "burrow1",
+      "stance": "size up",
+      "counts": false
+    },
+    {
+      "id": "knight-202612271441",
+      "kind": "knight",
+      "day": "2026-12-27",
+      "start": "2026-12-27T14:41:00+00:00",
+      "end": "2026-12-27T15:33:00+00:00",
+      "variant": {
+        "size": 1.05,
+        "hue": 0.021,
+        "mark": "",
+        "age": "old"
+      },
+      "drive": "wanting an hour by a fire and someone to talk to",
+      "temper": "wary",
+      "nature": "proud",
+      "person": {
+        "id": "knight-2026-12-27-774",
+        "kind": "knight",
+        "name": "Sir Tobin of the Low Fells",
+        "they": "he",
+        "age": "old",
+        "manner": "genial",
+        "arms": {
+          "field": "gold",
+          "div": "pale",
+          "second": "black",
+          "charge": "none",
+          "on": ""
+        },
+        "horse": "grey",
+        "skill": 0.55
+      }
     }
   ],
   "planned": [
-    "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
@@ -1571,18 +1644,19 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-27"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
     "golem": "2026-12-01T00:41:00+00:00",
-    "bloom": "2026-12-26T23:56:13+00:00",
+    "bloom": "2027-01-03T22:59:49+00:00",
     "warden": "2026-12-10T03:10:00+00:00",
     "hill": "2027-02-01T20:32:00+00:00",
     "thorn": "2027-01-13T20:00:00+00:00",
     "pedlar": "2026-12-28T15:06:00+00:00",
     "larva": "2026-12-30T05:33:00+00:00",
-    "knight": "2026-12-25T13:48:00+00:00",
+    "knight": "2027-01-03T14:41:00+00:00",
     "traveller": "2026-12-27T22:27:00+00:00",
     "crawl": "2027-01-03T15:29:00+00:00",
     "brood": "2026-12-29T05:14:00+00:00",
@@ -1593,7 +1667,8 @@
     "cartographer": "2026-12-26T23:18:00+00:00",
     "watcher": "2027-01-12T06:29:48+00:00",
     "whale": "2027-01-02T05:18:00+00:00",
-    "wyrm": "2027-01-15T17:59:56+00:00"
+    "wyrm": "2027-01-15T17:59:56+00:00",
+    "burrow1": "2027-01-03T22:49:00+00:00"
   },
   "chains": {},
   "arcs": {
@@ -1692,6 +1767,23 @@
       "name": "Hob",
       "who": "a woodcutter",
       "they": "he"
+    },
+    "knight-2026-12-27-774": {
+      "id": "knight-2026-12-27-774",
+      "kind": "knight",
+      "name": "Sir Tobin of the Low Fells",
+      "they": "he",
+      "age": "old",
+      "manner": "genial",
+      "arms": {
+        "field": "gold",
+        "div": "pale",
+        "second": "black",
+        "charge": "none",
+        "on": ""
+      },
+      "horse": "grey",
+      "skill": 0.55
     }
   },
   "neighbours": {
