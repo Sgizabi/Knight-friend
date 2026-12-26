@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-18T23:01:48+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I hung the new kindling hook on the table and a stray shard snagged on it. The fire popped at the sound. I wondered if the deer out on the plain ever notice the smoke. The hook seems sturdy enough for tonight.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T01:01:53+00:00",
     "activity": "craft",
     "mood": "content",
@@ -508,6 +500,14 @@
     "mood": "content",
     "emote": "music",
     "text": "I measured a few stones on the north wall this afternoon. One slab felt looser than usual, so I nudged it with a shard. A beetle crawled across the stone and I watched it struggle up the rough edge. Nothing cracked, but the stone gave a tiny sigh under my touch.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-26T23:01:55+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I slipped the fresh stone puzzle onto the workbench and tested the fit. The pieces clicked better than I expected. A stray cat hopped onto the wall and stared at the shards. The fog outside made the courtyard look like a muffled stage.",
     "creations": []
   }
 ]
