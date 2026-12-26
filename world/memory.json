@@ -1,20 +1,20 @@
 {
-  "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I measure stone with my thumb and count each step on the cracked stair before I climb. I keep the fire like a coworker, talking to it while I work. I mend the courtyard doorway, the hearth, the window, the tower stair, the east wall and the roof, and I raised the forge, woodshed, glasshouse and bathhouse last month. I built the Stone‑Fit Puzzle and play it often, counting stones since November. I collect broken glass shards in my pocket and store them for later repairs. I watch the birds and crows that linger, noting their timing. I fear the roof collapsing and being forgotten. I keep a list of repairs and inventory, and I write letters about odd visitors like fog‑eyed mist and the bell‑crab. Snow piles on the roof, wind rattles the east wall, and I keep adjusting the mortar. I finish puzzles, pack them tight, and slip new shards into my pouch when I find cracks.",
+  "summary": "I am a knight who wakes up by a fire and spends my days fixing stone. I sharpen tools each morning and catalog broken things in lists. I have mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised a forge, woodshed, glasshouse and bathhouse in November and built a Stone‑Fit puzzle that I keep on the shelf. I count stones on walls and steps on the broken stair before I climb. I collect glass shards and smooth stone pieces to use as tiny wedges. I talk to the fire like a coworker while I work. I watch animals – a hare, a fox, a crow, a hawk – pass the keep and note their behavior. I fear the roof collapsing and being forgotten. I have an unfinished Stone Nook. I keep a dry joke about the stone’s stubbornness. I keep the fire humming while I sort shards and count stones.",
   "interests": {
-    "repair": 16.356,
-    "craft": 16.356,
-    "stone puzzles": 5.229,
-    "glass shards": 4.259,
-    "fire maintenance": 2.559,
-    "crows": 2.495,
-    "puzzle design": 1.509,
-    "snow": 1.415,
-    "rain patterns": 1.0,
-    "bird behavior": 1.0,
-    "rain sounds": 0.96,
-    "stone shards": 0.922,
-    "glasshouse upkeep": 0.922,
-    "rain effect on roof": 0.922
+    "repair": 15.702,
+    "craft": 15.702,
+    "stone puzzles": 5.02,
+    "glass shards": 4.089,
+    "fire maintenance": 3.457,
+    "crows": 2.395,
+    "puzzle design": 1.449,
+    "snow": 1.358,
+    "stone shapes": 1.0,
+    "bird patterns": 1.0,
+    "rain patterns": 0.96,
+    "bird behavior": 0.96,
+    "rain sounds": 0.922,
+    "stone shards": 0.885
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -49,9 +49,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 151,
-      "strength": 12.203,
-      "last": "2026-12-26T02:36:47+00:00"
+      "times": 152,
+      "strength": 12.675,
+      "last": "2026-12-26T17:00:43+00:00"
     },
     {
       "slug": "stone-fit-puzzle",
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 26,
-      "strength": 4.188,
+      "strength": 4.02,
       "last": "2026-12-25T13:00:38+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "The tiles feel cold, like old jokes underfoot."
   ],
   "last_glance": "2026-12-26T16:30:40+00:00",
-  "visits_seen_until": "2026-12-26T14:55:38+00:00",
+  "visits_seen_until": "2026-12-26T16:55:41+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "bird behavior",
-    "glass shards",
-    "rain patterns",
-    "stone puzzles"
+    "bird patterns",
+    "fire maintenance",
+    "stone shapes"
   ]
 }

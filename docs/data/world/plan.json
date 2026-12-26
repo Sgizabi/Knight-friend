@@ -1,61 +1,50 @@
 {
-  "start": "2026-12-26T15:01:42+00:00",
-  "mood": "curious",
+  "start": "2026-12-26T17:01:45+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "warm up hands",
+      "note": "",
       "thoughts": [
-        "The fire's hiss sounds like a tired engine."
+        "The logs are a bit damp today.",
+        "Hope the fire stays warm enough."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 20,
+      "minutes": 30,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Need to sharpen the chisel.",
+        "Maybe I can carve a new stone wedge."
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 15,
       "emote": "dots",
-      "note": "tighten the shelf brackets",
+      "note": "",
       "thoughts": [
-        "These bolts are as stubborn as a mule."
+        "Which catalog entry needs updating?",
+        "The old tome smells of dust."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "check seed sprout",
-      "thoughts": [
-        "That seed is pushing up like a tiny skyscraper."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "music",
-      "note": "update inventory list",
-      "thoughts": [
-        "Need a better spot for the broken shards."
-      ]
-    },
-    {
-      "place": "courtyard",
+      "place": "tower",
       "action": "pace",
-      "minutes": 20,
+      "minutes": 25,
       "emote": "exclaim",
-      "note": "inspect roof tiles",
+      "note": "",
       "thoughts": [
-        "Hope the rain doesn't find a new hole."
+        "Check the stair steps again.",
+        "Count them out loud, just in case."
       ]
     }
-  ],
-  "applied_until": "2026-12-26T16:30:40+00:00",
-  "live_thought": {
-    "text": "The tiles feel cold, like old jokes underfoot.",
-    "time": "2026-12-26T16:30:40+00:00"
-  }
+  ]
 }

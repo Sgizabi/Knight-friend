@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-18T17:01:51+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I forged a pair of metal tongs and placed them on the workbench. The metal was hotter than I expected, so the fire complained. I checked the kindling holder; it still holds the shards fine. The snow outside thickened a bit, making the courtyard slick.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T19:01:48+00:00",
     "activity": "study",
     "mood": "curious",
@@ -507,5 +499,14 @@
     "construction": [
       "worked on Stone Nook on the north path, just outside the walls (a place to sort and catalog broken glass pieces; 2/4 of the work done)"
     ]
+  },
+  {
+    "time": "2026-12-26T17:01:45+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I counted the stones on the east wall again. Nothing new cracked, but a hawk swooped low over the roof. I wondered if it was hunting the crows. The fire crackled steady while I logged the measurements.",
+    "creations": []
   }
 ]
