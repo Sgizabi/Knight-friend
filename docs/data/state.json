@@ -3030,6 +3030,8 @@
           "age": ""
         },
         "with": "axolotl-202612261722",
+        "caption": "You watch. It slams its heavy, blind body against the knight's flank, leaving a dull red mark on the armor before slithering back into the earth. You come away with a bruised side.",
+        "caption_at": "2026-12-26T18:00:41+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-26T18:00:39+00:00"
@@ -3100,5 +3102,5 @@
       }
     }
   },
-  "exported": "2026-12-26T18:00:39+00:00"
+  "exported": "2026-12-26T18:00:41+00:00"
 }
