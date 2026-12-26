@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T18:00:37+00:00",
+    "applied_until": "2026-12-26T18:30:36+00:00",
     "live_thought": {
-      "text": "That thing hit my side, then vanished.",
-      "time": "2026-12-26T18:00:43+00:00"
+      "text": "The stone feels cool under my boots, wind whistles through the cracks",
+      "time": "2026-12-26T18:30:36+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-26T18:00:43+00:00",
+    "since": "2026-12-26T18:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.9,
+    "warmth": 66.5,
+    "inspiration": 92.1,
+    "spirit": 67.5
+  },
+  "needs_prev": {
     "rest": 72.1,
     "warmth": 68.9,
     "inspiration": 92.0,
     "spirit": 67.9
   },
-  "needs_prev": {
-    "rest": 77.0,
-    "warmth": 71.3,
-    "inspiration": 91.8,
-    "spirit": 76.5
-  },
-  "needs_at": "2026-12-26T18:00:43+00:00",
+  "needs_at": "2026-12-26T18:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2748,7 +2748,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T18:00:43+00:00",
+    "updated": "2026-12-26T18:30:36+00:00",
     "seen_until": "2026-12-26T16:55:41+00:00"
   },
   "gift_count": 1,
@@ -3103,5 +3103,5 @@
       }
     }
   },
-  "exported": "2026-12-26T18:00:43+00:00"
+  "exported": "2026-12-26T18:30:37+00:00"
 }
