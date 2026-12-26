@@ -20788,6 +20788,127 @@
         }
       ],
       "made": "2026-12-25T23:00:57+00:00"
+    },
+    {
+      "name": "StoneFit Puzzle",
+      "about": "A handheld stone puzzle of interlocking blocks",
+      "placement": "shelf",
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            0.06,
+            0.12,
+            0.04
+          ],
+          "pos": [
+            -0.08,
+            0.06,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.06,
+            0.12,
+            0.04
+          ],
+          "pos": [
+            0.08,
+            0.06,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8b8b8b"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#6e6e6e"
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.08
+          ],
+          "pos": [
+            0.0,
+            0.04,
+            -0.04
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#6e6e6e"
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.02,
+            0.04
+          ],
+          "pos": [
+            0.0,
+            0.12,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#7a7a7a"
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.03,
+            0.05
+          ],
+          "pos": [
+            0.0,
+            0.17,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "color": "#5c5c5c"
+        }
+      ],
+      "made": "2026-12-26T02:33:46+00:00"
     }
   ],
   "buildings": [
@@ -20834,6 +20955,25 @@
       "done": 4,
       "started": "2026-11-21T15:00:30+00:00",
       "finished": "2026-11-22T17:00:32+00:00"
+    },
+    {
+      "key": "own",
+      "name": "Stone Nook",
+      "about": "a place to sort and catalog broken glass pieces",
+      "place": "stone-nook",
+      "needed": 4,
+      "kind": "thoughtful",
+      "look": {
+        "walls": "stone",
+        "roof": "lean-to",
+        "size": "small",
+        "accent": "moss green",
+        "feature": "shelves"
+      },
+      "plot": 4,
+      "done": 1,
+      "started": "2026-12-26T02:39:50+00:00",
+      "finished": null
     }
   ],
   "damage": {},

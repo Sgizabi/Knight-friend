@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I measure stone with my thumb and count each step on the cracked stair before I climb. I keep the fire like a coworker, talking to it while I work. I mend the courtyard doorway, the hearth, the window, the tower stair, the east wall and the roof, and I raised the forge, woodshed, glasshouse and bathhouse last month. I built the Stone‑Fit Puzzle and play it often, counting stones since November. I collect broken glass shards in my pocket and store them for later repairs. I watch the birds and crows that linger, noting their timing. I fear the roof collapsing and being forgotten. I keep a list of repairs and inventory, and I write letters about odd visitors like fog‑eyed mist and the bell‑crab. Snow piles on the roof, wind rattles the east wall, and I keep adjusting the mortar. I finish puzzles, pack them tight, and slip new shards into my pouch when I find cracks.",
   "interests": {
-    "repair": 18.486,
-    "craft": 18.486,
-    "stone puzzles": 3.695,
-    "glass shards": 2.599,
-    "fire maintenance": 1.807,
-    "crows": 1.735,
-    "puzzle design": 1.705,
-    "snow": 1.599,
-    "animal behavior": 1.0,
-    "fire upkeep": 1.0,
-    "roof integrity": 1.0,
-    "snow patterns": 0.96,
-    "fire as coworker": 0.96,
-    "mouse sightings": 0.96
+    "repair": 17.747,
+    "craft": 17.747,
+    "stone puzzles": 3.547,
+    "glass shards": 2.495,
+    "fire maintenance": 1.735,
+    "crows": 1.666,
+    "puzzle design": 1.637,
+    "snow": 1.535,
+    "stone shards": 1.0,
+    "glasshouse upkeep": 1.0,
+    "rain effect on roof": 1.0,
+    "moth behavior": 1.0,
+    "animal behavior": 0.96,
+    "fire upkeep": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 4,
+  "entries_since_condense": 5,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -49,9 +49,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 149,
-      "strength": 11.793,
-      "last": "2026-12-26T01:00:38+00:00"
+      "times": 151,
+      "strength": 13.241,
+      "last": "2026-12-26T02:36:47+00:00"
     },
     {
       "slug": "stone-fit-puzzle",
@@ -62,11 +62,11 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 26,
-      "strength": 4.734,
+      "strength": 4.545,
       "last": "2026-12-25T13:00:38+00:00"
     }
   ],
-  "last_long": "2026-12-25T02:30:45+00:00",
+  "last_long": "2026-12-26T02:30:39+00:00",
   "recent_thoughts": [
     "Pieces click, snow hammers the walls, I could stay a while.",
     "Cold stone bites, fire fights the chill",
@@ -82,7 +82,7 @@
     "Stone's warm, fire crackles, snow taps the window."
   ],
   "last_glance": "2026-12-26T02:00:41+00:00",
-  "visits_seen_until": "2026-12-26T00:55:35+00:00",
+  "visits_seen_until": "2026-12-26T02:25:41+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "animal behavior",
-    "fire upkeep",
-    "glass shards",
-    "roof integrity",
-    "stone puzzles"
+    "glasshouse upkeep",
+    "moth behavior",
+    "rain effect on roof",
+    "stone shards"
   ]
 }

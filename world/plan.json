@@ -1,27 +1,7 @@
 {
-  "start": "2026-12-26T01:01:40+00:00",
-  "mood": "content",
+  "start": "2026-12-26T02:40:53+00:00",
+  "mood": "restless",
   "steps": [
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need to update the crack log"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Sharpening tools feels oddly satisfying"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
@@ -29,13 +9,38 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Snow makes the flames look like tiny lanterns"
+        "Rain makes the fire smell of wet stone."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 25,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Need a better holder for the tiny shards."
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Moth might be a sign of extra humidity."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Check the roof drip points before they get worse."
       ]
     }
-  ],
-  "applied_until": "2026-12-26T02:00:41+00:00",
-  "live_thought": {
-    "text": "Stone's warm, fire crackles, snow taps the window.",
-    "time": "2026-12-26T02:00:41+00:00"
-  }
+  ]
 }

@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-26T02:39:48+00:00",
-  "place": "raise:4",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-26T02:40:53+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "start building a small storage loft attached to the woodshed using free plot 4",
-  "thought": "I need a new project beyond counting stones, something concrete to work on tonight"
+  "note": "",
+  "thought": ""
 }
