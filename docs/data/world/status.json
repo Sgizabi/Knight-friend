@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-26T17:31:59+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I keep my eyes on the axolotl from the bench. I note its gills glow brighter as it drifts nearer.",
-  "thought": "It looks like it just wants the heat, nothing else."
+  "since": "2026-12-26T17:33:17+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out to the axolotl, telling it the fire is warm. I keep watching its gills glow.",
+  "thought": "That smile looks like it wants my fire."
 }
