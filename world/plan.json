@@ -1,27 +1,25 @@
 {
-  "start": "2026-12-26T17:01:45+00:00",
-  "mood": "content",
+  "start": "2026-12-26T19:02:03+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "workbench",
+      "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "The logs are a bit damp today.",
-        "Hope the fire stays warm enough."
+        "Need a fresh wedge for the puzzle"
       ]
     },
     {
-      "place": "workbench",
+      "place": "forge",
       "action": "work",
-      "minutes": 30,
-      "emote": "question",
+      "minutes": 25,
+      "emote": "music",
       "note": "",
       "thoughts": [
-        "Need to sharpen the chisel.",
-        "Maybe I can carve a new stone wedge."
+        "Warmth might coax the axolotl closer"
       ]
     },
     {
@@ -31,25 +29,18 @@
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Which catalog entry needs updating?",
-        "The old tome smells of dust."
+        "Log the wyrm’s size for later"
       ]
     },
     {
-      "place": "tower",
-      "action": "pace",
-      "minutes": 25,
-      "emote": "exclaim",
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "heart",
       "note": "",
       "thoughts": [
-        "Check the stair steps again.",
-        "Count them out loud, just in case."
+        "Fire’s hiss sounds like a coworker sighing"
       ]
     }
-  ],
-  "applied_until": "2026-12-26T18:30:36+00:00",
-  "live_thought": {
-    "text": "The stone feels cool under my boots, wind whistles through the cracks",
-    "time": "2026-12-26T18:30:36+00:00"
-  }
+  ]
 }

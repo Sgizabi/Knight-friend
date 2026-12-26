@@ -1563,7 +1563,8 @@
         "doing": "It wades to the base of the south wall and rests its heavy, scarred chin on the wet stones. It tilts its head, glowing gills pulsing softly, and waits.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "wyrm-202612261821",
@@ -1610,7 +1611,8 @@
         "doing": "The courtyard stones crack and split as a pale, massive bulk splits the earth, rising into the air with a gaping, ringed mouth. It senses the vibration from the south and twists its blind head toward the flooded meadow.",
         "says": ""
       },
-      "reacted": true
+      "reacted": true,
+      "witnessed": true
     },
     {
       "id": "burrow1-202612272249",

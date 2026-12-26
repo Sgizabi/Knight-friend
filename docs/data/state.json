@@ -39,34 +39,32 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 304,
-    "last_wake": "2026-12-26T17:02:48+00:00",
+    "wakeups": 305,
+    "last_wake": "2026-12-26T19:02:03+00:00",
     "nights_slept_through": 147
   },
   "plan": {
-    "start": "2026-12-26T17:01:45+00:00",
-    "mood": "content",
+    "start": "2026-12-26T19:02:03+00:00",
+    "mood": "curious",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
+        "place": "workbench",
+        "action": "stand",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "The logs are a bit damp today.",
-          "Hope the fire stays warm enough."
+          "Need a fresh wedge for the puzzle"
         ]
       },
       {
-        "place": "workbench",
+        "place": "forge",
         "action": "work",
-        "minutes": 30,
-        "emote": "question",
+        "minutes": 25,
+        "emote": "music",
         "note": "",
         "thoughts": [
-          "Need to sharpen the chisel.",
-          "Maybe I can carve a new stone wedge."
+          "Warmth might coax the axolotl closer"
         ]
       },
       {
@@ -76,42 +74,35 @@
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Which catalog entry needs updating?",
-          "The old tome smells of dust."
+          "Log the wyrm’s size for later"
         ]
       },
       {
-        "place": "tower",
-        "action": "pace",
-        "minutes": 25,
-        "emote": "exclaim",
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "Check the stair steps again.",
-          "Count them out loud, just in case."
+          "Fire’s hiss sounds like a coworker sighing"
         ]
       }
-    ],
-    "applied_until": "2026-12-26T19:00:58+00:00",
-    "live_thought": {
-      "text": "The stone feels cool under my boots, wind whistles through the cracks",
-      "time": "2026-12-26T18:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-26T19:00:59+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-26T19:02:03+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "design",
-    "thought": "The axolotl and the wyrm are still at the edge of the meadow. I’m thinking about the next stone piece I can wedge into the puzzle."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 71.8,
+    "rest": 67.8,
     "warmth": 67.4,
-    "inspiration": 92.1,
-    "spirit": 67.1
+    "inspiration": 82.1,
+    "spirit": 70.4
   },
   "needs_prev": {
     "rest": 70.9,
@@ -119,7 +110,7 @@
     "inspiration": 92.1,
     "spirit": 67.5
   },
-  "needs_at": "2026-12-26T19:00:59+00:00",
+  "needs_at": "2026-12-26T19:02:03+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2748,8 +2739,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T18:30:36+00:00",
-    "seen_until": "2026-12-26T16:55:41+00:00"
+    "updated": "2026-12-26T19:02:03+00:00",
+    "seen_until": "2026-12-26T18:55:58+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3044,5 +3035,5 @@
       }
     }
   },
-  "exported": "2026-12-26T19:00:59+00:00"
+  "exported": "2026-12-26T19:02:03+00:00"
 }

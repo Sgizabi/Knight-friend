@@ -1,5 +1,5 @@
 {
-  "points": 108,
+  "points": 118,
   "step": 2,
   "kinds": {
     "fog": {
@@ -194,8 +194,8 @@
       "name": "Pink Axolotl",
       "note": "It waded toward the forge heat, gills glowing pink. It paused, stared at me, then settled.",
       "first": "2026-12-17T19:24:15+00:00",
-      "count": 1,
-      "last": "2026-12-17T19:24:15+00:00"
+      "count": 2,
+      "last": "2026-12-26T17:22:00+00:00"
     },
     "cartographer": {
       "regard": 1,
@@ -229,7 +229,10 @@
         "I stay where I am and watch them from the bookshelf."
       ],
       "name": "Pale courtyard wyrm",
-      "note": "It burst through the cracked flagstones, slammed into my armor, left a dull red bruise, then slipped back into the earth."
+      "note": "It burst through the cracked flagstones, slammed into my armor, left a dull red bruise, then slipped back into the earth.",
+      "first": "2026-12-26T17:59:56+00:00",
+      "count": 1,
+      "last": "2026-12-26T17:59:56+00:00"
     }
   },
   "people": {

@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who wakes up by a fire and spends my days fixing stone. I sharpen tools each morning and catalog broken things in lists. I have mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised a forge, woodshed, glasshouse and bathhouse in November and built a Stone‑Fit puzzle that I keep on the shelf. I count stones on walls and steps on the broken stair before I climb. I collect glass shards and smooth stone pieces to use as tiny wedges. I talk to the fire like a coworker while I work. I watch animals – a hare, a fox, a crow, a hawk – pass the keep and note their behavior. I fear the roof collapsing and being forgotten. I have an unfinished Stone Nook. I keep a dry joke about the stone’s stubbornness. I keep the fire humming while I sort shards and count stones.",
   "interests": {
-    "repair": 15.702,
-    "craft": 15.702,
-    "stone puzzles": 5.02,
-    "glass shards": 4.089,
-    "fire maintenance": 3.457,
-    "crows": 2.395,
-    "puzzle design": 1.449,
-    "snow": 1.358,
-    "stone shapes": 1.0,
-    "bird patterns": 1.0,
-    "rain patterns": 0.96,
-    "bird behavior": 0.96,
-    "rain sounds": 0.922,
-    "stone shards": 0.885
+    "repair": 15.074,
+    "craft": 15.074,
+    "stone puzzles": 4.819,
+    "glass shards": 3.925,
+    "fire maintenance": 3.319,
+    "crows": 2.299,
+    "puzzle design": 1.391,
+    "snow": 1.304,
+    "axolotl behavior": 1.0,
+    "wyrm movements": 1.0,
+    "stone wedge designs": 1.0,
+    "stone shapes": 0.96,
+    "bird patterns": 0.96,
+    "rain patterns": 0.922
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 152,
-      "strength": 12.675,
+      "strength": 12.168,
       "last": "2026-12-26T17:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 26,
-      "strength": 4.02,
-      "last": "2026-12-25T13:00:38+00:00"
+      "times": 27,
+      "strength": 4.819,
+      "last": "2026-12-26T19:01:01+00:00"
     }
   ],
   "last_long": "2026-12-26T02:30:39+00:00",
@@ -82,7 +82,7 @@
     "The stone feels cool under my boots, wind whistles through the cracks"
   ],
   "last_glance": "2026-12-26T18:30:36+00:00",
-  "visits_seen_until": "2026-12-26T16:55:41+00:00",
+  "visits_seen_until": "2026-12-26T18:55:58+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -90,18 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261226",
-  "beings_since": [
-    {
-      "time": "2026-12-26T17:30:39+00:00",
-      "kind": "axolotl",
-      "text": "A wet slap of something heavy in the puddles. A soft pink shape in the flooded meadow beyond the south wall. Then you see it: a huge pink axolotl, longer than you are tall, wading in the flooded meadow beyond the south wall after heavy rain, its feathery gills glowing, smiling its wide smile. This one has an old scar. You chose to watch: I stay at the workbench and keep my eyes on the axolotl. What happened: You watch. It goes on with whatever it came for. The giant pink axolotl wades deeper into the flooded meadow, its wide smile fixed on the stone keep as it drifts toward the faint warmth rising from the forge vents. What it seems to want: warmth. You chose to watch: I keep my eyes on the axolotl from the bench. I note its gills glow brighter as it drifts nearer. What happened: You watch. It goes on with whatever it came for. The axolotl sinks its broad head deeper into the warm, shall"
-    },
-    {
-      "time": "2026-12-26T18:00:37+00:00",
-      "kind": "wyrm",
-      "text": "A tremor, then another, closer. Cracks spreading across the courtyard flagstones. Then you see it: a great pale worm-like wyrm bursting up through the courtyard, ringed mouth wide, feeling the air. And it is not alone: a huge pink axolotl, longer than you are tall, wading in the flooded meadow beyond the south wall after heavy rain, its feathery gills glowing, smiling its wide smile. They are sizing each other up. The other one is here too, and you have met it already. the giant axolotl: The giant pink axolotl stops wading and lowers its broad head, its feathery gills pulsing slowly as it watches the pale wyrm with a wide, unblinking smile. the deep wyrm: The pale wyrm coils low in the cracked stone, its blind, ringed mouth drifting toward the axolotl's slow wading vibrations. You chose to watch: I stay where I am and watch them from the bookshelf. What happened: You watch. It slams its "
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-26T18:00:43+00:00",
   "games": {
     "tictactoe": {
@@ -124,8 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "bird patterns",
-    "fire maintenance",
-    "stone shapes"
+    "axolotl behavior",
+    "stone wedge designs",
+    "wyrm movements"
   ]
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-18T19:01:48+00:00",
-    "activity": "study",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I measured the leftover tiles on the east side and noted their size. The fire kept nudging my elbow while I sketched a simple lean‑to. I think a tarp could hold till I get more wood.",
-    "creations": []
-  },
-  {
     "time": "2026-12-18T21:01:51+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -507,6 +499,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I counted the stones on the east wall again. Nothing new cracked, but a hawk swooped low over the roof. I wondered if it was hunting the crows. The fire crackled steady while I logged the measurements.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-26T19:02:03+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I kept my eyes on the pink axolotl as it drifted toward the forge heat. The pale wyrm slipped out of a crack in the courtyard stones and stared at the newcomer. I noted the axolotl’s gills pulsing brighter. The stone seemed to hold its breath.",
     "creations": []
   }
 ]

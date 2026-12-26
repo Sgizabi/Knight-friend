@@ -1,5 +1,17 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202612261902",
+    "time": "2026-12-26T19:02:03+00:00",
+    "text": "Which creature do you think will stay longer, the axolotl or the wyrm?",
+    "options": [
+      "axolotl",
+      "wyrm",
+      "both",
+      "neither"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",
