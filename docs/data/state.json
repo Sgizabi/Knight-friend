@@ -94,15 +94,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T15:30:43+00:00",
+    "applied_until": "2026-12-26T16:00:41+00:00",
     "live_thought": {
-      "text": "Stone under my hands, rain drums, shelves wait.",
-      "time": "2026-12-26T15:30:43+00:00"
+      "text": "Rain drums on stone, glasshouse glints, ideas bloom.",
+      "time": "2026-12-26T16:00:41+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-26T15:30:43+00:00",
+    "since": "2026-12-26T16:00:41+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -110,18 +110,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 81.2,
+    "warmth": 69.6,
+    "inspiration": 83.7,
+    "spirit": 74.0
+  },
+  "needs_prev": {
     "rest": 82.4,
     "warmth": 71.1,
     "inspiration": 82.4,
     "spirit": 74.6
   },
-  "needs_prev": {
-    "rest": 82.6,
-    "warmth": 66.9,
-    "inspiration": 82.4,
-    "spirit": 75.2
-  },
-  "needs_at": "2026-12-26T15:30:43+00:00",
+  "needs_at": "2026-12-26T16:00:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -179,14 +179,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2750,7 +2750,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-26T15:30:43+00:00",
+    "updated": "2026-12-26T16:00:41+00:00",
     "seen_until": "2026-12-26T14:55:38+00:00"
   },
   "gift_count": 1,
@@ -2898,15 +2898,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-26T15:00:00+00:00",
-      "end": "2026-12-26T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-26T16:00:00+00:00",
       "end": "2026-12-26T17:00:00+00:00",
       "kinds": [
@@ -2983,6 +2974,17 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-26T23:00:00+00:00",
+      "end": "2026-12-27T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -3001,7 +3003,32 @@
         "with": "wyrm-202612261821",
         "render": "axolotl",
         "nature": "gentle",
-        "times": 1
+        "times": 1,
+        "stance": "uneasy truce",
+        "stance_says": "They keep an uneasy peace between them."
+      },
+      {
+        "id": "wyrm-202612261821",
+        "kind": "wyrm",
+        "start": "2026-12-26T17:59:56+00:00",
+        "end": "2026-12-26T18:44:56+00:00",
+        "variant": {
+          "size": 1.15,
+          "hue": -0.005,
+          "mark": "",
+          "age": ""
+        },
+        "with": "axolotl-202612261722",
+        "render": "wyrm",
+        "nature": "hostile",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "a tremor, then another, closer",
+        "stance": "size up",
+        "stance_says": "They are sizing each other up."
       }
     ],
     "seeing": 2,
@@ -3058,5 +3085,5 @@
       }
     }
   },
-  "exported": "2026-12-26T15:30:43+00:00"
+  "exported": "2026-12-26T16:00:41+00:00"
 }
