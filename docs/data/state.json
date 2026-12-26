@@ -88,7 +88,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-26T20:30:47+00:00",
+    "applied_until": "2026-12-26T21:00:41+00:00",
     "live_thought": {
       "text": "Stone cold, fire warm, mind still ticking",
       "time": "2026-12-26T20:30:47+00:00"
@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-26T21:00:40+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-26T21:00:42+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "log sizes and note any new cracks",
+    "thought": "The fire hums, the roof is solid, and the shards are waiting."
   },
   "needs": {
-    "rest": 65.8,
-    "warmth": 73.0,
+    "rest": 66.8,
+    "warmth": 73.8,
     "inspiration": 82.5,
-    "spirit": 69.1
+    "spirit": 68.7
   },
   "needs_prev": {
     "rest": 65.8,
@@ -115,7 +115,7 @@
     "inspiration": 82.5,
     "spirit": 69.1
   },
-  "needs_at": "2026-12-26T21:00:40+00:00",
+  "needs_at": "2026-12-26T21:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3033,5 +3033,5 @@
       }
     }
   },
-  "exported": "2026-12-26T21:00:40+00:00"
+  "exported": "2026-12-26T21:00:42+00:00"
 }
