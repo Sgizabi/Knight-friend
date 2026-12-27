@@ -1,8 +1,8 @@
 {
   "date": "2026-12-27",
-  "tokens": 68230,
+  "tokens": 81889,
   "by_model": {
-    "qwen/qwen3.8-27b": 36807,
+    "qwen/qwen3.8-27b": 50466,
     "openai/gpt-oss-120b": 28926,
     "openai/gpt-oss-20b": 2497
   },
@@ -34,6 +34,10 @@
     {
       "note": "7C: gardens and a night visit",
       "tokens": 11161
+    },
+    {
+      "note": "7B variety: the bird's arrival",
+      "tokens": 13659
     }
   ]
 }
