@@ -86,18 +86,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T02:30:39+00:00",
+    "since": "2026-12-27T02:33:41+00:00",
     "place": "raise:4",
     "action": "work",
     "emote": "dots",
-    "note": "continue work on the north path stone nook",
-    "thought": "The fog is thick, the fire hums, my side still aches but the stone puzzle feels good."
+    "note": "continue",
+    "thought": "The fog's thick, but the fire's warm. I could finish the Stone Nook before the night deepens."
   },
   "needs": {
-    "rest": 46.5,
-    "warmth": 80.6,
+    "rest": 34.5,
+    "warmth": 84.0,
     "inspiration": 64.5,
-    "spirit": 75.2
+    "spirit": 77.7
   },
   "needs_prev": {
     "rest": 46.4,
@@ -105,7 +105,7 @@
     "inspiration": 64.5,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-27T02:30:39+00:00",
+  "needs_at": "2026-12-27T02:33:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2781,7 +2781,7 @@
         "about": "a place to sort and catalog broken glass pieces",
         "place": "stone-nook",
         "plot": 4,
-        "done": 2,
+        "done": 3,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -3114,5 +3114,5 @@
       }
     }
   },
-  "exported": "2026-12-27T02:30:39+00:00"
+  "exported": "2026-12-27T02:33:41+00:00"
 }
