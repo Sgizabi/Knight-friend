@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-27T21:00:40+00:00",
-  "place": "raise:5",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-27T21:01:43+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue the unfinished work on the shed, adding the final brace and noting repairs",
-  "thought": "My side still aches, but the shed is almost done. I’ll finish the last brace and mark the roof crack before it gets worse."
+  "note": "",
+  "thought": ""
 }

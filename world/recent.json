@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-19T21:01:43+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "dots",
-    "text": "I walked the courtyard again, thumb on each slab. A rabbit hopped near the forge and stared. I marked a fresh frost line on the east wall.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T23:31:42+00:00",
     "activity": "craft",
     "mood": "amused",
@@ -519,6 +510,17 @@
     "creations": [],
     "construction": [
       "worked on Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 3/4 of the work done)"
+    ]
+  },
+  {
+    "time": "2026-12-27T21:01:43+00:00",
+    "activity": "raise",
+    "mood": "content",
+    "emote": "music",
+    "text": "The shed is finally up. I sat on the new bench and watched a rabbit chew the low grass. The sky is clear now, but I can already see the fog rolling in later. The bruise is still a dull ache, but the fire’s heat is decent. I wondered if the roof crack will need more than a shim.",
+    "creations": [],
+    "construction": [
+      "finished building Stone Nook Shed on the north path, just outside the walls! Now a place to think"
     ]
   }
 ]

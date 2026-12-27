@@ -39,12 +39,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 313,
-    "last_wake": "2026-12-27T19:01:38+00:00",
+    "wakeups": 314,
+    "last_wake": "2026-12-27T21:01:43+00:00",
     "nights_slept_through": 151
   },
   "plan": {
-    "start": "2026-12-27T19:01:38+00:00",
+    "start": "2026-12-27T21:01:43+00:00",
     "mood": "content",
     "steps": [
       {
@@ -52,66 +52,57 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "",
+        "note": "let the heat ease the bruise",
         "thoughts": [
-          "Warmth keeps the bruise from thudding.",
-          "Wonder if the crack will grow."
+          "Warmth feels like a lazy cat"
         ]
       },
       {
-        "place": "workbench",
+        "place": "stone-nook-shed",
         "action": "work",
-        "minutes": 30,
+        "minutes": 20,
         "emote": "question",
-        "note": "",
+        "note": "inspect the roof crack again",
         "thoughts": [
-          "Need to fit the new shards into the catalog.",
-          "Can I make a tighter wedge?"
+          "Will a larger wedge hold?"
         ]
       },
       {
-        "place": "tower",
-        "action": "gaze",
-        "minutes": 15,
-        "emote": "cloud",
-        "note": "",
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "gather twigs for the fire",
         "thoughts": [
-          "Crows still perched on the east wall.",
-          "Sky looks clear enough for a quick climb."
+          "Twigs are stubborn, like the stone"
         ]
       },
       {
-        "place": "bedroll",
-        "action": "sit",
-        "minutes": 25,
-        "emote": "zzz",
-        "note": "",
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "catalog the new puzzle pieces",
         "thoughts": [
-          "Rest will bring the rest score up.",
-          "Hope the bruise settles."
+          "Need a better label for the shards"
         ]
       }
-    ],
-    "applied_until": "2026-12-27T21:00:38+00:00",
-    "live_thought": {
-      "text": "The fire's glow eases the bruise, stone warm beneath me.",
-      "time": "2026-12-27T20:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T21:00:40+00:00",
-    "place": "raise:5",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-27T21:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue the unfinished work on the shed, adding the final brace and noting repairs",
-    "thought": "My side still aches, but the shed is almost done. I’ll finish the last brace and mark the roof crack before it gets worse."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 49.0,
-    "warmth": 80.5,
+    "rest": 37.0,
+    "warmth": 83.9,
     "inspiration": 78.2,
-    "spirit": 77.5
+    "spirit": 89.9
   },
   "needs_prev": {
     "rest": 47.8,
@@ -119,7 +110,7 @@
     "inspiration": 78.2,
     "spirit": 78.2
   },
-  "needs_at": "2026-12-27T21:00:40+00:00",
+  "needs_at": "2026-12-27T21:01:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -169,6 +160,11 @@
         "rest": 0.08
       },
       "stone-nook": {
+        "inspiration": 0.05,
+        "rest": -0.02,
+        "warmth": -0.06
+      },
+      "stone-nook-shed": {
         "inspiration": 0.05,
         "rest": -0.02,
         "warmth": -0.06
@@ -2929,7 +2925,7 @@
         "about": "a place to sort and store stone shards and tools",
         "place": "stone-nook-shed",
         "plot": 5,
-        "done": 3,
+        "done": 4,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -2939,7 +2935,7 @@
           "accent": "slate grey",
           "feature": "shelves"
         },
-        "finished": null
+        "finished": "2026-12-27T21:00:41+00:00"
       }
     ],
     "plots": 4
@@ -2958,7 +2954,8 @@
     "woodshed",
     "glasshouse",
     "bathhouse",
-    "stone-nook"
+    "stone-nook",
+    "stone-nook-shed"
   ],
   "gallery": [],
   "projects": [
@@ -2997,8 +2994,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T20:30:36+00:00",
-    "seen_until": "2026-12-27T18:55:33+00:00"
+    "updated": "2026-12-27T21:01:43+00:00",
+    "seen_until": "2026-12-27T20:55:38+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3331,5 +3328,5 @@
       }
     }
   },
-  "exported": "2026-12-27T21:00:40+00:00"
+  "exported": "2026-12-27T21:01:44+00:00"
 }

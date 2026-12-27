@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-27T19:01:38+00:00",
+  "start": "2026-12-27T21:01:43+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,49 +7,40 @@
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "",
+      "note": "let the heat ease the bruise",
       "thoughts": [
-        "Warmth keeps the bruise from thudding.",
-        "Wonder if the crack will grow."
+        "Warmth feels like a lazy cat"
       ]
     },
     {
-      "place": "workbench",
+      "place": "stone-nook-shed",
       "action": "work",
-      "minutes": 30,
+      "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "inspect the roof crack again",
       "thoughts": [
-        "Need to fit the new shards into the catalog.",
-        "Can I make a tighter wedge?"
+        "Will a larger wedge hold?"
       ]
     },
     {
-      "place": "tower",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "cloud",
-      "note": "",
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "gather twigs for the fire",
       "thoughts": [
-        "Crows still perched on the east wall.",
-        "Sky looks clear enough for a quick climb."
+        "Twigs are stubborn, like the stone"
       ]
     },
     {
-      "place": "bedroll",
-      "action": "sit",
-      "minutes": 25,
-      "emote": "zzz",
-      "note": "",
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "catalog the new puzzle pieces",
       "thoughts": [
-        "Rest will bring the rest score up.",
-        "Hope the bruise settles."
+        "Need a better label for the shards"
       ]
     }
-  ],
-  "applied_until": "2026-12-27T20:30:36+00:00",
-  "live_thought": {
-    "text": "The fire's glow eases the bruise, stone warm beneath me.",
-    "time": "2026-12-27T20:30:36+00:00"
-  }
+  ]
 }
