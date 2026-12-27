@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-19T02:40:45+00:00",
-    "activity": "evening",
-    "mood": "content",
-    "emote": "heart",
-    "text": "I finished the stone‑fit puzzle for the glass shard holder. The last piece slipped in after a few tries, and the fire gave a brief pop as if annoyed. I set the completed holder on the workbench and noticed a thin layer of frost on the window sill. The snow is still falling hard, and the owl I heard earlier is silent now. I tucked the bright pebble I was given into my pocket, just because it felt odd to leave it on the bench. The courtyard is too slick to go out, so I’ll stay inside for a while.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T13:01:51+00:00",
     "activity": "stone-rhythm",
     "label": "Stone Rhythm",
@@ -509,5 +501,17 @@
     "emote": "spark",
     "text": "I placed the new stone puzzle on the table and gave it a quick try. The pieces settled with a solid snap, no wobble this time. A fox slipped past the wall and paused, watching the fire's glow. I told it the night shift is on me, not the stones.",
     "creations": []
+  },
+  {
+    "time": "2026-12-27T02:40:50+00:00",
+    "activity": "evening",
+    "mood": "sleepy",
+    "emote": "zzz",
+    "text": "I finally nailed the Stone‑Nook. The last shelf is up and the floor is clear enough for a quick sit. The fog presses against the walls, but the fire keeps its hum steady. My side still throbs, so I stayed still for a while, feeling the heat soak into the bruise. I set the new stone puzzle on the cold stone floor; it feels heavier than the shelf version. An owl swooped low past the east wall, then vanished into the mist. I watched it and wondered if it’s hunting for the same insects the beetle liked. The night feels quieter now.",
+    "creations": [],
+    "construction": [
+      "worked on Stone Nook on the north path, just outside the walls (a place to sort and catalog broken glass pieces; 3/4 of the work done)",
+      "finished building Stone Nook on the north path, just outside the walls! Now a place to think"
+    ]
   }
 ]

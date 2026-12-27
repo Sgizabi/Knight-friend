@@ -1,6 +1,6 @@
 {
-  "start": "2026-12-27T01:01:42+00:00",
-  "mood": "content",
+  "start": "2026-12-27T02:40:50+00:00",
+  "mood": "sleepy",
   "steps": [
     {
       "place": "fire",
@@ -9,33 +9,48 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire's heat is a good excuse for a short break."
+        "The heat should ease the bruise a bit"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 25,
+      "minutes": 30,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Maybe I can tweak the puzzle's edge for a tighter fit."
+        "Can I tighten the puzzle pieces more?"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
+      "place": "glasshouse",
+      "action": "gaze",
       "minutes": 15,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need more twigs; the fire could use a boost before night."
+        "Those seedlings look restless in the fog"
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "pace",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Check the stair steps before I climb again"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 30,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Hope the fog doesn’t chill me through the night"
       ]
     }
-  ],
-  "applied_until": "2026-12-27T02:27:52+00:00",
-  "live_thought": {
-    "text": "Fog rolls, fire crackles, bruise thumps, mind still hums.",
-    "time": "2026-12-27T02:27:52+00:00"
-  }
+  ]
 }
