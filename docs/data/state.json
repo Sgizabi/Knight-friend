@@ -86,12 +86,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T14:30:36+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay by the fire and keep my eyes on the road. I keep the flame steady.",
-    "thought": "Looks like a rider. Better see who it is before I decide anything"
+    "since": "2026-12-27T14:31:52+00:00",
+    "place": "roadside",
+    "action": "stand",
+    "emote": "question",
+    "note": "I tell Sir Tobin I’ll tend the fire and ask him to wait a moment.",
+    "thought": "Another knight at my fire? Might be okay."
   },
   "needs": {
     "rest": 89.9,
@@ -105,7 +105,7 @@
     "inspiration": 73.0,
     "spirit": 78.5
   },
-  "needs_at": "2026-12-27T14:30:36+00:00",
+  "needs_at": "2026-12-27T14:31:52+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3244,8 +3244,8 @@
           "skill": 0.55
         },
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-27T14:30:36+00:00"
+          "choice": "speak",
+          "at": "2026-12-27T14:31:52+00:00"
         },
         "where": "keep",
         "render": "knight",
@@ -3301,5 +3301,5 @@
       }
     }
   },
-  "exported": "2026-12-27T14:30:36+00:00"
+  "exported": "2026-12-27T14:31:53+00:00"
 }
