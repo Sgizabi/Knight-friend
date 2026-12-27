@@ -39,65 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 311,
-    "last_wake": "2026-12-27T15:01:48+00:00",
+    "wakeups": 312,
+    "last_wake": "2026-12-27T17:03:01+00:00",
     "nights_slept_through": 151
   },
   "plan": {
-    "start": "2026-12-27T15:01:48+00:00",
+    "start": "2026-12-27T17:01:58+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "courtyard",
+        "place": "woodshed",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "feed the fire with dry twigs",
+        "note": "",
         "thoughts": [
-          "More twigs, less smoke"
+          "Twigs are stubborn, need finer cuts"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Sparks still coughing, hope they settle"
         ]
       },
       {
         "place": "stone-nook",
-        "action": "work",
+        "action": "sit",
         "minutes": 20,
         "emote": "dots",
-        "note": "fit shards into the new shelf",
+        "note": "",
         "thoughts": [
-          "These shards click like teeth"
+          "Shards feel smoother after the new shim"
         ]
       },
       {
         "place": "desk",
         "action": "write",
         "minutes": 20,
-        "emote": "spark",
-        "note": "record Sir Tobin’s visit",
+        "emote": "music",
+        "note": "",
         "thoughts": [
-          "His story might be useful later"
+          "List the next batch of stones to sort"
         ]
       }
-    ],
-    "applied_until": "2026-12-27T17:00:54+00:00",
-    "live_thought": {
-      "text": "Stone still warm, bruise thumps, fire steadies me.",
-      "time": "2026-12-27T16:30:40+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T17:00:55+00:00",
-    "place": "raise:5",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-27T17:03:01+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue building the shed on the north path",
-    "thought": "The fire's humming feels like a coworker cheering me on."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 76.4,
-    "warmth": 78.3,
+    "rest": 64.4,
+    "warmth": 82.1,
     "inspiration": 77.0,
-    "spirit": 79.1
+    "spirit": 81.2
   },
   "needs_prev": {
     "rest": 75.7,
@@ -105,7 +110,7 @@
     "inspiration": 77.0,
     "spirit": 79.9
   },
-  "needs_at": "2026-12-27T17:00:55+00:00",
+  "needs_at": "2026-12-27T17:03:01+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2915,7 +2920,7 @@
         "about": "a place to sort and store stone shards and tools",
         "place": "stone-nook-shed",
         "plot": 5,
-        "done": 1,
+        "done": 2,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -2983,8 +2988,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T16:30:40+00:00",
-    "seen_until": "2026-12-27T14:55:42+00:00"
+    "updated": "2026-12-27T17:03:01+00:00",
+    "seen_until": "2026-12-27T16:55:54+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3285,5 +3290,5 @@
       }
     }
   },
-  "exported": "2026-12-27T17:00:55+00:00"
+  "exported": "2026-12-27T17:03:01+00:00"
 }

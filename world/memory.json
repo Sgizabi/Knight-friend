@@ -1,20 +1,20 @@
 {
-  "summary": "I am a knight who wakes up by a fire and spends my days fixing stone. I sharpen tools each morning and catalog broken things in lists. I have mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised a forge, woodshed, glasshouse and bathhouse in November and built a Stone‑Fit puzzle that I keep on the shelf. I count stones on walls and steps on the broken stair before I climb. I collect glass shards and smooth stone pieces to use as tiny wedges. I talk to the fire like a coworker while I work. I watch animals – a hare, a fox, a crow, a hawk – pass the keep and note their behavior. I fear the roof collapsing and being forgotten. I have an unfinished Stone Nook. I keep a dry joke about the stone’s stubbornness. I keep the fire humming while I sort shards and count stones.",
+  "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "repair": 11.799,
-    "craft": 11.799,
-    "stone puzzles": 6.506,
-    "glass shards": 4.809,
-    "fire maintenance": 3.484,
-    "animal habits": 1.845,
-    "crows": 1.8,
-    "fog": 1.771,
-    "stone shapes": 1.567,
-    "puzzle design": 1.09,
-    "snow": 1.021,
-    "animal behavior": 1.0,
-    "visitor stories": 1.0,
-    "building projects": 1.0
+    "repair": 11.327,
+    "craft": 11.327,
+    "stone puzzles": 6.246,
+    "glass shards": 4.617,
+    "fire maintenance": 3.345,
+    "stone shapes": 2.504,
+    "animal habits": 1.771,
+    "crows": 1.728,
+    "fog": 1.7,
+    "puzzle design": 1.046,
+    "bird habits": 1.0,
+    "tool maintenance": 1.0,
+    "snow": 0.98,
+    "animal behavior": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 10.308,
+      "strength": 9.896,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 27,
-      "strength": 3.771,
+      "strength": 3.62,
       "last": "2026-12-26T19:01:01+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Stone still warm, bruise thumps, fire steadies me."
   ],
   "last_glance": "2026-12-27T16:30:40+00:00",
-  "visits_seen_until": "2026-12-27T14:55:42+00:00",
+  "visits_seen_until": "2026-12-27T16:55:54+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "animal behavior",
-    "building projects",
-    "glasshouse seedlings",
-    "stone puzzles",
-    "visitor stories"
+    "bird habits",
+    "stone shapes",
+    "tool maintenance"
   ]
 }

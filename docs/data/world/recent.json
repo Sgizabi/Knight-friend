@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-19T17:01:50+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I tightened the zip on the herb pocket and checked the tray. The zip squeaked more than the fire. The snow keeps falling steady, no rush outside.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T18:53:47+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -514,6 +506,17 @@
     "creations": [],
     "construction": [
       "started building Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 1/4 of the work done)"
+    ]
+  },
+  {
+    "time": "2026-12-27T17:01:58+00:00",
+    "activity": "raise",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened the last bolts on the Nook shed and stepped back to check the alignment. The wood joints creaked a little, so I added a shim from a broken shard. A sparrow landed on the nearby fence and pecked at a seed I dropped. My side throbbed when I lifted the hammer, so I paused and let the fire warm it.",
+    "creations": [],
+    "construction": [
+      "worked on Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 2/4 of the work done)"
     ]
   }
 ]
