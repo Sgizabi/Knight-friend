@@ -78,7 +78,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T14:30:35+00:00",
+    "applied_until": "2026-12-27T15:00:42+00:00",
     "live_thought": {
       "text": "Fire's steady, his story waits.",
       "time": "2026-12-27T14:31:56+00:00"
@@ -86,18 +86,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T15:00:40+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-27T15:00:43+00:00",
+    "place": "raise:5",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "begin constructing a small stone lean-to on plot 5 north of the walls to store glass shards and tools",
+    "thought": "The fire’s steady hum makes me think the north path could use a little shelter for the shards."
   },
   "needs": {
-    "rest": 89.9,
-    "warmth": 76.6,
+    "rest": 90.2,
+    "warmth": 77.3,
     "inspiration": 76.3,
-    "spirit": 81.1
+    "spirit": 80.3
   },
   "needs_prev": {
     "rest": 89.9,
@@ -105,7 +105,7 @@
     "inspiration": 76.3,
     "spirit": 81.1
   },
-  "needs_at": "2026-12-27T15:00:41+00:00",
+  "needs_at": "2026-12-27T15:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3302,5 +3302,5 @@
       }
     }
   },
-  "exported": "2026-12-27T15:00:41+00:00"
+  "exported": "2026-12-27T15:00:43+00:00"
 }
