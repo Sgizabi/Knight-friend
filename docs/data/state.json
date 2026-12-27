@@ -46,7 +46,7 @@
   "plan": {
     "start": "2026-12-27T11:00:40+00:00",
     "mood": "sleepy",
-    "applied_until": "2026-12-27T12:00:41+00:00",
+    "applied_until": "2026-12-27T12:30:50+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -58,12 +58,12 @@
     ],
     "live_thought": {
       "text": "Fog drapes the stone, bruise thumps, fire hums steady.",
-      "time": "2026-12-27T12:00:41+00:00"
+      "time": "2026-12-27T12:30:50+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T12:00:41+00:00",
+    "since": "2026-12-27T12:30:50+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -72,17 +72,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 71.3,
+    "inspiration": 82.1,
+    "spirit": 75.5
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 72.8,
     "inspiration": 81.1,
     "spirit": 76.1
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 75.8,
-    "inspiration": 78.8,
-    "spirit": 77.4
-  },
-  "needs_at": "2026-12-27T12:00:41+00:00",
+  "needs_at": "2026-12-27T12:30:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2831,7 +2831,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T12:00:41+00:00",
+    "updated": "2026-12-27T12:30:50+00:00",
     "seen_until": "2026-12-27T02:25:37+00:00"
   },
   "gift_count": 1,
@@ -3125,5 +3125,5 @@
       }
     }
   },
-  "exported": "2026-12-27T12:00:41+00:00"
+  "exported": "2026-12-27T12:30:50+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "start": "2026-12-27T11:00:40+00:00",
   "mood": "sleepy",
-  "applied_until": "2026-12-27T12:00:41+00:00",
+  "applied_until": "2026-12-27T12:30:50+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -13,6 +13,6 @@
   ],
   "live_thought": {
     "text": "Fog drapes the stone, bruise thumps, fire hums steady.",
-    "time": "2026-12-27T12:00:41+00:00"
+    "time": "2026-12-27T12:30:50+00:00"
   }
 }
