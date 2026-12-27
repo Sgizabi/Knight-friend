@@ -588,7 +588,68 @@ def note_arc(state, kind, regard_change, now=None):
             arc["place"]["gone"] = _iso(now or _now())   # what they built is taken away (over a day)
 
 
-def tend_places(state, now=None):
+# After construction they plant three beds in succession, then cut and replant
+# the oldest. Each step takes about a week. Only the current rotation is kept.
+BED_WORK = 14
+GARDENS = {"tidekin": ("reedbeds", "summer"), "burrow": ("logbeds", "autumn")}
+
+
+def _work(place, amount):
+    work = place.get("work", 0) + amount
+    if work >= 6 * BED_WORK:
+        work -= 3 * BED_WORK                       # all three planted, back to the same rotation
+    place["work"] = work
+
+
+def _beds(place):
+    step = place.get("work", 0) // BED_WORK
+    return [1 + (step - i - 1) % 3 for i in range(min(step, 3))]
+
+
+def _tend_garden(name, place, now, sched):
+    # Adopt old saves at today's date. Never invent earlier harvests.
+    ready = _parse(place["since"]) + dt.timedelta(days=ARCS[name]["place"]["build_days"])
+    last = _parse(place.setdefault("tended", _iso(max(ready, now))))
+    noon = _day_start(_keeper_day(last)) + dt.timedelta(hours=12)
+    if noon <= last:
+        noon += dt.timedelta(days=1)
+    while noon <= now:
+        # Only recorded noon weather can change the seasonal pace. After a
+        # long absence the old forecast may have expired.
+        sky = (weather.at(sched, noon) or {}).get("kind")
+        if sky not in {"storm", "gale", "glass_hail", "snow"}:
+            season = weather.season(noon)
+            pace = 1 if season == "winter" else 3 if season == GARDENS[name][1] else 2
+            _work(place, pace + (sky == "rain"))
+        place["tended"] = _iso(noon)
+        noon += dt.timedelta(days=1)
+
+
+def _journey(state, a, end):
+    """Settle physical effects once, whether or not he was there to see them."""
+    kind = a["kind"]
+    if kind not in ("burrow2", "tidekin3", "burrow3"):
+        return
+    start = _parse(a.get("start"))
+    # The boat needs time to land and the diggers to surface. A cut-short
+    # approach alone isn't evidence of a completed journey.
+    if not start or end - start < dt.timedelta(minutes=2):
+        return
+    if kind == "burrow2":
+        # Underground. The surface subsides only as far as they dug.
+        tracks = state.setdefault("tracks", {})
+        tracks["tunnel"] = max(tracks.get("tunnel", 0), 1 if a.get("regard", 0) <= -1 else 2)
+        return
+    if kind == "tidekin3":
+        tracks = state.setdefault("tracks", {})
+        tracks["landing"] = min(3, tracks.get("landing", 0) + 1)
+    name = KINDS[kind]["arc"]
+    place = state.get("arcs", {}).get(name, {}).get("place")
+    if place and not place.get("gone") and start >= _parse(place["since"]):
+        _work(place, 2)                            # supplies or watering, even while the site is being built
+
+
+def tend_places(state, now=None, sched=None):
     """Places a people makes in his world: begun when their story reaches that stage (and they aren't
     resting after being driven off), taken away a day after he drove them off, begun again on their return."""
     now = now or _now()
@@ -602,7 +663,9 @@ def tend_places(state, now=None):
             arc.pop("place")
             place = None
         if not place and arc.get("stage", 1) >= p["at"] and not (rest and rest > now):
-            arc["place"] = {"since": _iso(now)}
+            place = arc["place"] = {"since": _iso(now)}
+        if place and not place.get("gone"):
+            _tend_garden(name, place, now, sched)
 
 
 def places(state, now=None):
@@ -614,7 +677,8 @@ def places(state, now=None):
         if not spec.get("place") or not place:
             continue
         days = (now - _parse(place["since"])).total_seconds() / 86400
-        out.append({"arc": name, "kind": spec["place"]["kind"], "since": place["since"],
+        beds = _beds(place) if days >= spec["place"]["build_days"] and not place.get("gone") else []
+        out.append({"arc": name, "kind": spec["place"]["kind"], "since": place["since"], "beds": beds,
                     "grown": round(max(0, min(1, days / spec["place"]["build_days"])), 2), "leaving": bool(place.get("gone"))})
     return out
 
@@ -626,7 +690,14 @@ def places_line(world: Path, now=None):
     lines = []
     for p in places(load(world), now):
         said = PLACES[p["kind"]]
-        lines.append(said[2] if p["leaving"] else said[1] if p["grown"] >= .5 else said[0])
+        if p["beds"] and p["kind"] == "village":
+            reeds = "tall, brown-tipped reeds" if 3 in p["beds"] else "young green reeds"
+            lines.append(f"Beside the Tidekin's village on the lake, {reeds} grow in floating frames.")
+        elif p["beds"]:
+            caps = "broad caps" if 3 in p["beds"] else "small mushrooms"
+            lines.append(f"The Burrowfolk's hollow on the southern plain glows after dark. Logs along the rim bear {caps}.")
+        else:
+            lines.append(said[2] if p["leaving"] else said[1] if p["grown"] >= .5 else said[0])
     return " ".join(lines)
 
 
@@ -771,7 +842,6 @@ def update(world: Path, sched=None, now=None, keep=None, *, before_witness=None)
     if before_witness:
         before_witness(state, best["step"], now)
     witness(state, best, now)
-    tend_places(state, now)
     today = _keeper_day(now)
     for day in (today, today + dt.timedelta(days=1)):
         key = day.isoformat()
@@ -802,8 +872,9 @@ def update(world: Path, sched=None, now=None, keep=None, *, before_witness=None)
             state["appearances"].append(n)
     if before_witness:
         before_witness(state, best["step"], now)
-    witness(state, best, now)                      # (again: a visit just planned may already be over by now, e.g. a morning
-    state["appearances"] = state["appearances"][-60:]   #  traveller planned at noon; credited here, so asking twice changes nothing)
+    witness(state, best, now)                      # a morning traveller planned at noon may already have gone
+    tend_places(state, now, sched)
+    state["appearances"] = state["appearances"][-60:]
     keep_people(state)
     if len(best.get("people") or {}) > PEOPLE_KEPT:    # what he knows of people: those still about, and the latest met
         roster = state.get("people") or {}
@@ -836,6 +907,7 @@ def witness(state, best, now):
             continue
         seen = a.get("seen", True) and not a.get("slept")
         a["witnessed"] = bool(seen)
+        _journey(state, a, end)
         if not seen:
             continue
         k = KINDS[a["kind"]]
@@ -858,7 +930,8 @@ def witness(state, best, now):
             continue
         if k.get("arc"):                           # a chapter met: enough of them and the story moves on
             arc = state.setdefault("arcs", {}).setdefault(k["arc"], {"stage": 1, "met": {}, "regard": 0})
-            arc.setdefault("met", {})[a["kind"]] = arc["met"].get(a["kind"], 0) + 1
+            met = arc.setdefault("met", {})
+            met[a["kind"]] = met.get(a["kind"], 0) + 1
             stages, after = ARCS[k["arc"]]["stages"], ARCS[k["arc"]]["advance_after"]
             i = stages.index(a["kind"])
             if i < len(after) and arc.get("stage", 1) == i + 1 and arc["met"][a["kind"]] >= after[i]:
@@ -928,12 +1001,24 @@ def export(world: Path, now=None):
         shown.append(item)
     def left_at(a):                                # a hole or mounds are left once it has gone (while it is here, it shows them itself)
         return a.get("end") if a.get("arrival") in LEFT_AFTER else a["start"]
-    traces = [{"kind": a["arrival"], "id": a["id"], "since": left_at(a)} for a in state["appearances"]
+    traces = [{"kind": a["arrival"], "id": a["id"], "since": left_at(a),
+               **({"short": True} if a["arrival"] == "mounds" and a.get("regard", 0) <= -1 else {})}
+              for a in state["appearances"]
               if a.get("arrival") and not a.get("cancelled") and _parse(left_at(a)) and
               _parse(left_at(a)) <= now < _parse(left_at(a)) + dt.timedelta(days=TRACE_DAYS[a["arrival"]])]
-    for p in places(state, now):                   # what a people has built (it stays): built afresh as each hut is added (sixths)
-        traces.append({"kind": p["kind"], "id": f"{p['arc']}-{p['kind']}-{'leaving' if p['leaving'] else int(p['grown'] * 6)}",
+    for p in places(state, now):
+        # The scene reuses a trace by ID. Five beds and the tools at .34
+        # change at different times from the six huts.
+        stage = int(p["grown"] * 6) if p["kind"] == "village" else int(p["grown"] * 5) + (p["grown"] >= .34)
+        traces.append({"kind": p["kind"], "id": f"{p['arc']}-{p['kind']}-{'leaving' if p['leaving'] else stage}",
                        "since": p["since"], "grown": p["grown"], "leaving": p["leaving"]})
+        if p["beds"]:
+            kind = GARDENS[p["arc"]][0]
+            traces.append({"kind": kind, "id": kind + "-" + "".join(map(str, p["beds"])), "beds": p["beds"]})
+    for kind in ("tunnel", "landing"):
+        wear = state.get("tracks", {}).get(kind)
+        if wear:
+            traces.append({"kind": kind, "id": f"{kind}-{wear}", "wear": wear})
     helpers = visitors.roll(world, now)            # the roll of helpers (recent deeds, screened names only)
     import neighbours
     nb = None

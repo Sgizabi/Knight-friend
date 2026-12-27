@@ -5354,7 +5354,7 @@ const BEASTS = {
       const ap = root.userData.appearance || {}, clock = visitClock(root, 150);
       if (!ap.id) reedVillage(root, 1);                                  // (at the real keep the village is already there, from its trace)
       const c = lk(A0 - .12, 1.55), l = lk(A0 + .03, 1.02); this.view = [[c[0], gy(...c) + 2.0, c[1]], [l[0], gy(...l) + .4, l[1]]];
-      const SH = lk(A0 + .04, 1.035), ST = lk(A0 + .02, 1.16), DOCK = lk(A0 + .08, .86);   // landing, the flat stone, the village's edge
+      const { shore: SH, stone: ST, waits, near } = tradingShore(), DOCK = lk(A0 + .08, .86);   // landing, the flat stone, the village's edge
       const stone = G(root, [ST[0], gy(...ST), ST[1]]); P(stone, A.ico(.42, 1), surf(A.mat('#7d7a70', 0, .9), 'stone'), [0, .02, 0], { scale: [1, .28, .8], jitter: .03 });
       const boat = reedBoat(root, 1.1), boatY = () => LAKE_Y + .05;
       const poler = tideFolk(boat.g, [0, .12, -.78], .95, { seed: 21 }); poler.lantern.visible = false;
@@ -5395,9 +5395,7 @@ const BEASTS = {
           let gx = seat.x, gz = seat.z, face = null, crouch = 0;
           if (ashore) {
             const atStone = (since < 38 && since > 31) || (left < 44 && left > 38);
-            const wait = lk(A0 + .01 + (i ? .05 : -.02), 1.26 + (i ? .02 : 0));
-            const near = [ST[0] + (SH[0] - ST[0]) * .35 + (i ? .35 : -.35), ST[1] + (SH[1] - ST[1]) * .35];
-            [gx, gz] = atStone ? near : wait; crouch = atStone && m.d < .1 ? 1 : 0;
+            [gx, gz] = atStone ? near[i] : waits[i]; crouch = atStone && m.d < .1 ? 1 : 0;
             face = atStone ? Math.atan2(ST[0] - m.x, ST[1] - m.z) : Math.atan2(-m.x, -m.z);   // at the stone, they look down at it; then at the keep
           }
           if (m.x < -50 || !ashore) { m.x = gx; m.z = gz; m.d = 0; }
@@ -5534,7 +5532,7 @@ const BEASTS = {
     knight: { place: 'courtyard', action: 'stand', emote: 'question', note: 'mounds of earth, coming toward the wall' },
     build(root) {
       const ap = root.userData.appearance || {}, reg = Math.max(-2, Math.min(2, ap.regard || 0)), clock = visitClock(root, 170);
-      const TR = TRAIL.slice(0, reg <= -1 ? TRAIL.length - 2 : TRAIL.length), n = TR.length;
+      const TR = diggerTrail(reg <= -1), n = TR.length;
       const mounds = TR.map(([x, z], i) => moundAt(root, x, z, .36 + nz(i + 2) * .12)), clods = clodSpray(root, 24);
       const [ax, az] = TR[n - 1], [bx, bz] = TR[n - 2];
       const dig = burrowFolk(root, [ax, -3, az], 1, { seed: 6 }), call = burrowFolk(root, [bx, -3, bz], .95, { seed: 7 });
@@ -8687,6 +8685,119 @@ function reedVillage(root, grown = 1, leaving = false) {
 // courtyard's south wall (across the road, not on it); the hollow on the plain to the south (clear of the craft's ring)
 const YH = [-9.7, -1.05], HOLLOW = [-3.5, 15.8];
 const TRAIL = [[-5.0, 12.9], [-5.9, 11.5], [-6.9, 10.3], [-7.8, 9.3], [-9.0, 6.5], [-10.5, 5.35]];
+// The same routes as the visitors, worn into the surface, never a new obstacle.
+function diggerTrail(short) { return short ? TRAIL.slice(0, -2) : TRAIL; }
+function tradingShore() {
+  const shore = lk(A0 + .04, 1.035), stone = lk(A0 + .02, 1.16);
+  const waits = [lk(A0 - .01, 1.26), lk(A0 + .06, 1.28)];
+  const near = waits.map((_, i) => [stone[0] + (shore[0] - stone[0]) * .35 + (i ? .35 : -.35), stone[1] + (shore[1] - stone[1]) * .35]);
+  return { shore, stone, waits, near };
+}
+
+// One coloured mesh per mark. No geometry pool grows with the number of trips.
+function landscapeMark(root, tr) {
+  const positions = [], colors = [];
+  const add = (geo, color) => {
+    const rgb = new T.Color(color), p = geo.attributes.position;
+    for (let i = 0; i < (geo.index?.count ?? p.count); i++) {
+      const j = geo.index ? geo.index.getX(i) : i;
+      positions.push(p.getX(j), p.getY(j), p.getZ(j));
+      colors.push(rgb.r, rgb.g, rgb.b);
+    }
+    geo.dispose();
+  };
+  const pole = (a, b, r, color, tip = r) => {
+    const dir = V(...b).sub(V(...a)), center = V(...a).lerp(V(...b), .5);
+    const q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+    add(A.cyl(tip, r, dir.length(), 6).applyQuaternion(q).translate(...center.toArray()), color);
+  };
+  const seam = (line, count, width, seed) => {
+    const rnd = A.rand(seed);
+    let last;
+    for (let i = 0; i <= count; i++) {
+      const u = i / count, [x, z] = alongPath(line, u);
+      const [px, pz] = alongPath(line, u - .04), [qx, qz] = alongPath(line, u + .04);
+      const a = Math.atan2(qz - pz, qx - px);
+      const radius = width * Math.pow(Math.sin(Math.PI * u), .38);
+      const across = d => {
+        const xx = x - Math.sin(a) * d, zz = z + Math.cos(a) * d;
+        return [xx, A.meshGround(xx, zz) + .009, zz];
+      };
+      // A shallow worn centre and broken, darker edges. No overlapping decals.
+      const row = [-1, -.55, 0, .55, 1].map(d => across(radius * (d + (rnd() - .5) * .32)));
+      if (last) for (let k = 0; k < 4; k++) {
+        const c = new T.Color(k === 0 || k === 3 ? '#494735' : '#70563b').multiplyScalar(.8 + rnd() * .32);
+        for (const pt of [last[k], row[k + 1], row[k], last[k], last[k + 1], row[k + 1]]) {
+          positions.push(...pt);
+          colors.push(c.r, c.g, c.b);
+        }
+      }
+      if (i && i < count) {
+        const side = (rnd() < .5 ? -1 : 1) * (1.17 + rnd() * .35);
+        const r = .018 + rnd() * .037;
+        add(A.ico(r, 0).scale(1, .42, .86).translate(...across(side * radius)), rnd() < .5 ? '#63533d' : '#968060');
+      }
+      last = row;
+    }
+  };
+  if (tr.kind === 'tunnel') {
+    const line = diggerTrail(tr.wear === 1);
+    seam(line, 12 * (line.length - 1), .27, 72);
+  } else if (tr.kind === 'landing') {
+    const { shore, stone, waits } = tradingShore();
+    const end = waits[0].map((v, i) => (v + waits[1][i]) / 2);
+    seam([shore, stone, end], 20, .24 + .13 * tr.wear, 55);
+  } else if (tr.kind === 'reedbeds') {
+    // Lashed floating nurseries along the shore, clear of the landing and the boats.
+    tr.beds.forEach((stage, i) => {
+      const a = A0 + [-.6, .72, -.94][i], [x, z] = lk(a, .81), rnd = A.rand(50 + i);
+      const at = (u, v, h) => [x - Math.sin(a) * u + Math.cos(a) * v, LAKE_Y + h, z + Math.cos(a) * u + Math.sin(a) * v];
+      for (const side of [-1, 1]) {
+        pole(at(-.94, side * .35, .04), at(.94, side * .35, .04), .075, '#a6783d');
+        pole(at(side * .8, -.47, .12), at(side * .8, .47, .12), .055, '#d9ad62');
+        for (const end of [-1, 1]) pole(at(side * .8, end * .35, -.04), at(side * .8, end * .35, .24), .048, '#554029');
+      }
+      for (let j = 0; j < 14; j++) {
+        const u = (j % 7 - 3) * .22, v = j < 7 ? -.14 : .14, h = (.22 + .27 * stage) * (.68 + .38 * rnd());
+        const base = at(u, v, -.06);
+        pole(base, at(u + .06, v, h), .026, '#91a344', .012);
+        for (const s of [-1, 1]) pole(base, at(u + s * .15, v + .14 * s, h * (.5 + .4 * rnd())), .045, s < 0 ? '#668337' : '#b0ba56', .002);
+        if (stage === 3 && j % 2) pole(at(u + .05, v, h * .82), at(u + .07, v, h + .09), .044, '#9c5026');
+      }
+    });
+  } else if (tr.kind === 'logbeds') {
+    // Split logs outside the banks, away from both tunnel mouths and the farmers.
+    tr.beds.forEach((stage, i) => {
+      const a = [2.02, .04, 5.3][i], rnd = A.rand(90 + i);
+      const at = (u, v, h) => {
+        const x = HOLLOW[0] + Math.cos(a) * (3.78 + v) - Math.sin(a) * u;
+        const z = HOLLOW[1] + Math.sin(a) * (3.78 + v) + Math.cos(a) * u;
+        return [x, A.meshGround(x, z) + h, z];
+      };
+      for (const v of [-.16, .16]) {
+        pole(at(-.93, v, .105), at(.93, v, .105), .16, '#644127');
+        for (const end of [-1, 1]) pole(at(end * .91, v, .105), at(end * .95, v, .105), .12, '#bf9053');
+        for (let j = -2; j <= 2; j++) {
+          const u = j * .34 + rnd() * .09, h = .23 + (.055 + .11 * rnd()) * stage;
+          const r = (.032 + stage * .048) * (.72 + .34 * rnd());
+          pole(at(u, v, .17), at(u, v, h), .038, '#ffe3ad', .025);
+          add(new T.SphereGeometry(r, 8, 4, 0, Math.PI * 2, 0, Math.PI * .58).scale(1, .78, 1).translate(...at(u, v, h)),
+              j % 2 ? '#ffac41' : '#ef6536');
+        }
+      }
+    });
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+  g.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+  g.computeVertexNormals();
+  const m = new T.Mesh(g, A.mat('#ffffff', 0, .96, { vertexColors: true }));
+  m.receiveShadow = true;
+  root.name = 'land-' + tr.kind;
+  root.add(m);
+}
+
+
 // the height of the land as it is drawn (the ground is a mesh of 2 m cells, flat between its corners), or the courtyard's grass
 function landY(x, z) {
   if (x > -17.2 && x < -5.3 && Math.abs(z) < 4.05) return .01;
@@ -8977,7 +9088,7 @@ function mushroomHollow(root, grown = 1, leaving = false) {
 // what they leave behind, once they have gone: the youngster's hole in the courtyard (the heap sinking back over three
 // days); the diggers' line of mounds across the plain (settling over five)
 function holeTrace(root, days) { burrowHole(root, ...YH, .27, .015).lift(1, Math.min(1, days / 3)); return () => {}; }
-function moundsTrace(root, days) { TRAIL.forEach(([x, z], i) => moundAt(root, x, z, .36 + nz(i + 2) * .12).grow(1 - .4 * Math.min(1, days / 5), days < 2)); return () => {}; }
+function moundsTrace(root, days, short) { diggerTrail(short).forEach(([x, z], i) => moundAt(root, x, z, .36 + nz(i + 2) * .12).grow(1 - .4 * Math.min(1, days / 5), days < 2)); return () => {}; }
 // THE KITEMAKERS, the people of the wind: light, long-limbed gliders the size of a child, with silk stretched between
 // arm and leg like a kite's sail (each patterned its own way, with dark seams along the long finger-bones that hold it
 // like a kite's sticks), two ribbon tails with bows, and fine filaments streaming back from the head. Gentle faces: a
@@ -17928,11 +18039,15 @@ export function spawnTrace(tr, api) {
   T = api.THREE; A = api; A.mat = api.mat;
   const of = String(tr.id || '').split('-')[0], age = Math.max(0, (Date.now() - Date.parse(tr.since)) / 1000);
   const root = new T.Group(); A.scene.add(root);
+  if (['tunnel', 'landing', 'reedbeds', 'logbeds'].includes(tr.kind)) {
+    landscapeMark(root, tr);
+    return { root, remove() { A.scene.remove(root); root.children[0].geometry.dispose(); } };
+  }
   const tick = tr.kind === 'village' ? reedVillage(root, tr.grown ?? 1, !!tr.leaving) :   // (what the lake folk built: it stays)
     tr.kind === 'hollow' ? mushroomHollow(root, tr.grown ?? 1, !!tr.leaving) :   // (the Burrowfolk's hollow: it stays)
     tr.kind === 'silk' ? silkTrace(root, of, age / 86400) :   // (silk the Kitemakers left snagged on the stones)
     tr.kind === 'trick' ? nbTrickTrace(root, tr) :   // (the Neighbours' tricks: the mess, for a few hours)
-    tr.kind === 'hole' ? holeTrace(root, age / 86400) : tr.kind === 'mounds' ? moundsTrace(root, age / 86400) :   // (the youngster's hole, the diggers' mounds: they settle)
+    tr.kind === 'hole' ? holeTrace(root, age / 86400) : tr.kind === 'mounds' ? moundsTrace(root, age / 86400, tr.short) :   // (the youngster's hole, the diggers' mounds: they settle)
     tr.kind === 'meteor' ? meteorScene(root, ...(METEOR_AT[of] || [9.5, 19]), { age: age < 90 ? 0 : age }) : shipScorch(root, SHIP_AT[of] || [], age / 86400);   // (fell in the last minute or so: seen falling, from the start)
   A.onTick.push(tick);
   return { root, remove() { const i = A.onTick.indexOf(tick); if (i >= 0) A.onTick.splice(i, 1); tick.dispose?.(); A.scene.remove(root); root.traverse(o => { if (o.isMesh) o.geometry?.dispose(); }); } };

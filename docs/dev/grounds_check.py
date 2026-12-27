@@ -76,6 +76,12 @@ with sync_playwright() as pw:
                     page.evaluate('k.stepCamera(1)')
                 assert old!=page.evaluate("k.camera.position.toArray()"),mobile
                 print('controls passed',mobile)
+        elif mode=='settlements':
+            trial = (dev/'settlements_test.js').read_text('utf8')
+            print(page.evaluate(trial), flush=True)
+            page.context.close()
+            page = open_page(390, 700, True, 'bare')
+            print(page.evaluate(trial), flush=True)
         elif mode=='gifts':
             trial = (dev/'gifts_test.js').read_text('utf8')
             for width in (920, 390):

@@ -2967,6 +2967,8 @@ function aboutList() {
   for (const [k, m] of animalMarks) if (m?.root) list.push([m.root, ANIMAL_NAMES[k] || k, 'animal', k]);
   for (const [id, m] of passers) if (m.root?.visible) list.push([m.root, `${m.label || 'Someone'}, passing along the road`, 'road', id]);
   const TRACE_SAYS = [[/-village-/, 'A village of reeds, on the lake'], [/-hollow-/, 'A hollow of glowing mushrooms, on the plain'],
+    [/^reedbeds-/, 'Reeds growing in floating frames'], [/^logbeds-/, 'Mushrooms on logs by the hollow'],
+    [/^tunnel-/, 'A seam of turned earth across the plain'], [/^landing-/, 'A worn patch by the water'],
     [/^burrow1-/, 'A hole in the courtyard, where something came up'], [/^burrow2-/, 'A line of fresh mounds, across the plain'],
     [/^kite[13]-/, 'A scrap of patterned silk, snagged on the stones']];
   for (const [id, m] of traceMarks) if (m?.root) list.push([m.root, TRACE_SAYS.find(([re]) => re.test(id))?.[1] || 'Something left a mark here', 'trace', id]);

@@ -464,15 +464,15 @@ CHARACTERS = {
         drives=["looking for their lost little one", "following the little one's scent to the keep", "calling for a youngster that did not come home",
                 "to find out where the little one went"],
         signs=["fresh mounds of earth push up across the plain, one after another, coming toward the keep",
-               "a muffled digging under the ground near the wall"],
+               "a muffled digging under the plain"],
         looks="two broad, low diggers like big badgers with a mole's snout and spade claws, in leather aprons, with clusters of "
-              "glowing mushrooms growing on their backs like lanterns; they push up out of fresh mounds of earth by the wall, sniff "
+              "glowing mushrooms growing on their backs like lanterns; they push up out of fresh mounds of earth on the plain, sniff "
               "the air, and call down into the ground",
         tell="they stand up tall and sniff toward whatever they are unsure of; when they are angry they thump the ground with their claws",
         likes=["little one", "youngster", "small one", "found", "safe", "home", "went", "point", "show", "bread", "gift", "quiet", "kneel"],
         danger=1, hurts=[], damages=["wall"], harm_how={"wall": "undermined: the ground sank at its foot and stones slipped"},
         gifts=["clay packed hard at the foot of your east wall, where it was weak"],
-        trace="a line of fresh mounds across the plain, ending at the wall"),
+        trace="a line of fresh mounds across the plain, heading toward the wall"),
     "burrow3": B(
         traits=["gentle", "patient", "many", "growing", "of the earth"],
         drives=["tending the mushroom hollow", "bringing up new spawn from below", "to show what grows in the hollow", "harvesting the ripe caps"],
