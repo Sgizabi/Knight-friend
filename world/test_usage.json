@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
-  "tokens": 30848,
+  "tokens": 57069,
   "by_model": {
-    "qwen/qwen3.8-27b": 12955,
-    "openai/gpt-oss-120b": 15754,
-    "openai/gpt-oss-20b": 2139
+    "qwen/qwen3.8-27b": 34149,
+    "openai/gpt-oss-120b": 20423,
+    "openai/gpt-oss-20b": 2497
   },
   "runs": [
     {
@@ -14,6 +14,22 @@
     {
       "note": "7B: returning bird's arrival",
       "tokens": 7831
+    },
+    {
+      "note": "7B fix: the bird's arrival",
+      "tokens": 8695
+    },
+    {
+      "note": "7B fix: the bird's arrival",
+      "tokens": 5625
+    },
+    {
+      "note": "7B fix: the bird's arrival",
+      "tokens": 5588
+    },
+    {
+      "note": "7B: Glassbeak, lookalike, return",
+      "tokens": 6313
     }
   ]
 }
