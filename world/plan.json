@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-26T23:01:55+00:00",
+  "start": "2026-12-27T01:01:42+00:00",
   "mood": "content",
   "steps": [
     {
@@ -7,38 +7,30 @@
       "action": "sit",
       "minutes": 20,
       "emote": "sigh",
-      "note": "warm hands",
+      "note": "",
       "thoughts": [
-        "The fire's hiss is oddly comforting.",
-        "Cat might steal a warm spot."
+        "The fire's heat is a good excuse for a short break."
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 25,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Maybe I can tweak the puzzle's edge for a tighter fit."
       ]
     },
     {
       "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "gather twigs",
-      "thoughts": [
-        "Twigs are sparse, need better stack.",
-        "Fog makes wood feel damp."
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "write",
-      "minutes": 20,
+      "action": "stand",
+      "minutes": 15,
       "emote": "dots",
-      "note": "catalog new shards",
+      "note": "",
       "thoughts": [
-        "Counted shards, still missing a wedge.",
-        "Hope the roof stays solid."
+        "Need more twigs; the fire could use a boost before night."
       ]
     }
-  ],
-  "applied_until": "2026-12-27T00:30:51+00:00",
-  "live_thought": {
-    "text": "Fog muffles the stone, but my mind keeps humming ideas.",
-    "time": "2026-12-27T00:30:51+00:00"
-  }
+  ]
 }

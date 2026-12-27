@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who wakes up by a fire and spends my days fixing stone. I sharpen tools each morning and catalog broken things in lists. I have mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised a forge, woodshed, glasshouse and bathhouse in November and built a Stone‑Fit puzzle that I keep on the shelf. I count stones on walls and steps on the broken stair before I climb. I collect glass shards and smooth stone pieces to use as tiny wedges. I talk to the fire like a coworker while I work. I watch animals – a hare, a fox, a crow, a hawk – pass the keep and note their behavior. I fear the roof collapsing and being forgotten. I have an unfinished Stone Nook. I keep a dry joke about the stone’s stubbornness. I keep the fire humming while I sort shards and count stones.",
   "interests": {
-    "repair": 13.892,
-    "craft": 13.892,
-    "stone puzzles": 5.441,
-    "glass shards": 4.577,
-    "fire maintenance": 3.059,
-    "crows": 2.119,
-    "stone shapes": 1.845,
-    "puzzle design": 1.282,
-    "snow": 1.202,
-    "animal behavior": 1.0,
-    "fog": 1.0,
-    "repairs": 1.0,
-    "cataloging shards": 1.0,
-    "animal patterns": 0.96
+    "repair": 13.336,
+    "craft": 13.336,
+    "stone puzzles": 6.223,
+    "glass shards": 4.394,
+    "fire maintenance": 3.937,
+    "crows": 2.034,
+    "stone shapes": 1.771,
+    "puzzle design": 1.231,
+    "snow": 1.154,
+    "animal habits": 1.0,
+    "animal behavior": 0.96,
+    "fog": 0.96,
+    "repairs": 0.96,
+    "cataloging shards": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 12.135,
+      "strength": 11.65,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 27,
-      "strength": 4.441,
+      "strength": 4.263,
       "last": "2026-12-26T19:01:01+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Fog muffles the stone, but my mind keeps humming ideas."
   ],
   "last_glance": "2026-12-27T00:30:51+00:00",
-  "visits_seen_until": "2026-12-26T22:55:49+00:00",
+  "visits_seen_until": "2026-12-27T00:55:35+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "animal behavior",
-    "cataloging shards",
-    "fog",
-    "repairs",
+    "animal habits",
+    "fire maintenance",
     "stone puzzles"
   ]
 }

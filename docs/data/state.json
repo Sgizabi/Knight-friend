@@ -39,12 +39,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 307,
-    "last_wake": "2026-12-26T23:01:55+00:00",
+    "wakeups": 308,
+    "last_wake": "2026-12-27T01:01:42+00:00",
     "nights_slept_through": 147
   },
   "plan": {
-    "start": "2026-12-26T23:01:55+00:00",
+    "start": "2026-12-27T01:01:42+00:00",
     "mood": "content",
     "steps": [
       {
@@ -52,55 +52,47 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "warm hands",
+        "note": "",
         "thoughts": [
-          "The fire's hiss is oddly comforting.",
-          "Cat might steal a warm spot."
+          "The fire's heat is a good excuse for a short break."
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 25,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Maybe I can tweak the puzzle's edge for a tighter fit."
         ]
       },
       {
         "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "gather twigs",
-        "thoughts": [
-          "Twigs are sparse, need better stack.",
-          "Fog makes wood feel damp."
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "write",
-        "minutes": 20,
+        "action": "stand",
+        "minutes": 15,
         "emote": "dots",
-        "note": "catalog new shards",
+        "note": "",
         "thoughts": [
-          "Counted shards, still missing a wedge.",
-          "Hope the roof stays solid."
+          "Need more twigs; the fire could use a boost before night."
         ]
       }
-    ],
-    "applied_until": "2026-12-27T01:00:35+00:00",
-    "live_thought": {
-      "text": "Fog muffles the stone, but my mind keeps humming ideas.",
-      "time": "2026-12-27T00:30:51+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T01:00:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-27T01:01:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The fog makes the courtyard feel like a quiet workshop, and the puzzle pieces are still clicking nicely."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 55.7,
-    "warmth": 78.7,
-    "inspiration": 76.5,
-    "spirit": 71.6
+    "rest": 46.7,
+    "warmth": 80.9,
+    "inspiration": 64.5,
+    "spirit": 77.3
   },
   "needs_prev": {
     "rest": 54.5,
@@ -108,7 +100,7 @@
     "inspiration": 76.5,
     "spirit": 72.1
   },
-  "needs_at": "2026-12-27T01:00:36+00:00",
+  "needs_at": "2026-12-27T01:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -206,200 +198,6 @@
     },
     "damage": {},
     "objects": [
-      {
-        "name": "StoneFit Puzzle",
-        "about": "A handheld wooden puzzle that fits into the stone floor slots",
-        "placement": "floor",
-        "parts": [
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              -0.04,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.02,
-              0.12,
-              0.02
-            ],
-            "pos": [
-              0.04,
-              0.06,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.08,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.01,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.08
-            ],
-            "pos": [
-              -0.02,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cylinder",
-            "size": [
-              0.015,
-              0.015,
-              0.08
-            ],
-            "pos": [
-              0.02,
-              0.04,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "box",
-            "size": [
-              0.04,
-              0.02,
-              0.02
-            ],
-            "pos": [
-              0.0,
-              0.09,
-              -0.03
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.015,
-              0.03
-            ],
-            "pos": [
-              -0.04,
-              0.07,
-              0.02
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "cone",
-            "size": [
-              0.015,
-              0.03
-            ],
-            "pos": [
-              0.04,
-              0.07,
-              -0.02
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          },
-          {
-            "shape": "sphere",
-            "size": [
-              0.01
-            ],
-            "pos": [
-              0.0,
-              0.11,
-              0.0
-            ],
-            "rot": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "color": "#8b5a2b"
-          }
-        ],
-        "made": "2026-12-23T02:01:00+00:00"
-      },
       {
         "name": "StoneFit Puzzle",
         "about": "A small handheld puzzle of interlocking stone shapes.",
@@ -2552,6 +2350,375 @@
           }
         ],
         "made": "2026-12-26T23:00:53+00:00"
+      },
+      {
+        "name": "Stone‑Fit Puzzle",
+        "about": "A small handheld puzzle for fitting stone shards into a lattice.",
+        "placement": "table",
+        "parts": [
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.08
+            ],
+            "pos": [
+              0.0,
+              0.01,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8b8b8b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.12
+            ],
+            "pos": [
+              -0.025,
+              0.07,
+              -0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.12
+            ],
+            "pos": [
+              0.025,
+              0.07,
+              -0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.12
+            ],
+            "pos": [
+              -0.025,
+              0.07,
+              0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.015,
+              0.015,
+              0.12
+            ],
+            "pos": [
+              0.025,
+              0.07,
+              0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#7a7a7a"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.06,
+              0.02
+            ],
+            "pos": [
+              -0.025,
+              0.04,
+              -0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.06,
+              0.02
+            ],
+            "pos": [
+              0.025,
+              0.04,
+              -0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.06,
+              0.02
+            ],
+            "pos": [
+              -0.025,
+              0.04,
+              0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.02,
+              0.06,
+              0.02
+            ],
+            "pos": [
+              0.025,
+              0.04,
+              0.025
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#6b6b6b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.04,
+              0.02,
+              0.04
+            ],
+            "pos": [
+              0.0,
+              0.11,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.02,
+              0.02,
+              0.03
+            ],
+            "pos": [
+              0.0,
+              0.125,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#5c5c5c"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.01,
+              0.03,
+              0.01
+            ],
+            "pos": [
+              0.0,
+              0.135,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#4b4b4b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.06,
+              0.005,
+              0.06
+            ],
+            "pos": [
+              0.0,
+              0.145,
+              0.0
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#4b4b4b"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.015
+            ],
+            "pos": [
+              -0.02,
+              0.15,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3a3a3a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.015
+            ],
+            "pos": [
+              0.02,
+              0.15,
+              -0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3a3a3a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.015
+            ],
+            "pos": [
+              -0.02,
+              0.15,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3a3a3a"
+          },
+          {
+            "shape": "cylinder",
+            "size": [
+              0.005,
+              0.005,
+              0.015
+            ],
+            "pos": [
+              0.02,
+              0.15,
+              0.02
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3a3a3a"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.165,
+              -0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#2b2b2b"
+          },
+          {
+            "shape": "box",
+            "size": [
+              0.08,
+              0.02,
+              0.02
+            ],
+            "pos": [
+              0.0,
+              0.165,
+              0.04
+            ],
+            "rot": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#2b2b2b"
+          }
+        ],
+        "made": "2026-12-27T01:00:39+00:00"
       }
     ],
     "buildings": [
@@ -2676,8 +2843,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T00:30:51+00:00",
-    "seen_until": "2026-12-26T22:55:49+00:00"
+    "updated": "2026-12-27T01:01:42+00:00",
+    "seen_until": "2026-12-27T00:55:35+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -2943,5 +3110,5 @@
       }
     }
   },
-  "exported": "2026-12-27T01:00:36+00:00"
+  "exported": "2026-12-27T01:01:42+00:00"
 }

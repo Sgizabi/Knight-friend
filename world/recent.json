@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-19T01:01:53+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I forged the improved tongs and placed them on the table. The spring hinge clicks louder than I expected, so I tightened the screw a bit more. A crow perched on the roof and watched me work, then hopped away when the wind gusted. I slipped a spare lute string into my pocket, just in case.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T02:40:45+00:00",
     "activity": "evening",
     "mood": "content",
@@ -508,6 +500,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I slipped the fresh stone puzzle onto the workbench and tested the fit. The pieces clicked better than I expected. A stray cat hopped onto the wall and stared at the shards. The fog outside made the courtyard look like a muffled stage.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-27T01:01:42+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I placed the new stone puzzle on the table and gave it a quick try. The pieces settled with a solid snap, no wobble this time. A fox slipped past the wall and paused, watching the fire's glow. I told it the night shift is on me, not the stones.",
     "creations": []
   }
 ]
