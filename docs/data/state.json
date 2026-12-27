@@ -39,71 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 314,
-    "last_wake": "2026-12-27T21:01:43+00:00",
+    "wakeups": 315,
+    "last_wake": "2026-12-27T23:01:43+00:00",
     "nights_slept_through": 151
   },
   "plan": {
-    "start": "2026-12-27T21:01:43+00:00",
-    "mood": "content",
+    "start": "2026-12-27T23:01:43+00:00",
+    "mood": "restless",
     "steps": [
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Need to check that shaved edge fits all slots"
+        ]
+      },
       {
         "place": "fire",
         "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "let the heat ease the bruise",
+        "minutes": 15,
+        "emote": "spark",
+        "note": "",
         "thoughts": [
-          "Warmth feels like a lazy cat"
+          "Fire’s crackle is oddly satisfying"
         ]
       },
       {
-        "place": "stone-nook-shed",
-        "action": "work",
+        "place": "stone-nook",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "question",
-        "note": "inspect the roof crack again",
+        "emote": "cloud",
+        "note": "",
         "thoughts": [
-          "Will a larger wedge hold?"
+          "Wonder if the roof crack will hold the fog"
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "gather twigs for the fire",
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 30,
+        "emote": "zzz",
+        "note": "",
         "thoughts": [
-          "Twigs are stubborn, like the stone"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "catalog the new puzzle pieces",
-        "thoughts": [
-          "Need a better label for the shards"
+          "Sleep will bring the rest I’m missing"
         ]
       }
-    ],
-    "applied_until": "2026-12-27T23:00:39+00:00"
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T23:00:40+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-27T23:01:43+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "refine the current puzzle, test new interlocking configurations, and catalog the results",
-    "thought": "The fire's heat is decent but my side still aches. I have a pile of shards and a half‑finished puzzle on the workbench. I could tighten it up or try a new arran"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 37.0,
+    "rest": 33.0,
     "warmth": 81.9,
-    "inspiration": 78.9,
-    "spirit": 85.9
+    "inspiration": 68.9,
+    "spirit": 87.3
   },
   "needs_prev": {
     "rest": 37.0,
@@ -111,7 +110,7 @@
     "inspiration": 78.2,
     "spirit": 89.9
   },
-  "needs_at": "2026-12-27T23:00:40+00:00",
+  "needs_at": "2026-12-27T23:01:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2995,8 +2994,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T21:01:43+00:00",
-    "seen_until": "2026-12-27T20:55:38+00:00"
+    "updated": "2026-12-27T23:01:43+00:00",
+    "seen_until": "2026-12-27T22:55:39+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3317,5 +3316,5 @@
       }
     }
   },
-  "exported": "2026-12-27T23:00:40+00:00"
+  "exported": "2026-12-27T23:01:43+00:00"
 }

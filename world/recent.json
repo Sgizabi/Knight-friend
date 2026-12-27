@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-19T23:31:42+00:00",
-    "activity": "craft",
-    "mood": "amused",
-    "emote": "exclaim",
-    "text": "I set the glass shard box on the desk. The moth kept its map wings spread, barely moving. I tried to fit a shard inside, but the lid caught. Snow thinly coats the east wall outside.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T01:31:41+00:00",
     "activity": "craft",
     "mood": "content",
@@ -522,5 +514,14 @@
     "construction": [
       "finished building Stone Nook Shed on the north path, just outside the walls! Now a place to think"
     ]
+  },
+  {
+    "time": "2026-12-27T23:01:43+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I tweaked the Stone‑Fit Puzzle again. One block kept jamming, so I shaved a corner with the file. It slid cleanly now. The fire popped louder than usual, almost like it was clapping. A crow perched on the lintel, eyeing the pieces.",
+    "creations": []
   }
 ]

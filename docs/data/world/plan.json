@@ -1,45 +1,45 @@
 {
-  "start": "2026-12-27T21:01:43+00:00",
-  "mood": "content",
+  "start": "2026-12-27T23:01:43+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Need to check that shaved edge fits all slots"
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "let the heat ease the bruise",
+      "minutes": 15,
+      "emote": "spark",
+      "note": "",
       "thoughts": [
-        "Warmth feels like a lazy cat"
+        "Fire’s crackle is oddly satisfying"
       ]
     },
     {
-      "place": "stone-nook-shed",
-      "action": "work",
+      "place": "stone-nook",
+      "action": "gaze",
       "minutes": 20,
-      "emote": "question",
-      "note": "inspect the roof crack again",
+      "emote": "cloud",
+      "note": "",
       "thoughts": [
-        "Will a larger wedge hold?"
+        "Wonder if the roof crack will hold the fog"
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "gather twigs for the fire",
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 30,
+      "emote": "zzz",
+      "note": "",
       "thoughts": [
-        "Twigs are stubborn, like the stone"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "catalog the new puzzle pieces",
-      "thoughts": [
-        "Need a better label for the shards"
+        "Sleep will bring the rest I’m missing"
       ]
     }
   ]

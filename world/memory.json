@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "repair": 10.439,
-    "craft": 10.439,
-    "stone puzzles": 7.716,
-    "glass shards": 4.255,
-    "fire maintenance": 3.083,
-    "stone shapes": 2.308,
-    "animal habits": 1.632,
-    "crows": 1.593,
-    "fog": 1.567,
-    "animal watching": 1.0,
-    "roof repair": 1.0,
-    "glasshouse seedlings": 1.0,
-    "dry humor": 1.0,
-    "puzzle design": 0.964
+    "repair": 10.021,
+    "craft": 10.021,
+    "stone puzzles": 7.407,
+    "glass shards": 4.085,
+    "fire maintenance": 2.96,
+    "crows": 2.529,
+    "stone shapes": 2.216,
+    "animal habits": 1.567,
+    "fog": 1.504,
+    "puzzle tweaks": 1.0,
+    "roof crack monitoring": 1.0,
+    "fire jokes": 1.0,
+    "stone sharding": 1.0,
+    "animal watching": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 2,
+  "entries_since_condense": 3,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 9.12,
+      "strength": 8.755,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 27,
-      "strength": 3.336,
-      "last": "2026-12-26T19:01:01+00:00"
+      "times": 28,
+      "strength": 4.163,
+      "last": "2026-12-27T23:00:41+00:00"
     }
   ],
   "last_long": "2026-12-27T02:30:35+00:00",
@@ -82,7 +82,7 @@
     "The fire's glow eases the bruise, stone warm beneath me."
   ],
   "last_glance": "2026-12-27T20:30:36+00:00",
-  "visits_seen_until": "2026-12-27T20:55:38+00:00",
+  "visits_seen_until": "2026-12-27T22:55:39+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "animal watching",
-    "dry humor",
-    "glasshouse seedlings",
-    "roof repair",
-    "stone puzzles"
+    "crows",
+    "fire jokes",
+    "puzzle tweaks",
+    "roof crack monitoring",
+    "stone sharding"
   ]
 }
