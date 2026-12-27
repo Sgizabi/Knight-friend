@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
-  "tokens": 87648,
+  "tokens": 123579,
   "by_model": {
-    "qwen/qwen3.8-27b": 56225,
-    "openai/gpt-oss-120b": 28926,
+    "qwen/qwen3.8-27b": 88424,
+    "openai/gpt-oss-120b": 32658,
     "openai/gpt-oss-20b": 2497
   },
   "runs": [
@@ -42,6 +42,14 @@
     {
       "note": "7B: Glassbeak, lookalike, return",
       "tokens": 5759
+    },
+    {
+      "note": "7B: strangers, own",
+      "tokens": 3732
+    },
+    {
+      "note": "7B: strangers, standin",
+      "tokens": 32199
     }
   ]
 }
