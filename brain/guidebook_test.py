@@ -1,0 +1,214 @@
+"""Session 7E, offline. Run with python brain/guidebook_test.py."""
+import copy
+import datetime as dt
+import json
+import re
+import unittest
+from unittest.mock import patch
+
+import creatures
+import field_guide as art
+import guidebook as g
+
+
+def stamp(day):
+    return (dt.datetime(2026, 1, 1, 2, tzinfo=dt.timezone.utc) + dt.timedelta(days=day)).isoformat()
+
+
+def event(day, text, **more):
+    return dict(time=stamp(day), id=str(day), kind="glassbeak", steps=[dict(choice="watch")],
+                individual="glassbeak-large", journal=dict(observation=text, **more))
+
+
+def pair():
+    bird, crab = event(2, "Two taps."), event(3, "It answered.")
+    bird.update(shore="answer", with_id="3", with_individual="bellcrab-small", **{"with": "bellcrab"})
+    crab.update(kind="bellcrab", individual="bellcrab-small", shore="answer", with_id="2",
+                with_individual="glassbeak-large", **{"with": "glassbeak"})
+    return bird, crab
+
+
+needs_pair = unittest.skipUnless(hasattr(creatures, "SHORE"), "waits for the Bell-Crab and Glassbeak pair (7D)")
+
+
+class Guide(unittest.TestCase):
+    def setUp(self):
+        self.book = dict(kinds=dict(glassbeak=dict(count=4, name="Heron", first=stamp(1), last=stamp(4)),
+                                    bellcrab=dict(count=2, name="Bell", last=stamp(3))))
+        self.base = patch.object(art, "BASE", "https://example.test/")
+        self.base.start()
+        self.addCleanup(self.base.stop)
+
+    def show(self, *rows):
+        return g.render(self.book, rows, "Rooken")
+
+    def test_discovery(self):
+        self.book = {"kinds": {"reaper": {"name": "secret"}, "measurer": {"count": 1},
+                               "glassbeak": {"trace": "secret", "count": 0}}}
+        self.assertNotIn("field-", self.show(*pair()))
+        self.book["kinds"].update(fog=dict(count=1), bloom=dict(first=stamp(3)), warden=dict(name="Lamp"))
+        page = self.show(*pair())
+        self.assertEqual(page.count('class="folio"'), 3)
+        self.assertIn("no dated account", page)
+        self.assertIn("fog.webp", page)
+        for hidden in ("glassbeak", "bellcrab", "secret", "warden.webp", "bloom.webp", "Two taps."):
+            self.assertNotIn(hidden, page)
+        self.book["step"] = 2
+        self.assertIn("warden.webp", self.show())
+
+    def test_legacy_and_signs(self):
+        old = dict(event(1, ""), individual=None, journal=None, note="An old note.", **{"with": "bellcrab"})
+        row = event(2, "secret")
+        page = self.show(old, dict(row, steps=[dict(signs=True, choice="watch")]), dict(row, slept=True),
+                         dict(row, steps=[]), dict(row, seen=False), dict(row, time="bad"), None)
+        self.assertIn("An old note.", page)
+        self.assertIn("Earlier note", page)
+        self.assertNotIn("unconfirmed", page)
+        self.assertNotIn("Seen with", page)
+        self.assertNotIn("secret", page)
+
+    def test_older_meetings_keep_what_happened(self):
+        old = dict(event(1, ""), individual=None, journal=None, note="It took the bead.",
+                   steps=[dict(choice="offer", gift="a pebble"), dict(choice="watch", damage="a wall")])
+        silent = dict(old, id="9", time=stamp(9), note="")
+        plain = dict(old, id="20", time=stamp(20), note="", steps=[dict(choice="watch")])
+        self.book["kinds"]["glassbeak"]["note"] = "It took the bead."
+        self.book["kinds"]["bellcrab"]["note"] = "It keeps to the shadows."   # a companion's, from the rules
+        bird, crab = self.show(old, silent, plain).split('class="folio"')[1:]
+        self.assertIn("Rooken’s note", bird)
+        self.assertNotIn("Bestiary note", bird)
+        self.assertIn("Bestiary note", crab)
+        self.assertEqual(bird.count("Gift received · a pebble"), 2)
+        self.assertEqual(bird.count("The keep was damaged."), 2)
+        self.assertEqual(bird.count('class="meeting"'), 2)
+
+    def test_two_met_in_turn_are_one_visit_each(self):
+        self.book = {"kinds": {k: dict(count=1, name=k.title(), first=stamp(1)) for k in ("larva", "watcher")}}
+        def row(kind, other, minutes, **more):
+            when = dt.datetime.fromisoformat(stamp(1)) + dt.timedelta(minutes=minutes)
+            return dict(event(1, f"I saw the {kind}."), id=kind, kind=kind, individual=None,
+                        time=when.isoformat(), **({"with": other} if other else {}), **more)
+        for first in ("watcher", None):          # the second may not have come yet when he met the first
+            for rows in ([row("larva", first, 0), row("watcher", "larva", 30)],
+                         [row("watcher", "larva", 30), row("larva", first, 0)]):
+                visits = g.histories(art.catalogue(self.book), rows)
+                self.assertEqual([len(v) for v in visits.values()], [1, 1])
+                page = self.show(*rows)
+                self.assertEqual(page.count("Seen with"), 2)
+                self.assertEqual(page.count("I saw the"), 2)
+                for target in re.findall('value="(meeting-.*?)"', page):
+                    self.assertEqual(page.count(f'id="{target}"'), 1)
+        # Across midnight the other day is named. A visit days earlier is another visit.
+        late = row("larva", None, 170), row("watcher", "larva", 190)
+        self.assertIn("</button> · January 1, 2026", self.show(*late))
+        apart = [row("larva", None, 0), row("watcher", "larva", 4 * 24 * 60)]
+        self.assertEqual(sorted(len(v) for v in g.histories(art.catalogue(self.book), apart).values()), [1, 2])
+        # One he never met on its own still gets its dated line.
+        alone = g.histories(art.catalogue(self.book), [row("watcher", "larva", 30)])
+        self.assertEqual([len(v) for v in alone.values()], [1, 1])
+
+    def test_words_dates_and_corrections(self):
+        first = event(1, "An <eye> & a wing.", theory="It listens.", report="A rumour.")
+        first["steps"].append({"choice": "offer", "gift": "a feather"})
+        second = event(2, "A bead.", corrects="1", theory="It whistles.", revises="1")
+        second["steps"] = [dict(choice="drive_off", damage="a wall", injury={"x": 1}, loss={"by": "x"})]
+        third = event(3, "It flew.", withdraw=True, revises="2")
+        rows = [first, first, second, third]
+        before = copy.deepcopy((self.book, rows))
+        page = self.show(*rows)
+        self.assertEqual(before, (self.book, rows))
+        self.assertEqual(page, self.show(*json.loads(json.dumps(rows))))
+        for phrase in ("An &lt;eye&gt; &amp; a wing.", "It listens.", "What he was told", "A rumour.", "Correction",
+                       "Revised theory", "Theory withdrawn", "It whistles.", "a feather", "injured", "damaged",
+                       "drive it away", "lost a possession"):
+            self.assertEqual(page.count(phrase), 1, phrase)
+        self.assertIn("see January 1, 2026", page)
+        self.assertLess(page.index("It flew."), page.index("A bead."))
+        self.assertNotIn("<eye>", page)
+
+    def test_distinct_people_and_strangers(self):
+        self.book = {"people": {f"traveller-{i}": {"name": "Same", "count": 1} for i in range(2)}}
+        rows = [dict(event(i, f"traveller number {i}"), kind="traveller", person=f"traveller-{i}", individual=None)
+                for i in range(3)]
+        one, two = self.show(*rows).split('class="folio"')[1:]
+        self.assertIn("number 0", one)
+        self.assertNotIn("number 1", one)
+        self.assertIn("number 1", two)
+        self.assertNotIn("number 2", two)
+        self.assertNotIn("minstrel", one)
+
+    @needs_pair
+    def test_pair_reciprocal_and_single_sighting(self):
+        bird, crab = pair()
+        for rows in ([bird], [crab], [bird, crab], [crab, bird, bird]):
+            page = self.show(*rows)
+            self.assertEqual(page.count("Two taps sound"), 2)
+            self.assertEqual(page.count("Seen with"), 2)
+            self.assertEqual(page.count('class="meeting"'), 2)
+            self.assertEqual(page.count("It answered."), int(crab in rows))
+            self.assertIn("Heron · large adult", page)
+            self.assertIn("Bell · small adult", page)
+            for target in re.findall('value="(meeting-.*?)"', page):
+                self.assertEqual(page.count(f'id="{target}"'), 1)
+        del self.book["kinds"]["bellcrab"]
+        self.assertNotIn("Seen with", self.show(bird, crab))
+
+    @needs_pair
+    def test_one_solo_meeting_before_the_call(self):
+        bird, crab = pair()
+        first = dict(event(2, "Alone."), time="2026-03-02T04:59:00+00:00")
+        crab.update(time="2026-03-02T05:02:00+00:00")
+        visits = g.histories(art.catalogue(self.book), [first, crab])[("glassbeak", None)]
+        self.assertEqual(len(visits), 2)
+        self.assertFalse(visits[0].company)
+        self.assertEqual(visits[1].moment.day, 2)
+        self.assertIn("Seen with", visits[1].company)
+        self.assertIn("Earlier sighting", visits[1].previous)
+        self.assertNotIn("Seen with", self.show(bird, dict(crab, shore="warning")))
+
+    def test_lookalike_and_missed_meeting(self):
+        bird, crab = pair()
+        for changes in (dict(individual="2"), dict(with_individual="bellcrab-large"), dict(with_id=None),
+                        dict(shore="bad"), dict(steps=[]), dict(steps=[dict(signs=True, choice="prepare")])):
+            self.assertNotIn("Seen with", self.show(dict(bird, **changes)))
+        self.assertNotIn("Seen with", self.show(bird, dict(crab, individual="3")))
+        stranger = dict(event(4, "New.", corrects="2"), individual="4")
+        page = self.show(bird, stranger)
+        self.assertNotIn("see January", page)
+        self.assertNotIn("Correction", page)
+        self.assertIn("Passing", page)
+
+    def test_malformed_rows(self):
+        bird, _ = pair()
+        page = self.show(dict(bird, steps=1), dict(bird, steps=[None]), dict(bird, shore=[]))
+        self.assertNotIn("Seen with", page)
+        self.assertEqual(page.count("Two taps."), 1)
+
+    def test_public_fields_only(self):
+        bird, _ = pair()
+        bird.update(why="SECRET", exchange="SECRET", stance="SECRET", helped_by={"name": "SECRET"})
+        bird["steps"][0].update(how="SECRET", thought="SECRET", happened="SECRET", result="SECRET")
+        self.book["kinds"]["glassbeak"].update(note="<script>bad()</script>", regard="SECRET", wise="SECRET")
+        view = self.show(bird)
+        self.assertNotIn("SECRET", view)
+        self.assertNotIn("<script>", view)
+        self.assertNotIn("glassbeak-large", view)
+        self.assertNotIn("bellcrab-small", view)
+
+    def test_long_history_and_missing_art(self):
+        rows = [event(i, f"Entry {i}.") for i in range(370)]
+        rows[-1]["journal"]["corrects"] = "0"
+        page = self.show(*rows)
+        self.assertEqual(page.count("glassbeak.webp"), 3)  # index, figure and link
+        self.assertEqual(page.count('class="meeting"'), 370)
+        self.assertIn("see December 31, 2025", page)
+        self.assertIn("<details><summary>", page)
+        with patch.object(art, "image", return_value=""):
+            bare = self.show(*rows)
+            self.assertNotIn("<img", bare)
+            self.assertIn("Entry 369.", bare)
+            self.assertIn("Entry 0.", bare)
+
+
+if __name__ == "__main__":
+    unittest.main()

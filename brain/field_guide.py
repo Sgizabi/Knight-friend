@@ -50,7 +50,8 @@ def last_came(book, plate):
     return neighbours.COSTUMES[key][2], last, company
 
 
-def records(book):
+def catalogue(book):
+    """Keep exact identities for the journal, even when two entries look alike."""
     rows = []
     try:
         step = int(book.get("step") or 0)
@@ -66,7 +67,7 @@ def records(book):
             seen = recognised_costumes(book)
             if seen:
                 plate = seen[0]
-        rows.append((plate, entry))
+        rows.append((plate, entry, (key, None)))
     for person, entry in (book.get("people") or {}).items():
         key, _, form = person.partition("-")
         if key not in PORTRAITS or key not in creatures.ROAD or not witnessed(entry):
@@ -77,8 +78,12 @@ def records(book):
             form = next((f for f in forms if f in str(entry.get("name") or "").lower()), "")
         if key != "knight" and form in forms:
             plate += "-" + form
-        rows.append((plate, entry))
+        rows.append((plate, entry, (key, person)))
     return sorted(rows, key=lambda row: row[1].get("last") or row[1].get("first") or "~", reverse=True)
+
+
+def records(book):
+    return [(plate, entry) for plate, entry, _ in catalogue(book)]
 
 
 def page(plate):

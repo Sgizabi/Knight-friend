@@ -84,6 +84,25 @@
     if (open) tabs().find(t => t.getAttribute('aria-selected') === 'true')?.focus();
   }
   small.addEventListener('change', () => openMenu(false), options);
+  // A turn stays on this tab. Only the discovered entries have targets.
+  function turnPage(target) {
+    const book = target?.closest('.bestiary'), page = target?.closest('.folio');
+    if (!book || !page) return;
+    book.querySelector('.contents').open = false;
+    for (const leaf of book.querySelectorAll('.folio')) leaf.hidden = (leaf !== page);
+    const batch = target.closest('details');
+    if (batch) batch.open = true;
+    const focus = target === page ? page.querySelector('h3') : target;
+    focus.tabIndex = -1;
+    focus.focus({preventScroll:true});
+    (target === page ? book : target).scrollIntoView({block:'start'});
+  }
+  // Keep the text and index usable if a remote illustration fails to load.
+  host.addEventListener('error', e => {
+    if (e.target.matches?.('.bestiary img, .leaves img.plate')) {
+      (e.target.closest('.portrait figure, .plate-link') || e.target).hidden = true;
+    }
+  }, {...options, capture:true});
   function destination(field) {
     openMenu(false);
     requestAnimationFrame(() => {
@@ -92,9 +111,9 @@
       const target = field != null ? find('#field-' + field) :
         find('.stTabs [role=tabpanel]:not([hidden]) .destination') || find('.mast h1');
       if (!target) return;
+      if (field != null) return turnPage(target);
       target.tabIndex = -1;
       target.focus({preventScroll:true});
-      if (field != null) target.scrollIntoView({block:'center'});
     });
   }
   // The arrows below an archive leaf: once the new leaf is in place, start reading it from its top.
@@ -120,6 +139,7 @@
     if (b?.matches('.stTabs [role=tab]')) { setTimeout(happening, 80); return destination(); }
     if (!e.target.closest('[role=tablist]')) openMenu(false);
     if (b?.closest('.st-key-archive_end_back,.st-key-archive_end_forward')) return leafTop(b.closest('[role=tabpanel]'));
+    if (b?.matches('.bestiary .turn')) return turnPage(host.getElementById(b.value));
     if (b?.matches('.go')) return tabs()[Number(b.value)]?.click();
     if (b?.matches('.look')) return look(b.value);
     const name = b?.matches('.brand') ? 'Keep' : b?.matches('.read-diary') ? 'Diary' : b?.matches('.read-field') ? 'Bestiary' : '';

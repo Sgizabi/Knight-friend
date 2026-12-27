@@ -139,7 +139,7 @@ if META.get("repo"):
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
 BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "possessions",
-                 "field_guide", "chronicle", "home", "whatsnew")
+                 "field_guide", "chronicle", "home", "whatsnew", "guidebook")
 
 
 def fresh_brain():
@@ -166,6 +166,7 @@ except Exception:
     pass
 import fireside  # noqa: E402
 import home  # noqa: E402
+import guidebook  # noqa: E402
 import chronicle  # noqa: E402
 import games  # noqa: E402
 import letterbox  # noqa: E402
@@ -1307,52 +1308,8 @@ with tabs["Mind"]:
 
 # ------------------------------------------------------------------ bestiary
 with tabs["Bestiary"]:
-    name = identity.get("name") or "The knight"
-    st.markdown(f"Beings {escape(name)} has witnessed. The observations are his. The illustrations are for this guide.")
-    if records:
-        for index, (plate, entry) in enumerate(records):
-            title = entry.get("name") or "Not yet named"   # (never the internal id: his own words only)
-            count = int(entry.get("count", 0) or 0)
-            last_seen = when(entry.get("last") or entry.get("first") or "")
-            meta = []
-            if last_seen:
-                meta.append(f"last seen {last_seen}")
-            if count:
-                meta.append(f"seen {count} time{'s' if count != 1 else ''}")
-            first_seen = when(entry.get("first") or "")
-            if count > 1 and first_seen:
-                meta.append(f"first seen {first_seen}")
-            parts = [f"<div class='when'>{' · '.join(escape(m) for m in meta)}</div>" if meta else "",
-                     f"<strong>{escape(title)}</strong>"]
-            if entry.get("note"):
-                parts.append(f"<div style='margin-top:6px'>{escape(entry['note'])}</div>")
-            details = []
-            clean_join = lambda items: " · ".join(str(x).strip().rstrip(".") for x in items[-3:] if str(x).strip())
-            if entry.get("tells"):
-                details.append("Noticed: " + clean_join(entry["tells"]))
-            if entry.get("worked"):
-                details.append("What worked: " + clean_join(entry["worked"]))
-            if entry.get("failed"):
-                details.append("What didn't work: " + clean_join(entry["failed"]))
-            if details:
-                parts.append(f"<div class='when' style='margin-top:8px'>{'<br>'.join(escape(d) for d in details)}</div>")
-            if plate.startswith("neighbours-") and plate != "neighbours-parent2":
-                others = home.field_guide.recognised_costumes(bestiary)[1:]
-                cuts = ""
-                for other in others:
-                    costume, came, company = home.field_guide.last_came(bestiary, other)
-                    moment = home.keep_time(came)
-                    line = moment.strftime("%B %d").replace(" 0", " ") if moment else ""
-                    if company:
-                        line += (", with " if line else "With ") + " and ".join(company)
-                    cuts += (f"<figure>{home.field_guide.image(other, costume)}<figcaption>{escape(costume.capitalize())}"
-                             f"<small>{escape(line)}</small></figcaption></figure>")
-                if cuts:
-                    parts.append(f'<div class="others">Other Neighbours he has met</div><div class="costumes">{cuts}</div>')
-            st.html(f"<article class='entry specimen' id='field-{index}'>"
-                    f"{home.field_guide.image(plate, title)}{''.join(parts)}</article>")
-    else:
-        st.markdown("<p class='muted'>No beings recorded in the bestiary yet.</p>", unsafe_allow_html=True)
+    st.html(guidebook.render(bestiary, read_lines("world/encounters.jsonl") if records else [],
+                             (identity.get("name") or "The knight").split()[0]))
 
 # ------------------------------------------------------------------ letters
 def mailbox_settings():
