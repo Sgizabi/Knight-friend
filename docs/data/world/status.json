@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-27T02:30:35+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-27T02:30:39+00:00",
+  "place": "raise:4",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue work on the north path stone nook",
+  "thought": "The fog is thick, the fire hums, my side still aches but the stone puzzle feels good."
 }

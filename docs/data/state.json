@@ -78,7 +78,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T02:27:52+00:00",
+    "applied_until": "2026-12-27T02:30:37+00:00",
     "live_thought": {
       "text": "Fog rolls, fire crackles, bruise thumps, mind still hums.",
       "time": "2026-12-27T02:27:52+00:00"
@@ -86,18 +86,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T02:30:35+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-27T02:30:39+00:00",
+    "place": "raise:4",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue work on the north path stone nook",
+    "thought": "The fog is thick, the fire hums, my side still aches but the stone puzzle feels good."
   },
   "needs": {
-    "rest": 46.4,
-    "warmth": 80.5,
+    "rest": 46.5,
+    "warmth": 80.6,
     "inspiration": 64.5,
-    "spirit": 75.3
+    "spirit": 75.2
   },
   "needs_prev": {
     "rest": 46.4,
@@ -105,7 +105,7 @@
     "inspiration": 64.5,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-27T02:30:35+00:00",
+  "needs_at": "2026-12-27T02:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3114,5 +3114,5 @@
       }
     }
   },
-  "exported": "2026-12-27T02:30:35+00:00"
+  "exported": "2026-12-27T02:30:39+00:00"
 }
