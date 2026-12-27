@@ -78,15 +78,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T15:30:32+00:00",
+    "applied_until": "2026-12-27T16:00:38+00:00",
     "live_thought": {
-      "text": "Stone feels cool, bruise thumps, fire crackles steady.",
-      "time": "2026-12-27T15:30:32+00:00"
+      "text": "Stone's warm, bruise thumps, fire crackles steady.",
+      "time": "2026-12-27T16:00:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T15:30:32+00:00",
+    "since": "2026-12-27T16:00:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +94,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 75.0,
+    "warmth": 77.0,
+    "inspiration": 77.0,
+    "spirit": 80.7
+  },
+  "needs_prev": {
     "rest": 76.4,
     "warmth": 79.2,
     "inspiration": 76.6,
     "spirit": 81.5
   },
-  "needs_prev": {
-    "rest": 78.2,
-    "warmth": 81.3,
-    "inspiration": 76.3,
-    "spirit": 82.3
-  },
-  "needs_at": "2026-12-27T15:30:32+00:00",
+  "needs_at": "2026-12-27T16:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -168,14 +168,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2983,7 +2983,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T15:30:32+00:00",
+    "updated": "2026-12-27T16:00:38+00:00",
     "seen_until": "2026-12-27T14:55:42+00:00"
   },
   "gift_count": 1,
@@ -3067,6 +3067,12 @@
         "end": "2026-12-28T21:44:29+00:00",
         "kind": "snow",
         "intensity": 0.3
+      },
+      {
+        "start": "2026-12-28T21:44:29+00:00",
+        "end": "2026-12-29T01:14:16+00:00",
+        "kind": "snow",
+        "intensity": 0.32
       }
     ],
     "effects": {
@@ -3136,19 +3142,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-27T15:00:00+00:00",
-      "end": "2026-12-27T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
     {
       "start": "2026-12-27T16:00:00+00:00",
       "end": "2026-12-27T17:00:00+00:00",
@@ -3227,51 +3220,21 @@
         "flock",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-27T23:00:00+00:00",
+      "end": "2026-12-28T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "knight-202612271441",
-        "kind": "knight",
-        "start": "2026-12-27T14:41:00+00:00",
-        "end": "2026-12-27T15:33:00+00:00",
-        "variant": {
-          "size": 1.05,
-          "hue": 0.021,
-          "mark": "",
-          "age": "old"
-        },
-        "caption": "Sir Tobin listens, and talks back readily. Sir Tobin nods with a warm smile, leaning his back against the low stone wall as he waits for the fire to crackle. Sir Tobin says: \"A moment is fine; a man has never had too many stories to wait fo",
-        "caption_at": "2026-12-27T14:31:54+00:00",
-        "person": {
-          "id": "knight-2026-12-27-774",
-          "kind": "knight",
-          "name": "Sir Tobin of the Low Fells",
-          "they": "he",
-          "age": "old",
-          "manner": "genial",
-          "arms": {
-            "field": "gold",
-            "div": "pale",
-            "second": "black",
-            "charge": "none",
-            "on": ""
-          },
-          "horse": "grey",
-          "skill": 0.55
-        },
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-27T14:31:52+00:00"
-        },
-        "where": "keep",
-        "render": "knight",
-        "nature": "proud",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -3320,5 +3283,5 @@
       }
     }
   },
-  "exported": "2026-12-27T15:30:32+00:00"
+  "exported": "2026-12-27T16:00:38+00:00"
 }

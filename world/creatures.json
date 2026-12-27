@@ -1707,7 +1707,8 @@
         "approach": "friendly",
         "doing": "It stands by the low wall, holding its helm under one arm. It nods toward the sleeping figure and waits for a moment.",
         "says": "Good morning, sir. I fear I shall wake you, but the weather turns and I desire an hour by your fire. Mind if I sit?"
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "bellcrab-202612281632",
@@ -1892,7 +1893,9 @@
         "on": ""
       },
       "horse": "grey",
-      "skill": 0.55
+      "skill": 0.55,
+      "visits": 1,
+      "last": "2026-12-27T14:41:00+00:00"
     }
   },
   "neighbours": {
