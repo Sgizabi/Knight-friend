@@ -77,11 +77,16 @@
           "His story might be useful later"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-27T15:30:32+00:00",
+    "live_thought": {
+      "text": "Stone feels cool, bruise thumps, fire crackles steady.",
+      "time": "2026-12-27T15:30:32+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T15:01:48+00:00",
+    "since": "2026-12-27T15:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -89,18 +94,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 76.4,
+    "warmth": 79.2,
+    "inspiration": 76.6,
+    "spirit": 81.5
+  },
+  "needs_prev": {
     "rest": 78.2,
     "warmth": 81.3,
     "inspiration": 76.3,
     "spirit": 82.3
   },
-  "needs_prev": {
-    "rest": 89.9,
-    "warmth": 76.6,
-    "inspiration": 76.3,
-    "spirit": 81.1
-  },
-  "needs_at": "2026-12-27T15:01:49+00:00",
+  "needs_at": "2026-12-27T15:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2978,7 +2983,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T15:01:48+00:00",
+    "updated": "2026-12-27T15:30:32+00:00",
     "seen_until": "2026-12-27T14:55:42+00:00"
   },
   "gift_count": 1,
@@ -3315,5 +3320,5 @@
       }
     }
   },
-  "exported": "2026-12-27T15:01:49+00:00"
+  "exported": "2026-12-27T15:30:32+00:00"
 }
