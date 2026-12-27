@@ -3226,6 +3226,8 @@
           "mark": "",
           "age": "old"
         },
+        "caption": "Sir Tobin listens, and talks back readily. Sir Tobin nods with a warm smile, leaning his back against the low stone wall as he waits for the fire to crackle. Sir Tobin says: \"A moment is fine; a man has never had too many stories to wait fo",
+        "caption_at": "2026-12-27T14:31:54+00:00",
         "person": {
           "id": "knight-2026-12-27-774",
           "kind": "knight",
@@ -3301,5 +3303,5 @@
       }
     }
   },
-  "exported": "2026-12-27T14:31:53+00:00"
+  "exported": "2026-12-27T14:31:54+00:00"
 }
