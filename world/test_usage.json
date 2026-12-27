@@ -1,26 +1,15 @@
 {
-  "date": "2026-12-26",
-  "tokens": 27115,
+  "date": "2026-12-27",
+  "tokens": 23017,
   "by_model": {
-    "openai/gpt-oss-120b": 26778,
-    "openai/gpt-oss-20b": 337
+    "qwen/qwen3.8-27b": 5124,
+    "openai/gpt-oss-120b": 15754,
+    "openai/gpt-oss-20b": 2139
   },
   "runs": [
     {
-      "note": "What came by, in his diary",
-      "tokens": 3953
-    },
-    {
-      "note": "Meeting two callers",
-      "tokens": 6149
-    },
-    {
-      "note": "Meeting two callers",
-      "tokens": 4712
-    },
-    {
-      "note": "Past craft choices without the recent list",
-      "tokens": 12301
+      "note": "7B: Glassbeak, lookalike, return",
+      "tokens": 23017
     }
   ]
 }
