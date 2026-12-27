@@ -1,8 +1,8 @@
 {
   "date": "2026-12-27",
-  "tokens": 23017,
+  "tokens": 30848,
   "by_model": {
-    "qwen/qwen3.8-27b": 5124,
+    "qwen/qwen3.8-27b": 12955,
     "openai/gpt-oss-120b": 15754,
     "openai/gpt-oss-20b": 2139
   },
@@ -10,6 +10,10 @@
     {
       "note": "7B: Glassbeak, lookalike, return",
       "tokens": 23017
+    },
+    {
+      "note": "7B: returning bird's arrival",
+      "tokens": 7831
     }
   ]
 }
