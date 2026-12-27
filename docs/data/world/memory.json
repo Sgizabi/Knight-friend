@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "repair": 11.327,
-    "craft": 11.327,
-    "stone puzzles": 6.246,
-    "glass shards": 4.617,
-    "fire maintenance": 3.345,
-    "stone shapes": 2.504,
-    "animal habits": 1.771,
-    "crows": 1.728,
-    "fog": 1.7,
-    "puzzle design": 1.046,
-    "bird habits": 1.0,
-    "tool maintenance": 1.0,
-    "snow": 0.98,
-    "animal behavior": 0.96
+    "repair": 10.874,
+    "craft": 10.874,
+    "stone puzzles": 6.996,
+    "glass shards": 4.432,
+    "fire maintenance": 3.211,
+    "stone shapes": 2.404,
+    "animal habits": 1.7,
+    "crows": 1.659,
+    "fog": 1.632,
+    "puzzle design": 1.004,
+    "bird behavior": 1.0,
+    "roof maintenance": 1.0,
+    "cataloguing shards": 1.0,
+    "bird habits": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 9.896,
+      "strength": 9.5,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 27,
-      "strength": 3.62,
+      "strength": 3.475,
       "last": "2026-12-26T19:01:01+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Fire crackles, bruise thumps, stone steadies me"
   ],
   "last_glance": "2026-12-27T18:30:37+00:00",
-  "visits_seen_until": "2026-12-27T16:55:54+00:00",
+  "visits_seen_until": "2026-12-27T18:55:33+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,8 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "bird habits",
-    "stone shapes",
-    "tool maintenance"
+    "bird behavior",
+    "cataloguing shards",
+    "roof maintenance",
+    "stone puzzles"
   ]
 }

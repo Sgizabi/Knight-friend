@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-19T18:53:47+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I counted the courtyard stones again, but this time a mouse scurried past the fire and stole a stray twig. The pile shifted a bit, so I nudged a slab back into place. The snow kept adding a thin layer on the edge.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T21:01:43+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -517,6 +508,17 @@
     "creations": [],
     "construction": [
       "worked on Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 2/4 of the work done)"
+    ]
+  },
+  {
+    "time": "2026-12-27T19:01:38+00:00",
+    "activity": "raise",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I tightened the final brace on the Nook shed and stepped back. The wood settled with a faint thump. A robin hopped onto the low wall, pecking at a seed I dropped. It stared at me for a beat, then flapped away. I noticed a small crack in the roof corner I missed before; will mark it for later. The bruise still aches when I shift, but the fire's heat eases it enough for now.",
+    "creations": [],
+    "construction": [
+      "worked on Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 3/4 of the work done)"
     ]
   }
 ]
