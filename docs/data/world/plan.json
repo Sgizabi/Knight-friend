@@ -35,5 +35,10 @@
         "Hope the roof stays solid."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-27T00:00:43+00:00",
+  "live_thought": {
+    "text": "Fog muffles the stone, but the shards whisper.",
+    "time": "2026-12-27T00:00:43+00:00"
+  }
 }
