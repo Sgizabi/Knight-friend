@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
-  "tokens": 57069,
+  "tokens": 68230,
   "by_model": {
-    "qwen/qwen3.8-27b": 34149,
-    "openai/gpt-oss-120b": 20423,
+    "qwen/qwen3.8-27b": 36807,
+    "openai/gpt-oss-120b": 28926,
     "openai/gpt-oss-20b": 2497
   },
   "runs": [
@@ -30,6 +30,10 @@
     {
       "note": "7B: Glassbeak, lookalike, return",
       "tokens": 6313
+    },
+    {
+      "note": "7C: gardens and a night visit",
+      "tokens": 11161
     }
   ]
 }
