@@ -99,12 +99,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-27T20:30:37+00:00",
+    "awake": true,
+    "since": "2026-12-27T21:00:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -114,12 +114,12 @@
     "spirit": 78.2
   },
   "needs_prev": {
-    "rest": 49.0,
-    "warmth": 82.4,
-    "inspiration": 78.0,
-    "spirit": 78.9
+    "rest": 47.8,
+    "warmth": 80.0,
+    "inspiration": 78.2,
+    "spirit": 78.2
   },
-  "needs_at": "2026-12-27T20:30:37+00:00",
+  "needs_at": "2026-12-27T21:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -182,14 +182,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3157,18 +3157,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-27T20:00:00+00:00",
-      "end": "2026-12-27T21:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-27T21:00:00+00:00",
       "end": "2026-12-27T22:00:00+00:00",
       "kinds": [
@@ -3245,10 +3233,56 @@
         "owl",
         "cat"
       ]
+    },
+    {
+      "start": "2026-12-28T04:00:00+00:00",
+      "end": "2026-12-28T05:00:00+00:00",
+      "kinds": [
+        "fox"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "burrow1-202612272249",
+        "kind": "burrow1",
+        "start": "2026-12-27T22:49:00+00:00",
+        "end": "2026-12-27T23:31:00+00:00",
+        "variant": {
+          "size": 0.93,
+          "hue": -0.029,
+          "mark": "",
+          "age": ""
+        },
+        "arrival": "hole",
+        "with": "bloom-202612272305",
+        "regard": 0,
+        "render": "burrow1",
+        "nature": "gentle",
+        "times": 0,
+        "stance": "uneasy truce",
+        "stance_says": "They keep an uneasy peace between them."
+      },
+      {
+        "id": "bloom-202612272305",
+        "kind": "bloom",
+        "start": "2026-12-27T22:59:49+00:00",
+        "end": "2026-12-27T23:45:49+00:00",
+        "variant": {
+          "size": 1.07,
+          "hue": -0.027,
+          "mark": "",
+          "age": ""
+        },
+        "with": "burrow1-202612272249",
+        "render": "bloom",
+        "nature": "courteous",
+        "times": 3,
+        "stance": "size up",
+        "stance_says": "They are sizing each other up."
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -3297,5 +3331,5 @@
       }
     }
   },
-  "exported": "2026-12-27T20:30:37+00:00"
+  "exported": "2026-12-27T21:00:37+00:00"
 }
