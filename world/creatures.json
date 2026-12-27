@@ -1686,6 +1686,27 @@
         },
         "horse": "grey",
         "skill": 0.55
+      },
+      "queued": true,
+      "queued_at": "2026-12-27T14:30:35+00:00",
+      "chose": {
+        "choice": "speak",
+        "at": "2026-12-27T14:31:52+00:00"
+      },
+      "where": "keep",
+      "caption": "Sir Tobin listens, and talks back readily. Sir Tobin nods with a warm smile, leaning his back against the low stone wall as he waits for the fire to crackle. Sir Tobin says: \"A moment is fine; a man has never had too many stories to wait fo",
+      "caption_at": "2026-12-27T14:31:54+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-27T14:31:56+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "Seeking warmth and conversation after a long ride.",
+        "approach": "friendly",
+        "doing": "It stands by the low wall, holding its helm under one arm. It nods toward the sleeping figure and waits for a moment.",
+        "says": "Good morning, sir. I fear I shall wake you, but the weather turns and I desire an hour by your fire. Mind if I sit?"
       }
     },
     {

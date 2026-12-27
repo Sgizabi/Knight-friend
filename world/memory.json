@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-27T02:30:35+00:00",
   "recent_thoughts": [
-    "Fog muffles the stone, but the shards whisper.",
     "Fog muffles the stone, but my mind keeps humming ideas.",
     "Stone feels solid, bruise aches, but the puzzle calls.",
     "Fog drapes the woodshed, I stare at the stone walls.",
@@ -79,7 +78,8 @@
     "Fog drapes the stone, bruise thumps, fire hums steady.",
     "Fog drapes the stone, bruise thumps, fire hums steady.",
     "The fire's crackle steadies the bruise, stone cool under my hand.",
-    "Fire crackles, bruise thumps, I watch stone glow."
+    "Fire crackles, bruise thumps, I watch stone glow.",
+    "Fire's steady, his story waits."
   ],
   "last_glance": "2026-12-27T14:00:38+00:00",
   "visits_seen_until": "2026-12-27T12:55:41+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261227",
-  "beings_since": [],
-  "last_encounter": "2026-12-26T18:00:43+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-27T14:30:35+00:00",
+      "kind": "knight",
+      "text": "A rider on the old road, the sun catching on mail. You see another knight who has reined in on the road outside your south wall and got down from the saddle, holding the horse by the bridle and looking over the wall at the keep. A knight on a grey horse, in mail and a surcoat, grey-haired and weathered, carrying a shield of gold and black, divided down the middle. They give their name as Sir Tobin of the Low Fells. You chose to watch: I stay by the fire and keep my eyes on the road. I keep the flame steady. What happened: You watch for whatever is coming. Then it is here. You chose to speak: I tell Sir Tobin I’ll tend the fire and ask him to wait a moment. What happened: Sir Tobin listens, and talks back readily. Sir Tobin nods with a warm smile, leaning his back against the low stone wall as he waits for the fire to crackle. Sir Tobin says: \"A moment is fine; a man has never had too many stories to wait for.\""
+    }
+  ],
+  "last_encounter": "2026-12-27T14:31:56+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

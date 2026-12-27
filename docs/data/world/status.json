@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-27T14:31:52+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "question",
-  "note": "I tell Sir Tobin I’ll tend the fire and ask him to wait a moment.",
-  "thought": "Another knight at my fire? Might be okay."
+  "awake": false,
+  "since": "2026-12-27T14:31:56+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

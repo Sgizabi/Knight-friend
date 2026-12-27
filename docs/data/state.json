@@ -80,24 +80,24 @@
     ],
     "applied_until": "2026-12-27T14:30:35+00:00",
     "live_thought": {
-      "text": "Fire crackles, bruise thumps, I watch stone glow.",
-      "time": "2026-12-27T14:00:38+00:00"
+      "text": "Fire's steady, his story waits.",
+      "time": "2026-12-27T14:31:56+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T14:31:52+00:00",
-    "place": "roadside",
-    "action": "stand",
-    "emote": "question",
-    "note": "I tell Sir Tobin I’ll tend the fire and ask him to wait a moment.",
-    "thought": "Another knight at my fire? Might be okay."
+    "awake": false,
+    "since": "2026-12-27T14:31:56+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 89.9,
     "warmth": 76.6,
-    "inspiration": 73.1,
-    "spirit": 77.8
+    "inspiration": 76.3,
+    "spirit": 81.1
   },
   "needs_prev": {
     "rest": 89.6,
@@ -105,7 +105,7 @@
     "inspiration": 73.0,
     "spirit": 78.5
   },
-  "needs_at": "2026-12-27T14:31:52+00:00",
+  "needs_at": "2026-12-27T14:31:56+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2965,7 +2965,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T14:00:38+00:00",
+    "updated": "2026-12-27T14:31:56+00:00",
     "seen_until": "2026-12-27T12:55:41+00:00"
   },
   "gift_count": 1,
@@ -3252,6 +3252,7 @@
         "where": "keep",
         "render": "knight",
         "nature": "proud",
+        "met": true,
         "times": 0
       }
     ],
@@ -3303,5 +3304,5 @@
       }
     }
   },
-  "exported": "2026-12-27T14:31:54+00:00"
+  "exported": "2026-12-27T14:31:56+00:00"
 }
