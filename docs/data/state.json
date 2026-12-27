@@ -86,18 +86,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T02:36:43+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-27T02:39:45+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "recover",
-    "thought": "The fog is thick and the fire is humming, but my side still aches. I should let the warmth settle before I push any more stone."
+    "note": "Finish assembling the handheld stone puzzle and test the fit one more time before storing it on the shelf.",
+    "thought": "The fog presses against the walls and my side still aches, but the fire is steady and the stone puzzles are almost done."
   },
   "needs": {
-    "rest": 22.5,
-    "warmth": 86.8,
+    "rest": 34.5,
+    "warmth": 97.0,
     "inspiration": 64.5,
-    "spirit": 89.9
+    "spirit": 90.4
   },
   "needs_prev": {
     "rest": 46.4,
@@ -105,7 +105,7 @@
     "inspiration": 64.5,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-27T02:36:43+00:00",
+  "needs_at": "2026-12-27T02:39:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3120,5 +3120,5 @@
       }
     }
   },
-  "exported": "2026-12-27T02:36:43+00:00"
+  "exported": "2026-12-27T02:39:45+00:00"
 }
