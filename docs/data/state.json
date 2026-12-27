@@ -92,7 +92,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T20:30:36+00:00",
+    "applied_until": "2026-12-27T21:00:38+00:00",
     "live_thought": {
       "text": "The fire's glow eases the bruise, stone warm beneath me.",
       "time": "2026-12-27T20:30:36+00:00"
@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-27T21:00:37+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-27T21:00:40+00:00",
+    "place": "raise:5",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue the unfinished work on the shed, adding the final brace and noting repairs",
+    "thought": "My side still aches, but the shed is almost done. I’ll finish the last brace and mark the roof crack before it gets worse."
   },
   "needs": {
-    "rest": 47.8,
-    "warmth": 80.0,
+    "rest": 49.0,
+    "warmth": 80.5,
     "inspiration": 78.2,
-    "spirit": 78.2
+    "spirit": 77.5
   },
   "needs_prev": {
     "rest": 47.8,
@@ -119,7 +119,7 @@
     "inspiration": 78.2,
     "spirit": 78.2
   },
-  "needs_at": "2026-12-27T21:00:37+00:00",
+  "needs_at": "2026-12-27T21:00:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3331,5 +3331,5 @@
       }
     }
   },
-  "exported": "2026-12-27T21:00:37+00:00"
+  "exported": "2026-12-27T21:00:40+00:00"
 }
