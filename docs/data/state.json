@@ -62,12 +62,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-27T12:30:50+00:00",
+    "awake": true,
+    "since": "2026-12-27T13:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -78,11 +78,11 @@
   },
   "needs_prev": {
     "rest": 100.0,
-    "warmth": 72.8,
-    "inspiration": 81.1,
-    "spirit": 76.1
+    "warmth": 71.3,
+    "inspiration": 82.1,
+    "spirit": 75.5
   },
-  "needs_at": "2026-12-27T12:30:50+00:00",
+  "needs_at": "2026-12-27T13:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2985,17 +2985,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-27T12:00:00+00:00",
-      "end": "2026-12-27T13:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-27T13:00:00+00:00",
       "end": "2026-12-27T14:00:00+00:00",
       "kinds": [
@@ -3073,10 +3062,55 @@
         "flock",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-27T20:00:00+00:00",
+      "end": "2026-12-27T21:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "cat",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "knight-202612271441",
+        "kind": "knight",
+        "start": "2026-12-27T14:41:00+00:00",
+        "end": "2026-12-27T15:33:00+00:00",
+        "variant": {
+          "size": 1.05,
+          "hue": 0.021,
+          "mark": "",
+          "age": "old"
+        },
+        "person": {
+          "id": "knight-2026-12-27-774",
+          "kind": "knight",
+          "name": "Sir Tobin of the Low Fells",
+          "they": "he",
+          "age": "old",
+          "manner": "genial",
+          "arms": {
+            "field": "gold",
+            "div": "pale",
+            "second": "black",
+            "charge": "none",
+            "on": ""
+          },
+          "horse": "grey",
+          "skill": 0.55
+        },
+        "render": "knight",
+        "nature": "proud",
+        "times": 0
+      }
+    ],
     "seeing": 2,
     "traces": [],
     "neighbours": {
@@ -3125,5 +3159,5 @@
       }
     }
   },
-  "exported": "2026-12-27T12:30:50+00:00"
+  "exported": "2026-12-27T13:00:39+00:00"
 }
