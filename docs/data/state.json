@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T20:00:35+00:00",
+    "applied_until": "2026-12-27T20:30:36+00:00",
     "live_thought": {
-      "text": "The tower looms, cold stone against my eyes.",
-      "time": "2026-12-27T20:00:35+00:00"
+      "text": "The fire's glow eases the bruise, stone warm beneath me.",
+      "time": "2026-12-27T20:30:36+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T20:00:36+00:00",
+    "since": "2026-12-27T20:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 47.8,
+    "warmth": 80.0,
+    "inspiration": 78.2,
+    "spirit": 78.2
+  },
+  "needs_prev": {
     "rest": 49.0,
     "warmth": 82.4,
     "inspiration": 78.0,
     "spirit": 78.9
   },
-  "needs_prev": {
-    "rest": 50.9,
-    "warmth": 84.8,
-    "inspiration": 77.6,
-    "spirit": 79.7
-  },
-  "needs_at": "2026-12-27T20:00:36+00:00",
+  "needs_at": "2026-12-27T20:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2997,7 +2997,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T20:00:35+00:00",
+    "updated": "2026-12-27T20:30:36+00:00",
     "seen_until": "2026-12-27T18:55:33+00:00"
   },
   "gift_count": 1,
@@ -3297,5 +3297,5 @@
       }
     }
   },
-  "exported": "2026-12-27T20:00:36+00:00"
+  "exported": "2026-12-27T20:30:37+00:00"
 }
