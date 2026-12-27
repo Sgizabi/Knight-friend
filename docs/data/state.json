@@ -98,15 +98,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-27T04:00:50+00:00",
+    "applied_until": "2026-12-27T04:30:49+00:00",
     "live_thought": {
-      "text": "Fog drapes the tower, bruise aches, but I keep pacing.",
-      "time": "2026-12-27T04:00:50+00:00"
+      "text": "Fog presses, bruise throbs, fire hums steady.",
+      "time": "2026-12-27T04:30:49+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T04:00:51+00:00",
+    "since": "2026-12-27T04:30:49+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -114,18 +114,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 32.0,
+    "warmth": 93.8,
+    "inspiration": 56.6,
+    "spirit": 88.4
+  },
+  "needs_prev": {
     "rest": 23.5,
     "warmth": 95.4,
     "inspiration": 54.8,
     "spirit": 89.4
   },
-  "needs_prev": {
-    "rest": 24.4,
-    "warmth": 97.1,
-    "inspiration": 52.5,
-    "spirit": 90.5
-  },
-  "needs_at": "2026-12-27T04:00:51+00:00",
+  "needs_at": "2026-12-27T04:30:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2874,7 +2874,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T04:00:50+00:00",
+    "updated": "2026-12-27T04:30:49+00:00",
     "seen_until": "2026-12-27T02:25:37+00:00"
   },
   "gift_count": 1,
@@ -3139,5 +3139,5 @@
       }
     }
   },
-  "exported": "2026-12-27T04:00:51+00:00"
+  "exported": "2026-12-27T04:30:49+00:00"
 }
