@@ -1,41 +1,36 @@
 {
-  "start": "2026-12-27T13:01:47+00:00",
+  "start": "2026-12-27T15:01:48+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "courtyard",
       "action": "work",
       "minutes": 20,
       "emote": "question",
-      "note": "",
+      "note": "feed the fire with dry twigs",
       "thoughts": [
-        "Need a sharper edge on the chisel"
+        "More twigs, less smoke"
       ]
     },
     {
       "place": "stone-nook",
-      "action": "sit",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "fit shards into the new shelf",
       "thoughts": [
-        "Wonder if the deer will come close"
+        "These shards click like teeth"
       ]
     },
     {
-      "place": "fire",
-      "action": "gaze",
-      "minutes": 25,
-      "emote": "heart",
-      "note": "",
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "record Sir Tobin’s visit",
       "thoughts": [
-        "Bruise feels less angry now"
+        "His story might be useful later"
       ]
     }
-  ],
-  "applied_until": "2026-12-27T14:30:35+00:00",
-  "live_thought": {
-    "text": "Fire's steady, his story waits.",
-    "time": "2026-12-27T14:31:56+00:00"
-  }
+  ]
 }

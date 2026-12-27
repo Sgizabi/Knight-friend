@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who wakes up by a fire and spends my days fixing stone. I sharpen tools each morning and catalog broken things in lists. I have mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised a forge, woodshed, glasshouse and bathhouse in November and built a Stone‑Fit puzzle that I keep on the shelf. I count stones on walls and steps on the broken stair before I climb. I collect glass shards and smooth stone pieces to use as tiny wedges. I talk to the fire like a coworker while I work. I watch animals – a hare, a fox, a crow, a hawk – pass the keep and note their behavior. I fear the roof collapsing and being forgotten. I have an unfinished Stone Nook. I keep a dry joke about the stone’s stubbornness. I keep the fire humming while I sort shards and count stones.",
   "interests": {
-    "repair": 12.291,
-    "craft": 12.291,
-    "stone puzzles": 5.735,
-    "glass shards": 5.009,
-    "fire maintenance": 3.629,
-    "animal habits": 1.922,
-    "crows": 1.875,
-    "fog": 1.845,
-    "stone shapes": 1.632,
-    "puzzle design": 1.135,
-    "snow": 1.064,
-    "stone repair": 1.0,
-    "collecting glass shards": 1.0,
-    "stone repairs": 0.96
+    "repair": 11.799,
+    "craft": 11.799,
+    "stone puzzles": 6.506,
+    "glass shards": 4.809,
+    "fire maintenance": 3.484,
+    "animal habits": 1.845,
+    "crows": 1.8,
+    "fog": 1.771,
+    "stone shapes": 1.567,
+    "puzzle design": 1.09,
+    "snow": 1.021,
+    "animal behavior": 1.0,
+    "visitor stories": 1.0,
+    "building projects": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 6,
+  "entries_since_condense": 7,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 10.737,
+      "strength": 10.308,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 27,
-      "strength": 3.928,
+      "strength": 3.771,
       "last": "2026-12-26T19:01:01+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Fire's steady, his story waits."
   ],
   "last_glance": "2026-12-27T14:00:38+00:00",
-  "visits_seen_until": "2026-12-27T12:55:41+00:00",
+  "visits_seen_until": "2026-12-27T14:55:42+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -90,13 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261227",
-  "beings_since": [
-    {
-      "time": "2026-12-27T14:30:35+00:00",
-      "kind": "knight",
-      "text": "A rider on the old road, the sun catching on mail. You see another knight who has reined in on the road outside your south wall and got down from the saddle, holding the horse by the bridle and looking over the wall at the keep. A knight on a grey horse, in mail and a surcoat, grey-haired and weathered, carrying a shield of gold and black, divided down the middle. They give their name as Sir Tobin of the Low Fells. You chose to watch: I stay by the fire and keep my eyes on the road. I keep the flame steady. What happened: You watch for whatever is coming. Then it is here. You chose to speak: I tell Sir Tobin I’ll tend the fire and ask him to wait a moment. What happened: Sir Tobin listens, and talks back readily. Sir Tobin nods with a warm smile, leaning his back against the low stone wall as he waits for the fire to crackle. Sir Tobin says: \"A moment is fine; a man has never had too many stories to wait for.\""
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-27T14:31:56+00:00",
   "games": {
     "tictactoe": {
@@ -119,8 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "animal habits",
-    "collecting glass shards",
-    "stone repair"
+    "animal behavior",
+    "building projects",
+    "glasshouse seedlings",
+    "stone puzzles",
+    "visitor stories"
   ]
 }

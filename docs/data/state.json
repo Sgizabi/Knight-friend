@@ -39,65 +39,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 310,
-    "last_wake": "2026-12-27T13:01:48+00:00",
+    "wakeups": 311,
+    "last_wake": "2026-12-27T15:01:48+00:00",
     "nights_slept_through": 151
   },
   "plan": {
-    "start": "2026-12-27T13:01:47+00:00",
+    "start": "2026-12-27T15:01:48+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "courtyard",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "",
+        "note": "feed the fire with dry twigs",
         "thoughts": [
-          "Need a sharper edge on the chisel"
+          "More twigs, less smoke"
         ]
       },
       {
         "place": "stone-nook",
-        "action": "sit",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "fit shards into the new shelf",
         "thoughts": [
-          "Wonder if the deer will come close"
+          "These shards click like teeth"
         ]
       },
       {
-        "place": "fire",
-        "action": "gaze",
-        "minutes": 25,
-        "emote": "heart",
-        "note": "",
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "record Sir Tobin’s visit",
         "thoughts": [
-          "Bruise feels less angry now"
+          "His story might be useful later"
         ]
       }
-    ],
-    "applied_until": "2026-12-27T15:00:42+00:00",
-    "live_thought": {
-      "text": "Fire's steady, his story waits.",
-      "time": "2026-12-27T14:31:56+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-27T15:00:43+00:00",
-    "place": "raise:5",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-27T15:01:48+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "begin constructing a small stone lean-to on plot 5 north of the walls to store glass shards and tools",
-    "thought": "The fire’s steady hum makes me think the north path could use a little shelter for the shards."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 90.2,
-    "warmth": 77.3,
+    "rest": 78.2,
+    "warmth": 81.3,
     "inspiration": 76.3,
-    "spirit": 80.3
+    "spirit": 82.3
   },
   "needs_prev": {
     "rest": 89.9,
@@ -105,7 +100,7 @@
     "inspiration": 76.3,
     "spirit": 81.1
   },
-  "needs_at": "2026-12-27T15:00:43+00:00",
+  "needs_at": "2026-12-27T15:01:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2908,6 +2903,24 @@
           "feature": "shelves"
         },
         "finished": "2026-12-27T02:33:42+00:00"
+      },
+      {
+        "key": "own",
+        "name": "Stone Nook Shed",
+        "about": "a place to sort and store stone shards and tools",
+        "place": "stone-nook-shed",
+        "plot": 5,
+        "done": 1,
+        "needed": 4,
+        "kind": "thoughtful",
+        "look": {
+          "walls": "stone",
+          "roof": "lean-to",
+          "size": "small",
+          "accent": "slate grey",
+          "feature": "shelves"
+        },
+        "finished": null
       }
     ],
     "plots": 4
@@ -2965,8 +2978,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T14:31:56+00:00",
-    "seen_until": "2026-12-27T12:55:41+00:00"
+    "updated": "2026-12-27T15:01:48+00:00",
+    "seen_until": "2026-12-27T14:55:42+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3302,5 +3315,5 @@
       }
     }
   },
-  "exported": "2026-12-27T15:00:43+00:00"
+  "exported": "2026-12-27T15:01:49+00:00"
 }

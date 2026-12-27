@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-19T15:01:48+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I set the new kindling holder with herb pocket on the table. The tray fits the sticks snugly. A thin frost rimmed the bench edge, and I wondered if the herbs will stay dry. A crow perched nearby, eyeing the fresh wood like a supervisor on break.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T17:01:50+00:00",
     "activity": "craft",
     "mood": "content",
@@ -512,5 +504,16 @@
     "emote": "music",
     "text": "I set the new stone puzzle on the shelf. It clicked in place without a hitch. A crow landed on the doorway lintel and stared at me like a supervisor. My side throbbed when I leaned over the shelf, so I eased back and let the fire do the rest of the work.",
     "creations": []
+  },
+  {
+    "time": "2026-12-27T15:01:48+00:00",
+    "activity": "raise",
+    "mood": "content",
+    "emote": "music",
+    "text": "Sir Tobin dropped his horse and rested his hand on the low wall while I tended the fire. He asked if the forge was ready for a new blade; I said it’s still coughing out sparks. He chuckled at my joke about the stone being stubborn and I measured another slab for the Nook shed.",
+    "creations": [],
+    "construction": [
+      "started building Stone Nook Shed on the north path, just outside the walls (a place to sort and store stone shards and tools; 1/4 of the work done)"
+    ]
   }
 ]
