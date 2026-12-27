@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-19T13:01:51+00:00",
-    "activity": "stone-rhythm",
-    "label": "Stone Rhythm",
-    "mood": "amused",
-    "emote": "music",
-    "text": "I tried the new Stone Rhythm. I tapped the cold blocks, then plucked the spare lute string to match. The fire snapped at the off‑beat, but the pattern held. It kept my hands busy while the snow kept falling.",
-    "creations": []
-  },
-  {
     "time": "2026-12-19T15:01:48+00:00",
     "activity": "craft",
     "mood": "content",
@@ -513,5 +504,13 @@
       "worked on Stone Nook on the north path, just outside the walls (a place to sort and catalog broken glass pieces; 3/4 of the work done)",
       "finished building Stone Nook on the north path, just outside the walls! Now a place to think"
     ]
+  },
+  {
+    "time": "2026-12-27T13:01:47+00:00",
+    "activity": "craft",
+    "mood": "content",
+    "emote": "music",
+    "text": "I set the new stone puzzle on the shelf. It clicked in place without a hitch. A crow landed on the doorway lintel and stared at me like a supervisor. My side throbbed when I leaned over the shelf, so I eased back and let the fire do the rest of the work.",
+    "creations": []
   }
 ]

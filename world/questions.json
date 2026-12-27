@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261225",
-      "items": [
-        {
-          "id": "t20261225-0",
-          "text": "Did the hawk that swooped by leave a clue?"
-        },
-        {
-          "id": "t20261225-1",
-          "text": "How’s the east wall holding after that gust?"
-        },
-        {
-          "id": "t20261225-2",
-          "text": "Did the cat stare at your puzzle for a reason?"
-        },
-        {
-          "id": "t20261225-3",
-          "text": "What’s the secret behind the glowing skin you got?"
-        },
-        {
-          "id": "t20261225-4",
-          "text": "Is the new bathhouse’s water as warm as you like?"
-        },
-        {
-          "id": "t20261225-5",
-          "text": "Do you ever miss the sound of the wind on the roof?"
-        }
-      ]
-    },
-    {
       "date": "20261226",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261226-5",
           "text": "How's the repaired east wall handling the rattling wind?"
+        }
+      ]
+    },
+    {
+      "date": "20261227",
+      "items": [
+        {
+          "id": "t20261227-0",
+          "text": "Did the pink axolotl enjoy the forge heat?"
+        },
+        {
+          "id": "t20261227-1",
+          "text": "What’s the fox thinking watching your fire?"
+        },
+        {
+          "id": "t20261227-2",
+          "text": "Why does that crow act like a supervisor?"
+        },
+        {
+          "id": "t20261227-3",
+          "text": "Did the stone sigh when you nudged it?"
+        },
+        {
+          "id": "t20261227-4",
+          "text": "How’s the new Stone‑Fit puzzle fitting on the shelf?"
+        },
+        {
+          "id": "t20261227-5",
+          "text": "Is the fog making the courtyard feel like a stage?"
         }
       ]
     }
