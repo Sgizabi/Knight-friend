@@ -87,11 +87,16 @@
           "List the next batch of stones to sort"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-27T17:30:33+00:00",
+    "live_thought": {
+      "text": "Fire steadies my bruise, stone warm under hammer.",
+      "time": "2026-12-27T17:30:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T17:03:01+00:00",
+    "since": "2026-12-27T17:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 62.7,
+    "warmth": 80.4,
+    "inspiration": 77.0,
+    "spirit": 80.5
+  },
+  "needs_prev": {
     "rest": 64.4,
     "warmth": 82.1,
     "inspiration": 77.0,
     "spirit": 81.2
   },
-  "needs_prev": {
-    "rest": 75.7,
-    "warmth": 77.6,
-    "inspiration": 77.0,
-    "spirit": 79.9
-  },
-  "needs_at": "2026-12-27T17:03:01+00:00",
+  "needs_at": "2026-12-27T17:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2988,7 +2993,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T17:03:01+00:00",
+    "updated": "2026-12-27T17:30:33+00:00",
     "seen_until": "2026-12-27T16:55:54+00:00"
   },
   "gift_count": 1,
@@ -3290,5 +3295,5 @@
       }
     }
   },
-  "exported": "2026-12-27T17:03:01+00:00"
+  "exported": "2026-12-27T17:30:33+00:00"
 }
