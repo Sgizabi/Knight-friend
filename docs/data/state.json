@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-28T19:30:38+00:00",
+    "applied_until": "2026-12-28T20:00:37+00:00",
     "live_thought": {
-      "text": "Stone feels solid under my hands.",
-      "time": "2026-12-28T19:30:38+00:00"
+      "text": "Cold stone under my boots, crows watch silently.",
+      "time": "2026-12-28T20:00:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T19:30:39+00:00",
+    "since": "2026-12-28T20:00:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 80.3,
+    "warmth": 66.7,
+    "inspiration": 64.1,
+    "spirit": 73.0
+  },
+  "needs_prev": {
     "rest": 81.4,
     "warmth": 69.5,
     "inspiration": 62.8,
     "spirit": 73.6
   },
-  "needs_prev": {
-    "rest": 82.0,
-    "warmth": 65.6,
-    "inspiration": 62.8,
-    "spirit": 74.3
-  },
-  "needs_at": "2026-12-28T19:30:39+00:00",
+  "needs_at": "2026-12-28T20:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -183,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3017,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T19:30:38+00:00",
+    "updated": "2026-12-28T20:00:37+00:00",
     "seen_until": "2026-12-28T18:49:15+00:00"
   },
   "gift_count": 1,
@@ -3171,14 +3171,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T19:00:00+00:00",
-      "end": "2026-12-28T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-28T20:00:00+00:00",
       "end": "2026-12-28T21:00:00+00:00",
       "kinds": [
@@ -3242,6 +3234,14 @@
         "owl",
         "fox"
       ]
+    },
+    {
+      "start": "2026-12-29T03:00:00+00:00",
+      "end": "2026-12-29T04:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -3300,5 +3300,5 @@
       }
     }
   },
-  "exported": "2026-12-28T19:30:39+00:00"
+  "exported": "2026-12-28T20:00:38+00:00"
 }
