@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-27T02:30:35+00:00",
   "recent_thoughts": [
-    "The fire's crackle steadies the bruise, stone cool under my hand.",
     "Fire crackles, bruise thumps, I watch stone glow.",
     "Fire's steady, his story waits.",
     "Stone feels cool, bruise thumps, fire crackles steady.",
@@ -79,9 +78,10 @@
     "Fire crackles, bruise thumps, stone steadies me",
     "Stone warm, bruise thumps, fire crackles steady.",
     "The tower looms, cold stone against my eyes.",
-    "The fire's glow eases the bruise, stone warm beneath me."
+    "The fire's glow eases the bruise, stone warm beneath me.",
+    "The fire's glow steadies my bruise, stone warm beneath me."
   ],
-  "last_glance": "2026-12-27T20:30:36+00:00",
+  "last_glance": "2026-12-28T00:00:37+00:00",
   "visits_seen_until": "2026-12-27T22:55:39+00:00",
   "visits_today": {
     "date": "20261225",
@@ -90,7 +90,18 @@
   },
   "questions_waiting": [],
   "questions_date": "20261227",
-  "beings_since": [],
+  "beings_since": [
+    {
+      "time": "2026-12-27T22:49:00+00:00",
+      "kind": "burrow1",
+      "text": "You glimpsed a small furry digger no bigger than a cat, like a mole crossed with a badger cub, with a white stripe down its nose, big dark eyes and one tiny glowing mushroom sprouting on its back, poking its head out of a fresh hole in the courtyard and looking about, and then it was gone."
+    },
+    {
+      "time": "2026-12-27T22:59:49+00:00",
+      "kind": "bloom",
+      "text": "You glimpsed a traveller in a tattered hooded cloak, polite and soft-spoken, and then it was gone."
+    }
+  ],
   "last_encounter": "2026-12-27T14:31:56+00:00",
   "games": {
     "tictactoe": {

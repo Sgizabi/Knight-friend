@@ -1633,7 +1633,11 @@
       "with": "bloom-202612272305",
       "with_kind": "bloom",
       "stance": "uneasy truce",
-      "counts": false
+      "counts": false,
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "bloom-202612272305",
@@ -1653,7 +1657,11 @@
       "with": "burrow1-202612272249",
       "with_kind": "burrow1",
       "stance": "size up",
-      "counts": false
+      "counts": false,
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "knight-202612271441",
@@ -1785,6 +1793,17 @@
       "stage": 1,
       "met": {},
       "regard": 0
+    },
+    "burrow": {
+      "stage": 2,
+      "met": {
+        "burrow1": 1
+      },
+      "regard": 0,
+      "soon": {
+        "kind": "burrow2",
+        "from": "2026-12-29"
+      }
     }
   },
   "relations": {

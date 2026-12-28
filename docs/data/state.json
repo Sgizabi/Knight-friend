@@ -87,11 +87,16 @@
           "Sleep will bring the rest I’m missing"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-28T00:00:37+00:00",
+    "live_thought": {
+      "text": "The fire's glow steadies my bruise, stone warm beneath me.",
+      "time": "2026-12-28T00:00:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-27T23:01:43+00:00",
+    "since": "2026-12-28T00:00:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 33.4,
+    "warmth": 81.1,
+    "inspiration": 71.2,
+    "spirit": 85.4
+  },
+  "needs_prev": {
     "rest": 33.0,
     "warmth": 81.9,
     "inspiration": 68.9,
     "spirit": 87.3
   },
-  "needs_prev": {
-    "rest": 37.0,
-    "warmth": 83.9,
-    "inspiration": 78.2,
-    "spirit": 89.9
-  },
-  "needs_at": "2026-12-27T23:01:43+00:00",
+  "needs_at": "2026-12-28T00:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -178,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -2994,7 +2999,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-27T23:01:43+00:00",
+    "updated": "2026-12-28T00:00:37+00:00",
     "seen_until": "2026-12-27T22:55:39+00:00"
   },
   "gift_count": 1,
@@ -3154,17 +3159,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-27T23:00:00+00:00",
-      "end": "2026-12-28T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-28T00:00:00+00:00",
       "end": "2026-12-28T01:00:00+00:00",
       "kinds": [
@@ -3225,51 +3219,25 @@
       "kinds": [
         "owl"
       ]
+    },
+    {
+      "start": "2026-12-28T07:00:00+00:00",
+      "end": "2026-12-28T08:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
-    "current": [
+    "current": [],
+    "seeing": 2,
+    "traces": [
       {
+        "kind": "hole",
         "id": "burrow1-202612272249",
-        "kind": "burrow1",
-        "start": "2026-12-27T22:49:00+00:00",
-        "end": "2026-12-27T23:31:00+00:00",
-        "variant": {
-          "size": 0.93,
-          "hue": -0.029,
-          "mark": "",
-          "age": ""
-        },
-        "arrival": "hole",
-        "with": "bloom-202612272305",
-        "regard": 0,
-        "render": "burrow1",
-        "nature": "gentle",
-        "times": 0,
-        "stance": "uneasy truce",
-        "stance_says": "They keep an uneasy peace between them."
-      },
-      {
-        "id": "bloom-202612272305",
-        "kind": "bloom",
-        "start": "2026-12-27T22:59:49+00:00",
-        "end": "2026-12-27T23:45:49+00:00",
-        "variant": {
-          "size": 1.07,
-          "hue": -0.027,
-          "mark": "",
-          "age": ""
-        },
-        "with": "burrow1-202612272249",
-        "render": "bloom",
-        "nature": "courteous",
-        "times": 3,
-        "stance": "size up",
-        "stance_says": "They are sizing each other up."
+        "since": "2026-12-27T23:31:00+00:00"
       }
     ],
-    "seeing": 2,
-    "traces": [],
     "neighbours": {
       "soon": false,
       "stage": 1,
@@ -3316,5 +3284,5 @@
       }
     }
   },
-  "exported": "2026-12-27T23:01:43+00:00"
+  "exported": "2026-12-28T00:00:37+00:00"
 }
