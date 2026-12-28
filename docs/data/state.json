@@ -87,11 +87,16 @@
           "Dreams of fewer bruises"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-28T03:30:35+00:00",
+    "live_thought": {
+      "text": "Owl watches, fog rolls, stone chill bites.",
+      "time": "2026-12-28T03:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T02:40:44+00:00",
+    "since": "2026-12-28T03:30:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 21.5,
+    "warmth": 83.5,
+    "inspiration": 36.7,
+    "spirit": 86.8
+  },
+  "needs_prev": {
     "rest": 22.4,
     "warmth": 83.3,
     "inspiration": 36.4,
     "spirit": 88.5
   },
-  "needs_prev": {
-    "rest": 39.9,
-    "warmth": 80.4,
-    "inspiration": 65.3,
-    "spirit": 83.4
-  },
-  "needs_at": "2026-12-28T02:40:44+00:00",
+  "needs_at": "2026-12-28T03:30:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -178,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3012,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T02:40:44+00:00",
+    "updated": "2026-12-28T03:30:35+00:00",
     "seen_until": "2026-12-28T02:25:32+00:00"
   },
   "gift_count": 1,
@@ -3096,6 +3101,12 @@
         "end": "2026-12-29T08:32:10+00:00",
         "kind": "snow",
         "intensity": 0.96
+      },
+      {
+        "start": "2026-12-29T08:32:10+00:00",
+        "end": "2026-12-29T17:19:24+00:00",
+        "kind": "cloudy",
+        "intensity": 0.53
       }
     ],
     "effects": {
@@ -3166,14 +3177,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T02:00:00+00:00",
-      "end": "2026-12-28T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "owl"
-      ]
-    },
-    {
       "start": "2026-12-28T03:00:00+00:00",
       "end": "2026-12-28T04:00:00+00:00",
       "kinds": [
@@ -3222,6 +3225,15 @@
       "end": "2026-12-28T10:00:00+00:00",
       "kinds": [
         "owl"
+      ]
+    },
+    {
+      "start": "2026-12-28T10:00:00+00:00",
+      "end": "2026-12-28T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "owl",
+        "herd"
       ]
     }
   ],
@@ -3281,5 +3293,5 @@
       }
     }
   },
-  "exported": "2026-12-28T02:40:44+00:00"
+  "exported": "2026-12-28T03:30:36+00:00"
 }
