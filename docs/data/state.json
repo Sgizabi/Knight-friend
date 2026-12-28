@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-28T02:36:38+00:00",
-    "place": "raise:6",
+    "since": "2026-12-28T02:39:41+00:00",
+    "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "complete the remaining joints and add a final brace to secure the roof",
-    "thought": "The shed is still half‑done and the roof crack nags at me. My side aches, but the fire keeps the bruise from screaming. I think I’ll finish the Nook shed before"
+    "note": "refine the last piece and verify the interlock on the workbench",
+    "thought": "I’m still feeling the ache in my side but the fire is good. The puzzle is almost done, might as well finish it before the fog comes in."
   },
   "needs": {
-    "rest": 38.4,
-    "warmth": 79.8,
+    "rest": 26.4,
+    "warmth": 83.3,
     "inspiration": 46.4,
-    "spirit": 85.8
+    "spirit": 87.2
   },
   "needs_prev": {
     "rest": 39.9,
@@ -119,7 +119,7 @@
     "inspiration": 65.3,
     "spirit": 83.4
   },
-  "needs_at": "2026-12-28T02:36:38+00:00",
+  "needs_at": "2026-12-28T02:39:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2945,6 +2945,24 @@
           "feature": "shelves"
         },
         "finished": "2026-12-27T21:00:41+00:00"
+      },
+      {
+        "key": "own",
+        "name": "Stone Nook Cabin",
+        "about": "A quiet spot to sort and store broken glass shards",
+        "place": "stone-nook-cabin",
+        "plot": 6,
+        "done": 1,
+        "needed": 4,
+        "kind": "thoughtful",
+        "look": {
+          "walls": "timber",
+          "roof": "lean-to",
+          "size": "small",
+          "accent": "moss green",
+          "feature": "shelves"
+        },
+        "finished": null
       }
     ],
     "plots": 4
@@ -3272,5 +3290,5 @@
       }
     }
   },
-  "exported": "2026-12-28T02:36:38+00:00"
+  "exported": "2026-12-28T02:39:41+00:00"
 }
