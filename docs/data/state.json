@@ -88,12 +88,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-28T16:33:39+00:00",
+    "awake": true,
+    "since": "2026-12-28T17:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -103,12 +103,12 @@
     "spirit": 73.8
   },
   "needs_prev": {
-    "rest": 90.3,
-    "warmth": 62.2,
-    "inspiration": 55.3,
-    "spirit": 74.4
+    "rest": 90.6,
+    "warmth": 63.3,
+    "inspiration": 58.9,
+    "spirit": 73.8
   },
-  "needs_at": "2026-12-28T16:33:39+00:00",
+  "needs_at": "2026-12-28T17:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -176,14 +176,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3030,12 +3030,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-12-27T10:45:39+00:00",
-        "end": "2026-12-27T14:54:52+00:00",
-        "kind": "cloudy",
-        "intensity": 0.32
-      },
-      {
         "start": "2026-12-27T14:54:52+00:00",
         "end": "2026-12-27T20:00:19+00:00",
         "kind": "cloudy",
@@ -3164,14 +3158,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T16:00:00+00:00",
-      "end": "2026-12-28T17:00:00+00:00",
-      "kinds": [
-        "crows",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-28T17:00:00+00:00",
       "end": "2026-12-28T18:00:00+00:00",
       "kinds": [
@@ -3226,6 +3212,16 @@
       "kinds": [
         "crows",
         "deer"
+      ]
+    },
+    {
+      "start": "2026-12-29T00:00:00+00:00",
+      "end": "2026-12-29T01:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "owl"
       ]
     }
   ],
@@ -3309,5 +3305,5 @@
       }
     }
   },
-  "exported": "2026-12-28T16:33:39+00:00"
+  "exported": "2026-12-28T17:00:39+00:00"
 }
