@@ -3242,6 +3242,8 @@
           "mark": "",
           "age": "young"
         },
+        "caption": "You watch. It goes on with whatever it came for. It tucks under the knight's shadow and presses the flat of the hand bell against the terrace slab, holding it there. What it seems to want: the warm stones.",
+        "caption_at": "2026-12-28T16:32:19+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-28T16:32:17+00:00"
@@ -3306,5 +3308,5 @@
       }
     }
   },
-  "exported": "2026-12-28T16:32:17+00:00"
+  "exported": "2026-12-28T16:32:19+00:00"
 }
