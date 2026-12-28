@@ -81,15 +81,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-28T15:30:43+00:00",
+    "applied_until": "2026-12-28T16:00:48+00:00",
     "live_thought": {
-      "text": "The puzzle pieces whisper, stone cool under my fingers.",
-      "time": "2026-12-28T15:30:43+00:00"
+      "text": "The woodshed walls are cold, puzzle pieces whisper.",
+      "time": "2026-12-28T16:00:48+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T15:30:43+00:00",
+    "since": "2026-12-28T16:00:49+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -97,18 +97,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 90.3,
+    "warmth": 62.2,
+    "inspiration": 55.3,
+    "spirit": 74.4
+  },
+  "needs_prev": {
     "rest": 91.9,
     "warmth": 65.4,
     "inspiration": 55.3,
     "spirit": 75.0
   },
-  "needs_prev": {
-    "rest": 92.3,
-    "warmth": 60.2,
-    "inspiration": 55.3,
-    "spirit": 75.6
-  },
-  "needs_at": "2026-12-28T15:30:43+00:00",
+  "needs_at": "2026-12-28T16:00:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -176,14 +176,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3010,7 +3010,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T15:30:43+00:00",
+    "updated": "2026-12-28T16:00:48+00:00",
     "seen_until": "2026-12-28T14:55:45+00:00"
   },
   "gift_count": 1,
@@ -3164,14 +3164,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T15:00:00+00:00",
-      "end": "2026-12-28T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares"
-      ]
-    },
-    {
       "start": "2026-12-28T16:00:00+00:00",
       "end": "2026-12-28T17:00:00+00:00",
       "kinds": [
@@ -3225,6 +3217,14 @@
       "kinds": [
         "crows",
         "hares",
+        "deer"
+      ]
+    },
+    {
+      "start": "2026-12-28T23:00:00+00:00",
+      "end": "2026-12-29T00:00:00+00:00",
+      "kinds": [
+        "crows",
         "deer"
       ]
     }
@@ -3301,5 +3301,5 @@
       }
     }
   },
-  "exported": "2026-12-28T15:30:43+00:00"
+  "exported": "2026-12-28T16:00:49+00:00"
 }
