@@ -195,6 +195,25 @@ class Meetings(OfflineWorld):
             self.assertEqual(e.meeting_entry(x, group, c.load(self.world))["count"], 1)
         self.assertNotIn("individual", json.dumps(c.export(self.world, Clock.at)))
 
+    def test_his_note_recalls_what_it_did_first(self):
+        """Keeper, 12-27: without it he guessed where the bird had settled ("on the bench", when it was on the lintel)."""
+        seen = "It perches on the high lintel."
+        for kind, wait, says in (("glassbeak", 0, ""), ("glassbeak", 10, ""), ("golem", 0, "Stone remembers."), ("golem", 0, None)):
+            with self.subTest(kind=kind, wait=wait, says=says):
+                a = visit(kind, Clock.at + dt.timedelta(minutes=wait))
+                k.save("creatures.json", {"appearances": [a]})
+                mind = None if says is None else dict(why="shiny things", approach="careful", doing=seen, says=says)
+                brain = Script()
+                with patch.object(minds, "arrive", return_value=mind):
+                    k.Knight(brain, "short").encounter(a)
+                note = brain.prompts["encounter_after"][-1]["content"]
+                told = f'{seen} It says: "{says}"' if says else seen
+                self.assertEqual(note.count(told), int(mind is not None))     # once, in the words he saw
+                self.assertEqual(note.count(seen), int(mind is not None))
+                if mind:
+                    self.assertLess(note.index(told), note.index("- You chose to"))
+                Clock.at += dt.timedelta(hours=3)
+
     def test_sleep_glimpse_and_weather_change(self):
         a = visit("axolotl", Clock.at - dt.timedelta(hours=2))
         b = visit("glassbeak", Clock.at - dt.timedelta(hours=3))

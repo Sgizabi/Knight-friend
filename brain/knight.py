@@ -2063,7 +2063,7 @@ class Knight:
             if where == "keep":
                 doing += ", until the signs from the keep drew you back"
         a["where"] = where
-        history, prepared, shown, shown_exchange = [], False, False, False
+        history, prepared, shown, shown_exchange = [], False, "", False
 
         def recount(h):
             if h.get("fallback"):
@@ -2150,8 +2150,8 @@ class Knight:
                 if h and h["count"] > helped["count"]:
                     helped = h
             if ph == "here" and a.get("mind") and not shown:     # what it does first, once it is in sight
-                sc += " " + minds.told(a["mind"]["doing"], a["mind"]["says"], people.short(a["person"]) if person else "It")
-                shown = True
+                shown = minds.told(a["mind"]["doing"], a["mind"]["says"], people.short(a["person"]) if person else "It")
+                sc += " " + shown
             if ph == "here" and exchange and not shown_exchange:   # the arrival exchange, once, as quoted lines
                 sc += " " + " ".join(f"{creatures.KINDS[e['kind']]['name']}: {minds.told(e['does'], e['says'])}"
                                      for e in exchange)
@@ -2251,7 +2251,8 @@ class Knight:
         exchange_text = " ".join(f"{creatures.KINDS[e['kind']]['name']}: {minds.told(e['does'], e['says'])}"
                                  for e in exchange if shown_exchange)
         observed = encounters.scene(a, entry, best["step"], ph, [], best)
-        story = observed + "\n" + (
+        # What it did first, in the words he saw then (or he guesses where it settled when he writes his note).
+        story = observed + (" " + shown if shown else "") + "\n" + (
             exchange_text + "\n" if exchange_text else "") + "\n".join(
             f"- {recount(h)}" for h in history)
         subject = "this kind" if a.get("individual") else "it"
