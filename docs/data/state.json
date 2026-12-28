@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-28T18:00:45+00:00",
+    "applied_until": "2026-12-28T18:30:37+00:00",
     "live_thought": {
-      "text": "Cold stone under my boots, crows watch.",
-      "time": "2026-12-28T18:00:45+00:00"
+      "text": "The fire crackles, crows keep watch.",
+      "time": "2026-12-28T18:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T18:00:45+00:00",
+    "since": "2026-12-28T18:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 85.7,
+    "warmth": 64.7,
+    "inspiration": 72.8,
+    "spirit": 71.8
+  },
+  "needs_prev": {
     "rest": 86.0,
     "warmth": 65.7,
     "inspiration": 70.9,
     "spirit": 72.3
   },
-  "needs_prev": {
-    "rest": 87.6,
-    "warmth": 69.0,
-    "inspiration": 70.9,
-    "spirit": 72.8
-  },
-  "needs_at": "2026-12-28T18:00:45+00:00",
+  "needs_at": "2026-12-28T18:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3017,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T18:00:45+00:00",
+    "updated": "2026-12-28T18:30:37+00:00",
     "seen_until": "2026-12-28T16:55:40+00:00"
   },
   "gift_count": 1,
@@ -3297,5 +3297,5 @@
       }
     }
   },
-  "exported": "2026-12-28T18:00:45+00:00"
+  "exported": "2026-12-28T18:30:37+00:00"
 }
