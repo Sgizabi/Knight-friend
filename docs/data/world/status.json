@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-28T16:32:17+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am, eyes on the crab, hand near my sword.",
-  "thought": "A tiny bell‑crab, still noisy enough to be interesting"
+  "since": "2026-12-28T16:33:35+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out to the crab, asking if it wants warmth.",
+  "thought": "A crab with a bell? Might like heat."
 }
