@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "repair": 10.021,
-    "craft": 10.021,
-    "stone puzzles": 7.407,
-    "glass shards": 4.085,
-    "fire maintenance": 2.96,
-    "crows": 2.529,
-    "stone shapes": 2.216,
-    "animal habits": 1.567,
-    "fog": 1.504,
-    "puzzle tweaks": 1.0,
-    "roof crack monitoring": 1.0,
-    "fire jokes": 1.0,
-    "stone sharding": 1.0,
-    "animal watching": 0.96
+    "repair": 9.62,
+    "craft": 9.62,
+    "stone puzzles": 8.111,
+    "glass shards": 3.922,
+    "fire maintenance": 2.842,
+    "crows": 2.428,
+    "stone shapes": 2.127,
+    "animal habits": 1.504,
+    "fog": 1.444,
+    "animal watches": 1.0,
+    "roof upkeep": 1.0,
+    "fire banter": 1.0,
+    "puzzle tweaks": 0.96,
+    "roof crack monitoring": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 8.755,
+      "strength": 8.405,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 28,
-      "strength": 4.163,
-      "last": "2026-12-27T23:00:41+00:00"
+      "times": 29,
+      "strength": 4.956,
+      "last": "2026-12-28T00:56:37+00:00"
     }
   ],
   "last_long": "2026-12-27T02:30:35+00:00",
@@ -82,7 +82,7 @@
     "Fire's warmth keeps the bruise from nagging."
   ],
   "last_glance": "2026-12-28T00:30:37+00:00",
-  "visits_seen_until": "2026-12-27T22:55:39+00:00",
+  "visits_seen_until": "2026-12-28T00:51:34+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -90,18 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261227",
-  "beings_since": [
-    {
-      "time": "2026-12-27T22:49:00+00:00",
-      "kind": "burrow1",
-      "text": "You glimpsed a small furry digger no bigger than a cat, like a mole crossed with a badger cub, with a white stripe down its nose, big dark eyes and one tiny glowing mushroom sprouting on its back, poking its head out of a fresh hole in the courtyard and looking about, and then it was gone."
-    },
-    {
-      "time": "2026-12-27T22:59:49+00:00",
-      "kind": "bloom",
-      "text": "You glimpsed a traveller in a tattered hooded cloak, polite and soft-spoken, and then it was gone."
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-27T14:31:56+00:00",
   "games": {
     "tictactoe": {
@@ -124,10 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "crows",
-    "fire jokes",
-    "puzzle tweaks",
-    "roof crack monitoring",
-    "stone sharding"
+    "animal watches",
+    "fire banter",
+    "roof upkeep",
+    "stone puzzles"
   ]
 }

@@ -1,25 +1,27 @@
 {
-  "start": "2026-12-27T23:01:43+00:00",
-  "mood": "restless",
+  "start": "2026-12-28T00:57:39+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "workbench",
-      "action": "work",
+      "place": "fire",
+      "action": "sit",
       "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Need to check that shaved edge fits all slots"
+        "The bruise feels less stiff with the heat.",
+        "Stone jokes feel funnier when the flames crackle."
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 15,
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
       "emote": "spark",
       "note": "",
       "thoughts": [
-        "Fire’s crackle is oddly satisfying"
+        "Need to check that last block still slides.",
+        "Maybe I can add a tiny wedge from glass."
       ]
     },
     {
@@ -29,23 +31,20 @@
       "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Wonder if the roof crack will hold the fog"
+        "Owl perched, eyes like coins.",
+        "Fog will roll in soon, good for quiet."
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 30,
+      "minutes": 20,
       "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Sleep will bring the rest I’m missing"
+        "Rest will bring the rest score up.",
+        "Hope the roof holds through the fog."
       ]
     }
-  ],
-  "applied_until": "2026-12-28T00:30:37+00:00",
-  "live_thought": {
-    "text": "Fire's warmth keeps the bruise from nagging.",
-    "time": "2026-12-28T00:30:37+00:00"
-  }
+  ]
 }

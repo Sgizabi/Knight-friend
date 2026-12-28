@@ -39,32 +39,34 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 315,
-    "last_wake": "2026-12-27T23:01:43+00:00",
+    "wakeups": 316,
+    "last_wake": "2026-12-28T00:57:39+00:00",
     "nights_slept_through": 151
   },
   "plan": {
-    "start": "2026-12-27T23:01:43+00:00",
-    "mood": "restless",
+    "start": "2026-12-28T00:57:39+00:00",
+    "mood": "curious",
     "steps": [
       {
-        "place": "workbench",
-        "action": "work",
+        "place": "fire",
+        "action": "sit",
         "minutes": 20,
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Need to check that shaved edge fits all slots"
+          "The bruise feels less stiff with the heat.",
+          "Stone jokes feel funnier when the flames crackle."
         ]
       },
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 15,
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
         "emote": "spark",
         "note": "",
         "thoughts": [
-          "Fire’s crackle is oddly satisfying"
+          "Need to check that last block still slides.",
+          "Maybe I can add a tiny wedge from glass."
         ]
       },
       {
@@ -74,40 +76,37 @@
         "emote": "cloud",
         "note": "",
         "thoughts": [
-          "Wonder if the roof crack will hold the fog"
+          "Owl perched, eyes like coins.",
+          "Fog will roll in soon, good for quiet."
         ]
       },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 30,
+        "minutes": 20,
         "emote": "zzz",
         "note": "",
         "thoughts": [
-          "Sleep will bring the rest I’m missing"
+          "Rest will bring the rest score up.",
+          "Hope the roof holds through the fog."
         ]
       }
-    ],
-    "applied_until": "2026-12-28T00:56:34+00:00",
-    "live_thought": {
-      "text": "Fire's warmth keeps the bruise from nagging.",
-      "time": "2026-12-28T00:30:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T00:56:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-28T00:57:39+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "sharpen the last block and test the fit on the shelf",
-    "thought": "I’m still feeling the ache in my side but the fire keeps me warm. The fog is coming and the crow is watching. I want to finish the little stone puzzle I’ve been"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 43.7,
+    "rest": 39.7,
     "warmth": 80.4,
-    "inspiration": 72.6,
-    "spirit": 83.7
+    "inspiration": 62.6,
+    "spirit": 85.3
   },
   "needs_prev": {
     "rest": 42.7,
@@ -115,7 +114,7 @@
     "inspiration": 72.6,
     "spirit": 84.5
   },
-  "needs_at": "2026-12-28T00:56:36+00:00",
+  "needs_at": "2026-12-28T00:57:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2999,8 +2998,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T00:30:37+00:00",
-    "seen_until": "2026-12-27T22:55:39+00:00"
+    "updated": "2026-12-28T00:57:39+00:00",
+    "seen_until": "2026-12-28T00:51:34+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3284,5 +3283,5 @@
       }
     }
   },
-  "exported": "2026-12-28T00:56:36+00:00"
+  "exported": "2026-12-28T00:57:39+00:00"
 }

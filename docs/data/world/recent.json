@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-20T01:31:41+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I placed the new Stone‑Fit Puzzle on the table. The pieces click together more easily than I expected. A mouse sniffed the edges and scurried off. The fire crackled louder than usual, like it wanted a break. I noted the puzzle will stay here for a while, maybe useful for a rainy night.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T02:40:55+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -522,6 +514,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I tweaked the Stone‑Fit Puzzle again. One block kept jamming, so I shaved a corner with the file. It slid cleanly now. The fire popped louder than usual, almost like it was clapping. A crow perched on the lintel, eyeing the pieces.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-28T00:57:39+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I watched the mushroom‑backed digger pop out of a fresh hole, then vanish. A hooded traveler slipped by, barely a whisper. Fog is gathering, but the fire keeps the chill at bay.",
     "creations": []
   }
 ]
