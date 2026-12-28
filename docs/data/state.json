@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-28T01:30:40+00:00",
+    "applied_until": "2026-12-28T02:00:34+00:00",
     "live_thought": {
-      "text": "The hammer's rhythm steadies the bruise, stone feels warm.",
-      "time": "2026-12-28T01:30:40+00:00"
+      "text": "Fog thickens, but the fire still hums.",
+      "time": "2026-12-28T02:00:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T01:30:40+00:00",
+    "since": "2026-12-28T02:00:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 39.9,
+    "warmth": 80.4,
+    "inspiration": 65.3,
+    "spirit": 83.4
+  },
+  "needs_prev": {
     "rest": 39.8,
     "warmth": 82.3,
     "inspiration": 62.6,
     "spirit": 84.3
   },
-  "needs_prev": {
-    "rest": 39.7,
-    "warmth": 80.4,
-    "inspiration": 62.6,
-    "spirit": 85.3
-  },
-  "needs_at": "2026-12-28T01:30:40+00:00",
+  "needs_at": "2026-12-28T02:00:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -187,14 +187,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3003,7 +3003,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T01:30:40+00:00",
+    "updated": "2026-12-28T02:00:34+00:00",
     "seen_until": "2026-12-28T00:51:34+00:00"
   },
   "gift_count": 1,
@@ -3163,18 +3163,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T01:00:00+00:00",
-      "end": "2026-12-28T02:00:00+00:00",
-      "kinds": [
-        "crows",
-        "deer",
-        "owl",
-        "cat",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-28T02:00:00+00:00",
       "end": "2026-12-28T03:00:00+00:00",
       "kinds": [
@@ -3224,6 +3212,13 @@
       "kinds": [
         "owl",
         "fox"
+      ]
+    },
+    {
+      "start": "2026-12-28T09:00:00+00:00",
+      "end": "2026-12-28T10:00:00+00:00",
+      "kinds": [
+        "owl"
       ]
     }
   ],
@@ -3283,5 +3278,5 @@
       }
     }
   },
-  "exported": "2026-12-28T01:30:40+00:00"
+  "exported": "2026-12-28T02:00:35+00:00"
 }
