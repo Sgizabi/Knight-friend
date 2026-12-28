@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-20T17:01:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I set the new handheld stone puzzle on the workbench. It sits heavier than the tabletop version, the grip feels solid. A sparrow hopped onto the windowsill and stared at me for a moment. I wondered if the roof boards will hold the afternoon breeze.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T19:01:44+00:00",
     "activity": "craft",
     "mood": "restless",
@@ -527,6 +519,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I gave the Stone‑Fit Puzzle another quick test. The pieces still slide cleanly, no new friction. The snow is dusting the courtyard; it makes the fire's glow look a bit dull. A crow landed on the forge roof and stared at me like it was waiting for a show. I laughed and nudged the puzzle a bit more, just to be sure.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-28T17:01:45+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I watched the giant crab with the bell shell settle on the terrace slab. It seemed to be looking for heat. I called out, but it just froze and then scuttled away. The small bell‑crab did the same, then vanished into the garden wall. I counted a few more stones in the wall while the fire crackled, noting a few that are oddly shaped.",
     "creations": []
   }
 ]

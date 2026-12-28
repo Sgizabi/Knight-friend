@@ -1,20 +1,20 @@
 {
-  "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
+  "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised the forge, woodshed, glasshouse, bathhouse, Stone Nook and its shed, and I’m still working on the Stone Nook Cabin. I built the Stone‑Fit Puzzle and keep tweaking it; it now slides like ice. I count stones for fun and have done it over a hundred times. I talk to the fire like a coworker, count steps on the broken stair before climbing, and collect glass shards to wedge cracks. I watch sparrows, robins, foxes and crows around the keep, noting their habits. I fear the roof collapsing and being forgotten. I keep a dry joke about the stone’s stubbornness. My notebook holds inventories, lantern guard catalogs and letters. I tighten braces, file puzzle blocks, and use shards as tiny wedges. The fire’s heat eases my lingering bruise, and I plan to mark the roof crack for later repair.",
   "interests": {
-    "stone puzzles": 10.059,
-    "repair": 8.511,
-    "craft": 8.511,
-    "glass shards": 4.469,
-    "crows": 3.148,
-    "fire maintenance": 2.514,
-    "stone shapes": 1.882,
-    "animal habits": 1.331,
-    "fog": 1.278,
-    "snow patterns": 1.0,
-    "fire jokes": 1.0,
-    "animal behavior": 0.96,
-    "winter weather": 0.96,
-    "repair techniques": 0.96
+    "stone puzzles": 9.657,
+    "repair": 8.171,
+    "craft": 8.171,
+    "glass shards": 4.29,
+    "crows": 3.022,
+    "stone shapes": 2.807,
+    "fire maintenance": 2.413,
+    "fire jokes": 1.96,
+    "animal habits": 1.278,
+    "fog": 1.227,
+    "crabs": 1.0,
+    "counting stones": 1.0,
+    "puzzle tweaks": 1.0,
+    "snow patterns": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -49,9 +49,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 153,
-      "strength": 7.436,
-      "last": "2026-12-26T21:00:43+00:00"
+      "times": 154,
+      "strength": 8.099,
+      "last": "2026-12-28T17:00:43+00:00"
     },
     {
       "slug": "stone-fit-puzzle",
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 34,
-      "strength": 8.92,
+      "strength": 8.563,
       "last": "2026-12-28T15:00:48+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "It wanted the heat of the stones"
   ],
   "last_glance": "2026-12-28T16:00:48+00:00",
-  "visits_seen_until": "2026-12-28T14:55:45+00:00",
+  "visits_seen_until": "2026-12-28T16:55:40+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -90,13 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261228",
-  "beings_since": [
-    {
-      "time": "2026-12-28T16:30:59+00:00",
-      "kind": "bellcrab",
-      "text": "A bell tolling, very slowly, from the direction of the shore. A heavy scraping across the courtyard. Then you see it: a crab the size of a cart, wearing an old watchtower bell as its shell. This one is young: a small crab in a hand bell, scuttling sideways. You chose to watch: I stay where I am, eyes on the fire and the courtyard. I keep a hand near my sword. What happened: You watch for whatever is coming. Then it is here. You chose to watch: I stay where I am, eyes on the crab, hand near my sword. What happened: You watch. It goes on with whatever it came for. It tucks under the knight's shadow and presses the flat of the hand bell against the terrace slab, holding it there. What it seems to want: the warm stones. You chose to speak: I call out to the crab, asking if it wants warmth. What happened: You speak; if it hears, it gives no sign. The small crab freezes mid-scuttle, its claws gripping the lip of the hand bell as it listens to the distant voice. It then turns and scuttles quickly back into the shadow of the garden wall. In its own time, it goes."
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-28T16:33:39+00:00",
   "games": {
     "tictactoe": {
@@ -119,10 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "crows",
+    "counting stones",
+    "crabs",
     "fire jokes",
-    "glass shards",
-    "snow patterns",
-    "stone puzzles"
+    "puzzle tweaks",
+    "stone shapes"
   ]
 }

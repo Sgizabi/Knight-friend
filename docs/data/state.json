@@ -39,67 +39,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 319,
-    "last_wake": "2026-12-28T15:01:49+00:00",
+    "wakeups": 320,
+    "last_wake": "2026-12-28T17:02:48+00:00",
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-28T15:01:49+00:00",
-    "mood": "content",
+    "start": "2026-12-28T17:01:45+00:00",
+    "mood": "curious",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "heart",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Cold snow makes the fire feel important.",
-          "The crow looks like a judge."
+          "The fire's heat still feels good on my bruise."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Check if the new glass slot still fits.",
-          "Maybe I can add a tiny wedge."
+          "Maybe I can use those odd stones as new puzzle pieces."
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "courtyard",
+        "action": "pace",
         "minutes": 20,
-        "emote": "question",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Twigs are low, need more logs.",
-          "Snow will melt soon, good timing."
+          "Snow keeps falling, makes the stones slippery."
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "cloud",
+        "note": "",
+        "thoughts": [
+          "Wonder if the crab will return with a bigger bell."
         ]
       }
-    ],
-    "applied_until": "2026-12-28T17:00:40+00:00",
-    "live_thought": {
-      "text": "It wanted the heat of the stones",
-      "time": "2026-12-28T16:33:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T17:00:42+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-28T17:02:48+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count the stones in the courtyard walls and note their sizes",
-    "thought": "I've been tweaking the stone puzzle all day. Time to step back and do something different."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 90.9,
+    "rest": 87.9,
     "warmth": 64.4,
-    "inspiration": 58.9,
+    "inspiration": 70.9,
     "spirit": 73.3
   },
   "needs_prev": {
@@ -108,7 +110,7 @@
     "inspiration": 58.9,
     "spirit": 73.8
   },
-  "needs_at": "2026-12-28T17:00:42+00:00",
+  "needs_at": "2026-12-28T17:02:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3010,8 +3012,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T16:33:39+00:00",
-    "seen_until": "2026-12-28T14:55:45+00:00"
+    "updated": "2026-12-28T17:02:48+00:00",
+    "seen_until": "2026-12-28T16:55:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3305,5 +3307,5 @@
       }
     }
   },
-  "exported": "2026-12-28T17:00:42+00:00"
+  "exported": "2026-12-28T17:02:48+00:00"
 }
