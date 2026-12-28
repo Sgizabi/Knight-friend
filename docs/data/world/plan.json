@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-28T17:01:45+00:00",
+  "start": "2026-12-28T18:55:20+00:00",
   "mood": "curious",
   "steps": [
     {
@@ -9,43 +9,38 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire's heat still feels good on my bruise."
+        "Does the fox come back for leftovers?"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Maybe I can use those odd stones as new puzzle pieces."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Snow keeps falling, makes the stones slippery."
+        "Try a second shard groove on the next piece."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "More twigs would make a steadier fire."
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
-      "minutes": 20,
+      "minutes": 15,
       "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Wonder if the crab will return with a bigger bell."
+        "Snow falling looks like tiny stones falling from the sky."
       ]
     }
-  ],
-  "applied_until": "2026-12-28T18:30:37+00:00",
-  "live_thought": {
-    "text": "The fire crackles, crows keep watch.",
-    "time": "2026-12-28T18:30:37+00:00"
-  }
+  ]
 }

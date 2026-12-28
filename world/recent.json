@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-20T19:01:44+00:00",
-    "activity": "craft",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I added the new stone twist puzzle to the table. The cylinders turn with a quiet click. A crow perched on the forge roof and watched me for a moment. I wondered if the pieces will hold up when I tinker with them later. The sky is clear, so the stone looks brighter than usual.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T21:01:39+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -528,6 +520,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I watched the giant crab with the bell shell settle on the terrace slab. It seemed to be looking for heat. I called out, but it just froze and then scuttled away. The small bell‑crab did the same, then vanished into the garden wall. I counted a few more stones in the wall while the fire crackled, noting a few that are oddly shaped.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-28T18:55:20+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I filed a tiny groove for a glass shard on the puzzle block. The edge slipped cleanly. A fox trotted past the woodshed, nose twitching at the twigs. I wondered if it likes the smoke more than the fire.",
     "creations": []
   }
 ]

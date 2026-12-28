@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised the forge, woodshed, glasshouse, bathhouse, Stone Nook and its shed, and I’m still working on the Stone Nook Cabin. I built the Stone‑Fit Puzzle and keep tweaking it; it now slides like ice. I count stones for fun and have done it over a hundred times. I talk to the fire like a coworker, count steps on the broken stair before climbing, and collect glass shards to wedge cracks. I watch sparrows, robins, foxes and crows around the keep, noting their habits. I fear the roof collapsing and being forgotten. I keep a dry joke about the stone’s stubbornness. My notebook holds inventories, lantern guard catalogs and letters. I tighten braces, file puzzle blocks, and use shards as tiny wedges. The fire’s heat eases my lingering bruise, and I plan to mark the roof crack for later repair.",
   "interests": {
-    "stone puzzles": 9.657,
-    "repair": 8.171,
-    "craft": 8.171,
-    "glass shards": 4.29,
-    "crows": 3.022,
-    "stone shapes": 2.807,
-    "fire maintenance": 2.413,
-    "fire jokes": 1.96,
-    "animal habits": 1.278,
-    "fog": 1.227,
-    "crabs": 1.0,
-    "counting stones": 1.0,
-    "puzzle tweaks": 1.0,
-    "snow patterns": 0.96
+    "stone puzzles": 9.271,
+    "repair": 7.844,
+    "craft": 7.844,
+    "glass shards": 4.118,
+    "crows": 2.901,
+    "stone shapes": 2.695,
+    "fire maintenance": 2.316,
+    "animal habits": 2.227,
+    "fire jokes": 1.882,
+    "fog": 1.178,
+    "puzzle mechanics": 1.0,
+    "fire efficiency": 1.0,
+    "crabs": 0.96,
+    "counting stones": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 154,
-      "strength": 8.099,
+      "strength": 7.775,
       "last": "2026-12-28T17:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 34,
-      "strength": 8.563,
-      "last": "2026-12-28T15:00:48+00:00"
+      "times": 35,
+      "strength": 9.18,
+      "last": "2026-12-28T18:54:18+00:00"
     }
   ],
   "last_long": "2026-12-28T02:30:31+00:00",
@@ -82,7 +82,7 @@
     "The fire crackles, crows keep watch."
   ],
   "last_glance": "2026-12-28T18:30:37+00:00",
-  "visits_seen_until": "2026-12-28T16:55:40+00:00",
+  "visits_seen_until": "2026-12-28T18:49:15+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "counting stones",
-    "crabs",
-    "fire jokes",
-    "puzzle tweaks",
-    "stone shapes"
+    "animal habits",
+    "fire efficiency",
+    "puzzle mechanics"
   ]
 }

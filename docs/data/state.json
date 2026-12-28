@@ -39,12 +39,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 320,
-    "last_wake": "2026-12-28T17:02:48+00:00",
+    "wakeups": 321,
+    "last_wake": "2026-12-28T18:55:20+00:00",
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-28T17:01:45+00:00",
+    "start": "2026-12-28T18:55:20+00:00",
     "mood": "curious",
     "steps": [
       {
@@ -54,60 +54,55 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The fire's heat still feels good on my bruise."
+          "Does the fox come back for leftovers?"
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Maybe I can use those odd stones as new puzzle pieces."
-        ]
-      },
-      {
-        "place": "courtyard",
-        "action": "pace",
-        "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Snow keeps falling, makes the stones slippery."
+          "Try a second shard groove on the next piece."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 15,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "More twigs would make a steadier fire."
         ]
       },
       {
         "place": "stone-nook",
         "action": "gaze",
-        "minutes": 20,
+        "minutes": 15,
         "emote": "cloud",
         "note": "",
         "thoughts": [
-          "Wonder if the crab will return with a bigger bell."
+          "Snow falling looks like tiny stones falling from the sky."
         ]
       }
-    ],
-    "applied_until": "2026-12-28T18:54:15+00:00",
-    "live_thought": {
-      "text": "The fire crackles, crows keep watch.",
-      "time": "2026-12-28T18:30:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T18:54:16+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-28T18:55:20+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "smooth edges and improve functionality",
-    "thought": "I’ve been at the Stone‑Fit Puzzle almost all day. The pieces glide, but I still sense a tiny snag in one corner. I want to smooth it out and maybe add a new slo"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 86.0,
+    "rest": 82.0,
     "warmth": 65.6,
-    "inspiration": 72.8,
-    "spirit": 71.4
+    "inspiration": 62.8,
+    "spirit": 74.3
   },
   "needs_prev": {
     "rest": 85.7,
@@ -115,7 +110,7 @@
     "inspiration": 72.8,
     "spirit": 71.8
   },
-  "needs_at": "2026-12-28T18:54:16+00:00",
+  "needs_at": "2026-12-28T18:55:20+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3017,8 +3012,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T18:30:37+00:00",
-    "seen_until": "2026-12-28T16:55:40+00:00"
+    "updated": "2026-12-28T18:55:20+00:00",
+    "seen_until": "2026-12-28T18:49:15+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3297,5 +3292,5 @@
       }
     }
   },
-  "exported": "2026-12-28T18:54:16+00:00"
+  "exported": "2026-12-28T18:55:20+00:00"
 }
