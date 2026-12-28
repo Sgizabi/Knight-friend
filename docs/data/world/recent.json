@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-20T15:01:45+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I finished the handheld stone puzzle and set it on the workbench. It feels bulkier than the table version, but the pieces lock tighter. A crow landed on the forge roof and gave me a stare. I noted the extra weight might make it good for steady hands later. The fire was a bit lower, so I added a log.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T17:01:45+00:00",
     "activity": "craft",
     "mood": "content",
@@ -526,6 +518,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I spent the morning tweaking the Stone‑Fit Puzzle again. I sanded a tiny edge so the new glass‑shard slot fits without binding. The pieces now glide like ice on stone. A sparrow landed on the workbench and stared at me, then hopped away when I nudged the puzzle.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-28T15:01:49+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I gave the Stone‑Fit Puzzle another quick test. The pieces still slide cleanly, no new friction. The snow is dusting the courtyard; it makes the fire's glow look a bit dull. A crow landed on the forge roof and stared at me like it was waiting for a show. I laughed and nudged the puzzle a bit more, just to be sure.",
     "creations": []
   }
 ]

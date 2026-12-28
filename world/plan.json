@@ -1,5 +1,5 @@
 {
-  "start": "2026-12-28T13:01:44+00:00",
+  "start": "2026-12-28T15:01:49+00:00",
   "mood": "content",
   "steps": [
     {
@@ -9,43 +9,31 @@
       "emote": "heart",
       "note": "",
       "thoughts": [
-        "The heat feels decent on my bruised side."
+        "Cold snow makes the fire feel important.",
+        "The crow looks like a judge."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 30,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Can I make the slot a bit deeper without breaking the stone?"
-      ]
-    },
-    {
-      "place": "bookshelf",
-      "action": "read",
-      "minutes": 15,
+      "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need to note the new puzzle dimensions in the catalog."
+        "Check if the new glass slot still fits.",
+        "Maybe I can add a tiny wedge."
       ]
     },
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 30,
-      "emote": "zzz",
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Hope the snow doesn’t pile up on the roof tonight."
+        "Twigs are low, need more logs.",
+        "Snow will melt soon, good timing."
       ]
     }
-  ],
-  "applied_until": "2026-12-28T14:30:40+00:00",
-  "live_thought": {
-    "text": "The puzzle pieces whisper, stone cool under my fingers.",
-    "time": "2026-12-28T14:30:40+00:00"
-  }
+  ]
 }

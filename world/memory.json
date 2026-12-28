@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "stone puzzles": 9.436,
-    "repair": 8.866,
-    "craft": 8.866,
-    "glass shards": 3.614,
-    "fire maintenance": 2.619,
-    "crows": 2.238,
-    "stone shapes": 1.96,
-    "animal habits": 1.386,
-    "fog": 1.331,
-    "animal behavior": 1.0,
-    "winter weather": 1.0,
-    "repair techniques": 1.0,
-    "building cabins": 0.96,
-    "observing owls": 0.96
+    "stone puzzles": 10.059,
+    "repair": 8.511,
+    "craft": 8.511,
+    "glass shards": 4.469,
+    "crows": 3.148,
+    "fire maintenance": 2.514,
+    "stone shapes": 1.882,
+    "animal habits": 1.331,
+    "fog": 1.278,
+    "snow patterns": 1.0,
+    "fire jokes": 1.0,
+    "animal behavior": 0.96,
+    "winter weather": 0.96,
+    "repair techniques": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 6,
+  "entries_since_condense": 7,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 7.746,
+      "strength": 7.436,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 33,
-      "strength": 8.292,
-      "last": "2026-12-28T13:00:42+00:00"
+      "times": 34,
+      "strength": 8.92,
+      "last": "2026-12-28T15:00:48+00:00"
     }
   ],
   "last_long": "2026-12-28T02:30:31+00:00",
@@ -82,7 +82,7 @@
     "The puzzle pieces whisper, stone cool under my fingers."
   ],
   "last_glance": "2026-12-28T14:30:40+00:00",
-  "visits_seen_until": "2026-12-28T12:55:40+00:00",
+  "visits_seen_until": "2026-12-28T14:55:45+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "animal behavior",
-    "repair techniques",
-    "stone puzzles",
-    "winter weather"
+    "crows",
+    "fire jokes",
+    "glass shards",
+    "snow patterns",
+    "stone puzzles"
   ]
 }
