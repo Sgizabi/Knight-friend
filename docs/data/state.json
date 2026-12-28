@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-28T00:00:37+00:00",
+    "applied_until": "2026-12-28T00:30:37+00:00",
     "live_thought": {
-      "text": "The fire's glow steadies my bruise, stone warm beneath me.",
-      "time": "2026-12-28T00:00:37+00:00"
+      "text": "Fire's warmth keeps the bruise from nagging.",
+      "time": "2026-12-28T00:30:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T00:00:37+00:00",
+    "since": "2026-12-28T00:30:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 42.7,
+    "warmth": 79.9,
+    "inspiration": 72.6,
+    "spirit": 84.5
+  },
+  "needs_prev": {
     "rest": 33.4,
     "warmth": 81.1,
     "inspiration": 71.2,
     "spirit": 85.4
   },
-  "needs_prev": {
-    "rest": 33.0,
-    "warmth": 81.9,
-    "inspiration": 68.9,
-    "spirit": 87.3
-  },
-  "needs_at": "2026-12-28T00:00:37+00:00",
+  "needs_at": "2026-12-28T00:30:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -183,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2999,7 +2999,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T00:00:37+00:00",
+    "updated": "2026-12-28T00:30:37+00:00",
     "seen_until": "2026-12-27T22:55:39+00:00"
   },
   "gift_count": 1,
@@ -3284,5 +3284,5 @@
       }
     }
   },
-  "exported": "2026-12-28T00:00:37+00:00"
+  "exported": "2026-12-28T00:30:37+00:00"
 }
