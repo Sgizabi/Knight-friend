@@ -89,12 +89,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-28T16:31:00+00:00",
+    "since": "2026-12-28T16:32:17+00:00",
     "place": "window",
     "action": "gaze",
     "emote": "exclaim",
-    "note": "I stay where I am, eyes on the fire and the courtyard. I keep a hand near my sword.",
-    "thought": "That thing’s big. Better see it before it smashes something."
+    "note": "I stay where I am, eyes on the crab, hand near my sword.",
+    "thought": "A tiny bell‑crab, still noisy enough to be interesting"
   },
   "needs": {
     "rest": 90.6,
@@ -108,7 +108,7 @@
     "inspiration": 55.3,
     "spirit": 74.4
   },
-  "needs_at": "2026-12-28T16:31:00+00:00",
+  "needs_at": "2026-12-28T16:32:17+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3244,7 +3244,7 @@
         },
         "chose": {
           "choice": "watch",
-          "at": "2026-12-28T16:31:00+00:00"
+          "at": "2026-12-28T16:32:17+00:00"
         },
         "where": "keep",
         "render": "bellcrab",
@@ -3306,5 +3306,5 @@
       }
     }
   },
-  "exported": "2026-12-28T16:31:00+00:00"
+  "exported": "2026-12-28T16:32:17+00:00"
 }
