@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-20T21:01:39+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I paced the courtyard again, thumb sliding over each stone. A magpie perched on the forge roof and stared. I nudged a cold slab that had shifted overnight back into place. The sun made the stones almost glare, so I squinted. Nothing else shifted.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T23:01:48+00:00",
     "activity": "craft",
     "mood": "content",
@@ -529,6 +520,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I filed a tiny groove for a glass shard on the puzzle block. The edge slipped cleanly. A fox trotted past the woodshed, nose twitching at the twigs. I wondered if it likes the smoke more than the fire.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-28T21:01:48+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I gave the last edge a final polish and ran a glass shard through it. It slipped without a hitch. A hare hopped past the glasshouse, ears twitching at the falling snow. I noted the roof crack again and marked it in the notebook for later. The fire stayed steady, no complaints from it this time.",
     "creations": []
   }
 ]
