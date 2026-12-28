@@ -95,12 +95,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-28T14:30:40+00:00",
+    "awake": true,
+    "since": "2026-12-28T15:00:44+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -110,12 +110,12 @@
     "spirit": 73.5
   },
   "needs_prev": {
-    "rest": 93.7,
-    "warmth": 61.2,
-    "inspiration": 62.9,
-    "spirit": 74.1
+    "rest": 95.6,
+    "warmth": 59.5,
+    "inspiration": 64.9,
+    "spirit": 73.5
   },
-  "needs_at": "2026-12-28T14:30:40+00:00",
+  "needs_at": "2026-12-28T15:00:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -183,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3171,15 +3171,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T14:00:00+00:00",
-      "end": "2026-12-28T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "deer",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-28T15:00:00+00:00",
       "end": "2026-12-28T16:00:00+00:00",
       "kinds": [
@@ -3234,10 +3225,35 @@
         "deer",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-28T22:00:00+00:00",
+      "end": "2026-12-28T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer"
+      ]
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "bellcrab-202612281632",
+        "kind": "bellcrab",
+        "start": "2026-12-28T16:32:00+00:00",
+        "end": "2026-12-28T17:22:00+00:00",
+        "variant": {
+          "size": 1.02,
+          "hue": -0.002,
+          "mark": "",
+          "age": "young"
+        },
+        "render": "bellcrab",
+        "nature": "neutral",
+        "times": 1
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -3292,5 +3308,5 @@
       }
     }
   },
-  "exported": "2026-12-28T14:30:40+00:00"
+  "exported": "2026-12-28T15:00:44+00:00"
 }
