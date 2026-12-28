@@ -87,11 +87,16 @@
           "Wonder if the crab will return with a bigger bell."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-28T17:30:34+00:00",
+    "live_thought": {
+      "text": "Stone feels cold under my hands.",
+      "time": "2026-12-28T17:30:34+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T17:02:48+00:00",
+    "since": "2026-12-28T17:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 87.6,
+    "warmth": 69.0,
+    "inspiration": 70.9,
+    "spirit": 72.8
+  },
+  "needs_prev": {
     "rest": 87.9,
     "warmth": 64.4,
     "inspiration": 70.9,
     "spirit": 73.3
   },
-  "needs_prev": {
-    "rest": 90.6,
-    "warmth": 63.3,
-    "inspiration": 58.9,
-    "spirit": 73.8
-  },
-  "needs_at": "2026-12-28T17:02:48+00:00",
+  "needs_at": "2026-12-28T17:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -178,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3012,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T17:02:48+00:00",
+    "updated": "2026-12-28T17:30:34+00:00",
     "seen_until": "2026-12-28T16:55:40+00:00"
   },
   "gift_count": 1,
@@ -3090,6 +3095,12 @@
         "end": "2026-12-29T23:11:36+00:00",
         "kind": "cloudy",
         "intensity": 0.43
+      },
+      {
+        "start": "2026-12-29T23:11:36+00:00",
+        "end": "2026-12-30T03:17:33+00:00",
+        "kind": "cloudy",
+        "intensity": 0.79
       }
     ],
     "effects": {
@@ -3228,31 +3239,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "bellcrab-202612281632",
-        "kind": "bellcrab",
-        "start": "2026-12-28T16:32:00+00:00",
-        "end": "2026-12-28T17:22:00+00:00",
-        "variant": {
-          "size": 1.02,
-          "hue": -0.002,
-          "mark": "",
-          "age": "young"
-        },
-        "caption": "You speak; if it hears, it gives no sign. The small crab freezes mid-scuttle, its claws gripping the lip of the hand bell as it listens to the distant voice. It then turns and scuttles quickly back into the shadow of the garden wall. In its",
-        "caption_at": "2026-12-28T16:33:37+00:00",
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-28T16:33:35+00:00"
-        },
-        "where": "keep",
-        "render": "bellcrab",
-        "nature": "neutral",
-        "met": true,
-        "times": 1
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3307,5 +3294,5 @@
       }
     }
   },
-  "exported": "2026-12-28T17:02:48+00:00"
+  "exported": "2026-12-28T17:30:35+00:00"
 }
