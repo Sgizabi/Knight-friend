@@ -87,11 +87,16 @@
           "Warmth keeps the bruise at bay"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-28T21:30:35+00:00",
+    "live_thought": {
+      "text": "Snow settles on glass, cold stone watches silently.",
+      "time": "2026-12-28T21:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T21:01:48+00:00",
+    "since": "2026-12-28T21:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 75.7,
+    "warmth": 66.4,
+    "inspiration": 56.1,
+    "spirit": 74.1
+  },
+  "needs_prev": {
     "rest": 77.3,
     "warmth": 68.3,
     "inspiration": 54.7,
     "spirit": 74.7
   },
-  "needs_prev": {
-    "rest": 80.7,
-    "warmth": 67.3,
-    "inspiration": 64.7,
-    "spirit": 72.4
-  },
-  "needs_at": "2026-12-28T21:01:48+00:00",
+  "needs_at": "2026-12-28T21:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3012,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T21:01:48+00:00",
+    "updated": "2026-12-28T21:30:35+00:00",
     "seen_until": "2026-12-28T20:55:43+00:00"
   },
   "gift_count": 1,
@@ -3096,6 +3101,12 @@
         "end": "2026-12-30T03:17:33+00:00",
         "kind": "cloudy",
         "intensity": 0.79
+      },
+      {
+        "start": "2026-12-30T03:17:33+00:00",
+        "end": "2026-12-30T10:00:13+00:00",
+        "kind": "cloudy",
+        "intensity": 0.81
       }
     ],
     "effects": {
@@ -3294,5 +3305,5 @@
       }
     }
   },
-  "exported": "2026-12-28T21:01:48+00:00"
+  "exported": "2026-12-28T21:30:35+00:00"
 }
