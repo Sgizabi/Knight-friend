@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-20T23:01:48+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I set the new small stone puzzle on the table. The pieces snap together tighter than the larger version. I gave it a few twists; they hold. The fire popped a bit louder, as if it approved. A robin hopped onto the windowsill and inspected the wood.",
-    "creations": []
-  },
-  {
     "time": "2026-12-21T01:01:59+00:00",
     "activity": "stone-fit-puzzle",
     "label": "Stone‑Fit Puzzle",
@@ -530,5 +522,16 @@
     "emote": "spark",
     "text": "I gave the last edge a final polish and ran a glass shard through it. It slipped without a hitch. A hare hopped past the glasshouse, ears twitching at the falling snow. I noted the roof crack again and marked it in the notebook for later. The fire stayed steady, no complaints from it this time.",
     "creations": []
+  },
+  {
+    "time": "2026-12-28T23:01:48+00:00",
+    "activity": "raise",
+    "mood": "content",
+    "emote": "music",
+    "text": "I bolted the last shelf in the Cabin and tightened the hinges. The wood creaked a bit, so I added a brace. A squirrel darted across the path, chased a pine cone, then vanished into the trees. The snow is light enough not to slick the steps. I noted the roof crack again, still waiting.",
+    "creations": [],
+    "construction": [
+      "worked on Stone Nook Cabin on the north path, just outside the walls (A quiet spot to sort and store broken glass shards; 2/4 of the work done)"
+    ]
   }
 ]

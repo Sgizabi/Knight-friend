@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-28T23:00:44+00:00",
-  "place": "raise:6",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-28T23:01:48+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue building the cabin on the north path",
-  "thought": "I’ve been at the puzzle all day. The cabin is half‑done and the snow’s falling. I’ll spend the evening getting more of the Stone Nook Cabin up."
+  "note": "",
+  "thought": ""
 }

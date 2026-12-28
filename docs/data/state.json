@@ -39,75 +39,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 322,
-    "last_wake": "2026-12-28T21:01:48+00:00",
+    "wakeups": 323,
+    "last_wake": "2026-12-28T23:01:48+00:00",
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-28T21:01:48+00:00",
+    "start": "2026-12-28T23:01:48+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "workbench",
+        "place": "stone-nook",
         "action": "work",
         "minutes": 20,
         "emote": "question",
         "note": "",
         "thoughts": [
-          "Is this the last tweak needed?"
+          "Need a better wedge for that crack"
         ]
       },
       {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 15,
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Those seedlings look hungry"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "",
-        "thoughts": [
-          "Mark that crack before it widens"
+          "Forge heat could melt a tiny shard"
         ]
       },
       {
         "place": "fire",
         "action": "sit",
-        "minutes": 25,
-        "emote": "heart",
+        "minutes": 20,
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Warmth keeps the bruise at bay"
+          "Snow makes the fire look lazy"
         ]
       }
-    ],
-    "applied_until": "2026-12-28T23:00:43+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stones warm my bones.",
-      "time": "2026-12-28T22:30:33+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T23:00:44+00:00",
-    "place": "raise:6",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-28T23:01:48+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue building the cabin on the north path",
-    "thought": "I’ve been at the puzzle all day. The cabin is half‑done and the snow’s falling. I’ll spend the evening getting more of the Stone Nook Cabin up."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.8,
-    "warmth": 77.3,
+    "rest": 68.8,
+    "warmth": 81.3,
     "inspiration": 57.1,
-    "spirit": 72.4
+    "spirit": 75.2
   },
   "needs_prev": {
     "rest": 77.1,
@@ -115,7 +100,7 @@
     "inspiration": 57.1,
     "spirit": 72.9
   },
-  "needs_at": "2026-12-28T23:00:44+00:00",
+  "needs_at": "2026-12-28T23:01:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2948,7 +2933,7 @@
         "about": "A quiet spot to sort and store broken glass shards",
         "place": "stone-nook-cabin",
         "plot": 6,
-        "done": 1,
+        "done": 2,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -3017,8 +3002,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T22:30:33+00:00",
-    "seen_until": "2026-12-28T20:55:43+00:00"
+    "updated": "2026-12-28T23:01:48+00:00",
+    "seen_until": "2026-12-28T22:55:43+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3297,5 +3282,5 @@
       }
     }
   },
-  "exported": "2026-12-28T23:00:44+00:00"
+  "exported": "2026-12-28T23:01:48+00:00"
 }

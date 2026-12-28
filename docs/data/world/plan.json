@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-28T21:01:48+00:00",
+  "start": "2026-12-28T23:01:48+00:00",
   "mood": "content",
   "steps": [
     {
-      "place": "workbench",
+      "place": "stone-nook",
       "action": "work",
       "minutes": 20,
       "emote": "question",
       "note": "",
       "thoughts": [
-        "Is this the last tweak needed?"
+        "Need a better wedge for that crack"
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 15,
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Those seedlings look hungry"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "exclaim",
-      "note": "",
-      "thoughts": [
-        "Mark that crack before it widens"
+        "Forge heat could melt a tiny shard"
       ]
     },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 25,
-      "emote": "heart",
+      "minutes": 20,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Warmth keeps the bruise at bay"
+        "Snow makes the fire look lazy"
       ]
     }
-  ],
-  "applied_until": "2026-12-28T22:30:33+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stones warm my bones.",
-    "time": "2026-12-28T22:30:33+00:00"
-  }
+  ]
 }
