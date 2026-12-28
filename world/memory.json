@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen tools. I measure stones with my thumb, count steps on the broken stair, and talk to the flames like a coworker. I mend the doorway, hearth, window, tower stair, east wall and roof, then raise the forge, woodshed, glasshouse, bathhouse and Stone Nook. I built a Stone‑Fit Puzzle and keep testing it on the workbench and shelf. I catalog everything: inventories, lantern guards, letters. I trade jokes with the fire about stubborn stone and count the stones I move. I collect broken glass and reuse shards as tiny wedges. I watch animals—rabbits, cats, foxes, owls—while I work. I fear the roof giving way and the keep being forgotten. I still have the Stone Nook Shed unfinished. My side still throbs, so I pause and let the fire warm the bruise. I keep a dry humor about stone breathing and keep the keep humming.",
   "interests": {
-    "repair": 9.62,
-    "craft": 9.62,
-    "stone puzzles": 8.111,
-    "glass shards": 3.922,
-    "fire maintenance": 2.842,
-    "crows": 2.428,
-    "stone shapes": 2.127,
-    "animal habits": 1.504,
-    "fog": 1.444,
-    "animal watches": 1.0,
-    "roof upkeep": 1.0,
-    "fire banter": 1.0,
-    "puzzle tweaks": 0.96,
-    "roof crack monitoring": 0.96
+    "repair": 9.235,
+    "craft": 9.235,
+    "stone puzzles": 8.787,
+    "glass shards": 3.765,
+    "fire maintenance": 2.728,
+    "crows": 2.331,
+    "stone shapes": 2.042,
+    "animal habits": 1.444,
+    "fog": 1.386,
+    "building cabins": 1.0,
+    "observing owls": 1.0,
+    "managing bruise": 1.0,
+    "animal watches": 0.96,
+    "roof upkeep": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 4,
+  "entries_since_condense": 5,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 153,
-      "strength": 8.405,
+      "strength": 8.069,
       "last": "2026-12-26T21:00:43+00:00"
     },
     {
@@ -61,12 +61,12 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 29,
-      "strength": 4.956,
-      "last": "2026-12-28T00:56:37+00:00"
+      "times": 32,
+      "strength": 7.638,
+      "last": "2026-12-28T02:39:42+00:00"
     }
   ],
-  "last_long": "2026-12-27T02:30:35+00:00",
+  "last_long": "2026-12-28T02:30:31+00:00",
   "recent_thoughts": [
     "Stone's warm, bruise thumps, fire crackles steady.",
     "Stone still warm, bruise thumps, fire steadies me.",
@@ -82,7 +82,7 @@
     "Fog thickens, but the fire still hums."
   ],
   "last_glance": "2026-12-28T02:00:34+00:00",
-  "visits_seen_until": "2026-12-28T00:51:34+00:00",
+  "visits_seen_until": "2026-12-28T02:25:32+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "animal watches",
-    "fire banter",
-    "roof upkeep",
+    "building cabins",
+    "managing bruise",
+    "observing owls",
     "stone puzzles"
   ]
 }

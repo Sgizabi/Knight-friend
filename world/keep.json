@@ -22030,6 +22030,25 @@
       "done": 4,
       "started": "2026-12-27T15:00:45+00:00",
       "finished": "2026-12-27T21:00:41+00:00"
+    },
+    {
+      "key": "own",
+      "name": "Stone Nook Cabin",
+      "about": "A quiet spot to sort and store broken glass shards",
+      "place": "stone-nook-cabin",
+      "needed": 4,
+      "kind": "thoughtful",
+      "look": {
+        "walls": "timber",
+        "roof": "lean-to",
+        "size": "small",
+        "accent": "moss green",
+        "feature": "shelves"
+      },
+      "plot": 6,
+      "done": 1,
+      "started": "2026-12-28T02:36:40+00:00",
+      "finished": null
     }
   ],
   "damage": {},
