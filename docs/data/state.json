@@ -40,13 +40,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 317,
-    "last_wake": "2026-12-28T09:00:37+00:00",
-    "nights_slept_through": 154
+    "last_wake": "2026-12-28T11:00:43+00:00",
+    "nights_slept_through": 155
   },
   "plan": {
     "start": "2026-12-28T11:00:43+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-28T11:00:43+00:00",
+    "applied_until": "2026-12-28T12:00:43+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -55,30 +55,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "Cold stone against my back, fire flickers, bruise thumps low.",
+      "time": "2026-12-28T12:00:43+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-28T11:00:43+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-28T12:00:43+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 61.4,
+    "inspiration": 69.0,
+    "spirit": 73.8
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 64.4,
     "inspiration": 65.2,
     "spirit": 75.0
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 70.4,
-    "inspiration": 56.6,
-    "spirit": 77.6
-  },
-  "needs_at": "2026-12-28T11:00:43+00:00",
+  "needs_at": "2026-12-28T12:00:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2980,7 +2984,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T11:00:43+00:00",
+    "updated": "2026-12-28T12:00:43+00:00",
     "seen_until": "2026-12-28T02:25:32+00:00"
   },
   "gift_count": 1,
@@ -3064,6 +3068,12 @@
         "end": "2026-12-29T17:19:24+00:00",
         "kind": "cloudy",
         "intensity": 0.53
+      },
+      {
+        "start": "2026-12-29T17:19:24+00:00",
+        "end": "2026-12-29T23:11:36+00:00",
+        "kind": "cloudy",
+        "intensity": 0.43
       }
     ],
     "effects": {
@@ -3134,14 +3144,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-28T11:00:00+00:00",
-      "end": "2026-12-28T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares"
-      ]
-    },
-    {
       "start": "2026-12-28T12:00:00+00:00",
       "end": "2026-12-28T13:00:00+00:00",
       "kinds": [
@@ -3195,6 +3197,14 @@
       "end": "2026-12-28T19:00:00+00:00",
       "kinds": [
         "crows"
+      ]
+    },
+    {
+      "start": "2026-12-28T19:00:00+00:00",
+      "end": "2026-12-28T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "herd"
       ]
     }
   ],
@@ -3254,5 +3264,5 @@
       }
     }
   },
-  "exported": "2026-12-28T11:00:43+00:00"
+  "exported": "2026-12-28T12:00:43+00:00"
 }
