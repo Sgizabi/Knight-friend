@@ -970,6 +970,7 @@ def _ending(a, out, choice, ctx, rng, st):
             if key == "loss":
                 obj = encounters._takeable(ctx["keep"], rng)
                 if obj:
+                    out["taken_object"] = obj
                     out["loss"] = {"name": obj["name"], "by": "neighbours"}
                     what = f"{obj['name']} gone from its place"
             out["text"] = (out["text"] + f" After they've gone you find {what}.").strip()

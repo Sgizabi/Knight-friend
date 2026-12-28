@@ -42,7 +42,7 @@ WIN_BACK_CHANCE = .6
 HEAL_DAYS = {1: (2, 3), 2: (3, 5)}
 # So no answer works forever (beings.MORE_WEAKNESSES, FAILS_IN, LEARNS):
 DEEP_AFTER = 5              # meetings with a kind before its deep weakness can show itself
-HALF_LIFE_DAYS = 90         # a being's wariness of a trick halves each month he leaves it alone
+HALF_LIFE_DAYS = 90         # a grown being's wariness halves every 90 days
 WISE_MOST = .85             # however used to a trick it gets, it never works less than this well... (1 - this)
 MARK_WISDOM = {"young": .3, "old": 1.25, "scarred": 1.25}   # the young don't know his tricks; the old and scarred do
 AGE_MEMORY = {"young": .5, "old": 2.0}     # and the old hold on to what they know twice as long
@@ -406,6 +406,8 @@ def scene(a, entry, seeing, ph, history, best=None):
     if ph == "here":
         lines.append(f"Then you see it: {looks_of(kind, seeing)}.")
         age, mark = age_of(a), (a.get("variant") or {}).get("mark")
+        if a.get("individual") and not age and (size := creatures.adult_size(a.get("variant") or {})):
+            lines.append(f"A {size} adult of its kind.")
         if age:
             own = beings.AGE_LOOKS.get(a["kind"], {}).get(age)
             lines.append(f"This one is {age}: {own}." if own else
@@ -413,7 +415,8 @@ def scene(a, entry, seeing, ph, history, best=None):
         form = beings.FORM_LOOKS.get(a["kind"], {}).get((a.get("variant") or {}).get("kind", ""))
         if form:
             lines.append(form)
-        if mark == "scarred" and entry and entry.get("count"):
+        kin = ((best or {}).get("kinds") or {}).get(kind) if a.get("individual") else None   # (seen others: he can tell)
+        if mark == "scarred" and ((entry and entry.get("count")) or (kin and kin.get("count"))):
             lines.append("This one has an old scar.")
         if a.get("chain"):
             n = a["chain"]
@@ -435,8 +438,95 @@ def scene(a, entry, seeing, ph, history, best=None):
     return " ".join(lines)
 
 
-def knowledge(entry, person=False):
+def meeting_entry(a, group, state):
+    """Only a direct meeting can start a personal record. Old visits have
+    no identity. Passing individuals keep their own state just for this visit."""
+    if not a.get("individual"):
+        return group
+    return state.get("individuals", {}).get(a["individual"], {}) if creatures.resident(a) else {}
+
+
+def remember_meeting(a, state, entry):
+    """Called after at least one face-to-face step. The ordinary count and
+    seeing points still belong to witness(), including ordinary glimpses."""
+    if creatures.resident(a):
+        entry.setdefault("first", a["start"])
+        entry["last"] = a["start"]
+        entry["count"] = entry.get("count", 0) + 1
+        state.setdefault("individuals", {})[a["individual"]] = entry
+
+
+def last_reasons(row, where="keep"):
+    """Every reason to come back that the last meeting itself bears out. Each is read by the being ("you came for: ...")
+    and can be told to Rooken ("what it seems to want: ..."), so each is true for both: 'it' is the being, 'he' is him."""
+    steps = [s for s in row.get("steps", []) if not s.get("signs")]
+    did = {}                                       # what he chose -> how it went, the last time he did it
+    for s in steps:
+        did["watch" if s.get("fallback") else s.get("choice")] = s.get("result")
+    why = [f"more like {s['loss']['name']}, which it took last time" for s in steps if (s.get("loss") or {}).get("name")]
+    why += [f"to see whether he still has {re.sub('^an? ', 'the ', s['gift'].split(',')[0])} it left him last time"
+            for s in steps if s.get("gift")]
+    if "offer" in did:
+        why.append("another gift like the one he gave it last time" if any(
+            s.get("choice") == "offer" and s.get("result") == "good" for s in steps) else "what he offered it last time")
+    if "drive_off" in did:
+        why.append("to try again, more carefully, after he drove it off last time" if did["drive_off"] == "good" else
+                   "to see whether he tries to drive it off again")
+    if "hide" in did and row.get("where", "keep") == "keep":
+        why.append("a look inside, since he shut himself in last time")
+    if "speak" in did:
+        why.append("to hear him speak to it again")
+    if "approach" in did:
+        why.append("to see whether he comes closer to it again")
+    if did and set(did) <= {"watch", "leave"}:
+        why.append("to see whether he does more than watch this time" if "watch" in did else
+                   "to see whether he takes any notice of it this time")
+    if row.get("where") in AWAY and where == "keep":
+        why.append(f"to see where he lives, after meeting him at the {'lake' if row['where'] == 'lake' else 'forest edge'} last time")
+    return why
+
+
+def recall_reason(a, rows):
+    """A returning being that came for "something it saw last time": what that was, from its own last meeting, so
+    neither its mind nor Rooken is left to make it up. One true reason, the same however often this visit is tried."""
+    if a.get("drive") != creatures.LAST_TIME or not a.get("individual"):
+        return
+    last = next((r for r in reversed(rows) if r.get("individual") == a["individual"]
+                 and any(not s.get("signs") for s in r.get("steps", []))), {})
+    why = last_reasons(last, a.get("where") or "keep")
+    a["drive"] = random.Random(f"{a.get('id')}:last").choice(why) if why else "shiny things"
+
+
+def of_its_kind(group, own=None):
+    """What he knows of a kind whose members he tells apart. own: the record of the one in front of him, once he can
+    see it, {} for a stranger: what follows is then only what others taught him. None: only its signs are here, so
+    nothing says which of them is coming."""
+    mine = own or {}
+    others = own is not None
+    def fresh(key):
+        return [str(x).rstrip(" .") for x in group.get(key) or [] if x not in (mine.get(key) or [])]
+    n = group.get("count") or 0      # (glimpses too, and he can't say which of them he glimpsed: so never "others")
+    parts = [f"You have seen {'its' if others else 'this'} kind before ({n} time{'s' if n != 1 else ''})."] if n > (mine.get("count") or 0) else []
+    if group.get("note") and group["note"] != mine.get("note"):
+        parts.append(f"Your latest note on {'another' if others else 'one'} of them: {group['note'].rstrip(' .')}.")
+    for key, few, says in (("tells", slice(3), "You've noticed of the kind"),
+                           ("worked", slice(-3, None), f"What has worked with {'others' if others else 'them'}"),
+                           ("failed", slice(-3, None), f"What hasn't worked with {'others' if others else 'them'}")):
+        if fresh(key):
+            parts.append(f"{says}: {'; '.join(fresh(key)[few])}.")
+    return " ".join(parts)
+
+
+def knowledge(entry, person=False, *, group=None):
     """What he knows about this being (or this person) from before, in his own words where he wrote them."""
+    if group is not None and entry is not group:
+        name = f"You call this kind {group['name']}." if group.get("name") else ""
+        if entry is None:                          # (its signs: the kind, and no word on which one)
+            return " ".join(x for x in (name, of_its_kind(group)) if x) or knowledge({})
+        if not entry.get("count") and not group.get("count") and not name:
+            return knowledge({})
+        known = "You recognise this particular one. " + knowledge(entry) if entry.get("count") else "You don't recognise this particular one."
+        return " ".join(x for x in (name, known, of_its_kind(group, entry)) if x)
     if not entry or not entry.get("count"):
         return "You have never met them before." if person else "You have never seen anything like it."
     n = entry.get("count", 1)
@@ -521,7 +611,7 @@ def weaknesses(kind):
 
 def active(a, entry):
     """Which weaknesses this individual answers to (the same all visit long)."""
-    rng = random.Random(f"{a.get('id', a['kind'])}:weak")
+    rng = random.Random(f"{a.get('individual') or a.get('id', a['kind'])}:weak")
     keys = []
     for key, w in weaknesses(a["kind"]):
         if w.get("deep"):
@@ -595,7 +685,7 @@ def likes_of(a):
     likes = beings.FORM_LIKES.get(a["kind"], {}).get(form_of(a)) or character(a["kind"]).get("likes", [])
     if len(likes) <= 2:
         return likes
-    rng = random.Random(f"{a.get('id', a['kind'])}:likes")
+    rng = random.Random(f"{a.get('individual') or a.get('id', a['kind'])}:likes")
     return rng.sample(likes, max(2, round(len(likes) * LIKES_SHARE)))
 
 
@@ -685,7 +775,11 @@ def resolve(a, choice, how, ctx, rng=None):
     nature = creatures.nature_of(a)
     choice = choice if choice in ODDS[nature] else "watch"
     good, bad = ODDS[nature][choice]
-    used = weakness_used(a, choice, how, ctx.get("entry"), ctx["now"], ctx.get("sky", ""))
+    # Deep clues still unlock by sightings of the kind. Learning belongs to this individual.
+    experience = ctx.get("entry")
+    if a.get("individual") and "group" in ctx:
+        experience = {**experience, "count": ctx["group"].get("count", 0)}
+    used = weakness_used(a, choice, how, experience, ctx["now"], ctx.get("sky", ""))
     strength = used[1] if used else 0.0
     weak = strength >= .5
     liked = choice in ("offer", "speak", "approach") and offers_liked(kind, how, a)
@@ -774,7 +868,10 @@ def resolve(a, choice, how, ctx, rng=None):
                 rng.random() < (GIFT_CHANCE + (.15 if choice == "offer" else 0)):
             out["gift"] = rng.choice(gifts)
             text.append(f"{n or 'It'} leaves you something: {out['gift']}.")
-        lost = [x for x in (ctx["keep"].get("lost") or []) if x.get("by") == kind]
+        # A local Glassbeak can bring back its own haul. Older losses and
+        # those taken by passing birds remain recoverable from any of the kind.
+        lost = [x for x in (ctx["keep"].get("lost") or []) if x.get("by") == kind
+                and (not x.get("taken_by") or x["taken_by"] == a.get("individual"))]
         if lost and choice in ("offer", "drive_off", "speak") and rng.random() < WIN_BACK_CHANCE:
             out["returned"] = lost[0]
             text.append(f"And {lost[0]['name']} is back: it drops it, or leaves it behind.")
@@ -810,6 +907,7 @@ def resolve(a, choice, how, ctx, rng=None):
                     text.append("It does some harm to the keep.")
             elif what == "loss":
                 obj = _takeable(ctx["keep"], rng)
+                out["taken_object"] = obj  # the exact choice, not copied into the encounter log
                 out["loss"] = {"name": obj["name"], "by": kind}
                 text.append(f"It makes off with {obj['name']}.")
         if away and not out["injury"] and danger >= 1 and rng.random() < OUT_DROP:   # getting away, he leaves the day's work
@@ -894,10 +992,14 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
         if not did:
             out["damage"] = None
     if out["loss"]:
-        obj = next((o for o in keep["objects"] if o["name"] == out["loss"]["name"]), None)
-        if obj:
-            keep["objects"].remove(obj)
-            keep.setdefault("lost", []).append({**obj, "by": out["loss"]["by"], "lost": _iso(now)})
+        if "taken_object" in out:
+            i = next((i for i, o in enumerate(keep["objects"]) if o is out["taken_object"]), None)
+        else:  # older outcomes only recorded a name
+            i = next((i for i, o in enumerate(keep["objects"]) if o["name"] == out["loss"]["name"]), None)
+        if i is not None:
+            obj = keep["objects"].pop(i)
+            owner = {"taken_by": a["individual"]} if creatures.resident(a) else {}
+            keep.setdefault("lost", []).append({**obj, "by": out["loss"]["by"], "lost": _iso(now), **owner})
     if out.get("dropped") == "forest":            # the logs from this trip stay at the forest edge (the pile loses them)
         w = keep.get("wood") or {}
         f = next((x for x in reversed(w.get("felled") or []) if x.get("logs")), None)
@@ -908,10 +1010,10 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
         keep["fish"] = []
     if out["returned"]:
         lost = keep.get("lost") or []
-        obj = next((x for x in lost if x.get("name") == out["returned"]["name"]), None)
-        if obj:
+        obj = out["returned"]
+        if obj in lost:
             lost.remove(obj)
-            keep["objects"].append({k: v for k, v in obj.items() if k not in ("by", "lost")})
+            keep["objects"].append({k: v for k, v in obj.items() if k not in ("by", "lost", "taken_by")})
     if out["gift"]:
         does = beings.GIFT_DOES.get(out["gift"])
         kept = out["gift"] not in beings.INTANGIBLE
@@ -952,8 +1054,14 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
     if out.get("used") and out["result"] == "good" and out.get("strength", 0) > 0:   # it gets used to the trick
         key, learns = out["used"], beings.LEARNS.get(a["kind"], .15)
         if learns:
-            level = min(WISE_MOST, wariness(entry, key, now) + learns)
+            memory = AGE_MEMORY.get(age_of(a), 1) if a.get("individual") else 1
+            level = min(WISE_MOST, wariness(entry, key, now, memory) + learns)
             entry.setdefault("wise", {})[key] = {"level": round(level, 3), "at": _iso(now)}
+    observation(entry, how, out)
+
+
+def observation(entry, how, out):
+    """His observations can inform the kind's page without sharing a being's adaptation."""
     if out["tell"] and out["tell"] not in entry.setdefault("tells", []):
         entry["tells"].append(out["tell"])
     how = re.sub(r"\s+", " ", str(how or "")).strip()[:120]

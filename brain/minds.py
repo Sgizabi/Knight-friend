@@ -87,20 +87,33 @@ def _ago(t, now):
 AGE_HISTORY = {"young": 1, "old": 6}   # how much of its kind's past with him a being carries
 
 
-def history(world, kind, now, n=HISTORY, person=None):
-    """This kind's last few meetings with him, from its side (a person's: only their own)."""
+def history(world, kind, now, n=HISTORY, person=None, individual=None):
+    """The last few meetings from its side. An identified being has only its own."""
     def did(s):
         if s.get("fallback"):                      # (no clear choice: what it saw, not an intent)
             return "he stood watching"
         how = str(s.get("how") or "")[:90]
         return f"he chose to {s.get('choice', '').replace('_', ' ')}" + (f" ({how})" if how else "")
 
+    def ended(s):
+        """An identified being's own side of it: what changed hands, and what it did (its own earlier words)."""
+        if not individual:
+            return ""
+        facts = [f"you left him {s['gift'].split(',')[0]}"] if s.get("gift") else []
+        if (s.get("loss") or {}).get("name"):
+            facts.append(f"you made off with {s['loss']['name']}")
+        if s.get("choice") == "offer" and s.get("result") == "good" and not s.get("fallback"):
+            facts.insert(0, "you accepted what he offered")
+        return (" and ".join([""] + facts) if facts else "") + (f" [what you did: {_clean(s['did'], 160)}]" if s.get("did") else "")
+
     out = []
     for e in [e for e in encounters._lines(world / "encounters.jsonl") if e.get("kind") == kind
-              and (person is None or e.get("person") == person)][-n:]:
+              and (person is None or e.get("person") == person)
+              and e.get("individual") == individual
+              and (not individual or any(not s.get("signs") for s in e.get("steps", [])))][-n:]:
         t = encounters._parse(e.get("time"))
         steps = "; then ".join(f"{did(s)}, "
-                              f"and it went {'his way' if s.get('result') == 'good' else 'your way' if s.get('result') == 'bad' else 'nowhere much'}"
+                              f"and it went {'his way' if s.get('result') == 'good' else 'your way' if s.get('result') == 'bad' else 'nowhere much'}{ended(s)}"
                               for s in e.get("steps", []) if not s.get("signs"))   # (before it came, it saw nothing)
         why = f" (you came for: {e['why']})" if e.get("why") else ""
         out.append(f"- {_ago(t, now) if t else 'once'}{why}: {steps or 'you passed by'}")
@@ -230,6 +243,13 @@ def _ask(brain, task, prompt, max_tokens, kind=None):
     return llm.parse_json(reply)
 
 
+# A returning being filled the gaps in its past with things that never happened (real-model test, 2026-12-26), and its
+# reasons come back to it as history.
+ONLY_THIS = ("(That, and what you came for this time, is all you remember of him and his keep: if you say you saw, took or "
+             "were given something before, it must be there. What you came for those other times was a hope, not a thing "
+             "you saw.)\n\n")
+
+
 def arrive(brain, a, world, setting, now=None):
     """Its first thought on arriving. Returns {why, approach, doing, says} or None (the rules carry on)."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -238,11 +258,12 @@ def arrive(brain, a, world, setting, now=None):
         a["road_news"] = road_news(world, now)
         past = history(world, a["kind"], now, HISTORY, person)
     else:
-        past = history(world, a["kind"], now, AGE_HISTORY.get(encounters.age_of(a), HISTORY))
+        past = history(world, a["kind"], now, AGE_HISTORY.get(encounters.age_of(a), HISTORY),
+                       individual=a.get("individual"))
     if a["kind"] == "jester" and neighbours.about(creatures.load(world), now):
         setting = f"{setting}\n{neighbours.QUIET}"   # (the one other thing he won't joke about)
     prompt = (f"{_who(a)}\n\n{setting}\n\n" +
-              (f"Your past meetings with the knight ({'you remember' if person else 'your kind remembers'}):\n" + "\n".join(past) + "\n\n" if past else
+              (f"Your past meetings with the knight ({'you remember' if person or a.get('individual') else 'your kind remembers'}):\n" + "\n".join(past) + "\n" + (ONLY_THIS if a.get("individual") else "\n") if past else
                "You have never met this knight.\n\n") +
               "You are arriving now. Decide, in character:\n"
               "- why: why you have come this time, in a short line (if you have come before, a different reason or "
@@ -266,10 +287,14 @@ def arrive(brain, a, world, setting, now=None):
 
 def settle_in(a, m, entry):
     """What a mind's choice changes, fairly: its mood this visit, and (only for quick learners
-    that came 'cunning') readiness for the answer that last worked on its kind."""
+    that came 'cunning') readiness for an answer it remembers."""
     a["mind"] = m
     a["temper"] = TEMPER.get(m["approach"], a.get("temper", "calm"))
     wise = (entry or {}).get("wise") or {}
+    if wise and creatures.resident(a):
+        # An old log entry alone shouldn't confer a permanent advantage.
+        now = encounters._parse(a["start"])
+        wise = {key: w for key, w in wise.items() if encounters.wariness(entry, key, now) >= .05}
     age = encounters.age_of(a)                     # the young aren't ready for him; the old more readily are
     learner = beings.LEARNS.get(a["kind"], 0) >= (CUNNING_LEARNS / 2 if age == "old" else CUNNING_LEARNS)
     if m["approach"] == "cunning" and learner and age != "young" and wise:

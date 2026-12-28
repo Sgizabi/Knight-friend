@@ -55,10 +55,12 @@ def fit(text, limit):
     return (cut[:space] if space >= limit // 2 else cut[:limit - 1]).rstrip(" ,;:") + "…"
 
 
-def prompt(latest, guess):
+def prompt(latest, guess, *, individual=False):
+    recall = ("If you meet this one again, it comes back as their word." if individual else
+              "It comes back to you as their word next time.")
     lines = ["Your field journal. The note is what you saw and did yourself (up to 300 characters). "
              "Optional extra JSON key report: what they or anyone told you, in brief, that you didn't see "
-             "for yourself (up to 160 characters). It comes back to you as their word next time."]
+             f"for yourself (up to 160 characters). {recall}"]
     if THEORIES:
         lines.append("Optional extra JSON key theory (a tentative explanation, up to 160 characters).")
     if latest:

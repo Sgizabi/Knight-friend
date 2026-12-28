@@ -2033,8 +2033,9 @@ class Knight:
         kind, start = a["kind"], now()
         state, best = creatures.load(WORLD), creatures.load_bestiary(WORLD)
         person = (a.get("person") or {}).get("id")           # someone on the road: what he knows is of them, not their kind
-        entry = best.setdefault("people", {}).setdefault(person, {}) if person else best["kinds"].setdefault(kind, {})
-        known = encounters.knowledge(entry, bool(person))
+        group = best.setdefault("people", {}).setdefault(person, {}) if person else best["kinds"].setdefault(kind, {})
+        entry = encounters.meeting_entry(a, group, state)
+        known = encounters.knowledge(entry, bool(person), group=group)
         nb = encounters.is_neighbour(a)
         if nb and neighbours.known_line(best, kind):
             known += " " + neighbours.known_line(best, kind)   # (who he has seen most, by costume)
@@ -2080,6 +2081,8 @@ class Knight:
             partner = None
         if partner and partner.get("met"):
             a["with_met"] = True                                  # the other one was already met, earlier
+        for x in filter(None, (a, partner)):                      # (before either mind, or he, hears why it came)
+            encounters.recall_reason(x, read_lines("encounters.jsonl"))
         exchange = []
         if partner and not a.get("reacted") and not partner.get("reacted"):
             # the later-arriving of the pair has to have arrived by now, or there is nothing to react to
@@ -2121,14 +2124,23 @@ class Knight:
             prior = ""
             if ph == "here" and field_journal.JOURNAL and not journal_prompt:
                 rows = read_lines("encounters.jsonl")
+                others = []
+                if kind in creatures.LOCAL_SEASON:
+                    others = [r for r in rows if a.get("individual") and r.get("individual") != a["individual"]]
+                    rows = [r for r in rows if r.get("individual") == a.get("individual")]
                 latest, guess = field_journal.previous(rows, kind, person)
                 told = field_journal.last_report(rows, kind, person)
-                journal_prompt = field_journal.prompt(latest, guess)
+                journal_prompt = field_journal.prompt(latest, guess, individual=bool(a.get("individual")))
                 if guess:
                     prior = f"\nYour earlier guess ({guess['time'][:10]} UTC, still uncertain): {guess['theory']}"
                 if told:
                     prior += (f"\nAn earlier report ({told['time'][:10]} UTC; what you were told, not something "
                               f"you saw): {told['report']}")
+                if others and not guess and (g := field_journal.previous(others, kind)[1]):
+                    prior += f"\nYour guess about others of its kind ({g['time'][:10]} UTC, still uncertain): {g['theory']}"
+                if others and not told and (r := field_journal.last_report(others, kind)):
+                    prior += (f"\nA report about others of its kind ({r['time'][:10]} UTC; what you were told, not something "
+                              f"you saw): {r['report']}")
             opts = encounters.options(ph, kind, a, where)
             sc = encounters.scene(a, entry, best["step"], ph, history, best)
             if not history and outdoors.where_words(where, out_place):
@@ -2148,10 +2160,12 @@ class Knight:
                 sc += (f" From outside the walls, visitors are trying to help drive it off: "
                        f"{visits.helpers_line(helped)}.")
             so_far = "\n".join(f"- {recount(h)}" for h in history)
+            # At the signs he can know the kind, but not yet which one is coming.
+            recalled = encounters.knowledge(None, group=group) if ph == "signs" and a.get("individual") else known
             prompt = (
                 f"It is {part_of_day()}. {weather.describe(self.sky)} You were {doing}.\n"
                 f"{life.describe_needs(self.needs)}\n{encounters.describe_body(self.body)}\n\n"
-                f"{sc}\n{known}{prior}\n" + (f"\nSo far:\n{so_far}\n" if so_far else "") +
+                f"{sc}\n{recalled}{prior}\n" + (f"\nSo far:\n{so_far}\n" if so_far else "") +
                 (f"\nThings you have made, if any are of use: {', '.join(o['name'] for o in self.keep['objects'][-8:])}.\n"
                  if self.keep.get("objects") else "") +
                 (f"Things you were given or traded for: {', '.join(f['what'] for f in self.keep['finds'][-6:])}.\n"
@@ -2199,21 +2213,25 @@ class Knight:
                     time.sleep(ENCOUNTER_PAUSE)
                 continue
             out = encounters.resolve(a, choice, how, {
-                "needs": self.needs, "body": self.body, "keep": self.keep, "entry": entry, "prepared": prepared,
+                "needs": self.needs, "body": self.body, "keep": self.keep, "entry": entry, "group": group, "prepared": prepared,
                 "step": step, "week": encounters.recent(WORLD), "now": now(), "said": [h["happened"] for h in history],
                 "sky": (weather.at(self.sky, now()) or {}).get("kind", ""), "help": helped["count"],
                 "bouts": people.bouts(encounters._lines(WORLD / "encounters.jsonl")) if kind == "knight" else 0,
                 "where": where, **({"family": neighbours.family(state)} if nb else {})})
             encounters.apply(out, a, self.needs, self.body, self.keep, entry, how)
+            if entry is not group:
+                encounters.observation(group, how, out)
             if choice in ("offer", "treat") and outdoors.is_open():   # a fish he kept, offered: it leaves his keeping
                 given = outdoors.give_fish(self.keep, how)
                 if given:
                     out["text"] = (out["text"] + f" (You gave {outdoors.fish_name(given)}.)").strip()
+            did = ""
             if a.get("mind") and minds.can_think(self.brain, today_usage(), WORLD):   # its answer, within the outcome
                 t = minds.turn(self.brain, a, choice, how, out,      # (the time, the sky and where, as at its arrival)
                                f"It is {part_of_day()}. {weather.describe(self.sky)}"
                                + (" You meet him out there, away from his keep." if where in outdoors.OUT else ""))
                 if t:
+                    did = t["does"]
                     out["text"] = " ".join([out["said"], minds.told(t["does"], t["says"], people.short(a["person"]) if person else "It")] + out["extra"]).strip()
             if out["turned_back"]:
                 creatures.turn_back(state, kind)
@@ -2222,6 +2240,7 @@ class Knight:
             history.append({"choice": choice, "how": how, "thought": thought, "happened": out["text"],
                             **({"fallback": "invalid"} if fallback else {}),
                             "result": out["result"], **{k: out[k] for k in ("injury", "loss", "gift", "trade") if out.get(k)},
+                            **({"did": did} if did and a.get("individual") else {}),   # (it may come back: minds.history)
                             **({"damage": out.get("damage_text")} if out.get("damage") else {})})
             print(f"  encounter {step}: {choice}: {how[:80]} -> {out['result']}: {out['text'][:100]}")
             self.publish_caption(state, a, out)                    # visitors see it as it happens
@@ -2235,6 +2254,7 @@ class Knight:
         story = observed + "\n" + (
             exchange_text + "\n" if exchange_text else "") + "\n".join(
             f"- {recount(h)}" for h in history)
+        subject = "this kind" if a.get("individual") else "it"
         try:
             after = self.ask("encounter_after", (
                 f"{story}\n\nIt is over, for now.\n{encounters.which_one(a, best['step'])}{journal_prompt}\n"
@@ -2244,7 +2264,7 @@ class Knight:
                  + ('and what you saw of them yourself (what they told you goes in report)' if journal_prompt else
                     'and anything you learned about them') +
                  '. Only what happened above; add nothing that did not."}' if person else
-                 f'"name": "what you call it, a few words{" (you have called it " + entry["name"] + "; keep it unless you have a reason)" if entry.get("name") else ""}", '
+                 f'"name": "what you call {subject}, a few words{" (you have called " + subject + " " + group["name"] + "; keep it unless you have a reason)" if group.get("name") else ""}", '
                  '"note": "one or two plain sentences for your own record of the beings you meet: what it is like, '
                  + ('and what you saw of it yourself' if journal_prompt else 'and anything you learned about it') +
                  '. Only what happened above; add nothing that did not.'
@@ -2261,9 +2281,12 @@ class Knight:
         raw_note = journal.get("observation") if journal_prompt else after.get("note")
         note = re.sub(r"\s+", " ", raw_note).strip()[:300] if ph == "here" and isinstance(raw_note, str) else ""
         if name:
-            entry["name"] = name
+            group["name"] = name
         if note:
             entry["note"] = note
+            group["note"] = note
+        if ph == "here":
+            encounters.remember_meeting(a, state, entry)
         final = history[-1]["result"] if history else "neutral"
         creatures.remember(state, kind, [(h["choice"], h["result"]) for h in history])   # (a people may remember this one)
         for x in state["appearances"]:
@@ -2297,6 +2320,7 @@ class Knight:
         (WORLD / "creatures.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
         (WORLD / "bestiary.json").write_text(json.dumps(best, indent=2, ensure_ascii=False), encoding="utf-8")
         encounters.record(WORLD, {"time": iso(start), "id": a["id"], "kind": kind, "woke": woke, "steps": history,
+                                  **({"individual": a["individual"]} if ph == "here" and a.get("individual") else {}),
                                   **({"journal": journal} if journal else {}),
                                   **({"where": where} if where != "keep" or out_place else {}),
                                   **({"person": person} if person else {}),

@@ -136,9 +136,11 @@ def run(years, policy, seed=1, detail=False):
                         a["slept"], a["seen"] = True, False
                         year["slept"] += 1
                         continue
-                entry = best["kinds"].setdefault(kind, {})
+                group = best["kinds"].setdefault(kind, {})
+                entry = encounters.meeting_entry(a, group, state)
                 encounters.heal(body, start)
-                mem = memory[kind]
+                mem = memory[a["individual"]] if creatures.resident(a) else (
+                    {"worked": [], "failed": []} if a.get("individual") else memory[kind])
                 needs = {"rest": rng.uniform(30, 85), "warmth": rng.uniform(40, 85), "inspiration": 60, "spirit": 55}
                 said, prepared, rec = [], False, {"time": start, "woke": asleep_at(start)}
                 day_key = now.date().isoformat()             # his caps run by the day, as in the real code
@@ -164,7 +166,7 @@ def run(years, policy, seed=1, detail=False):
                                                           + ([f"I put {keep['objects'][-1]['name']} in their sack."] if keep["objects"] else []))
                     known = (choice, how) in mem["worked"]
                     out = encounters.resolve(a, choice, how, {
-                        "needs": needs, "body": body, "keep": keep, "entry": entry, "prepared": prepared, "step": step,
+                        "needs": needs, "body": body, "keep": keep, "entry": entry, "group": group, "prepared": prepared, "step": step,
                         "week": week + [rec], "now": start, "said": said,
                         "sky": (weather.at(sched, start) or {}).get("kind", ""),
                         **({"family": neighbours.family(state)} if nb else {})}, rng)
@@ -174,6 +176,8 @@ def run(years, policy, seed=1, detail=False):
                         year["nb_treats"] += choice == "treat"
                         year["nb_caught"] += bool(out["ends"] and nb.get("caught"))
                     encounters.apply(out, a, needs, body, keep, entry, how, start)
+                    if entry is not group:
+                        encounters.observation(group, how, out)
                     met_steps.append((choice, out["result"]))
                     said.append(out["text"])
                     prepared = prepared or choice == "prepare"
@@ -216,6 +220,10 @@ def run(years, policy, seed=1, detail=False):
                     day_tokens[day_key]["mind"] += 400       # its mind answering his step (up to 400 tokens)
                     if out["ends"]:
                         break
+                if creatures.resident(a):
+                    year["residents"] += 1
+                    year["returns"] += bool(entry.get("count"))
+                encounters.remember_meeting(a, state, entry)
                 creatures.remember(state, kind, met_steps)
                 year["mind_est"] += 600 + 400 * steps_done
                 log.append(rec)
@@ -308,6 +316,8 @@ def report(policy, ys):
           f"companions {tot['companions']}, overlaps met {tot['overlaps']}, arrival exchanges {tot['exchanges']} "
           f"(2 lines each), slept through {tot['slept']}, capped by the encounter budget {tot['capped']}, "
           f"hostile-cap violations {tot['danger_violations']}")
+    print(f"  local adults: {sum(y.get('residents', 0) for y in ys)} meetings, "
+          f"{sum(y.get('returns', 0) for y in ys)} returns")
     nb_tot = {k: sum(y.get(k, 0) for y in ys) for k in ("nb_meetings", "nb_glances", "nb_treats", "nb_tricks", "nb_gifts", "nb_caught")}
     print(f"  the Neighbours over {len(ys)}y: met {nb_tot['nb_meetings']} (~{nb_tot['nb_meetings'] / len(ys):.0f}/y), only seen "
           f"{nb_tot['nb_glances']}, treats given {nb_tot['nb_treats']}, tricks {nb_tot['nb_tricks']}, gifts and things left "

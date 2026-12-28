@@ -319,13 +319,24 @@ def traits(kind):
     return beings.CHARACTERS.get(kind, {}).get("traits", [])
 
 
+# Local populations. Only adjust the relative odds among eligible kinds.
+# Rain pools in spring, warm basking stones in summer, exposed glints after leaf fall.
+LOCAL_SEASON = {"axolotl": "spring", "bellcrab": "summer", "basilisk": "summer", "glassbeak": "autumn"}
+LOCAL_TRAIL = {"bellcrab": "axolotl", "glassbeak": "bellcrab"}  # wet ground, then a bright bell
+
+
 def ecology(kind, state, start, keep=None):
     """How much more (or less) likely a being is, given what has been about lately."""
     def kinds_within(days):
         return [a["kind"] for a in state["appearances"]
-                if _parse(a["start"]) and start - dt.timedelta(days=days) <= _parse(a["start"]) < start]
+                if not a.get("cancelled") and _parse(a["start"]) and start - dt.timedelta(days=days) <= _parse(a["start"]) < start]
     near, lately = kinds_within(2), kinds_within(4)
     t, m = traits(kind), 1.0
+    if kind in LOCAL_SEASON:
+        season = weather.season(start)
+        m *= 1.25 if season == LOCAL_SEASON[kind] else .75 if season == "winter" else 1
+        if LOCAL_TRAIL.get(kind) in lately:
+            m *= 1.25
     if "skittish" in t and any({"territorial", "vast"} & set(traits(k)) for k in near):
         m *= .3                                    # something big has been about: the timid stay away
     if any(k in lately for k in DRAWN_BY.get(kind, [])):
@@ -333,7 +344,7 @@ def ecology(kind, state, start, keep=None):
     if "fire-drawn" in t and keep and any(b.get("key") == "forge" and b.get("finished") for b in keep.get("buildings", [])):
         m *= 1.6                                   # the forge's heat draws fire-lovers
     if {"thieving", "greedy"} & set(t) and any(
-            a.get("arrival") in ("meteor", "ship") and _parse(a["start"]) and
+            not a.get("cancelled") and a.get("arrival") in ("meteor", "ship") and _parse(a["start"]) and
             start - dt.timedelta(days=TRACE_DAYS[a["arrival"]]) <= _parse(a["start"]) < start
             for a in state["appearances"]):
         m *= 2                                     # scavengers, after something fell or landed
@@ -429,6 +440,40 @@ def _hour_time(kind, day, rng, sched):
     return rng.choice(good)
 
 
+def adult_size(variant):
+    """Visible build, never evidence by itself that an old sighting was this one."""
+    size = variant.get("size", 1)
+    return "small" if size < .97 else "large" if size > 1.06 else ""
+
+
+def identify(a):
+    """Keep the original age draw. Two local adults can return, while
+    passing travellers have only this visit's identity. Never infer an identity
+    for a pre-existing appearance. No extra draws from the scheduler's stream."""
+    kind, v = a["kind"], a["variant"]
+    if kind not in LOCAL_SEASON:
+        return
+    # Leave the middle of the size range open to passing adults.
+    build = adult_size(v)
+    if v["age"] or not build:
+        a["individual"] = a["id"]
+        return
+    # Seed permanent markings separately from the visit, mood and purpose.
+    a["individual"] = f"{kind}-{build}"
+    rng = random.Random(a["individual"])
+    v.update(size=.91 if build == "small" else 1.12, hue=round(rng.uniform(-.06, .06), 3),
+             mark=rng.choice(["", "", "", "", "", "scarred"]))
+
+
+LAST_TIME = "something it saw last time"     # a reason only its own record can fill in: encounters.recall_reason
+
+
+def resident(a):
+    """Only the two fixed keys per kind may retain a permanent record."""
+    kind = a["kind"]
+    return kind in LOCAL_SEASON and a.get("individual") in (kind + "-small", kind + "-large")
+
+
 def _appearance(kind, day, t, rng, state, chain=None):
     k = KINDS[kind]
     begin = t + dt.timedelta(minutes=rng.randint(0, 50))
@@ -447,6 +492,10 @@ def _appearance(kind, day, t, rng, state, chain=None):
          "start": _iso(begin), "end": _iso(end), "variant": variant,
          "drive": rng.choice(drives),                              # why it came this time
          "temper": rng.choice(["calm", "calm", "wary", "bold"])}   # its mood this visit
+    identify(a)
+    if (kind == "glassbeak" and a["drive"] == LAST_TIME
+            and a["individual"] not in state.get("individuals", {})):
+        a["drive"] = "shiny things"
     if k.get("glance"):                            # only seen, from far off: never a meeting
         a["glance"] = True
     if k.get("natures"):
