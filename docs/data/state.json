@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-28T02:30:34+00:00",
+    "since": "2026-12-28T02:33:36+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
     "note": "refine the last piece and verify the interlock on the workbench",
-    "thought": "The puzzle still feels a bit off. I want to smooth the last stubborn edge and test the fit again before the fog rolls in."
+    "thought": "I have been on the raise track too long. The puzzle still needs a final tweak before I call it done."
   },
   "needs": {
-    "rest": 46.4,
+    "rest": 42.4,
     "warmth": 79.8,
-    "inspiration": 66.4,
-    "spirit": 82.5
+    "inspiration": 56.4,
+    "spirit": 84.2
   },
   "needs_prev": {
     "rest": 39.9,
@@ -119,7 +119,7 @@
     "inspiration": 65.3,
     "spirit": 83.4
   },
-  "needs_at": "2026-12-28T02:30:34+00:00",
+  "needs_at": "2026-12-28T02:33:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3272,5 +3272,5 @@
       }
     }
   },
-  "exported": "2026-12-28T02:30:34+00:00"
+  "exported": "2026-12-28T02:33:36+00:00"
 }
