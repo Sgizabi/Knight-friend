@@ -83,18 +83,18 @@
     ],
     "applied_until": "2026-12-28T16:30:59+00:00",
     "live_thought": {
-      "text": "The woodshed walls are cold, puzzle pieces whisper.",
-      "time": "2026-12-28T16:00:48+00:00"
+      "text": "It wanted the heat of the stones",
+      "time": "2026-12-28T16:33:39+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T16:33:35+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I call out to the crab, asking if it wants warmth.",
-    "thought": "A crab with a bell? Might like heat."
+    "awake": false,
+    "since": "2026-12-28T16:33:39+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 90.6,
@@ -108,7 +108,7 @@
     "inspiration": 55.3,
     "spirit": 74.4
   },
-  "needs_at": "2026-12-28T16:33:35+00:00",
+  "needs_at": "2026-12-28T16:33:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3010,7 +3010,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T16:00:48+00:00",
+    "updated": "2026-12-28T16:33:39+00:00",
     "seen_until": "2026-12-28T14:55:45+00:00"
   },
   "gift_count": 1,
@@ -3251,6 +3251,7 @@
         "where": "keep",
         "render": "bellcrab",
         "nature": "neutral",
+        "met": true,
         "times": 1
       }
     ],
@@ -3308,5 +3309,5 @@
       }
     }
   },
-  "exported": "2026-12-28T16:33:37+00:00"
+  "exported": "2026-12-28T16:33:39+00:00"
 }

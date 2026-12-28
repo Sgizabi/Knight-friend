@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-28T02:30:31+00:00",
   "recent_thoughts": [
-    "The hammer's rhythm steadies the bruise, stone feels warm.",
     "Fog thickens, but the fire still hums.",
     "Owl watches, fog rolls, stone chill bites.",
     "Fog thick, fire hums, bruise thumps low.",
@@ -79,7 +78,8 @@
     "Stone under my hands feels steady",
     "The puzzle pieces whisper, stone cool under my fingers.",
     "The puzzle pieces whisper, stone cool under my fingers.",
-    "The woodshed walls are cold, puzzle pieces whisper."
+    "The woodshed walls are cold, puzzle pieces whisper.",
+    "It wanted the heat of the stones"
   ],
   "last_glance": "2026-12-28T16:00:48+00:00",
   "visits_seen_until": "2026-12-28T14:55:45+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261228",
-  "beings_since": [],
-  "last_encounter": "2026-12-27T14:31:56+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-28T16:30:59+00:00",
+      "kind": "bellcrab",
+      "text": "A bell tolling, very slowly, from the direction of the shore. A heavy scraping across the courtyard. Then you see it: a crab the size of a cart, wearing an old watchtower bell as its shell. This one is young: a small crab in a hand bell, scuttling sideways. You chose to watch: I stay where I am, eyes on the fire and the courtyard. I keep a hand near my sword. What happened: You watch for whatever is coming. Then it is here. You chose to watch: I stay where I am, eyes on the crab, hand near my sword. What happened: You watch. It goes on with whatever it came for. It tucks under the knight's shadow and presses the flat of the hand bell against the terrace slab, holding it there. What it seems to want: the warm stones. You chose to speak: I call out to the crab, asking if it wants warmth. What happened: You speak; if it hears, it gives no sign. The small crab freezes mid-scuttle, its claws gripping the lip of the hand bell as it listens to the distant voice. It then turns and scuttles quickly back into the shadow of the garden wall. In its own time, it goes."
+    }
+  ],
+  "last_encounter": "2026-12-28T16:33:39+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

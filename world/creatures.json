@@ -1731,7 +1731,28 @@
         "age": "young"
       },
       "drive": "the warm stones",
-      "temper": "bold"
+      "temper": "bold",
+      "queued": true,
+      "queued_at": "2026-12-28T16:30:59+00:00",
+      "chose": {
+        "choice": "speak",
+        "at": "2026-12-28T16:33:35+00:00"
+      },
+      "where": "keep",
+      "caption": "You speak; if it hears, it gives no sign. The small crab freezes mid-scuttle, its claws gripping the lip of the hand bell as it listens to the distant voice. It then turns and scuttles quickly back into the shadow of the garden wall. In its",
+      "caption_at": "2026-12-28T16:33:37+00:00",
+      "met": {
+        "outcome": "neutral",
+        "steps": 3,
+        "time": "2026-12-28T16:33:39+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "The terrace stones hum with a specific warmth it craves, and the snow makes the keep look like a cozy furnace.",
+        "approach": "curious",
+        "doing": "Scuttles sideways across the snowy ground toward the terrace steps. Taps the bell softly against its claw to test the resonance.",
+        "says": ""
+      }
     },
     {
       "id": "nightgrown-202612290616",
