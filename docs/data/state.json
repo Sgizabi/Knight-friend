@@ -39,42 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 317,
-    "last_wake": "2026-12-28T11:00:43+00:00",
+    "wakeups": 318,
+    "last_wake": "2026-12-28T13:01:45+00:00",
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-28T11:00:43+00:00",
-    "mood": "restless",
-    "applied_until": "2026-12-28T13:00:40+00:00",
+    "start": "2026-12-28T13:01:44+00:00",
+    "mood": "content",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "The heat feels decent on my bruised side."
+        ]
+      },
+      {
+        "place": "workbench",
+        "action": "work",
+        "minutes": 30,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Can I make the slot a bit deeper without breaking the stone?"
+        ]
+      },
+      {
+        "place": "bookshelf",
+        "action": "read",
+        "minutes": 15,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Need to note the new puzzle dimensions in the catalog."
+        ]
+      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 120,
+        "minutes": 30,
         "emote": "zzz",
-        "note": "asleep for the night"
+        "note": "",
+        "thoughts": [
+          "Hope the snow doesn’t pile up on the roof tonight."
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Cold stone under me, fire flickers, bruise thumps low.",
-      "time": "2026-12-28T12:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-28T13:00:41+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-28T13:01:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "improve the puzzle's smoothness and add a tiny storage slot for glass shards",
-    "thought": "The fire is steady and the bruise is dull. Snow keeps me inside, so I will tinker with the puzzle."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 96.0,
     "warmth": 58.4,
-    "inspiration": 72.3,
-    "spirit": 72.6
+    "inspiration": 62.3,
+    "spirit": 75.3
   },
   "needs_prev": {
     "rest": 100.0,
@@ -82,7 +110,7 @@
     "inspiration": 70.7,
     "spirit": 73.2
   },
-  "needs_at": "2026-12-28T13:00:41+00:00",
+  "needs_at": "2026-12-28T13:01:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2975,17 +3003,17 @@
     }
   ],
   "interests": [
+    "stone puzzles",
     "repair",
     "craft",
-    "stone puzzles",
     "glass shards",
     "fire maintenance"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-28T12:30:36+00:00",
-    "seen_until": "2026-12-28T02:25:32+00:00"
+    "updated": "2026-12-28T13:01:45+00:00",
+    "seen_until": "2026-12-28T12:55:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3258,5 +3286,5 @@
       }
     }
   },
-  "exported": "2026-12-28T13:00:41+00:00"
+  "exported": "2026-12-28T13:01:45+00:00"
 }

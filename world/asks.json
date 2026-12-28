@@ -1,17 +1,5 @@
 {
-  "current": {
-    "id": "a202612261902",
-    "time": "2026-12-26T19:02:03+00:00",
-    "text": "Which creature do you think will stay longer, the axolotl or the wyrm?",
-    "options": [
-      "axolotl",
-      "wyrm",
-      "both",
-      "neither"
-    ],
-    "tally": {},
-    "said": []
-  },
+  "current": null,
   "past": [
     {
       "id": "a202611192101",
@@ -116,6 +104,20 @@
       "tally": {},
       "said": [],
       "closed": "2026-12-25T13:00:36+00:00"
+    },
+    {
+      "id": "a202612261902",
+      "time": "2026-12-26T19:02:03+00:00",
+      "text": "Which creature do you think will stay longer, the axolotl or the wyrm?",
+      "options": [
+        "axolotl",
+        "wyrm",
+        "both",
+        "neither"
+      ],
+      "tally": {},
+      "said": [],
+      "closed": "2026-12-28T13:00:40+00:00"
     }
   ]
 }

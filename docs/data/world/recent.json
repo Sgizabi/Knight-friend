@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-20T13:01:44+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "music",
-    "text": "I walked the courtyard again, thumb on each slab. A jay perched on the forge roof and stared. I nudged a loose stone back into place and logged the shift. No mouse this time. The sky is bright, so the stones look cleaner.",
-    "creations": []
-  },
-  {
     "time": "2026-12-20T15:01:45+00:00",
     "activity": "craft",
     "mood": "content",
@@ -527,5 +518,14 @@
     "construction": [
       "started building Stone Nook Cabin on the north path, just outside the walls (A quiet spot to sort and store broken glass shards; 1/4 of the work done)"
     ]
+  },
+  {
+    "time": "2026-12-28T13:01:44+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "spark",
+    "text": "I spent the morning tweaking the Stone‑Fit Puzzle again. I sanded a tiny edge so the new glass‑shard slot fits without binding. The pieces now glide like ice on stone. A sparrow landed on the workbench and stared at me, then hopped away when I nudged the puzzle.",
+    "creations": []
   }
 ]
