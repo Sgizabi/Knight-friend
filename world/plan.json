@@ -1,7 +1,7 @@
 {
   "start": "2026-12-29T11:30:46+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-29T11:30:46+00:00",
+  "applied_until": "2026-12-29T12:00:40+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -10,5 +10,9 @@
       "emote": "zzz",
       "note": "asleep for the night"
     }
-  ]
+  ],
+  "live_thought": {
+    "text": "The hearth's ember glints, reminding me the forge still waits.",
+    "time": "2026-12-29T12:00:40+00:00"
+  }
 }

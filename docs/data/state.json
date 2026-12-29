@@ -40,13 +40,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 325,
-    "last_wake": "2026-12-29T09:30:38+00:00",
-    "nights_slept_through": 158
+    "last_wake": "2026-12-29T11:30:46+00:00",
+    "nights_slept_through": 159
   },
   "plan": {
     "start": "2026-12-29T11:30:46+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-29T11:30:46+00:00",
+    "applied_until": "2026-12-29T12:00:40+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -55,30 +55,34 @@
         "emote": "zzz",
         "note": "asleep for the night"
       }
-    ]
+    ],
+    "live_thought": {
+      "text": "The hearth's ember glints, reminding me the forge still waits.",
+      "time": "2026-12-29T12:00:40+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T11:30:46+00:00",
-    "place": "bedroll",
-    "action": "sleep",
-    "emote": "zzz",
-    "note": "asleep for the night",
+    "since": "2026-12-29T12:00:40+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 64.4,
+    "inspiration": 44.0,
+    "spirit": 70.5
+  },
+  "needs_prev": {
     "rest": 100.0,
     "warmth": 65.9,
     "inspiration": 41.8,
     "spirit": 71.0
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 71.9,
-    "inspiration": 33.2,
-    "spirit": 73.1
-  },
-  "needs_at": "2026-12-29T11:30:46+00:00",
+  "needs_at": "2026-12-29T12:00:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2980,7 +2984,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T11:30:46+00:00",
+    "updated": "2026-12-29T12:00:40+00:00",
     "seen_until": "2026-12-29T02:25:39+00:00"
   },
   "gift_count": 1,
@@ -3064,6 +3068,12 @@
         "end": "2026-12-30T17:36:57+00:00",
         "kind": "fog",
         "intensity": 0.6
+      },
+      {
+        "start": "2026-12-30T17:36:57+00:00",
+        "end": "2026-12-30T22:19:07+00:00",
+        "kind": "clear",
+        "intensity": 0.5
       }
     ],
     "effects": {
@@ -3133,17 +3143,6 @@
     }
   },
   "animals": [
-    {
-      "start": "2026-12-29T11:00:00+00:00",
-      "end": "2026-12-29T12:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "flock",
-        "ducks"
-      ]
-    },
     {
       "start": "2026-12-29T12:00:00+00:00",
       "end": "2026-12-29T13:00:00+00:00",
@@ -3224,6 +3223,19 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-29T19:00:00+00:00",
+      "end": "2026-12-29T20:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "cat",
+        "herd",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -3287,5 +3299,5 @@
       }
     }
   },
-  "exported": "2026-12-29T11:30:46+00:00"
+  "exported": "2026-12-29T12:00:40+00:00"
 }
