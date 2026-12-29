@@ -78,15 +78,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-29T00:00:45+00:00",
+    "applied_until": "2026-12-29T00:30:31+00:00",
     "live_thought": {
-      "text": "The fire's crackle eases the cold in my bones.",
-      "time": "2026-12-29T00:00:45+00:00"
+      "text": "The fire's glow holds the cold at bay.",
+      "time": "2026-12-29T00:30:31+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T00:00:45+00:00",
+    "since": "2026-12-29T00:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +94,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.1,
+    "warmth": 84.9,
+    "inspiration": 58.3,
+    "spirit": 73.4
+  },
+  "needs_prev": {
     "rest": 67.2,
     "warmth": 84.3,
     "inspiration": 58.3,
     "spirit": 74.0
   },
-  "needs_prev": {
-    "rest": 67.2,
-    "warmth": 80.8,
-    "inspiration": 58.3,
-    "spirit": 74.6
-  },
-  "needs_at": "2026-12-29T00:00:46+00:00",
+  "needs_at": "2026-12-29T00:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -173,14 +173,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3007,7 +3007,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T00:00:45+00:00",
+    "updated": "2026-12-29T00:30:31+00:00",
     "seen_until": "2026-12-28T22:55:43+00:00"
   },
   "gift_count": 1,
@@ -3284,5 +3284,5 @@
       }
     }
   },
-  "exported": "2026-12-29T00:00:46+00:00"
+  "exported": "2026-12-29T00:30:31+00:00"
 }
