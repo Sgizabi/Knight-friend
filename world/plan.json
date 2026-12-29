@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-29T13:31:47+00:00",
-  "mood": "curious",
+  "start": "2026-12-29T15:31:45+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "woodshed",
+      "place": "fire",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Twigs are too dry, need a few fresh logs"
+        "Need more kindling, these twigs are soggy"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Heat will make the new brackets fit tighter"
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "work",
+      "place": "desk",
+      "action": "write",
       "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Sort shards by size, maybe find a good wedge"
+        "Will note the crack dimensions in the ledger"
       ]
     },
     {
-      "place": "fire",
-      "action": "sit",
+      "place": "stone-nook",
+      "action": "gaze",
       "minutes": 20,
-      "emote": "heart",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Warmth eases the bruise, good to watch the flames"
+        "The plain feels empty, maybe a hare will pass"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "exclaim",
+      "note": "",
+      "thoughts": [
+        "Logs are dry enough, fire will warm better"
       ]
     }
-  ],
-  "applied_until": "2026-12-29T15:00:39+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stones warm, mind drifts.",
-    "time": "2026-12-29T15:00:39+00:00"
-  }
+  ]
 }

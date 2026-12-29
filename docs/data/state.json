@@ -39,74 +39,69 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 326,
-    "last_wake": "2026-12-29T13:31:47+00:00",
+    "wakeups": 327,
+    "last_wake": "2026-12-29T15:31:45+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T13:31:47+00:00",
-    "mood": "curious",
+    "start": "2026-12-29T15:31:45+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "woodshed",
+        "place": "fire",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Twigs are too dry, need a few fresh logs"
+          "Need more kindling, these twigs are soggy"
         ]
       },
       {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Heat will make the new brackets fit tighter"
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "work",
+        "place": "desk",
+        "action": "write",
         "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Sort shards by size, maybe find a good wedge"
+          "Will note the crack dimensions in the ledger"
         ]
       },
       {
-        "place": "fire",
-        "action": "sit",
+        "place": "stone-nook",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "heart",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Warmth eases the bruise, good to watch the flames"
+          "The plain feels empty, maybe a hare will pass"
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "exclaim",
+        "note": "",
+        "thoughts": [
+          "Logs are dry enough, fire will warm better"
         ]
       }
-    ],
-    "applied_until": "2026-12-29T15:30:40+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stones warm, mind drifts.",
-      "time": "2026-12-29T15:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T15:30:41+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-29T15:31:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "log the number and dimensions of stones for future repairs",
-    "thought": "The stone walls feel solid today. I could use the quiet to count them and note any odd sizes."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 88.0,
+    "rest": 85.0,
     "warmth": 72.4,
-    "inspiration": 51.8,
+    "inspiration": 63.8,
     "spirit": 70.2
   },
   "needs_prev": {
@@ -115,7 +110,7 @@
     "inspiration": 51.8,
     "spirit": 70.7
   },
-  "needs_at": "2026-12-29T15:30:42+00:00",
+  "needs_at": "2026-12-29T15:31:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3017,8 +3012,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T15:00:39+00:00",
-    "seen_until": "2026-12-29T13:25:43+00:00"
+    "updated": "2026-12-29T15:31:45+00:00",
+    "seen_until": "2026-12-29T15:25:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3326,5 +3321,5 @@
       }
     }
   },
-  "exported": "2026-12-29T15:30:42+00:00"
+  "exported": "2026-12-29T15:31:45+00:00"
 }
