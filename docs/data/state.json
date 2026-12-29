@@ -80,11 +80,16 @@
           "The wind whistles through the trees."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-29T01:30:38+00:00",
+    "live_thought": {
+      "text": "Cold glass, seedlings shiver; I watch them like stone watches snow.",
+      "time": "2026-12-29T01:30:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T01:01:49+00:00",
+    "since": "2026-12-29T01:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -92,18 +97,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.8,
+    "warmth": 87.3,
+    "inspiration": 49.0,
+    "spirit": 74.9
+  },
+  "needs_prev": {
     "rest": 65.1,
     "warmth": 85.4,
     "inspiration": 48.3,
     "spirit": 75.5
   },
-  "needs_prev": {
-    "rest": 68.1,
-    "warmth": 84.9,
-    "inspiration": 58.3,
-    "spirit": 73.4
-  },
-  "needs_at": "2026-12-29T01:01:50+00:00",
+  "needs_at": "2026-12-29T01:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -171,14 +176,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3005,7 +3010,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T01:01:49+00:00",
+    "updated": "2026-12-29T01:30:38+00:00",
     "seen_until": "2026-12-29T00:55:45+00:00"
   },
   "gift_count": 1,
@@ -3280,5 +3285,5 @@
       }
     }
   },
-  "exported": "2026-12-29T01:01:50+00:00"
+  "exported": "2026-12-29T01:30:38+00:00"
 }
