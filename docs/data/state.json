@@ -39,75 +39,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 327,
-    "last_wake": "2026-12-29T15:31:45+00:00",
+    "wakeups": 328,
+    "last_wake": "2026-12-29T17:32:59+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T15:31:45+00:00",
+    "start": "2026-12-29T17:31:56+00:00",
     "mood": "content",
     "steps": [
       {
-        "place": "fire",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need more kindling, these twigs are soggy"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
+        "place": "stone-nook-cabin",
+        "action": "sit",
         "minutes": 20,
         "emote": "dots",
         "note": "",
         "thoughts": [
-          "Will note the crack dimensions in the ledger"
+          "The wood creaks a friendly note"
         ]
       },
       {
-        "place": "stone-nook",
+        "place": "forge",
+        "action": "work",
+        "minutes": 30,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Can I shape a better wedge from the glass?"
+        ]
+      },
+      {
+        "place": "fire",
         "action": "gaze",
-        "minutes": 20,
-        "emote": "sigh",
+        "minutes": 15,
+        "emote": "heart",
         "note": "",
         "thoughts": [
-          "The plain feels empty, maybe a hare will pass"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "exclaim",
-        "note": "",
-        "thoughts": [
-          "Logs are dry enough, fire will warm better"
+          "Warmth eases the bruise on my forearm"
         ]
       }
-    ],
-    "applied_until": "2026-12-29T17:30:51+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stones warm, mind drifts.",
-      "time": "2026-12-29T17:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T17:30:53+00:00",
-    "place": "raise:6",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-29T17:32:59+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue building the cabin on the north path",
-    "thought": "The cabin is almost done, just need another brace and a bit of finish work."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 83.9,
-    "warmth": 72.5,
+    "rest": 74.9,
+    "warmth": 77.3,
     "inspiration": 66.2,
-    "spirit": 68.6
+    "spirit": 85.9
   },
   "needs_prev": {
     "rest": 83.4,
@@ -115,7 +100,7 @@
     "inspiration": 66.2,
     "spirit": 69.0
   },
-  "needs_at": "2026-12-29T17:30:53+00:00",
+  "needs_at": "2026-12-29T17:32:59+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -170,6 +155,11 @@
         "warmth": -0.06
       },
       "stone-nook-shed": {
+        "inspiration": 0.05,
+        "rest": -0.02,
+        "warmth": -0.06
+      },
+      "stone-nook-cabin": {
         "inspiration": 0.05,
         "rest": -0.02,
         "warmth": -0.06
@@ -2948,7 +2938,7 @@
         "about": "A quiet spot to sort and store broken glass shards",
         "place": "stone-nook-cabin",
         "plot": 6,
-        "done": 3,
+        "done": 4,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -2958,7 +2948,7 @@
           "accent": "moss green",
           "feature": "shelves"
         },
-        "finished": null
+        "finished": "2026-12-29T17:30:54+00:00"
       }
     ],
     "plots": 4
@@ -2978,7 +2968,8 @@
     "glasshouse",
     "bathhouse",
     "stone-nook",
-    "stone-nook-shed"
+    "stone-nook-shed",
+    "stone-nook-cabin"
   ],
   "gallery": [],
   "projects": [
@@ -3017,8 +3008,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T17:00:41+00:00",
-    "seen_until": "2026-12-29T15:25:40+00:00"
+    "updated": "2026-12-29T17:32:59+00:00",
+    "seen_until": "2026-12-29T17:25:51+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3332,5 +3323,5 @@
       }
     }
   },
-  "exported": "2026-12-29T17:30:53+00:00"
+  "exported": "2026-12-29T17:32:59+00:00"
 }

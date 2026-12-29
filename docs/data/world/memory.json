@@ -1,20 +1,20 @@
 {
-  "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised the forge, woodshed, glasshouse, bathhouse, Stone Nook and its shed, and I’m still working on the Stone Nook Cabin. I built the Stone‑Fit Puzzle and keep tweaking it; it now slides like ice. I count stones for fun and have done it over a hundred times. I talk to the fire like a coworker, count steps on the broken stair before climbing, and collect glass shards to wedge cracks. I watch sparrows, robins, foxes and crows around the keep, noting their habits. I fear the roof collapsing and being forgotten. I keep a dry joke about the stone’s stubbornness. My notebook holds inventories, lantern guard catalogs and letters. I tighten braces, file puzzle blocks, and use shards as tiny wedges. The fire’s heat eases my lingering bruise, and I plan to mark the roof crack for later repair.",
+  "summary": "I wake before the fire and sharpen a tool. I count stones on the broken stair, note each chip with chalk, and slip a shard into my pocket. I build stone‑fit puzzles and wedge shards to steady shelves. I mend the courtyard doorway, hearth, window, tower stair, east wall and roof, one thin strip at a time. I raise the forge, woodshed, glasshouse, bathhouse and the Stone Nook structures, then add a cabin and shed. I catalog inventory, write letters about odd visitors, and log each animal that passes: fox, hare, squirrel, crow, owl, hawk. I joke that the stone is my coworker and that the fire complains when I pop a puzzle piece. I fear the roof cracking more, and I keep a thin line marked in my notebook. I reuse broken glass as tiny wedges. I talk to the fire like a partner and keep a dry list of every repair. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 9.951,
-    "repair": 6.14,
-    "craft": 6.14,
-    "glass shards": 5.032,
-    "animal habits": 4.365,
-    "bird habits": 2.81,
-    "fire maintenance": 2.734,
-    "crows": 2.27,
-    "stone shapes": 2.11,
-    "roof stability": 1.96,
-    "fire jokes": 1.474,
-    "stone repair": 1.0,
-    "puzzle tweaks": 1.0,
-    "fog": 0.923
+    "stone puzzles": 9.553,
+    "repair": 5.894,
+    "craft": 5.894,
+    "glass shards": 4.831,
+    "animal habits": 4.19,
+    "bird habits": 3.698,
+    "fire maintenance": 2.625,
+    "crows": 2.179,
+    "stone shapes": 2.026,
+    "puzzle tweaks": 1.96,
+    "roof stability": 1.882,
+    "fire jokes": 1.415,
+    "stone repairs": 1.0,
+    "stone repair": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 155,
-      "strength": 7.045,
+      "strength": 6.763,
       "last": "2026-12-29T15:30:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 41,
-      "strength": 12.357,
+      "strength": 11.863,
       "last": "2026-12-29T02:39:47+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "The fire crackles, stones warm, mind drifts."
   ],
   "last_glance": "2026-12-29T17:00:41+00:00",
-  "visits_seen_until": "2026-12-29T15:25:40+00:00",
+  "visits_seen_until": "2026-12-29T17:25:51+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -115,7 +115,6 @@
   "last_interests": [
     "bird habits",
     "puzzle tweaks",
-    "roof stability",
-    "stone repair"
+    "stone repairs"
   ]
 }
