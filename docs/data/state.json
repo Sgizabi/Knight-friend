@@ -98,7 +98,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-29T23:00:49+00:00",
+    "applied_until": "2026-12-29T23:26:41+00:00",
     "live_thought": {
       "text": "The fire flickers, its heat nudges my bones.",
       "time": "2026-12-29T23:00:49+00:00"
@@ -106,18 +106,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-29T23:26:39+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-29T23:26:43+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "swap a fresh shard into the puzzle and observe stability",
+    "thought": "The fire murmurs while the hare nudges a slab, feels like a good time to tweak the puzzle."
   },
   "needs": {
-    "rest": 65.3,
-    "warmth": 80.5,
+    "rest": 66.2,
+    "warmth": 80.9,
     "inspiration": 74.7,
-    "spirit": 78.4
+    "spirit": 77.8
   },
   "needs_prev": {
     "rest": 65.3,
@@ -125,7 +125,7 @@
     "inspiration": 74.7,
     "spirit": 78.4
   },
-  "needs_at": "2026-12-29T23:26:39+00:00",
+  "needs_at": "2026-12-29T23:26:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3328,5 +3328,5 @@
       }
     }
   },
-  "exported": "2026-12-29T23:26:40+00:00"
+  "exported": "2026-12-29T23:26:43+00:00"
 }
