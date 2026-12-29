@@ -39,65 +39,63 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 323,
-    "last_wake": "2026-12-28T23:01:48+00:00",
+    "wakeups": 324,
+    "last_wake": "2026-12-29T01:01:49+00:00",
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-28T23:01:48+00:00",
+    "start": "2026-12-29T01:01:49+00:00",
     "mood": "content",
     "steps": [
-      {
-        "place": "stone-nook",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need a better wedge for that crack"
-        ]
-      },
-      {
-        "place": "forge",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Forge heat could melt a tiny shard"
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "",
+        "emote": "heart",
+        "note": "warm up",
         "thoughts": [
-          "Snow makes the fire look lazy"
+          "The fire's heat still eases that bruise.",
+          "Snow is settling on the stones."
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "sit",
+        "minutes": 15,
+        "emote": "question",
+        "note": "look at seedlings",
+        "thoughts": [
+          "Seedlings seem hungry for light.",
+          "Maybe the fox will wander back."
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "plan next puzzle tweak",
+        "thoughts": [
+          "How many more grooves can I add before it breaks?",
+          "The wind whistles through the trees."
         ]
       }
-    ],
-    "applied_until": "2026-12-29T01:00:45+00:00",
-    "live_thought": {
-      "text": "The fire's glow holds the cold at bay.",
-      "time": "2026-12-29T00:30:31+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T01:00:46+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-29T01:01:49+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "file a small groove and test a new arrangement of blocks",
-    "thought": "I’ve been at the puzzle all day. The pieces still slide, but I want to try a new shape for the storage slot."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 69.1,
+    "rest": 65.1,
     "warmth": 85.4,
-    "inspiration": 58.3,
-    "spirit": 72.8
+    "inspiration": 48.3,
+    "spirit": 75.5
   },
   "needs_prev": {
     "rest": 68.1,
@@ -105,7 +103,7 @@
     "inspiration": 58.3,
     "spirit": 73.4
   },
-  "needs_at": "2026-12-29T01:00:46+00:00",
+  "needs_at": "2026-12-29T01:01:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3007,8 +3005,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T00:30:31+00:00",
-    "seen_until": "2026-12-28T22:55:43+00:00"
+    "updated": "2026-12-29T01:01:49+00:00",
+    "seen_until": "2026-12-29T00:55:45+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3282,5 +3280,5 @@
       }
     }
   },
-  "exported": "2026-12-29T01:00:46+00:00"
+  "exported": "2026-12-29T01:01:50+00:00"
 }

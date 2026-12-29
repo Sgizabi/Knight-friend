@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-29T01:00:46+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-29T01:01:49+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "file a small groove and test a new arrangement of blocks",
-  "thought": "I’ve been at the puzzle all day. The pieces still slide, but I want to try a new shape for the storage slot."
+  "note": "",
+  "thought": ""
 }

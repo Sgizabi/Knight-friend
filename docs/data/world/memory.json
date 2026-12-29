@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised the forge, woodshed, glasshouse, bathhouse, Stone Nook and its shed, and I’m still working on the Stone Nook Cabin. I built the Stone‑Fit Puzzle and keep tweaking it; it now slides like ice. I count stones for fun and have done it over a hundred times. I talk to the fire like a coworker, count steps on the broken stair before climbing, and collect glass shards to wedge cracks. I watch sparrows, robins, foxes and crows around the keep, noting their habits. I fear the roof collapsing and being forgotten. I keep a dry joke about the stone’s stubbornness. My notebook holds inventories, lantern guard catalogs and letters. I tighten braces, file puzzle blocks, and use shards as tiny wedges. The fire’s heat eases my lingering bruise, and I plan to mark the roof crack for later repair.",
   "interests": {
-    "stone puzzles": 9.544,
-    "repair": 7.229,
-    "craft": 7.229,
-    "glass shards": 4.795,
-    "animal habits": 3.012,
-    "crows": 2.674,
-    "stone shapes": 2.484,
-    "fire maintenance": 2.134,
-    "fire jokes": 1.735,
-    "fog": 1.086,
-    "bird habits": 1.0,
-    "roof repair": 1.0,
-    "stone puzzle tweaks": 0.96,
-    "roof maintenance": 0.96
+    "stone puzzles": 10.162,
+    "repair": 6.94,
+    "craft": 6.94,
+    "glass shards": 4.603,
+    "animal habits": 3.892,
+    "crows": 2.567,
+    "stone shapes": 2.385,
+    "fire maintenance": 2.049,
+    "fire jokes": 1.666,
+    "fog": 1.043,
+    "keeping warm": 1.0,
+    "bird habits": 0.96,
+    "roof repair": 0.96,
+    "stone puzzle tweaks": 0.922
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 154,
-      "strength": 7.165,
+      "strength": 6.878,
       "last": "2026-12-28T17:00:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 36,
-      "strength": 9.382,
-      "last": "2026-12-28T21:00:46+00:00"
+      "times": 37,
+      "strength": 9.967,
+      "last": "2026-12-29T01:00:47+00:00"
     }
   ],
   "last_long": "2026-12-28T02:30:31+00:00",
@@ -82,7 +82,7 @@
     "The fire's glow holds the cold at bay."
   ],
   "last_glance": "2026-12-29T00:30:31+00:00",
-  "visits_seen_until": "2026-12-28T22:55:43+00:00",
+  "visits_seen_until": "2026-12-29T00:55:45+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "bird habits",
-    "glass shards",
-    "roof repair",
+    "animal habits",
+    "keeping warm",
     "stone puzzles"
   ]
 }
