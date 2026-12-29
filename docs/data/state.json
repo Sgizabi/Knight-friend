@@ -87,11 +87,16 @@
           "Fire, you’re finally quiet."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-29T20:00:41+00:00",
+    "live_thought": {
+      "text": "Mouse tracks lead to a fresh crumb, maybe a snack for the stone.",
+      "time": "2026-12-29T20:00:41+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T19:31:47+00:00",
+    "since": "2026-12-29T20:00:42+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 68.5,
+    "warmth": 79.8,
+    "inspiration": 58.1,
+    "spirit": 83.2
+  },
+  "needs_prev": {
     "rest": 70.3,
     "warmth": 82.5,
     "inspiration": 58.1,
     "spirit": 84.1
   },
-  "needs_prev": {
-    "rest": 73.5,
-    "warmth": 81.9,
-    "inspiration": 68.1,
-    "spirit": 83.2
-  },
-  "needs_at": "2026-12-29T19:31:48+00:00",
+  "needs_at": "2026-12-29T20:00:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -183,14 +188,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3018,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T19:31:47+00:00",
+    "updated": "2026-12-29T20:00:41+00:00",
     "seen_until": "2026-12-29T19:25:43+00:00"
   },
   "gift_count": 1,
@@ -3172,19 +3177,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T19:00:00+00:00",
-      "end": "2026-12-29T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-29T20:00:00+00:00",
       "end": "2026-12-29T21:00:00+00:00",
       "kinds": [
@@ -3266,6 +3258,11 @@
         "fox",
         "cat"
       ]
+    },
+    {
+      "start": "2026-12-30T03:00:00+00:00",
+      "end": "2026-12-30T04:00:00+00:00",
+      "kinds": []
     }
   ],
   "creatures": {
@@ -3329,5 +3326,5 @@
       }
     }
   },
-  "exported": "2026-12-29T19:31:48+00:00"
+  "exported": "2026-12-29T20:00:42+00:00"
 }
