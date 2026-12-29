@@ -98,15 +98,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-29T22:30:38+00:00",
+    "applied_until": "2026-12-29T23:00:49+00:00",
     "live_thought": {
-      "text": "Glasshouse glints, stone cools my cheek",
-      "time": "2026-12-29T22:30:38+00:00"
+      "text": "The fire flickers, its heat nudges my bones.",
+      "time": "2026-12-29T23:00:49+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T22:30:38+00:00",
+    "since": "2026-12-29T23:00:49+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -114,18 +114,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.3,
+    "warmth": 80.5,
+    "inspiration": 74.7,
+    "spirit": 78.4
+  },
+  "needs_prev": {
     "rest": 65.9,
     "warmth": 81.9,
     "inspiration": 72.8,
     "spirit": 79.1
   },
-  "needs_prev": {
-    "rest": 66.6,
-    "warmth": 82.8,
-    "inspiration": 71.4,
-    "spirit": 79.9
-  },
-  "needs_at": "2026-12-29T22:30:38+00:00",
+  "needs_at": "2026-12-29T23:00:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3033,7 +3033,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T22:30:38+00:00",
+    "updated": "2026-12-29T23:00:49+00:00",
     "seen_until": "2026-12-29T21:25:38+00:00"
   },
   "gift_count": 1,
@@ -3193,18 +3193,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T22:00:00+00:00",
-      "end": "2026-12-29T23:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "flock",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-29T23:00:00+00:00",
       "end": "2026-12-30T00:00:00+00:00",
       "kinds": [
@@ -3267,6 +3255,13 @@
     {
       "start": "2026-12-30T05:00:00+00:00",
       "end": "2026-12-30T06:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
+    },
+    {
+      "start": "2026-12-30T06:00:00+00:00",
+      "end": "2026-12-30T07:00:00+00:00",
       "kinds": [
         "owl"
       ]
@@ -3333,5 +3328,5 @@
       }
     }
   },
-  "exported": "2026-12-29T22:30:38+00:00"
+  "exported": "2026-12-29T23:00:49+00:00"
 }
