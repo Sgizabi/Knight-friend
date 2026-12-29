@@ -39,65 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 328,
-    "last_wake": "2026-12-29T17:32:59+00:00",
+    "wakeups": 329,
+    "last_wake": "2026-12-29T19:31:47+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T17:31:56+00:00",
-    "mood": "content",
+    "start": "2026-12-29T19:31:47+00:00",
+    "mood": "amused",
     "steps": [
       {
-        "place": "stone-nook-cabin",
-        "action": "sit",
+        "place": "workbench",
+        "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
+        "emote": "question",
+        "note": "finish testing the new wedge",
         "thoughts": [
-          "The wood creaks a friendly note"
+          "Does this shard hold up under pressure?"
         ]
       },
       {
-        "place": "forge",
-        "action": "work",
-        "minutes": 30,
-        "emote": "question",
-        "note": "",
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 15,
+        "emote": "dots",
+        "note": "check for mouse tracks",
         "thoughts": [
-          "Can I shape a better wedge from the glass?"
+          "Tiny footprints, good detective work."
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "gaze",
+        "minutes": 10,
+        "emote": "heart",
+        "note": "watch the clouds drift",
+        "thoughts": [
+          "Clouds look like loose stones."
         ]
       },
       {
         "place": "fire",
-        "action": "gaze",
-        "minutes": 15,
-        "emote": "heart",
-        "note": "",
+        "action": "sit",
+        "minutes": 25,
+        "emote": "music",
+        "note": "warm up before dinner",
         "thoughts": [
-          "Warmth eases the bruise on my forearm"
+          "Fire, you’re finally quiet."
         ]
       }
-    ],
-    "applied_until": "2026-12-29T19:30:43+00:00",
-    "live_thought": {
-      "text": "The fire's glow keeps the cold at bay.",
-      "time": "2026-12-29T19:00:45+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T19:30:44+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-29T19:31:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue refining the interlocking blocks and test a new glass shard wedge",
-    "thought": "The fire is humming and the crows are perched like supervisors; I think I’ll keep shaping the next puzzle piece."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 74.3,
+    "rest": 70.3,
     "warmth": 82.5,
-    "inspiration": 68.1,
-    "spirit": 82.3
+    "inspiration": 58.1,
+    "spirit": 84.1
   },
   "needs_prev": {
     "rest": 73.5,
@@ -105,7 +110,7 @@
     "inspiration": 68.1,
     "spirit": 83.2
   },
-  "needs_at": "2026-12-29T19:30:44+00:00",
+  "needs_at": "2026-12-29T19:31:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3013,8 +3018,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T19:00:45+00:00",
-    "seen_until": "2026-12-29T17:25:51+00:00"
+    "updated": "2026-12-29T19:31:47+00:00",
+    "seen_until": "2026-12-29T19:25:43+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3324,5 +3329,5 @@
       }
     }
   },
-  "exported": "2026-12-29T19:30:44+00:00"
+  "exported": "2026-12-29T19:31:48+00:00"
 }

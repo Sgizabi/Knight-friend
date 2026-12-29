@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-29T17:31:56+00:00",
-  "mood": "content",
+  "start": "2026-12-29T19:31:47+00:00",
+  "mood": "amused",
   "steps": [
     {
-      "place": "stone-nook-cabin",
-      "action": "sit",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "question",
+      "note": "finish testing the new wedge",
       "thoughts": [
-        "The wood creaks a friendly note"
+        "Does this shard hold up under pressure?"
       ]
     },
     {
-      "place": "forge",
-      "action": "work",
-      "minutes": 30,
-      "emote": "question",
-      "note": "",
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "dots",
+      "note": "check for mouse tracks",
       "thoughts": [
-        "Can I shape a better wedge from the glass?"
+        "Tiny footprints, good detective work."
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 10,
+      "emote": "heart",
+      "note": "watch the clouds drift",
+      "thoughts": [
+        "Clouds look like loose stones."
       ]
     },
     {
       "place": "fire",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "heart",
-      "note": "",
+      "action": "sit",
+      "minutes": 25,
+      "emote": "music",
+      "note": "warm up before dinner",
       "thoughts": [
-        "Warmth eases the bruise on my forearm"
+        "Fire, you’re finally quiet."
       ]
     }
-  ],
-  "applied_until": "2026-12-29T19:00:45+00:00",
-  "live_thought": {
-    "text": "The fire's glow keeps the cold at bay.",
-    "time": "2026-12-29T19:00:45+00:00"
-  }
+  ]
 }
