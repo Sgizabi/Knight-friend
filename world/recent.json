@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-21T02:40:46+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I finished the glass shard box and gave it a spin. The compartments lock tighter than I expected, so I nudged a piece that kept slipping. While I was fiddling, a stray twig hit the fire and it flared a bit, startling the owl perched on the dead tree outside. The heat rose quickly, making the metal on the bench feel warm. I tried to tuck the stone puzzle bundle into the box, but one edge kept jutting out; a quick tap fixed it. The roof looks solid tonight, but I still glance up now and then. The fox trotted past the woodshed, eyes bright, as I packed the puzzles away.",
-    "creations": []
-  },
-  {
     "time": "2026-12-21T13:01:45+00:00",
     "activity": "craft",
     "mood": "content",
@@ -532,6 +524,14 @@
     "mood": "content",
     "emote": "spark",
     "text": "I filed a new shallow channel on the puzzle block and slipped a fresh glass shard in. The fit was smoother than butter. A crow perched on the forge roof and stared, as if judging my handiwork.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-29T02:40:49+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I tightened the last hinge on the cabin door and checked the latch. The wood creaked a little, so I wedged a tiny shard between the frame and the post. The latch now slides with a faint click. While I was at it, a lone owl perched on the north wall and stared at me, as if waiting for a story. I told it the puzzle blocks are finally behaving. The snow keeps piling against the roof, but the wind is calm enough not to rattle the beams. I took a moment to count the new cracks in the stone floor; there are three more than yesterday. The fire crackled, and I reminded it that we’re both on night shift.",
     "creations": []
   }
 ]

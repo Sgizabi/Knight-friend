@@ -1,44 +1,50 @@
 {
-  "start": "2026-12-29T01:01:49+00:00",
-  "mood": "content",
+  "start": "2026-12-29T02:40:49+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "warm up",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "The fire's heat still eases that bruise.",
-        "Snow is settling on the stones."
+        "Cold stone still feels colder than the fire.",
+        "Wonder if the owl will come back tomorrow."
       ]
     },
     {
-      "place": "glasshouse",
-      "action": "sit",
-      "minutes": 15,
+      "place": "workbench",
+      "action": "work",
+      "minutes": 30,
       "emote": "question",
-      "note": "look at seedlings",
+      "note": "",
       "thoughts": [
-        "Seedlings seem hungry for light.",
-        "Maybe the fox will wander back."
+        "Need to file a new groove for the next puzzle piece.",
+        "Maybe I should try a different glass shape."
       ]
     },
     {
       "place": "stone-nook",
-      "action": "sit",
-      "minutes": 20,
+      "action": "gaze",
+      "minutes": 15,
       "emote": "dots",
-      "note": "plan next puzzle tweak",
+      "note": "",
       "thoughts": [
-        "How many more grooves can I add before it breaks?",
-        "The wind whistles through the trees."
+        "Snow muffles everything, good for thinking.",
+        "The fox tracks are still fresh."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 45,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Hope the roof holds through the night.",
+        "Dreams of a smoother puzzle."
       ]
     }
-  ],
-  "applied_until": "2026-12-29T02:00:49+00:00",
-  "live_thought": {
-    "text": "Stone feels warm, fire hums, snow whispers.",
-    "time": "2026-12-29T02:00:49+00:00"
-  }
+  ]
 }
