@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I mended the courtyard doorway, hearth, window, tower stair, east wall and roof. I raised the forge, woodshed, glasshouse, bathhouse, Stone Nook and its shed, and I’m still working on the Stone Nook Cabin. I built the Stone‑Fit Puzzle and keep tweaking it; it now slides like ice. I count stones for fun and have done it over a hundred times. I talk to the fire like a coworker, count steps on the broken stair before climbing, and collect glass shards to wedge cracks. I watch sparrows, robins, foxes and crows around the keep, noting their habits. I fear the roof collapsing and being forgotten. I keep a dry joke about the stone’s stubbornness. My notebook holds inventories, lantern guard catalogs and letters. I tighten braces, file puzzle blocks, and use shards as tiny wedges. The fire’s heat eases my lingering bruise, and I plan to mark the roof crack for later repair.",
   "interests": {
-    "stone puzzles": 9.756,
-    "repair": 6.662,
-    "craft": 6.662,
-    "animal habits": 4.736,
-    "glass shards": 4.419,
-    "fire maintenance": 2.967,
-    "crows": 2.464,
-    "stone shapes": 2.29,
-    "fire jokes": 1.599,
-    "fog": 1.001,
-    "stone repairs": 1.0,
-    "puzzle design": 1.0,
-    "keeping warm": 0.96,
-    "bird habits": 0.922
+    "stone puzzles": 10.366,
+    "repair": 6.396,
+    "craft": 6.396,
+    "glass shards": 5.242,
+    "animal habits": 4.547,
+    "fire maintenance": 2.848,
+    "crows": 2.365,
+    "stone shapes": 2.198,
+    "bird habits": 1.885,
+    "fire jokes": 1.535,
+    "roof stability": 1.0,
+    "fog": 0.961,
+    "stone repairs": 0.96,
+    "puzzle design": 0.96
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 5,
+  "entries_since_condense": 6,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 154,
-      "strength": 6.603,
+      "strength": 6.339,
       "last": "2026-12-28T17:00:43+00:00"
     },
     {
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 41,
-      "strength": 13.408,
+      "strength": 12.872,
       "last": "2026-12-29T02:39:47+00:00"
     }
   ],
@@ -82,21 +82,15 @@
     "The cold stone feels solid, but I could use a walk."
   ],
   "last_glance": "2026-12-29T13:00:49+00:00",
-  "visits_seen_until": "2026-12-29T02:25:39+00:00",
+  "visits_seen_until": "2026-12-29T13:25:43+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
     "game": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261228",
-  "beings_since": [
-    {
-      "time": "2026-12-29T06:00:00+00:00",
-      "kind": "nightgrown",
-      "text": "You slept through it. On waking you found a smoking crater on the plain."
-    }
-  ],
+  "questions_date": "20261229",
+  "beings_since": [],
   "last_encounter": "2026-12-28T16:33:39+00:00",
   "games": {
     "tictactoe": {
@@ -119,9 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "animal habits",
-    "fire maintenance",
-    "puzzle design",
-    "stone repairs"
+    "bird habits",
+    "glass shards",
+    "roof stability",
+    "stone puzzles"
   ]
 }

@@ -39,42 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 325,
-    "last_wake": "2026-12-29T11:30:46+00:00",
+    "wakeups": 326,
+    "last_wake": "2026-12-29T13:31:47+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T11:30:46+00:00",
-    "mood": "restless",
-    "applied_until": "2026-12-29T13:30:43+00:00",
+    "start": "2026-12-29T13:31:47+00:00",
+    "mood": "curious",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "woodshed",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Twigs are too dry, need a few fresh logs"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "work",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Heat will make the new brackets fit tighter"
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Sort shards by size, maybe find a good wedge"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "heart",
+        "note": "",
+        "thoughts": [
+          "Warmth eases the bruise, good to watch the flames"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "The cold stone feels solid, but I could use a walk.",
-      "time": "2026-12-29T13:00:49+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T13:30:44+00:00",
-    "place": "raise:6",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-29T13:31:47+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue building the cabin, add a brace and check hinges",
-    "thought": "The cabin is half done, the wood creaks a bit. I could tighten a brace or add a shelf."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
-    "warmth": 59.9,
+    "rest": 91.0,
+    "warmth": 66.9,
     "inspiration": 50.6,
-    "spirit": 69.1
+    "spirit": 72.2
   },
   "needs_prev": {
     "rest": 100.0,
@@ -82,7 +110,7 @@
     "inspiration": 48.4,
     "spirit": 69.5
   },
-  "needs_at": "2026-12-29T13:30:44+00:00",
+  "needs_at": "2026-12-29T13:31:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2915,7 +2943,7 @@
         "about": "A quiet spot to sort and store broken glass shards",
         "place": "stone-nook-cabin",
         "plot": 6,
-        "done": 2,
+        "done": 3,
         "needed": 4,
         "kind": "thoughtful",
         "look": {
@@ -2978,14 +3006,14 @@
     "stone puzzles",
     "repair",
     "craft",
-    "animal habits",
-    "glass shards"
+    "glass shards",
+    "animal habits"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T13:00:49+00:00",
-    "seen_until": "2026-12-29T02:25:39+00:00"
+    "updated": "2026-12-29T13:31:47+00:00",
+    "seen_until": "2026-12-29T13:25:43+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3298,5 +3326,5 @@
       }
     }
   },
-  "exported": "2026-12-29T13:30:44+00:00"
+  "exported": "2026-12-29T13:31:48+00:00"
 }

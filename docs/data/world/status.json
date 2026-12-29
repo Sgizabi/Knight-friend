@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-29T13:30:44+00:00",
-  "place": "raise:6",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-29T13:31:47+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue building the cabin, add a brace and check hinges",
-  "thought": "The cabin is half done, the wood creaks a bit. I could tighten a brace or add a shelf."
+  "note": "",
+  "thought": ""
 }

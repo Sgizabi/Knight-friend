@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-29T11:30:46+00:00",
-  "mood": "restless",
-  "applied_until": "2026-12-29T13:00:49+00:00",
+  "start": "2026-12-29T13:31:47+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "woodshed",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Twigs are too dry, need a few fresh logs"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "work",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Heat will make the new brackets fit tighter"
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Sort shards by size, maybe find a good wedge"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Warmth eases the bruise, good to watch the flames"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "The cold stone feels solid, but I could use a walk.",
-    "time": "2026-12-29T13:00:49+00:00"
-  }
+  ]
 }

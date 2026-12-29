@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261227",
-      "items": [
-        {
-          "id": "t20261227-0",
-          "text": "Did the pink axolotl enjoy the forge heat?"
-        },
-        {
-          "id": "t20261227-1",
-          "text": "What’s the fox thinking watching your fire?"
-        },
-        {
-          "id": "t20261227-2",
-          "text": "Why does that crow act like a supervisor?"
-        },
-        {
-          "id": "t20261227-3",
-          "text": "Did the stone sigh when you nudged it?"
-        },
-        {
-          "id": "t20261227-4",
-          "text": "How’s the new Stone‑Fit puzzle fitting on the shelf?"
-        },
-        {
-          "id": "t20261227-5",
-          "text": "Is the fog making the courtyard feel like a stage?"
-        }
-      ]
-    },
-    {
       "date": "20261228",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261228-5",
           "text": "How's the stone‑nook cabin coming along?"
+        }
+      ]
+    },
+    {
+      "date": "20261229",
+      "items": [
+        {
+          "id": "t20261229-0",
+          "text": "Did the fox like the smoke more than the fire?"
+        },
+        {
+          "id": "t20261229-1",
+          "text": "Is the roof crack still bugging you?"
+        },
+        {
+          "id": "t20261229-2",
+          "text": "Did the owl actually wait for a story?"
+        },
+        {
+          "id": "t20261229-3",
+          "text": "How’s the new shallow channel fitting the shard?"
+        },
+        {
+          "id": "t20261229-4",
+          "text": "What’s the crow thinking while perched on the forge?"
+        },
+        {
+          "id": "t20261229-5",
+          "text": "Is the snow light enough for the steps now?"
         }
       ]
     }
