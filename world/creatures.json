@@ -1770,7 +1770,10 @@
       "drive": "gathering",
       "temper": "wary",
       "arrival": "meteor",
-      "second": true
+      "second": true,
+      "slept": true,
+      "seen": false,
+      "witnessed": false
     },
     {
       "id": "burrow2-202612300241",

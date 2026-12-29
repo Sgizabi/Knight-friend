@@ -90,7 +90,13 @@
   },
   "questions_waiting": [],
   "questions_date": "20261228",
-  "beings_since": [],
+  "beings_since": [
+    {
+      "time": "2026-12-29T06:00:00+00:00",
+      "kind": "nightgrown",
+      "text": "You slept through it. On waking you found a smoking crater on the plain."
+    }
+  ],
   "last_encounter": "2026-12-28T16:33:39+00:00",
   "games": {
     "tictactoe": {
