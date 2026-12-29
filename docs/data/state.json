@@ -89,18 +89,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-29T02:36:44+00:00",
+    "since": "2026-12-29T02:39:46+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "refine interlocking blocks and test new glass shard slots",
-    "thought": "The fire's steady crack makes the puzzle feel almost like a warm cup of tea."
+    "note": "refine the interlocking blocks further and test new glass‑shard slots for a tighter fit",
+    "thought": "I’ve been tweaking the Stone‑Fit Puzzle all evening. The glass shards slide too easily now, almost like ice. I could push a bit more or switch to something else"
   },
   "needs": {
-    "rest": 58.4,
+    "rest": 54.4,
     "warmth": 86.4,
-    "inspiration": 30.7,
-    "spirit": 78.7
+    "inspiration": 20.7,
+    "spirit": 80.8
   },
   "needs_prev": {
     "rest": 65.4,
@@ -108,7 +108,7 @@
     "inspiration": 50.7,
     "spirit": 74.3
   },
-  "needs_at": "2026-12-29T02:36:44+00:00",
+  "needs_at": "2026-12-29T02:39:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3282,5 +3282,5 @@
       }
     }
   },
-  "exported": "2026-12-29T02:36:44+00:00"
+  "exported": "2026-12-29T02:39:46+00:00"
 }
