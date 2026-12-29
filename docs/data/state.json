@@ -88,7 +88,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-29T21:00:41+00:00",
+    "applied_until": "2026-12-29T21:30:38+00:00",
     "live_thought": {
       "text": "Stone's heat keeps the chill at bay.",
       "time": "2026-12-29T21:00:41+00:00"
@@ -96,18 +96,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-29T21:30:36+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-29T21:30:39+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "log the sizes and locations of the stones in the courtyard wall and collect any usable shards",
+    "thought": "The fire is humming, the crows are rattling the stones, and I have a few shards left to log."
   },
   "needs": {
-    "rest": 69.7,
-    "warmth": 82.7,
+    "rest": 70.6,
+    "warmth": 83.2,
     "inspiration": 59.4,
-    "spirit": 81.5
+    "spirit": 80.7
   },
   "needs_prev": {
     "rest": 69.7,
@@ -115,7 +115,7 @@
     "inspiration": 59.4,
     "spirit": 81.5
   },
-  "needs_at": "2026-12-29T21:30:36+00:00",
+  "needs_at": "2026-12-29T21:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3329,5 +3329,5 @@
       }
     }
   },
-  "exported": "2026-12-29T21:30:36+00:00"
+  "exported": "2026-12-29T21:30:39+00:00"
 }

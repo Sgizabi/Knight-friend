@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-29T21:30:36+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-29T21:30:39+00:00",
+  "place": "courtyard",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "log the sizes and locations of the stones in the courtyard wall and collect any usable shards",
+  "thought": "The fire is humming, the crows are rattling the stones, and I have a few shards left to log."
 }
