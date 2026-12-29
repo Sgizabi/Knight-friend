@@ -91,11 +91,16 @@
           "Dreams of a smoother puzzle."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-29T03:30:37+00:00",
+    "live_thought": {
+      "text": "Snow piles on the stone, I keep shaping the metal.",
+      "time": "2026-12-29T03:30:37+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T02:40:49+00:00",
+    "since": "2026-12-29T03:30:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 49.3,
+    "warmth": 86.0,
+    "inspiration": 10.7,
+    "spirit": 81.3
+  },
+  "needs_prev": {
     "rest": 50.4,
     "warmth": 86.4,
     "inspiration": 10.7,
     "spirit": 82.7
   },
-  "needs_prev": {
-    "rest": 65.4,
-    "warmth": 86.0,
-    "inspiration": 50.7,
-    "spirit": 74.3
-  },
-  "needs_at": "2026-12-29T02:40:49+00:00",
+  "needs_at": "2026-12-29T03:30:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3016,7 +3021,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T02:40:49+00:00",
+    "updated": "2026-12-29T03:30:37+00:00",
     "seen_until": "2026-12-29T02:25:39+00:00"
   },
   "gift_count": 1,
@@ -3170,16 +3175,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T02:00:00+00:00",
-      "end": "2026-12-29T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "deer",
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-29T03:00:00+00:00",
       "end": "2026-12-29T04:00:00+00:00",
       "kinds": [
@@ -3229,6 +3224,17 @@
       "end": "2026-12-29T10:00:00+00:00",
       "kinds": [
         "owl"
+      ]
+    },
+    {
+      "start": "2026-12-29T10:00:00+00:00",
+      "end": "2026-12-29T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "owl",
+        "ducks"
       ]
     }
   ],
@@ -3288,5 +3294,5 @@
       }
     }
   },
-  "exported": "2026-12-29T02:40:49+00:00"
+  "exported": "2026-12-29T03:30:38+00:00"
 }
