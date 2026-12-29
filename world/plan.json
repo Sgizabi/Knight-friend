@@ -52,5 +52,10 @@
         "Wonder if the roof will hold the next storm."
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-29T22:00:45+00:00",
+  "live_thought": {
+    "text": "Fire's glow keeps the chill at bay.",
+    "time": "2026-12-29T22:00:45+00:00"
+  }
 }

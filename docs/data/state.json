@@ -97,11 +97,16 @@
           "Wonder if the roof will hold the next storm."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-29T22:00:45+00:00",
+    "live_thought": {
+      "text": "Fire's glow keeps the chill at bay.",
+      "time": "2026-12-29T22:00:45+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T21:31:42+00:00",
+    "since": "2026-12-29T22:00:45+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -109,18 +114,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.6,
+    "warmth": 82.8,
+    "inspiration": 71.4,
+    "spirit": 79.9
+  },
+  "needs_prev": {
     "rest": 67.6,
     "warmth": 83.2,
     "inspiration": 71.4,
     "spirit": 80.7
   },
-  "needs_prev": {
-    "rest": 69.7,
-    "warmth": 82.7,
-    "inspiration": 59.4,
-    "spirit": 81.5
-  },
-  "needs_at": "2026-12-29T21:31:42+00:00",
+  "needs_at": "2026-12-29T22:00:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3028,7 +3033,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T21:31:42+00:00",
+    "updated": "2026-12-29T22:00:45+00:00",
     "seen_until": "2026-12-29T21:25:38+00:00"
   },
   "gift_count": 1,
@@ -3188,19 +3193,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T21:00:00+00:00",
-      "end": "2026-12-29T22:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-29T22:00:00+00:00",
       "end": "2026-12-29T23:00:00+00:00",
       "kinds": [
@@ -3271,6 +3263,13 @@
         "fox",
         "cat"
       ]
+    },
+    {
+      "start": "2026-12-30T05:00:00+00:00",
+      "end": "2026-12-30T06:00:00+00:00",
+      "kinds": [
+        "owl"
+      ]
     }
   ],
   "creatures": {
@@ -3334,5 +3333,5 @@
       }
     }
   },
-  "exported": "2026-12-29T21:31:42+00:00"
+  "exported": "2026-12-29T22:00:45+00:00"
 }
