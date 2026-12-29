@@ -44,82 +44,41 @@
     "nights_slept_through": 155
   },
   "plan": {
-    "start": "2026-12-29T02:40:49+00:00",
+    "start": "2026-12-29T05:30:49+00:00",
     "mood": "restless",
+    "applied_until": "2026-12-29T05:30:49+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Cold stone still feels colder than the fire.",
-          "Wonder if the owl will come back tomorrow."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 30,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Need to file a new groove for the next puzzle piece.",
-          "Maybe I should try a different glass shape."
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 15,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Snow muffles everything, good for thinking.",
-          "The fox tracks are still fresh."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 45,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the night.",
-          "Dreams of a smoother puzzle."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-29T04:30:46+00:00",
-    "live_thought": {
-      "text": "Snow drifts against the stone, cold but quiet.",
-      "time": "2026-12-29T04:30:46+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T04:30:47+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-29T05:30:49+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 66.9,
+    "warmth": 83.9,
+    "inspiration": 16.0,
+    "spirit": 78.2
+  },
+  "needs_prev": {
     "rest": 64.8,
     "warmth": 82.8,
     "inspiration": 16.0,
     "spirit": 79.7
   },
-  "needs_prev": {
-    "rest": 54.3,
-    "warmth": 84.3,
-    "inspiration": 13.8,
-    "spirit": 80.5
-  },
-  "needs_at": "2026-12-29T04:30:47+00:00",
+  "needs_at": "2026-12-29T05:30:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -187,14 +146,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3021,7 +2980,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T04:30:46+00:00",
+    "updated": "2026-12-29T05:30:49+00:00",
     "seen_until": "2026-12-29T02:25:39+00:00"
   },
   "gift_count": 1,
@@ -3040,12 +2999,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-27T20:00:19+00:00",
-        "end": "2026-12-28T03:06:57+00:00",
-        "kind": "clear",
-        "intensity": 0.39
-      },
       {
         "start": "2026-12-28T03:06:57+00:00",
         "end": "2026-12-28T08:09:41+00:00",
@@ -3181,14 +3134,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T04:00:00+00:00",
-      "end": "2026-12-29T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-29T05:00:00+00:00",
       "end": "2026-12-29T06:00:00+00:00",
       "kinds": [
@@ -3242,6 +3187,19 @@
         "crows",
         "songbirds",
         "hares",
+        "flock",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-29T12:00:00+00:00",
+      "end": "2026-12-29T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
         "flock",
         "ducks"
       ]
@@ -3320,5 +3278,5 @@
       }
     }
   },
-  "exported": "2026-12-29T04:30:47+00:00"
+  "exported": "2026-12-29T05:30:49+00:00"
 }

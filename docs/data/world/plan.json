@@ -1,55 +1,14 @@
 {
-  "start": "2026-12-29T02:40:49+00:00",
+  "start": "2026-12-29T05:30:49+00:00",
   "mood": "restless",
+  "applied_until": "2026-12-29T05:30:49+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Cold stone still feels colder than the fire.",
-        "Wonder if the owl will come back tomorrow."
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 30,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to file a new groove for the next puzzle piece.",
-        "Maybe I should try a different glass shape."
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Snow muffles everything, good for thinking.",
-        "The fox tracks are still fresh."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 45,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the night.",
-        "Dreams of a smoother puzzle."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-29T04:30:46+00:00",
-  "live_thought": {
-    "text": "Snow drifts against the stone, cold but quiet.",
-    "time": "2026-12-29T04:30:46+00:00"
-  }
+  ]
 }
