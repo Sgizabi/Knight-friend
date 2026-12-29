@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-29T17:30:50+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-29T17:30:53+00:00",
+  "place": "raise:6",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue building the cabin on the north path",
+  "thought": "The cabin is almost done, just need another brace and a bit of finish work."
 }
