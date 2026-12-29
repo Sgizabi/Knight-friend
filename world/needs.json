@@ -1,13 +1,13 @@
 {
-  "rest": 91.0,
-  "warmth": 66.9,
+  "rest": 89.0,
+  "warmth": 65.8,
   "inspiration": 50.6,
-  "spirit": 72.2,
-  "updated": "2026-12-29T13:31:48+00:00",
+  "spirit": 71.7,
+  "updated": "2026-12-29T14:00:43+00:00",
   "previous": {
-    "rest": 100.0,
-    "warmth": 61.4,
-    "inspiration": 48.4,
-    "spirit": 69.5
+    "rest": 91.0,
+    "warmth": 66.9,
+    "inspiration": 50.6,
+    "spirit": 72.2
   }
 }
