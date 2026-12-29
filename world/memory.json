@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen a tool. I count stones on the broken stair, note each chip with chalk, and slip a shard into my pocket. I build stone‑fit puzzles and wedge shards to steady shelves. I mend the courtyard doorway, hearth, window, tower stair, east wall and roof, one thin strip at a time. I raise the forge, woodshed, glasshouse, bathhouse and the Stone Nook structures, then add a cabin and shed. I catalog inventory, write letters about odd visitors, and log each animal that passes: fox, hare, squirrel, crow, owl, hawk. I joke that the stone is my coworker and that the fire complains when I pop a puzzle piece. I fear the roof cracking more, and I keep a thin line marked in my notebook. I reuse broken glass as tiny wedges. I talk to the fire like a partner and keep a dry list of every repair. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 10.171,
-    "repair": 5.658,
-    "craft": 5.658,
-    "glass shards": 4.638,
-    "animal habits": 4.022,
-    "bird habits": 3.55,
-    "fire maintenance": 2.52,
-    "crows": 2.092,
-    "stone shapes": 1.945,
-    "puzzle tweaks": 1.882,
-    "roof stability": 1.807,
-    "fire jokes": 1.358,
-    "local wildlife": 1.0,
-    "cloudy weather": 1.0
+    "stone puzzles": 9.764,
+    "repair": 5.432,
+    "craft": 5.432,
+    "glass shards": 4.452,
+    "bird habits": 4.408,
+    "animal habits": 3.861,
+    "fire maintenance": 2.419,
+    "crows": 2.008,
+    "stone shapes": 1.867,
+    "puzzle tweaks": 1.807,
+    "roof stability": 1.735,
+    "fire jokes": 1.304,
+    "stone patterns": 1.0,
+    "weather changes": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 1,
+  "entries_since_condense": 2,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -49,9 +49,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 155,
-      "strength": 6.492,
-      "last": "2026-12-29T15:30:43+00:00"
+      "times": 156,
+      "strength": 7.192,
+      "last": "2026-12-29T21:30:40+00:00"
     },
     {
       "slug": "stone-fit-puzzle",
@@ -62,7 +62,7 @@
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
       "times": 42,
-      "strength": 12.348,
+      "strength": 11.854,
       "last": "2026-12-29T19:30:46+00:00"
     }
   ],
@@ -82,7 +82,7 @@
     "Stone's heat keeps the chill at bay."
   ],
   "last_glance": "2026-12-29T21:00:41+00:00",
-  "visits_seen_until": "2026-12-29T19:25:43+00:00",
+  "visits_seen_until": "2026-12-29T21:25:38+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,8 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "cloudy weather",
-    "local wildlife",
-    "stone puzzles"
+    "bird habits",
+    "stone patterns",
+    "weather changes"
   ]
 }

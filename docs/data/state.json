@@ -39,74 +39,79 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 329,
-    "last_wake": "2026-12-29T19:31:47+00:00",
+    "wakeups": 330,
+    "last_wake": "2026-12-29T21:31:42+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T19:31:47+00:00",
-    "mood": "amused",
+    "start": "2026-12-29T21:31:42+00:00",
+    "mood": "content",
     "steps": [
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "finish testing the new wedge",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Does this shard hold up under pressure?"
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 15,
-        "emote": "dots",
-        "note": "check for mouse tracks",
-        "thoughts": [
-          "Tiny footprints, good detective work."
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 10,
-        "emote": "heart",
-        "note": "watch the clouds drift",
-        "thoughts": [
-          "Clouds look like loose stones."
+          "These shards make decent wedges."
         ]
       },
       {
         "place": "fire",
         "action": "sit",
-        "minutes": 25,
-        "emote": "music",
-        "note": "warm up before dinner",
+        "minutes": 15,
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Fire, you’re finally quiet."
+          "Warmth is nice, but the fire could be fed better."
+        ]
+      },
+      {
+        "place": "bookshelf",
+        "action": "read",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Need a new list for the glass pieces."
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 15,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Seedlings look healthy under the clouds."
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Wonder if the roof will hold the next storm."
         ]
       }
-    ],
-    "applied_until": "2026-12-29T21:30:38+00:00",
-    "live_thought": {
-      "text": "Stone's heat keeps the chill at bay.",
-      "time": "2026-12-29T21:00:41+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T21:30:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-29T21:31:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "log the sizes and locations of the stones in the courtyard wall and collect any usable shards",
-    "thought": "The fire is humming, the crows are rattling the stones, and I have a few shards left to log."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 70.6,
+    "rest": 67.6,
     "warmth": 83.2,
-    "inspiration": 59.4,
+    "inspiration": 71.4,
     "spirit": 80.7
   },
   "needs_prev": {
@@ -115,7 +120,7 @@
     "inspiration": 59.4,
     "spirit": 81.5
   },
-  "needs_at": "2026-12-29T21:30:39+00:00",
+  "needs_at": "2026-12-29T21:31:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3018,13 +3023,13 @@
     "repair",
     "craft",
     "glass shards",
-    "animal habits"
+    "bird habits"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T21:00:41+00:00",
-    "seen_until": "2026-12-29T19:25:43+00:00"
+    "updated": "2026-12-29T21:31:42+00:00",
+    "seen_until": "2026-12-29T21:25:38+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3329,5 +3334,5 @@
       }
     }
   },
-  "exported": "2026-12-29T21:30:39+00:00"
+  "exported": "2026-12-29T21:31:42+00:00"
 }
