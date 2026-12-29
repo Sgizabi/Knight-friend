@@ -39,85 +39,60 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 330,
-    "last_wake": "2026-12-29T21:31:42+00:00",
+    "wakeups": 331,
+    "last_wake": "2026-12-29T23:27:46+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T21:31:42+00:00",
+    "start": "2026-12-29T23:27:46+00:00",
     "mood": "content",
     "steps": [
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "The fire is still a bit shy today."
+        ]
+      },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "These shards make decent wedges."
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Warmth is nice, but the fire could be fed better."
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "read",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Need a new list for the glass pieces."
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Seedlings look healthy under the clouds."
+          "Maybe a small box for the shards would help."
         ]
       },
       {
         "place": "stone-nook",
-        "action": "sit",
+        "action": "gaze",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "dots",
         "note": "",
         "thoughts": [
-          "Wonder if the roof will hold the next storm."
+          "The deer out there look like they’re waiting for dusk."
         ]
       }
-    ],
-    "applied_until": "2026-12-29T23:26:41+00:00",
-    "live_thought": {
-      "text": "The fire flickers, its heat nudges my bones.",
-      "time": "2026-12-29T23:00:49+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-29T23:26:43+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-29T23:27:46+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "swap a fresh shard into the puzzle and observe stability",
-    "thought": "The fire murmurs while the hare nudges a slab, feels like a good time to tweak the puzzle."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 66.2,
+    "rest": 62.2,
     "warmth": 80.9,
-    "inspiration": 74.7,
-    "spirit": 77.8
+    "inspiration": 64.7,
+    "spirit": 80.0
   },
   "needs_prev": {
     "rest": 65.3,
@@ -125,7 +100,7 @@
     "inspiration": 74.7,
     "spirit": 78.4
   },
-  "needs_at": "2026-12-29T23:26:43+00:00",
+  "needs_at": "2026-12-29T23:27:46+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3033,8 +3008,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T23:00:49+00:00",
-    "seen_until": "2026-12-29T21:25:38+00:00"
+    "updated": "2026-12-29T23:27:46+00:00",
+    "seen_until": "2026-12-29T23:21:41+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3328,5 +3303,5 @@
       }
     }
   },
-  "exported": "2026-12-29T23:26:43+00:00"
+  "exported": "2026-12-29T23:27:46+00:00"
 }
