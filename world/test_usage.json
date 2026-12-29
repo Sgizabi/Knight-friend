@@ -1,19 +1,13 @@
 {
-  "date": "2026-12-28",
-  "tokens": 23221,
+  "date": "2026-12-29",
+  "tokens": 33406,
   "by_model": {
-    "qwen/qwen3.8-27b": 3085,
-    "openai/gpt-oss-120b": 19031,
-    "openai/gpt-oss-20b": 1105
+    "openai/gpt-oss-120b": 33406
   },
   "runs": [
     {
-      "note": "7B: Glassbeak, lookalike, return",
-      "tokens": 14001
-    },
-    {
-      "note": "his note, with what it did first",
-      "tokens": 9220
+      "note": "Building designs, 14",
+      "tokens": 33406
     }
   ]
 }
