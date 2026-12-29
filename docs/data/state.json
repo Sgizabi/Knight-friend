@@ -87,11 +87,16 @@
           "Logs are dry enough, fire will warm better"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-29T16:00:47+00:00",
+    "live_thought": {
+      "text": "The stone desk feels solid, ink ready.",
+      "time": "2026-12-29T16:00:47+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T15:31:45+00:00",
+    "since": "2026-12-29T16:00:47+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 84.8,
+    "warmth": 75.8,
+    "inspiration": 63.8,
+    "spirit": 69.8
+  },
+  "needs_prev": {
     "rest": 85.0,
     "warmth": 72.4,
     "inspiration": 63.8,
     "spirit": 70.2
   },
-  "needs_prev": {
-    "rest": 87.6,
-    "warmth": 71.5,
-    "inspiration": 51.8,
-    "spirit": 70.7
-  },
-  "needs_at": "2026-12-29T15:31:45+00:00",
+  "needs_at": "2026-12-29T16:00:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -178,14 +183,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3012,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T15:31:45+00:00",
+    "updated": "2026-12-29T16:00:47+00:00",
     "seen_until": "2026-12-29T15:25:40+00:00"
   },
   "gift_count": 1,
@@ -3166,19 +3171,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-29T15:00:00+00:00",
-      "end": "2026-12-29T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "cat",
-        "herd",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2026-12-29T16:00:00+00:00",
       "end": "2026-12-29T17:00:00+00:00",
       "kinds": [
@@ -3258,6 +3250,18 @@
         "flock",
         "hawk"
       ]
+    },
+    {
+      "start": "2026-12-29T23:00:00+00:00",
+      "end": "2026-12-30T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -3321,5 +3325,5 @@
       }
     }
   },
-  "exported": "2026-12-29T15:31:45+00:00"
+  "exported": "2026-12-29T16:00:47+00:00"
 }
