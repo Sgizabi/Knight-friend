@@ -89,18 +89,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-29T02:30:40+00:00",
+    "since": "2026-12-29T02:33:42+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
-    "note": "refine the interlocking blocks and test new glass shard slots",
-    "thought": "The fire's steady crackle feels like a coworker. My hands are still itching to shape the stone puzzle, but the roof crack nags at me. I could count stones again"
+    "note": "refine interlocking blocks and test new glass shard slots",
+    "thought": "The fire's steady crackle makes me want to finish the puzzle before the snow thickens."
   },
   "needs": {
-    "rest": 66.4,
+    "rest": 62.4,
     "warmth": 86.4,
-    "inspiration": 50.7,
-    "spirit": 73.7
+    "inspiration": 40.7,
+    "spirit": 76.3
   },
   "needs_prev": {
     "rest": 65.4,
@@ -108,7 +108,7 @@
     "inspiration": 50.7,
     "spirit": 74.3
   },
-  "needs_at": "2026-12-29T02:30:40+00:00",
+  "needs_at": "2026-12-29T02:33:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3282,5 +3282,5 @@
       }
     }
   },
-  "exported": "2026-12-29T02:30:40+00:00"
+  "exported": "2026-12-29T02:33:42+00:00"
 }
