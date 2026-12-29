@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-29T16:00:47+00:00",
+    "applied_until": "2026-12-29T16:30:42+00:00",
     "live_thought": {
-      "text": "The stone desk feels solid, ink ready.",
-      "time": "2026-12-29T16:00:47+00:00"
+      "text": "Stone nook, cold stone under me, fire whispers.",
+      "time": "2026-12-29T16:30:42+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-29T16:00:47+00:00",
+    "since": "2026-12-29T16:30:42+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 84.0,
+    "warmth": 73.8,
+    "inspiration": 66.1,
+    "spirit": 69.4
+  },
+  "needs_prev": {
     "rest": 84.8,
     "warmth": 75.8,
     "inspiration": 63.8,
     "spirit": 69.8
   },
-  "needs_prev": {
-    "rest": 85.0,
-    "warmth": 72.4,
-    "inspiration": 63.8,
-    "spirit": 70.2
-  },
-  "needs_at": "2026-12-29T16:00:47+00:00",
+  "needs_at": "2026-12-29T16:30:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3017,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-29T16:00:47+00:00",
+    "updated": "2026-12-29T16:30:42+00:00",
     "seen_until": "2026-12-29T15:25:40+00:00"
   },
   "gift_count": 1,
@@ -3101,6 +3101,12 @@
         "end": "2026-12-30T22:19:07+00:00",
         "kind": "clear",
         "intensity": 0.5
+      },
+      {
+        "start": "2026-12-30T22:19:07+00:00",
+        "end": "2026-12-31T03:08:14+00:00",
+        "kind": "cloudy",
+        "intensity": 0.73
       }
     ],
     "effects": {
@@ -3325,5 +3331,5 @@
       }
     }
   },
-  "exported": "2026-12-29T16:00:47+00:00"
+  "exported": "2026-12-29T16:30:42+00:00"
 }
