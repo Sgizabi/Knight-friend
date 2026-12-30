@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-30T03:00:42+00:00",
   "recent_thoughts": [
-    "Stone cold mist, crows watch, I drift.",
     "Stone warms, mist curls, I watch the fire flicker.",
     "Stone cold, crows watch, I watch the mist curl.",
     "Stone cold mist curls, fire crackles, I watch the shadows dance.",
@@ -79,7 +78,8 @@
     "The stone feels steady under my hands, I’ll keep at this puzzle.",
     "The fire crackles, stone cools my boots.",
     "The stone feels steady, crows watch, I’ll keep working the piece.",
-    "Stone nook, crows watch, fire crackles, I feel steady."
+    "Stone nook, crows watch, fire crackles, I feel steady.",
+    "A lute string for a wandering song"
   ],
   "last_glance": "2026-12-30T20:30:40+00:00",
   "visits_seen_until": "2026-12-30T19:25:37+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261230",
-  "beings_since": [],
-  "last_encounter": "2026-12-30T02:33:21+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-30T21:00:56+00:00",
+      "kind": "traveller",
+      "text": "Someone is coming along the old road, on foot. You see a traveller on foot who has stopped on the road outside your south wall, looking over it at the keep. This one is a minstrel: a bright, patched doublet, a cap with a long feather, and a lute slung on their back. They give their name as Emmot. You chose to watch: I keep my eyes on the doorway while the fire crackles. I stay ready but don’t move. What happened: You watch for whatever is coming. Then it is here. You chose to offer: I call out, offering the spare lute string I kept on the desk. What happened: Emmot is glad of what you offer. Emmot takes the string from the wall and tucks it into his tunic, then tips his hat and walks away down the road. He hums a low tune as he goes, the lute strapped tight to his back. Emmot says: \"A good trade for a stranger. May your walls stay high and your hearth stay warm.\" Emmot leaves you something: a spare lute string."
+    }
+  ],
+  "last_encounter": "2026-12-30T21:02:18+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

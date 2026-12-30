@@ -328,6 +328,14 @@
       "first": "2026-12-27T14:41:00+00:00",
       "count": 1,
       "last": "2026-12-27T14:41:00+00:00"
+    },
+    "traveller-2026-12-30-881": {
+      "regard": 1,
+      "worked": [
+        "I call out, offering the spare lute string I kept on the desk."
+      ],
+      "name": "Emmot the minstrel",
+      "note": "He stopped at the south wall, tipped his hat, played a chord, and took the spare string I offered."
     }
   },
   "neighbours": {

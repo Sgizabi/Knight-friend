@@ -1852,6 +1852,27 @@
         "name": "Emmot",
         "who": "a minstrel",
         "they": "he"
+      },
+      "queued": true,
+      "queued_at": "2026-12-30T21:00:56+00:00",
+      "chose": {
+        "choice": "offer",
+        "at": "2026-12-30T21:02:15+00:00"
+      },
+      "where": "keep",
+      "caption": "Emmot is glad of what you offer. Emmot takes the string from the wall and tucks it into his tunic, then tips his hat and walks away down the road. He hums a low tune as he goes, the lute strapped tight to his back. Emmot says: \"A good trade",
+      "caption_at": "2026-12-30T21:02:17+00:00",
+      "met": {
+        "outcome": "good",
+        "steps": 2,
+        "time": "2026-12-30T21:02:18+00:00"
+      },
+      "seen": true,
+      "mind": {
+        "why": "Seeking a listener for a new verse about the plain's strange diggings.",
+        "approach": "friendly",
+        "doing": "It stops at the wall, tips its hat, and leans down to look at the sleeping figure by the fire. It plucks a single, soft chord on the lute to test the air.",
+        "says": "Good day, sir. I hope I do not wake you, but the road is quiet and my lute is restless."
       }
     },
     {

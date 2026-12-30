@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-30T21:02:15+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "heart",
-  "note": "I call out, offering the spare lute string I kept on the desk.",
-  "thought": "A lute needs a string, I have one spare"
+  "awake": false,
+  "since": "2026-12-30T21:02:19+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }
