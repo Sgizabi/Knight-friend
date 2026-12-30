@@ -1,20 +1,20 @@
 {
   "summary": "I wake each day to the crackle of the fire and a pile of stones. Mornings are for sharpening tools and measuring the courtyard stones with my thumb. I count the steps on the broken stair before I climb, and I keep a list of every shard I collect. The stone‑fit puzzle occupies my evenings; I swap shards, note chips, and plan repairs. Mice and a fox visit the woodshed, and I watch the birds on the sill while the fire hums like a coworker. I talk to the fire about the roof, fearing it might collapse. I catalog lantern handles, glass shards, and the odd creature that wanders by. My notes are short, the work is practical. I reuse broken glass as tiny wedges and I keep a record of each repair. When a hare nudges a slab or a mole‑snouted digger lingers, I pause and note it. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 11.152,
-    "animal habits": 4.794,
-    "repair": 4.252,
-    "craft": 4.252,
-    "glass shards": 3.485,
-    "bird habits": 3.45,
-    "roof stability": 2.207,
-    "roof integrity": 1.96,
-    "fire maintenance": 1.893,
-    "crows": 1.572,
-    "stone shapes": 1.461,
-    "puzzle tweaks": 1.415,
-    "fire jokes": 1.021,
-    "fog": 1.0
+    "stone puzzles": 10.706,
+    "animal habits": 4.602,
+    "repair": 4.082,
+    "craft": 4.082,
+    "glass shards": 3.346,
+    "bird habits": 3.312,
+    "roof stability": 3.119,
+    "roof integrity": 1.882,
+    "fire maintenance": 1.817,
+    "crows": 1.509,
+    "stone shapes": 1.403,
+    "puzzle tweaks": 1.358,
+    "bird patterns": 1.0,
+    "glass shard uses": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 156,
-      "strength": 5.629,
+      "strength": 5.404,
       "last": "2026-12-29T21:30:40+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 51,
-      "strength": 17.041,
-      "last": "2026-12-30T17:30:44+00:00"
+      "times": 52,
+      "strength": 17.319,
+      "last": "2026-12-30T19:30:39+00:00"
     }
   ],
   "last_long": "2026-12-30T03:00:42+00:00",
@@ -82,7 +82,7 @@
     "The fire crackles, stone cools my boots."
   ],
   "last_glance": "2026-12-30T19:00:43+00:00",
-  "visits_seen_until": "2026-12-30T17:25:41+00:00",
+  "visits_seen_until": "2026-12-30T19:25:37+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,8 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "duck behavior",
-    "fog",
-    "roof integrity"
+    "bird patterns",
+    "glass shard uses",
+    "roof stability",
+    "weather changes"
   ]
 }

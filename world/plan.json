@@ -1,6 +1,6 @@
 {
-  "start": "2026-12-30T17:31:45+00:00",
-  "mood": "restless",
+  "start": "2026-12-30T19:31:41+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "fire",
@@ -9,43 +9,38 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire's crackle feels louder today"
-      ]
-    },
-    {
-      "place": "tower",
-      "action": "pace",
-      "minutes": 15,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Count the steps again, just in case"
+        "The flames seem extra chatty today"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 25,
-      "emote": "dots",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Replace the nicked shard with a fresh one"
+        "Need to sharpen the chisel a bit"
       ]
     },
     {
-      "place": "glasshouse",
+      "place": "stone-nook",
       "action": "gaze",
-      "minutes": 15,
-      "emote": "heart",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Those seedlings look greener in the fog"
+        "The rabbit vanished as quickly as it appeared"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Jot down the new shard position"
       ]
     }
-  ],
-  "applied_until": "2026-12-30T19:00:43+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone cools my boots.",
-    "time": "2026-12-30T19:00:43+00:00"
-  }
+  ]
 }

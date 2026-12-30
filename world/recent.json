@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T02:40:43+00:00",
-    "activity": "evening",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I kept counting the courtyard stones while the gale hammered the roof. Most blocks are the same size, but a few are oddly rounded, like someone tried to smooth them with a stone. The wind slipped a loose slab a millimeter and I nudged it back. A hare darted across the yard, ears flat, and vanished into the plain. The fire crackled louder whenever I shifted a stone, like it wanted credit. I found a tiny chip that could become a replacement for a missing corner. I slipped it into my pocket instead of a glass shard this time. The night feels louder than usual.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T13:32:41+00:00",
     "activity": "craft",
     "mood": "content",
@@ -542,6 +534,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I tried a new angle on the puzzle, using a shard I found in the woodshed corner. It fit, but the edge slipped a bit when I nudged it sideways. A duck waddled past the open window, staring at the stone pieces. I noted the fog is thicker than usual, might hide a leak.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T19:31:41+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I swapped another shard and the piece settled without a chip. The fire popped louder than usual, like it was trying to get my attention. A rabbit hopped past the stone‑nook path and stopped to sniff the air. I wondered if the clouds will bring rain soon.",
     "creations": []
   }
 ]
