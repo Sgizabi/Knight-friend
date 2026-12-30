@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-30T02:33:21+00:00",
+  "awake": true,
+  "since": "2026-12-30T03:00:42+00:00",
   "place": "fire",
   "action": "sit",
   "emote": "dots",
-  "note": "",
+  "note": "stirring by the fire",
   "thought": ""
 }
