@@ -1,51 +1,46 @@
 {
-  "start": "2026-12-30T01:31:40+00:00",
-  "mood": "content",
+  "start": "2026-12-30T03:10:53+00:00",
+  "mood": "curious",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "spark",
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "The fire's heat feels steady tonight."
+        "The fire seems more cooperative tonight"
       ]
     },
     {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 25,
-      "emote": "spark",
+      "place": "fire",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Need to smooth that chipped edge before it spreads."
+        "Did those creatures really hear me?"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Need to log the diggers in the inventory"
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
-      "minutes": 15,
-      "emote": "spark",
+      "minutes": 20,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fox might come back; I should leave a small crumb."
-      ]
-    },
-    {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 30,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the night."
+        "The overcast sky makes the stones look dull"
       ]
     }
-  ],
-  "applied_until": "2026-12-30T02:30:40+00:00",
-  "live_thought": {
-    "text": "Mushroom‑back badgers just vanished after sniffing the fire.",
-    "time": "2026-12-30T02:33:21+00:00"
-  }
+  ]
 }

@@ -1,20 +1,20 @@
 {
   "summary": "I wake before the fire and sharpen a tool. I count stones on the broken stair, note each chip with chalk, and slip a shard into my pocket. I build stone‑fit puzzles and wedge shards to steady shelves. I mend the courtyard doorway, hearth, window, tower stair, east wall and roof, one thin strip at a time. I raise the forge, woodshed, glasshouse, bathhouse and the Stone Nook structures, then add a cabin and shed. I catalog inventory, write letters about odd visitors, and log each animal that passes: fox, hare, squirrel, crow, owl, hawk. I joke that the stone is my coworker and that the fire complains when I pop a puzzle piece. I fear the roof cracking more, and I keep a thin line marked in my notebook. I reuse broken glass as tiny wedges. I talk to the fire like a partner and keep a dry list of every repair. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 10.958,
-    "repair": 5.006,
-    "craft": 5.006,
-    "animal habits": 4.559,
-    "glass shards": 4.103,
-    "bird habits": 4.063,
-    "roof stability": 2.599,
-    "fire maintenance": 2.229,
-    "crows": 1.851,
-    "stone shapes": 1.72,
-    "puzzle tweaks": 1.666,
-    "fire jokes": 1.202,
-    "glass repair": 1.0,
-    "mouse behavior": 0.96
+    "stone puzzles": 11.52,
+    "repair": 4.806,
+    "craft": 4.806,
+    "animal habits": 4.377,
+    "glass shards": 3.939,
+    "bird habits": 3.9,
+    "roof stability": 2.495,
+    "fire maintenance": 2.14,
+    "crows": 1.777,
+    "stone shapes": 1.651,
+    "puzzle tweaks": 1.599,
+    "fire jokes": 1.154,
+    "diggers": 1.0,
+    "fire heat": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 4,
+  "entries_since_condense": 5,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 156,
-      "strength": 6.628,
+      "strength": 6.363,
       "last": "2026-12-29T21:30:40+00:00"
     },
     {
@@ -61,12 +61,12 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 44,
-      "strength": 12.806,
-      "last": "2026-12-30T01:30:38+00:00"
+      "times": 48,
+      "strength": 16.134,
+      "last": "2026-12-30T03:09:52+00:00"
     }
   ],
-  "last_long": "2026-12-29T02:30:37+00:00",
+  "last_long": "2026-12-30T03:00:42+00:00",
   "recent_thoughts": [
     "The fire's glow keeps the cold at bay.",
     "Mouse tracks lead to a fresh crumb, maybe a snack for the stone.",
@@ -82,7 +82,7 @@
     "Mushroom‑back badgers just vanished after sniffing the fire."
   ],
   "last_glance": "2026-12-30T02:00:42+00:00",
-  "visits_seen_until": "2026-12-30T01:25:36+00:00",
+  "visits_seen_until": "2026-12-30T02:55:44+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -90,13 +90,7 @@
   },
   "questions_waiting": [],
   "questions_date": "20261229",
-  "beings_since": [
-    {
-      "time": "2026-12-30T02:30:40+00:00",
-      "kind": "burrow2",
-      "text": "Fresh mounds of earth push up across the plain, one after another, coming toward the keep. A muffled digging under the plain. Then you see it: two broad, low diggers like big badgers with a mole's snout and spade claws, in leather aprons, with clusters of glowing mushrooms growing on their backs like lanterns; they push up out of fresh mounds of earth on the plain, sniff the air, and call down into the ground. You chose to prepare: I put the fire aside, stoke it a bit more, and check the door latch. What happened: You get things ready before it comes. Then it is here. You chose to watch: I keep the fire low and watch them from the doorway. What happened: You watch. It goes on with whatever it came for. They freeze in the fresh dirt, their mushroom-lit faces tilting toward the doorway as they sniff the air near the hearth. What it seems to want: to find out where the little one went. You chose to speak: I step forward, raise my voice, and ask where the little one went. What happened: You speak; if it hears, it gives no sign. The two diggers press their snouts flat against the cold mud, trembling, then sink backward into the fading light of their mushroom-lit forms. In its own time, it goes."
-    }
-  ],
+  "beings_since": [],
   "last_encounter": "2026-12-30T02:33:21+00:00",
   "games": {
     "tictactoe": {
@@ -119,9 +113,9 @@
     "story": 0
   },
   "last_interests": [
-    "animal habits",
-    "glass repair",
-    "roof stability",
+    "crow behavior",
+    "diggers",
+    "fire heat",
     "stone puzzles"
   ]
 }

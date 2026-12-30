@@ -39,75 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 332,
-    "last_wake": "2026-12-30T01:31:40+00:00",
+    "wakeups": 333,
+    "last_wake": "2026-12-30T03:10:53+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-30T01:31:40+00:00",
-    "mood": "content",
+    "start": "2026-12-30T03:10:53+00:00",
+    "mood": "curious",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "spark",
+        "emote": "cloud",
         "note": "",
         "thoughts": [
-          "The fire's heat feels steady tonight."
+          "The fire seems more cooperative tonight"
         ]
       },
       {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 25,
-        "emote": "spark",
+        "place": "fire",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to smooth that chipped edge before it spreads."
+          "Did those creatures really hear me?"
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Need to log the diggers in the inventory"
         ]
       },
       {
         "place": "stone-nook",
         "action": "gaze",
-        "minutes": 15,
-        "emote": "spark",
+        "minutes": 20,
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "The fox might come back; I should leave a small crumb."
-        ]
-      },
-      {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 30,
-        "emote": "spark",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the night."
+          "The overcast sky makes the stones look dull"
         ]
       }
-    ],
-    "applied_until": "2026-12-30T03:00:44+00:00",
-    "live_thought": {
-      "text": "Mushroom‑back badgers just vanished after sniffing the fire.",
-      "time": "2026-12-30T02:33:21+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-30T03:09:51+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-30T03:10:53+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "place the shard, check for wobble, record any chips",
-    "thought": "The fire is steady, the mushroom‑lit diggers have gone. I have a fresh shard to test."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 56.9,
+    "rest": 52.9,
     "warmth": 80.4,
-    "inspiration": 34.5,
-    "spirit": 83.5
+    "inspiration": 24.5,
+    "spirit": 85.2
   },
   "needs_prev": {
     "rest": 58.7,
@@ -115,7 +110,7 @@
     "inspiration": 62.4,
     "spirit": 78.0
   },
-  "needs_at": "2026-12-30T03:09:51+00:00",
+  "needs_at": "2026-12-30T03:10:54+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3023,8 +3018,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T02:33:21+00:00",
-    "seen_until": "2026-12-30T01:25:36+00:00"
+    "updated": "2026-12-30T03:10:53+00:00",
+    "seen_until": "2026-12-30T02:55:44+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3329,5 +3324,5 @@
       }
     }
   },
-  "exported": "2026-12-30T03:09:51+00:00"
+  "exported": "2026-12-30T03:10:54+00:00"
 }
