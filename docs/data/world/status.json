@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-30T01:30:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-30T01:31:40+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "test the new piece and note its stability",
-  "thought": "The fire keeps muttering about the latest shard, so I’ll see if it fits."
+  "note": "",
+  "thought": ""
 }

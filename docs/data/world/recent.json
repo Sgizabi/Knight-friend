@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-22T01:31:43+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I placed the new stone puzzle on the table and gave it a quick twist. The pieces settled with a soft click. The cat glanced away, unimpressed. A hawk circled above the courtyard, then vanished. The glass shards in my coat jingled louder as I moved.",
-    "creations": []
-  },
-  {
     "time": "2026-12-22T02:40:59+00:00",
     "activity": "evening",
     "mood": "content",
@@ -538,6 +530,15 @@
     "mood": "content",
     "emote": "music",
     "text": "I tried another stone‑fit piece and the new shard settled without a wobble. A mouse slipped out of the woodshed again, sniffed the pile, and scurried away when I nudged it. The overcast sky kept the light steady, so I could see the tiny cracks in the glass more clearly. I think I’ll find a better spot for the shards.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T01:31:40+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "spark",
+    "text": "The new glass piece fit snugly, but the edge chipped when I pressed too hard. A fox lingered at the wall, watching me work. I set the puzzle aside and noted the chip for later repair.",
     "creations": []
   }
 ]

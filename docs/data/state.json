@@ -39,65 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 331,
-    "last_wake": "2026-12-29T23:27:46+00:00",
+    "wakeups": 332,
+    "last_wake": "2026-12-30T01:31:40+00:00",
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-29T23:27:46+00:00",
+    "start": "2026-12-30T01:31:40+00:00",
     "mood": "content",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "The fire is still a bit shy today."
+          "The fire's heat feels steady tonight."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
-        "minutes": 20,
-        "emote": "question",
+        "minutes": 25,
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "Maybe a small box for the shards would help."
+          "Need to smooth that chipped edge before it spreads."
         ]
       },
       {
         "place": "stone-nook",
         "action": "gaze",
-        "minutes": 20,
-        "emote": "dots",
+        "minutes": 15,
+        "emote": "spark",
         "note": "",
         "thoughts": [
-          "The deer out there look like they’re waiting for dusk."
+          "The fox might come back; I should leave a small crumb."
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 30,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Hope the roof holds through the night."
         ]
       }
-    ],
-    "applied_until": "2026-12-30T01:30:36+00:00",
-    "live_thought": {
-      "text": "The fire's crackle feels like stone gossip.",
-      "time": "2026-12-30T01:00:38+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-30T01:30:37+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-30T01:31:40+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "test the new piece and note its stability",
-    "thought": "The fire keeps muttering about the latest shard, so I’ll see if it fits."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 63.7,
+    "rest": 59.7,
     "warmth": 82.2,
-    "inspiration": 67.0,
-    "spirit": 77.1
+    "inspiration": 57.0,
+    "spirit": 79.4
   },
   "needs_prev": {
     "rest": 62.6,
@@ -105,7 +110,7 @@
     "inspiration": 67.0,
     "spirit": 77.8
   },
-  "needs_at": "2026-12-30T01:30:37+00:00",
+  "needs_at": "2026-12-30T01:31:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3007,14 +3012,14 @@
     "stone puzzles",
     "repair",
     "craft",
-    "glass shards",
-    "bird habits"
+    "animal habits",
+    "glass shards"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T01:00:38+00:00",
-    "seen_until": "2026-12-29T23:21:41+00:00"
+    "updated": "2026-12-30T01:31:40+00:00",
+    "seen_until": "2026-12-30T01:25:36+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3310,5 +3315,5 @@
       }
     }
   },
-  "exported": "2026-12-30T01:30:37+00:00"
+  "exported": "2026-12-30T01:31:40+00:00"
 }
