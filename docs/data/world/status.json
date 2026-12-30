@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-30T02:31:58+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I keep the fire low and watch them from the doorway.",
-  "thought": "Mushroom‑backed diggers. Curious, but could be trouble."
+  "since": "2026-12-30T02:33:17+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I step forward, raise my voice, and ask where the little one went.",
+  "thought": "Mushroom heads sniffing, maybe they just want the fire"
 }
