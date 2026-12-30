@@ -42,5 +42,10 @@
         "Check the roof for new cracks"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-30T14:00:38+00:00",
+  "live_thought": {
+    "text": "Stone warms, mist curls, I watch the fire flicker.",
+    "time": "2026-12-30T14:00:38+00:00"
+  }
 }
