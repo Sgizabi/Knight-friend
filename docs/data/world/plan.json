@@ -1,51 +1,36 @@
 {
-  "start": "2026-12-30T19:31:41+00:00",
-  "mood": "curious",
+  "start": "2026-12-30T21:31:42+00:00",
+  "mood": "content",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "The flames seem extra chatty today"
-      ]
-    },
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Need to sharpen the chisel a bit"
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "The rabbit vanished as quickly as it appeared"
+        "Fire's warmth feels like a coworker on a good day."
       ]
     },
     {
       "place": "desk",
       "action": "write",
       "minutes": 20,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Jot down the new shard position"
+        "Record the new lute string, maybe use it later."
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "cloud",
+      "note": "",
+      "thoughts": [
+        "Watch the crows settle as the sky darkens."
       ]
     }
-  ],
-  "applied_until": "2026-12-30T21:00:56+00:00",
-  "live_thought": {
-    "text": "A lute string for a wandering song",
-    "time": "2026-12-30T21:02:18+00:00"
-  }
+  ]
 }

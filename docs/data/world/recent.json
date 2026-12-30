@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T13:32:41+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I set the new handheld stone puzzle on the table. The pieces lock together without any wobble. The fire popped a little as the wind pushed harder against the roof. A crow landed on the low wall and stared at me for a moment before taking off. I slipped the puzzle into the desk drawer after testing it, then swept a stray glass shard from the floor into my coat pocket.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T15:32:00+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -543,6 +535,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I swapped another shard and the piece settled without a chip. The fire popped louder than usual, like it was trying to get my attention. A rabbit hopped past the stone‑nook path and stopped to sniff the air. I wondered if the clouds will bring rain soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T21:31:42+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "music",
+    "text": "I handed Emmot the spare lute string I kept on the desk. He thanked me, tucked it away and left another string as a return. The fire crackled a touch louder after the exchange, as if pleased. I slipped the new string into my own stash and noted the extra length. The sky stays clear, but a thin cloud line hints at evening soon.",
     "creations": []
   }
 ]
