@@ -96,12 +96,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-30T02:30:41+00:00",
-    "place": "courtyard",
-    "action": "stand",
+    "since": "2026-12-30T02:31:58+00:00",
+    "place": "window",
+    "action": "gaze",
     "emote": "exclaim",
-    "note": "I put the fire aside, stoke it a bit more, and check the door latch.",
-    "thought": "Mound's coming, better not get caught off guard"
+    "note": "I keep the fire low and watch them from the doorway.",
+    "thought": "Mushroom‑backed diggers. Curious, but could be trouble."
   },
   "needs": {
     "rest": 58.7,
@@ -115,7 +115,7 @@
     "inspiration": 57.0,
     "spirit": 78.7
   },
-  "needs_at": "2026-12-30T02:30:41+00:00",
+  "needs_at": "2026-12-30T02:31:58+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3255,8 +3255,8 @@
         "arrival": "mounds",
         "regard": 0,
         "chose": {
-          "choice": "prepare",
-          "at": "2026-12-30T02:30:41+00:00"
+          "choice": "watch",
+          "at": "2026-12-30T02:31:58+00:00"
         },
         "where": "keep",
         "render": "burrow2",
@@ -3323,5 +3323,5 @@
       }
     }
   },
-  "exported": "2026-12-30T02:30:41+00:00"
+  "exported": "2026-12-30T02:31:58+00:00"
 }
