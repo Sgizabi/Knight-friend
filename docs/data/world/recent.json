@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-23T15:32:00+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I paced the courtyard again, tapping each slab with my thumb. Two blocks felt a bit undersized, maybe they need a shim. A sparrow landed on fresh mortar and pecked at a crumb. The wind slipped through the roof opening, cooling the hearth a touch.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T17:31:43+00:00",
     "activity": "craft",
     "mood": "content",
@@ -544,6 +535,15 @@
     "mood": "content",
     "emote": "music",
     "text": "I handed Emmot the spare lute string I kept on the desk. He thanked me, tucked it away and left another string as a return. The fire crackled a touch louder after the exchange, as if pleased. I slipped the new string into my own stash and noted the extra length. The sky stays clear, but a thin cloud line hints at evening soon.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T23:31:49+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I kept at the stone‑fit puzzle. The new shard settled without a nick, but the piece felt looser than usual. A crow perched on the doorway lintel and stared while I worked.",
     "creations": []
   }
 ]

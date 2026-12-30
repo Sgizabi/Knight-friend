@@ -1,41 +1,46 @@
 {
-  "start": "2026-12-30T21:31:42+00:00",
-  "mood": "content",
+  "start": "2026-12-30T23:31:49+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "spark",
-      "note": "",
-      "thoughts": [
-        "Fire's warmth feels like a coworker on a good day."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
+      "place": "workbench",
+      "action": "work",
       "minutes": 20,
       "emote": "dots",
       "note": "",
       "thoughts": [
-        "Record the new lute string, maybe use it later."
+        "Need to check the loose piece later"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Wind will test the roof soon"
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
-      "minutes": 20,
+      "minutes": 10,
       "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Watch the crows settle as the sky darkens."
+        "That hare looked unusually curious"
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 30,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Hope the wind doesn't blow the roof down"
       ]
     }
-  ],
-  "applied_until": "2026-12-30T23:00:58+00:00",
-  "live_thought": {
-    "text": "Stone warm, fire crackles, crows watch",
-    "time": "2026-12-30T23:00:58+00:00"
-  }
+  ]
 }
