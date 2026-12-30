@@ -1,7 +1,7 @@
 {
   "start": "2026-12-30T11:30:54+00:00",
   "mood": "curious",
-  "applied_until": "2026-12-30T11:30:54+00:00",
+  "applied_until": "2026-12-30T12:00:43+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -10,5 +10,9 @@
       "emote": "zzz",
       "note": "asleep for the night"
     }
-  ]
+  ],
+  "live_thought": {
+    "text": "Morning mist, stone cold, crows keep watch.",
+    "time": "2026-12-30T12:00:43+00:00"
+  }
 }
