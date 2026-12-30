@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-30T20:30:40+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-30T21:00:57+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I keep my eyes on the doorway while the fire crackles. I stay ready but don’t move.",
+  "thought": "Hmm, someone’s on the road. Might be useful or just noise."
 }
