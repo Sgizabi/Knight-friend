@@ -78,15 +78,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-30T22:00:36+00:00",
+    "applied_until": "2026-12-30T22:30:32+00:00",
     "live_thought": {
-      "text": "Stone under my hands, crows watch, fire crackles, I’ll write a bit more.",
-      "time": "2026-12-30T22:00:36+00:00"
+      "text": "Stone under my boots, wind rattles the walls.",
+      "time": "2026-12-30T22:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T22:00:36+00:00",
+    "since": "2026-12-30T22:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -94,18 +94,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 71.5,
+    "warmth": 72.9,
+    "inspiration": 23.5,
+    "spirit": 78.9
+  },
+  "needs_prev": {
     "rest": 72.3,
     "warmth": 74.9,
     "inspiration": 21.0,
     "spirit": 79.6
   },
-  "needs_prev": {
-    "rest": 72.0,
-    "warmth": 71.3,
-    "inspiration": 21.0,
-    "spirit": 80.3
-  },
-  "needs_at": "2026-12-30T22:00:36+00:00",
+  "needs_at": "2026-12-30T22:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -178,14 +178,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3013,7 +3013,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T22:00:36+00:00",
+    "updated": "2026-12-30T22:30:32+00:00",
     "seen_until": "2026-12-30T21:25:38+00:00"
   },
   "gift_count": 1,
@@ -3252,40 +3252,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "traveller-202612302119",
-        "kind": "traveller",
-        "start": "2026-12-30T21:19:00+00:00",
-        "end": "2026-12-30T22:05:00+00:00",
-        "variant": {
-          "size": 1.08,
-          "hue": -0.053,
-          "mark": "",
-          "age": "",
-          "kind": "minstrel"
-        },
-        "caption": "Emmot is glad of what you offer. Emmot takes the string from the wall and tucks it into his tunic, then tips his hat and walks away down the road. He hums a low tune as he goes, the lute strapped tight to his back. Emmot says: \"A good trade",
-        "caption_at": "2026-12-30T21:02:17+00:00",
-        "person": {
-          "id": "traveller-2026-12-30-881",
-          "kind": "traveller",
-          "form": "minstrel",
-          "name": "Emmot",
-          "who": "a minstrel",
-          "they": "he"
-        },
-        "chose": {
-          "choice": "offer",
-          "at": "2026-12-30T21:02:15+00:00"
-        },
-        "where": "keep",
-        "render": "traveller",
-        "nature": "courteous",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3307,7 +3274,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.05,
+        "grown": 0.06,
         "leaving": false
       },
       {
@@ -3362,5 +3329,5 @@
       }
     }
   },
-  "exported": "2026-12-30T22:00:36+00:00"
+  "exported": "2026-12-30T22:30:33+00:00"
 }

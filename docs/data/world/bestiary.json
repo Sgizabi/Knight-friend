@@ -335,7 +335,10 @@
         "I call out, offering the spare lute string I kept on the desk."
       ],
       "name": "Emmot the minstrel",
-      "note": "He stopped at the south wall, tipped his hat, played a chord, and took the spare string I offered."
+      "note": "He stopped at the south wall, tipped his hat, played a chord, and took the spare string I offered.",
+      "first": "2026-12-30T21:19:00+00:00",
+      "count": 1,
+      "last": "2026-12-30T21:19:00+00:00"
     }
   },
   "neighbours": {
