@@ -87,11 +87,16 @@
           "Need to sharpen the chisel before the next puzzle."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-30T16:00:44+00:00",
+    "live_thought": {
+      "text": "Fog curls, crows watch, stone keeps me company.",
+      "time": "2026-12-30T16:00:44+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T15:31:46+00:00",
+    "since": "2026-12-30T16:00:44+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.6,
+    "warmth": 71.4,
+    "inspiration": 44.2,
+    "spirit": 73.9
+  },
+  "needs_prev": {
     "rest": 90.0,
     "warmth": 67.5,
     "inspiration": 44.2,
     "spirit": 74.5
   },
-  "needs_prev": {
-    "rest": 93.7,
-    "warmth": 66.4,
-    "inspiration": 54.2,
-    "spirit": 72.2
-  },
-  "needs_at": "2026-12-30T15:31:47+00:00",
+  "needs_at": "2026-12-30T16:00:44+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3018,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T15:31:46+00:00",
+    "updated": "2026-12-30T16:00:44+00:00",
     "seen_until": "2026-12-30T15:25:43+00:00"
   },
   "gift_count": 1,
@@ -3178,17 +3183,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-30T15:00:00+00:00",
-      "end": "2026-12-30T16:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-30T16:00:00+00:00",
       "end": "2026-12-30T17:00:00+00:00",
       "kinds": [
@@ -3259,6 +3253,18 @@
         "flock",
         "ducks",
         "hawk"
+      ]
+    },
+    {
+      "start": "2026-12-30T23:00:00+00:00",
+      "end": "2026-12-31T00:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "flock",
+        "ducks"
       ]
     }
   ],
@@ -3340,5 +3346,5 @@
       }
     }
   },
-  "exported": "2026-12-30T15:31:47+00:00"
+  "exported": "2026-12-30T16:00:44+00:00"
 }
