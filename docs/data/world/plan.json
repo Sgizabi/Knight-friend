@@ -1,17 +1,7 @@
 {
-  "start": "2026-12-30T13:31:44+00:00",
-  "mood": "content",
+  "start": "2026-12-30T15:31:46+00:00",
+  "mood": "curious",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The shard is stubborn today"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
@@ -19,33 +9,38 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Fire seems less eager"
+        "The fire's crackle feels louder when I'm quiet."
+      ]
+    },
+    {
+      "place": "tower",
+      "action": "work",
+      "minutes": 25,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Counting each step feels like a tiny audit."
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
-      "minutes": 20,
-      "emote": "question",
+      "minutes": 15,
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Can I improve the fit?"
+        "The fog outside looks like a blanket over the plain."
       ]
     },
     {
-      "place": "forge",
-      "action": "stand",
-      "minutes": 20,
+      "place": "workbench",
+      "action": "work",
+      "minutes": 30,
       "emote": "spark",
       "note": "",
       "thoughts": [
-        "Check the roof for new cracks"
+        "Need to sharpen the chisel before the next puzzle."
       ]
     }
-  ],
-  "applied_until": "2026-12-30T15:00:37+00:00",
-  "live_thought": {
-    "text": "Stone cold mist curls, fire crackles, I watch the shadows dance.",
-    "time": "2026-12-30T15:00:37+00:00"
-  }
+  ]
 }

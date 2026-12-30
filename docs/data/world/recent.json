@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T00:01:52+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the new table puzzle and gave it a firm press. It stayed solid, no wobble. The fire cracked a bit louder as the wind pushed rain upward. A fox slipped past the courtyard wall, ears twitching. I slipped a glass shard into my pocket before it clattered again.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T02:02:03+00:00",
     "activity": "craft",
     "mood": "content",
@@ -540,6 +532,15 @@
     "mood": "content",
     "emote": "music",
     "text": "I slipped the fresh glass shard into the puzzle again. It held, but the edge gave a tiny nick when I nudged it too hard. A mouse scurried out of the woodshed, paused, then vanished into a crack. I wondered if the roof will stay solid under the mist.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T15:31:46+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I swapped the cracked piece for a fresh one from the stash. It settled cleanly this time. A crow landed on the broken stair and stared while I worked. I made a note to check the roof later, just in case the fog hides a new leak.",
     "creations": []
   }
 ]
