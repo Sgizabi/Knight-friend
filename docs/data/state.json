@@ -87,11 +87,16 @@
           "The overcast sky makes the stones look dull"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-30T03:39:38+00:00",
+    "live_thought": {
+      "text": "The fire crackles, stone listens, ideas stir slowly.",
+      "time": "2026-12-30T03:39:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T03:10:53+00:00",
+    "since": "2026-12-30T03:39:38+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -99,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 54.3,
+    "warmth": 84.4,
+    "inspiration": 24.5,
+    "spirit": 84.3
+  },
+  "needs_prev": {
     "rest": 52.9,
     "warmth": 80.4,
     "inspiration": 24.5,
     "spirit": 85.2
   },
-  "needs_prev": {
-    "rest": 58.7,
-    "warmth": 82.0,
-    "inspiration": 62.4,
-    "spirit": 78.0
-  },
-  "needs_at": "2026-12-30T03:10:54+00:00",
+  "needs_at": "2026-12-30T03:39:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -183,14 +188,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3018,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T03:10:53+00:00",
+    "updated": "2026-12-30T03:39:38+00:00",
     "seen_until": "2026-12-30T02:55:44+00:00"
   },
   "gift_count": 1,
@@ -3037,12 +3042,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-28T21:44:29+00:00",
-        "end": "2026-12-29T01:14:16+00:00",
-        "kind": "snow",
-        "intensity": 0.32
-      },
       {
         "start": "2026-12-29T01:14:16+00:00",
         "end": "2026-12-29T08:32:10+00:00",
@@ -3238,33 +3237,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "burrow2-202612300241",
-        "kind": "burrow2",
-        "start": "2026-12-30T02:41:00+00:00",
-        "end": "2026-12-30T03:25:00+00:00",
-        "variant": {
-          "size": 1.12,
-          "hue": 0.05,
-          "mark": "",
-          "age": ""
-        },
-        "arrival": "mounds",
-        "caption": "You speak; if it hears, it gives no sign. The two diggers press their snouts flat against the cold mud, trembling, then sink backward into the fading light of their mushroom-lit forms. In its own time, it goes.",
-        "caption_at": "2026-12-30T02:33:19+00:00",
-        "regard": 0,
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-30T02:33:17+00:00"
-        },
-        "where": "keep",
-        "render": "burrow2",
-        "nature": "neutral",
-        "met": true,
-        "times": 0
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3276,6 +3249,23 @@
         "kind": "meteor",
         "id": "nightgrown-202612290616",
         "since": "2026-12-29T06:00:00+00:00"
+      },
+      {
+        "kind": "mounds",
+        "id": "burrow2-202612300241",
+        "since": "2026-12-30T03:25:00+00:00"
+      },
+      {
+        "kind": "hollow",
+        "id": "burrow-hollow-0",
+        "since": "2026-12-30T03:39:37+00:00",
+        "grown": 0.0,
+        "leaving": false
+      },
+      {
+        "kind": "tunnel",
+        "id": "tunnel-2",
+        "wear": 2
       }
     ],
     "neighbours": {
@@ -3324,5 +3314,5 @@
       }
     }
   },
-  "exported": "2026-12-30T03:10:54+00:00"
+  "exported": "2026-12-30T03:39:38+00:00"
 }

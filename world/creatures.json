@@ -1811,7 +1811,8 @@
         "approach": "careful",
         "doing": "Two broad shapes break the surface of the plain, shaking loose soil. They kneel immediately, spade claws gripping the dirt, and point a glowing mushroom cluster toward the keep.",
         "says": ""
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "bentone-202612310327",
@@ -1900,11 +1901,16 @@
       "regard": 0
     },
     "burrow": {
-      "stage": 2,
+      "stage": 3,
       "met": {
-        "burrow1": 1
+        "burrow1": 1,
+        "burrow2": 1
       },
-      "regard": 0
+      "regard": 0,
+      "place": {
+        "since": "2026-12-30T03:39:37+00:00",
+        "tended": "2027-01-13T03:39:37+00:00"
+      }
     }
   },
   "relations": {
@@ -2076,5 +2082,8 @@
     "turns": [],
     "later": [],
     "counts": {}
+  },
+  "tracks": {
+    "tunnel": 2
   }
 }

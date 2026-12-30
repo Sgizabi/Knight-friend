@@ -1,5 +1,5 @@
 {
-  "points": 126,
+  "points": 130,
   "step": 2,
   "kinds": {
     "fog": {
@@ -242,7 +242,10 @@
     "burrow2": {
       "regard": 0,
       "name": "Mushroom‑back diggers",
-      "note": "I stoked the fire, checked the latch, then watched two badger‑like creatures with glowing mushrooms on their backs kneel by the doorway and sniff. They tilted toward the hearth, then sank back into the soil."
+      "note": "I stoked the fire, checked the latch, then watched two badger‑like creatures with glowing mushrooms on their backs kneel by the doorway and sniff. They tilted toward the hearth, then sank back into the soil.",
+      "first": "2026-12-30T02:41:00+00:00",
+      "count": 1,
+      "last": "2026-12-30T02:41:00+00:00"
     }
   },
   "people": {
