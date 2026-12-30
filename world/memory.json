@@ -68,7 +68,6 @@
   ],
   "last_long": "2026-12-29T02:30:37+00:00",
   "recent_thoughts": [
-    "The fire's warmth steadies the mind, stone still hums quietly.",
     "The fire's glow keeps the cold at bay.",
     "Mouse tracks lead to a fresh crumb, maybe a snack for the stone.",
     "The fire cracks, stones warm, mind drifts.",
@@ -79,7 +78,8 @@
     "Stone feels warm, the metal sings under my hands.",
     "The fire's crackle feels like stone gossip.",
     "The fire's crackle feels like stone gossip.",
-    "The stone under my hands feels steady, like a quiet friend."
+    "The stone under my hands feels steady, like a quiet friend.",
+    "Mushroom‑back badgers just vanished after sniffing the fire."
   ],
   "last_glance": "2026-12-30T02:00:42+00:00",
   "visits_seen_until": "2026-12-30T01:25:36+00:00",
@@ -90,8 +90,14 @@
   },
   "questions_waiting": [],
   "questions_date": "20261229",
-  "beings_since": [],
-  "last_encounter": "2026-12-28T16:33:39+00:00",
+  "beings_since": [
+    {
+      "time": "2026-12-30T02:30:40+00:00",
+      "kind": "burrow2",
+      "text": "Fresh mounds of earth push up across the plain, one after another, coming toward the keep. A muffled digging under the plain. Then you see it: two broad, low diggers like big badgers with a mole's snout and spade claws, in leather aprons, with clusters of glowing mushrooms growing on their backs like lanterns; they push up out of fresh mounds of earth on the plain, sniff the air, and call down into the ground. You chose to prepare: I put the fire aside, stoke it a bit more, and check the door latch. What happened: You get things ready before it comes. Then it is here. You chose to watch: I keep the fire low and watch them from the doorway. What happened: You watch. It goes on with whatever it came for. They freeze in the fresh dirt, their mushroom-lit faces tilting toward the doorway as they sniff the air near the hearth. What it seems to want: to find out where the little one went. You chose to speak: I step forward, raise my voice, and ask where the little one went. What happened: You speak; if it hears, it gives no sign. The two diggers press their snouts flat against the cold mud, trembling, then sink backward into the fading light of their mushroom-lit forms. In its own time, it goes."
+    }
+  ],
+  "last_encounter": "2026-12-30T02:33:21+00:00",
   "games": {
     "tictactoe": {
       "played": 8,

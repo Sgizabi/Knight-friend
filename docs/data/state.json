@@ -90,18 +90,18 @@
     ],
     "applied_until": "2026-12-30T02:30:40+00:00",
     "live_thought": {
-      "text": "The stone under my hands feels steady, like a quiet friend.",
-      "time": "2026-12-30T02:00:42+00:00"
+      "text": "Mushroom‑back badgers just vanished after sniffing the fire.",
+      "time": "2026-12-30T02:33:21+00:00"
     }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-30T02:33:17+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I step forward, raise my voice, and ask where the little one went.",
-    "thought": "Mushroom heads sniffing, maybe they just want the fire"
+    "awake": false,
+    "since": "2026-12-30T02:33:21+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 58.7,
@@ -115,7 +115,7 @@
     "inspiration": 57.0,
     "spirit": 78.7
   },
-  "needs_at": "2026-12-30T02:33:17+00:00",
+  "needs_at": "2026-12-30T02:33:21+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3023,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T02:00:42+00:00",
+    "updated": "2026-12-30T02:33:21+00:00",
     "seen_until": "2026-12-30T01:25:36+00:00"
   },
   "gift_count": 1,
@@ -3263,6 +3263,7 @@
         "where": "keep",
         "render": "burrow2",
         "nature": "neutral",
+        "met": true,
         "times": 0
       }
     ],
@@ -3325,5 +3326,5 @@
       }
     }
   },
-  "exported": "2026-12-30T02:33:19+00:00"
+  "exported": "2026-12-30T02:33:21+00:00"
 }
