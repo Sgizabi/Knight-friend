@@ -44,78 +44,41 @@
     "nights_slept_through": 159
   },
   "plan": {
-    "start": "2026-12-30T03:10:53+00:00",
+    "start": "2026-12-30T05:30:47+00:00",
     "mood": "curious",
+    "applied_until": "2026-12-30T05:30:47+00:00",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "cloud",
-        "note": "",
-        "thoughts": [
-          "The fire seems more cooperative tonight"
-        ]
-      },
-      {
-        "place": "fire",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Did those creatures really hear me?"
-        ]
-      },
-      {
-        "place": "desk",
-        "action": "write",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Need to log the diggers in the inventory"
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The overcast sky makes the stones look dull"
-        ]
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 120,
+        "emote": "zzz",
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2026-12-30T04:30:33+00:00",
-    "live_thought": {
-      "text": "Stone's cool edge meets the mist, quiet as a stone joke.",
-      "time": "2026-12-30T04:30:33+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T04:30:34+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2026-12-30T05:30:47+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 56.1,
+    "warmth": 84.0,
+    "inspiration": 27.1,
+    "spirit": 81.1
+  },
+  "needs_prev": {
     "rest": 53.7,
     "warmth": 82.9,
     "inspiration": 27.1,
     "spirit": 82.8
   },
-  "needs_prev": {
-    "rest": 54.3,
-    "warmth": 84.4,
-    "inspiration": 24.5,
-    "spirit": 84.3
-  },
-  "needs_at": "2026-12-30T04:30:34+00:00",
+  "needs_at": "2026-12-30T05:30:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -188,14 +151,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3023,7 +2986,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T04:30:33+00:00",
+    "updated": "2026-12-30T05:30:47+00:00",
     "seen_until": "2026-12-30T02:55:44+00:00"
   },
   "gift_count": 1,
@@ -3177,15 +3140,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-30T04:00:00+00:00",
-      "end": "2026-12-30T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-30T05:00:00+00:00",
       "end": "2026-12-30T06:00:00+00:00",
       "kinds": [
@@ -3239,6 +3193,18 @@
         "hares",
         "ducks"
       ]
+    },
+    {
+      "start": "2026-12-30T12:00:00+00:00",
+      "end": "2026-12-30T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -3264,7 +3230,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.0,
+        "grown": 0.01,
         "leaving": false
       },
       {
@@ -3319,5 +3285,5 @@
       }
     }
   },
-  "exported": "2026-12-30T04:30:34+00:00"
+  "exported": "2026-12-30T05:30:47+00:00"
 }

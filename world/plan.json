@@ -1,51 +1,14 @@
 {
-  "start": "2026-12-30T03:10:53+00:00",
+  "start": "2026-12-30T05:30:47+00:00",
   "mood": "curious",
+  "applied_until": "2026-12-30T05:30:47+00:00",
   "steps": [
     {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "cloud",
-      "note": "",
-      "thoughts": [
-        "The fire seems more cooperative tonight"
-      ]
-    },
-    {
-      "place": "fire",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Did those creatures really hear me?"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need to log the diggers in the inventory"
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "The overcast sky makes the stones look dull"
-      ]
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 120,
+      "emote": "zzz",
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2026-12-30T04:30:33+00:00",
-  "live_thought": {
-    "text": "Stone's cool edge meets the mist, quiet as a stone joke.",
-    "time": "2026-12-30T04:30:33+00:00"
-  }
+  ]
 }

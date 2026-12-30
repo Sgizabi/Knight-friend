@@ -1853,10 +1853,42 @@
         "who": "a minstrel",
         "they": "he"
       }
+    },
+    {
+      "id": "pedlar-202612311311",
+      "kind": "pedlar",
+      "day": "2026-12-31",
+      "start": "2026-12-31T13:11:00+00:00",
+      "end": "2026-12-31T14:28:00+00:00",
+      "variant": {
+        "size": 0.98,
+        "hue": 0.036,
+        "mark": "",
+        "age": "",
+        "kind": "curios"
+      },
+      "drive": "to see if the knight in the ruin needs anything",
+      "temper": "bold",
+      "person": {
+        "id": "pedlar-curios",
+        "kind": "pedlar",
+        "form": "curios",
+        "name": "Wim Asherby",
+        "who": "a dealer in odd things",
+        "mule": "Quill",
+        "manner": "old and dreamy, with a story about where every single thing came from",
+        "they": "he",
+        "visits": 1,
+        "last": "2026-12-13T18:48:00+00:00"
+      },
+      "wares": [
+        "a brass compass that points not quite north",
+        "a string of blue glass beads",
+        "a carved wooden whistle"
+      ]
     }
   ],
   "planned": [
-    "2026-12-21",
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
@@ -1865,7 +1897,8 @@
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -1874,7 +1907,7 @@
     "warden": "2026-12-10T03:10:00+00:00",
     "hill": "2027-02-01T20:32:00+00:00",
     "thorn": "2027-01-13T20:00:00+00:00",
-    "pedlar": "2026-12-28T15:06:00+00:00",
+    "pedlar": "2027-01-07T13:11:00+00:00",
     "larva": "2026-12-30T05:33:00+00:00",
     "knight": "2027-01-03T14:41:00+00:00",
     "traveller": "2027-01-03T21:19:00+00:00",
