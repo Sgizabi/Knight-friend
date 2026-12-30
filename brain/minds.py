@@ -24,6 +24,7 @@ import re
 
 import beings
 import creatures
+import kin
 import neighbours
 import encounters
 import llm
@@ -229,8 +230,9 @@ def _clean(text, limit):
     return text[:limit].rsplit(" ", 1)[0] + "..." if len(text) > limit else text
 
 
-def _ask(brain, task, prompt, max_tokens, kind=None):
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"TASK: {task}\n\n{prompt}"}]
+def _ask(brain, task, prompt, max_tokens, kind=None, system=SYSTEM, only=False):
+    """only: its own model or nothing (no falling back on the beings ladder)."""
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": f"TASK: {task}\n\n{prompt}"}]
     if llm.KIND_MODELS.get(kind) == "gemini" and getattr(brain, "gemini_ok", lambda: False)():
         try:                                       # its own model (llm.KIND_MODELS); anything wrong: the beings ladder
             data = llm.parse_json(brain.chat_gemini(messages, max_tokens=max_tokens, json_mode=True, temperature=.9))
@@ -238,7 +240,10 @@ def _ask(brain, task, prompt, max_tokens, kind=None):
                 return data
         except (llm.LLMError, ValueError):
             pass
-        print("  [gemini quiet: the beings model answers instead]")
+        if not only:
+            print("  [gemini quiet: the beings model answers instead]")
+    if only:
+        raise llm.LLMError("its own model is not answering")
     reply = brain.chat(messages, max_tokens=max_tokens, model="beings", json_mode=True, temperature=.9)
     return llm.parse_json(reply)
 
@@ -299,6 +304,55 @@ def settle_in(a, m, entry):
     learner = beings.LEARNS.get(a["kind"], 0) >= (CUNNING_LEARNS / 2 if age == "old" else CUNNING_LEARNS)
     if m["approach"] == "cunning" and learner and age != "young" and wise:
         a["avoid"] = max(wise, key=lambda k: wise[k].get("at", ""))
+
+
+KIN_SYSTEM = (
+    "You give the spoken words of one gentle, odd being in a quiet, slightly eerie world, and nothing else. A lone knight "
+    "lives in a stone keep; you have come to his wall. You never speak or decide for him. Nothing religious, nothing cruel, "
+    "no threats, no riddles, no lessons to be learned, no compliments that sound like a greeting card. Plain, particular, a "
+    "little funny without knowing it. Reply in English, as JSON only.")
+
+
+def kin_line(brain, a, choice, how, out, lately, setting=""):
+    """A few words from one of the callers who talk (kin.py), after what he just did, or "". Its body is the rules' to
+    describe: this is only what it says. Code keeps it short, keeps it from saying what it must not, and compares it with
+    what it has said lately; it gets one more try, and if that is too close as well it says nothing.
+    Nor does it speak in another model's words: these voices were tried on Gemini only, so without it the visit is a quiet one."""
+    k = a["kin"]
+    said = k.setdefault("did", {}).setdefault("said", [])
+    many = a["kind"] == "kintrio"
+    prompt = (f"{kin.mind_who(a)}\n\n{setting.strip()} {SCENE_NOTE}\n\n"
+              f"He has just chosen to {choice.replace('_', ' ')}: \"{how[:200]}\"\n"
+              f"What you did (already told; do not describe it): {out['text'][-420:]}\n"
+              + (f"You have already said this visit: {' '.join(said)}\n" if said else "") +
+              "\nWhat do you say aloud to him now? " +
+              ("Two or three very short remarks from different heads, with ' / ' between them, twenty words at most in all. "
+               if many else "One short sentence, or two very short ones; fourteen words at most. ") +
+              "If he said or asked something, answer that. Otherwise let it come from one small, real thing: something above. "
+              "Say only what is true above; don't make up things he has done, things that happened between you, or animals and "
+              "things that are here now, or anything he has said or likes. "
+              "Don't explain yourself or the drawing. Often nothing needs saying: then leave it empty.\n"
+              'Reply as JSON: {"says": ""}')
+    turned = ""
+    for _ in range(2):
+        try:
+            data = _ask(brain, "caller_speaks", prompt + turned, 200, a["kind"], system=KIN_SYSTEM, only=True)
+        except llm.LLMError as err:
+            print(f"  [its voice is quiet: {err}]")
+            return ""
+        raw = _clean(data.get("says"), 400)
+        if not raw:
+            return ""
+        text = kin.fresh_start(kin.tidy(a["kind"], raw), list(lately) + said)
+        near = kin.too_close(text, list(lately) + said) if text else None
+        if text and near is None:
+            said.append(text)
+            return kin.voice(a["kind"], text)
+        turned = (f"\n\n(You have said something very like that before: \"{near}\". Say something quite different, about something "
+                  "else, with a different beginning, or leave it empty.)" if text else
+                  "\n\n(That was too long, or not something you would say. Something shorter and plainer, or leave it empty.)")
+    print("  [too like what it has said before: it says nothing]")
+    return ""
 
 
 SCENE_NOTE = "(That is how it is now: you needn't mention the time or the weather, but nothing you say or do goes against them.)"

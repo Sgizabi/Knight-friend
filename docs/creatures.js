@@ -18011,6 +18011,9 @@ function buildUI() {
   for (const ev of ['pointerdown', 'keydown', 'wheel']) el.addEventListener(ev, e => e.stopPropagation());
 }
 
+// Kinds kept in a file of their own (docs/kin.js: the callers), fetched by the page only while one is here.
+export function addKinds(more) { Object.assign(BEASTS, more); }
+
 // For the live keep: build one being where it belongs, without the preview's panel, camera or
 // stand-in knight. Returns how to animate it and how to take it away again.
 export function spawn(key, api, appearance = {}) {

@@ -65,6 +65,7 @@ export async function kinds() {
   const body = src.slice(src.indexOf('const BEASTS = {')), out = new Set();
   for (const m of body.matchAll(/^  ([a-zA-Z0-9_]+): \{$/gm)) out.add(m[1]);
   for (const m of src.matchAll(/^BEASTS\.([a-zA-Z0-9_]+) =/gm)) out.add(m[1]);
+  for (const k of ['hair', 'trio', 'wax', 'coil', 'pit', 'blade']) out.add('kin' + k);   // (the callers: docs/kin.js)
   return [...out];
 }
 export async function visits({ list, hours = [23, 13], settle = 20, limit = .3, page = '/keep.html' } = {}) {
@@ -93,16 +94,17 @@ export async function visits({ list, hours = [23, 13], settle = 20, limit = .3, 
 // As a browser without WebGL 2 sees the keep (?webgl1): no shader fails, no GL error, and the sky and the ridges
 // draw much as they do on WebGL 2 (the old keep drew both on WebGL 1; the first relit build lost them).
 export async function webgl1({ hours = [13, 18.5, 23] } = {}) {
-  const [one, two] = await Promise.all([frame('/keep.html?demo&weather=clear&webgl1'), frame('/keep.html?demo&weather=clear')]);
-  const S = one.contentWindow.__sky, gl = S.renderer.getContext(), out = { webgl2: S.renderer.capabilities.isWebGL2 };
-  for (const [name, f] of [['webgl1', one], ['webgl2', two]]) f.contentWindow.__keep.setQuality('medium');
-  for (const h of hours) for (const [vn, v] of [['south', SOUTH], ['up', [[0, 3, 6], [0, 40, -10]]]]) {
-    const a = brightness(one, h, v), b = brightness(two, h, v);
-    out[`${h} ${vn}`] = { webgl1: +a.toFixed(1), webgl2: +b.toFixed(1) };
-  }
+  // (one page after the other: with both drawing at once the graphics driver now and then left a pale band across the
+  // WebGL 2 one, 9 times in 22; alone, or two of the same kind together, never in 36. 12-24)
+  const out = {}, A = {}, B = {};
+  const run = async (src, into) => { const f = await frame(src); f.contentWindow.__keep.setQuality('medium');
+    for (const h of hours) for (const [vn, v] of [['south', SOUTH], ['up', [[0, 3, 6], [0, 40, -10]]]]) into[`${h} ${vn}`] = +brightness(f, h, v).toFixed(1); return f; };
+  const one = await run('/keep.html?demo&weather=clear&webgl1', A), S = one.contentWindow.__sky, gl = S.renderer.getContext();
+  out.webgl2 = S.renderer.capabilities.isWebGL2;
   out.glError = gl.getError();
   out.failedPrograms = S.renderer.info.programs.filter(p => p.diagnostics && !p.diagnostics.runnable).length;
-  one.remove(); two.remove();
+  one.remove(); (await run('/keep.html?demo&weather=clear', B)).remove();
+  for (const k in A) out[k] = { webgl1: A[k], webgl2: B[k] };
   const close = Object.entries(out).filter(([k]) => /^\d/.test(k)).every(([, r]) => Math.abs(r.webgl1 - r.webgl2) < 4);
   return { pass: out.webgl2 === false && out.glError === 0 && out.failedPrograms === 0 && close, out };
 }

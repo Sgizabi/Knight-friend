@@ -415,7 +415,7 @@ HURTS = {
 SOAKED = 10                              # warmth lost besides, when the slip ends in the water
 
 
-def risk(activity, needs, period, wet_before, rng=None):
+def risk(activity, needs, period, wet_before, rng=None, hurts=None):
     """Whether this trip hurts him (before the injury caps). Returns the injury text or None."""
     rng = rng or random
     p = HURT[activity]
@@ -427,7 +427,7 @@ def risk(activity, needs, period, wet_before, rng=None):
             p *= HURT_WIND
     elif wkind in ("rain", "storm") or wet_before:
         p *= HURT_WET
-    return rng.choice(HURTS[activity]) if rng.random() < p else None
+    return rng.choice((hurts or HURTS)[activity]) if rng.random() < p else None
 
 
 def risk_words(activity):

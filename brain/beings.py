@@ -617,6 +617,50 @@ CHARACTERS = {
         tell="the children with it go very still whenever it turns its head toward them",
         likes=[], voice=False, danger=0, hurts=[], damages=[], gifts=[],
         trace="the dust of the old road swept smooth in a long track, with a crook's round marks beside it"),
+    # THE SIX CALLERS (kin.py: their visits, drawings, gifts, memory and voices). looks: each written from its model on the
+    # page (kin.js); short: how he knows it again.
+    "kinhair": B(
+        traits=["gentle", "late", "forgetful", "a parent"], drives=["to see the one its child keeps drawing", "to show him the newest drawing"],
+        signs=["a heap of something dark is hurrying this way over the grass"],
+        looks="a hill of long dark hair, as tall as a door, with a narrow pale face just showing where it parts, two long thin arms, and "
+              "things caught all through it: pencils, a spoon, and on top a bird's nest with three eggs",
+        short="the hill of dark hair, with pencils and a spoon in it and the nest on top",
+        voice=True, danger=0, gifts=[], trace="a very long dark hair on the grass outside the south wall, with a pencil tied up in it"),
+    "kintrio": B(
+        traits=["gentle", "many-headed", "argumentative", "a parent"], drives=["to see the one its child keeps drawing", "to settle whether the drawing is like him"],
+        signs=["something tall and thin is coming over the grass, arguing under its breath"],
+        looks="something tall, thin and very wide in the shoulder, walking upright on two long legs, with eight pale heads like eggs along "
+              "its shoulders, each on a neck of its own, and no two of them looking the same way",
+        short="the tall thin one with eight heads like eggs",
+        voice=True, danger=0, gifts=[], trace="two sets of narrow footprints outside the south wall, though they are the same feet: it walked up and down"),
+    "kinwax": B(
+        traits=["gentle", "slow", "warm", "a parent"], drives=["to see the one its child keeps drawing", "to stand a while near somebody else's fire"],
+        signs=["a small steady light is coming over the grass, very slowly, in broad day"],
+        looks="something squat and broad, the colour of old candles, melted down into its own skirts, with thick soft arms; and in the "
+              "hollow where its face would be, a small flame",
+        short="the melted one, with the small flame in it",
+        voice=True, danger=0, gifts=[], trace="a trail of pale wax drips on the grass outside the south wall, still soft"),
+    "kincoil": B(
+        traits=["gentle", "silent", "curious", "a parent"], drives=["to see the one its child keeps drawing", "to hold the drawing up beside him"],
+        signs=["something very tall is crossing the grass, a long slow step at a time"],
+        looks="something half as tall again as you, ringed from top to bottom, with long thin arms and legs; its neck is longer than the rest of it, "
+              "leafy down both sides, and it carries it rolled up like a new fern. There is no face at the end",
+        short="the tall ringed one, with its neck rolled up like a fern",
+        voice=False, danger=0, gifts=[], trace="long narrow footprints outside the south wall, very far apart"),
+    "kinpit": B(
+        traits=["gentle", "heavy", "careful", "a parent"], drives=["to see the one its child keeps drawing", "to see that he is well"],
+        signs=["the ground gives a slow, soft thump, and then another, out on the grass"],
+        looks="a hill of grey hide and moss on two thick legs, with small trees and mushrooms growing on its shoulders; where a head would "
+              "be there is only a great round hole, right through, and you can see the trees on the other side",
+        short="the mossy hill of a thing with the hole right through it",
+        voice=True, danger=0, gifts=[], trace="two broad hollows pressed in the grass outside the south wall, side by side, as if a hill had sat down"),
+    "kinblade": B(
+        traits=["gentle", "silent", "of the water", "a parent"], drives=["to see the one its child keeps drawing", "to hold the drawing out of its own wet"],
+        signs=["a wet hissing over the grass, coming this way"],
+        looks="one great flat wet thing, taller than you and wider than it is tall, dark behind and pale in front, standing up on its hem and holding "
+              "itself round itself like a shawl, with two long feelers, and water running off it",
+        short="the great flat wet one that stands on its hem",
+        voice=False, danger=0, gifts=[], trace="a line of small pools over the grass outside the south wall, and no rain"),
 }
 
 # More than one way to keep a being back, so no answer is the answer forever. Each individual
@@ -952,6 +996,9 @@ REACTS = {
                    "They whisper together behind their hands, looking at you."),
     "parent": ("It lowers its great head a little, slowly, and a long breath of mist comes from it.",
                "It turns its skull side-on and holds you in one eye for a long time."),
+    # (the six callers answer in their own ways: kin.LOOKED, kin.HEARS; these only stand for them in lists)
+    **{k: ("It looks from the drawing to you.", "It backs away, making itself small.") for k in
+       ("kinhair", "kintrio", "kinwax", "kincoil", "kinpit", "kinblade")},
 }
 # Options only some have, added to his usual ones (said as plainly as the rest; whether to is his)
 EXTRA_OPTIONS = {"pedlar": {"trade": "trade: offer something of yours (a thing you have, some work, a song) for something on their cloth"},

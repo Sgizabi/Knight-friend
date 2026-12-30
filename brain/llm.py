@@ -28,6 +28,7 @@ LADDER = {
 # Free tier, its own allowance: its tokens are never counted as Rooken's, and have their own daily cap. Anything wrong
 # (no key, an error, the cap, a slow or odd reply) and that line goes to the beings ladder instead, silently.
 KIND_MODELS = {"jester": "gemini",
+               "kinhair": "gemini", "kintrio": "gemini", "kinwax": "gemini", "kinpit": "gemini",   # (the callers who talk: kin.py)
                "neighbours": "gemini", "parent": "gemini"}   # (keeper 2026-12-10: docs/dev/neighbours-voice-test.md)
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 GEMINI_MODEL = os.environ.get("KNIGHT_GEMINI_MODEL") or "gemini-3.5-flash-lite"

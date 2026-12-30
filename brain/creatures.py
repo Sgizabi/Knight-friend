@@ -127,6 +127,13 @@ KINDS = {
                          lane="neighbours", turns=True, render="neighbours", shuns=["storm", "gale", "hail"]),
     "parent":       dict(name="the tall drover", nature="neutral", rarity="uncommon", step=0, when="neighbours", minutes=(15, 30),
                          lane="neighbours", render="neighbours", shuns=["storm", "gale", "hail"]),
+    # THE SIX CALLERS (lane "kin": planned on a lane of their own by kin.py, which holds all their rules). By day, one at
+    # a time, outside the wall: each has a child that draws him, and comes to show him the drawing and see who he is.
+    # Never hostile, never at the wall in weather that would spoil the paper. Their models are the page's kin.js.
+    **{k: dict(name=n, nature="gentle", rarity="uncommon", step=0, when="kin", minutes=(25, 45), lane="kin",
+               shuns=["rain", "storm", "gale", "hail"])
+       for k, n in {"kinhair": "the caller all of hair", "kintrio": "the caller with eight heads", "kinwax": "the caller of wax",
+                    "kincoil": "the ringed caller", "kinpit": "the caller with a hole through it", "kinblade": "the wet caller"}.items()},
 }
 ROAD_CHANCE = .45                 # someone stops at the keep on a given day (about three a week); their own lane
 ROAD_WEIGHT = {"traveller": 5, "pedlar": 2.5, "knight": 2.5}
@@ -208,6 +215,7 @@ RELEASED = {"fog", "axolotl", "bellcrab", "glassbeak", "ashwolves", "dragon", "l
             "kite1", "kite2", "kite3", "kite4",                                                     #   the Kitemakers
             "traveller", "pedlar", "knight",                                                         # people on the road
             "jester",                                                                                # the showpiece (keeper released him 2026-12-06)
+            # (the six callers with a child's drawing, kin.KINDS, are built and wait: not released until the keeper says. keeper, 2026-12-29)
             "longwalk",                                                                              # the Long Walk, only ever far off (keeper, 2026-12-23)
             "neighbours", "parent"}                                                                  # the Neighbours and their Parent (keeper released them 2026-12-10)
 
@@ -230,6 +238,7 @@ HOSTILE_QUIET_DAYS = 3            # after anything hostile, no hostile beings fo
 HOSTILE_PER_WEEK = 2              # at most this many hostile visits in a keeper's week
 HOURS = {"day": range(8, 17), "dusk": range(17, 20), "night": [20, 21, 22, 23, 0, 1],   # (keeper's hours: evenings, when people look in)
          "dark": [17, 18, 19, 20, 21, 22, 23, 0], "any": range(8, 23), "road": range(8, 20),
+         "kin": range(9, 16),                                 # (by day only: kin.HOURS)
          "neighbours": range(9, 22)}                          # (by day, at dusk, by firelight: neighbours.VISIT_HOURS)
 CLEARISH = {"clear", "wind", "still", "starfall", "aurora"}
 WINDY = {"wind", "gale"}          # needs="wind"
@@ -919,6 +928,10 @@ def update(world: Path, sched=None, now=None, keep=None, *, before_witness=None)
         n = neighbours.plan_day(state, day, sched, best["step"], keep=keep)   # and the Neighbours, on a lane of their own
         if n:
             state["appearances"].append(n)
+        import kin                                 # (likewise)
+        c = kin.plan_day(state, day, sched)        # and, last of all, one of the six callers, if there is room
+        if c:
+            state["appearances"].append(c)
     if before_witness:
         before_witness(state, best["step"], now)
     witness(state, best, now)                      # a morning traveller planned at noon may already have gone
@@ -963,6 +976,10 @@ def witness(state, best, now):
         if k.get("lane") == "neighbours":          # the Neighbours: their family's story moves on (no seeing points)
             import neighbours
             neighbours.witnessed(state, best, a)
+            continue
+        if k.get("lane") == "kin":                 # the six callers: what happened is kept (no seeing points)
+            import kin
+            kin.witnessed(state, best, a)
             continue
         if k.get("lane") == "road":                # someone on the road: remembered as themselves (no seeing points: nothing uncanny)
             if (a.get("met") or {}).get("outcome") == "glimpsed":
@@ -1029,6 +1046,9 @@ def export(world: Path, now=None):
                                      "with_met", "prevails", "caption", "caption_at", "regard", "person", "bout", "chose", "where",
                                      "nb", "glance", "drawn") if k in a},
                 "render": KINDS[a["kind"]].get("render", a["kind"]), "nature": nature_of(a)}
+        if a.get("kin"):                           # (one of the callers: the drawing, how it comes, what has happened)
+            import kin
+            item["kin"] = kin.public(a)
         if a.get("met"):                           # (his meeting with it is over: the page stops acting out a choice in progress)
             item["met"] = True
         count = (best["kinds"].get(a["kind"]) or {}).get("count", 0)

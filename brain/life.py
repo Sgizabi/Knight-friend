@@ -625,17 +625,17 @@ def _overlap_minutes(a0, a1, b0, b1):
     return max(0.0, (min(a1, b1) - max(a0, b0)).total_seconds() / 60)
 
 
-def live_out_plan(needs, plan, keep, sky=None):
+def live_out_plan(needs, plan, keep, sky=None, until=None):
     """Apply the effects of the plan it has played out since it last woke.
 
     Only the stretch not yet counted: a light check-in or a night's sleep in between
     catches its needs up and marks the plan with applied_until, so the same hours are
-    never counted twice."""
+    never counted twice. until: count no further than this (now if not given)."""
     try:
         start = dt.datetime.fromisoformat(plan["start"])
     except (KeyError, TypeError, ValueError):
         return
-    now, counted_from = _now(), start
+    now, counted_from = until or _now(), start
     try:
         counted_from = max(start, dt.datetime.fromisoformat(plan["applied_until"]))
     except (KeyError, TypeError, ValueError):

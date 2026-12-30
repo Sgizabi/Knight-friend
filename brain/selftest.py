@@ -159,7 +159,7 @@ for _d in range(120):
         creatures.update(_cw, weather.update(_cw, _now), _now)
 _st, _be = creatures.load(_cw), creatures.load_bestiary(_cw)
 _apps = _st["appearances"]
-_days = [a["day"] for a in _apps if not a.get("companion") and not a.get("person") and not a.get("nb")]   # (a companion comes with the day's being; road people and the Neighbours have their own lanes)
+_days = [a["day"] for a in _apps if not a.get("companion") and not a.get("person") and not a.get("nb") and not a.get("kin")]   # (a companion comes with the day's being; road people and the Neighbours have their own lanes)
 assert max(_days.count(d) for d in set(_days)) <= creatures.MAX_NOTABLE_PER_DAY   # at most two notable beings a day
 assert 25 <= len(_apps) <= 60, len(_apps)                                # an encounter every few days (60 kept)
 _seconds = [a for a in _apps if a.get("second")]
@@ -629,12 +629,12 @@ assert '"bout", "chose", "where",' in open(creatures.__file__, encoding="utf-8")
 # also learns when his meeting is over, and how often a being has come before (some show themselves more)
 _src = open(creatures.__file__, encoding="utf-8").read()
 assert 'item["met"] = True' in _src and 'item["times"]' in _src
-assert 'x["chose"] = {"choice": choice, "at": iso()}' in open(_kn.__file__, encoding="utf-8").read()
+assert 'x["chose"] = {"choice": choice, "at": iso()}' in open(_kn.living.__file__, encoding="utf-8").read()
 assert _kn.POSE["prepare"][:2] == ("courtyard", "stand") and _kn.POSE["watch"][0] == "window" and _kn.POSE["hide"][:2] == ("fire", "sit")
 # the jester and the Neighbours (and their Parent) think on Gemini (llm.KIND_MODELS): their tokens apart from his, its own
 # cap, and anything wrong -> the beings model
 import json as _js  # noqa: E402
-_on_gemini = {"jester", "neighbours", "parent"}
+_on_gemini = {"jester", "neighbours", "parent", "kinhair", "kintrio", "kinwax", "kinpit"}   # (and the callers who talk)
 assert all(llm.KIND_MODELS.get(k) == "gemini" for k in _on_gemini) and not any(llm.KIND_MODELS.get(k) for k in creatures.KINDS if k not in _on_gemini)
 _jm = creatures._appearance("jester", _t0.date(), _t0, __import__("random").Random(2), {"appearances": []})
 _gb = FakeBrain()
@@ -1159,7 +1159,7 @@ minds.turn(_cp, {"kind": "dragon", "drive": "rest"}, "watch", "I watch.", {"resu
            "It is afternoon. Clear and still.")
 minds.turn(_cp, {"kind": "dragon", "drive": "rest"}, "watch", "I watch.", {"result": "good", "said": "", "extra": []})
 assert "It is afternoon. Clear and still. " + minds.SCENE_NOTE in _cp.seen[0] and minds.SCENE_NOTE not in _cp.seen[1]
-assert "minds.turn(self.brain, a, choice, how, out,      # (the time, the sky and where" in open(_kn.__file__, encoding="utf-8").read()
+assert "minds.turn(self.brain, a, choice, how, out,      # (the time, the sky and where" in open(_kn.living.__file__, encoding="utf-8").read()
 _nw = Path(tempfile.mkdtemp())                                         # years of them, planned for real (with the rest)
 _nk = life.load_keep(_nw)
 _nk["objects"] = [{"name": f"Lantern Guard {_i}"} for _i in range(4)]

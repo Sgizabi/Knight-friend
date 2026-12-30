@@ -30,6 +30,7 @@ os.environ.setdefault("KNIGHT_ALL_BEINGS", "on")   # the whole world, as it will
 import beings  # noqa: E402
 import creatures  # noqa: E402
 import encounters  # noqa: E402
+import kin  # noqa: E402
 import life  # noqa: E402
 import neighbours  # noqa: E402
 import weather  # noqa: E402
@@ -111,7 +112,7 @@ def run(years, policy, seed=1, detail=False):
             state, best = creatures.load(w), creatures.load_bestiary(w)
             today = creatures._keeper_day(now)
             notable_today = len({a["id"] for a in state["appearances"]
-                                 if a.get("day") == today.isoformat() and not a.get("companion") and a["kind"] not in creatures.ROAD and not a.get("nb")})
+                                 if a.get("day") == today.isoformat() and not a.get("companion") and a["kind"] not in creatures.ROAD and not a.get("nb") and not a.get("kin")})
             max_notable_day = max(max_notable_day, notable_today)
             changed = False
             for a in sorted(state["appearances"],
@@ -159,6 +160,9 @@ def run(years, policy, seed=1, detail=False):
                 nb = a.get("nb")
                 if nb:
                     year["nb_meetings"] += 1
+                if a.get("kin"):
+                    year["kin_meetings"] += 1
+                    kin.prepare(a, state, keep, sched, start)
                 for step in range(1, encounters.STEPS_MOST + 1):
                     choice, how = decide(policy, kind, nature, mem, rng)
                     if nb and nb.get("sack") and not nb.get("treated") and rng.random() < .5:

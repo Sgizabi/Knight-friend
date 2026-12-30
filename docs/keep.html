@@ -2963,7 +2963,7 @@ function personLabel(a) {
 // everything about, nearest matters first: [its object, a few words, what sort it is, its id]
 function aboutList() {
   const list = [];
-  for (const [id, b] of beings) if (b?.root && b.root.userData.inSight?.() !== false) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : b.root.userData.vista ? 'Something is moving, a very long way off' : 'Something is here', 'being', id]); }
+  for (const [id, b] of beings) if (b?.root && b.root.userData.inSight?.() !== false) { const a = state?.creatures?.current?.find(x => x.id === id); list.push([b.root, a?.person ? personLabel(a) : a?.kin ? 'Something has come, with a drawing' : b.root.userData.vista ? 'Something is moving, a very long way off' : 'Something is here', 'being', id]); }
   for (const [k, m] of animalMarks) if (m?.root) list.push([m.root, ANIMAL_NAMES[k] || k, 'animal', k]);
   for (const [id, m] of passers) if (m.root?.visible) list.push([m.root, `${m.label || 'Someone'}, passing along the road`, 'road', id]);
   const TRACE_SAYS = [[/-village-/, 'A village of reeds, on the lake'], [/-hollow-/, 'A hollow of glowing mushrooms, on the plain'],
@@ -3100,6 +3100,11 @@ renderer.domElement.addEventListener('pointerup', e => {
     }
     if (b.root.userData.vista) {                              // (far off along the edge of the land: nothing here reaches them)
       card.innerHTML = 'Something is out there<small>It is a very long way off. If it knows you are here, it gives no sign.</small>';
+      card.style.display = 'block'; clearTimeout(cardTimer); cardTimer = setTimeout(() => card.style.display = 'none', 7000);
+      return;
+    }
+    if (a?.kin) {                                             // (one of the callers: shy, and somebody's parent. Nothing startles it)
+      card.innerHTML = `Something has come to see ${name}<small>It has brought a child's drawing.</small>`;
       card.style.display = 'block'; clearTimeout(cardTimer); cardTimer = setTimeout(() => card.style.display = 'none', 7000);
       return;
     }
@@ -5682,7 +5687,10 @@ const creatureApi = () => ({
   meshGround: meshHeight, water: LAKE_LEVEL,   // (the ground as drawn, to stand on exactly; the lake's surface: not to be stood in)
 });
 const loadCreatures = () => import(`${ASSETS || './'}creatures.js?v=${Date.now()}`);   // always the newest, never a cached copy
-if (CREATURE) loadCreatures().then(m => m.start(CREATURE, creatureApi())).catch(e => console.error('creature preview', e));
+// The callers (docs/kin.js: the six who bring a child's drawing) have a file of their own, fetched only when one comes.
+let kinLoading = null;
+const loadKin = m => kinLoading ??= import(`${ASSETS || './'}kin.js?v=${Date.now()}`).then(k => m.addKinds(k.kinds(creatureApi()))).catch(e => { kinLoading = null; console.warn('the callers', e); });
+if (CREATURE) loadCreatures().then(async m => { if (/^kin/.test(CREATURE)) await loadKin(m); return m.start(CREATURE, creatureApi()); }).catch(e => console.error('creature preview', e));
 if (DEMO) window.__sky = { dome: skyDome, ridges: skyRidges, motes, farPines, moon, LIGHT, SKY_U, renderer, fireLight, candle, hemi, sky, fill, rim };   // (for testing and tuning)
 
 // Beings at the keep (state.creatures, once they are switched on): fetched only when one is
@@ -5692,6 +5700,7 @@ async function showBeings() {
   const snapshot = state?.creatures, list = snapshot?.current || [];
   if ((list.length || state?.creatures?.traces?.length) && !creatureMod) creatureMod = await loadCreatures().catch(() => null);   // fetched ahead, while it's still on its way
   if (!creatureMod) return;
+  if (list.some(a => a.kin || /^kin/.test(a.kind))) await loadKin(creatureMod);
   // The module load may have outlived this snapshot.
   if (snapshot !== state?.creatures) return;
   const now = Date.now();
@@ -5833,7 +5842,7 @@ const ih = (n, k) => {   // a steady number in [0, 1) from two whole numbers (th
 function passersDue(now) {
   const out = [], hour = skyHour ?? (new Date().getHours() + new Date().getMinutes() / 60), wx = wxNow().kind;
   if (hour < PASS_HOURS[0] || hour > PASS_HOURS[1] || ['storm', 'gale', 'hail'].includes(wx)) return out;
-  const stopped = (state?.creatures?.current || []).some(a => ['traveller', 'pedlar', 'knight'].includes(a.kind) && Date.parse(a.start) <= now + 6e4 && now < Date.parse(a.end));
+  const stopped = (state?.creatures?.current || []).some(a => (a.kin || ['traveller', 'pedlar', 'knight'].includes(a.kind)) && Date.parse(a.start) <= now + 6e4 && now < Date.parse(a.end));
   if (stopped) return out;
   for (const n of [Math.floor(now / PASS_SLOT) - 1, Math.floor(now / PASS_SLOT)]) {
     if (ih(n, 0) >= PASS_CHANCE * (['rain', 'snow'].includes(wx) ? .4 : 1)) continue;

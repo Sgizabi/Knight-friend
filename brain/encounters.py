@@ -19,6 +19,7 @@ from pathlib import Path
 import beings
 import creatures
 import life
+import kin
 import neighbours
 import people
 import wake_store
@@ -396,6 +397,8 @@ def scene(a, entry, seeing, ph, history, best=None):
         return person_scene(a, entry, ph, history)
     if is_neighbour(a):
         return neighbours.scene(a, entry, seeing, ph, history, best)
+    if kin.is_kin(a):
+        return kin.scene(a, ph, history)
     lines = []
     if not history:
         if a.get("arrival") == "meteor":
@@ -415,8 +418,8 @@ def scene(a, entry, seeing, ph, history, best=None):
         form = beings.FORM_LOOKS.get(a["kind"], {}).get((a.get("variant") or {}).get("kind", ""))
         if form:
             lines.append(form)
-        kin = ((best or {}).get("kinds") or {}).get(kind) if a.get("individual") else None   # (seen others: he can tell)
-        if mark == "scarred" and ((entry and entry.get("count")) or (kin and kin.get("count"))):
+        others = ((best or {}).get("kinds") or {}).get(kind) if a.get("individual") else None   # (seen others: he can tell)
+        if mark == "scarred" and ((entry and entry.get("count")) or (others and others.get("count"))):
             lines.append("This one has an old scar.")
         if a.get("chain"):
             n = a["chain"]
@@ -584,6 +587,8 @@ def options(ph, kind="", a=None, where=None):
         out.update(beings.EXTRA_OPTIONS.get(kind, {}))
         if a and is_neighbour(a):                  # (a treat, when they hold out a sack; coming in, when they ask)
             out.update(neighbours.options(a, ph))
+        elif a and kin.is_kin(a):                  # (going to look at the drawing it holds out)
+            out.update(kin.options(a, ph))
     return out
 
 
@@ -771,6 +776,8 @@ def resolve(a, choice, how, ctx, rng=None):
         return resolve_people(a, choice, how, ctx, rng)
     if is_neighbour(a) and not ctx.get("_nb"):      # the Neighbours' own rules (they call back here for the usual ones)
         return neighbours.resolve(a, choice, how, ctx, rng)
+    if kin.is_kin(a):                               # the six callers: theirs too, and nothing in them can harm him
+        return kin.resolve(a, choice, how, ctx, rng)
     k, c = creatures.KINDS[kind], character(kind)
     nature = creatures.nature_of(a)
     choice = choice if choice in ODDS[nature] else "watch"
@@ -1027,6 +1034,8 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
             _keep_find(keep, out["gift"], a["kind"], now)
     if is_neighbour(a):                            # what he gave them goes; their gifts do what they do
         neighbours.apply(out, a, needs, body, keep, now)
+    elif kin.is_kin(a):
+        kin.apply(out, a, needs, body, keep, now)
     if out.get("trade"):                           # what changed hands with a pedlar
         x = out["trade"]
         if x["gives_kind"] == "object":
@@ -1057,14 +1066,16 @@ def apply(out, a, needs, body, keep, entry, how, now=None):
             memory = AGE_MEMORY.get(age_of(a), 1) if a.get("individual") else 1
             level = min(WISE_MOST, wariness(entry, key, now, memory) + learns)
             entry.setdefault("wise", {})[key] = {"level": round(level, 3), "at": _iso(now)}
-    observation(entry, how, out)
+    observation(entry, how, out, a)
 
 
-def observation(entry, how, out):
+def observation(entry, how, out, a=None):
     """His observations can inform the kind's page without sharing a being's adaptation."""
     if out["tell"] and out["tell"] not in entry.setdefault("tells", []):
         entry["tells"].append(out["tell"])
     how = re.sub(r"\s+", " ", str(how or "")).strip()[:120]
+    if a and kin.is_kin(a):
+        return                                     # (nothing "works" on the callers or fails to: what happened is kept instead)
     if how and out["result"] == "good" and out["choice"] not in ("leave",):
         entry["worked"] = ([x for x in entry.get("worked", []) if x != how] + [how])[-4:]
     elif how and out["result"] == "bad":
