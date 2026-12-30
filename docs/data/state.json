@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-30T18:00:44+00:00",
+    "applied_until": "2026-12-30T18:30:38+00:00",
     "live_thought": {
-      "text": "Stone walls stare, crows note my pacing.",
-      "time": "2026-12-30T18:00:44+00:00"
+      "text": "The stone feels steady under my hands, I’ll keep at this puzzle.",
+      "time": "2026-12-30T18:30:38+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T18:00:44+00:00",
+    "since": "2026-12-30T18:30:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 80.6,
+    "warmth": 69.2,
+    "inspiration": 36.1,
+    "spirit": 73.8
+  },
+  "needs_prev": {
     "rest": 82.5,
     "warmth": 71.6,
     "inspiration": 36.1,
     "spirit": 74.4
   },
-  "needs_prev": {
-    "rest": 82.5,
-    "warmth": 67.5,
-    "inspiration": 36.1,
-    "spirit": 75.0
-  },
-  "needs_at": "2026-12-30T18:00:44+00:00",
+  "needs_at": "2026-12-30T18:30:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -188,14 +188,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3023,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T18:00:44+00:00",
+    "updated": "2026-12-30T18:30:38+00:00",
     "seen_until": "2026-12-30T17:25:41+00:00"
   },
   "gift_count": 1,
@@ -3113,6 +3113,12 @@
         "end": "2027-01-01T00:21:54+00:00",
         "kind": "snow",
         "intensity": 0.49
+      },
+      {
+        "start": "2027-01-01T00:21:54+00:00",
+        "end": "2027-01-01T06:10:56+00:00",
+        "kind": "cloudy",
+        "intensity": 0.69
       }
     ],
     "effects": {
@@ -3353,5 +3359,5 @@
       }
     }
   },
-  "exported": "2026-12-30T18:00:44+00:00"
+  "exported": "2026-12-30T18:30:39+00:00"
 }
