@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-30T19:30:35+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-30T19:30:38+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "keep the puzzle going but stay aware of the roof fog",
+  "thought": "I’ve been at the stone‑fit puzzle for hours. The shards are nice, but I’m getting a bit restless. Maybe a short break will help."
 }
