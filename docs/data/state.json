@@ -87,11 +87,16 @@
           "Jot down the new shard position"
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-30T20:00:39+00:00",
+    "live_thought": {
+      "text": "The stone feels steady, crows watch, I’ll keep working the piece.",
+      "time": "2026-12-30T20:00:39+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T19:31:41+00:00",
+    "since": "2026-12-30T20:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -100,17 +105,17 @@
   },
   "needs": {
     "rest": 77.1,
+    "warmth": 73.8,
+    "inspiration": 28.4,
+    "spirit": 74.7
+  },
+  "needs_prev": {
+    "rest": 77.1,
     "warmth": 70.1,
     "inspiration": 28.4,
     "spirit": 75.3
   },
-  "needs_prev": {
-    "rest": 80.5,
-    "warmth": 69.1,
-    "inspiration": 38.4,
-    "spirit": 73.2
-  },
-  "needs_at": "2026-12-30T19:31:41+00:00",
+  "needs_at": "2026-12-30T20:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3018,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T19:31:41+00:00",
+    "updated": "2026-12-30T20:00:39+00:00",
     "seen_until": "2026-12-30T19:25:37+00:00"
   },
   "gift_count": 1,
@@ -3178,17 +3183,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-30T19:00:00+00:00",
-      "end": "2026-12-30T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks"
-      ]
-    },
-    {
       "start": "2026-12-30T20:00:00+00:00",
       "end": "2026-12-30T21:00:00+00:00",
       "kinds": [
@@ -3264,6 +3258,13 @@
       "end": "2026-12-31T03:00:00+00:00",
       "kinds": [
         "hares"
+      ]
+    },
+    {
+      "start": "2026-12-31T03:00:00+00:00",
+      "end": "2026-12-31T04:00:00+00:00",
+      "kinds": [
+        "owl"
       ]
     }
   ],
@@ -3370,5 +3371,5 @@
       }
     }
   },
-  "exported": "2026-12-30T19:31:41+00:00"
+  "exported": "2026-12-30T20:00:39+00:00"
 }
