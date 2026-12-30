@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-30T03:00:42+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-30T03:00:45+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "fit the latest glass shard and note any chips for repair",
+  "thought": "The fire is steady, the mushrooms on those diggers have faded, and the new glass shard is still in the puzzle box."
 }
