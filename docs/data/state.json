@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-30T16:30:39+00:00",
+    "applied_until": "2026-12-30T17:00:47+00:00",
     "live_thought": {
-      "text": "Stone nook, fog rolls, crows watch, I feel steady.",
-      "time": "2026-12-30T16:30:39+00:00"
+      "text": "The stone feels solid under my hands, fog outside, crows watching.",
+      "time": "2026-12-30T17:00:47+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-30T16:30:39+00:00",
+    "since": "2026-12-30T17:00:47+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 86.2,
+    "warmth": 66.6,
+    "inspiration": 46.1,
+    "spirit": 72.7
+  },
+  "needs_prev": {
     "rest": 88.2,
     "warmth": 69.0,
     "inspiration": 46.0,
     "spirit": 73.3
   },
-  "needs_prev": {
-    "rest": 89.6,
-    "warmth": 71.4,
-    "inspiration": 44.2,
-    "spirit": 73.9
-  },
-  "needs_at": "2026-12-30T16:30:39+00:00",
+  "needs_at": "2026-12-30T17:00:47+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3023,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T16:30:39+00:00",
+    "updated": "2026-12-30T17:00:47+00:00",
     "seen_until": "2026-12-30T15:25:43+00:00"
   },
   "gift_count": 1,
@@ -3183,15 +3183,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-30T16:00:00+00:00",
-      "end": "2026-12-30T17:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat"
-      ]
-    },
-    {
       "start": "2026-12-30T17:00:00+00:00",
       "end": "2026-12-30T18:00:00+00:00",
       "kinds": [
@@ -3265,6 +3256,20 @@
         "deer",
         "flock",
         "ducks"
+      ]
+    },
+    {
+      "start": "2026-12-31T00:00:00+00:00",
+      "end": "2026-12-31T01:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "owl",
+        "fox",
+        "cat",
+        "herd"
       ]
     }
   ],
@@ -3346,5 +3351,5 @@
       }
     }
   },
-  "exported": "2026-12-30T16:30:39+00:00"
+  "exported": "2026-12-30T17:00:47+00:00"
 }
