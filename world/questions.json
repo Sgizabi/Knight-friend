@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261228",
-      "items": [
-        {
-          "id": "t20261228-0",
-          "text": "That roof crack still giving you trouble?"
-        },
-        {
-          "id": "t20261228-1",
-          "text": "Did the crow like the puzzle pieces?"
-        },
-        {
-          "id": "t20261228-2",
-          "text": "Why do you keep a spare lute string?"
-        },
-        {
-          "id": "t20261228-3",
-          "text": "Is the fire still warm enough for fog?"
-        },
-        {
-          "id": "t20261228-4",
-          "text": "Did the rabbit bite the new bench?"
-        },
-        {
-          "id": "t20261228-5",
-          "text": "How's the stone‑nook cabin coming along?"
-        }
-      ]
-    },
-    {
       "date": "20261229",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261229-5",
           "text": "Is the snow light enough for the steps now?"
+        }
+      ]
+    },
+    {
+      "date": "20261230",
+      "items": [
+        {
+          "id": "t20261230-0",
+          "text": "Did the mouse finally taste the glass shards?"
+        },
+        {
+          "id": "t20261230-1",
+          "text": "What’s the hare’s favorite stone to nudge?"
+        },
+        {
+          "id": "t20261230-2",
+          "text": "Did the fox steal any puzzle pieces?"
+        },
+        {
+          "id": "t20261230-3",
+          "text": "How’s the roof holding up under the mist?"
+        },
+        {
+          "id": "t20261230-4",
+          "text": "Is the new glass edge still nicked?"
+        },
+        {
+          "id": "t20261230-5",
+          "text": "Did the mole‑diggers find anything tiny?"
         }
       ]
     }

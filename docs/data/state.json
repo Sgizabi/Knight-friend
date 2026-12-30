@@ -39,42 +39,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 333,
-    "last_wake": "2026-12-30T11:30:54+00:00",
+    "wakeups": 334,
+    "last_wake": "2026-12-30T13:31:45+00:00",
     "nights_slept_through": 163
   },
   "plan": {
-    "start": "2026-12-30T11:30:54+00:00",
-    "mood": "curious",
-    "applied_until": "2026-12-30T13:30:40+00:00",
+    "start": "2026-12-30T13:31:44+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "The shard is stubborn today"
+        ]
+      },
+      {
+        "place": "fire",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Fire seems less eager"
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Can I improve the fit?"
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Check the roof for new cracks"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Stone cold mist, crows watch, I drift.",
-      "time": "2026-12-30T13:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-30T13:30:41+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-30T13:31:45+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "see if the new shard holds without chipping and note any adjustments needed",
-    "thought": "The fire is humming, the stone stair feels steady, and a fox is watching from the wall."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 96.0,
     "warmth": 60.0,
-    "inspiration": 61.6,
-    "spirit": 71.0
+    "inspiration": 51.6,
+    "spirit": 73.9
   },
   "needs_prev": {
     "rest": 100.0,
@@ -82,7 +110,7 @@
     "inspiration": 59.4,
     "spirit": 71.5
   },
-  "needs_at": "2026-12-30T13:30:41+00:00",
+  "needs_at": "2026-12-30T13:31:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2982,16 +3010,16 @@
   ],
   "interests": [
     "stone puzzles",
+    "animal habits",
     "repair",
     "craft",
-    "animal habits",
     "glass shards"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-30T13:00:39+00:00",
-    "seen_until": "2026-12-30T02:55:44+00:00"
+    "updated": "2026-12-30T13:31:45+00:00",
+    "seen_until": "2026-12-30T13:25:40+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3311,5 +3339,5 @@
       }
     }
   },
-  "exported": "2026-12-30T13:30:41+00:00"
+  "exported": "2026-12-30T13:31:45+00:00"
 }

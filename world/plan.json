@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-30T11:30:54+00:00",
-  "mood": "curious",
-  "applied_until": "2026-12-30T13:00:39+00:00",
+  "start": "2026-12-30T13:31:44+00:00",
+  "mood": "content",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The shard is stubborn today"
+      ]
+    },
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Fire seems less eager"
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "question",
+      "note": "",
+      "thoughts": [
+        "Can I improve the fit?"
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "",
+      "thoughts": [
+        "Check the roof for new cracks"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "Stone cold mist, crows watch, I drift.",
-    "time": "2026-12-30T13:00:39+00:00"
-  }
+  ]
 }

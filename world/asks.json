@@ -1,16 +1,5 @@
 {
-  "current": {
-    "id": "a202612281701",
-    "time": "2026-12-28T17:01:45+00:00",
-    "text": "Do crabs ever carry bells for a reason?",
-    "options": [
-      "Yes",
-      "No",
-      "Not sure"
-    ],
-    "tally": {},
-    "said": []
-  },
+  "current": null,
   "past": [
     {
       "id": "a202611192101",
@@ -129,6 +118,19 @@
       "tally": {},
       "said": [],
       "closed": "2026-12-28T13:00:40+00:00"
+    },
+    {
+      "id": "a202612281701",
+      "time": "2026-12-28T17:01:45+00:00",
+      "text": "Do crabs ever carry bells for a reason?",
+      "options": [
+        "Yes",
+        "No",
+        "Not sure"
+      ],
+      "tally": {},
+      "said": [],
+      "closed": "2026-12-30T13:30:40+00:00"
     }
   ]
 }

@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-22T13:01:51+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "music",
-    "text": "I set the new StoneFit puzzle on the table. It clicks into place without a wobble. The cat walked by, uninterested. A crow landed on the roof edge and stared at me for a moment.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T00:01:52+00:00",
     "activity": "craft",
     "mood": "content",
@@ -539,6 +531,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I kept the fire low while the two mole‑snouted diggers lingered at the doorway. Their mushroom lights flickered, and they sniffed the air as if looking for something small. I asked where the little one went; they just stared and then slipped back into the soil. The fire crackled a bit louder after I stoked it, and I noted the heat feeling steadier. The puzzle pieces stayed where I put them, no new chips. A crow perched on the roof edge and watched me for a minute before flying off. I wonder if the diggers ever get tired of digging.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T13:31:44+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "music",
+    "text": "I slipped the fresh glass shard into the puzzle again. It held, but the edge gave a tiny nick when I nudged it too hard. A mouse scurried out of the woodshed, paused, then vanished into a crack. I wondered if the roof will stay solid under the mist.",
     "creations": []
   }
 ]
