@@ -96,12 +96,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-30T21:00:57+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I keep my eyes on the doorway while the fire crackles. I stay ready but don’t move.",
-    "thought": "Hmm, someone’s on the road. Might be useful or just noise."
+    "since": "2026-12-30T21:02:15+00:00",
+    "place": "roadside",
+    "action": "stand",
+    "emote": "heart",
+    "note": "I call out, offering the spare lute string I kept on the desk.",
+    "thought": "A lute needs a string, I have one spare"
   },
   "needs": {
     "rest": 75.3,
@@ -115,7 +115,7 @@
     "inspiration": 30.9,
     "spirit": 74.1
   },
-  "needs_at": "2026-12-30T21:00:57+00:00",
+  "needs_at": "2026-12-30T21:02:15+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3288,8 +3288,8 @@
           "they": "he"
         },
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-30T21:00:57+00:00"
+          "choice": "offer",
+          "at": "2026-12-30T21:02:15+00:00"
         },
         "where": "keep",
         "render": "traveller",
@@ -3373,5 +3373,5 @@
       }
     }
   },
-  "exported": "2026-12-30T21:00:57+00:00"
+  "exported": "2026-12-30T21:02:15+00:00"
 }
