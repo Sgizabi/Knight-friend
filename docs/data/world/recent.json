@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T02:02:03+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I dropped the wooden floor puzzle into the slot near the hearth. It fit snug, no wiggle. The wind slammed the roof, rattling the new boards. A mouse darted under the bench and stole a crumb. I slipped another glass shard into my coat before it clanged.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T02:40:43+00:00",
     "activity": "evening",
     "mood": "restless",
@@ -541,6 +533,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I swapped the cracked piece for a fresh one from the stash. It settled cleanly this time. A crow landed on the broken stair and stared while I worked. I made a note to check the roof later, just in case the fog hides a new leak.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-30T17:31:45+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I tried a new angle on the puzzle, using a shard I found in the woodshed corner. It fit, but the edge slipped a bit when I nudged it sideways. A duck waddled past the open window, staring at the stone pieces. I noted the fog is thicker than usual, might hide a leak.",
     "creations": []
   }
 ]

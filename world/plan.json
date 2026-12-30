@@ -1,6 +1,6 @@
 {
-  "start": "2026-12-30T15:31:46+00:00",
-  "mood": "curious",
+  "start": "2026-12-30T17:31:45+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "fire",
@@ -9,43 +9,38 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire's crackle feels louder when I'm quiet."
+        "The fire's crackle feels louder today"
       ]
     },
     {
       "place": "tower",
-      "action": "work",
-      "minutes": 25,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Counting each step feels like a tiny audit."
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "gaze",
+      "action": "pace",
       "minutes": 15,
-      "emote": "cloud",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "The fog outside looks like a blanket over the plain."
+        "Count the steps again, just in case"
       ]
     },
     {
       "place": "workbench",
       "action": "work",
-      "minutes": 30,
-      "emote": "spark",
+      "minutes": 25,
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need to sharpen the chisel before the next puzzle."
+        "Replace the nicked shard with a fresh one"
+      ]
+    },
+    {
+      "place": "glasshouse",
+      "action": "gaze",
+      "minutes": 15,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Those seedlings look greener in the fog"
       ]
     }
-  ],
-  "applied_until": "2026-12-30T17:00:47+00:00",
-  "live_thought": {
-    "text": "The stone feels solid under my hands, fog outside, crows watching.",
-    "time": "2026-12-30T17:00:47+00:00"
-  }
+  ]
 }
