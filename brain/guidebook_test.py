@@ -178,6 +178,40 @@ class Guide(unittest.TestCase):
         self.assertNotIn("Correction", page)
         self.assertIn("Passing", page)
 
+    def test_only_the_ages_he_has_met(self):
+        def seen(day, age="", **more):
+            row = dict(event(day, f"Day {day}."), individual=None, **more)
+            return dict(row, age=age) if age else row
+
+        # A young one alone: it is the study, named as such, and nothing hints at the others.
+        with patch.object(art, "drawn", side_effect=lambda p: p.startswith("glassbeak")):
+            page = self.show(seen(1, "young"))
+            self.assertEqual(page.count("glassbeak-young.webp"), 3)
+            self.assertIn("Study for the Bestiary · a young one", page)
+            self.assertIn("<strong>A young one</strong>", page)
+            for hidden in ("glassbeak.webp", "glassbeak-old", 'class="ages"', "bellcrab-"):
+                self.assertNotIn(hidden, page)
+            # Then a grown one: it takes the main place, and the young one keeps its first day beside it.
+            page = self.show(seen(1, "young"), seen(3), seen(4, "young"))
+            self.assertEqual(page.count("glassbeak.webp"), 3)
+            self.assertEqual(page.count("glassbeak-young.webp"), 2)
+            self.assertIn("First met · January 1, 2026", page)
+            self.assertNotIn("glassbeak-old", page)
+            # Signs, sleep, a stranger's age or a word that isn't one show nothing.
+            signs = dict(seen(1, "old"), steps=[dict(choice="watch", signs=True)])
+            page = self.show(signs, dict(seen(2, "old"), slept=True), dict(seen(3, "old"), person="glassbeak-x"),
+                             dict(seen(4), age=["old"]), dict(seen(5), age="<b>"))
+            self.assertNotIn("glassbeak-old", page)
+            self.assertNotIn("glassbeak-young", page)
+        # No picture of that age yet: the usual study stays and the day still says what it was.
+        with patch.object(art, "drawn", side_effect=lambda p: p == "glassbeak"):
+            page = self.show(seen(1, "old"))
+            self.assertEqual(page.count("glassbeak.webp"), 3)
+            self.assertIn("<strong>An old one</strong>", page)
+            self.assertNotIn('class="ages"', page)
+        with patch.object(art, "BASE", ""):   # the website unknown: his older drawing, never a gap
+            self.assertEqual(art.image("glassbeak-old"), art.image("glassbeak"))
+
     def test_malformed_rows(self):
         bird, _ = pair()
         page = self.show(dict(bird, steps=1), dict(bird, steps=[None]), dict(bird, shore=[]))

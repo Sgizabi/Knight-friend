@@ -16,6 +16,9 @@ from home import date_label, keep_time
 SAME_VISIT = timedelta(hours=12)
 
 
+AGE_NAMES = {"young": "A young one", "old": "An old one"}
+
+
 def words(value):
     return escape(value) if isinstance(value, str) else ""
 
@@ -35,6 +38,7 @@ class Visit:
     company: str = ""
     old: str = ""
     previous: str = ""
+    age: str = ""
 
     @property
     def target(self):
@@ -96,12 +100,12 @@ def histories(catalogue, rows):
         steps = row.get("steps")
         if not isinstance(steps, list):
             continue
-        visible = [s for s in steps if isinstance(s, dict) and s.get("choice") and not s.get("signs")]
-        if not visible or row.get("slept") or row.get("seen") is False:
+        visible = art.in_sight(row)
+        if not visible:
             continue
         individual = row.get("individual")
         who = adult(kind, individual) or ("Passing individual" if individual == event else "")
-        visit = Visit(n * 2, moment, who)
+        visit = Visit(n * 2, moment, who, age="" if person else AGE_NAMES.get(art.age(row), ""))
         journal = row.get("journal")
         if isinstance(journal, dict):
             visit.journal = journal
@@ -198,7 +202,7 @@ def written(visit):
         parts.append('<div class="facts">' + "<br>".join(visit.facts) + '</div>')
     if visit.company:
         parts.append(f'<div class="together">{visit.company}</div>')
-    who = f"<strong>{visit.who}</strong>" if visit.who else ""
+    who = "".join(f"<strong>{x}</strong>" for x in (visit.age, visit.who) if x)
     return (f'<section class="meeting" id="{visit.target}"><div class="stamp">'
             f'{date_label(visit.moment)}{who}{visit.previous}</div><div>{"".join(parts) or "No written account."}</div></section>')
 
@@ -236,8 +240,15 @@ def marginalia(entry, plate, book):
     return '<details class="margin"><summary>In the margins</summary>' + "".join(parts) + "</details>" if parts else ""
 
 
-def leaf(i, total, record, book, visits, name):
-    plate, entry, _ = record
+def by_age(key, plate, rows):
+    """The young and old ones he has met, beside the main study, each with the day he first saw one."""
+    cuts = "".join(f'<figure>{art.image(p, AGE_NAMES[a])}<figcaption>{AGE_NAMES[a]}<small>First met · {words(date(when))}'
+                   f'</small></figcaption></figure>' for a, p, when in art.other_ages(key, plate, rows))
+    return f'<div class="ages">{cuts}</div>' if cuts else ""
+
+
+def leaf(i, total, record, book, visits, name, rows=()):
+    plate, entry, key = record
     title = entry.get("name") or "Not yet named"
     count = entry.get("count") or 0
     dates = []
@@ -259,20 +270,21 @@ def leaf(i, total, record, book, visits, name):
         gap = "<small>There is no dated account yet.</small>"
     elif isinstance(count, int) and count > len(visits):
         gap = "<small>Some sightings have no dated account.</small>"
-    figure = f'<figure>{picture}<figcaption>Study for the Bestiary</figcaption></figure>' if picture else ""
+    shown = next((" · " + AGE_NAMES[a].lower() for a in art.AGES if plate == f"{art.PORTRAITS[key[0]]}-{a}"), "")
+    figure = f'<figure>{picture}<figcaption>Study for the Bestiary{shown}</figcaption></figure>' if picture else ""
     nav = (link(f"field-{(i - 1) % total}", "← Previous") + f"<span>{i+1} of {total}</span>"
            + link(f"field-{(i + 1) % total}", "Next →")) if total > 1 else ""
     back = link(f"field-{i}", "Back to the top ↑") if visits else ""
     return (f'<section class="folio" id="field-{i}"{(" hidden" if i else "")}>'
             f'<div class="turns">{nav}</div><div class="journal field-page">'
             f'<div class="portrait">{figure}<div><div class="rubric">Folio {i+1:02d}</div>'
-            f'<h3>{words(title)}</h3><div class="dates">{"<br>".join(dates)}</div>{note}</div></div>'
+            f'<h3>{words(title)}</h3><div class="dates">{"<br>".join(dates)}</div>{note}</div>{by_age(key, plate, rows)}</div>'
             f'{marginalia(entry, plate, book)}<h4>Encounter journal</h4>{gap}{timeline(visits)}'
             f'<footer>Dates in keep time · UTC−5</footer>{back}</div></section>')
 
 
 def render(book, rows, name):
-    catalogue = art.catalogue(book)
+    catalogue = art.catalogue(book, rows)
     if not catalogue:
         return '<div class="muted">No beings recorded in the Bestiary yet.</div>'
     pages = histories(catalogue, rows)
@@ -281,6 +293,6 @@ def render(book, rows, name):
         plate, entry, key = record
         label = words(entry.get("name")) or "Not yet named"
         contents.append(link(f"field-{i}", f'{art.image(plate)}<span>{label}<small>Folio {i+1:02d}</small></span>'))
-        leaves.append(leaf(i, len(catalogue), record, book, pages[key], words(name)))
+        leaves.append(leaf(i, len(catalogue), record, book, pages[key], words(name), rows))
     return (f'<div class="bestiary"><details class="contents"><summary>Illustrated index</summary>'
             f'<div>{"".join(contents)}</div></details>{"".join(leaves)}</div>')

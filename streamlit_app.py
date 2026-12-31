@@ -304,7 +304,8 @@ FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params
 GALLERY_SHOWN = bool(gallery)
 tab_labels = (["Keep", "New", "Diary", "Mind", "Bestiary", "Archive", "Workshop"] + (["Gallery"] if GALLERY_SHOWN else [])
               + ["Writings", "Visit", "Letters"] + (["Games"] if GAMES_SHOWN else []) + ["About"])
-records = home.field_guide.records(bestiary)
+meetings = read_lines("world/encounters.jsonl")
+records = home.field_guide.records(bestiary, meetings)
 home.field_guide.BASE = asset_base or ""   # the drawings load from the website, only as they scroll into view
 style = (APP / "brain" / "home.css").read_text(encoding="utf-8")
 st.html(f"<style>{style}\n{home.navigation(tab_labels)}</style>")
@@ -1308,7 +1309,7 @@ with tabs["Mind"]:
 
 # ------------------------------------------------------------------ bestiary
 with tabs["Bestiary"]:
-    st.html(guidebook.render(bestiary, read_lines("world/encounters.jsonl") if records else [],
+    st.html(guidebook.render(bestiary, meetings,
                              (identity.get("name") or "The knight").split()[0]))
 
 # ------------------------------------------------------------------ letters

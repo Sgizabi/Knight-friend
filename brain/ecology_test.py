@@ -214,6 +214,18 @@ class Meetings(OfflineWorld):
                     self.assertLess(note.index(told), note.index("- You chose to"))
                 Clock.at += dt.timedelta(hours=3)
 
+    def test_the_log_keeps_the_age_he_was_told(self):
+        for age, wait in (("young", 0), ("old", 0), ("", 0), ("old", 10)):     # (the last begins at its signs)
+            with self.subTest(age=age, wait=wait):
+                a = visit("glassbeak", Clock.at + dt.timedelta(minutes=wait), age=age)
+                k.save("creatures.json", {"appearances": [a]})
+                brain = Script()
+                with patch.object(minds, "arrive", return_value=None):
+                    k.Knight(brain, "short").encounter(a)
+                row = k.read_lines("encounters.jsonl")[-1]
+                self.assertEqual(row.get("age"), age or None)
+                Clock.at += dt.timedelta(hours=3)
+
     def test_sleep_glimpse_and_weather_change(self):
         a = visit("axolotl", Clock.at - dt.timedelta(hours=2))
         b = visit("glassbeak", Clock.at - dt.timedelta(hours=3))

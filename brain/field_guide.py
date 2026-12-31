@@ -20,6 +20,10 @@ REPRESENTATIVE = dict(parent="neighbours-parent2", jester="jester-friendly",
 PORTRAITS = {key: REPRESENTATIVE.get(key, spec.get("render", key))
              for key, spec in creatures.KINDS.items() if key in creatures.RELEASED}
 PORTRAITS.update({key: "animals-" + key for key in animals.KINDS})
+AGES = ("young", "old")
+# The young and old ones he met before the log kept an age (it does since living.py writes one).
+MET_AGES = {"larva-202612070323": "old", "glassbeak-202612131714": "old",
+            "bellcrab-202612281632": "young", "bentone-202612310327": "old"}
 
 
 def witnessed(entry):
@@ -28,6 +32,41 @@ def witnessed(entry):
         bool(str(entry.get("note") or "").strip() or str(entry.get("name") or "").strip())
         or bool(entry.get("first") or entry.get("last"))
         or (isinstance(entry.get("count"), int) and entry["count"] > 0))
+
+
+def in_sight(row):
+    """The steps of a logged visit he answered with the being itself before him. Signs alone don't count."""
+    steps = row.get("steps") if isinstance(row, dict) else None
+    if not isinstance(steps, list) or row.get("slept") or row.get("seen") is False:
+        return []
+    return [s for s in steps if isinstance(s, dict) and s.get("choice") and not s.get("signs")]
+
+
+def age(row):
+    """"young", "old", or "" for a grown one: what he was told when it came into sight."""
+    found = row.get("age") or MET_AGES.get(str(row.get("id")))
+    return found if found in AGES else ""
+
+
+def ages_met(rows):
+    """{kind: {age: the first time he saw one that age}}. People are left out: each has an entry of their own."""
+    met = {}
+    for row in rows:
+        if in_sight(row) and isinstance(row.get("kind"), str) and not row.get("person"):
+            met.setdefault(row["kind"], {}).setdefault(age(row), row.get("time"))
+    return met
+
+
+def drawn(plate):
+    return (PAGES / (plate + ".webp")).is_file()
+
+
+def other_ages(key, plate, rows):
+    """[(age, picture, when)] for the ages he has met that the main picture doesn't show."""
+    kind, person = key
+    met = {} if person else ages_met(rows).get(kind, {})
+    return [(a, f"{PORTRAITS[kind]}-{a}", met[a]) for a in AGES
+            if a in met and plate != f"{PORTRAITS[kind]}-{a}" and drawn(f"{PORTRAITS[kind]}-{a}")]
 
 
 def recognised_costumes(book):
@@ -50,9 +89,10 @@ def last_came(book, plate):
     return neighbours.COSTUMES[key][2], last, company
 
 
-def catalogue(book):
-    """Keep exact identities for the journal, even when two entries look alike."""
-    rows = []
+def catalogue(book, log=()):
+    """Keep exact identities for the journal, even when two entries look alike.
+    log: his encounters. A kind he has only met young or old is shown that way, once there is a picture."""
+    rows, met = [], ages_met(log)
     try:
         step = int(book.get("step") or 0)
     except (ValueError, TypeError):
@@ -67,6 +107,8 @@ def catalogue(book):
             seen = recognised_costumes(book)
             if seen:
                 plate = seen[0]
+        elif key in met and "" not in met[key]:
+            plate = next((p for p in (f"{plate}-{a}" for a in met[key]) if drawn(p)), plate)
         rows.append((plate, entry, (key, None)))
     for person, entry in (book.get("people") or {}).items():
         key, _, form = person.partition("-")
@@ -82,13 +124,13 @@ def catalogue(book):
     return sorted(rows, key=lambda row: row[1].get("last") or row[1].get("first") or "~", reverse=True)
 
 
-def records(book):
-    return [(plate, entry) for plate, entry, _ in catalogue(book)]
+def records(book, log=()):
+    return [(plate, entry) for plate, entry, _ in catalogue(book, log)]
 
 
 def page(plate):
     """The address of its journal page, or "" when there is none."""
-    return f"{BASE}plates/{plate}.webp" if BASE and (PAGES / (plate + ".webp")).is_file() else ""
+    return f"{BASE}plates/{plate}.webp" if BASE and drawn(plate) else ""
 
 
 def image(plate, title=""):
@@ -105,6 +147,8 @@ def image(plate, title=""):
 @lru_cache(maxsize=128)
 def drawing(plate):
     file = ART / (plate + ".svg")
+    if not file.is_file():
+        file = ART / (plate.removesuffix("-young").removesuffix("-old") + ".svg")   # (no older drawing has an age)
     if not file.is_file():
         return ""
     data = b64encode(file.read_bytes()).decode("ascii")
