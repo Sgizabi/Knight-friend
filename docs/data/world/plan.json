@@ -1,63 +1,46 @@
 {
-  "start": "2026-12-31T17:31:52+00:00",
-  "mood": "restless",
+  "start": "2026-12-31T19:31:45+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "forest",
-      "action": "work",
-      "minutes": 80,
-      "emote": "sigh",
-      "note": "felling another fir for extra firewood",
-      "thoughts": [
-        "The stump will make a good seat.",
-        "Hope this one isn’t as knotty."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "stacking the logs",
-      "thoughts": []
-    },
-    {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "drag logs inside and arrange them",
-      "thoughts": [
-        "Logs look tidy now.",
-        "Mice will have plenty of wood to gnaw."
-      ]
-    },
-    {
       "place": "fire",
-      "action": "stand",
-      "minutes": 10,
-      "emote": "spark",
-      "note": "add a log, check flame",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Fire seems content.",
-        "Warmth rises slowly."
+        "The fire’s heat feels like a reluctant coworker."
       ]
     },
     {
-      "place": "desk",
+      "place": "workbench",
       "action": "work",
-      "minutes": 15,
-      "emote": "music",
-      "note": "inspect stone‑fit puzzle for any new chips",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "One piece still feels loose.",
-        "Maybe I need a tighter wedge."
+        "Need to file the cracked piece before it breaks."
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "cloud",
+      "note": "",
+      "thoughts": [
+        "Logs look good, but snow might need more soon."
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "The sky is flat, no sign of a big snow dump."
       ]
     }
-  ],
-  "applied_until": "2026-12-31T19:00:56+00:00",
-  "live_thought": {
-    "text": "Logs stacked, crow watches, stone jokes waiting in the firelight.",
-    "time": "2026-12-31T19:00:56+00:00"
-  }
+  ]
 }

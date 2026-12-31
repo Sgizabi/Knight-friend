@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-24T02:40:49+00:00",
-    "activity": "evening",
-    "mood": "sleepy",
-    "emote": "zzz",
-    "text": "I tightened the last piece of the workbench puzzle and dropped a few glass shards inside. The shards clinked and settled, surprisingly snug. While I was checking the fit, a rabbit hopped close, sniffed the fresh mortar, then darted away. The fire sputtered a bit; I added a dry twig and it steadied. I heard a low creak from the roof as I shifted my weight, but the board held. The owl hooted from the dead tree, barely audible over the wind. I noted the new board seems firm enough for now. I set the puzzle aside and let the fire keep me company.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T13:01:51+00:00",
     "activity": "craft",
     "mood": "content",
@@ -545,6 +537,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I stacked the fresh logs in the woodshed and nudged the last one into place. A crow landed on the rebuilt doorway and stared at me like a supervisor. The light snow kept landing on the roof, thin as flour. I wondered if the roof will hold the next heavy fall.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T19:31:45+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I kept at the stone‑fit puzzle. One piece had a hairline crack I hadn’t seen before, so I set it aside as a spare wedge. Snow is piling faster now, coating the stones in a dull layer. A crow landed on the roof edge and stared, as if judging my work.",
     "creations": []
   }
 ]

@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who wakes each day to a cold stone floor and a stubborn fire. I spend mornings sharpening tools, counting steps on the broken stair, and measuring stones with my thumb. I mend what I can: doorway, hearth, window, tower stair, east wall, roof. I built a forge, woodshed, glasshouse, bathhouse, and the Stone Nook structures. My spare time is spent on the Stone‑Fit Puzzle and counting stones on the east wall. I collect broken glass shards and turn them into tiny wedges. I talk to the fire as a coworker and note when it seems to listen. I trade small things like lute strings with travelers. I watch hares, crows, and hawks pass the keep, noting their paths. I worry the roof will collapse under snow and I keep extra logs ready. I log everything on my desk and try to keep the keep functional, one stone at a time.",
   "interests": {
-    "stone puzzles": 13.338,
-    "roof stability": 4.303,
-    "fire maintenance": 3.848,
-    "animal habits": 3.458,
-    "glass shards": 3.329,
-    "repair": 3.068,
-    "craft": 3.068,
-    "bird habits": 2.489,
-    "roof integrity": 2.23,
-    "crows": 2.135,
-    "birds": 1.599,
-    "stone shapes": 1.053,
-    "puzzle tweaks": 1.021,
-    "log storage": 1.0
+    "stone puzzles": 12.804,
+    "roof stability": 5.131,
+    "fire maintenance": 3.694,
+    "animal habits": 3.32,
+    "glass shards": 3.196,
+    "repair": 2.945,
+    "craft": 2.945,
+    "bird habits": 2.389,
+    "roof integrity": 2.141,
+    "crows": 2.05,
+    "birds": 1.535,
+    "stone shapes": 1.011,
+    "wildlife": 1.0,
+    "puzzle designs": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 0,
+  "entries_since_condense": 1,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 158,
-      "strength": 5.725,
+      "strength": 5.496,
       "last": "2026-12-31T02:33:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 59,
-      "strength": 18.903,
-      "last": "2026-12-31T15:30:40+00:00"
+      "times": 60,
+      "strength": 19.107,
+      "last": "2026-12-31T19:30:42+00:00"
     }
   ],
   "last_long": "2026-12-31T02:30:37+00:00",
@@ -82,7 +82,7 @@
     "Logs stacked, crow watches, stone jokes waiting in the firelight."
   ],
   "last_glance": "2026-12-31T19:00:56+00:00",
-  "visits_seen_until": "2026-12-31T17:25:47+00:00",
+  "visits_seen_until": "2026-12-31T19:25:41+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "crows",
-    "log storage",
+    "puzzle designs",
     "roof stability",
-    "stone puzzles"
+    "weather",
+    "wildlife",
+    "wood supply"
   ]
 }
