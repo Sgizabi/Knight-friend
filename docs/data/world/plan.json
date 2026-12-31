@@ -1,17 +1,7 @@
 {
-  "start": "2026-12-30T23:31:49+00:00",
+  "start": "2026-12-31T01:31:38+00:00",
   "mood": "restless",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need to check the loose piece later"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
@@ -19,33 +9,53 @@
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Wind will test the roof soon"
+        "The fire feels colder with the wind.",
+        "Wonder if the roof will hold."
       ]
     },
     {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 10,
-      "emote": "cloud",
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "That hare looked unusually curious"
+        "Using a glass shard as a wedge.",
+        "That stone was stubborn."
+      ]
+    },
+    {
+      "place": "courtyard",
+      "action": "stand",
+      "minutes": 10,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Crows are gossiping on the wall.",
+        "Wind makes the stones clatter."
+      ]
+    },
+    {
+      "place": "stone-nook-cabin",
+      "action": "sit",
+      "minutes": 15,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Sketching the wall count.",
+        "Maybe I missed a stone."
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
       "minutes": 30,
-      "emote": "zzz",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Hope the wind doesn't blow the roof down"
+        "Hope the roof stays put.",
+        "Dream of tidy stone rows."
       ]
     }
-  ],
-  "applied_until": "2026-12-31T01:00:39+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone listens, I feel restless.",
-    "time": "2026-12-31T01:00:39+00:00"
-  }
+  ]
 }

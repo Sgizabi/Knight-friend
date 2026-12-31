@@ -39,24 +39,14 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 339,
-    "last_wake": "2026-12-30T23:31:49+00:00",
+    "wakeups": 340,
+    "last_wake": "2026-12-31T01:31:38+00:00",
     "nights_slept_through": 163
   },
   "plan": {
-    "start": "2026-12-30T23:31:49+00:00",
+    "start": "2026-12-31T01:31:38+00:00",
     "mood": "restless",
     "steps": [
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Need to check the loose piece later"
-        ]
-      },
       {
         "place": "fire",
         "action": "sit",
@@ -64,49 +54,69 @@
         "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Wind will test the roof soon"
+          "The fire feels colder with the wind.",
+          "Wonder if the roof will hold."
         ]
       },
       {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 10,
-        "emote": "cloud",
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "That hare looked unusually curious"
+          "Using a glass shard as a wedge.",
+          "That stone was stubborn."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "stand",
+        "minutes": 10,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Crows are gossiping on the wall.",
+          "Wind makes the stones clatter."
+        ]
+      },
+      {
+        "place": "stone-nook-cabin",
+        "action": "sit",
+        "minutes": 15,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Sketching the wall count.",
+          "Maybe I missed a stone."
         ]
       },
       {
         "place": "bedroll",
         "action": "sleep",
         "minutes": 30,
-        "emote": "zzz",
+        "emote": "sigh",
         "note": "",
         "thoughts": [
-          "Hope the wind doesn't blow the roof down"
+          "Hope the roof stays put.",
+          "Dream of tidy stone rows."
         ]
       }
-    ],
-    "applied_until": "2026-12-31T01:30:31+00:00",
-    "live_thought": {
-      "text": "The fire crackles, stone listens, I feel restless.",
-      "time": "2026-12-31T01:00:39+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-31T01:30:35+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2026-12-31T01:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "Count each stone in the wall and note its size to clear my head.",
-    "thought": "The wind rattles the stones. I need a break from the puzzle and a simple task."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 76.9,
+    "rest": 73.9,
     "warmth": 74.9,
-    "inspiration": 17.2,
+    "inspiration": 29.2,
     "spirit": 77.0
   },
   "needs_prev": {
@@ -115,7 +125,7 @@
     "inspiration": 17.2,
     "spirit": 77.7
   },
-  "needs_at": "2026-12-31T01:30:35+00:00",
+  "needs_at": "2026-12-31T01:31:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3023,8 +3033,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T01:00:39+00:00",
-    "seen_until": "2026-12-30T23:25:44+00:00"
+    "updated": "2026-12-31T01:31:38+00:00",
+    "seen_until": "2026-12-31T01:25:31+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3338,5 +3348,5 @@
       }
     }
   },
-  "exported": "2026-12-31T01:30:35+00:00"
+  "exported": "2026-12-31T01:31:39+00:00"
 }
