@@ -1955,7 +1955,8 @@
         "approach": "careful",
         "doing": "It ties Quill to the roadside post and settles its packcloth with soft hands. It waits by the low wall, hat in hand, until the smoke from the courtyard window signals waking.",
         "says": "Sir, the wind bites hard this morning. I bring dry goods and a warm word, if your fire has room for both."
-      }
+      },
+      "witnessed": true
     },
     {
       "id": "parent-202701011435",
@@ -2124,8 +2125,8 @@
       "mule": "Quill",
       "manner": "old and dreamy, with a story about where every single thing came from",
       "they": "he",
-      "visits": 1,
-      "last": "2026-12-13T18:48:00+00:00"
+      "visits": 2,
+      "last": "2026-12-31T13:11:00+00:00"
     },
     "traveller-2026-12-16-108": {
       "id": "traveller-2026-12-16-108",

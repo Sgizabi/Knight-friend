@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T14:00:40+00:00",
+    "applied_until": "2026-12-31T14:30:32+00:00",
     "live_thought": {
-      "text": "The desk feels solid, like a stone joke waiting to be written.",
-      "time": "2026-12-31T14:00:40+00:00"
+      "text": "Stone feels warm, wind rattles the stone, I could stare a while.",
+      "time": "2026-12-31T14:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T14:00:40+00:00",
+    "since": "2026-12-31T14:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.9,
+    "warmth": 55.3,
+    "inspiration": 61.4,
+    "spirit": 76.6
+  },
+  "needs_prev": {
     "rest": 95.8,
     "warmth": 57.8,
     "inspiration": 59.6,
     "spirit": 77.3
   },
-  "needs_prev": {
-    "rest": 96.0,
-    "warmth": 52.6,
-    "inspiration": 59.6,
-    "spirit": 78.0
-  },
-  "needs_at": "2026-12-31T14:00:40+00:00",
+  "needs_at": "2026-12-31T14:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3023,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T14:00:40+00:00",
+    "updated": "2026-12-31T14:30:32+00:00",
     "seen_until": "2026-12-31T13:25:37+00:00"
   },
   "gift_count": 1,
@@ -3107,6 +3107,12 @@
         "end": "2027-01-01T20:08:40+00:00",
         "kind": "cloudy",
         "intensity": 0.64
+      },
+      {
+        "start": "2027-01-01T20:08:40+00:00",
+        "end": "2027-01-02T02:14:18+00:00",
+        "kind": "clear",
+        "intensity": 0.31
       }
     ],
     "effects": {
@@ -3243,49 +3249,7 @@
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "pedlar-202612311311",
-        "kind": "pedlar",
-        "start": "2026-12-31T13:11:00+00:00",
-        "end": "2026-12-31T14:28:00+00:00",
-        "variant": {
-          "size": 0.98,
-          "hue": 0.036,
-          "mark": "",
-          "age": "",
-          "kind": "curios"
-        },
-        "caption": "Wim listens, and talks back readily. Wim tips his hat back and leans over the low stone wall. He smiles warmly at the question. Wim says: \"That needle is shy. It points to the last place holder truly felt safe, not to north. It found your h",
-        "caption_at": "2026-12-31T13:03:17+00:00",
-        "person": {
-          "id": "pedlar-curios",
-          "kind": "pedlar",
-          "form": "curios",
-          "name": "Wim Asherby",
-          "who": "a dealer in odd things",
-          "mule": "Quill",
-          "manner": "old and dreamy, with a story about where every single thing came from",
-          "they": "he",
-          "visits": 1,
-          "last": "2026-12-13T18:48:00+00:00"
-        },
-        "chose": {
-          "choice": "speak",
-          "at": "2026-12-31T13:03:15+00:00"
-        },
-        "where": "keep",
-        "render": "pedlar",
-        "nature": "courteous",
-        "met": true,
-        "times": 0,
-        "wares": [
-          "a brass compass that points not quite north",
-          "a string of blue glass beads",
-          "a carved wooden whistle"
-        ]
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3357,5 +3321,5 @@
       }
     }
   },
-  "exported": "2026-12-31T14:00:40+00:00"
+  "exported": "2026-12-31T14:30:33+00:00"
 }
