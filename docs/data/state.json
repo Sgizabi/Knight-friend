@@ -92,7 +92,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T23:00:37+00:00",
+    "applied_until": "2026-12-31T23:30:34+00:00",
     "live_thought": {
       "text": "Crow watches the fire, stone jokes smoldering in the embers.",
       "time": "2026-12-31T23:00:37+00:00"
@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-31T23:30:32+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-31T23:30:35+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "Count each stone, note size differences, and log any that could become wedges.",
+    "thought": "The snow is getting thicker and the crows keep watching me while I fidget with the stone puzzle."
   },
   "needs": {
-    "rest": 59.2,
-    "warmth": 62.1,
+    "rest": 60.4,
+    "warmth": 63.3,
     "inspiration": 36.7,
-    "spirit": 75.3
+    "spirit": 74.7
   },
   "needs_prev": {
     "rest": 59.2,
@@ -119,7 +119,7 @@
     "inspiration": 36.7,
     "spirit": 75.3
   },
-  "needs_at": "2026-12-31T23:30:32+00:00",
+  "needs_at": "2026-12-31T23:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3330,5 +3330,5 @@
       }
     }
   },
-  "exported": "2026-12-31T23:30:32+00:00"
+  "exported": "2026-12-31T23:30:35+00:00"
 }
