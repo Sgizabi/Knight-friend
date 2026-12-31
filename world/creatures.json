@@ -1935,10 +1935,59 @@
         "a string of blue glass beads",
         "a carved wooden whistle"
       ]
+    },
+    {
+      "id": "parent-202701011435",
+      "kind": "parent",
+      "day": "2027-01-01",
+      "start": "2027-01-01T14:31:00+00:00",
+      "end": "2027-01-01T14:48:00+00:00",
+      "variant": {
+        "size": 0.93,
+        "hue": 0.032,
+        "mark": "",
+        "age": "",
+        "kind": "walk"
+      },
+      "drive": "to sit and watch, as a grown-up does",
+      "temper": "bold",
+      "nb": {
+        "visit": "walk",
+        "spot": "road",
+        "members": [
+          {
+            "costume": "robot",
+            "name": "Jasper",
+            "wear": 0.01
+          }
+        ],
+        "parent": true,
+        "stage": 1,
+        "village": "Gloaming",
+        "tells": [],
+        "ambient": null,
+        "beats": [
+          {
+            "beat": "point",
+            "at": [
+              "the tower",
+              "the keep"
+            ]
+          },
+          {
+            "beat": "count",
+            "really": 1,
+            "says": 3
+          }
+        ],
+        "sack": false,
+        "asks_in": false
+      },
+      "nature": "neutral",
+      "glance": true
     }
   ],
   "planned": [
-    "2026-12-22",
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
@@ -1947,7 +1996,8 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
