@@ -88,22 +88,26 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T03:30:34+00:00"
+    "applied_until": "2026-12-31T03:30:34+00:00",
+    "live_thought": {
+      "text": "It only moves with the fire.",
+      "time": "2026-12-31T03:31:59+00:00"
+    }
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-31T03:31:56+00:00",
-    "place": "courtyard",
-    "action": "stand",
-    "emote": "question",
-    "note": "I call out a simple greeting, asking if it needs anything.",
-    "thought": "This is weird, but maybe it’s just wind‑shaken flame."
+    "awake": false,
+    "since": "2026-12-31T03:31:59+00:00",
+    "place": "fire",
+    "action": "sit",
+    "emote": "dots",
+    "note": "",
+    "thought": ""
   },
   "needs": {
     "rest": 56.7,
     "warmth": 76.1,
-    "inspiration": 22.9,
-    "spirit": 82.8
+    "inspiration": 27.7,
+    "spirit": 85.4
   },
   "needs_prev": {
     "rest": 57.3,
@@ -111,7 +115,7 @@
     "inspiration": 12.0,
     "spirit": 82.3
   },
-  "needs_at": "2026-12-31T03:31:56+00:00",
+  "needs_at": "2026-12-31T03:31:59+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3019,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T02:40:48+00:00",
+    "updated": "2026-12-31T03:31:59+00:00",
     "seen_until": "2026-12-31T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -3261,10 +3265,11 @@
         "where": "keep",
         "render": "bentone",
         "nature": "hostile",
+        "met": true,
         "times": 0,
         "help": 0,
         "help_full": 5,
-        "help_open": true,
+        "help_open": false,
         "help_sends": true
       }
     ],
@@ -3339,5 +3344,5 @@
       }
     }
   },
-  "exported": "2026-12-31T03:31:58+00:00"
+  "exported": "2026-12-31T03:31:59+00:00"
 }

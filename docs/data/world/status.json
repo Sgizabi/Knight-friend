@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-31T03:31:56+00:00",
-  "place": "courtyard",
-  "action": "stand",
-  "emote": "question",
-  "note": "I call out a simple greeting, asking if it needs anything.",
-  "thought": "This is weird, but maybe it’s just wind‑shaken flame."
+  "awake": false,
+  "since": "2026-12-31T03:31:59+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

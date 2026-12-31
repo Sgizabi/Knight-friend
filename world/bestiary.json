@@ -246,6 +246,18 @@
       "first": "2026-12-30T02:41:00+00:00",
       "count": 1,
       "last": "2026-12-30T02:41:00+00:00"
+    },
+    "bentone": {
+      "regard": 0,
+      "tells": [
+        "it moves only when the fire flickers"
+      ],
+      "worked": [
+        "I stay where I am. I keep my eyes on the figure.",
+        "I call out a simple greeting, asking if it needs anything."
+      ],
+      "name": "The Bent One",
+      "note": "I watched the pale figure arch upside down. It stayed still, shifting only when the flames flickered."
     }
   },
   "people": {
