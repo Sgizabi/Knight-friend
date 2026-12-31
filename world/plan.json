@@ -42,5 +42,10 @@
         "Hope the wind doesn't blow the roof down"
       ]
     }
-  ]
+  ],
+  "applied_until": "2026-12-31T00:00:42+00:00",
+  "live_thought": {
+    "text": "The fire crackles, the stone listens.",
+    "time": "2026-12-31T00:00:42+00:00"
+  }
 }
