@@ -92,7 +92,7 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T17:00:35+00:00",
+    "applied_until": "2026-12-31T17:30:47+00:00",
     "live_thought": {
       "text": "The fire flickers, stone jokes waiting in the embers.",
       "time": "2026-12-31T17:00:35+00:00"
@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-31T17:30:46+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2026-12-31T17:30:48+00:00",
+    "place": "forest",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "cut and split logs for fire and workshop",
+    "thought": "I've been at the stone‑fit puzzle all day. Snow's falling, the fire's warm enough, but I could use fresh wood for the hearth and some new timber for the workben"
   },
   "needs": {
-    "rest": 89.0,
-    "warmth": 56.6,
+    "rest": 89.3,
+    "warmth": 57.9,
     "inspiration": 54.1,
-    "spirit": 75.7
+    "spirit": 75.1
   },
   "needs_prev": {
     "rest": 89.0,
@@ -119,7 +119,7 @@
     "inspiration": 54.1,
     "spirit": 75.7
   },
-  "needs_at": "2026-12-31T17:30:46+00:00",
+  "needs_at": "2026-12-31T17:30:48+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3321,5 +3321,5 @@
       }
     }
   },
-  "exported": "2026-12-31T17:30:46+00:00"
+  "exported": "2026-12-31T17:30:48+00:00"
 }
