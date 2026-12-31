@@ -91,11 +91,16 @@
           "Log today’s snow depth."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-31T22:00:33+00:00",
+    "live_thought": {
+      "text": "Cold iron bites, but the fire keeps my hands warm.",
+      "time": "2026-12-31T22:00:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T21:31:38+00:00",
+    "since": "2026-12-31T22:00:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 59.1,
+    "warmth": 54.6,
+    "inspiration": 36.7,
+    "spirit": 76.6
+  },
+  "needs_prev": {
     "rest": 61.1,
     "warmth": 56.3,
     "inspiration": 36.7,
     "spirit": 77.3
   },
-  "needs_prev": {
-    "rest": 64.0,
-    "warmth": 55.0,
-    "inspiration": 46.7,
-    "spirit": 75.5
-  },
-  "needs_at": "2026-12-31T21:31:39+00:00",
+  "needs_at": "2026-12-31T22:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3022,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T21:31:39+00:00",
+    "updated": "2026-12-31T22:00:33+00:00",
     "seen_until": "2026-12-31T21:25:34+00:00"
   },
   "gift_count": 1,
@@ -3176,14 +3181,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-31T21:00:00+00:00",
-      "end": "2026-12-31T22:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares"
-      ]
-    },
-    {
       "start": "2026-12-31T22:00:00+00:00",
       "end": "2026-12-31T23:00:00+00:00",
       "kinds": [
@@ -3244,6 +3241,14 @@
         "owl",
         "cat"
       ]
+    },
+    {
+      "start": "2027-01-01T05:00:00+00:00",
+      "end": "2027-01-01T06:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
     }
   ],
   "creatures": {
@@ -3264,7 +3269,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.12,
+        "grown": 0.13,
         "leaving": false
       },
       {
@@ -3328,5 +3333,5 @@
       }
     }
   },
-  "exported": "2026-12-31T21:31:39+00:00"
+  "exported": "2026-12-31T22:00:34+00:00"
 }
