@@ -10422,16 +10422,18 @@ function foxNew(root, o) {
   }
   const ROUTE = [[-30, 8], [-20, 9.5], [-10, 8.8], [0, 9.4], [9, 13], [14, 18], [4, 20], [-8, 17], [-22, 14]];
   const c = critter({ g, legs: null }, ROUTE[0][0], ROUTE[0][1]);
-  let i = 1, wait = 0, mode = 'trot', modeT = 0, ph = 0, lastYaw = c.yaw, pounceFrom = null;
+  let i = 1, wait = 0, mode = 'trot', modeT = 0, ph = 0, lastYaw = c.yaw, pounceFrom = null, hide = null, quiet = 99, first = true;
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
-    const sc = o.scared(o.near?.(c.x, c.z, 6));
-    // what it does next: trot on along its rounds, stop and listen, sit, or pounce on something in the grass
-    if (sc) mode = 'flee';
-    else if (mode === 'flee') mode = 'trot';
-    const p = mode === 'flee' ? [c.x + Math.sin(c.yaw) * 30, c.z + Math.cos(c.yaw) * 30] : ROUTE[i % ROUTE.length];
-    let vmax = mode === 'flee' ? 6 : mode === 'trot' ? 1.15 : 0;
-    if (mode === 'trot' && Math.random() < dt * .04) { mode = Math.random() < .35 ? 'sniff' : Math.random() < .5 ? 'listen' : 'sit'; modeT = t; }
+    const sc = o.scared(o.near?.(c.x, c.z, 6)); quiet = sc ? 0 : quiet + dt;
+    // what it does next: trot on along its rounds, stop and listen, sit, or pounce on something in the grass. Scared, it runs
+    // for a pine well off from the keep and lies up there; when it has been quiet a while it trots back to its rounds.
+    if (sc && !hide && !(mode === 'pounce' && t - modeT > .7 && t - modeT < 1.6)) { hide = pineFrom(c.x, c.z, { walk: true }); mode = 'flee'; wait = 10 + Math.random() * 14; if (first) { c.x = c.px = hide[0]; c.z = c.pz = hide[2]; } }
+    first = false;
+    if (hide && quiet > wait) { hide = null; mode = 'trot'; let best = 1e9; ROUTE.forEach(([rx, rz], k) => { const e = Math.hypot(rx - c.x, rz - c.z); if (e < best) { best = e; i = k; } }); }
+    const p = hide ? [hide[0], hide[2]] : ROUTE[i % ROUTE.length], off = Math.hypot(p[0] - c.x, p[1] - c.z);
+    let vmax = mode === 'flee' ? 6.5 : mode === 'trot' ? 1.15 + smooth(14, 20, off) * 1.6 : 0;   // (a long way to go: a quicker trot)
+    if (mode === 'trot' && off < 14 && Math.random() < dt * .04) { mode = Math.random() < .35 ? 'sniff' : Math.random() < .5 ? 'listen' : 'sit'; modeT = t; }
     if (mode === 'sniff') { vmax = .45; if (t - modeT > 6) mode = 'trot'; }
     if ((mode === 'listen' || mode === 'sit') && t - modeT > (mode === 'sit' ? 9 : 4)) { if (mode === 'listen' && Math.random() < .5) { mode = 'pounce'; modeT = t; pounceFrom = [c.x, c.z]; } else mode = 'trot'; }
     let lift = 0, pitch = 0, crouch = 0;
@@ -10468,7 +10470,7 @@ function foxNew(root, o) {
     tail.forEach((j, k) => R.want('tail' + k, (k ? .12 + (sit ? .25 : 0) : -.75 + run * .55 + (mode === 'pounce' ? .9 : 0) - sit * .3) + Math.sin(t * 1.3 + k) * .03, -turn * .05 * (k + 1) + (sit ? .55 : 0) + Math.sin(t * .8 + k) * .04 * (1 - amp), 0));
     R.step(dt);
     g.position.set(c.x, gy(c.x, c.z), c.z); g.rotation.y = c.yaw;
-    g.visible = mode !== 'flee' || Math.hypot(c.x - p[0], c.z - p[1]) > 4;
+    g.visible = !hide || off > .6;                                  // (in under its pine, out of sight)
   };
 }
 
@@ -10478,7 +10480,7 @@ function foxNew(root, o) {
 // beings, animals or the knight). Answers are remembered on a 5 cm grid, so it costs almost nothing once
 // an animal has been somewhere. Returns null if there is nothing there.
 let SURF = null; const surfMemo = new Map();
-export function surfaceReset() { SURF = null; surfMemo.clear(); }
+export function surfaceReset() { SURF = null; surfMemo.clear(); TOPS.at = null; }
 function surfaceY(x, z, from = 3, reach = 3) {
   const key = Math.round(x * 20) + ',' + Math.round(z * 20) + ',' + Math.round(from * 10) + ',' + Math.round(reach * 10);
   if (surfMemo.has(key)) return surfMemo.get(key);
@@ -10595,6 +10597,106 @@ function birdPose(B, p) {
   B.jaw.rotation.x = p.gape ?? 0; B.tail.rotation.x = p.tailX ?? -.1;
 }
 
+// ---- getting away from a scare, and coming back (12-30: before this, each animal had its own way, and most went wrong)
+// A way through the air: a smooth curve through pts, flown at up to vmax, gathering speed from v0 and easing to v1.
+// Whatever flies it faces along it, so nothing flies backward, and it cannot be anywhere it did not fly to.
+function airway(pts, vmax, { v0 = 0, v1 = .6, acc = 9, dec = 7 } = {}) {
+  const c = new T.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'); c.arcLengthDivisions = 160;
+  const L = c.getLength(), tan = new T.Vector3();
+  const speed = (v, s, dt) => Math.max(.4, v + Math.max(-dec * 2 * dt, Math.min(acc * dt, Math.min(vmax, Math.sqrt(v1 * v1 + 2 * dec * Math.max(0, L - s))) - v)));
+  const w = { p: c.getPointAt(0), v: v0, s: 0, left: L, time: 0, yaw: 0, climb: 0, turn: 0, done: false };
+  const face = () => { c.getTangentAt(Math.min(1, w.s / L), tan); w.yaw = Math.atan2(tan.x, tan.z); w.climb = Math.asin(Math.max(-1, Math.min(1, tan.y))); };
+  face();
+  w.step = dt => {
+    w.v = speed(w.v, w.s, dt); w.s = Math.min(L, w.s + w.v * dt); w.left = L - w.s; w.time += dt; w.done = w.left < .01;
+    const y0 = w.yaw; c.getPointAt(w.s / L, w.p); face(); w.turn += (wrap(w.yaw - y0) / Math.max(dt, 1e-3) - w.turn) * (1 - Math.exp(-dt * 6)); return w;
+  };
+  w.at = (q, out) => c.getPointAt(Math.min(1, q / L), out);
+  w.lasts = () => { let v = v0, s = 0, k = 0; for (; s < L - .01 && k < 900; k++) { v = speed(v, s, 1 / 30); s += v / 30; } return k / 30; };   // (how long it will take)
+  return w;
+}
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+// The points of a flight from p (facing yaw) to `to`: off the way it faces, round if that is the wrong way, up over the
+// roofs, over the middle a little higher, and down to the end along `into` (or straight on, if it does not matter how it arrives).
+function flight(p, yaw, to, { lead = 1.5, rise = 3, into = null, drop = 1.2, roofs = 5.6 } = {}) {
+  const f = [Math.sin(yaw), Math.cos(yaw)], a = wrap(Math.atan2(to[0] - p[0], to[2] - p[2]) - yaw), pts = [p, [p[0] + f[0] * lead, p[1] + lead * .35, p[2] + f[1] * lead]];
+  if (Math.abs(a) > 1.6) { const sd = Math.sign(a) * lead * 1.6; pts.push([p[0] + f[0] * lead * 1.6 + f[1] * sd, p[1] + lead * .9, p[2] + f[1] * lead * 1.6 - f[0] * sd]); }
+  const q = pts.at(-1), y2 = into ?? Math.atan2(to[0] - q[0], to[2] - q[2]), D = Math.hypot(to[0] - q[0], to[2] - q[2]), b = Math.min(4, D * .3);
+  const e = [to[0] - Math.sin(y2) * b, to[1] + drop, to[2] - Math.cos(y2) * b];
+  const u = [(e[0] - q[0]) / (D || 1), (e[2] - q[2]) / (D || 1)], long = D > 16;
+  if (long) pts.push([q[0] + u[0] * 2, Math.max(q[1] + 1, Math.min(roofs, q[1] + 3)), q[2] + u[1] * 2], [q[0] + u[0] * 4.5, Math.max(q[1] + 1.5, roofs + .4), q[2] + u[1] * 4.5]);   // (up over the roofs first)
+  if (D > 6) pts.push([(q[0] + e[0]) / 2, Math.max(q[1], e[1], long ? roofs : 0) + rise, (q[2] + e[2]) / 2]);
+  if (long) pts.push([to[0] - Math.sin(y2) * 7.5, Math.max(e[1] + 1, roofs), to[2] - Math.cos(y2) * 7.5]);                                 // (and in over them)
+  pts.push(e, to); return pts;
+}
+// A pine to hide in, well off from the keep: the nearest few to (x, z), one of them by chance. On foot, the way there
+// must not cross the lake, the keep or the buildings north of it, nor lead back past the keep.
+function pineFrom(x, z, { lo = 40, hi = 80, walk = false } = {}) {
+  const open = (tx, tz) => { const n = Math.ceil(Math.hypot(tx - x, tz - z) / 1.2);
+    for (let i = 1; i <= n; i++) { const px = x + (tx - x) * i / n, pz = z + (tz - z) * i / n;
+      if (Math.hypot((px - 27) / 14, (pz - 23) / 11.5) < 1 || (px > -18.6 && px < 7.5 && Math.abs(pz) < 6.5) || (px > -32 && px < 10 && pz < -6.5 && pz > -42)) return false; } return true; };
+  const all = (A.trees || []).map(([tx, tz, s]) => ({ tx, tz, s, d: Math.hypot(tx - x, tz - z), k: Math.hypot(tx + 6, tz) })).filter(q => q.k > lo && q.k < hi).sort((a, b) => a.d - b.d);
+  const near = []; for (const q of all) { if (!walk || open(q.tx, q.tz)) near.push(q); if (near.length > 7) break; }
+  const q = near[Math.floor(Math.random() * near.length)] || { tx: -58, tz: 8 + Math.random() * 6, s: 1 };
+  return [q.tx, gy(q.tx, q.tz) + 2.6 * q.s, q.tz];
+}
+// How high the keep stands at every half metre of it (walls, roofs, branches: the top of whatever is there), read once
+// off its shapes when an animal comes, so that a way through the air can be looked over without casting a single ray.
+const TOPS = { x0: -24, z0: -9, nx: 72, nz: 36, at: null };
+function keepTops() {
+  if (TOPS.at) return TOPS.at;
+  if (!SURF) surfaceY(0, 0);
+  const { x0, z0, nx, nz } = TOPS, h = TOPS.at = new Float32Array(nx * nz).fill(-99), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+  const put = (x, y, z) => { const i = Math.floor((x - x0) * 2), j = Math.floor((z - z0) * 2); if (i >= 0 && j >= 0 && i < nx && j < nz && y > h[j * nx + i]) h[j * nx + i] = y; };
+  for (const o of SURF) {
+    const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, q = k => I ? I.getX(k) : k;
+    for (let k = 0; k + 2 < n; k += 3) {
+      a.fromBufferAttribute(P, q(k)).applyMatrix4(o.matrixWorld); b.fromBufferAttribute(P, q(k + 1)).applyMatrix4(o.matrixWorld); c.fromBufferAttribute(P, q(k + 2)).applyMatrix4(o.matrixWorld);
+      const m = Math.max(1, Math.min(24, Math.ceil(Math.max(Math.hypot(b.x - a.x, b.z - a.z), Math.hypot(c.x - a.x, c.z - a.z), Math.hypot(c.x - b.x, c.z - b.z)) / .4)));
+      for (let u = 0; u <= m; u++) for (let v = 0; v <= m - u; v++) { const e = u / m, f = v / m, g = 1 - e - f; put(a.x * g + b.x * e + c.x * f, a.y * g + b.y * e + c.y * f, a.z * g + b.z * e + c.z * f); }
+    }
+  }
+  return h;
+}
+// how often a way goes lower than what stands there; its first and last half metre do not count (that is what it stands on)
+function bumps(way) {
+  const h = keepTops(), { x0, z0, nx, nz } = TOPS, p = new T.Vector3(); let n = 0;
+  for (let q = .5; q < way.left - .5; q += .3) { way.at(q, p); const i = Math.floor((p.x - x0) * 2), j = Math.floor((p.z - z0) * 2); if (i >= 0 && j >= 0 && i < nx && j < nz && p.y < h[j * nx + i] - .05) n++; }
+  return n;
+}
+// the first clear way of a few tries (make(k) works one out), or the clearest of them
+function clearWay(make) { let best = null, least = 1e9; for (let k = 0; k < 6; k++) { const m = make(k), n = bumps(m.way); if (n < least) { best = m; least = n; } if (!n) break; } return best; }
+const between = ([a, b]) => a + Math.random() * (b - a);
+// What a bird or a bat does about a scare: off to a pine, each a moment after the last; out of sight in its crown for as
+// long as the scare lasts; and back, one by one, when it has been quiet a while. Brought in during one, it is already
+// there. home(b): where it comes back to (and `into`, the way it must be facing as it lands, if that matters).
+// mind(b, p, yaw, v, dt) is asked every frame about each of them (p, yaw, v: where it is, its facing, its speed).
+// It answers with b.st: 'home' (about its business), 'off', 'gone' or 'back'; b.way is the way it is flying.
+function nerves(o, { v, lag, wait, home, lead, rise, drop }) {
+  let quiet = 1e9, first = true, fresh = true; keepTops();
+  // (from standing, it may set off another way than it faces if that one is blocked: it turns as it goes up)
+  const off = (b, p, yaw, v0) => { b.st = 'off'; b.way = clearWay(k => ({ way: airway(flight(p, k && v0 < 2 ? yaw + (k % 2 ? 1 : -1) * k * .55 : yaw, pineFrom(p[0], p[2]), { lead: k > 2 ? lead * .4 : lead, rise: rise + 2, drop: 3 }), v * 1.15, { v0, v1: 3 }) })).way; };
+  const n = {
+    get scared() { return quiet === 0; }, get quiet() { return quiet; },
+    tick(dt) { quiet = o.scared() ? 0 : quiet + dt; fresh = first; first = false; },
+    mind(b, p, yaw, v0, dt) {
+      b.st ??= 'home'; b.lag ??= between(lag);
+      if (b.st === 'home') {
+        if (quiet === 0 && fresh) { b.st = 'gone'; b.at = pineFrom(p[0], p[2]); b.wait = between(wait); }
+        else if (quiet === 0) { b.lag -= dt; if (b.lag <= 0) off(b, p, yaw, v0); }
+      } else if (b.st === 'off') { if (b.way.step(dt).done) { b.st = 'gone'; b.at = b.way.p.toArray(); b.wait = between(wait); } }
+      else if (b.st === 'gone') {
+        if (quiet > b.wait) {
+          const m = clearWay(k => { const h = home(b); return { h, way: airway(flight(b.at, Math.atan2(h.to[0] - b.at[0], h.to[2] - b.at[2]), h.to, { lead: 3, rise, drop: drop + k * .5, into: h.into }), v, { v0: 2, v1: h.v1 }) }; });
+          b.st = 'back'; b.way = m.way; m.h.take?.(); }
+      } else if (quiet === 0) off(b, p, yaw, b.way.v);
+      else if (b.way.step(dt).done) { b.st = 'home'; b.lag = between(lag); }
+      return b.st;
+    },
+  };
+  return n;
+}
+
 // CROWS, made properly: glossy black with a blue-violet sheen, a heavy beak, long fingered primaries,
 // a rounded tail. They walk the wall tops with a swagger, the head bobbing with each step; peck; caw
 // with the whole body (a bow, the tail flicking up, the beak wide); take off with a crouch and a jump,
@@ -10605,13 +10707,26 @@ function crowsNew(root, o) {
   const cs = Array.from({ length: n }, (_, i) => {
     const B = birdNew(root, { s: 1.85, back: '#0e0e15', belly: '#121219', wing: '#0f0f17', gloss: true, beak: '#141414', legs: '#151515', beakL: .042, beakD: .0135, tailL: .085, tailN: 6, tailFan: .55, span: .21, chord: .075, fingers: 5, legH: .055 });
     const p = PERCH[(i * 2) % PERCH.length];
-    return { B, at: p.slice(), from: p.slice(), to: null, fly: 0, next: 2 + Math.random() * 6, ph: Math.random() * 9, out: 0, x: p[0] + (Math.random() - .5), yaw: Math.random() * 6, stepPh: 0, hy: snaps(.7, 1.6), caw: -9, cawN: 0 };
+    return { B, at: p.slice(), from: p.slice(), to: null, fly: 0, next: 2 + Math.random() * 6, ph: Math.random() * 9, x: p[0] + (Math.random() - .5), yaw: Math.random() * 6, stepPh: 0, hy: snaps(.7, 1.6), caw: -9, cawN: 0 };
   });
+  // scared: up off the stones and away to the pines, rowing hard; back in ones and twos when it is quiet, each to a perch
+  const nerve = nerves(o, { v: 12, lag: [.05, .7], wait: [6, 26], lead: 2, rise: 4, drop: 1.3, home: c => {
+    const p = PERCH[Math.floor(Math.random() * PERCH.length)], px = p[0] + (c.ph % 1 - .5); const y = surfaceY(px, p[2], p[1] + .7, 1.4) ?? p[1]; return { to: [px, y, p[2]], take: () => { c.land = [p[0], y, p[2]]; } }; } });
   return (t, dt = 1 / 60) => {
-    dt = Math.min(dt, .1);
-    const sc = o.scared();
+    dt = Math.min(dt, .1); nerve.tick(dt);
     for (const c of cs) {
-      c.out += ((sc ? 1 : 0) - c.out) * (1 - Math.exp(-dt * (sc ? 3 : .15)));
+      const g = c.B.g, was = c.st, q = c.st ? g.position : V(c.x, c.at[1], c.at[2]), st = nerve.mind(c, q.toArray(), c.yaw, c.v || 0, dt);
+      if (st === 'home' && was === 'back') { c.at = c.land.slice(); c.x = c.way.p.x; c.y = c.land[1]; c.to = null; c.next = t + 4 + Math.random() * 9; }
+      g.visible = st !== 'gone';
+      if (st !== 'home') {
+        const w = c.way; c.to = null; if (st === 'gone') continue;
+        const up = smooth(0, .3, st === 'off' ? w.time : 1), k = st === 'back' ? 1 - Math.min(1, w.left / 2.4) : 0;     // (off: the wings open; back: they brake, legs reaching)
+        const glide = st === 'back' && w.left > 5 && Math.sin(t * .9 + c.ph) > .5; c.amp = (c.amp ?? .85) + ((glide ? .06 : .85) - (c.amp ?? .85)) * (1 - Math.exp(-dt * 6));
+        c.yaw += wrap(w.yaw - c.yaw) * (1 - Math.exp(-dt * 14)); c.v = w.v; g.position.copy(w.p); g.rotation.y = c.yaw;
+        birdPose(c.B, { fold: Math.max(1 - up, smooth(.85, 1, k)), beat: t * (st === 'off' ? 19 : 16) + c.ph, amp: c.amp * (1 - k * .5), lift: glide ? .12 : k * .5, tuck: up * (1 - k), reach: k,
+          pitch: -w.climb * .7 * (1 - k) - .55 * Math.sin(k * Math.PI), roll: Math.max(-.6, Math.min(.6, -w.turn * .35)) * (1 - k), tailX: k ? .3 : -.1 });
+        continue;
+      }
       if (!c.to && t > c.next) { const p = PERCH[Math.floor(Math.random() * PERCH.length)], px = p[0] + (c.ph % 1 - .5); c.from = [c.x, c.y ?? c.at[1], c.at[2]]; c.to = [p[0], surfaceY(px, p[2], p[1] + .7, 1.4) ?? p[1], p[2]]; c.fly = 0; }
       let x = c.x, y = c.at[1], z = c.at[2], flying = false, pose = {};
       if (c.to) {                                                     // a flight between perches: crouch, jump, row, flare, land
@@ -10635,14 +10750,11 @@ function crowsNew(root, o) {
         pose = { fold: 1 - beat * .15, pitch: peck * .6 + beat * .35 - Math.abs(Math.sin(c.stepPh)) * .03 * walkK, headX: peck * .9 + beat * .15 - Math.sin(c.stepPh * 2) * .08 * walkK, headY: c.hy(t, dt) * (1 - peck), thrust: Math.sin(c.stepPh * 2) * walkK + beat * 1.2, gape: beat * .5, tailX: -.1 + beat * .5 };
         c.B.legs.forEach((l, k) => { l.rotation.x = Math.sin(c.stepPh + k * Math.PI) * .45 * walkK; });
       }
-      // scared: up and away in a wide circle, gone over the hills, banking into the turn
-      const a = t * .5 + c.ph, R = 6 + c.out * 30;
-      x = x * (1 - c.out) + (-8 + Math.cos(a) * R) * c.out; z = z * (1 - c.out) + (Math.sin(a) * R) * c.out; y = y * (1 - c.out) + (8 + c.out * 10 + Math.sin(a * 2) * 2) * c.out;
-      if (c.out > .05) { flying = true; c.yaw = a + Math.PI / 2; pose = { fold: 0, beat: t * 18 + c.ph, amp: .8, tuck: 1, roll: -.35 * c.out }; }
-      c.B.g.position.set(x, y - (pose.crouch ? .02 : 0), z); c.B.g.rotation.y = c.yaw; c.B.g.visible = c.out < .97;
+      c.v = flying ? Math.hypot(x - g.position.x, z - g.position.z) / Math.max(dt, 1e-3) : 0;
+      g.position.set(x, y - (pose.crouch ? .02 : 0), z); g.rotation.y = c.yaw;
       const legsBefore = c.B.legs.map(l => l.rotation.x);
       birdPose(c.B, pose);
-      if (!c.to && c.out < .05) c.B.legs.forEach((l, k) => { l.rotation.x = legsBefore[k]; });
+      if (!c.to) c.B.legs.forEach((l, k) => { l.rotation.x = legsBefore[k]; });
     }
   };
 }
@@ -10667,12 +10779,22 @@ function songbirdsNew(root, o) {
   const BOUGHS = [];                                                // where a small bird can really sit: found by looking down onto the tree's branches
   for (let k = 0; k < 160 && BOUGHS.length < 24; k++) { const x = TREE[0] + (Math.random() - .5) * 2.6, z = TREE[1] + (Math.random() - .5) * 2.6, y = surfaceY(x, z, 3.2, 2.1); if (y !== null && y > 1.15) BOUGHS.push([x, y, z]); }
   const spot = () => { if (BOUGHS.length && Math.random() < .55) return BOUGHS[Math.floor(Math.random() * BOUGHS.length)].slice(); const x = TREE[0] + (Math.random() - .5) * 4, z = TREE[1] + 1 + Math.random() * 2.2; return [x, groundY(x, z), z]; };
-  let gone = 0;
+  const nerve = nerves(o, { v: 9, lag: [0, .35], wait: [5, 20], lead: 1, rise: 2.5, drop: .8, home: s => { const q = spot(); return { to: q.slice(), take: () => { s.p = s.q = q; } }; } });
   return (t, dt = 1 / 60) => {
-    dt = Math.min(dt, .1);
-    gone += ((o.scared() ? 1 : 0) - gone) * (1 - Math.exp(-dt * (o.scared() ? 4 : .2)));
+    dt = Math.min(dt, .1); nerve.tick(dt);
     for (const s of bs) {
-      if (!s.p) { s.p = spot(); s.q = s.p; }
+      if (!s.p) { s.p = spot(); s.q = s.p; s.B.g.position.set(...s.p); }
+      const g = s.B.g, was = s.st, st = nerve.mind(s, g.position.toArray(), s.yaw, s.v || 0, dt);
+      if (st === 'home' && was === 'back') { s.u = 1; s.next = t + 1 + Math.random() * 4; s.flick = t; }
+      g.visible = st !== 'gone';
+      if (st !== 'home') {                                              // off to the pines, bounding; or back to the tree
+        if (st === 'gone') continue;
+        const w = s.way, k = st === 'back' ? 1 - Math.min(1, w.left / 1) : 0, up = smooth(0, .15, st === 'off' ? w.time : 1), bound = Math.sin(t * 7 + s.ph) > -.35;
+        s.yaw += wrap(w.yaw - s.yaw) * (1 - Math.exp(-dt * 18)); s.v = w.v; g.position.copy(w.p); g.position.y += Math.sin(t * 7 + s.ph) * .06 * up * (1 - k); g.rotation.y = s.yaw;
+        s.fold = (s.fold ?? 1) + ((k > .85 ? 1 : bound || k ? 0 : .85) - (s.fold ?? 1)) * (1 - Math.exp(-dt * 24));
+        birdPose(s.B, { fold: s.fold, beat: t * 46 + s.ph, amp: .9, tuck: up * (1 - k), reach: k, pitch: -.1 - w.climb * .6 * (1 - k) - .5 * Math.sin(k * Math.PI), roll: Math.max(-.6, Math.min(.6, -w.turn * .25)) * (1 - k), tailX: s.k.tailUp ?? -.1 });
+        continue;
+      }
       const ground = s.q[1] < 1;
       if (s.u >= 1 && t > s.next) {
         if (ground && Math.random() < .6) { s.hop = t; s.p = s.q; { const hx = s.q[0] + Math.sin(s.yaw) * .12, hz = s.q[2] + Math.cos(s.yaw) * .12; s.q = [hx, groundY(hx, hz), hz]; } s.u = 0; s.yaw += (Math.random() - .5) * 1.5; s.next = t + .5 + Math.random() * 1.5; }   // a hop or two along the ground
@@ -10683,13 +10805,13 @@ function songbirdsNew(root, o) {
       const x = s.p[0] + (s.q[0] - s.p[0]) * u, z = s.p[2] + (s.q[2] - s.p[2]) * u, y = s.p[1] + (s.q[1] - s.p[1]) * u + Math.sin(u * Math.PI) * (hopping ? .05 : .45);
       if (s.u >= 1 && s.next < t) { s.next = t + 1 + Math.random() * 4; s.flick = t; if (!ground && Math.random() < .5) s.sing = t; }
       const fl = s.u < 1 && !hopping;
-      s.B.g.position.set(x + gone * 10, y + gone * 12, z - gone * 6); s.B.g.visible = gone < .95; s.B.g.rotation.y = s.yaw;
+      s.v = fl ? Math.hypot(x - g.position.x, z - g.position.z) / Math.max(dt, 1e-3) : 0; g.position.set(x, y, z); g.rotation.y = s.yaw;
       const fk = t - s.flick, flick = fk < .5 ? Math.sin(fk / .5 * Math.PI) : 0;
       const sk = t - s.sing, singing = sk < 3 && !fl;
       const bound = Math.sin(t * 5 + s.ph) > -.2;                       // bounding flight: a burst of beats, then wings shut
       const peck = ground && !fl && !hopping ? pulse(t + s.ph, 1.7, .2) : 0;
       birdPose(s.B, {
-        fold: fl || gone > .05 ? (bound ? 0 : .85) : 1, beat: t * 46 + s.ph, amp: .9, tuck: fl ? 1 : 0, pitch: fl ? -.1 : peck * .7 - (singing ? .25 : 0),
+        fold: fl ? (bound ? 0 : .85) : 1, beat: t * 46 + s.ph, amp: .9, tuck: fl ? 1 : 0, pitch: fl ? -.1 : peck * .7 - (singing ? .25 : 0),
         headX: singing ? -.5 : peck * .6 + s.hx(t, dt) * (1 - peck), headY: singing ? Math.sin(sk * 2) * .3 : s.hy(t, dt) * (1 - peck), headZ: s.hx(t, dt) * .6,
         gape: singing ? Math.abs(Math.sin(sk * 31)) * .45 : 0, tailX: (s.k.tailUp ?? -.1) + flick * .7,
       });
@@ -10761,18 +10883,24 @@ function owlNew(root, o) {
       if (d < best) { best = d; const f = [lev[1], lev[1] + Math.PI].sort((p, q) => Math.abs(Math.atan2(Math.sin(p - .64), Math.cos(p - .64))) - Math.abs(Math.atan2(Math.sin(q - .64), Math.cos(q - .64))))[0]; T0 = [x, y - .01, z]; FACE = f; }
     } PSCORE = Math.round(best * 100) / 100; }
   g.userData.perch = { at: T0, face: FACE, score: PSCORE };   // (for testing: under 2 = seen from everywhere it checks)
-  let fly = -1, next = 25 + Math.random() * 30, look = 0, lookWant = 0, lookNext = 0, bob = -9, blinkT = 3, fluff = -9;
+  // Out hunting, it drops off the branch the way it faces, goes round over the courtyard and comes in to the branch from
+  // behind, so it lands facing out again. Scared, it is off to the pines, and back on its branch when it has been quiet a while.
+  const F = [Math.sin(FACE), Math.cos(FACE)], out = (f, s, h) => [T0[0] + F[0] * f + F[1] * s, T0[1] + h, T0[2] + F[1] * f - F[0] * s];   // (f: ahead of the branch, s: to its left, h: above it)
+  const round = () => { const s = Math.random() < .5 ? 1 : -1, k = .85 + Math.random() * .3; return airway([out(0, 0, 0), out(1.6, 0, .1), out(4.5 * k, s * 1.2, 1.2), out(7.5 * k, s * 4.2, 2.2), out(5 * k, s * 7.4, 2.8), out(0, s * 7.2, 2.9), out(-3.6, s * 3.6, 2.3), out(-3.2, s * .5, 1.3), out(-1.1, 0, .3), out(0, 0, 0)], 5, { acc: 5, dec: 3.2 }); };
+  const me = {}, nerve = nerves(o, { v: 7.5, lag: [.1, .5], wait: [10, 24], lead: 1.8, rise: 3, drop: 1.2, home: () => ({ to: T0.slice(), into: FACE }) });
+  let tour = null, yaw = FACE, open = 0, lean = 0, amp = .8, roll = 0;
+  let next = 25 + Math.random() * 30, look = 0, lookWant = 0, lookNext = 0, bob = -9, blinkT = 3, fluff = -9;
+  g.position.set(...T0);
   return (t, dt = 1 / 60) => {
-    dt = Math.min(dt, .1);
-    const sc = o.scared();
-    if (fly < 0 && (t > next || sc)) fly = 0;
-    let x = T0[0], y = T0[1], z = T0[2], flying = false;
-    if (fly >= 0) {
-      fly += dt / 9; const a = fly * 6.283; x += Math.sin(a) * 7; z += (1 - Math.cos(a)) * 4; y += Math.sin(fly * Math.PI) * 3;
-      g.rotation.y = a + Math.PI / 2; flying = fly > .03 && fly < .97;
-      if (fly >= 1 && !sc) { fly = -1; next = t + 40 + Math.random() * 40; }
-    } else g.rotation.y = FACE;                                       // perched, it faces out over the courtyard
-    g.position.set(x, y, z); g.visible = !(sc && fly > .3 && fly < .7) || !sc;
+    dt = Math.min(dt, .1); nerve.tick(dt);
+    const st = nerve.mind(me, g.position.toArray(), yaw, tour ? tour.v : 0, dt);
+    if (st !== 'home') { tour = null; next = t + 40 + Math.random() * 40; }
+    else if (tour) { if (tour.step(dt).done) { tour = null; next = t + 40 + Math.random() * 40; } }
+    else if (t > next && !nerve.scared) tour = round();
+    const w = st === 'home' ? tour : me.way, flying = !!w && st !== 'gone';
+    g.visible = st !== 'gone';
+    if (flying) g.position.copy(w.p); else if (st === 'home') g.position.set(...T0);
+    yaw += wrap((flying ? w.yaw : FACE) - yaw) * (1 - Math.exp(-dt * 9)); g.rotation.y = yaw;
     // on the branch: the head turns a long way round and holds; sometimes a bob to judge a distance; slow blinks; a fluff and a shake
     if (t > lookNext) { lookWant = Math.random() < .3 ? 0 : (Math.random() - .5) * 4.2; lookNext = t + 3 + Math.random() * 6; if (Math.random() < .25) bob = t; if (Math.random() < .08) fluff = t; }
     look += (lookWant - look) * (1 - Math.exp(-dt * 3.2));
@@ -10782,17 +10910,20 @@ function owlNew(root, o) {
     const bl = blinkT - t < .6 ? Math.sin((blinkT - t) / .6 * Math.PI) : 0;
     lids.forEach(l => { l.scale.y = .1 + bl * .92; l.position.y = .0135 * (1 - bl); });
     body.scale.set(1 + fl * .12, 1 + fl * .06 + Math.sin(t * 1.4) * .008, 1 + fl * .12);
-    if (flying) {                                                   // in flight: leaning into the air, head level, slow deep beats and long glides
-      const glide = Math.sin(t * .7) > .2;
-      body.rotation.x = 1.15; wingRoot.rotation.x = -1.15; neck.rotation.set(-1.0, 0, 0); head.rotation.set(0, 0, 0);
-      wings.forEach(w => wingPose(w, 0, t * 6.5, glide ? .05 : .8, glide ? .1 : 0));
-      tail.rotation.x = -1.5;
-    } else {
-      body.rotation.x = 0; wingRoot.rotation.x = 0; tail.rotation.x = -1.2;
-      neck.rotation.set(0, look, bobbing * .05); head.position.x = bobbing * .02; head.rotation.set(0, 0, bobbing * .3 + shake);
-      const open = fk > 1.1 && fk < 1.7 ? .25 : 0;                    // folded, the wings hang down the sides (it stands upright); a little open as it shakes
-      wings.forEach(w => { w.arm.rotation.set(0, w.sx * .1, -w.sx * (1.42 - open)); w.hand.rotation.set(0, 0, w.sx * 3.05); });   // the hand folded back up over the arm
-    }
+    // the wings unfold as it goes and fold as it settles. In flight it leans into the air, head level, in slow deep beats and
+    // long glides, banking as it turns; coming in, it rears up and beats hard to brake.
+    const brake = flying && st !== 'off' ? 1 - Math.min(1, w.left / 1.6) : 0, glide = flying && st !== 'off' && w.time > 1.6 && brake === 0 && Math.sin(t * .7) > .2;
+    const ease = r => 1 - Math.exp(-dt * r);
+    open += ((flying && brake < .9 ? 1 : 0) - open) * ease(9); lean += ((flying ? 1.15 * (1 - brake * .8) : 0) - lean) * ease(6);
+    amp += ((glide ? .05 : .8) - amp) * ease(4); roll += ((flying ? Math.max(-.5, Math.min(.5, -w.turn * .5)) * (1 - brake) : 0) - roll) * ease(5);
+    body.rotation.x = lean; wingRoot.rotation.x = -lean; tail.rotation.x = -1.2 - lean * .26 + brake * .5; b.rotation.z = roll;
+    const at = 1 - open; look *= flying ? 1 - ease(8) : 1;              // (in flight it looks where it is going)
+    neck.rotation.set(-lean * .87, look, bobbing * .05 * at); head.position.x = bobbing * .02 * at; head.rotation.set(0, 0, (bobbing * .3 + shake) * at);
+    const loose = fk > 1.1 && fk < 1.7 ? .25 : 0;                      // folded, the wings hang down the sides (it stands upright); a little open as it shakes
+    wings.forEach(w2 => {
+      wingPose(w2, 0, t * (st === 'off' ? 8.5 : 6.5), amp, glide ? .1 : 0); const a = w2.arm.rotation, h = w2.hand.rotation;
+      a.set(a.x * open, a.y * open + w2.sx * .1 * at, a.z * open - w2.sx * (1.42 - loose) * at); h.set(h.x * open, h.y * open, h.z * open + w2.sx * 3.05 * at);   // (folded: the hand back up over the arm)
+    });
   };
 }
 
@@ -10819,20 +10950,27 @@ function batsNew(root, o) {
       merge(arm); merge(hand);
       return { arm, hand, sx };
     });
-    return { g, body, wings, ph: i * 2.3, jink: 0, jinkWant: 0, jinkNext: 0, dive: -9, px: 0, py: 0, pz: 0, yaw: 0 };
+    return { g, body, wings, ph: i * 2.3, jink: 0, jinkWant: 0, jinkNext: 0, dive: -9, px: null, py: 0, pz: 0, yaw: 0 };
   });
+  // where each one is on its rounds; and scared, they scatter to the pines and flit back when it is quiet, joining their
+  // rounds as they come in
+  const rounds = (b, t, drop = 0) => { const a = t * .9 + b.ph; return [-6 + Math.sin(a) * 8 + Math.sin(a * 3.1) * 1.5 + Math.cos(t * 1.7 + b.ph) * b.jink * .6, 5 + Math.sin(a * 1.7) * 1.5 - drop, Math.cos(a * 1.3) * 5 + Math.cos(a * 2.7) * 1.2 + Math.sin(t * 1.9 + b.ph) * b.jink * .6]; };
+  let now = 0;
+  const nerve = nerves(o, { v: 8.5, lag: [0, .6], wait: [8, 28], lead: 2.5, rise: 1.5, drop: .5, home: b => { const p = rounds(b, now); return { to: rounds(b, now + airway(flight(b.at, Math.atan2(p[0] - b.at[0], p[2] - b.at[2]), p, { lead: 3, rise: 1.5, drop: .5 }), 8.5, { v0: 2, v1: 8 }).lasts()), v1: 8 }; } });
   return (t, dt = 1 / 60) => {
-    dt = Math.min(dt, .1);
-    const gone = o.scared();
+    dt = Math.min(dt, .1); now = t; nerve.tick(dt);
     for (const b of bs) {
       if (t > b.jinkNext) { b.jinkWant = (Math.random() - .5) * 2.4; b.jinkNext = t + .3 + Math.random() * 1.2; if (Math.random() < .15) b.dive = t; }
       b.jink += (b.jinkWant - b.jink) * (1 - Math.exp(-dt * 9));
-      const a = t * .9 + b.ph, dk = t - b.dive, drop = dk < .7 ? Math.sin(dk / .7 * Math.PI) * .9 : 0;
-      const x = -6 + Math.sin(a) * 8 + Math.sin(a * 3.1) * 1.5 + Math.cos(t * 1.7 + b.ph) * b.jink * .6, y = 5 + Math.sin(a * 1.7) * 1.5 - drop, z = Math.cos(a * 1.3) * 5 + Math.cos(a * 2.7) * 1.2 + Math.sin(t * 1.9 + b.ph) * b.jink * .6;
-      const vx = x - b.px, vz = z - b.pz, vy = y - b.py; b.px = x; b.py = y; b.pz = z;
+      const dk = t - b.dive; let [x, y, z] = rounds(b, t, dk < .7 ? Math.sin(dk / .7 * Math.PI) * .9 : 0);
+      if (b.px === null) { b.px = x; b.py = y; b.pz = z; }
+      const st = nerve.mind(b, [b.px, b.py, b.pz], b.yaw, b.v || 0, dt); b.g.visible = st !== 'gone';
+      if (st === 'gone') { [b.px, b.py, b.pz] = b.at; continue; }
+      if (st !== 'home') { const w = b.way, k = st === 'back' ? smooth(.1, 1, w.s / (w.s + w.left)) : 0, q = w.p, j = b.jink * .25 * smooth(0, 1, w.time) * (1 - k); x = (q.x + j) * (1 - k) + x * k; y = (q.y - j * .6) * (1 - k) + y * k; z = (q.z + j * .7) * (1 - k) + z * k; }
+      const vx = x - b.px, vz = z - b.pz, vy = y - b.py; b.px = x; b.py = y; b.pz = z; b.v = Math.min(14, Math.hypot(vx, vz) / Math.max(dt, 1e-3));
       if (Math.hypot(vx, vz) > 1e-4) { const want = Math.atan2(vx, vz); let d = want - b.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); b.yaw += d * (1 - Math.exp(-dt * 14)); b.body.rotation.z = Math.max(-.8, Math.min(.8, -d * 3)); }
       b.body.rotation.x = Math.max(-.6, Math.min(.6, -vy / Math.max(dt, 1e-3) * .12));
-      b.g.position.set(x, y, z); b.g.rotation.y = b.yaw; b.g.visible = !gone;
+      b.g.position.set(x, y, z); b.g.rotation.y = b.yaw;
       const beat = t * 24 + b.ph, s = Math.sin(beat), up = Math.cos(beat) > 0;
       b.wings.forEach(w => { w.arm.rotation.set(0, 0, w.sx * s * 1.0); w.hand.rotation.set(0, w.sx * (up ? .9 : .1) * Math.max(0, Math.cos(beat)), w.sx * (Math.sin(beat - .8) * .6 + (up ? .5 : 0))); });   // the hand tucks in on the upstroke
     }
@@ -10905,10 +11043,10 @@ function haresNew(root, o) {
     for (const h of hs) {
       const F = h.f;
       if (h.hold) { if (h.mode !== h.hold) { h.mode = h.hold; h.modeT = t; } h.tx = h.c.x; h.tz = h.c.z; h.box = null; h.next = t + 3; }
-      else if (sc) { if (h.mode !== 'run' && h.mode !== 'freeze') { h.mode = 'freeze'; h.modeT = t; } if (h.mode === 'freeze' && t - h.modeT > .7) h.mode = 'run'; h.tx = h.home[0] + 30; h.tz = h.home[1] + 25; h.box = null; }
+      else if (sc) { if (h.mode !== 'run' && h.mode !== 'freeze') { h.mode = 'freeze'; h.modeT = t; } if (h.mode === 'freeze' && t - h.modeT > .7) h.mode = 'run'; h.tx = h.home[0] - 9 - h.ph; h.tz = h.home[1] + 42; h.box = null; }   // (off over the plain, clear of the lake)
       else if (h.mode === 'run' || h.mode === 'freeze') { h.mode = 'graze'; h.modeT = t; }
       else if (!h.box && t > h.next) { h.tx = h.home[0] + (Math.random() - .5) * 6; h.tz = h.home[1] + (Math.random() - .5) * 5; h.next = t + 4 + Math.random() * 7; const r = Math.random(); h.mode = 'walk'; h.after = r < .35 ? 'sit' : r < .5 ? 'wash' : 'graze'; }
-      const vmax = h.mode === 'run' ? 7 : h.mode === 'walk' ? 1.1 : 0, d = h.c.to(h.tx, h.tz, vmax, dt, h.mode === 'run' ? 12 : 5);
+      const vmax = h.mode === 'run' ? 7 : h.mode === 'walk' ? 1.1 + smooth(8, 14, Math.hypot(h.tx - h.c.x, h.tz - h.c.z)) * 1.5 : 0, d = h.c.to(h.tx, h.tz, vmax, dt, h.mode === 'run' ? 12 : 5);
       if (h.mode === 'walk' && d < .08) { h.mode = h.box ? 'box' : h.after || 'graze'; h.modeT = t;
         if (h.box) { const o2 = h.box.other; o2.mode = 'box'; o2.modeT = t; h.c.yaw = Math.atan2(o2.c.x - h.c.x, o2.c.z - h.c.z); o2.c.yaw = h.c.yaw + Math.PI; } }   // face to face, both up together
       if (h.box && h.mode !== 'box' && t - h.box.t0 > 12) h.box = null;   // (it never came)
@@ -10945,7 +11083,7 @@ function haresNew(root, o) {
       F.scut.rotation.x = h.mode === 'run' ? -.6 : 0;
       F.R.step(dt);
       F.g.position.set(h.c.x, gy(h.c.x, h.c.z), h.c.z); F.g.rotation.y = h.c.yaw;
-      F.g.visible = Math.hypot(h.c.x - h.home[0], h.c.z - h.home[1]) < 26;
+      F.g.visible = Math.hypot(h.c.x - h.home[0], h.c.z - h.home[1]) < 36;
     }
   };
 }
@@ -11109,30 +11247,54 @@ function catNew(root, o) {
   const hind = [-1, 1].map(sx => { const j = limb(hips, [sx * .045, -.02, -.07], [[0, -.075, .04, .037, .022, coat], [0, -.065, -.045, .018, .015, sock], [0, -.012, .04, .016, .014, sock]]); return j; });
   const tail = []; let at = G(hips, [0, .03, -.125]);
   for (let i = 0; i < 7; i++) { const j = R.add('tail' + i, G(at, i ? [0, 0, -.05] : [0, 0, 0]), 9 - i * .7, .5); bone(j, [0, 0, 0], [0, 0, -.052], .017 - i * .0012, .016 - i * .0012, coat, 6, 0); tail.push(j); at = j; }
-  // along the wall top, as before
-  const WALL = [[-16.4, 1.2, -4.3], [-6.2, 1.2, -4.3]], c = critter({ g }, -11, -4.3, Math.PI / 2);
-  let goal = -8, mode = 'walk', until = 0, modeT = 0, gait = 0, blinkT = 6, last = 'walk', wallY = surfaceY(-11, -4.3, 2.2, 1.6) ?? 1.2;
+  // along the wall top. Scared, it runs to the end of the wall, leaps down and is off to a pine well away from the keep;
+  // when it has been quiet a while it trots back and leaps up again.
+  const WALL = [[-16.4, 1.2, -4.3], [-6.2, 1.2, -4.3]], WZ = -4.3, c = critter({ g }, -11, WZ, Math.PI / 2), topAt = x => surfaceY(x, WZ, 2.2, 1.6);
+  let END = WALL[0][0]; while (END > -20 && topAt(END - .1) !== null) END -= .1; END += .16;   // (where the stones stop)
+  const DOWN = END - 1.35, floor = (x, z) => x > -24 ? groundY(x, z) : gy(x, z);
+  let goal = -8, mode = 'walk', until = 0, modeT = 0, gait = 0, blinkT = 6, last = 'walk', wallY = topAt(-11) ?? 1.2;
+  let st = 'wall', quiet = 99, wait = 0, pine = null, leap = null, hop = null, first = true;
+  const spring = (t, x, y, dur, up) => { leap = { t0: t, x0: c.x, y0: wallY, x1: x, y1: y, dur, up }; };
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
-    const sc = o.scared();
-    if (t > until) { last = mode; const r = Math.random(); mode = last === 'sleep' ? 'stretch' : r < .35 ? 'walk' : r < .55 ? 'sit' : r < .75 ? 'wash' : 'sleep'; goal = WALL[0][0] + Math.random() * (WALL[1][0] - WALL[0][0]); until = t + (mode === 'sleep' ? 30 : mode === 'stretch' ? 3 : 9) + Math.random() * 8; modeT = t; }
-    const d = c.to(sc ? WALL[0][0] - 3 : mode === 'walk' ? goal : c.x, WALL[0][2], sc ? 3.2 : .55, dt, 3);
-    c.z = WALL[0][2];
+    const scared = o.scared(); quiet = scared ? 0 : quiet + dt;
+    const run = () => { pine = pineFrom(c.x, c.z, { walk: true }); wait = 12 + Math.random() * 16; };
+    if (first && scared) { c.x = DOWN; run(); st = 'gone'; c.x = pine[0]; c.z = pine[2]; } first = false;
+    if (st === 'wall' && scared && c.x <= END + .04) { spring(t, DOWN, floor(DOWN, WZ), .48, .22); st = 'down'; }
+    else if (st === 'down' && !leap) { run(); st = 'off'; }
+    else if (st === 'off' && Math.hypot(pine[0] - c.x, pine[2] - c.z) < .5) st = 'gone';
+    else if (st === 'gone' && quiet > wait) st = 'back';
+    else if (st === 'back' && scared) { run(); st = 'off'; }
+    else if (st === 'back' && Math.hypot(DOWN - c.x, WZ - c.z) < .12) { st = 'crouch'; modeT = t; }
+    else if (st === 'crouch' && t - modeT > .7) { spring(t, END + .12, topAt(END + .12) ?? 1.2, .52, .3); st = 'up'; }
+    else if (st === 'up' && !leap) { st = 'wall'; mode = 'walk'; goal = -13 + Math.random() * 5; until = t + 12; modeT = t; }
+    const sc = st === 'off' || st === 'down' || (st === 'wall' && scared);                              // (running from it)
+    if (st === 'wall' && !scared && t > until) { last = mode; const r = Math.random(); mode = last === 'sleep' ? 'stretch' : r < .35 ? 'walk' : r < .55 ? 'sit' : r < .75 ? 'wash' : 'sleep'; goal = WALL[0][0] + Math.random() * (WALL[1][0] - WALL[0][0]); until = t + (mode === 'sleep' ? 30 : mode === 'stretch' ? 3 : 9) + Math.random() * 8; modeT = t; }
+    let d = 0;
+    if (leap) {                                                       // through the air: a low arc, landing where it aimed
+      const k = Math.min(1, (t - leap.t0) / leap.dur); c.x = leap.x0 + (leap.x1 - leap.x0) * k; c.z = WZ; wallY = leap.y0 + (leap.y1 - leap.y0) * k + Math.sin(k * Math.PI) * leap.up + (leap.y0 > leap.y1 ? (leap.y0 - leap.y1) * k * (1 - k) : 0);
+      if (k >= 1) { leap = null; c.v = st === 'down' ? 2.6 : .3; }
+    } else if (st === 'wall') { d = c.to(scared ? END - 2 : mode === 'walk' ? goal : c.x, WZ, scared ? 3.2 : .55, dt, 3); c.z = WZ; if (scared) c.x = Math.max(c.x, END); }
+    else if (st === 'off') d = c.to(pine[0], pine[2], 5.5, dt, 9);
+    else if (st === 'back') d = c.to(DOWN, WZ, Math.hypot(DOWN - c.x, WZ - c.z) > 8 ? 1.9 : .8, dt, 2);
+    else if (st === 'crouch') c.yaw += wrap(Math.PI / 2 - c.yaw) * (1 - Math.exp(-dt * 7));
     const moved = Math.hypot(c.x - c.px, c.z - c.pz); c.px = c.x; c.pz = c.z;
-    const spd = moved / Math.max(dt, 1e-3), amp = Math.min(1, spd / .45), run = smooth(1, 2.5, spd);
-    gait += moved / (.36 + run * .3) * Math.PI * 2;
-    const mk = t - modeT, here = d < .1 && !sc;
+    const spd = moved / Math.max(dt, 1e-3), amp = leap ? 0 : Math.min(1, spd / .45), fast = smooth(1.2, 2.5, spd);
+    gait += moved / (.36 + fast * .5) * Math.PI * 2;
+    const mk = t - modeT, here = st === 'wall' && d < .1 && !scared, ready = st === 'crouch' ? smooth(0, .5, mk) : 0, air = leap ? Math.sin(Math.min(1, (t - leap.t0) / leap.dur) * Math.PI) : 0;
     const sit = here && (mode === 'sit' || mode === 'wash') ? smooth(0, .6, mk) : 0, sleep = here && mode === 'sleep' ? smooth(0, 1.5, mk) : 0;
     const stretch = here && mode === 'stretch' ? Math.sin(Math.min(1, mk / 2.6) * Math.PI) : 0;
     // the walk: neat, one paw before the other (lateral sequence), back level, head steady
-    const legSet = (j, p, k, front) => { const lift = Math.max(0, Math.cos(p)); j[0].rotation.x = -Math.sin(p) * (.45 + run * .3) * amp; j[1].rotation.x = (front ? 1 : -1) * lift * .8 * amp; j[2].rotation.x = lift * .5 * amp; };
+    const legSet = (j, p, k, front) => { const lift = Math.max(0, Math.cos(p)); j[0].rotation.x = -Math.sin(p) * (.45 + fast * .35) * amp; j[1].rotation.x = (front ? 1 : -1) * lift * .8 * amp; j[2].rotation.x = lift * .5 * amp; };
     fore.forEach((j, k) => legSet(j, gait + (k ? 1.5 : .5) * Math.PI, k, 1)); hind.forEach((j, k) => legSet(j, gait + (k ? 1 : 0) * Math.PI, k, 0));
     // sitting: haunches down, forelegs straight; sleeping: lying, curled, legs tucked; stretching: forelegs out, chest low, back end up
     if (sit) { hind.forEach(j => { j[0].rotation.x = sit * -1.0; j[1].rotation.x = sit * 1.9; j[2].rotation.x = -sit * .6; }); fore.forEach(j => { j[0].rotation.x = sit * .35; j[1].rotation.x = 0; }); }
     if (sleep) { hind.forEach(j => { j[0].rotation.x = -sleep * 1.2; j[1].rotation.x = sleep * 2.2; }); fore.forEach(j => { j[0].rotation.x = -sleep * 1.3; j[1].rotation.x = sleep * 1.8; }); }
     if (stretch) { fore.forEach(j => { j[0].rotation.x = -stretch * 1.2; j[1].rotation.x = 0; }); }
-    hips.position.y = .2 - sleep * .14 - sit * .04 + (stretch ? stretch * .02 : 0) + Math.abs(Math.sin(gait)) * .006 * amp;
-    hips.rotation.x = -sit * .75 + stretch * .25;
+    if (ready) hind.forEach(j => { j[0].rotation.x = -ready * .7; j[1].rotation.x = ready * 1.3; });                        // gathering itself to jump, looking up at the wall
+    if (air) { fore.forEach(j => { j[0].rotation.x = -air * 1.0; j[1].rotation.x = air * .3; }); hind.forEach(j => { j[0].rotation.x = air * .8; j[1].rotation.x = -air * .3; }); }   // stretched out in the leap
+    hips.position.y = .2 - ready * .05 - sleep * .14 - sit * .04 + (stretch ? stretch * .02 : 0) + Math.abs(Math.sin(gait)) * .006 * amp;
+    hips.rotation.x = -sit * .75 + stretch * .25 - ready * .3 + (leap ? (leap.y1 > leap.y0 ? -.7 : .5) * air : 0);
     R.want('chest', stretch * .55 - sit * .1, sleep * .9, 0);
     hips.rotation.y = -sleep * .7;
     // washing: a paw up to the mouth, licked, then wiped over the ear
@@ -11141,7 +11303,7 @@ function catNew(root, o) {
     const blink = blinkT - t < .9 ? Math.sin((blinkT - t) / .9 * Math.PI) : 0; if (t > blinkT) blinkT = t + 5 + Math.random() * 8;
     const cam = A.camera.position; let ly = Math.atan2(cam.x - c.x, cam.z - c.z) - c.yaw; ly = Math.atan2(Math.sin(ly), Math.cos(ly)); ly = Math.max(-1.2, Math.min(1.2, ly));
     const watching = sit && !washing;
-    R.want('neck', washing ? (wk > .6 ? .2 : .9) : sleep ? .6 : stretch ? -.6 : sit ? .25 + sit * .3 : .25, sleep ? .9 : watching ? ly * .5 : 0, 0);
+    R.want('neck', washing ? (wk > .6 ? .2 : .9) : sleep ? .6 : stretch ? -.6 : ready ? -.35 * ready : sit ? .25 + sit * .3 : .25, sleep ? .9 : watching ? ly * .5 : 0, 0);
     R.want('head', washing ? (wk > .6 ? -.2 : .6) : sleep ? .5 : sit * .3, watching ? ly * .5 : 0, washing && wk > .6 ? .4 : 0);
     eyes.forEach(e => { const shut = sleep ? 1 : watching ? blink * .85 : blink * .9; e.lid.visible = shut > .08; e.lid.scale.y = .15 + shut * .9; e.lid.position.y = e.lidY * (1 - shut); if (e.glint) e.glint.visible = shut < .3; e.iris.material.emissiveIntensity = A.hour > 19 || A.hour < 6 ? .8 : 0; });
     ears.forEach((e, k) => { const sx = k ? 1 : -1; R.want('ear' + sx, sc ? .7 : 0, sit ? Math.sin(t * .9 + k * 2) * .5 * (Math.sin(t * .3) > .5 ? 1 : 0) : 0, -sx * (sc ? .9 : .25)); });
@@ -11153,9 +11315,14 @@ function catNew(root, o) {
       else R.want('tail' + i, (i === 0 ? (sc ? -.2 : 1.3 + stretch * .2) : 0) + (tip && !sc ? .45 : 0) + Math.sin(t * 1.2 - i * .6) * .05, Math.sin(t * .8 - i * .5) * .08 * (1 - amp * .5) + twitch, 0);
     });
     R.step(dt);
-    const top = surfaceY(c.x, c.z, 2.2, 1.6) ?? 1.2, step = top - wallY; wallY += step * (1 - Math.exp(-dt * (Math.abs(step) > .06 ? 16 : 10)));   // up onto a higher stone in a little hop, down carefully
-    g.position.set(c.x, wallY + Math.max(0, Math.abs(step) - .04) * .6, c.z); g.rotation.y = c.yaw;
-    g.visible = !(sc && c.x < WALL[0][0] - 2);
+    // its feet: on the stones (up onto a higher one, or down to a lower, in a little hop as its forefeet come to it), or on the ground
+    if (!leap) {
+      const fx = c.x + Math.sin(c.yaw) * .1, top = st === 'wall' ? Math.max(topAt(c.x) ?? wallY, topAt(Math.max(END, fx)) ?? wallY) : floor(c.x, c.z), step = top - wallY;
+      if (hop) { const k = Math.min(1, (t - hop.t0) / .26); wallY = hop.y0 + (hop.y1 - hop.y0) * smooth(0, 1, k) + Math.sin(k * Math.PI) * .05; if (k >= 1) hop = null; }
+      else if (Math.abs(step) > (st === 'wall' ? .07 : .14)) hop = { t0: t, y0: wallY, y1: top };
+      else wallY += step * (1 - Math.exp(-dt * 12));
+    } else hop = null;
+    g.position.set(c.x, wallY, c.z); g.rotation.y = c.yaw; g.visible = st !== 'gone';
   };
 }
 
@@ -11182,27 +11349,28 @@ function butterfliesNew(root, o) {
     P(g, A.cyl(.0045, .003, .05, 5), bodyM, [0, 0, -.004], { rot: [Math.PI / 2, 0, 0], jitter: 0, cast: false });
     P(g, A.ico(.005, 0), bodyM, [0, 0, .024], { jitter: 0, cast: false });
     for (const sx of [-1, 1]) bone(g, [sx * .002, .002, .027], [sx * .012, .012, .05], .0008, .0006, bodyM, 3, 0);
-    return { g, wings, ph: i * 1.7, cx: -16 + Math.random() * 10, cz: -3 + Math.random() * 6, rest: -99, restAt: null, yaw: 0, px: 0, pz: 0 };
+    return { g, wings, ph: i * 1.7, cx: -16 + Math.random() * 10, cz: -3 + Math.random() * 6, a: i * 1.7 + Math.random() * 6, s: 0, rest: null, until: 0, open: 0, yaw: 0, px: null, pz: 0 };
   });
+  let quiet = 99;
   return (t, dt = 1 / 60) => {
     dt = Math.min(dt, .1);
-    const gone = o.scared() ? 1 : 0;
+    // One settles now and then to bask, straight down from where it is, and goes up again from there. Scared, they all drop
+    // into the grass and sit with their wings shut, which is how a butterfly hides, until it has been quiet a little while.
+    const sc = o.scared(); quiet = sc ? 0 : quiet + dt;
     for (const b of bs) {
-      const rk = t - b.rest, resting = rk >= 0 && rk < 7 && b.restAt;
-      if (!resting && Math.random() < dt * .04) { b.rest = t; const a = t * .35 + b.ph; const rx = b.cx + Math.sin(a) * 2.5, rz = b.cz + Math.cos(a * .8) * 2; b.restAt = [rx, groundY(rx, rz) + .02 + Math.random() * .1, rz]; }
-      let x, y, z;
-      if (resting) {                                                // settled: basking, wings opening and closing slowly
-        [x, y, z] = b.restAt; const open = .5 + .5 * Math.sin(rk * 1.3);
-        b.wings.forEach((w, k) => { w.rotation.z = (k ? 1 : -1) * (1.45 - open * 1.4); });
-      } else {
-        const a = t * .35 + b.ph, flap = t * 15 + b.ph, s = Math.sin(flap);
-        x = b.cx + Math.sin(a) * 2.5 + Math.sin(a * 2.3) * .8; z = b.cz + Math.cos(a * .8) * 2 + Math.sin(a * 1.7) * .6;
-        y = .5 + Math.abs(Math.sin(a * 1.9)) * 1.2 - Math.cos(flap) * .03 + Math.sin(t * 2.3 + b.ph) * .1;   // each downstroke lifts it a little
-        b.wings.forEach((w, k) => { w.rotation.z = (k ? 1 : -1) * (.25 + (s * .5 + .5) * 1.25); });
-        const vx = x - b.px, vz = z - b.pz; if (Math.hypot(vx, vz) > 1e-5) b.yaw = Math.atan2(vx, vz);
-      }
+      const air = () => [b.cx + Math.sin(b.a) * 2.5 + Math.sin(b.a * 2.3) * .8, .5 + Math.abs(Math.sin(b.a * 1.9)) * 1.2, b.cz + Math.cos(b.a * .8) * 2 + Math.sin(b.a * 1.7) * .6];
+      if (!b.rest && (sc || Math.random() < dt * .04)) { const [ax, , az] = air(), rx = ax + Math.sin(b.yaw) * .4, rz = az + Math.cos(b.yaw) * .4; b.rest = [rx, groundY(rx, rz) + .02 + (sc ? 0 : Math.random() * .1), rz]; b.t0 = t; b.until = t + 7 + Math.random() * 3; b.shy = 2 + Math.random() * 7; if (sc && b.px === null) b.s = 1; }
+      const down = b.rest && (t < b.until || quiet < b.shy);
+      b.s = Math.max(0, Math.min(1, b.s + (down ? dt : -dt) / 1.3)); if (!down && b.s === 0) b.rest = null;
+      const s = smooth(0, 1, b.s), flap = t * 15 + b.ph; b.a += dt * .35 * (1 - s);              // (its rounds wait for it while it sits)
+      let [x, y, z] = air(); y += (-Math.cos(flap) * .03 + Math.sin(t * 2.3 + b.ph) * .1) * (1 - s);   // each downstroke lifts it a little
+      if (b.rest) { x += (b.rest[0] - x) * s; y += (b.rest[1] - y) * s; z += (b.rest[2] - z) * s; }
+      b.open += ((quiet < b.shy ? 0 : .5 + .5 * Math.sin((t - b.t0) * 1.3)) - b.open) * (1 - Math.exp(-dt * 5));   // settled: basking, wings opening and closing slowly
+      const sit = 1.45 - b.open * 1.4, fly = .25 + (Math.sin(flap) * .5 + .5) * 1.25, k = smooth(.75, 1, b.s);
+      b.wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (fly * (1 - k) + sit * k); });
+      if (b.px !== null) { const vx = x - b.px, vz = z - b.pz; if (Math.hypot(vx, vz) > dt * .25) b.yaw += wrap(Math.atan2(vx, vz) - b.yaw) * (1 - Math.exp(-dt * 10)); }
       b.px = x; b.pz = z;
-      b.g.position.set(x, y, z); b.g.rotation.set(resting ? 0 : -.35, b.yaw, 0); b.g.visible = !gone;
+      b.g.position.set(x, y, z); b.g.rotation.set(-.35 * (1 - s), b.yaw, 0);
     }
   };
 }
@@ -11292,7 +11460,7 @@ function beast(parent, o) {   // a four-legged animal: body, neck and head, ears
 // walking about on the ground: a little mover for the animals (speeds up, slows, turns, legs by distance)
 function critter(f, x, z, yaw = 0) {
   const c = { f, x, z, yaw, v: 0, ph: Math.random() * 6, px: x, pz: z };
-  c.to = (tx, tz, vmax, dt, acc = 3) => { const dx = tx - c.x, dz = tz - c.z, d = Math.hypot(dx, dz), want = Math.min(vmax, Math.sqrt(2 * acc * Math.max(0, d - .02)));
+  c.to = (tx, tz, vmax, dt, acc = 3) => { const dx = tx - c.x, dz = tz - c.z, d = Math.hypot(dx, dz), ahead = d > .1 ? Math.max(.12, Math.cos(Math.atan2(dx, dz) - c.yaw)) : 1, want = Math.min(vmax, Math.sqrt(2 * acc * Math.max(0, d - .02))) * ahead;   // (slow until it has turned the way it is going)
     c.v += Math.max(-acc * dt * 2, Math.min(acc * dt, want - c.v)); if (d > .02 && c.v > 0) { const st = Math.min(d, c.v * dt); c.x += dx / d * st; c.z += dz / d * st; }
     if (d > .1) { let dy = Math.atan2(dx, dz) - c.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); c.yaw += dy * (1 - Math.exp(-dt * 6)); } return d; };
   c.place = (dt, stride, swing, yOff = 0) => { const moved = Math.hypot(c.x - c.px, c.z - c.pz); c.px = c.x; c.pz = c.z; c.ph += moved / stride * Math.PI;
@@ -11779,24 +11947,38 @@ function farDucks(root, o) {
     ducks.push({ b, i: bi, x, z, yaw: Math.random() * 6.28, v: 0, tx: x, tz: z, next: Math.random() * 5, ph: Math.random() * 6, dab: -9, mode: 'swim', fl: null, mate: drake ? null : bi < pairs ? bi : null });
   }
   ducks.forEach(d => { if (d.mate !== null) d.mate = ducks[d.mate]; });
-  let lapNext = 90 + Math.random() * 120, wasScared = false;
+  let lapNext = 90 + Math.random() * 120, wasScared = false, first = true;
   // a flight: from where it is, round a path, down onto the water (with a skid); or away and gone
   const fly = (d, t, kind) => {
     const a0 = Math.atan2(d.x - LK[0], d.z - LK[1]), side = Math.random() < .5 ? 1 : -1, [lx, lz] = spot();
-    d.mode = 'fly'; d.fl = { t0: t, kind, from: [d.x, d.z], a0, side, land: [lx, lz], dur: kind === 'lap' ? 26 : 14 };
+    d.mode = 'fly'; d.fl = { t0: t, kind, a0, side, land: [lx, lz], way: null };
+  };
+  // the way of it, worked out as it sets off: up off the water the way it faces; round over the shore, or off to the east,
+  // over the hills there; and in low to the water. Always clear of the land under it.
+  const over = (x, z) => { const e = Math.hypot((x - LK[0]) / 11.6, (z - LK[1]) / 9.28); return e < 1 ? LV : Math.max(LV, gy(x, z) + .6 * smooth(1, 1.3, e)); };
+  const wayOf = d => {
+    const f = d.fl, y0 = d.y ?? LV, S = Math.sin(d.yaw), C = Math.cos(d.yaw), clear = p => [p[0], Math.max(p[1], over(p[0], p[2]) + 1.5), p[2]];
+    const up = f.kind === 'in' ? [[d.x, y0, d.z]] : y0 > LV + 1 ? [[d.x, y0, d.z], clear([d.x + S * 4, y0, d.z + C * 4])] : [[d.x, y0, d.z], [d.x + S * 2, y0 + .12, d.z + C * 2], clear([d.x + S * 6, LV + 1.5, d.z + C * 6])];
+    if (f.kind === 'away') { const a = -.35 + Math.random() * .9, e = r => clear([LK[0] + Math.cos(a) * r, gy(LK[0] + Math.cos(a) * r, LK[1] + Math.sin(a) * r) + 7 + r * .1, LK[1] + Math.sin(a) * r]); return airway([...up, e(26), e(50), e(75)], 13, { v0: d.v || .5, v1: 12, acc: 6 }); }
+    const ring = k => { const a = f.a0 + k * 6.283 * f.side; return clear([LK[0] + Math.sin(a) * 19, LV + 6.5 + Math.sin(k * 9) * .8, LK[1] + Math.cos(a) * 16]); };
+    const mid = f.kind === 'lap' ? [.16, .32, .48, .64, .8].map(ring) : [], q = mid.at(-1) || up.at(-1), h = Math.atan2(f.land[0] - q[0], f.land[1] - q[2]);
+    const down = (b, y) => { const x = f.land[0] - Math.sin(h) * b, z = f.land[1] - Math.cos(h) * b; return [x, Math.max(y, over(x, z) + y - LV), z]; };
+    return airway([...up, ...mid, down(11, LV + 3), down(3.5, LV + .4), down(0, LV)], f.kind === 'lap' ? 8.5 : 12, { v0: f.kind === 'in' ? 11 : d.v || .5, v1: 1.2, acc: 5, dec: 3.5 });
   };
   root.userData.focus = () => farFocus(ducks.filter(d => d.mode !== 'gone').map(d => new T.Vector3(d.x, d.y ?? LV, d.z)));
   return (t, dt) => {
     dt = Math.min(dt, .1);
     const sc = o.scared();
-    if (sc && !wasScared) ducks.forEach((d, k) => { if (d.mode === 'swim') { d.mode = 'wait'; d.go = t + k * .25 + Math.random() * .4; } });
+    if (sc && first) ducks.forEach(d => { d.mode = 'gone'; d.back = 0; }); first = false;                // (gone already when the page opened)
+    if (sc && !wasScared) ducks.forEach((d, k) => { if (d.mode === 'fly' && d.fl.kind !== 'away' && d.fl.way) { d.v = d.fl.way.v; fly(d, t, 'away'); } if (d.mode === 'swim') { d.mode = 'wait'; d.go = t + k * .25 + Math.random() * .4; } });
     if (!sc && wasScared) ducks.forEach(d => { if (d.mode === 'wait') d.mode = 'swim'; });
     wasScared = sc;
     if (!sc && t > lapNext) { const d = ducks.find(x => x.mode === 'swim' && x.mate === null); if (d) { fly(d, t, 'lap'); const m = ducks.find(x => x.mate === d || d.mate === x); if (m && m.mode === 'swim') { fly(m, t + .3, 'lap'); m.fl.land = [d.fl.land[0] + .8, d.fl.land[1] + .5]; m.fl.side = d.fl.side; } } lapNext = t + 150 + Math.random() * 200; }
     for (const d of ducks) {
       let y = LV, pitch = 0, roll = 0, flap = 0, fold = 1, lift = 0, k = 1;
       if (d.mode === 'wait' && t > d.go) { fly(d, t, 'away'); }
-      if (d.mode === 'gone' && !sc && t > d.back) { const a = Math.random() * 6.28; d.x = LK[0] + 45 * Math.cos(a); d.z = LK[1] + 45 * Math.sin(a); fly(d, t, 'in'); }
+      if (sc) d.back = Math.max(d.back || 0, t + 12 + d.ph * 5);
+      if (d.mode === 'gone' && !sc && t > d.back) { const a = -.35 + Math.random() * .9; d.x = LK[0] + 75 * Math.cos(a); d.z = LK[1] + 75 * Math.sin(a); d.y = gy(d.x, d.z) + 14; fly(d, t, 'in'); }
       if (d.mode === 'swim' || d.mode === 'wait') {
         if (t > d.next) { if (d.mate && d.mate.mode === 'swim') { d.tx = d.mate.x - Math.sin(d.mate.yaw) * .7 + Math.cos(d.ph) * .3; d.tz = d.mate.z - Math.cos(d.mate.yaw) * .7; } else [d.tx, d.tz] = Math.random() < .6 ? [d.x + (Math.random() - .5) * 4, d.z + (Math.random() - .5) * 4] : spot(); if (!inLake(d.tx, d.tz)) [d.tx, d.tz] = spot(); d.next = t + 4 + Math.random() * 8; if (Math.random() < .3) d.dab = t + 1 + Math.random() * 2; }
         const dx = d.tx - d.x, dz = d.tz - d.z, dist = Math.hypot(dx, dz), want = d.dab < t && t < d.dab + 3.5 ? 0 : Math.min(.32, dist * .4);
@@ -11806,27 +11988,21 @@ function farDucks(root, o) {
         if (du > 0 && du < .02 && !d.rang) { ring(d.x, d.z, t, .5); d.rang = true; } if (du > 1) d.rang = false;
         y = LV + Math.sin(t * 1.7 + d.ph) * .008; pitch = up * 1.75 + Math.sin(t * 1.1 + d.ph) * .02;
       } else if (d.mode === 'fly') {
-        const f = d.fl, u = (t - f.t0) / f.dur;
-        if (u < 0) { y = LV; }
-        else if (f.kind === 'away' || f.kind === 'lap' || f.kind === 'in') {
-          let px, pz, py;
-          if (f.kind === 'away') { const a = f.a0 + u * 1.2 * f.side, r = 3 + u * 70; px = f.from[0] + Math.sin(a) * r * .4 + u * 60; pz = f.from[1] + Math.cos(a) * r * .4 - u * 20; py = LV + smooth(0, .25, u) * 3 + u * 22; }
-          else if (f.kind === 'lap') { const a = f.a0 + u * 6.283 * f.side, R = 16 + Math.sin(u * 3.14) * 8, rise = Math.sin(Math.min(1, u * 1.15) * Math.PI); const lu = smooth(.78, 1, u);
-            px = (LK[0] + Math.sin(a) * R) * (1 - lu) + f.land[0] * lu; pz = (LK[1] + Math.cos(a) * R * .8) * (1 - lu) + f.land[1] * lu; py = LV + rise * 9 + smooth(0, .06, u) * .3 * (1 - lu); if (u < .06) { px = f.from[0] * (1 - u / .06) + px * u / .06; pz = f.from[1] * (1 - u / .06) + pz * u / .06; } }
-          else { const lu = smooth(0, 1, u); px = (f.fx ??= d.x) * (1 - lu) + f.land[0] * lu; pz = (f.fz ??= d.z) * (1 - lu) + f.land[1] * lu; py = LV + Math.sin((1 - u) * Math.PI / 2) * 18 * (1 - u) + (1 - smooth(.85, 1, u)) * .25; }
-          const vx = px - d.x, vz = pz - d.z, vy = py - (d.y ?? LV), sp = Math.hypot(vx, vz);
-          if (sp > 1e-4) { const ny = Math.atan2(vx, vz); roll = Math.max(-.6, Math.min(.6, -Math.atan2(Math.sin(ny - d.yaw), Math.cos(ny - d.yaw)) * 18)); d.yaw = turnTo(d.yaw, ny, 1 - Math.exp(-dt * 6)); }
-          d.x = px; d.z = pz; y = py; pitch = -Math.atan2(vy, sp + 1e-4) * .6;
-          fold = 0; flap = .95; lift = .05;
-          const landing = (f.kind === 'lap' || f.kind === 'in') && u > .9;
-          if (landing) { flap = .6; pitch = -.45 * (1 - smooth(.97, 1, u)); }                // (braking: wings wide, tail down, feet first)
-          if (u >= 1) { if (f.kind === 'away') { d.mode = 'gone'; d.back = t + 30 + Math.random() * 40; } else { d.mode = 'swim'; d.v = .5; ring(d.x, d.z, t, 1.2); d.next = t + 2; if (sc) { d.mode = 'wait'; d.go = t + .5; } } }
+        const f = d.fl;
+        if (t < f.t0) y = d.y ?? LV;
+        else {
+          const w = f.way ??= wayOf(d); w.step(dt); if (w.time <= dt && f.kind === 'in') d.yaw = w.yaw;
+          const down = f.kind === 'away' ? 0 : 1 - Math.min(1, w.left / 4), off = f.kind === 'in' ? 1 : smooth(0, .4, w.time);
+          d.x = w.p.x; d.z = w.p.z; y = Math.max(w.p.y, over(d.x, d.z)); d.yaw = turnTo(d.yaw, w.yaw, 1 - Math.exp(-dt * 9)); d.v = w.v;
+          roll = Math.max(-.6, Math.min(.6, -w.turn * .5)) * (1 - down); pitch = -w.climb * .6 * (1 - down) - .45 * Math.sin(down * Math.PI * .8);   // (down: braking, wings wide, tail down, feet first)
+          fold = Math.max(1 - off, smooth(.9, 1, down)); flap = .95 - down * .35; lift = .05;
+          if (w.done) { if (f.kind === 'away') { d.mode = 'gone'; d.back = t + 12 + d.ph * 5; } else { d.mode = 'swim'; d.v = .5; d.tx = d.x + Math.sin(d.yaw) * 1.2; d.tz = d.z + Math.cos(d.yaw) * 1.2; ring(d.x, d.z, t, 1.2); d.next = t + 2; if (sc) { d.mode = 'wait'; d.go = t + .5; } } }
         }
       }
       d.y = y;
       if (d.mode === 'gone') { d.b.hide(d.i); continue; }
       d.b.set(d.i, d.x, y, d.z, d.yaw, pitch, roll, k);
-      d.b.anim(d.i, t * (fold < .5 ? 24 : 0) + d.ph, flap, fold, lift);
+      d.b.anim(d.i, t * (fold < 1 ? 24 : 0) + d.ph, flap * (1 - fold), fold, lift);
     }
     drakes.done(); hens.done();
     for (let i = 0; i < 10; i++) { const r = ringAt[i], kk = (t - r.t) / 2.6; if (kk < 0 || kk > 1) { rings.setMatrixAt(i, rm.makeScale(0, 0, 0)); continue; }
