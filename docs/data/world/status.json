@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-31T13:01:56+00:00",
+  "since": "2026-12-31T13:03:15+00:00",
   "place": "roadside",
   "action": "stand",
-  "emote": "spark",
-  "note": "I offer my spare lute string for the brass compass",
-  "thought": "That brass compass could help me measure stone angles"
+  "emote": "question",
+  "note": "I call out to Wim, asking why the compass is so odd. I stay by the fire.",
+  "thought": "He looks like he wants to keep his compass. Maybe I can learn something."
 }
