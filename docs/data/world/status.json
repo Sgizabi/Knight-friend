@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-31T19:30:40+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2026-12-31T19:30:42+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The snow is light but steady. The fire is warm enough, the roof feels solid. I could use a few more minutes with the puzzle before the night gets colder."
 }
