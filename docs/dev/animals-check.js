@@ -20,13 +20,14 @@ const STEP = 1 / 30, KEEP = [-6, 0], NEAR = 35, LAKE = [27, 23, 11.6, 9.28, -.35
 // wall: may walk the wall top, and over the low stones by it.
 // top: the fastest it may go (m/s, over the ground). walks: on its feet. calm: doesn't mind a scare (by design).
 // comesAndGoes: out of sight part of the time anyway. known: seen and left as it is; reported, but not a failure.
+// cycle: it does different things in turn over so many seconds, and is scared at eight points spread over them all.
 // climb: how fast it may rise and fall as well (geese follow the hills).
 // settles: hides by sitting still where it is. home: how far from the keep it lives.
 const KINDS = {
   owl: { top: 14 }, crows: { top: 18 }, songbirds: { top: 16 }, bats: { top: 28 }, butterflies: { top: 6, settles: true },
   hares: { top: 9, walks: true }, deer: { top: 9, walks: true }, fox: { top: 9, walks: true }, cat: { top: 9, walks: true, wall: true },
-  herd: { top: 25, walks: true, home: 90 }, flock: { top: 45, home: 95, comesAndGoes: true, known: { jump: 'scared while it is down in its trees, the birds there are all at once back up in the cloud' } }, ducks: { top: 16, home: 75, swims: true },
-  hawk: { top: 10, home: 90, calm: true, known: { wrongWay: 'hanging in the wind while its thermal moves on, it drifts backward' } }, geese: { top: 15, climb: 45, calm: true, passes: true }, fish: { top: 3, calm: true, swims: true, comesAndGoes: true },
+  herd: { top: 25, walks: true, home: 90 }, flock: { top: 32, home: 95, comesAndGoes: true, cycle: 170 }, ducks: { top: 16, home: 75, swims: true },
+  hawk: { top: 10, home: 90, calm: true }, geese: { top: 15, climb: 45, calm: true, passes: true }, fish: { top: 3, calm: true, swims: true, comesAndGoes: true },
   fireflies: { lights: true },
 };
 // the longest unbroken stretch allowed, in seconds (turning round takes a moment; so does a leap)
@@ -115,6 +116,7 @@ async function live(w, kind, seed) {
   await scare(false); await phase('after it', 260); back('after it'); lit('after it', 1);
   await scare(true); await phase('short scare', 2); await scare(false); await phase('short scare', 5); await scare(true); await phase('short scare', 6);
   await scare(false); await phase('after short', 200); back('after short');
+  if (K.cycle) for (let q = 0; q < 8; q++) { await scare(true); await phase('scared by turns', 10); await scare(false); await phase('scared by turns', K.cycle * 3 / 8 - 10); }
   await k.setAnimals([]); await scare(true); who = await bring(); await phase('came in a scare', 60, hush);
   await scare(false); await phase('then calm', 200); who.out.forEach((v, i) => { v.never = K.home > 48 && !at(v).on; }); back('then calm');
   await k.setAnimals([]);

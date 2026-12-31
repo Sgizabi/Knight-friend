@@ -11862,7 +11862,8 @@ function farHerd(root, o) {
 }
 
 // THE FLOCK: a cloud of small dark birds wheeling over the forest, the whole cloud stretching, folding and turning
-// as one; now and then it pours down into the trees and is gone, then bursts up again. Scared: up and away west.
+// as one; now and then it pours down into the trees and is gone, then bursts up again. Scared: up and away west (out of
+// the trees first, if it is down in them), and back when it is quiet.
 function farFlock(root, o) {
   const n = 54;
   const body = '#1c1c22';
@@ -11883,13 +11884,15 @@ function farFlock(root, o) {
   });
   B.mesh.instanceColor && birds.forEach((b, i) => B.tint(i, farTone(.66, .08, .08 + Math.random() * .07)));
   const CYCLE = 170, DOWN = 118, UP = 150;                                       // (wheeling, then into the trees, then up again)
-  let off = Math.random() * CYCLE, away = 0;
+  let off = Math.random() * CYCLE, away = 0, awayV = 0, first = true;             // (away: how far off west it has gone, 0 to 1, and how fast)
   const cloud = new T.Vector3(), tmp = new T.Vector3();
   root.userData.focus = () => away > .9 ? null : farFocus(birds.filter(b => b.shown).map(b => b.p));
   return (t, dt) => {
     dt = Math.min(dt, .1);
-    away += ((o.scared() ? 1 : 0) - away) * (1 - Math.exp(-dt * (o.scared() ? .5 : .08)));
-    const ct = (t + off) % CYCLE;
+    const sc = o.scared(), ct = (t + off) % CYCLE; if (first && sc) away = 1;       // (gone already when the page opened)
+    // those in the trees come up before the cloud makes off
+    const down = birds.reduce((q, b) => q + (b.u || 0), 0) / n, goal = sc && down < .4 ? 1 : sc ? away : 0;
+    awayV += (Math.max(-.08, Math.min(.22, (goal - away) * .8)) - awayV) * (1 - Math.exp(-dt * 2.5)); away = Math.max(0, Math.min(1, away + awayV * dt));
     const cx = -56 + Math.sin(t * .045) * 10 + Math.sin(t * .11) * 3, cz = Math.sin(t * .033 + 1) * 20;
     cloud.set(cx - away * 80, gy(cx, cz) + 15 + Math.sin(t * .09) * 4 + away * 25, cz);
     const ax = 5 + Math.sin(t * .21) * 2.8, ay = 1.1 + Math.sin(t * .33 + 1) * .7, az = 3 + Math.sin(t * .17 + 2) * 2, rot = t * .16 + Math.sin(t * .07) * 2.2;
@@ -11899,8 +11902,13 @@ function farFlock(root, o) {
       const lx = b.s[0] * ax * (1 + w), ly = b.s[1] * ay + Math.sin(t * 1.3 + b.ph) * .35, lz = b.s[2] * az * (1 - w * .5);
       tmp.set(cloud.x + lx * cr - lz * sr, cloud.y + ly + Math.sin(lx * .4 + t * .8) * .8, cloud.z + lx * sr + lz * cr);
       // into the trees and out again, each bird a moment apart (a pour, not a block)
-      const into = smooth(DOWN + b.delay, DOWN + b.delay + 9, ct) * (1 - smooth(UP + b.delay * .5, UP + b.delay * .5 + 5, ct));
-      if (into > 0 && away < .5) tmp.lerp(b.crown, into);
+      // (u: how far down it is, 0 to 1. It only ever changes at the pace of a flight, whatever happens meanwhile)
+      const want = !sc && away < .03 && ct > DOWN + b.delay && ct < UP + b.delay * .5;
+      if (first) { b.u = want ? 1 : 0; b.uv = 0; }
+      if (sc) b.hush = (b.hush ?? b.delay * .3) - dt; else b.hush = b.delay * .3;       // (startled, a moment after the last)
+      b.uv += ((want ? 1 / 9 : sc && b.hush > 0 ? 0 : sc ? -1 / 3.5 : -1 / 5) - b.uv) * (1 - Math.exp(-dt * 4));
+      b.u += b.uv * dt; if (b.u <= 0 || b.u >= 1) { b.u = b.u <= 0 ? 0 : 1; b.uv = 0; }
+      const into = smooth(0, 1, b.u); if (into > 0) tmp.lerp(b.crown, into);
       if (!b.prev) b.prev = tmp.clone();
       const vx = tmp.x - b.prev.x, vy = tmp.y - b.prev.y, vz = tmp.z - b.prev.z, sp = Math.hypot(vx, vz) / Math.max(dt, 1e-3);
       if (sp > .05) { const ny = Math.atan2(vx, vz), dy = Math.atan2(Math.sin(ny - b.yaw), Math.cos(ny - b.yaw)); b.roll += (-dy / Math.max(dt, 1e-3) * .08 - b.roll) * (1 - Math.exp(-dt * 4)); b.yaw = turnTo(b.yaw, ny, 1 - Math.exp(-dt * 8)); }
@@ -11912,7 +11920,7 @@ function farFlock(root, o) {
       B.set(i, tmp.x, tmp.y, tmp.z, b.yaw, b.pitch, Math.max(-.8, Math.min(.8, b.roll)), 1.1);
       B.anim(i, t * 26 + b.ph, .85 * glide * (1 - into * .5), into > .8 ? (into - .8) * 5 : 0, glide < 1 ? .12 : 0);
     }
-    B.done();
+    first = false; B.done();
   };
 }
 
@@ -12012,7 +12020,8 @@ function farDucks(root, o) {
 }
 
 // THE HAWK: a buzzard over the hills to the north, circling in a thermal on held wings, a few heavy beats now and
-// then; it drifts from one hill to the next, and sometimes hangs in the wind, beating hard, then drops.
+// then; it drifts from one hill to the next, and sometimes hangs in the wind, beating hard, then drops away forward. It
+// always faces the way it is really going, and hanging, it stays where it is.
 function farHawk(root, o) {
   const brown = '#5a4632', paleU = '#c9b796', darkT = '#2a2018';
   const geo = farGeo([
@@ -12031,29 +12040,32 @@ function farHawk(root, o) {
   const n = Math.random() < .25 ? 2 : 1, B = farBatch(root, geo, mat, n);
   const HILLS = [[-18, -40], [4, -44], [22, -34], [36, -14], [-30, -30]];
   const hs = Array.from({ length: n }, (_, i) => ({ c: HILLS[(Math.floor(Math.random() * HILLS.length) + i) % HILLS.length].slice(), to: null, a: Math.random() * 6.28, R: 9 + Math.random() * 5, alt: 24 + Math.random() * 6 + i * 4,
-    dir: i ? -1 : 1, flapUntil: 0, nextFlap: 3 + Math.random() * 8, kite: -99, nextKite: 50 + Math.random() * 60, nextMove: 40 + Math.random() * 40, ph: Math.random() * 6, p: new T.Vector3(), yaw: 0, roll: 0 }));
+    dir: i ? -1 : 1, flapUntil: 0, nextFlap: 3 + Math.random() * 8, kite: -99, nextKite: 50 + Math.random() * 60, nextMove: 40 + Math.random() * 40, ph: Math.random() * 6, p: new T.Vector3(), yaw: null, roll: 0, go: 1, beat: 0, flap: 0, fold: 0, lift: .13, pitch: 0 }));
   root.userData.focus = () => farFocus(hs.map(h => h.p));
   return (t, dt) => {
     dt = Math.min(dt, .1);
     for (let i = 0; i < n; i++) {
       const h = hs[i];
       if (t > h.nextMove && !h.to) { h.to = HILLS[Math.floor(Math.random() * HILLS.length)].slice(); h.nextMove = t + 60 + Math.random() * 60; }
-      if (h.to) { const dx = h.to[0] - h.c[0], dz = h.to[1] - h.c[1], L = Math.hypot(dx, dz); if (L < .5) h.to = null; else { h.c[0] += dx / L * 2.2 * dt; h.c[1] += dz / L * 2.2 * dt; } }
-      const ku = (t - h.kite) / 9, kiting = ku > 0 && ku < 1;
+      const ku = (t - h.kite) / 9, kiting = ku > 0 && ku < 1, hang = kiting && ku < .62;
+      h.go += ((hang ? 0 : 1) - h.go) * (1 - Math.exp(-dt * 1.8));                     // (its way on: it slows to hang, and gathers speed again as it drops)
+      if (h.to) { const dx = h.to[0] - h.c[0], dz = h.to[1] - h.c[1], L = Math.hypot(dx, dz), v = 2.2 * h.go * Math.min(1, L / 4 + .1); if (L < .5) h.to = null; else { h.c[0] += dx / L * v * dt; h.c[1] += dz / L * v * dt; } }
       if (!kiting && t > h.nextKite) { h.kite = t; h.nextKite = t + 70 + Math.random() * 80; }
       let flap = 0, lift = .13, fold = 0, pitch = 0;
-      if (!kiting) h.a += h.dir * dt * (5.2 / h.R);                                  // (about 5 m/s round the thermal)
+      h.a += h.dir * dt * h.go * (5.2 / h.R);                                  // (about 5 m/s round the thermal)
       const gx = h.c[0] + Math.sin(h.a) * h.R, gz = h.c[1] + Math.cos(h.a) * h.R, base = Math.max(gy(gx, gz), 0) + h.alt + Math.sin(t * .2 + h.ph) * 1.5;
-      let x = gx, z = gz, y = base, yaw = h.a + h.dir * Math.PI / 2, roll = -h.dir * .32;
+      let y = base, yaw = h.yaw ?? h.a + h.dir * Math.PI / 2, roll = -h.dir * .32 * h.go;
       if (kiting) {                                                                   // hanging in the wind, beating hard; then a drop, and back up
         const drop = smooth(.62, .78, ku) * (1 - smooth(.8, 1, ku));
-        y = base - drop * 9; flap = ku < .62 ? .55 : drop > .3 ? 0 : .7; fold = drop > .3 ? .55 : 0; lift = ku < .62 ? .05 : .2; pitch = drop * .9 - (ku < .62 ? .25 : 0); roll = 0; yaw = h.yaw;
+        y = base - drop * 9; flap = ku < .62 ? .55 : drop > .3 ? 0 : .7; fold = drop > .3 ? .55 : 0; lift = hang ? .05 : .2; pitch = drop * .9 - (hang ? .25 : 0); roll *= 1 - drop;
       } else if (t < h.flapUntil) { flap = .5; lift = .05; }
       else if (t > h.nextFlap) { h.flapUntil = t + 1.6; h.nextFlap = t + 8 + Math.random() * 14; }
-      h.yaw = turnTo(h.yaw, yaw, 1 - Math.exp(-dt * 3)); h.roll += (roll - h.roll) * (1 - Math.exp(-dt * 2));
-      h.p.set(x, y, z);
-      B.set(i, x, y, z, h.yaw, pitch, h.roll, 1.15);
-      B.anim(i, t * (kiting && ku < .62 ? 15 : 9) + h.ph, flap, fold, lift);
+      const vx = gx - h.p.x, vz = gz - h.p.z; if (h.yaw !== null && Math.hypot(vx, vz) > dt * .8) yaw = Math.atan2(vx, vz);
+      h.yaw = h.yaw === null ? yaw : turnTo(h.yaw, yaw, 1 - Math.exp(-dt * 5)); h.roll += (roll - h.roll) * (1 - Math.exp(-dt * 2));
+      const e = 1 - Math.exp(-dt * 5); h.flap += (flap - h.flap) * e; h.fold += (fold - h.fold) * e; h.lift += (lift - h.lift) * e; h.pitch += (pitch - h.pitch) * e;
+      h.beat += dt * (hang ? 15 : 9); h.p.set(gx, y, gz);
+      B.set(i, gx, y, gz, h.yaw, h.pitch, h.roll, 1.15);
+      B.anim(i, h.beat + h.ph, h.flap, h.fold, h.lift);
     }
     B.done();
   };
