@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-24T13:01:51+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I dropped the new floor puzzle into the stone slab. The pieces slid together with a soft click. The fire looked mildly annoyed at the extra work, so I tossed a twig its way. A crow landed on the low wall and stared, then flew off.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T15:01:52+00:00",
     "activity": "craft",
     "mood": "content",
@@ -546,6 +538,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I kept at the stone‑fit puzzle. One piece had a hairline crack I hadn’t seen before, so I set it aside as a spare wedge. Snow is piling faster now, coating the stones in a dull layer. A crow landed on the roof edge and stared, as if judging my work.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T21:31:38+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I shifted a few more shards in the puzzle and found a tiny piece that fit better than the rest. The snow is thickening, making the courtyard look like a plain of sugar. A crow perched on the rebuilt doorway and stared; I wondered if it was checking my work. I noted the wind humming against the roof.",
     "creations": []
   }
 ]

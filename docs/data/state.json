@@ -43,75 +43,70 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 345,
-    "last_wake": "2026-12-31T19:31:45+00:00",
+    "wakeups": 346,
+    "last_wake": "2026-12-31T21:31:38+00:00",
     "nights_slept_through": 167
   },
   "plan": {
-    "start": "2026-12-31T19:31:45+00:00",
+    "start": "2026-12-31T21:31:38+00:00",
     "mood": "curious",
     "steps": [
       {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "The fire’s heat feels like a reluctant coworker."
-        ]
-      },
-      {
-        "place": "workbench",
+        "place": "courtyard",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Need to file the cracked piece before it breaks."
+          "Check the roof tiles for any loose bits."
         ]
       },
       {
-        "place": "woodshed",
-        "action": "stand",
+        "place": "forge",
+        "action": "work",
         "minutes": 20,
-        "emote": "cloud",
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "Logs look good, but snow might need more soon."
+          "Heat the iron for a quick repair wedge."
         ]
       },
       {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "heart",
+        "place": "fire",
+        "action": "sit",
+        "minutes": 15,
+        "emote": "question",
         "note": "",
         "thoughts": [
-          "The sky is flat, no sign of a big snow dump."
+          "Ask the fire if it likes the new logs."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 15,
+        "emote": "question",
+        "note": "",
+        "thoughts": [
+          "Log today’s snow depth."
         ]
       }
-    ],
-    "applied_until": "2026-12-31T21:30:34+00:00",
-    "live_thought": {
-      "text": "Crow eyes the fire, stone jokes smoldering in the embers",
-      "time": "2026-12-31T20:58:46+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-31T21:30:36+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-31T21:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "keep arranging the interlocking stones and set aside any new wedges",
-    "thought": "The snow is piling, but the fire is steady. I could use the quiet to finish the puzzle before the roof gets heavier."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 65.1,
+    "rest": 61.1,
     "warmth": 56.3,
-    "inspiration": 46.7,
-    "spirit": 74.8
+    "inspiration": 36.7,
+    "spirit": 77.3
   },
   "needs_prev": {
     "rest": 64.0,
@@ -119,7 +114,7 @@
     "inspiration": 46.7,
     "spirit": 75.5
   },
-  "needs_at": "2026-12-31T21:30:36+00:00",
+  "needs_at": "2026-12-31T21:31:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3027,8 +3022,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T20:58:46+00:00",
-    "seen_until": "2026-12-31T19:25:41+00:00"
+    "updated": "2026-12-31T21:31:39+00:00",
+    "seen_until": "2026-12-31T21:25:34+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3333,5 +3328,5 @@
       }
     }
   },
-  "exported": "2026-12-31T21:30:36+00:00"
+  "exported": "2026-12-31T21:31:39+00:00"
 }
