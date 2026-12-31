@@ -2940,13 +2940,13 @@ function turnHead(dx, dy) {
   lookYaw -= dx * .0045;
   lookPitch = THREE.MathUtils.clamp(lookPitch - dy * .0045, -1.5, 1.5);
 }
-let dragFrom = null;
-renderer.domElement.addEventListener('pointerdown', e => { if (camMode === 'free' && !locked()) dragFrom = [e.clientX, e.clientY]; });
-addEventListener('pointerup', () => { dragFrom = null; });
+let dragFrom = null;   // (one finger looks: whatever the others do, on the stick or the buttons, is not its doing. The last to touch the picture is the one)
+renderer.domElement.addEventListener('pointerdown', e => { if (camMode === 'free' && !locked()) dragFrom = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { if (e.pointerId === dragFrom?.id) dragFrom = null; });
 addEventListener('pointermove', e => {
   if (camMode !== 'free') return;
   if (locked()) return turnHead(e.movementX, e.movementY);
-  if (dragFrom) { turnHead(e.clientX - dragFrom[0], e.clientY - dragFrom[1]); dragFrom = [e.clientX, e.clientY]; }
+  if (e.pointerId === dragFrom?.id) { turnHead(e.clientX - dragFrom.x, e.clientY - dragFrom.y); dragFrom.x = e.clientX; dragFrom.y = e.clientY; }
 });
 document.addEventListener('pointerlockchange', () => {
   $('crosshair').style.display = locked() ? 'block' : 'none';
