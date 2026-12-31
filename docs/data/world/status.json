@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-31T02:39:45+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-31T02:40:48+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The wind rattles the stones and the fire hums. I’m low on ideas but the puzzle still feels like a good way to pass the gusty night."
+  "note": "",
+  "thought": ""
 }

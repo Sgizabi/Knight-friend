@@ -1,66 +1,46 @@
 {
-  "start": "2026-12-31T01:31:38+00:00",
+  "start": "2026-12-31T02:40:48+00:00",
   "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 15,
+      "minutes": 20,
       "emote": "sigh",
       "note": "",
       "thoughts": [
-        "The fire feels colder with the wind.",
-        "Wonder if the roof will hold."
+        "The wind keeps rattling the stones; hope the roof holds."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Using a glass shard as a wedge.",
-        "That stone was stubborn."
+        "Need to sharpen the chisel for the next repair."
       ]
     },
     {
-      "place": "courtyard",
-      "action": "stand",
-      "minutes": 10,
-      "emote": "sigh",
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Crows are gossiping on the wall.",
-        "Wind makes the stones clatter."
-      ]
-    },
-    {
-      "place": "stone-nook-cabin",
-      "action": "sit",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Sketching the wall count.",
-        "Maybe I missed a stone."
+        "Wonder if the Burrowfolk will finish their hollow soon."
       ]
     },
     {
       "place": "bedroll",
       "action": "sleep",
       "minutes": 30,
-      "emote": "sigh",
+      "emote": "zzz",
       "note": "",
       "thoughts": [
-        "Hope the roof stays put.",
-        "Dream of tidy stone rows."
+        "A short rest before the wind picks up more."
       ]
     }
-  ],
-  "applied_until": "2026-12-31T02:00:35+00:00",
-  "live_thought": {
-    "text": "Wind rattles the workbench, I’ll keep working.",
-    "time": "2026-12-31T02:00:35+00:00"
-  }
+  ]
 }

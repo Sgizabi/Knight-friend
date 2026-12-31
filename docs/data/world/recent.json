@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T19:31:45+00:00",
-    "activity": "repair",
-    "mood": "restless",
-    "emote": "question",
-    "text": "I tightened a loose bolt on the forge after the wind rattled it. The fire crackled louder while I worked. I slipped another glass shard into my coat. A crow perched on the roof ridge and stared for a moment before flying off.",
-    "creations": []
-  },
-  {
     "time": "2026-12-23T21:31:41+00:00",
     "activity": "craft",
     "mood": "content",
@@ -545,6 +537,14 @@
     "mood": "restless",
     "emote": "sigh",
     "text": "I counted the stones again and found a tiny mole mound at the base of the east wall. The wind rattles the stones like a loose drum. Noted the mound for later.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T02:40:48+00:00",
+    "activity": "evening",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I kept arranging the interlocking shards, trying to make a tighter bundle for the glass wedges. One piece slipped a bit, so I nudged it back with my thumb. The wind outside slapped the courtyard stones, making a hollow thump that reminded me of a drum. A hare hopped by the north path, sniffed the air, then darted away. I set the finished shape on the desk and logged the new arrangement. The fire crackled, but nothing else changed.",
     "creations": []
   }
 ]

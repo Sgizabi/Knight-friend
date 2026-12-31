@@ -1,20 +1,20 @@
 {
   "summary": "I wake each day to the crackle of the fire and a pile of stones. Mornings are for sharpening tools and measuring the courtyard stones with my thumb. I count the steps on the broken stair before I climb, and I keep a list of every shard I collect. The stone‑fit puzzle occupies my evenings; I swap shards, note chips, and plan repairs. Mice and a fox visit the woodshed, and I watch the birds on the sill while the fire hums like a coworker. I talk to the fire about the roof, fearing it might collapse. I catalog lantern handles, glass shards, and the odd creature that wanders by. My notes are short, the work is practical. I reuse broken glass as tiny wedges and I keep a record of each repair. When a hare nudges a slab or a mole‑snouted digger lingers, I pause and note it. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 12.354,
-    "animal habits": 4.071,
-    "glass shards": 3.921,
-    "repair": 3.612,
-    "craft": 3.612,
-    "fire maintenance": 3.489,
-    "bird habits": 2.931,
-    "roof stability": 2.759,
-    "roof integrity": 2.626,
-    "birds": 1.882,
-    "crows": 1.335,
-    "stone shapes": 1.241,
-    "puzzle tweaks": 1.202,
-    "roof safety": 1.0
+    "stone puzzles": 12.86,
+    "fire maintenance": 4.349,
+    "animal habits": 3.908,
+    "glass shards": 3.764,
+    "repair": 3.468,
+    "craft": 3.468,
+    "bird habits": 2.814,
+    "roof stability": 2.649,
+    "roof integrity": 2.521,
+    "birds": 1.807,
+    "crows": 1.282,
+    "stone shapes": 1.191,
+    "puzzle tweaks": 1.154,
+    "wind sounds": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 4,
+  "entries_since_condense": 5,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -49,9 +49,9 @@
       "action": "pace",
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
-      "times": 157,
-      "strength": 5.741,
-      "last": "2026-12-31T01:30:37+00:00"
+      "times": 158,
+      "strength": 6.471,
+      "last": "2026-12-31T02:33:43+00:00"
     },
     {
       "slug": "stone-fit-puzzle",
@@ -61,12 +61,12 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 54,
-      "strength": 17.129,
-      "last": "2026-12-30T23:30:47+00:00"
+      "times": 57,
+      "strength": 19.324,
+      "last": "2026-12-31T02:39:46+00:00"
     }
   ],
-  "last_long": "2026-12-30T03:00:42+00:00",
+  "last_long": "2026-12-31T02:30:37+00:00",
   "recent_thoughts": [
     "The stone feels steady under my hands, I’ll keep at this puzzle.",
     "The fire crackles, stone cools my boots.",
@@ -82,7 +82,7 @@
     "Wind rattles the workbench, I’ll keep working."
   ],
   "last_glance": "2026-12-31T02:00:35+00:00",
-  "visits_seen_until": "2026-12-31T01:25:31+00:00",
+  "visits_seen_until": "2026-12-31T02:25:38+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "animal tracks",
-    "glass wedges",
-    "roof safety",
+    "fire maintenance",
+    "glass shard uses",
+    "hare behavior",
     "stone puzzles",
-    "wind"
+    "wind sounds"
   ]
 }
