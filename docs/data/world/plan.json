@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-31T21:31:38+00:00",
-  "mood": "curious",
+  "start": "2026-12-31T23:31:38+00:00",
+  "mood": "restless",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Check the roof tiles for any loose bits."
-      ]
-    },
-    {
-      "place": "forge",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Heat the iron for a quick repair wedge."
+        "Log pile looks steady, but snow might add weight.",
+        "Need to check that last log is secure."
       ]
     },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 15,
-      "emote": "question",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Ask the fire if it likes the new logs."
+        "Fire is steady, good for the hands.",
+        "Maybe I should add a few more kindling."
       ]
     },
     {
       "place": "desk",
       "action": "write",
-      "minutes": 15,
-      "emote": "question",
+      "minutes": 25,
+      "emote": "spark",
       "note": "",
       "thoughts": [
-        "Log today’s snow depth."
+        "Log the new wedges.",
+        "Record the hare's path for later."
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "cloud",
+      "note": "",
+      "thoughts": [
+        "Snow blankets everything, looks like sugar.",
+        "Wonder if the roof will hold the next drift."
       ]
     }
-  ],
-  "applied_until": "2026-12-31T23:00:37+00:00",
-  "live_thought": {
-    "text": "Crow watches the fire, stone jokes smoldering in the embers.",
-    "time": "2026-12-31T23:00:37+00:00"
-  }
+  ]
 }

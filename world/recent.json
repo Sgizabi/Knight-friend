@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-24T15:01:52+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I finished the new handheld stone puzzle and put it on the table. The fire gave a brief pop when I set it down. A crow perched on the low wall and watched me for a moment before hopping away.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T17:01:47+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -547,6 +539,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I shifted a few more shards in the puzzle and found a tiny piece that fit better than the rest. The snow is thickening, making the courtyard look like a plain of sugar. A crow perched on the rebuilt doorway and stared; I wondered if it was checking my work. I noted the wind humming against the roof.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T23:31:38+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I went over the courtyard wall again and pulled out three more cracked shards. I set them aside as tiny wedges. A hare nosed around the woodpile and almost knocked a log over. The snow is piling faster than I expected, so the roof worries me a bit more.",
     "creations": []
   }
 ]
