@@ -104,15 +104,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T18:00:40+00:00",
+    "applied_until": "2026-12-31T18:30:49+00:00",
     "live_thought": {
-      "text": "The fir falls, snow drifts, stone jokes linger.",
-      "time": "2026-12-31T18:00:40+00:00"
+      "text": "Snow dusts the felled fir, stone jokes wait.",
+      "time": "2026-12-31T18:30:49+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T18:00:40+00:00",
+    "since": "2026-12-31T18:30:49+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -120,18 +120,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 74.0,
+    "warmth": 58.4,
+    "inspiration": 54.1,
+    "spirit": 76.3
+  },
+  "needs_prev": {
     "rest": 76.7,
     "warmth": 61.0,
     "inspiration": 54.1,
     "spirit": 77.0
   },
-  "needs_prev": {
-    "rest": 79.3,
-    "warmth": 63.5,
-    "inspiration": 54.1,
-    "spirit": 77.6
-  },
-  "needs_at": "2026-12-31T18:00:40+00:00",
+  "needs_at": "2026-12-31T18:30:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3039,7 +3039,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T18:00:40+00:00",
+    "updated": "2026-12-31T18:30:49+00:00",
     "seen_until": "2026-12-31T17:25:47+00:00"
   },
   "gift_count": 1,
@@ -3279,7 +3279,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.11,
+        "grown": 0.12,
         "leaving": false
       },
       {
@@ -3343,5 +3343,5 @@
       }
     }
   },
-  "exported": "2026-12-31T18:00:40+00:00"
+  "exported": "2026-12-31T18:30:49+00:00"
 }
