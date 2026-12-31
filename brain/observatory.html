@@ -25,8 +25,8 @@
   #details #top :is(button,select) { min-height:40px; }
   #details #caption, #details #help { flex:1 1 100%; font-size:18px; }
   #details h1, #epithet { display:none; }
-  #placesMenu, #bookPanel, #gamePanel { top:6px; bottom:auto; max-height:calc(100dvh - 74px); box-sizing:border-box; }
-  #placesMenu, #bookPanel { z-index:11; }
+  #placesMenu, #bookPanel, #gamePanel, #dayPanel { top:6px; bottom:auto; max-height:calc(100dvh - 74px); box-sizing:border-box; }
+  #placesMenu, #bookPanel, #dayPanel { z-index:11; }
   #placesMenu button { min-height:38px; }
   #placesMenu { max-width:96%; }
   #fireChip, #gameChip { bottom:calc(var(--dock) + 8px); }
@@ -40,7 +40,8 @@
   #notice:empty, body:has(.open,.on#gamePanel,#gameChip[style*="block"],#fireChip[style*="block"]) #notice { display:none; }
   @media(max-width:680px) {
     #dock { gap:0; }
-    #dock button:not(#presence) span { display:none; }
+    #dock button:not(#presence, #otherbtn) span { display:none; }
+    #dock #otherbtn { font-size:14px; gap:5px; }
     #dock #presence { font-size:14px; padding-left:0; }
     #gamePanel { top:auto; bottom:calc(var(--dock) + 4px); max-height:75%; }
     #stick { bottom:68px; }
@@ -60,6 +61,7 @@
 <div id="notice"></div>
 <div id="dock">
   <button id="presence" aria-expanded="false" aria-controls="details" title="Status and full caption"><span>Finding the knight…</span></button>
+  <button id="otherbtn" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 8h15m-4-4 4 4-4 4M21 16H6m4-4-4 4 4 4"/></svg><span></span></button>
   <button id="camera" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Following</span></button>
   <button id="tools" aria-label="Controls" aria-controls="details" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M7 4h4v6H7zM2 17h12m4 0h4m-8-3h4v6h-4z"/></svg><span>Controls</span></button>
   <button id="expand" aria-label="Quiet view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Quiet view</span></button>
@@ -318,7 +320,8 @@
   expand.onclick = () => quiet(!box.classList.contains('quiet'));
   function escape(e) {
     if (e.key !== 'Escape' || e.defaultPrevented || document.pointerLockElement) return;
-    if (get('bookPanel').classList.contains('on')) get('bookClose').click();
+    if (get('dayPanel').classList.contains('on')) { get('dayClose').click(); get('daybtn').focus(); }
+    else if (get('bookPanel').classList.contains('on')) get('bookClose').click();
     else if (get('placesMenu').style.display === 'flex') { get('placesMenu').style.display = 'none'; get('places').focus(); }
     else if (get('help').style.display === 'block') { get('help').style.display = 'none'; get('helpbtn').focus(); }
     else if (details.classList.contains('open')) panel(false);

@@ -112,6 +112,18 @@
     #caption em, #caption .being { font-size:14px; }
     #help { top:auto; bottom:calc(100% + 6px); }
   }
+  /* the two who live here: whom to follow, and the other's days */
+  #folk { display:none; gap:4px; margin:2px 0 5px; }
+  #folk.on { display:flex; }
+  #folk button { flex:1; font:inherit; font-size:17px; min-height:30px; color:var(--dim); background:transparent; border:1px solid var(--line); border-radius:99px; padding:0 12px; cursor:pointer; }
+  #folk button[aria-pressed=true] { color:#ffd27a; border-color:#b8742c; }
+  #dayPanel { position:fixed; right:12px; top:88px; width:clamp(250px, 32vw, 370px); max-height:calc(100% - 100px); overflow:auto; box-sizing:border-box; display:none;
+              padding:10px 14px 12px; z-index:7; font-size:18px; line-height:1.3; background:rgba(16,12,10,.95); }
+  #dayPanel.on { display:block; }
+  #dayPanel h2 { margin:0 0 4px; font-size:24px; font-weight:normal; } #dayPanel h3 { margin:12px 0 2px; font-size:16px; font-weight:normal; color:var(--ember); }
+  #dayPanel p { margin:2px 0 8px; white-space:pre-line; overflow-wrap:anywhere; } #dayPanel small { color:var(--dim); font-size:15px; }
+  #dayClose { float:right; font:inherit; font-size:17px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:99px; padding:0 10px; min-height:30px; cursor:pointer; }
+  @media (max-width:620px) { #dayPanel { left:8px; right:8px; width:auto; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -121,7 +133,7 @@
 </head>
 <body>
 <div id="view"></div>
-<div id="who" class="panel"><h1 id="name"></h1><small id="epithet"></small><div id="needs"></div></div>
+<div id="who" class="panel"><div id="folk" role="group" aria-label="Whom to follow"><button data-who="him"></button><button data-who="other"></button></div><h1 id="name"></h1><small id="epithet"></small><div id="needs"></div></div>
 <div id="top">
   <span id="wx"></span>
   <span id="badge"></span>
@@ -131,6 +143,7 @@
     <option value="auto">Auto</option><option value="high">High</option>
     <option value="medium">Medium</option><option value="low">Low</option>
   </select>
+  <button id="daybtn" title="His day, and his diary" style="display:none">📓</button>
   <button id="bookbtn" title="His catch book, and the woodpile" style="display:none">📖</button>
   <button id="logbtn" title="Toss a log on the fire (only on your screen: Rooken doesn't see it)">🪵</button>
   <button id="helpbtn" title="Controls">?</button>
@@ -144,6 +157,7 @@
 <div id="card" class="panel"></div>
 <div class="bubble" id="bubble"></div>
 <div class="bubble thought" id="gbubble" style="opacity:0"></div>
+<div class="bubble thought" id="rbubble" style="opacity:0"></div>
 <div id="gamePanel" aria-live="polite">
   <div><b id="gpTitle"></b> <span class="gp-who" id="gpWho"></span></div>
   <canvas id="gpBoard" width="600" height="600" aria-label="The game board"></canvas>
@@ -153,6 +167,7 @@
   <div id="gpRulesText"></div>
 </div>
 <div id="bookPanel" aria-live="polite"><button id="bookClose">close</button><b id="bookTitle"></b><div id="bookBody"></div></div>
+<div id="dayPanel" class="panel" aria-live="polite"><button id="dayClose">close</button><div id="dayBody"></div></div>
 <div id="gameChip" class="panel" role="button" tabindex="0"></div>
 <div id="fireChip" class="panel" role="button" tabindex="0"></div>
 <div id="caption" class="panel"></div>
@@ -183,6 +198,7 @@ let fireDim = 1;   // previews: something eating the light
 const onTick = [];   // previews: creatures animate here
 const beings = new Map();   // beings at the keep now: appearance id -> what spawn() returned
 const traceMarks = new Map();   // what arrivals left behind (a crater, scorched rings): trace id -> what spawnTrace() returned
+let RES = null, following = 'him';   // the second resident (resident.js), once he is shown; and which of the two the camera follows
 let creatureMod = null, beingsReady = false;   // (the loader runs once the page has started)
 const HOME = 'https://knight-friend.streamlit.app';   // its home page, where visitors knock, leave gifts and so on
 let injected = null;
@@ -2613,6 +2629,8 @@ const GLYPH = { music: '♪', exclaim: '!', question: '?', dots: '…', heart: '
 const DOING = { play: 'playing', sit: 'sitting', stand: 'standing', gaze: 'gazing out', read: 'reading', write: 'writing', draw: 'painting',
                 work: 'working', pace: 'pacing', sleep: 'asleep', vigil: 'keeping vigil', walk: 'walking', spar: 'sparring' };
 function showState() {
+  if (RES) residentPanel();
+  if (his()) return;
   const id = state?.identity || {};
   $('name').textContent = id.name || 'A sleeping knight';
   $('epithet').textContent = id.epithet || (id.name ? '' : 'not yet woken');
@@ -2684,6 +2702,7 @@ function liveNeeds(now) {
   return n;
 }
 function renderNeeds() {
+  if (his()) return;   // (his own bars, not the other resident's)
   const now = Date.now(), needs = liveNeeds(now);
   if (!needs) { $('needs').innerHTML = ''; return; }
   const earlier = liveNeeds(now - 5 * 60000) || needs;   // which way each is heading right now
@@ -2757,19 +2776,25 @@ function trunkInWay(a, b) {   // out on the land: a tree trunk between him and t
   }
   return false;
 }
+// whoever the camera follows: where he is, which way he faces, whether he is lying down or on his way, and what he is at
+const his = () => following === 'other' && other(() => RES.now && RES.here, false) ? RES : null;
+// (asked of him first, if it is him; and if he can't say, he is taken off the page and it is the knight after all)
+const ofHis = (f, knights) => { if (following === 'other') { const x = his() && other(() => ({ is: f(RES) }), null); if (x) return x.is; } return knights(); };
+const bodyAt = out => ofHis(r => r.focus(out), () => K.J.hips.getWorldPosition(out)), facesNow = () => ofHis(r => r.yaw, () => yaw);
+const liesNow = () => ofHis(r => r.lying, () => lie > .5), walksNow = () => ofHis(r => r.walking, () => path.length > 0), atNow = () => ofHis(r => 'other|' + r.doing()?.key, () => goalKey);
 function goodView() {
-  K.J.hips.getWorldPosition(hipsWorld);
+  bodyAt(hipsWorld);
   const b = camBounds(hipsWorld.x, hipsWorld.z), eye = hipsWorld.clone(); eye.y += .4;
   if (zoneAt(hipsWorld.x, hipsWorld.z)) {        // inside a building: look down on it, roof lifted
     for (const turn of [.55, -.55, 1.2, -1.2, PI]) {
-      const a = yaw + turn, off = new THREE.Vector3(Math.sin(a) * 1.5, 2.9, Math.cos(a) * 1.5);
+      const a = facesNow() + turn, off = new THREE.Vector3(Math.sin(a) * 1.5, 2.9, Math.cos(a) * 1.5);
       const at = hipsWorld.clone().add(off);
       if (inside(b, at.x, at.z)) return off;
     }
   }
-  for (const dist of [3.6, 2.7, 2.0, 1.5]) {
+  for (const dist of his() && camera.aspect < .9 ? [5, 3.6, 2.7, 2.0, 1.5] : [3.6, 2.7, 2.0, 1.5]) {   // (the other one and his scythe are tall for a phone)
     for (const turn of [.55, -.55, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, PI]) {
-      const a = yaw + turn, off = new THREE.Vector3(Math.sin(a) * dist, .95, Math.cos(a) * dist);
+      const a = facesNow() + turn, off = new THREE.Vector3(Math.sin(a) * dist, .95, Math.cos(a) * dist);
       const at = hipsWorld.clone().add(off);
       if (inside(b, at.x, at.z) && blocked(eye, at) === null && !trunkInWay(eye, at)) return off;
     }
@@ -2804,7 +2829,7 @@ function setCam(mode, note) {
     flyTo = goodView();
   }
   $('help').innerHTML = (mode === 'follow'
-    ? '<b>Following the knight.</b> Drag to swing around him, scroll or pinch to zoom.'
+    ? '<b>Following ' + (his() ? esc(RES.state.name) : 'the knight') + '.</b> Drag to swing around him, scroll or pinch to zoom.'
     : '<b>Free camera.</b> WASD flies where you look; hold Shift to go faster; Q / E (or C / Space) '
       + 'straight down / up. Drag to look around, or click empty space to lock the mouse (Esc to '
       + 'release). Scroll to glide forward or back.')
@@ -2819,23 +2844,23 @@ function setCam(mode, note) {
 }
 function updateCamera(dt) {
   if (grab.on) return grabCamera(dt);   // (a being holds the camera)
-  if (G.viewOn && camMode === 'follow') return gameCamera(dt);   // (watching a game at the stone, from the road side)
-  if (FS.view && camMode === 'follow') return fireCamera(dt);     // (by the fire with a guest)
+  if (G.viewOn && camMode === 'follow' && !his()) return gameCamera(dt);   // (watching a game at the stone, from the road side)
+  if (FS.view && camMode === 'follow' && !his()) return fireCamera(dt);     // (by the fire with a guest)
   if (snapCamera && camMode === 'follow') {   // jump straight to a good view of where it really is
     snapCamera = false;
-    K.J.hips.getWorldPosition(hipsWorld);
-    controls.target.copy(hipsWorld).add(new THREE.Vector3(0, lie > .5 ? .05 : .15, 0));
+    bodyAt(hipsWorld);
+    controls.target.copy(hipsWorld).add(new THREE.Vector3(0, liesNow() ? .05 : .15, 0));
     camera.position.copy(controls.target).add(goodView());
-    flyTo = null; settledKey = goalKey;
+    flyTo = null; settledKey = atNow();
   }
   if (camMode === 'follow') {
-    K.J.hips.getWorldPosition(hipsWorld);
-    const want = hipsWorld.clone(); want.y += lie > .5 ? .05 : .15;
+    bodyAt(hipsWorld);
+    const want = hipsWorld.clone(); want.y += liesNow() ? .05 : .15;
     const before = controls.target.clone();
     controls.target.lerp(want, 1 - Math.exp(-dt * 4));
     camera.position.add(controls.target.clone().sub(before));
     // when he settles somewhere new, glide to a fresh view (unless you've just moved the camera yourself)
-    if (!path.length && goalKey !== settledKey && performance.now() - lastUserMove > 6000) { settledKey = goalKey; flyTo = goodView(); }
+    if (!walksNow() && atNow() !== settledKey && performance.now() - lastUserMove > 6000) { settledKey = atNow(); flyTo = goodView(); }
     if (flyTo) {
       const offset = camera.position.clone().sub(controls.target).lerp(flyTo, 1 - Math.exp(-dt * 2.5));
       camera.position.copy(controls.target).add(offset);
@@ -2847,7 +2872,7 @@ function updateCamera(dt) {
       lastSightCheck = nowT;
       const hitAt = blocked(controls.target, camera.position);
       pullIn = hitAt === null ? null : Math.max(.9, hitAt - .25);
-      if (pullIn !== null && !flyTo && nowT - lastUserMove > 1500 && !path.length) { settledKey = ''; }   // look for a clearer angle
+      if (pullIn !== null && !flyTo && nowT - lastUserMove > 1500 && !walksNow()) { settledKey = ''; }   // look for a clearer angle
     }
     if (pullIn !== null) {
       const off = camera.position.clone().sub(controls.target);
@@ -3022,9 +3047,9 @@ window.keepNow = () => {
   return rows.slice(0, 7);
 };
 window.keepLook = go => {
-  if (go === 'him') return setCam('follow');
-  if (go === 'game') { G.watch = true; G.closed = null; return gamePanel(); }
-  if (go === 'fire') { if (!FS.watch) { FS.watch = true; fireChip(); } return; }
+  if (go === 'him') { if (following === 'other') toHim(); else showState(); return setCam('follow'); }
+  if (go === 'game') { toHim(); G.watch = true; G.closed = null; return gamePanel(); }
+  if (go === 'fire') { toHim(); if (!FS.watch) { FS.watch = true; fireChip(); } return; }
   const [, sort, id] = go.match(/^look:(\w+):(.*)$/) || [];
   if (sort) whatsHere(aboutList().filter(([o, , s, i]) => s === sort && (!id || i === id) && showing(o)));
 };
@@ -3618,7 +3643,7 @@ function gamePanel() {
   if (watchable) chip.textContent = tb.status === 'asking' ? `♟ ${tb.name || 'A visitor'} asks him to play ${G.game?.name.toLowerCase() || 'a game'} · watch`
                                                           : `♟ He's playing ${G.game?.name.toLowerCase() || 'a game'} with ${tb.name || 'a visitor'} at the game stone · watch`;
   const viewOn = show && ['playing', 'over'].includes(tb?.status);
-  if (viewOn && !G.viewOn) { if (camMode !== 'follow') setCam('follow'); G.flyIn = true; }
+  if (viewOn && !G.viewOn) { toHim(); if (camMode !== 'follow') setCam('follow'); G.flyIn = true; }
   G.viewOn = viewOn;
   gameOffset();
   if (!show) return;
@@ -3845,7 +3870,7 @@ function fireChip() {
   const s = FS.sit, chip = $('fireChip');
   const by = !!s && ['coming', 'sitting', 'leaving'].includes(s.status);
   const view = by && FS.watch;
-  if (view && !FS.view) { if (camMode !== 'follow') setCam('follow'); FS.flyIn = true; }
+  if (view && !FS.view) { toHim(); if (camMode !== 'follow') setCam('follow'); FS.flyIn = true; }
   FS.view = view;
   chip.style.display = by && !(G.table && G.me === 'player') ? 'block' : 'none';
   if (by) chip.textContent = FS.watch ? '🔥 by the fire · stop watching'
@@ -4125,6 +4150,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   if (hearing && hearGlyph) { show = true; bubble.textContent = hearGlyph; bubbleIsThought = false; }
   if (G.say && nowMs < G.say.until) { show = true; bubble.textContent = G.say.text; bubbleIsThought = true; }   // what he says at the game stone
   if (FS.say && nowMs < FS.say.until) { show = true; bubble.textContent = FS.say.text; bubbleIsThought = true; }   // and by the fire
+  if (his() && (Math.abs(headScreen.x) > 1 || Math.abs(headScreen.y) > 1)) show = false;   // (following the other: Rooken's words only while he is in view)
   bubble.style.opacity = show && headScreen.z < 1 ? 1 : 0;
   if (FIRE_SHOWN) guestBubble(nowMs);
   bubble.className = 'bubble ' + (greeting ? (reactGlyph === '♥' ? 'heart' : reactGlyph === '♪' ? 'music' : '')
@@ -4153,17 +4179,20 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
                                                  : `A knight sleeps in the ruined keep.<em>${esc(goal.note)}</em>`)
                   + (beingLine ? `<span class="being">${esc(beingLine)}</span>` : '');
   nowDoing = { text: goal.awake ? `${first} is awake, thinking.` : `${first} is ${doing.trim()}.`, note: goal.note || '' };
-  if (caption !== lastCaption) { $('caption').innerHTML = caption; lastCaption = caption; }
-  const unwell = !goal.awake && seemsUnwell();
+  if (his()) { const c = other(residentCaption, ''); if (c !== lastCaption) { $('caption').innerHTML = c; lastCaption = c; } }
+  else if (caption !== lastCaption) { $('caption').innerHTML = caption; lastCaption = caption; }
+  const unwell = !goal.awake && seemsUnwell(), him2 = his();
   $('badge').className = goal.awake ? 'awake' : unwell ? 'unwell' : '';
   $('badge').textContent = goal.awake ? 'awake, thinking' : unwell ? 'seems unwell'
                          : (state?.plan?.mood ? `feeling ${state.plan.mood}` : 'resting');
-  $('badge').title = unwell ? "Its last few check-ins didn't go through. It should be back soon." : '';
+  if (him2) { $('badge').className = ''; $('badge').textContent = other(residentBadge, ''); }
+  $('badge').title = !him2 && unwell ? "Its last few check-ins didn't go through. It should be back soon." : '';
 
   if (window.keepStatus) {
     const sleeping = goal.action === 'sleep' && !moving && !goal.awake;
     const label = goal.awake ? 'Awake, thinking' : unwell ? 'Seems unwell' : sleeping ? 'Asleep' : doing.trim();
-    window.keepStatus(label + (goal.awake || unwell ? ' · ' + doing.trim() : sleeping ? ' · ' + spot.label : ''), sleeping, beingLine || '');
+    const theirs = him2 && other(() => { const o = RES.doing(); return o && `${RES.state.name.split(' ')[0]} · ${o.stopped ? 'paused' : o.text}`; }, '');   // (the bar tells of whoever is followed)
+    window.keepStatus(theirs || (RES && other(() => RES.here, false) ? first + ' · ' : '') + label + (goal.awake || unwell ? ' · ' + doing.trim() : sleeping ? ' · ' + spot.label : ''), sleeping, beingLine || '');
   }
   for (const zn of buildingZones) {
     const show = !(zoneAt(pos.x, pos.z) === zn || zoneAt(camera.position.x, camera.position.z, .2) === zn);
@@ -5862,6 +5891,126 @@ async function showPassers() {
   if (!creatureMod?.spawnPasser) return;
   for (const p of due) if (!passers.has(p.id)) passers.set(p.id, Object.assign(creatureMod.spawnPasser(p, creatureApi()), { t0: p.t0 }));
 }
+// =====================================================================================
+// The second resident: his own body, camp and day (resident.js, fetched only when he is shown). What he is doing comes from
+// a branch of its own (studies/resident-site/send.py), never from Rooken's records; with nothing there, he isn't here.
+// A made-up day: ?demo&resident (?demo&resident=read:lake: one thing).
+// =====================================================================================
+const RESIDENT_OPEN = true;   // (false, and nobody sees him: nothing of his is asked for)
+const RES_SHOWN = DEMO ? params.has('resident') : RESIDENT_OPEN, RES_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const RES_FROM = RES_LOCAL ? 'data/resident.json' : 'https://raw.githubusercontent.com/Sgizabi/Knight-friend/orren/resident.json';
+const residentApi = () => ({ THREE, scene, camera, ground: meshHeight, water: LAKE_LEVEL, lake: LAKE, lakeSeat: LAKE_SEAT, roadDist, wind: windNow, get trees() { return landTrees; }, get rocks() { return landRocks; },
+  get outerBounds() { return outerBounds; }, get day() { return SKY_U.sun.value; },
+  about: () => [['him', K.root], ...[...beings].map(([id, b]) => [id, b?.root]), ...[...passers].map(([id, m]) => [id, m.root]), ...[...animalMarks].map(([id, m]) => [id, m?.root])].filter(x => x[1]) });
+// Whatever goes wrong with him stays with him: he is taken off the page, and the keep goes on.
+// Records that can't be read are asked for again each minute, as ever; if it is he who fails, he is tried again after one
+// minute, then two, four, and so on up to sixteen, until he has gone ten minutes without.
+const RES_EVERY = 60000;
+let resNew = false, resAsked = 0, resShown = 0, resHeard = 0, resOlder = 0, resFailed = 0, resNext = 0, resSince = 0, resGone = 0, resTold = 0, resLost = false, resMod = null, resClock = 0;
+const resWait = () => { resNext = performance.now() + RES_EVERY * (Math.min(16, 2 ** resFailed++) - .1); };
+function other(f, instead) { if (!RES) return instead; try { return f(); } catch (e) { loseResident(e); return instead; } }
+function loseResident(e) {
+  console.warn('the second resident', e); resLost = true; resWait(); takeOff();
+}
+function takeOff() {   // him, his camp and everything said of him
+  const gone = RES; RES = null; try { gone?.remove(); } catch { /* gone already */ }
+  if (following === 'other') follow('him'); $('folk').classList.remove('on'); $('daybtn').style.display = 'none'; if ($('otherbtn')) $('otherbtn').style.display = 'none'; $('dayPanel').classList.remove('on'); dayOpen = false; $('rbubble').style.opacity = 0;
+}
+onTick.push((t, dt) => {                                             // (one for the page's whole life, whoever RES is by then)
+  if (!RES) return; other(() => {
+    RES.tick(t, dt, Date.now() / 1000 + resClock); if (resNew) { resNew = false; if (his()) snapCamera = true; showState(); }
+    if (dayOpen && (RES.nowSays !== daySays || residentLate() !== dayLate)) residentPanel(); residentBubble();
+  });
+});
+async function showResident() {
+  if (!RES_SHOWN || !RES && performance.now() < resNext) return;
+  const asked = ++resAsked; let begun = false;
+  try {
+    let data = null, off = resClock;
+    if (!DEMO) {
+      if (ASSETS === null) return; const sent = Date.now(), from = performance.now();
+      // (a device whose clock is wrong: his day goes by the website's. An answer long on its way can't tell the time, and only
+      // the website's own page may read it off one: on the home page he goes by the device, as Rooken does.)
+      const told = ASSETS === '' ? fetch(`data/state.json?t=${sent}`, { method: 'HEAD', cache: 'no-store' }).then(h => ({ late: (Date.parse(h.headers.get('date') || '') - Date.now()) / 1000, took: Math.max(performance.now() - from, Date.now() - sent) })).catch(() => ({})) : {};
+      // (no such file, two askings in a row: it has been deleted, and he isn't here. Any other trouble says nothing of him, and an answer older than one already in doesn't count)
+      const gone = no => { if (asked < resTold) return false; resTold = asked; resGone = no ? resGone + 1 : 0; return resGone > 1; };
+      const r = await fetch(`${RES_FROM}?t=${sent}`, { cache: 'no-store' }).catch(e => { gone(false); throw e; });
+      if (gone(r.status === 404) && asked >= resShown) { resShown = asked; if (RES) takeOff(); return; }
+      if (!r.ok) return residentPanel(); data = await r.json(); const { late = NaN, took = Infinity } = await Promise.race([told, new Promise(f => setTimeout(f, 3000, {}))]);
+      if (took < 20000 && isFinite(late)) { off = Math.abs(late) > 30 ? late : 0; if (Math.abs(off - resClock) < 3) off = resClock; }   // (it tells whole seconds: a second either way is no news)
+    }
+    if (asked < resShown) return;                                   // (a newer answer came first)
+    if (!DEMO && (!data || typeof data !== 'object')) return residentPanel();   // (nothing of his: as good as no answer)
+    if (data?.hidden === true) { resShown = asked; if (RES) takeOff(); return; }   // (the keeper has taken him off the page for now)
+    const when = d => Math.max(Date.parse(d?.written) || 0, Date.parse(d?.plan?.start) || 0);
+    if (RES && data) {
+      if (when(data) < when(RES.state) && ++resOlder < 3) return;   // (older than what is shown; unless it goes on being so)
+      RES.update(data); resClock = off; resOlder = 0; resShown = asked; resHeard = Date.now(); if (resFailed && performance.now() - resSince > 10 * RES_EVERY) resFailed = 0;
+      if (!RES.here && following === 'other') follow('him');        // (no plan to show: he isn't here to be followed)
+      return residentPanel();
+    }
+    if (RES) return residentPanel();
+    const mod = resMod ||= await import(`${ASSETS || './'}resident.js?v=${Date.now()}`); if (RES || asked < resShown) return;   // (or newer word of him came while his code was on its way)
+    if (data) mod.tidy(data); begun = true;
+    RES = mod.start(residentApi(), DEMO ? mod.demo(params.get('resident')) : data, { clock: Date.now() / 1000 + off }); resClock = off; resNew = true; resShown = asked; resHeard = Date.now(); resSince = performance.now();
+    if (params.has('follow') && !resLost) following = 'other', snapCamera = true;   // (not again after a fault)
+    residentPanel(); showState();
+  } catch (e) { console.warn('the second resident', e); if (!RES && begun) resWait(); }   // (what he was shown doing stands)
+}
+// watching something of Rooken's: the camera goes to him, and says so
+function toHim() { if (following !== 'other') return; following = 'him'; lastCaption = settledKey = ''; dayOpen = false; showState(); if (RES) residentPanel(); }
+// No news: the page can't reach what he tells, or he hasn't told anything by when he should have (due).
+const resOverdue = () => Date.now() / 1000 + resClock > (Date.parse(RES.state.due) / 1000 || Infinity);
+const residentLate = () => !DEMO && (Date.now() - resHeard > 200000 || resOverdue());
+const residentBadge = () => { const d = RES.doing(), mood = RES.state.entry?.mood; return d?.stopped ? 'paused' : d?.asleep ? 'asleep' : residentLate() ? 'no news of him' : mood ? `feeling ${mood}` : 'resting'; };
+function follow(who) {
+  if (who === 'other' && !RES?.here) return;
+  if (who === 'other') { if (G.viewOn && G.me !== 'player') { G.watch = false; gamePanel(); } if (FS.watch) { FS.watch = false; fireChip(); } }   // (watching stops: the camera has one place to be)
+  following = who; lastCaption = ''; settledKey = ''; dayOpen = dayOpen && who === 'other'; if (grab.on) return;
+  setCam('follow'); snapCamera = true; showState(); residentPanel();
+}
+let dayOpen = false, dayShown = '', daySays = '', dayLate = false;
+function residentPanel() { other(drawResident); }
+function drawResident() {
+  const d = RES.state;
+  $('folk').classList.toggle('on', RES.here || !!his());
+  for (const b of $('folk').children) { const other = b.dataset.who === 'other'; b.textContent = (other ? d.name : state?.identity?.name || 'Rooken').split(' ')[0]; b.setAttribute('aria-pressed', String(other === !!his())); b.onclick = () => follow(b.dataset.who); }
+  if (his()) { $('name').textContent = d.name; $('epithet').textContent = d.epithet || ''; $('needs').innerHTML = ''; }
+  else if ($('needs').innerHTML === '') renderNeeds();
+  $('daybtn').style.display = his() ? '' : 'none'; $('daybtn').classList.toggle('on', dayOpen); $('dayPanel').classList.toggle('on', dayOpen);
+  const dock = $('otherbtn');   // (on the home page the buttons above are in a drawer: one on the bar goes to the other of the two)
+  if (dock) { const to = (his() ? state?.identity?.name || 'Rooken' : d.name).split(' ')[0]; dock.style.display = $('folk').classList.contains('on') ? '' : 'none'; if (dock.lastElementChild.textContent !== to) dock.lastElementChild.textContent = to; dock.title = `Follow ${to}`; dock.setAttribute('aria-label', dock.title); dock.onclick = () => follow(his() ? 'him' : 'other'); }
+  if (!dayOpen) return; daySays = RES.nowSays; dayLate = residentLate();
+  if (dock) $('dayPanel').style.top = $('dayPanel').style.maxHeight = '';   // (there its place is above the bar: brain/observatory.html)
+  else if (innerWidth > 620) { $('dayPanel').style.top = Math.round($('top').getBoundingClientRect().bottom + 8) + 'px'; $('dayPanel').style.maxHeight = `calc(100% - ${Math.round($('top').getBoundingClientRect().bottom + 20)}px)`; }   // (under the buttons, however many rows they take)
+  else { const low = Math.min(...['top', 'updown', 'stick', 'caption'].map(i => $(i)?.getBoundingClientRect()).filter(q => q?.height).map(q => q.top)), high = $('who').getBoundingClientRect().bottom; $('dayPanel').style.top = Math.round(high + 8) + 'px'; $('dayPanel').style.maxHeight = Math.max(120, Math.round(low - high - 16)) + 'px'; }   // (on a phone, between his name and the controls)
+  const when = t => { const x = new Date(t); return isNaN(x) ? '' : x.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' }); };
+  const now = Date.now() / 1000 + resClock, hour = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  // (the plan his body is living, by the same clock: a new one shows here when he sets out on it)
+  const rows = RES.agenda(now).map(s => `<p>${esc(s.text)}<br><small>${s.from <= now ? 'now, until ' + hour(s.until * 1000) : 'from ' + hour(s.from * 1000)}</small></p>`);
+  const heard = d.stopped ? '<p>His days are paused just now.</p>' : residentLate() ? `<p>No news of him since ${esc(when(resOverdue() && d.heard || resHeard + resClock * 1000))}. What you see is his last known plan, and rest once it is over.</p>` : '';
+  const html = `<h2>${esc(d.name)}</h2>${heard}${rows.length && !d.stopped ? '<h3>His plan</h3>' + rows.join('') : ''}<h3>His diary</h3>` +
+    (d.diary === null ? "<p>His diary can't be read just now.</p>" : (d.diary.length ? d.diary : d.entry ? [d.entry] : []).map(e => `<p><small>${esc(when(e.time))}${e.mood ? ', ' + esc(e.mood) : ''}</small><br>${esc(e.text)}</p>`).join('') || '<p>Nothing written yet.</p>');
+  if (html !== dayShown) $('dayBody').innerHTML = dayShown = html;
+}
+$('daybtn').onclick = $('dayClose').onclick = () => { dayOpen = !dayOpen; residentPanel(); };
+$('dayPanel').addEventListener('wheel', e => e.stopPropagation());
+function residentCaption() {
+  const d = RES.doing(); if (!d) return '';
+  if (d.stopped) return `${esc(RES.state.name.split(' ')[0])}'s days are paused just now.`;
+  return `${esc(RES.state.name.split(' ')[0])} is ${esc(d.text)}.${d.note ? `<em>${esc(d.note)}</em>` : ''}`;
+}
+const rHead = new THREE.Vector3();
+function residentBubble() {   // his thoughts, now and then, while he is near enough to read them by
+  const el = $('rbubble'), d = RES.doing(), on = d?.thought && !d.asleep && !worldHidden && (Date.now() / 1000 | 0) % 26 < 11;
+  if (!on) { el.style.opacity = 0; return; }
+  RES.actor.head.getWorldPosition(rHead); const far = rHead.distanceTo(camera.position); rHead.y += .62; rHead.project(camera);
+  if (far > 9 || rHead.z > 1 || Math.abs(rHead.x) > 1 || rHead.y < -1) { el.style.opacity = 0; return; }
+  if (el.textContent !== d.thought) el.textContent = d.thought;
+  const w = el.offsetWidth / 2 + 6, h = el.offsetHeight + 8;
+  el.style.left = Math.max(w, Math.min(innerWidth - w, (rHead.x + 1) / 2 * innerWidth)) + 'px'; el.style.top = Math.max(h, (1 - rHead.y) / 2 * viewHeight) + 'px'; el.style.opacity = 1;
+}
+showResident(); if (RES_SHOWN && !DEMO) setInterval(showResident, RES_EVERY);
 beingsReady = true; showBeings(); showAnimals(); showPassers(); setInterval(() => { showBeings(); showAnimals(); }, 30000); setInterval(showPassers, 3000);
 </script>
 </body>
