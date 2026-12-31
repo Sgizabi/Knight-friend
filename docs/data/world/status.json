@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-31T13:03:15+00:00",
-  "place": "roadside",
-  "action": "stand",
-  "emote": "question",
-  "note": "I call out to Wim, asking why the compass is so odd. I stay by the fire.",
-  "thought": "He looks like he wants to keep his compass. Maybe I can learn something."
+  "awake": false,
+  "since": "2026-12-31T13:03:19+00:00",
+  "place": "fire",
+  "action": "sit",
+  "emote": "dots",
+  "note": "",
+  "thought": ""
 }

@@ -300,12 +300,15 @@
       "last": "2026-12-07T18:34:00+00:00"
     },
     "pedlar-curios": {
-      "regard": 0,
+      "regard": 1,
       "name": "Wim Asherby, the pedlar",
-      "note": "Met Wim Asherby at the gate. He sold seeds, a whistle, and a hand‑drawn map. He had no news worth my sword.",
+      "note": "He set a cloth on the grass, laid out a brass compass, blue beads, and a wooden whistle. He leaned over the low wall and explained the compass points to the last safe place.",
       "first": "2026-12-13T18:48:00+00:00",
       "count": 1,
-      "last": "2026-12-13T18:48:00+00:00"
+      "last": "2026-12-13T18:48:00+00:00",
+      "worked": [
+        "I call out to Wim, asking why the compass is so odd. I stay by the fire."
+      ]
     },
     "traveller-2026-12-16-108": {
       "regard": 2,

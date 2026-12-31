@@ -1,7 +1,7 @@
 {
   "start": "2026-12-31T11:00:37+00:00",
   "mood": "restless",
-  "applied_until": "2026-12-31T12:30:45+00:00",
+  "applied_until": "2026-12-31T13:00:37+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Wind rattles stone, I could stare a while.",
-    "time": "2026-12-31T12:30:45+00:00"
+    "text": "The compass points to comfort, not north.",
+    "time": "2026-12-31T13:03:19+00:00"
   }
 }
