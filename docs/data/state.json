@@ -3252,6 +3252,8 @@
           "mark": "",
           "age": "old"
         },
+        "caption": "You watch, and it lets you. The Bent One holds its inverted, arched pose perfectly still, its white hair pooling on the stone floor, waiting for a shift in the light. You notice something about it: it moves only when the fire flickers.",
+        "caption_at": "2026-12-31T03:30:39+00:00",
         "chose": {
           "choice": "watch",
           "at": "2026-12-31T03:30:36+00:00"
@@ -3337,5 +3339,5 @@
       }
     }
   },
-  "exported": "2026-12-31T03:30:36+00:00"
+  "exported": "2026-12-31T03:30:39+00:00"
 }
