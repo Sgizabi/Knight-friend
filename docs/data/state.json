@@ -63,12 +63,12 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-31T13:00:39+00:00",
-    "place": "window",
-    "action": "gaze",
-    "emote": "exclaim",
-    "note": "I stay near the fire and keep an eye on the road. I listen for the bell.",
-    "thought": "The wind rattles stones, but Wim’s bell is familiar."
+    "since": "2026-12-31T13:01:56+00:00",
+    "place": "roadside",
+    "action": "stand",
+    "emote": "spark",
+    "note": "I offer my spare lute string for the brass compass",
+    "thought": "That brass compass could help me measure stone angles"
   },
   "needs": {
     "rest": 100.0,
@@ -82,7 +82,7 @@
     "inspiration": 63.5,
     "spirit": 72.4
   },
-  "needs_at": "2026-12-31T13:00:39+00:00",
+  "needs_at": "2026-12-31T13:01:56+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3240,8 +3240,8 @@
           "last": "2026-12-13T18:48:00+00:00"
         },
         "chose": {
-          "choice": "watch",
-          "at": "2026-12-31T13:00:39+00:00"
+          "choice": "trade",
+          "at": "2026-12-31T13:01:56+00:00"
         },
         "where": "keep",
         "render": "pedlar",
@@ -3325,5 +3325,5 @@
       }
     }
   },
-  "exported": "2026-12-31T13:00:39+00:00"
+  "exported": "2026-12-31T13:01:56+00:00"
 }
