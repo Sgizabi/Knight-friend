@@ -91,11 +91,16 @@
           "The sky is flat, no sign of a big snow dump."
         ]
       }
-    ]
+    ],
+    "applied_until": "2026-12-31T20:00:38+00:00",
+    "live_thought": {
+      "text": "Stone under my hands, cold but steady.",
+      "time": "2026-12-31T20:00:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T19:31:45+00:00",
+    "since": "2026-12-31T20:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 65.7,
+    "warmth": 59.2,
+    "inspiration": 44.1,
+    "spirit": 76.8
+  },
+  "needs_prev": {
     "rest": 65.4,
     "warmth": 51.9,
     "inspiration": 44.1,
     "spirit": 77.5
   },
-  "needs_prev": {
-    "rest": 71.5,
-    "warmth": 55.5,
-    "inspiration": 54.1,
-    "spirit": 75.6
-  },
-  "needs_at": "2026-12-31T19:31:45+00:00",
+  "needs_at": "2026-12-31T20:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -187,14 +192,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3022,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T19:31:45+00:00",
+    "updated": "2026-12-31T20:00:38+00:00",
     "seen_until": "2026-12-31T19:25:41+00:00"
   },
   "gift_count": 1,
@@ -3041,12 +3046,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-30T14:21:37+00:00",
-        "end": "2026-12-30T17:36:57+00:00",
-        "kind": "fog",
-        "intensity": 0.6
-      },
       {
         "start": "2026-12-30T17:36:57+00:00",
         "end": "2026-12-30T22:19:07+00:00",
@@ -3176,14 +3175,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-31T19:00:00+00:00",
-      "end": "2026-12-31T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-31T20:00:00+00:00",
       "end": "2026-12-31T21:00:00+00:00",
       "kinds": [
@@ -3245,6 +3236,13 @@
         "owl",
         "fox",
         "cat"
+      ]
+    },
+    {
+      "start": "2027-01-01T03:00:00+00:00",
+      "end": "2027-01-01T04:00:00+00:00",
+      "kinds": [
+        "owl"
       ]
     }
   ],
@@ -3330,5 +3328,5 @@
       }
     }
   },
-  "exported": "2026-12-31T19:31:45+00:00"
+  "exported": "2026-12-31T20:00:39+00:00"
 }
