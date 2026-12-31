@@ -111,17 +111,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-31T02:33:41+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "since": "2026-12-31T02:36:43+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
     "note": "continue",
-    "thought": "I've been at the stone puzzle too long. The wind is howling and the fire is steady. I could count the stones again or try something else."
+    "thought": "I’ve been at the stone‑fit puzzle for hours and the shards are starting to feel stale. The wind rattles the walls and a hare pauses near the stone‑nook. I could"
   },
   "needs": {
-    "rest": 68.3,
+    "rest": 65.3,
     "warmth": 74.5,
-    "inspiration": 20.0,
+    "inspiration": 32.0,
     "spirit": 78.1
   },
   "needs_prev": {
@@ -130,7 +130,7 @@
     "inspiration": 29.2,
     "spirit": 76.4
   },
-  "needs_at": "2026-12-31T02:33:41+00:00",
+  "needs_at": "2026-12-31T02:36:43+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3350,5 +3350,5 @@
       }
     }
   },
-  "exported": "2026-12-31T02:33:41+00:00"
+  "exported": "2026-12-31T02:36:43+00:00"
 }
