@@ -95,12 +95,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2026-12-31T01:00:39+00:00",
+    "awake": true,
+    "since": "2026-12-31T01:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -110,12 +110,12 @@
     "spirit": 77.7
   },
   "needs_prev": {
-    "rest": 71.9,
-    "warmth": 74.5,
-    "inspiration": 16.0,
-    "spirit": 78.4
+    "rest": 76.2,
+    "warmth": 74.1,
+    "inspiration": 17.2,
+    "spirit": 77.7
   },
-  "needs_at": "2026-12-31T01:00:39+00:00",
+  "needs_at": "2026-12-31T01:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3043,12 +3043,6 @@
   "weather": {
     "periods": [
       {
-        "start": "2026-12-29T17:19:24+00:00",
-        "end": "2026-12-29T23:11:36+00:00",
-        "kind": "cloudy",
-        "intensity": 0.43
-      },
-      {
         "start": "2026-12-29T23:11:36+00:00",
         "end": "2026-12-30T03:17:33+00:00",
         "kind": "cloudy",
@@ -3251,7 +3245,28 @@
     }
   ],
   "creatures": {
-    "current": [],
+    "current": [
+      {
+        "id": "bentone-202612310327",
+        "kind": "bentone",
+        "start": "2026-12-31T03:27:00+00:00",
+        "end": "2026-12-31T04:23:00+00:00",
+        "variant": {
+          "size": 0.99,
+          "hue": 0.046,
+          "mark": "",
+          "age": "old"
+        },
+        "render": "bentone",
+        "nature": "hostile",
+        "times": 0,
+        "help": 0,
+        "help_full": 5,
+        "help_open": true,
+        "help_sends": true,
+        "sign": "the fire flickers and something outside has moved"
+      }
+    ],
     "seeing": 2,
     "traces": [
       {
@@ -3268,7 +3283,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.06,
+        "grown": 0.07,
         "leaving": false
       },
       {
@@ -3323,5 +3338,5 @@
       }
     }
   },
-  "exported": "2026-12-31T01:00:39+00:00"
+  "exported": "2026-12-31T01:30:30+00:00"
 }
