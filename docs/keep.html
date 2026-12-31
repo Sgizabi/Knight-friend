@@ -3951,7 +3951,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     else {
       const next = path[0], d = next.clone().sub(pos); d.y = 0;
       const dist = d.length(), step = Math.min(dist, (strolling ? .65 : 1.0) * dt);
-      if (dist < .03) path.shift();
+      if (dist < .03) { path.shift(); moving = path.length > 0; }   // (a corner on the way isn't a stop: he'd drop what he carries for a frame)
       else {
         pos.addScaledVector(d.normalize(), step); phase += step * 6.2; moving = true;
         const want = Math.atan2(d.x, d.z);
@@ -5065,6 +5065,9 @@ function stumpModel(T, age) {   // the stump, its top fresh-cut and paling grey 
   }
   return g;
 }
+// how many of a pile's logs show. three.js measures a pile once, the first time it could be drawn, and one that was
+// empty then counted as nowhere for good: so whenever the number changes, it measures again
+function showLogs(mesh, n) { if (mesh.count !== n) { mesh.count = n; mesh.boundingSphere = null; } }
 let fallen = null;   // the tree coming down on this trip: { slot, T, pivot, model, trunk, crowns, stack }
 function buildFallen(T, slot) {
   const pivot = new THREE.Group(); pivot.position.set(T.x, meshHeight(T.x, T.z) - .1, T.z); pivot.rotation.y = T.fall;
@@ -5110,7 +5113,7 @@ function fallenFrame(trip, now) {
   const left = 1 - cut / logs * .9;
   fallen.trunk.scale.y = fallen.H * left;
   fallen.cut.visible = cut > 0; fallen.cut.position.y = 1; fallen.cut.scale.set(1 / Math.max(.2, fallen.H * left), 1, 1);
-  fallen.stack.count = trip.kind === 'fell' ? Math.min(24, cut) : 0;
+  showLogs(fallen.stack, trip.kind === 'fell' ? Math.min(24, cut) : 0);
   fallen.stack.instanceMatrix.needsUpdate = true;
   fallen.pivot.visible = trip.kind === 'fell';
   return { T, since, steps, cut, left, logs };
@@ -5232,9 +5235,9 @@ const GEAR = (() => {
   rod.visible = false; K.root.add(rod);
   const rodBack = new THREE.Group(); part(rodBack, cyl(.014, .006, 1.5, 5), M.woodD, [0, 0, 0]); part(rodBack, cyl(.014, .006, 1.5, 5), M.woodD, [.03, -.05, 0]);   // (in two halves, across his back)
   rodBack.position.set(0, .25, -.2); rodBack.rotation.set(0, 0, .75); K.J.torso.add(rodBack); rodBack.visible = false;
-  const bundle = new THREE.Group();   // logs on his right shoulder
-  for (const [x, y] of [[-.06, 0], [.06, 0], [0, .1], [-.12, .1], [.12, .1]]) part(bundle, cyl(.07, .07, .5, 6), (x * 100 + y * 10) % 2 ? M.wood : M.woodD, [x, y, 0], { rot: [PI / 2, 0, 0], jitter: .008 });
-  bundle.position.set(-.24, .55, 0); bundle.rotation.set(0, 0, -.15); K.J.torso.add(bundle); bundle.visible = false;
+  const bundle = new THREE.Group();   // logs on his right shoulder: resting on the pad, clear of his helmet (CARRY_ARM holds them there: move one, move both)
+  [[-.07, 0], [.07, 0], [0, .122], [-.14, .122], [-.07, .244]].forEach(([x, y], i) => part(bundle, cyl(.07, .07, .5, 8), i % 2 ? M.wood : M.woodD, [x, y, 0], { rot: [PI / 2, 0, 0], jitter: .004, seed: i }));
+  bundle.position.set(-.29, .625, 0); K.J.torso.add(bundle); bundle.visible = false;
   const log = new THREE.Group(); part(log, cyl(.085, .085, .5, 7), M.wood, [0, 0, 0], { rot: [0, 0, PI / 2], jitter: .01 }); log.visible = false; K.root.add(log);   // one in his hands, in the woodshed
   for (const o of [axe, rod, bundle, log]) o.traverse(m => { if (m.isMesh) m.castShadow = true; });
   return { axe, axeHip, rod, rodBack, bundle, log };
@@ -5291,6 +5294,9 @@ function chopAt(t, kind) {
   return { ...w, ph };
 }
 let lastChopPh = 0, lastOutPose = null;
+// his right arm round the logs on his shoulder: elbow down in front, forearm up, palm against the wood. Set angles, not a
+// reach to a point: arm and logs both hang from his chest, so the hand stays put on them however he walks (docs/dev/carry-check.js)
+const CARRY_ARM = { shR: [-.681, -1.296, 1.338], elR: [-2.099, 0, 0], grip: .434 };
 // his body out there, and what he carries (pose: what poseFor gave; this adds to it or replaces it)
 function outsidePose(pose, goal, trip, spot, t, now, moving) {
   const gear = { axe: null, rod: null, lantern: null, bundle: false, log: false, strike: false };
@@ -5304,7 +5310,10 @@ function outsidePoseFor(pose, gear, goal, trip, spot, t, moving) {
     if (from === 'forest') { gear.axe = 'hip'; if (trip.kind !== 'fell') gear.bundle = true; }
     if (from === 'lake') { gear.rod = 'back'; if (lit) gear.lantern = 'hand'; }
     if (!moving) return pose;
-    if (gear.bundle) pose = { ...pose, ik: { ...(pose.ik || {}), R: [-.2, 1.6, .1] }, poles: { R: [-1, -.3, .2] } };
+    if (gear.bundle) {   // (the other arm swings less, under a load; ik: {} because a low mood lets free arms droop, and these aren't)
+      const { shL = [0, 0, .1] } = pose.joints, { grip, ...arm } = CARRY_ARM;
+      pose = { ...pose, grip, ik: {}, joints: { ...pose.joints, ...arm, shL: [shL[0] * .6, shL[1], shL[2]] } };
+    }
     return pose;
   }
   if (trip.kind === 'fell' && goal.place === 'forest') {
@@ -5447,7 +5456,7 @@ function furnishShed(F, W, back, g) {   // (from furnish, when the outdoors is o
   });
   shed.order = slots.map(s => s[3]);   // which of the two meshes each place in the stacking order is
   shed.heap = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), M.wood, 20); shed.heap.castShadow = true;
-  for (let k = 0; k < 20; k++) put(shed.heap, k, [.05 + (k % 5) * .17 - .3 + (Math.floor(k / 5) % 2) * .08, .085 + Math.floor(k / 5) * .14, .55 + hash(k, 2, 9) * .1], [PI / 2, hash(k, 1, 1) * .5, 0]);
+  for (let k = 0; k < 20; k++) put(shed.heap, k, [-.47 + (k % 4) * .17 + (Math.floor(k / 4) % 2) * .08, .085 + Math.floor(k / 4) * .14, .69 + hash(k, 2, 9) * .06], [PI / 2, hash(k, 1, 1) * .5, 0]);   // (by the front, between the stump and where he stands to stack)
   shed.heap.count = 0; g.add(shed.heap);
   shed.timber = new THREE.InstancedMesh(box(.07, 1.9, .07), M.wood, 12); shed.timber.castShadow = true;
   for (let k = 0; k < 12; k++) put(shed.timber, k, [-W / 2 + .3, .92, -.15 + k * .07], [0, 0, -.17 + hash(k, 3, 3) * .04]);
@@ -5462,19 +5471,20 @@ function furnishShed(F, W, back, g) {   // (from furnish, when the outdoors is o
 function syncShed(now, trip) {
   if (!shed.pile) return;
   const w = state?.outside?.wood;
-  let pending = 0;   // logs from the tree he felled that are not on the pile yet
+  let pending = 0;   // logs from the tree he felled that are not on the pile yet (on the shed's floor once he's there with them)
   if (trip?.fell && (trip.kind === 'fell' || trip.kind === 'stack' || trip.kind === 'home')) {
     const n = trip.fell.logs || 0;
     pending = trip.kind === 'stack' ? n * (1 - THREE.MathUtils.clamp((trip.u - .06) / .9, 0, 1)) : trip.kind === 'fell' ? n : 0;
   }
   const logs = Math.max(0, pileAt(now) - pending), shown = Math.min(shed.order.length, Math.floor(logs + .0001));
-  const heap = trip?.kind === 'stack' ? Math.min(20, Math.ceil(pending)) : 0, timber = Math.max(0, (w?.timber || 0) - (trip?.kind === 'fell' ? trip.fell?.timber || 0 : 0));
+  const at = SPOTS.woodshed?.p, there = !goalKey || (at && Math.hypot(pos.x - at[0], pos.z - at[1]) < .5);   // (no goalKey: the page just opened, and he'll be put there)
+  const heap = trip?.kind === 'stack' && there ? Math.min(20, Math.ceil(pending)) : 0, timber = Math.max(0, (w?.timber || 0) - (trip?.kind === 'fell' ? trip.fell?.timber || 0 : 0));
   const key = `${shown}|${heap}|${timber}`;
   shed.logs = logs; shed.timberN = timber;
   if (key === shed.key) return;
   shed.key = key;
   let a = 0, b = 0; for (let k = 0; k < shown; k++) shed.order[k] ? b++ : a++;
-  shed.pile[0].count = a; shed.pile[1].count = b; shed.heap.count = heap; shed.timber.count = Math.min(12, timber);
+  showLogs(shed.pile[0], a); showLogs(shed.pile[1], b); showLogs(shed.heap, heap); showLogs(shed.timber, Math.min(12, timber));
   const days = logs / ((w?.burn_per_hour || .25) * 24);
   shed.info.userData.info.sub = logs < 1 ? 'empty: the fire is down to twigs and scraps' :
     `${Math.floor(logs)} logs, about ${days < 1 ? 'less than a day' : Math.round(days) + (Math.round(days) === 1 ? ' day' : ' days')} of fire; it burns down day and night` +
