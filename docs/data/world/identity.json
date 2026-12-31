@@ -32,13 +32,17 @@
       {
         "text": "I reuse collected stone shards as tiny wedges for repairs",
         "since": "2026-12-26T17:02:48+00:00"
+      },
+      {
+        "text": "I watch the sky for weather clues to protect the roof.",
+        "since": "2026-12-31T17:32:55+00:00"
       }
     ],
     "fears": [],
     "quirks": []
   },
   "born": "2026-11-18T02:54:43+00:00",
-  "wakeups": 343,
-  "last_wake": "2026-12-31T15:31:42+00:00",
+  "wakeups": 344,
+  "last_wake": "2026-12-31T17:32:55+00:00",
   "nights_slept_through": 167
 }

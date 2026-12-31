@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-24T02:01:44+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I noticed a fox curled on the outer wall, ears perked at the distant owl. The roof feels tighter than yesterday, maybe a board shifted. I set the stone puzzle aside and let the fire crackle while I watched the animal disappear into the grass.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T02:40:49+00:00",
     "activity": "evening",
     "mood": "sleepy",
@@ -546,6 +537,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I tightened the last piece of the stone‑fit puzzle and saw a tiny chip on the edge I hadn't noticed before. I set it aside as a wedge. Snow fell in thin sheets, coating the courtyard stones. A hare paused at the doorway, sniffed, then hopped away.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T17:31:52+00:00",
+    "activity": "fell",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I stacked the fresh logs in the woodshed and nudged the last one into place. A crow landed on the rebuilt doorway and stared at me like a supervisor. The light snow kept landing on the roof, thin as flour. I wondered if the roof will hold the next heavy fall.",
     "creations": []
   }
 ]

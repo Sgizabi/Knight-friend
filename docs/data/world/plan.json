@@ -1,55 +1,58 @@
 {
-  "start": "2026-12-31T15:31:42+00:00",
+  "start": "2026-12-31T17:31:52+00:00",
   "mood": "restless",
   "steps": [
     {
-      "place": "courtyard",
+      "place": "forest",
+      "action": "work",
+      "minutes": 80,
+      "emote": "sigh",
+      "note": "felling another fir for extra firewood",
+      "thoughts": [
+        "The stump will make a good seat.",
+        "Hope this one isn’t as knotty."
+      ]
+    },
+    {
+      "place": "woodshed",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "check roof joints",
+      "emote": "dots",
+      "note": "stacking the logs",
+      "thoughts": []
+    },
+    {
+      "place": "woodshed",
+      "action": "work",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "drag logs inside and arrange them",
       "thoughts": [
-        "Roof still feels solid enough",
-        "Snow might add weight later"
+        "Logs look tidy now.",
+        "Mice will have plenty of wood to gnaw."
       ]
     },
     {
       "place": "fire",
-      "action": "sit",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "warm hands",
+      "action": "stand",
+      "minutes": 10,
+      "emote": "spark",
+      "note": "add a log, check flame",
       "thoughts": [
-        "Fire's heat is modest",
-        "Hope wood supply improves"
-      ]
-    },
-    {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "watch sky",
-      "thoughts": [
-        "Snow falling steady",
-        "Will the deer stay far?"
+        "Fire seems content.",
+        "Warmth rises slowly."
       ]
     },
     {
       "place": "desk",
-      "action": "write",
-      "minutes": 25,
+      "action": "work",
+      "minutes": 15,
       "emote": "music",
-      "note": "log shard wedge",
+      "note": "inspect stone‑fit puzzle for any new chips",
       "thoughts": [
-        "Need to label this piece",
-        "Maybe use it on east wall"
+        "One piece still feels loose.",
+        "Maybe I need a tighter wedge."
       ]
     }
-  ],
-  "applied_until": "2026-12-31T17:00:35+00:00",
-  "live_thought": {
-    "text": "The fire flickers, stone jokes waiting in the embers.",
-    "time": "2026-12-31T17:00:35+00:00"
-  }
+  ]
 }

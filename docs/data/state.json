@@ -33,85 +33,92 @@
         {
           "text": "I reuse collected stone shards as tiny wedges for repairs",
           "since": "2026-12-26T17:02:48+00:00"
+        },
+        {
+          "text": "I watch the sky for weather clues to protect the roof.",
+          "since": "2026-12-31T17:32:55+00:00"
         }
       ],
       "fears": [],
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 343,
-    "last_wake": "2026-12-31T15:31:42+00:00",
+    "wakeups": 344,
+    "last_wake": "2026-12-31T17:32:55+00:00",
     "nights_slept_through": 167
   },
   "plan": {
-    "start": "2026-12-31T15:31:42+00:00",
+    "start": "2026-12-31T17:31:52+00:00",
     "mood": "restless",
     "steps": [
       {
-        "place": "courtyard",
+        "place": "forest",
+        "action": "work",
+        "minutes": 80,
+        "emote": "sigh",
+        "note": "felling another fir for extra firewood",
+        "thoughts": [
+          "The stump will make a good seat.",
+          "Hope this one isn’t as knotty."
+        ]
+      },
+      {
+        "place": "woodshed",
         "action": "work",
         "minutes": 20,
-        "emote": "question",
-        "note": "check roof joints",
+        "emote": "dots",
+        "note": "stacking the logs",
+        "thoughts": []
+      },
+      {
+        "place": "woodshed",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "drag logs inside and arrange them",
         "thoughts": [
-          "Roof still feels solid enough",
-          "Snow might add weight later"
+          "Logs look tidy now.",
+          "Mice will have plenty of wood to gnaw."
         ]
       },
       {
         "place": "fire",
-        "action": "sit",
-        "minutes": 15,
-        "emote": "sigh",
-        "note": "warm hands",
+        "action": "stand",
+        "minutes": 10,
+        "emote": "spark",
+        "note": "add a log, check flame",
         "thoughts": [
-          "Fire's heat is modest",
-          "Hope wood supply improves"
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "watch sky",
-        "thoughts": [
-          "Snow falling steady",
-          "Will the deer stay far?"
+          "Fire seems content.",
+          "Warmth rises slowly."
         ]
       },
       {
         "place": "desk",
-        "action": "write",
-        "minutes": 25,
+        "action": "work",
+        "minutes": 15,
         "emote": "music",
-        "note": "log shard wedge",
+        "note": "inspect stone‑fit puzzle for any new chips",
         "thoughts": [
-          "Need to label this piece",
-          "Maybe use it on east wall"
+          "One piece still feels loose.",
+          "Maybe I need a tighter wedge."
         ]
       }
-    ],
-    "applied_until": "2026-12-31T17:30:47+00:00",
-    "live_thought": {
-      "text": "The fire flickers, stone jokes waiting in the embers.",
-      "time": "2026-12-31T17:00:35+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2026-12-31T17:30:48+00:00",
-    "place": "forest",
-    "action": "work",
+    "awake": false,
+    "since": "2026-12-31T17:32:55+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "cut and split logs for fire and workshop",
-    "thought": "I've been at the stone‑fit puzzle all day. Snow's falling, the fire's warm enough, but I could use fresh wood for the hearth and some new timber for the workben"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 89.3,
-    "warmth": 57.9,
+    "rest": 79.3,
+    "warmth": 63.5,
     "inspiration": 54.1,
-    "spirit": 75.1
+    "spirit": 77.6
   },
   "needs_prev": {
     "rest": 89.0,
@@ -119,7 +126,7 @@
     "inspiration": 54.1,
     "spirit": 75.7
   },
-  "needs_at": "2026-12-31T17:30:48+00:00",
+  "needs_at": "2026-12-31T17:32:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -128,7 +135,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2125,
+        "warmth": 0.2875,
         "rest": 0.05
       },
       "away": {
@@ -3019,16 +3026,16 @@
   ],
   "interests": [
     "stone puzzles",
+    "roof stability",
     "fire maintenance",
     "animal habits",
-    "glass shards",
-    "roof stability"
+    "glass shards"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T17:00:35+00:00",
-    "seen_until": "2026-12-31T15:25:37+00:00"
+    "updated": "2026-12-31T17:32:55+00:00",
+    "seen_until": "2026-12-31T17:25:47+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3296,18 +3303,27 @@
   },
   "outside": {
     "wood": {
-      "logs": 30.0,
-      "at": "2026-12-06T07:00:24+00:00",
+      "logs": 18.0,
+      "at": "2026-12-31T17:30:50+00:00",
       "burn_per_hour": 0.33,
       "most": 60,
       "good": 8,
-      "timber": 0,
+      "timber": 3,
       "fire": {
         "empty": 0.85,
         "full": 1.15,
         "most": 1.15
       },
-      "felled": []
+      "felled": [
+        {
+          "tree": 0,
+          "kind": "fir",
+          "stage": "stump",
+          "at": "2026-12-31T17:30:50+00:00",
+          "logs": 18,
+          "timber": 3
+        }
+      ]
     },
     "fish": [],
     "catches": {
@@ -3321,5 +3337,5 @@
       }
     }
   },
-  "exported": "2026-12-31T17:30:48+00:00"
+  "exported": "2026-12-31T17:32:55+00:00"
 }
