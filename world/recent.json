@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-24T00:01:47+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "curious",
-    "emote": "question",
-    "text": "I walked the courtyard again, thumb on each slab. A rabbit nosed at fresh mortar and hopped away. The wind rattled the roof more than usual. I made a note to check the ridge tomorrow.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T02:01:44+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -546,6 +537,15 @@
     "mood": "curious",
     "emote": "question",
     "text": "I watched the Bent One wobble as the fire flickered, then it righted itself and vanished. Wim showed up with his mule, tried to trade a compass for a string. He laughed when I asked why it points oddly and said it likes warm hearths. I noted the odd timing of both visits.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T15:31:42+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I tightened the last piece of the stone‑fit puzzle and saw a tiny chip on the edge I hadn't noticed before. I set it aside as a wedge. Snow fell in thin sheets, coating the courtyard stones. A hare paused at the doorway, sniffed, then hopped away.",
     "creations": []
   }
 ]

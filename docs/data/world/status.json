@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2026-12-31T15:30:38+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2026-12-31T15:31:42+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue the puzzle work and log observations",
-  "thought": "I have been at the stone‑fit puzzle for hours and it feels like I’m going in circles. I should keep at it while the fire keeps me company."
+  "note": "",
+  "thought": ""
 }

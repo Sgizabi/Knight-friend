@@ -1,51 +1,50 @@
 {
-  "start": "2026-12-31T13:31:42+00:00",
-  "mood": "curious",
+  "start": "2026-12-31T15:31:42+00:00",
+  "mood": "restless",
   "steps": [
+    {
+      "place": "courtyard",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "check roof joints",
+      "thoughts": [
+        "Roof still feels solid enough",
+        "Snow might add weight later"
+      ]
+    },
     {
       "place": "fire",
       "action": "sit",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "The flame seems impatient today"
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
       "minutes": 15,
-      "emote": "music",
-      "note": "",
-      "thoughts": [
-        "Need to log the Bent One’s pattern"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "pace",
-      "minutes": 10,
       "emote": "sigh",
-      "note": "",
+      "note": "warm hands",
       "thoughts": [
-        "Mule’s bell still echoing"
+        "Fire's heat is modest",
+        "Hope wood supply improves"
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
-      "minutes": 15,
-      "emote": "cloud",
-      "note": "",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "watch sky",
       "thoughts": [
-        "Snow falling quietly"
+        "Snow falling steady",
+        "Will the deer stay far?"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 25,
+      "emote": "music",
+      "note": "log shard wedge",
+      "thoughts": [
+        "Need to label this piece",
+        "Maybe use it on east wall"
       ]
     }
-  ],
-  "applied_until": "2026-12-31T15:00:40+00:00",
-  "live_thought": {
-    "text": "The fire's crackle feels like stone laughing.",
-    "time": "2026-12-31T15:00:40+00:00"
-  }
+  ]
 }
