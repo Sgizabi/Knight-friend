@@ -111,18 +111,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2026-12-31T02:30:40+00:00",
-    "place": "workbench",
-    "action": "work",
+    "since": "2026-12-31T02:33:41+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
     "note": "continue",
-    "thought": "The wind rattles the stones again. I want to finish the puzzle before the fire gets too loud."
+    "thought": "I've been at the stone puzzle too long. The wind is howling and the fire is steady. I could count the stones again or try something else."
   },
   "needs": {
-    "rest": 72.3,
+    "rest": 68.3,
     "warmth": 74.5,
-    "inspiration": 30.0,
-    "spirit": 75.7
+    "inspiration": 20.0,
+    "spirit": 78.1
   },
   "needs_prev": {
     "rest": 73.4,
@@ -130,7 +130,7 @@
     "inspiration": 29.2,
     "spirit": 76.4
   },
-  "needs_at": "2026-12-31T02:30:40+00:00",
+  "needs_at": "2026-12-31T02:33:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3350,5 +3350,5 @@
       }
     }
   },
-  "exported": "2026-12-31T02:30:40+00:00"
+  "exported": "2026-12-31T02:33:41+00:00"
 }
