@@ -1,18 +1,46 @@
 {
-  "start": "2026-12-31T11:00:37+00:00",
-  "mood": "restless",
-  "applied_until": "2026-12-31T13:00:37+00:00",
+  "start": "2026-12-31T13:31:42+00:00",
+  "mood": "curious",
   "steps": [
     {
-      "place": "bedroll",
-      "action": "sleep",
-      "minutes": 120,
-      "emote": "zzz",
-      "note": "asleep for the night"
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "The flame seems impatient today"
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 15,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Need to log the Bent One’s pattern"
+      ]
+    },
+    {
+      "place": "woodshed",
+      "action": "pace",
+      "minutes": 10,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Mule’s bell still echoing"
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 15,
+      "emote": "cloud",
+      "note": "",
+      "thoughts": [
+        "Snow falling quietly"
+      ]
     }
-  ],
-  "live_thought": {
-    "text": "The compass points to comfort, not north.",
-    "time": "2026-12-31T13:03:19+00:00"
-  }
+  ]
 }

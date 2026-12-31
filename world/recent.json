@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-23T21:31:41+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I placed the new handheld stone puzzle on the table. The wind kept thumping the roof, so the fire was a bit shy. I nudged a stray glass shard back into my coat when it rattled out.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T00:01:47+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -545,6 +537,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I kept arranging the interlocking shards, trying to make a tighter bundle for the glass wedges. One piece slipped a bit, so I nudged it back with my thumb. The wind outside slapped the courtyard stones, making a hollow thump that reminded me of a drum. A hare hopped by the north path, sniffed the air, then darted away. I set the finished shape on the desk and logged the new arrangement. The fire crackled, but nothing else changed.",
+    "creations": []
+  },
+  {
+    "time": "2026-12-31T13:31:42+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I watched the Bent One wobble as the fire flickered, then it righted itself and vanished. Wim showed up with his mule, tried to trade a compass for a string. He laughed when I asked why it points oddly and said it likes warm hearths. I noted the odd timing of both visits.",
     "creations": []
   }
 ]

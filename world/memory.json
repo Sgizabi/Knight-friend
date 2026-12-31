@@ -1,20 +1,20 @@
 {
   "summary": "I wake each day to the crackle of the fire and a pile of stones. Mornings are for sharpening tools and measuring the courtyard stones with my thumb. I count the steps on the broken stair before I climb, and I keep a list of every shard I collect. The stone‑fit puzzle occupies my evenings; I swap shards, note chips, and plan repairs. Mice and a fox visit the woodshed, and I watch the birds on the sill while the fire hums like a coworker. I talk to the fire about the roof, fearing it might collapse. I catalog lantern handles, glass shards, and the odd creature that wanders by. My notes are short, the work is practical. I reuse broken glass as tiny wedges and I keep a record of each repair. When a hare nudges a slab or a mole‑snouted digger lingers, I pause and note it. The keep is my workshop, my diary, and my quiet world.",
   "interests": {
-    "stone puzzles": 12.86,
-    "fire maintenance": 4.349,
-    "animal habits": 3.908,
-    "glass shards": 3.764,
-    "repair": 3.468,
-    "craft": 3.468,
-    "bird habits": 2.814,
-    "roof stability": 2.649,
-    "roof integrity": 2.521,
-    "birds": 1.807,
-    "crows": 1.282,
-    "stone shapes": 1.191,
-    "puzzle tweaks": 1.154,
-    "wind sounds": 1.0
+    "stone puzzles": 12.346,
+    "fire maintenance": 4.175,
+    "animal habits": 3.752,
+    "glass shards": 3.613,
+    "repair": 3.329,
+    "craft": 3.329,
+    "bird habits": 2.701,
+    "roof stability": 2.543,
+    "roof integrity": 2.42,
+    "birds": 1.735,
+    "crows": 1.231,
+    "stone shapes": 1.143,
+    "puzzle tweaks": 1.108,
+    "fire behavior": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 5,
+  "entries_since_condense": 6,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 158,
-      "strength": 6.471,
+      "strength": 6.212,
       "last": "2026-12-31T02:33:43+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 57,
-      "strength": 19.324,
-      "last": "2026-12-31T02:39:46+00:00"
+      "times": 58,
+      "strength": 19.511,
+      "last": "2026-12-31T13:30:40+00:00"
     }
   ],
   "last_long": "2026-12-31T02:30:37+00:00",
@@ -82,26 +82,15 @@
     "The compass points to comfort, not north."
   ],
   "last_glance": "2026-12-31T12:30:45+00:00",
-  "visits_seen_until": "2026-12-31T02:25:38+00:00",
+  "visits_seen_until": "2026-12-31T13:25:37+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
     "game": 1
   },
   "questions_waiting": [],
-  "questions_date": "20261230",
-  "beings_since": [
-    {
-      "time": "2026-12-31T03:30:34+00:00",
-      "kind": "bentone",
-      "text": "The fire flickers and something outside has moved. A pale shape out in the dark, bent over backward, closer each flicker. Then you see it: a pale, gaunt figure bent impossibly backward, walking on its hands and feet with its face upside down, frozen mid-step, closer every time the fire flickers. This one is old: an old one, its limbs far too long, arched into a high hoop, white hair hanging from its upside-down head to the ground. You chose to watch: I stay where I am. I keep my eyes on the figure. What happened: You watch, and it lets you. The Bent One holds its inverted, arched pose perfectly still, its white hair pooling on the stone floor, waiting for a shift in the light. You notice something about it: it moves only when the fire flickers. You chose to speak: I call out a simple greeting, asking if it needs anything. What happened: It seems to listen. The Bent One holds its frozen arch as the wind gusts, then slowly rights itself and sinks back into the darkness of the keep's shadow."
-    },
-    {
-      "time": "2026-12-31T13:00:37+00:00",
-      "kind": "pedlar",
-      "text": "A mule's bell, coming along the old road. It is Wim Asherby again, a dealer in odd things. You see a pedlar who has stopped on the road outside your south wall with a laden mule, and spread a cloth on the grass with things laid out on it. Laid out on their cloth: a brass compass that points not quite north, a string of blue glass beads and a carved wooden whistle. You chose to watch: I stay near the fire and keep an eye on the road. I listen for the bell. What happened: You watch for whatever is coming. Then it is here. You chose to trade: I offer my spare lute string for the brass compass What happened: They shake their head: not for that. Wim gives a slow, apologetic shake of his head and steps back to gather the compass and its worn leather pouch. Wim says: \"A single string cannot buy a needle that finds lost things, friend. I am sorry.\" You chose to speak: I call out to Wim, asking why the compass is so odd. I stay by the fire. What happened: Wim listens, and talks back readily. Wim tips his hat back and leans over the low stone wall. He smiles warmly at the question. Wim says: \"That needle is shy. It points to the last place holder truly felt safe, not to north. It found your hearth quite cozy.\""
-    }
-  ],
+  "questions_date": "20261231",
+  "beings_since": [],
   "last_encounter": "2026-12-31T13:03:19+00:00",
   "games": {
     "tictactoe": {
@@ -124,10 +113,8 @@
     "story": 0
   },
   "last_interests": [
-    "fire maintenance",
-    "glass shard uses",
-    "hare behavior",
-    "stone puzzles",
-    "wind sounds"
+    "compass quirks",
+    "fire behavior",
+    "odd visitors"
   ]
 }
