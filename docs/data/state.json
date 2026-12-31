@@ -3227,8 +3227,8 @@
           "age": "",
           "kind": "curios"
         },
-        "caption": "They shake their head: not for that. Wim gives a slow, apologetic shake of his head and steps back to gather the compass and its worn leather pouch. Wim says: \"A single string cannot buy a needle that finds lost things, friend. I am sorry.\"",
-        "caption_at": "2026-12-31T13:01:58+00:00",
+        "caption": "Wim listens, and talks back readily. Wim tips his hat back and leans over the low stone wall. He smiles warmly at the question. Wim says: \"That needle is shy. It points to the last place holder truly felt safe, not to north. It found your h",
+        "caption_at": "2026-12-31T13:03:17+00:00",
         "person": {
           "id": "pedlar-curios",
           "kind": "pedlar",
@@ -3327,5 +3327,5 @@
       }
     }
   },
-  "exported": "2026-12-31T13:03:15+00:00"
+  "exported": "2026-12-31T13:03:17+00:00"
 }
