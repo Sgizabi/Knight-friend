@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2026-12-31T03:30:36+00:00",
-  "place": "window",
-  "action": "gaze",
-  "emote": "exclaim",
-  "note": "I stay where I am. I keep my eyes on the figure.",
-  "thought": "That thing looks like a broken statue doing yoga"
+  "since": "2026-12-31T03:31:56+00:00",
+  "place": "courtyard",
+  "action": "stand",
+  "emote": "question",
+  "note": "I call out a simple greeting, asking if it needs anything.",
+  "thought": "This is weird, but maybe it’s just wind‑shaken flame."
 }
