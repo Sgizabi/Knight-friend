@@ -40,13 +40,13 @@
     },
     "born": "2026-11-18T02:54:43+00:00",
     "wakeups": 341,
-    "last_wake": "2026-12-31T05:00:46+00:00",
-    "nights_slept_through": 164
+    "last_wake": "2026-12-31T07:00:54+00:00",
+    "nights_slept_through": 165
   },
   "plan": {
-    "start": "2026-12-31T07:00:54+00:00",
+    "start": "2026-12-31T09:00:39+00:00",
     "mood": "restless",
-    "applied_until": "2026-12-31T07:00:54+00:00",
+    "applied_until": "2026-12-31T09:00:39+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -59,7 +59,7 @@
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T07:00:55+00:00",
+    "since": "2026-12-31T09:00:39+00:00",
     "place": "bedroll",
     "action": "sleep",
     "emote": "zzz",
@@ -67,18 +67,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 100.0,
+    "warmth": 63.3,
+    "inspiration": 48.5,
+    "spirit": 76.7
+  },
+  "needs_prev": {
     "rest": 99.9,
     "warmth": 69.3,
     "inspiration": 39.9,
     "spirit": 79.5
   },
-  "needs_prev": {
-    "rest": 67.9,
-    "warmth": 75.3,
-    "inspiration": 31.3,
-    "spirit": 82.7
-  },
-  "needs_at": "2026-12-31T07:00:55+00:00",
+  "needs_at": "2026-12-31T09:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2986,7 +2986,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T07:00:54+00:00",
+    "updated": "2026-12-31T09:00:39+00:00",
     "seen_until": "2026-12-31T02:25:38+00:00"
   },
   "gift_count": 1,
@@ -3070,6 +3070,12 @@
         "end": "2027-01-01T14:16:34+00:00",
         "kind": "cloudy",
         "intensity": 0.63
+      },
+      {
+        "start": "2027-01-01T14:16:34+00:00",
+        "end": "2027-01-01T20:08:40+00:00",
+        "kind": "cloudy",
+        "intensity": 0.64
       }
     ],
     "effects": {
@@ -3140,22 +3146,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-31T07:00:00+00:00",
-      "end": "2026-12-31T08:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
-      "start": "2026-12-31T08:00:00+00:00",
-      "end": "2026-12-31T09:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox"
-      ]
-    },
-    {
       "start": "2026-12-31T09:00:00+00:00",
       "end": "2026-12-31T10:00:00+00:00",
       "kinds": [
@@ -3214,6 +3204,23 @@
         "hares",
         "herd"
       ]
+    },
+    {
+      "start": "2026-12-31T15:00:00+00:00",
+      "end": "2026-12-31T16:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "herd"
+      ]
+    },
+    {
+      "start": "2026-12-31T16:00:00+00:00",
+      "end": "2026-12-31T17:00:00+00:00",
+      "kinds": [
+        "crows",
+        "herd"
+      ]
     }
   ],
   "creatures": {
@@ -3234,7 +3241,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.08,
+        "grown": 0.09,
         "leaving": false
       },
       {
@@ -3244,7 +3251,7 @@
       }
     ],
     "neighbours": {
-      "soon": false,
+      "soon": true,
       "stage": 1,
       "costumes": {
         "cat": {
@@ -3289,5 +3296,5 @@
       }
     }
   },
-  "exported": "2026-12-31T07:00:55+00:00"
+  "exported": "2026-12-31T09:00:39+00:00"
 }
