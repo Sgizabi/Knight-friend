@@ -1,9 +1,9 @@
 {
-  "awake": false,
-  "since": "2026-12-31T12:30:45+00:00",
-  "place": "fire",
-  "action": "sit",
-  "emote": "dots",
-  "note": "",
-  "thought": ""
+  "awake": true,
+  "since": "2026-12-31T13:00:39+00:00",
+  "place": "window",
+  "action": "gaze",
+  "emote": "exclaim",
+  "note": "I stay near the fire and keep an eye on the road. I listen for the bell.",
+  "thought": "The wind rattles stones, but Wim’s bell is familiar."
 }
