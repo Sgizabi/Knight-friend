@@ -89,6 +89,19 @@ def last_came(book, plate):
     return neighbours.COSTUMES[key][2], last, company
 
 
+def with_parent(book):
+    """[(costume, picture, when)] for the children who came along when he saw the Parent. The book keeps only each
+    costume's latest visit, so a child who has come again since, without the Parent, is no longer listed."""
+    parent = (book.get("kinds") or {}).get("parent")
+    if not witnessed(parent):
+        return []
+    costumes = (book.get("neighbours") or {}).get("costumes") or {}
+    days = [d for d in (parent.get("first"), parent.get("last")) if d]
+    return sorted(((neighbours.COSTUMES[k][2], "neighbours-" + k, costumes[k]["last"]) for k in neighbours.COSTUMES
+                   if witnessed(costumes.get(k)) and costumes[k].get("last") in days and drawn("neighbours-" + k)),
+                  key=lambda child: child[2])
+
+
 def catalogue(book, log=()):
     """Keep exact identities for the journal, even when two entries look alike.
     log: his encounters. A kind he has only met young or old is shown that way, once there is a picture."""

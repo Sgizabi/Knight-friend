@@ -240,10 +240,14 @@ def marginalia(entry, plate, book):
     return '<details class="margin"><summary>In the margins</summary>' + "".join(parts) + "</details>" if parts else ""
 
 
-def by_age(key, plate, rows):
-    """The young and old ones he has met, beside the main study, each with the day he first saw one."""
-    cuts = "".join(f'<figure>{art.image(p, AGE_NAMES[a])}<figcaption>{AGE_NAMES[a]}<small>First met · {words(date(when))}'
-                   f'</small></figcaption></figure>' for a, p, when in art.other_ages(key, plate, rows))
+def beside(key, plate, rows, book):
+    """Smaller studies next to the main one: the young and old ones he has met, each with the day he first saw one,
+    or the children who came with the Parent."""
+    cuts = [(p, AGE_NAMES[a], AGE_NAMES[a], "First met", when) for a, p, when in art.other_ages(key, plate, rows)]
+    if key == ("parent", None):
+        cuts = [(p, costume, "With him that day", costume.capitalize(), when) for costume, p, when in art.with_parent(book)]
+    cuts = "".join(f'<figure>{art.image(p, title)}<figcaption>{words(name)}<small>{words(line)} · {words(date(when))}'
+                   f'</small></figcaption></figure>' for p, title, name, line, when in cuts)
     return f'<div class="ages">{cuts}</div>' if cuts else ""
 
 
@@ -278,7 +282,7 @@ def leaf(i, total, record, book, visits, name, rows=()):
     return (f'<section class="folio" id="field-{i}"{(" hidden" if i else "")}>'
             f'<div class="turns">{nav}</div><div class="journal field-page">'
             f'<div class="portrait">{figure}<div><div class="rubric">Folio {i+1:02d}</div>'
-            f'<h3>{words(title)}</h3><div class="dates">{"<br>".join(dates)}</div>{note}</div>{by_age(key, plate, rows)}</div>'
+            f'<h3>{words(title)}</h3><div class="dates">{"<br>".join(dates)}</div>{note}</div>{beside(key, plate, rows, book)}</div>'
             f'{marginalia(entry, plate, book)}<h4>Encounter journal</h4>{gap}{timeline(visits)}'
             f'<footer>Dates in keep time · UTC−5</footer>{back}</div></section>')
 

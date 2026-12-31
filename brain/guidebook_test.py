@@ -212,6 +212,26 @@ class Guide(unittest.TestCase):
         with patch.object(art, "BASE", ""):   # the website unknown: his older drawing, never a gap
             self.assertEqual(art.image("glassbeak-old"), art.image("glassbeak"))
 
+    def test_the_children_who_came_with_the_parent(self):
+        kids = dict(cat=dict(count=1, last=stamp(1)), ghost=dict(count=2, last=stamp(3)), pumpkin={})
+        self.book = dict(kinds=dict(parent=dict(count=1, first=stamp(1), last=stamp(1))), neighbours=dict(costumes=kids))
+        with patch.object(art, "drawn", return_value=True):
+            page = self.show()
+            self.assertEqual(page.count("neighbours-cat.webp"), 2)
+            self.assertIn("With him that day<small>Cat mask · January 1, 2026", page)
+            for hidden in ("neighbours-ghost", "neighbours-pumpkin"):    # came another day; never met
+                self.assertNotIn(hidden, page)
+            self.book["kinds"]["parent"]["last"] = stamp(3)              # he comes again, with someone else
+            page = self.show()
+            self.assertLess(page.index("neighbours-cat"), page.index("neighbours-ghost"))
+            kids["cat"]["last"] = stamp(4)                               # the cat has since come without him
+            self.assertNotIn("neighbours-cat", self.show())
+            self.book["kinds"]["parent"] = {}
+            self.assertNotIn("With him", self.show())
+        with patch.object(art, "drawn", side_effect=lambda p: p == "neighbours-parent2"):
+            self.book["kinds"]["parent"] = dict(count=1, first=stamp(3))
+            self.assertNotIn("With him", self.show())                    # no picture of that child yet
+
     def test_malformed_rows(self):
         bird, _ = pair()
         page = self.show(dict(bird, steps=1), dict(bird, steps=[None]), dict(bird, shore=[]))
