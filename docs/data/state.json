@@ -88,15 +88,15 @@
         ]
       }
     ],
-    "applied_until": "2026-12-31T14:30:32+00:00",
+    "applied_until": "2026-12-31T15:00:40+00:00",
     "live_thought": {
-      "text": "Stone feels warm, wind rattles the stone, I could stare a while.",
-      "time": "2026-12-31T14:30:32+00:00"
+      "text": "The fire's crackle feels like stone laughing.",
+      "time": "2026-12-31T15:00:40+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T14:30:33+00:00",
+    "since": "2026-12-31T15:00:41+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -104,18 +104,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 95.2,
+    "warmth": 56.4,
+    "inspiration": 61.5,
+    "spirit": 75.9
+  },
+  "needs_prev": {
     "rest": 94.9,
     "warmth": 55.3,
     "inspiration": 61.4,
     "spirit": 76.6
   },
-  "needs_prev": {
-    "rest": 95.8,
-    "warmth": 57.8,
-    "inspiration": 59.6,
-    "spirit": 77.3
-  },
-  "needs_at": "2026-12-31T14:30:33+00:00",
+  "needs_at": "2026-12-31T15:00:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -188,14 +188,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3023,7 +3023,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T14:30:32+00:00",
+    "updated": "2026-12-31T15:00:40+00:00",
     "seen_until": "2026-12-31T13:25:37+00:00"
   },
   "gift_count": 1,
@@ -3183,15 +3183,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-31T14:00:00+00:00",
-      "end": "2026-12-31T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "herd"
-      ]
-    },
-    {
       "start": "2026-12-31T15:00:00+00:00",
       "end": "2026-12-31T16:00:00+00:00",
       "kinds": [
@@ -3246,6 +3237,16 @@
         "crows",
         "hares"
       ]
+    },
+    {
+      "start": "2026-12-31T22:00:00+00:00",
+      "end": "2026-12-31T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "hares",
+        "deer",
+        "herd"
+      ]
     }
   ],
   "creatures": {
@@ -3266,7 +3267,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.1,
+        "grown": 0.11,
         "leaving": false
       },
       {
@@ -3321,5 +3322,5 @@
       }
     }
   },
-  "exported": "2026-12-31T14:30:33+00:00"
+  "exported": "2026-12-31T15:00:41+00:00"
 }
