@@ -42,5 +42,10 @@
         "Check roof tiles for any cracks"
       ]
     }
-  ]
+  ],
+  "applied_until": "2027-01-01T23:30:30+00:00",
+  "live_thought": {
+    "text": "The crows stare, the stone feels cold, I need to move.",
+    "time": "2027-01-01T23:30:30+00:00"
+  }
 }

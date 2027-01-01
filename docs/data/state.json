@@ -91,11 +91,16 @@
           "Check roof tiles for any cracks"
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T23:30:30+00:00",
+    "live_thought": {
+      "text": "The crows stare, the stone feels cold, I need to move.",
+      "time": "2027-01-01T23:30:30+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T22:56:42+00:00",
+    "since": "2027-01-01T23:30:30+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.2,
+    "warmth": 60.0,
+    "inspiration": 47.1,
+    "spirit": 73.8
+  },
+  "needs_prev": {
     "rest": 68.2,
     "warmth": 63.3,
     "inspiration": 47.1,
     "spirit": 74.5
   },
-  "needs_prev": {
-    "rest": 71.5,
-    "warmth": 62.3,
-    "inspiration": 57.1,
-    "spirit": 72.1
-  },
-  "needs_at": "2027-01-01T22:56:42+00:00",
+  "needs_at": "2027-01-01T23:30:30+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3022,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T22:56:42+00:00",
+    "updated": "2027-01-01T23:30:30+00:00",
     "seen_until": "2027-01-01T22:50:38+00:00"
   },
   "gift_count": 1,
@@ -3164,18 +3169,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-01T22:00:00+00:00",
-      "end": "2027-01-01T23:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2027-01-01T23:00:00+00:00",
       "end": "2027-01-02T00:00:00+00:00",
       "kinds": [
@@ -3238,6 +3231,14 @@
       "end": "2027-01-02T06:00:00+00:00",
       "kinds": [
         "owl"
+      ]
+    },
+    {
+      "start": "2027-01-02T06:00:00+00:00",
+      "end": "2027-01-02T07:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
       ]
     }
   ],
@@ -3327,5 +3328,5 @@
       }
     }
   },
-  "exported": "2027-01-01T22:56:42+00:00"
+  "exported": "2027-01-01T23:30:30+00:00"
 }
