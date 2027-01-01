@@ -85,15 +85,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T16:00:40+00:00",
+    "applied_until": "2027-01-01T16:30:34+00:00",
     "live_thought": {
-      "text": "Cold stone underfoot, I watch the sky shift.",
-      "time": "2027-01-01T16:00:40+00:00"
+      "text": "Cold stone under me, fire crackles, ideas stir",
+      "time": "2027-01-01T16:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T16:00:41+00:00",
+    "since": "2027-01-01T16:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -101,18 +101,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 86.9,
+    "warmth": 46.6,
+    "inspiration": 82.0,
+    "spirit": 69.0
+  },
+  "needs_prev": {
     "rest": 86.5,
     "warmth": 45.5,
     "inspiration": 81.9,
     "spirit": 69.4
   },
-  "needs_prev": {
-    "rest": 87.7,
-    "warmth": 47.5,
-    "inspiration": 80.7,
-    "spirit": 69.9
-  },
-  "needs_at": "2027-01-01T16:00:41+00:00",
+  "needs_at": "2027-01-01T16:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3020,7 +3020,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T16:00:40+00:00",
+    "updated": "2027-01-01T16:30:34+00:00",
     "seen_until": "2027-01-01T14:55:54+00:00"
   },
   "gift_count": 1,
@@ -3340,5 +3340,5 @@
       }
     }
   },
-  "exported": "2027-01-01T16:00:41+00:00"
+  "exported": "2027-01-01T16:30:34+00:00"
 }
