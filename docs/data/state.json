@@ -50,7 +50,7 @@
   "plan": {
     "start": "2027-01-01T11:00:32+00:00",
     "mood": "absorbed",
-    "applied_until": "2027-01-01T12:00:37+00:00",
+    "applied_until": "2027-01-01T12:30:33+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -61,13 +61,13 @@
       }
     ],
     "live_thought": {
-      "text": "Stone jokes about my back, but I’ll check the woodshed later.",
-      "time": "2027-01-01T12:00:37+00:00"
+      "text": "Cold stone, fire whispers, need a stretch.",
+      "time": "2027-01-01T12:30:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T12:00:37+00:00",
+    "since": "2027-01-01T12:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -76,17 +76,17 @@
   },
   "needs": {
     "rest": 100.0,
+    "warmth": 48.7,
+    "inspiration": 100.0,
+    "spirit": 65.4
+  },
+  "needs_prev": {
+    "rest": 100.0,
     "warmth": 50.2,
     "inspiration": 100.0,
     "spirit": 65.7
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 53.2,
-    "inspiration": 99.7,
-    "spirit": 66.4
-  },
-  "needs_at": "2027-01-01T12:00:37+00:00",
+  "needs_at": "2027-01-01T12:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -159,14 +159,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -2994,7 +2994,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T12:00:37+00:00",
+    "updated": "2027-01-01T12:30:33+00:00",
     "seen_until": "2027-01-01T02:25:31+00:00"
   },
   "gift_count": 1,
@@ -3314,5 +3314,5 @@
       }
     }
   },
-  "exported": "2027-01-01T12:00:37+00:00"
+  "exported": "2027-01-01T12:30:34+00:00"
 }

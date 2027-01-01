@@ -1,7 +1,7 @@
 {
   "start": "2027-01-01T11:00:32+00:00",
   "mood": "absorbed",
-  "applied_until": "2027-01-01T12:00:37+00:00",
+  "applied_until": "2027-01-01T12:30:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Stone jokes about my back, but I’ll check the woodshed later.",
-    "time": "2027-01-01T12:00:37+00:00"
+    "text": "Cold stone, fire whispers, need a stretch.",
+    "time": "2027-01-01T12:30:33+00:00"
   }
 }
