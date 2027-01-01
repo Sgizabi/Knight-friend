@@ -161,6 +161,8 @@ of its own. The knight, its keep and all of its code and writing are original.
 - `brain/craft.py`: cleaning drawings and pages; Wikipedia lookups
 - `brain/site_builder.py`: builds its website in `docs/`
 - `docs/keep.html`: the 3D keep (served by GitHub Pages, embedded in Streamlit)
+- `docs/vendor/three-0.160.0/`: our own copy of three.js, the 3D library the keep runs on (MIT licence; the only change is that the two addons find it by its address, so no import map is needed).
+  To update it, add the new version in its own folder, release that first, then point `keep.html` at it
 - `docs/data/state.json`: the knight's current state, rewritten whenever it wakes
 - `streamlit_app.py`: the home page
 - `world/`: its memory: identity, diary, interests, plans, needs, the keep, letters
