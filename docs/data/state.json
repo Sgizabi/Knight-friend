@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T18:00:37+00:00",
+    "applied_until": "2027-01-01T18:30:49+00:00",
     "live_thought": {
-      "text": "Steam curls, stone stays cool, I could use a moment of quiet.",
-      "time": "2027-01-01T18:00:37+00:00"
+      "text": "The fire crackles, stone stays cold, I feel steady.",
+      "time": "2027-01-01T18:30:49+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T18:00:37+00:00",
+    "since": "2027-01-01T18:30:50+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 81.7,
+    "warmth": 52.4,
+    "inspiration": 72.0,
+    "spirit": 70.2
+  },
+  "needs_prev": {
     "rest": 82.2,
     "warmth": 51.9,
     "inspiration": 72.0,
     "spirit": 70.7
   },
-  "needs_prev": {
-    "rest": 81.5,
-    "warmth": 45.2,
-    "inspiration": 72.0,
-    "spirit": 71.2
-  },
-  "needs_at": "2027-01-01T18:00:37+00:00",
+  "needs_at": "2027-01-01T18:30:50+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3027,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T18:00:37+00:00",
+    "updated": "2027-01-01T18:30:49+00:00",
     "seen_until": "2027-01-01T16:55:32+00:00"
   },
   "gift_count": 1,
@@ -3346,5 +3346,5 @@
       }
     }
   },
-  "exported": "2027-01-01T18:00:37+00:00"
+  "exported": "2027-01-01T18:30:50+00:00"
 }
