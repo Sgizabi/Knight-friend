@@ -1,44 +1,14 @@
 {
-  "start": "2027-01-01T02:40:42+00:00",
+  "start": "2027-01-01T05:00:34+00:00",
   "mood": "absorbed",
+  "applied_until": "2027-01-01T05:00:34+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "sigh",
-      "note": "Warm up before bed",
-      "thoughts": [
-        "The fire is stubborn but steady.",
-        "Hope the logs last the night."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 90,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "Rest to restore rest",
-      "thoughts": [
-        "Dreams of stone fitting together.",
-        "Sleep will ease the ache."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "question",
-      "note": "Check log count",
-      "thoughts": [
-        "Do we have enough for tomorrow?",
-        "Maybe I should split a log for the forge."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2027-01-01T04:30:32+00:00",
-  "live_thought": {
-    "text": "Stone jokes about my back, but I’ll check woodshed.",
-    "time": "2027-01-01T04:30:32+00:00"
-  }
+  ]
 }

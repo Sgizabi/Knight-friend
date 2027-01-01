@@ -2007,10 +2007,51 @@
       },
       "nature": "neutral",
       "glance": true
+    },
+    {
+      "id": "neighbours-202701021739",
+      "kind": "neighbours",
+      "day": "2027-01-02",
+      "start": "2027-01-02T17:31:00+00:00",
+      "end": "2027-01-02T17:54:00+00:00",
+      "variant": {
+        "size": 0.93,
+        "hue": -0.046,
+        "mark": "",
+        "age": "",
+        "kind": "pair"
+      },
+      "drive": "to see the knight in the ruin",
+      "temper": "calm",
+      "nb": {
+        "visit": "pair",
+        "spot": "wall",
+        "members": [
+          {
+            "costume": "cat",
+            "name": "Wren",
+            "wear": 0.01
+          },
+          {
+            "costume": "pumpkin",
+            "name": "Kit",
+            "wear": 0.0,
+            "grin": 0.0
+          }
+        ],
+        "parent": false,
+        "stage": 1,
+        "village": "Gloaming",
+        "tells": [],
+        "ambient": null,
+        "beats": [],
+        "sack": false,
+        "asks_in": false
+      },
+      "nature": "gentle"
     }
   ],
   "planned": [
-    "2026-12-23",
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
@@ -2019,7 +2060,8 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "cooldowns": {
     "fog": "2026-11-26T06:14:00+00:00",
@@ -2219,6 +2261,11 @@
         "names": [
           "Bramble"
         ]
+      },
+      "pumpkin": {
+        "visits": 0,
+        "wear": 0.0,
+        "names": []
       }
     },
     "village": "Gloaming",

@@ -48,71 +48,41 @@
     "nights_slept_through": 167
   },
   "plan": {
-    "start": "2027-01-01T02:40:42+00:00",
+    "start": "2027-01-01T05:00:34+00:00",
     "mood": "absorbed",
+    "applied_until": "2027-01-01T05:00:34+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 30,
-        "emote": "sigh",
-        "note": "Warm up before bed",
-        "thoughts": [
-          "The fire is stubborn but steady.",
-          "Hope the logs last the night."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 90,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "Rest to restore rest",
-        "thoughts": [
-          "Dreams of stone fitting together.",
-          "Sleep will ease the ache."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "stand",
-        "minutes": 20,
-        "emote": "question",
-        "note": "Check log count",
-        "thoughts": [
-          "Do we have enough for tomorrow?",
-          "Maybe I should split a log for the forge."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2027-01-01T04:30:32+00:00",
-    "live_thought": {
-      "text": "Stone jokes about my back, but I’ll check woodshed.",
-      "time": "2027-01-01T04:30:32+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T04:30:32+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2027-01-01T05:00:34+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 72.1,
+    "warmth": 71.2,
+    "inspiration": 93.1,
+    "spirit": 71.5
+  },
+  "needs_prev": {
     "rest": 70.3,
     "warmth": 74.1,
     "inspiration": 92.9,
     "spirit": 72.0
   },
-  "needs_prev": {
-    "rest": 59.8,
-    "warmth": 75.6,
-    "inspiration": 92.4,
-    "spirit": 72.5
-  },
-  "needs_at": "2027-01-01T04:30:32+00:00",
+  "needs_at": "2027-01-01T05:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3020,7 +2990,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T04:30:32+00:00",
+    "updated": "2027-01-01T05:00:34+00:00",
     "seen_until": "2027-01-01T02:25:31+00:00"
   },
   "gift_count": 1,
@@ -3168,14 +3138,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-01T04:00:00+00:00",
-      "end": "2027-01-01T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "cat"
-      ]
-    },
-    {
       "start": "2027-01-01T05:00:00+00:00",
       "end": "2027-01-01T06:00:00+00:00",
       "kinds": [
@@ -3235,6 +3197,17 @@
         "herd",
         "ducks"
       ]
+    },
+    {
+      "start": "2027-01-01T12:00:00+00:00",
+      "end": "2027-01-01T13:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "herd",
+        "flock"
+      ]
     }
   ],
   "creatures": {
@@ -3279,6 +3252,10 @@
         },
         "witch": {
           "wear": 0.01
+        },
+        "pumpkin": {
+          "wear": 0.0,
+          "grin": 0.0
         }
       }
     }
@@ -3319,5 +3296,5 @@
       }
     }
   },
-  "exported": "2027-01-01T04:30:32+00:00"
+  "exported": "2027-01-01T05:00:34+00:00"
 }
