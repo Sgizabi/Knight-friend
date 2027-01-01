@@ -2628,11 +2628,13 @@ function current(now) {
 }
 
 // ?demo&outdoors=fell|fish&at=0.3: a trip out of the walls, that far through its time out there (more than 1: after it)
+// ?demo&outdoors=stand&logs=8: an hour of standing in the woodshed, with so many logs on the pile
 let demoTripCache = null;
 function demoTrip() {
   if (demoTripCache) return demoTripCache;
-  const fish = params.get('outdoors') === 'fish', at = +(params.get('at') ?? .05), now = Date.now(), iso = t => new Date(t).toISOString();
-  const steps = fish ? [{ place: 'lake', action: 'sit', minutes: 90, emote: 'dots', note: 'fishing at the lake', thoughts: ['Nothing yet. That is also fishing.'] },
+  const fish = params.get('outdoors') === 'fish', stand = params.get('outdoors') === 'stand', at = +(params.get('at') ?? .05), now = Date.now(), iso = t => new Date(t).toISOString();
+  const steps = stand ? [{ place: 'woodshed', action: 'stand', minutes: 60, emote: 'sigh', note: '', thoughts: ['Logs look dry enough for tonight.'] }]
+              : fish ? [{ place: 'lake', action: 'sit', minutes: 90, emote: 'dots', note: 'fishing at the lake', thoughts: ['Nothing yet. That is also fishing.'] },
                         { place: 'fire', action: 'sit', minutes: 60, emote: 'dots', note: 'warming up by the fire' }]
                      : [{ place: 'forest', action: 'work', minutes: 80, emote: 'dots', note: 'felling a tree at the forest edge', thoughts: ['Mind your feet. Mind the top.'] },
                         { place: 'woodshed', action: 'work', minutes: 20, emote: 'dots', note: 'stacking the logs' },
@@ -2642,8 +2644,8 @@ function demoTrip() {
   return demoTripCache = {
     plan: { mood: 'content', start: iso(start), steps },
     outside: {
-      wood: { logs: 34, at: iso(now - 2 * 3600e3), burn_per_hour: .33, most: 60, good: 8, timber: 4, fire: { empty: .85, full: 1.15, most: 1.15 },
-              felled: [...(fish ? [] : [{ tree: 0, kind: 'spruce', stage: 'stump', at: iso(start), logs: 17, timber: 2 }]),
+      wood: { logs: stand ? +(params.get('logs') ?? 34) : 34, at: iso(stand ? now : now - 2 * 3600e3), burn_per_hour: .33, most: 60, good: 8, timber: 4, fire: { empty: .85, full: 1.15, most: 1.15 },
+              felled: [...(fish || stand ? [] : [{ tree: 0, kind: 'spruce', stage: 'stump', at: iso(start), logs: 17, timber: 2 }]),
                        { tree: 1, kind: 'pine', stage: 'stump', at: iso(now - 9 * DAY), logs: 15, timber: 1 }, { tree: 2, kind: 'fir', stage: 'stump', at: iso(now - 25 * DAY), logs: 18, timber: 3 },
                        { tree: 3, kind: 'pine', stage: 'sapling', at: iso(now - 70 * DAY), logs: 16, timber: 2 }, { tree: 4, kind: 'spruce', stage: 'sapling', at: iso(now - 140 * DAY), logs: 14, timber: 1 }] },
       fish: fish ? [{ kind: 'pike', cm: 61, caught: iso(start) }, { kind: 'glassfin', cm: 13, caught: iso(start) }] : [{ kind: 'perch', cm: 31, caught: iso(now - DAY) }],
@@ -3313,7 +3315,7 @@ function pickThought(goal, now) {
   return pool.length ? pool[(thoughtTurn++) % pool.length] : '';
 }
 
-let wasClose = false;
+let wasClose = false, closeAt = -10, awaySide = 0;
 
 // How each mood shows in its body: small offsets on top of whatever it's doing.
 // (Its mood comes from its own reflection; this only makes it visible.)
@@ -4047,7 +4049,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     }
   } else {
     pose = poseFor(goal.action, spot, t, phase);
-    if (!((t < reactUntil || t < hearUntil || t < trackUntil) && lie < .3) || stackBusy()) yaw += Math.atan2(Math.sin(spot.yaw - yaw), Math.cos(spot.yaw - yaw)) * Math.min(1, dt * (spot.turn || 4));   // (turn: a body that keeps up with its own feet, stacking logs)
+    if (!((t < reactUntil || t < hearUntil || t < trackUntil) && lie < .3) || stackBusy() || standing?.b > .12) yaw += Math.atan2(Math.sin(spot.yaw - yaw), Math.cos(spot.yaw - yaw)) * Math.min(1, dt * (spot.turn || 4));   // (turn: a body that keeps up with its own feet, stacking logs)
   }
   pose = outsidePose(pose, goal, trip, spot, t, now, moving);
   lastOutPose = pose;   // out there: the axe, the rod, the logs he carries
@@ -4055,14 +4057,17 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const seated = (pose.hipsY ?? .95) < .8;
   const awayAngle = () => {   // where you are, relative to where it faces
     const local = K.root.worldToLocal(camera.position.clone());
-    return THREE.MathUtils.clamp(Math.atan2(local.x, local.z), -.9, .9);
+    let a = Math.atan2(local.x, local.z);
+    if (standing) { if (Math.abs(a) > 2.4) a = Math.abs(a) * (awaySide ||= Math.sign(a) || 1); else awaySide = 0; }   // (his back to you: over one shoulder, not now one and now the other)
+    return THREE.MathUtils.clamp(a, -.9, .9);
   };
-  if (t < reactUntil && !moving && lie < .3 && pose.stack) {   // (his hands full of a log: he only looks your way)
+  if (t < reactUntil && !moving && lie < .3 && (pose.stack || pose.stand?.b > .12)) {   // (his hands full of a log, or bent over one: he only looks your way)
     pose = { ...pose, joints: { ...pose.joints, head: [.1, awayAngle(), 0] } };
   } else if (t < reactUntil && !moving && lie < .3) {
     if (!seated) {
       const toCam = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z);
-      yaw += Math.atan2(Math.sin(toCam - yaw), Math.cos(toCam - yaw)) * Math.min(1, dt * 5);
+      const far = Math.atan2(Math.sin(toCam - yaw), Math.cos(toCam - yaw)) * Math.min(1, dt * 5);
+      yaw += standing ? THREE.MathUtils.clamp(far, -4.5 * dt, 4.5 * dt) : far;   // (in the woodshed he may have his back to you: a turn, not a spin)
     }
     const wave = Math.sin((t - reactStart) * 9) * .3;
     const head = pose.joints.head || [0, 0, 0];
@@ -4074,8 +4079,9 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const moodPose = MOOD_POSE[state?.plan?.mood]?.(t);
   if (moodPose && lie < .3 && !(t < reactUntil)) {
     const j = { ...pose.joints };
-    if (moodPose.torso) j.torso = addJ(j.torso, moving ? [moodPose.torso[0], 0, 0] : moodPose.torso);
-    if (moodPose.head) j.head = addJ(j.head, moving ? [moodPose.head[0] * .6, 0, 0] : moodPose.head);   // walking: eyes ahead
+    const ease = a => a.map(x => x * (1 - (pose.intent || 0)));   // (intent: his eyes are on something, so his mood moves him less)
+    if (moodPose.torso) j.torso = addJ(j.torso, moving ? [moodPose.torso[0], 0, 0] : ease(moodPose.torso));
+    if (moodPose.head) j.head = addJ(j.head, moving ? [moodPose.head[0] * .6, 0, 0] : ease(moodPose.head));   // walking: eyes ahead
     if (moodPose.droop && !pose.ik) { j.shL = addJ(j.shL, [0, 0, -.07]); j.shR = addJ(j.shR, [0, 0, .07]); }
     let hipsY = pose.hipsY, ik = pose.ik;
     if (!moving && !seated && moodPose.bounce) hipsY += moodPose.bounce;
@@ -4095,7 +4101,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     const local = K.root.worldToLocal(hearAt.clone());
     const head = pose.joints.head || [0, 0, 0];
     pose = { ...pose, joints: { ...pose.joints, head: [Math.min(head[0], .05), THREE.MathUtils.clamp(Math.atan2(local.x, local.z), -1.2, 1.2), 0] } };
-    if (!seated && !pose.stack) {
+    if (!seated && !pose.stack && !(pose.stand?.b > .12)) {
       const toIt = Math.atan2(hearAt.x - pos.x, hearAt.z - pos.z);
       yaw += Math.atan2(Math.sin(toIt - yaw), Math.cos(toIt - yaw)) * Math.min(1, dt * 1.5);
       if (hearGuard && !pose.tool && !pose.book) pose = { ...pose, ik: { ...(pose.ik || {}), R: [.17, 1.0, .13] } };   // a hand to the hilt
@@ -4107,7 +4113,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     const local = K.root.worldToLocal(trackAt.clone());
     const up = -THREE.MathUtils.clamp(Math.atan2(local.y - 1.7, Math.hypot(local.x, local.z)), -.25, .45);
     pose = { ...pose, joints: { ...pose.joints, head: [up, THREE.MathUtils.clamp(Math.atan2(local.x, local.z), -1.2, 1.2), 0] } };
-    if (!seated && !pose.stack) {
+    if (!seated && !pose.stack && !(pose.stand?.b > .12)) {
       const toIt = Math.atan2(trackAt.x - pos.x, trackAt.z - pos.z);
       yaw += Math.atan2(Math.sin(toIt - yaw), Math.cos(toIt - yaw)) * Math.min(1, dt * 1.2);
       if (trackGuard && !pose.tool && !pose.book) pose = { ...pose, ik: { ...(pose.ik || {}), R: [.17, 1.0, .13] } };   // a hand to the hilt
@@ -4146,6 +4152,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   for (const side of ['L', 'R']) {   // the hands straight on from the forearms, or (wrists: root-local directions) turned at the wrist to point that way
     if (side === 'R' && pose.blade && swordOut === 'hand') continue;
     if (pose.stack) continue;   // (his hands lie along the log: stackAfterIk)
+    if (pose.stand?.h > 0) continue;   // (a palm on a log, and one on his knee: standAfterIk)
     const arm = K.arms[side], w = pose.wrists?.[side];
     if (!w) { arm.hand.quaternion.slerp(_bq2.identity(), k); continue; }
     arm.elbow.updateWorldMatrix(true, false);
@@ -4161,12 +4168,14 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const cp = K.cape.geometry.attributes.position, rest = K.cape.userData.rest;
   const kp = K.root.position, ws = windNow.s * (region(kp.x, kp.z) === 'hall' ? .3 : 1), kyaw = K.root.rotation.y;
   const wx = Math.cos(kyaw) * ws, wz = Math.sin(kyaw) * ws, fl = 1.7 + ws * 7;   // the wind in its own frame: across its back, and from in front
-  capeHang = pose.stack ? Math.max(.3, K.J.torso.rotation.x) : capeHang * (1 - k);   // (bent right over, stacking logs: below his hips it hangs straight down, not out behind him)
+  capeHang = pose.stack ? Math.max(.3, K.J.torso.rotation.x) : pose.stand?.b > 0 ? K.J.torso.rotation.x * pose.stand.b : capeHang * (1 - k);   // (bent right over, stacking logs: below his hips it hangs straight down, not out behind him)
+  const fold = pose.stand?.b > 0 ? [[0, 0]] : [];   // (bent over a log in the woodshed: it curves over his back instead of folding along one line; how far in and up, a tenth at a time)
+  if (fold.length) for (let i = 1; i <= 10; i++) { const a = capeHang * soft(THREE.MathUtils.clamp((i / 10 - .3) / .6, 0, 1)), [z, y] = fold[i - 1]; fold.push([z + Math.sin(a) * .102, y + (1 - Math.cos(a)) * .102]); }
   for (let i = 0; i < cp.count; i++) {
-    const x = rest[i * 3], v = -rest[i * 3 + 1] / 1.02, low = Math.max(0, v - .6) * 1.02, flap = Math.sin(t * fl + x * 6 + v * 3);
+    const x = rest[i * 3], v = -rest[i * 3 + 1] / 1.02, [fz, fy] = fold[Math.round(v * 10)] || [Math.max(0, v - .6) * 1.02 * Math.sin(capeHang), Math.max(0, v - .6) * 1.02 * (1 - Math.cos(capeHang))], flap = Math.sin(t * fl + x * 6 + v * 3);
     cp.setZ(i, -v * v * (.1 + (moving ? .12 : 0) + Math.max(0, -wz) * .45 + ws * .08) * (1 + flap * (.35 + ws * .2)) - v * .05
-               - (pose.behind ? .11 * Math.min(1, v * 2.5) : 0) + low * Math.sin(capeHang));   // hands behind its back: the cape sits out over them
-    cp.setY(i, rest[i * 3 + 1] + low * (1 - Math.cos(capeHang)));
+               - (pose.behind ? .11 * Math.min(1, v * 2.5) : 0) + fz);   // hands behind its back: the cape sits out over them
+    cp.setY(i, rest[i * 3 + 1] + fy);
     cp.setX(i, x + v * v * wx * .28 * (1 + flap * .3));
   }
   cp.needsUpdate = true; K.cape.geometry.computeVertexNormals();
@@ -5391,7 +5400,7 @@ const CARRY_ARM = { shR: [-.681, -1.296, 1.338], elR: [-2.099, 0, 0], grip: .434
 // his body out there, and what he carries (pose: what poseFor gave; this adds to it or replaces it)
 function outsidePose(pose, goal, trip, spot, t, now, moving) {
   const gear = { axe: null, rod: null, lantern: null, bundle: false, strike: false };
-  const out = trip ? outsidePoseFor(pose, gear, goal, trip, spot, t, moving) : pose;
+  const out = trip ? outsidePoseFor(pose, gear, goal, trip, spot, t, moving) : standing?.live && !moving ? standPose(standing, spot, t) : pose;
   return { ...out, gear };
 }
 function outsidePoseFor(pose, gear, goal, trip, spot, t, moving) {
@@ -5483,6 +5492,7 @@ function outsideAfterIk(pose, k, t, trip, dt) {
   } else if (rodBits.fish) rodBits.fish.visible = false;
   GEAR.log.visible = !!pose.stack;
   if (pose.stack) stackAfterIk(pose.stack, dt); else stackIn = 0;
+  if (pose.stand) standAfterIk(pose, k, dt); else { standIn = 0; K.scabbard.rotation.x += (.38 - K.scabbard.rotation.x) * k; }
   // the lantern: in his hand on the way, set down beside him on the bank
   const lan = lakeKit.lantern;
   lan.visible = !!g.lantern;
@@ -5544,7 +5554,7 @@ function furnishShed(F, W, back, g) {   // (from furnish, when the outdoors is o
     const m = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), j ? M.woodD : M.wood, list.length);
     list.forEach((s, k) => put(m, k, s, [PI / 2, 0, 0])); m.castShadow = m.receiveShadow = true; g.add(m); return m;
   });
-  shed.at = p => F.at(p); shed.turn = F.turn; shed.xs = slots.map(s => s[0]); shed.back = back + .32;
+  shed.at = p => F.at(p); shed.turn = F.turn; shed.xs = slots.map(s => s[0]); shed.ys = slots.map(s => s[1]); shed.back = back + .32;
   shed.order = slots.map(s => s[3]);   // which of the two meshes each place in the stacking order is
   shed.heap = new THREE.InstancedMesh(cyl(.085, .085, .5, 7), M.wood, 20); shed.heap.castShadow = true;
   for (let k = 0; k < 20; k++) put(shed.heap, k, [-.47 + (k % 4) * .17 + (Math.floor(k / 4) % 2) * .08, .085 + Math.floor(k / 4) * .14, .72 + hash(k, 2, 9) * .06], [PI / 2, hash(k, 1, 1) * .5, 0]);   // (by the front, between the stump and where he stands to stack)
@@ -5570,6 +5580,7 @@ function syncShed(now, trip) {
   const logs = Math.max(0, pileAt(now) - pending), shown = Math.min(shed.order.length, Math.floor(logs + .0001));
   const at = SPOTS.woodshed?.p, there = !goalKey || (at && Math.hypot(pos.x - at[0], pos.z - at[1]) < .5);   // (no goalKey: the page just opened, and he'll be put there)
   const heap = trip?.kind === 'stack' && there ? Math.min(20, Math.ceil(pending)) : 0, timber = Math.max(0, (w?.timber || 0) - (trip?.kind === 'fell' ? trip.fell?.timber || 0 : 0));
+  if (standing?.q > 0) return;   // (a log doesn't burn away from under his hand)
   if (stacking && !stackCount) return;   // (while he stacks, the heap and the pile change only as he turns with a log in his arms: never under his hands)
   shed.heapN = heap; shed.shown = shown;   // (one of the heap's logs is the one he is busy with: GEAR.log)
   const key = `${shown}|${heap}|${timber}`;
@@ -5677,6 +5688,144 @@ function stackAfterIk(c, dt) {
   }
 }
 
+// --- standing in the woodshed: he looks along the pile, lays a hand on a log, looks out at the yard --
+// When his plan says "stand" there. Only how it looks: it chooses nothing for him, and the pile never changes by it.
+// Mostly he just stands. What comes next is drawn from the time his stop began, and never the same round twice running.
+const STAND_TURN = 2.7, STAND_Z = -.37;   // (seconds to turn round; how far in on a log his wrist comes down)
+let standing = null, standIn = 0;
+function standFrame(trip, goal, t, now, dt) {
+  const sp = SPOTS.woodshed;
+  if (!(goal.place === 'woodshed' && goal.action === 'stand' && outOn() && shed.at && sp) || trip?.kind === 'stack') { standing = null; return; }
+  const [x, , z] = shed.at([STACK.x, 0, STACK.z]), yaw0 = shed.turn;   // (where he stacks: room to turn, and the logs within reach)
+  sp.home ||= { p: sp.p, yaw: sp.yaw }; sp.p = [x, z];
+  const c = standing ||= { seed: Math.round((planStep(now)?.t0 || 0) / 1000) % 9973, n: 0, out: !goalKey, there: goalKey ? 1 : 0, back: 0, queue: [], act: null, at: 0, len: 0,
+                           q: 0, vq: 0, b: 0, h: 0, gaze: [.05, 0], log: null, hand: 'R', behind: false, round: '' };   // (!goalKey: the page just opened, and he has been here a while)
+  c.yaw0 = yaw0;
+  const arrived = !path.length && Math.hypot(pos.x - x, pos.z - z) < .05;
+  const free = arrived && !trip && !goal.awake, busy = called(t);
+  if (c.q > 0 && free) c.live = true;   // (bent over a log: he straightens up first, whoever calls)
+  else if (!free || busy) {
+    if (c.live || !free) { if (c.live) { c.act = 'still'; c.at = 0; c.len = 5; } c.there = c.out ? 0 : 1; c.back = 0; }
+    c.live = false; c.q = c.vq = c.b = c.h = 0; c.legs = c.arms = null;
+  } else {
+    if (!c.live && c.act) { c.out = Math.cos(yaw - yaw0) > 0; c.there = c.out ? 0 : 1; c.back = 0; c.queue = []; }   // (after a hello or a knock: on with it, whichever way he is nearer to facing)
+    c.live = true;
+  }
+  if (c.b > .12 && t < reactUntil) { reactStart += dt; reactUntil += dt; }   // (the wave waits until he is up)
+  if (c.live) standOn(c, t, dt, busy);
+  sp.yaw = yaw0 + PI * (soft(c.there) - soft(c.back)); sp.turn = c.act === 'turn' && c.live ? 14 : 2.5;
+}
+const standRnd = (c, i) => hash(c.seed, c.n, i);
+function standRound(c) {   // what he does next, out of a few rounds
+  if (!c.out && c.round) { c.queue = ['turn', 'yard', 'still']; c.round = 'yard'; return; }   // (left facing the pile after a hello)
+  const first = !c.round && !c.out, r = standRnd(c, 1), can = !!standLog(c);
+  let kind = first ? 'first' : r < .34 ? 'yard' : r < .58 ? 'pile' : r < .8 ? 'log' : 'both';
+  if (kind === c.round) kind = kind === 'yard' ? (r < .17 ? 'pile' : 'both') : 'yard';
+  c.round = kind; const touch = can && (kind !== 'first' || r < .75) ? ['log'] : [];
+  c.queue = kind === 'yard' ? ['yard', 'still'] : kind === 'first' ? ['pile', ...touch, 'still', 'turn', 'yard', 'still'] :
+            ['turn', ...(kind === 'log' && can ? [] : ['pile']), ...(kind === 'pile' ? [] : touch), 'still', 'turn', ...(kind === 'both' ? ['yard'] : []), 'still'];
+}
+function standLog(c) {   // a log he can lay a hand on: near enough, with none on top of it (not the last one again, if there is another)
+  const near = []; for (let i = 0; i < shed.shown; i++) if (Math.abs(shed.xs[i] - STACK.x) < .31) near.push(i);
+  const open = near.filter(i => !near.some(j => shed.ys[j] > shed.ys[i] + .05 && Math.abs(shed.xs[j] - shed.xs[i]) < .17));
+  const other = open.filter(i => i !== c.lastLog), list = other.length ? other : open;
+  return list.length ? { i: list[Math.floor(standRnd(c, 2) * list.length)] } : null;
+}
+function standNext(c) {
+  c.n++; if (c.act === null && c.out) c.queue = ['still'];
+  else if (!c.queue.length) standRound(c);
+  const r = standRnd(c, 3), opened = c.act === null;
+  c.act = c.queue.shift(); c.at = 0;
+  if (c.act !== 'still' && c.act !== 'yard') c.behind = false;   // (his hands come round before he turns or bends)
+  if (c.act === 'still') { c.len = opened ? 3 + r * 6 : c.out ? 26 + r * 30 : 8 + r * 10; c.behind = c.out && standRnd(c, 4) < .45; }
+  if (c.act === 'yard') { c.len = 19 + r * 11; c.looks = Array.from({ length: 3 + Math.floor(standRnd(c, 5) * 3) }, (_, i, a = standRnd(c, 10 + i)) => [-.08 + .2 * standRnd(c, 20 + i), ((i + (r < .5 ? 1 : 0)) % 2 ? 1 : -1) * (.2 + .6 * a)]); }
+  if (c.act === 'pile') {
+    const n = shed.shown || 0, x0 = n ? -.85 : -.5, x1 = n ? Math.min(.9, Math.max(-.5, ...shed.xs.slice(0, n))) : .6, left = r < .5, k = 3 + Math.floor(standRnd(c, 5) * 2);
+    c.len = 9 + standRnd(c, 6) * 4;
+    c.looks = Array.from({ length: k }, (_, i) => { const u = THREE.MathUtils.clamp((i + (standRnd(c, 10 + i) - .5) * .6) / (k - 1), 0, 1), lx = x0 + (x1 - x0) * (left ? u : 1 - u);
+      let y = 0; for (let j = 0; j < n; j++) if (Math.abs(shed.xs[j] - lx) < .12) y = Math.max(y, shed.ys[j]); return [lx, y, shed.back + .15]; });
+  }
+  if (c.act === 'log') {
+    const L = standLog(c); if (!L) { c.act = 'pile'; c.len = 0; c.looks = [[STACK.x, 0, shed.back]]; return; }
+    c.lastLog = L.i; c.log = [shed.xs[L.i], shed.ys[L.i]]; const d = c.log[0] - STACK.x;
+    c.hand = d > .06 ? 'R' : d < -.06 ? 'L' : r < .5 ? 'R' : 'L';   // (facing the pile, its right end is at his right hand)
+    c.held = 0; c.len = 2.4 + standRnd(c, 6) * 2; c.pat = standRnd(c, 7) < .35; c.low = 1 - THREE.MathUtils.clamp((c.log[1] - .08) / .6, 0, 1);
+    // how far he bends and how low he goes, so that this log is just within his reach
+    const y = c.log[1] + .115, out = .41 * Math.sin(c.bend = 1.16 - .9 * (y - .2) ** 2) + (c.low > .5 ? 0 : .02), dz = STACK.z - STAND_Z - out, dx = Math.abs(d - (c.hand === 'R' ? .22 : -.22));
+    c.hips = THREE.MathUtils.clamp(y + Math.sqrt(Math.max(.1, .48 ** 2 - dz * dz - dx * dx)) - .04 - .41 * Math.cos(c.bend), .43, .94);
+  }
+}
+function standOn(c, t, dt, busy) {
+  if (c.act === null) standNext(c);
+  c.at += dt;
+  if (c.act === 'log') {   // down to it, a hand on it a while, and up again: speed eased both ways, also when someone calls halfway
+    const want = c.held < c.len && !busy && !c.done ? 1 : 0; if (!want) c.done = true;
+    const v = (want ? 1 : -1) * Math.min(busy ? .8 : .5, .06 + 1.5 * Math.max(0, want ? 1 - c.q : c.q));
+    c.vq += THREE.MathUtils.clamp(v - c.vq, (busy ? -2.2 : -1.3) * dt, 1.3 * dt);
+    c.q = THREE.MathUtils.clamp(c.q + c.vq * dt, 0, 1); if (c.q === 1 || c.q === 0) c.vq = 0;
+    if (c.q === 1) c.held += dt;
+    c.b = soft(Math.min(1, c.q / .85)); c.h = soft(during(c.q, [0, .7])); c.onto = soft(during(c.q, [.7, 1]));
+    if (c.done && c.q === 0) { c.done = false; c.b = c.h = 0; c.arms = null; standNext(c); }
+  } else if (c.at >= (c.act === 'turn' ? STAND_TURN : c.len)) {
+    if (c.act === 'turn') { c.out = !c.out; c.there = c.out ? 0 : 1; c.back = 0; }
+    standNext(c);
+  }
+  if (c.act === 'turn') { const u = Math.min(1, c.at / STAND_TURN); if (c.out) { c.there = u; c.back = 0; } else { c.there = 1; c.back = u; } }
+  // where his eyes go, as [down, left] from straight ahead
+  let g = [.05 + Math.sin(t * .4) * .04, Math.sin(t * .35) * .2];
+  const at = p => { const v = K.root.worldToLocal(new THREE.Vector3(...shed.at(p))), h = K.root.worldToLocal(K.J.head.getWorldPosition(new THREE.Vector3())); h.y += .14;
+    return [-Math.atan2(v.y - h.y, Math.hypot(v.x - h.x, v.z - h.z)), Math.atan2(v.x - h.x, v.z - h.z)]; };
+  if (c.act === 'log') g = at([c.log[0], c.log[1] + .08, STAND_Z - .1]);
+  else if (c.act === 'turn') g = [.1, (Math.sin(c.there * PI) - Math.sin(c.back * PI)) * .4];
+  else if (c.act === 'pile' || c.act === 'yard') {   // from one thing to the next, and a rest on each
+    const n = c.looks.length, u = Math.min(n - .001, c.at / Math.max(.1, c.len) * n), i = Math.floor(u), m = soft(Math.min(1, (u - i) / .5)), a = c.looks[Math.max(0, i - 1)], b = c.looks[i], p = b.map((x, j) => a[j] + (x - a[j]) * m);
+    g = c.act === 'pile' ? at(p) : p;
+  } else if (!c.out) { g = at([STACK.x + .1 + Math.sin(t * .23) * .25, .1, shed.back]); g[0] *= .8; }
+  for (const i of [0, 1]) c.gaze[i] += THREE.MathUtils.clamp((THREE.MathUtils.clamp(g[i], i ? -1.15 : -.3, i ? 1.15 : 1.2) - c.gaze[i]) * (1 - Math.exp(-dt * 2.8)), -1.3 * dt, 1.3 * dt);
+}
+function standPose(c, spot, t) {
+  const base = poseFor(c.behind ? 'muse' : 'stand', spot, t, 0), s = c.hand === 'L' ? 1 : -1, b = c.b, [down, left] = c.gaze, C = THREE.MathUtils.clamp;
+  const ty = left * .4 * (1 - b) - b * s * .22, tx = (c.behind ? .06 : 0) + b * (c.bend || 0) + Math.max(0, down - .45) * .25 * (1 - b);
+  return { ...base, stand: c, intent: c.act === 'log' ? .9 : c.act === 'still' ? 0 : .7, hipsY: .94 - b * (.94 - (c.hips || .94)), grip: (base.grip ?? .35) * (1 - .8 * c.h), ...(c.act === 'log' ? { ik: {} } : { jointRate: 3.2, ikRate: 3.2 }),   // (unhurried: his hands drift behind his back, and round again)
+
+           joints: { ...base.joints, torso: [tx, ty, 0], head: [C(down - tx, -.45, .55), C(left - ty, -.8, .8), 0] } };
+}
+function standAfterIk(pose, k, dt) {
+  const c = pose.stand, root = K.root, J = K.J, legs = ['thL', 'thR', 'knL', 'knR', 'anL', 'anR'];
+  standIn = Math.min(1, standIn + dt / .9); const w = soft(standIn);
+  c.legs ||= Object.fromEntries(legs.map(n => [n, J[n].quaternion.clone()]));   // (how he stood just before: his feet settle from there)
+  for (const n of legs) J[n].quaternion.copy(c.legs[n]);
+  root.updateMatrixWorld(true);
+  for (const [name, side] of [['L', 1], ['R', -1]]) { const f = stackFoot(c, side); legTo(name, side, root.worldToLocal(f.p), f.yaw - yaw, w); }
+  K.scabbard.rotation.x = .38 + c.b * (c.low || 0) * .8;   // (crouching, the sword swings up behind him, clear of the floor)
+  if (!(c.q > 0)) return;
+  root.updateMatrixWorld(true);
+  // one hand on the log, palm down, fingers along it; down low, the other on his knee. Each from where the arm would hang
+  c.arms ||= Object.fromEntries(['shL', 'shR', 'elL', 'elR'].map(n => [n, J[n].quaternion.clone()]));
+  const inv = root.quaternion.clone().invert(), dir = new THREE.Vector3(Math.sin(c.yaw0 + PI), 0, Math.cos(c.yaw0 + PI)).applyQuaternion(inv);
+  const flat = (arm, n, up, along, h) => {   // his hand laid flat: its back to `up`, his fingers along `along`
+    const X = up.clone().multiplyScalar(arm.side), Y = along.clone().negate(), held = J.torso.quaternion.clone().multiply(J['sh' + n].quaternion).multiply(J['el' + n].quaternion).invert().multiply(basisQ(X, Y, new THREE.Vector3().crossVectors(X, Y)));
+    arm.hand.quaternion.identity().slerp(held, h);
+  };
+  for (const [n, arm] of Object.entries(K.arms)) {
+    for (const j of ['sh' + n, 'el' + n]) { c.arms[j].slerp(toQ(pose.joints[j] || [0, 0, 0]), k); J[j].quaternion.copy(c.arms[j]); }
+    const s = arm.side;
+    if (n === c.hand) {
+      const go = soft(during(c.held, [.5, 2.1])) * .07, pat = c.pat ? Math.max(0, Math.sin(during(c.held, [.5, 1.7]) * 4 * PI)) * .045 : 0;   // (he runs it a little way along the wood, or pats it twice)
+      const p = root.worldToLocal(new THREE.Vector3(...shed.at([c.log[0], c.log[1] + .085 + .024 + pat + (1 - c.onto) * .26, STAND_Z + (c.pat ? 0 : go)]))); p.x += s * .2 * (1 - c.onto);   // (out round his own knee, and down from above)
+      const [qa, qb] = reach({ ...arm, b: .235 }, p, K, [s, -.15, -.45]);
+      J['sh' + n].quaternion.slerp(qa, c.h); J['el' + n].quaternion.slerp(qb, c.h);
+      flat(arm, n, UP, dir, c.h);
+    } else if (c.low > .3) {
+      const kn = root.worldToLocal(J['kn' + n].getWorldPosition(new THREE.Vector3())), hip = root.worldToLocal(J['th' + n].getWorldPosition(new THREE.Vector3()));
+      const along = hip.sub(kn).normalize(), up = UP.clone().addScaledVector(along, -UP.dot(along)).normalize(), p = kn.clone().addScaledVector(along, .17).addScaledVector(up, .115 + .16 * (1 - soft(during(c.q, [.4, .95]))));
+      const [qa, qb] = reach({ ...arm, b: .235 }, p, K, [s, .1, -.5]), h = soft(during(c.q, [0, .55])) * Math.min(1, (c.low - .3) / .3);
+      J['sh' + n].quaternion.slerp(qa, h); J['el' + n].quaternion.slerp(qb, h);
+      flat(arm, n, up, along.negate(), h);
+    } else arm.hand.quaternion.slerp(_bq2.identity(), k);
+  }
+}
+
 // --- each frame (and the slower things every two seconds) ---------------------------------------
 let lastOutSync = 0, lastTrip = null;
 function outsideFrame(goal, now, t, dt) {
@@ -5700,7 +5849,7 @@ function outsideFrame(goal, now, t, dt) {
   } else if (goal.place === 'forest') {   // (no record of the tree: by the edge)
     const T = slotTree(0); if (T) { const wk = treeWork(T, 0); SPOTS.forest.p = wk.p; SPOTS.forest.yaw = wk.yaw; forestVia = T.via; }
   } else if (trip?.kind === 'stack' || trip?.kind === 'home') forestVia = trip.fell && slotTree(trip.fell.tree)?.via || forestVia;   // (the way back out of the trees)
-  stackFrame(trip, goal, t);
+  stackFrame(trip, goal, t); standFrame(trip, goal, t, now, dt);
   fireWood = outOn() ? .72 + .28 * Math.min(1, pileAt(now) / (state.outside.wood.good || 8)) : 1;
   if (now - lastOutSync > 2000 || trip?.kind !== lastTrip) {
     lastOutSync = now; lastTrip = trip?.kind;
@@ -5840,7 +5989,7 @@ window.keepStart?.ran();
 if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);
 if (DEMO && params.has('nbtest')) setTimeout(() => import(`./dev/nb-test.js?v=${Date.now()}`).then(m => m.panel()).catch(e => console.warn('nbtest', e)), 0);   // (the Neighbours' live visits, one by one: docs/dev/nb-test.js)   // (a practice stone for trying the games: docs/dev/games-mock.js)
 window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.guest; }, get fs() { return FS; } },   // (sit by the fire, for testing: hand it a sitting as the home page would)
-  outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get stacking() { return stacking; }, shedAt: p => shed.at(p), get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
+  outside: { trip: () => tripNow(Date.now()), fellTrees, GEAR, get pile() { return creatureApi().outside.pile; }, get pose() { return lastOutPose; }, get stacking() { return stacking; }, get standing() { return standing; }, shed, shedAt: p => shed.at(p), get state() { return state; }, liveNeeds, get gate() { return gate.open; }, get fallen() { return fallen; }, slotTree, pileAt, fireFactorAt, meshHeight },   // (outside the walls, for testing)
   K, camera, controls, goodView, greet, tossLog, get bout() { return boutNow; }, fence: FENCE, takeover, takeBack, shyClose, get curtain() { return shyCurtainState(); },   // (the jester's TAKEOVER of the page and his curtains, for testing)
  
   passersDue, async passer(seed, ago = 0) {   // for testing: someone setting off along the road ago seconds back
