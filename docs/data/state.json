@@ -95,11 +95,16 @@
           "Stone feels solid today."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T21:30:44+00:00",
+    "live_thought": {
+      "text": "Stone under my hands, the wedge fits just right.",
+      "time": "2027-01-01T21:30:44+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T21:01:41+00:00",
+    "since": "2027-01-01T21:30:45+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -107,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 73.2,
+    "warmth": 65.6,
+    "inspiration": 54.5,
+    "spirit": 73.1
+  },
+  "needs_prev": {
     "rest": 73.1,
     "warmth": 58.3,
     "inspiration": 54.5,
     "spirit": 73.6
   },
-  "needs_prev": {
-    "rest": 76.4,
-    "warmth": 57.0,
-    "inspiration": 64.5,
-    "spirit": 71.2
-  },
-  "needs_at": "2027-01-01T21:01:41+00:00",
+  "needs_at": "2027-01-01T21:30:45+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3026,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T21:01:41+00:00",
+    "updated": "2027-01-01T21:30:44+00:00",
     "seen_until": "2027-01-01T20:55:36+00:00"
   },
   "gift_count": 1,
@@ -3092,6 +3097,12 @@
         "end": "2027-01-03T03:25:45+00:00",
         "kind": "cloudy",
         "intensity": 0.43
+      },
+      {
+        "start": "2027-01-03T03:25:45+00:00",
+        "end": "2027-01-03T10:03:36+00:00",
+        "kind": "cloudy",
+        "intensity": 0.65
       }
     ],
     "effects": {
@@ -3260,9 +3271,9 @@
       },
       {
         "kind": "hollow",
-        "id": "burrow-hollow-0",
+        "id": "burrow-hollow-1",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.19,
+        "grown": 0.2,
         "leaving": false
       },
       {
@@ -3330,5 +3341,5 @@
       }
     }
   },
-  "exported": "2027-01-01T21:01:41+00:00"
+  "exported": "2027-01-01T21:30:45+00:00"
 }
