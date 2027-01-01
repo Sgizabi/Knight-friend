@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-01T13:00:32+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2027-01-01T13:01:36+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "refine the interlocking shape and repurpose cracked pieces as tiny wedges for future repairs",
-  "thought": "The cold is steady but the fire keeps humming. I have a few fresh shards and a cracked piece waiting to become a wedge. I could get more done on the puzzle befo"
+  "note": "",
+  "thought": ""
 }

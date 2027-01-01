@@ -1,13 +1,5 @@
 [
   {
-    "time": "2026-12-24T21:01:47+00:00",
-    "activity": "craft",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I placed the new workbench puzzle on the table and gave it a quick test. The pieces settled without a hitch. A crow swooped down, inspected it, then hopped away. The wind rattled the east wall a bit, reminded me to check the mortar later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T23:01:50+00:00",
     "activity": "craft",
     "attempt": true,
@@ -546,6 +538,15 @@
     "mood": "absorbed",
     "emote": "zzz",
     "text": "I kept at the courtyard wall for a while longer. The stones felt solid; no new cracks showed up. A faint hoot drifted from the dead tree where the owl perches. I wondered if it was warning me about the snow. The fire crackled low, and I let the heat warm my hands while I sorted the shards. I slipped a few tiny wedges into my pocket, just in case. The fox's tracks were still fresh near the woodshed. I felt the night getting colder, but the logs will hold us through.",
+    "creations": []
+  },
+  {
+    "time": "2027-01-01T13:01:35+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "content",
+    "emote": "sigh",
+    "text": "I tweaked the Stone‑Fit Puzzle again. The cracked piece I set aside fit nicely as a tiny wedge. A mouse scurried past the woodpile, eyeing the logs. I wondered if it’ll become a pest.",
     "creations": []
   }
 ]

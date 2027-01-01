@@ -43,42 +43,85 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 349,
-    "last_wake": "2027-01-01T11:00:32+00:00",
+    "wakeups": 350,
+    "last_wake": "2027-01-01T13:01:36+00:00",
     "nights_slept_through": 171
   },
   "plan": {
-    "start": "2027-01-01T11:00:32+00:00",
-    "mood": "absorbed",
-    "applied_until": "2027-01-01T13:00:31+00:00",
+    "start": "2027-01-01T13:01:35+00:00",
+    "mood": "content",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Need sharper edges before the next repair.",
+          "The stone wedge might come in handy soon."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Logs look dry enough for today.",
+          "Hope the fire stays steady."
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "gaze",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Seedlings are sprouting fast.",
+          "Maybe I can trade extra greens later."
+        ]
+      },
+      {
+        "place": "courtyard",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Roof shingles still snug.",
+          "Keep an eye on that crow for morale."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Log the wedge for future use.",
+          "Record the mouse sighting."
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Cold stone, fire whispers, need a stretch.",
-      "time": "2027-01-01T12:30:33+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-01T13:00:32+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2027-01-01T13:01:36+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "refine the interlocking shape and repurpose cracked pieces as tiny wedges for future repairs",
-    "thought": "The cold is steady but the fire keeps humming. I have a few fresh shards and a cracked piece waiting to become a wedge. I could get more done on the puzzle befo"
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 96.0,
     "warmth": 47.2,
-    "inspiration": 100.0,
-    "spirit": 65.1
+    "inspiration": 90.0,
+    "spirit": 68.6
   },
   "needs_prev": {
     "rest": 100.0,
@@ -86,7 +129,7 @@
     "inspiration": 100.0,
     "spirit": 65.4
   },
-  "needs_at": "2027-01-01T13:00:32+00:00",
+  "needs_at": "2027-01-01T13:01:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -2994,8 +3037,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T12:30:33+00:00",
-    "seen_until": "2027-01-01T02:25:31+00:00"
+    "updated": "2027-01-01T13:01:36+00:00",
+    "seen_until": "2027-01-01T12:55:31+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3366,5 +3409,5 @@
       }
     }
   },
-  "exported": "2027-01-01T13:00:32+00:00"
+  "exported": "2027-01-01T13:01:36+00:00"
 }

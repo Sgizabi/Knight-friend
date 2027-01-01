@@ -1,35 +1,6 @@
 {
   "days": [
     {
-      "date": "20261230",
-      "items": [
-        {
-          "id": "t20261230-0",
-          "text": "Did the mouse finally taste the glass shards?"
-        },
-        {
-          "id": "t20261230-1",
-          "text": "What’s the hare’s favorite stone to nudge?"
-        },
-        {
-          "id": "t20261230-2",
-          "text": "Did the fox steal any puzzle pieces?"
-        },
-        {
-          "id": "t20261230-3",
-          "text": "How’s the roof holding up under the mist?"
-        },
-        {
-          "id": "t20261230-4",
-          "text": "Is the new glass edge still nicked?"
-        },
-        {
-          "id": "t20261230-5",
-          "text": "Did the mole‑diggers find anything tiny?"
-        }
-      ]
-    },
-    {
       "date": "20261231",
       "items": [
         {
@@ -55,6 +26,35 @@
         {
           "id": "t20261231-5",
           "text": "Is the east‑wall mole mound growing bigger?"
+        }
+      ]
+    },
+    {
+      "date": "20270101",
+      "items": [
+        {
+          "id": "t20270101-0",
+          "text": "Did the crow judge your puzzle work?"
+        },
+        {
+          "id": "t20270101-1",
+          "text": "Is the roof holding up under all that snow?"
+        },
+        {
+          "id": "t20270101-2",
+          "text": "Did the hare almost topple your woodpile?"
+        },
+        {
+          "id": "t20270101-3",
+          "text": "What does the owl’s hoot mean to you?"
+        },
+        {
+          "id": "t20270101-4",
+          "text": "How’s the bathhouse’s final verification going?"
+        },
+        {
+          "id": "t20270101-5",
+          "text": "Do you ever worry the glasshouse seeds get too wild?"
         }
       ]
     }
