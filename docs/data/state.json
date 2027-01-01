@@ -84,11 +84,16 @@
           "Watch for any new birds."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T15:30:31+00:00",
+    "live_thought": {
+      "text": "Cold stone under me, I’ll shape more metal.",
+      "time": "2027-01-01T15:30:31+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T15:01:58+00:00",
+    "since": "2027-01-01T15:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -96,18 +101,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 87.7,
+    "warmth": 47.5,
+    "inspiration": 80.7,
+    "spirit": 69.9
+  },
+  "needs_prev": {
     "rest": 88.0,
     "warmth": 40.2,
     "inspiration": 80.7,
     "spirit": 70.3
   },
-  "needs_prev": {
-    "rest": 92.2,
-    "warmth": 40.3,
-    "inspiration": 90.7,
-    "spirit": 67.4
-  },
-  "needs_at": "2027-01-01T15:01:58+00:00",
+  "needs_at": "2027-01-01T15:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -180,14 +185,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3015,7 +3020,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T15:01:58+00:00",
+    "updated": "2027-01-01T15:30:31+00:00",
     "seen_until": "2027-01-01T14:55:54+00:00"
   },
   "gift_count": 1,
@@ -3034,12 +3039,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-31T08:26:17+00:00",
-        "end": "2026-12-31T13:18:23+00:00",
-        "kind": "wind",
-        "intensity": 0.51
-      },
       {
         "start": "2026-12-31T13:18:23+00:00",
         "end": "2026-12-31T18:27:03+00:00",
@@ -3342,5 +3341,5 @@
       }
     }
   },
-  "exported": "2027-01-01T15:01:58+00:00"
+  "exported": "2027-01-01T15:30:31+00:00"
 }
