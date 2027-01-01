@@ -50,7 +50,7 @@
   "plan": {
     "start": "2027-01-01T11:00:32+00:00",
     "mood": "absorbed",
-    "applied_until": "2027-01-01T12:30:33+00:00",
+    "applied_until": "2027-01-01T13:00:31+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -67,18 +67,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T13:00:30+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-01T13:00:32+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "refine the interlocking shape and repurpose cracked pieces as tiny wedges for future repairs",
+    "thought": "The cold is steady but the fire keeps humming. I have a few fresh shards and a cracked piece waiting to become a wedge. I could get more done on the puzzle befo"
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 48.7,
+    "warmth": 47.2,
     "inspiration": 100.0,
-    "spirit": 65.4
+    "spirit": 65.1
   },
   "needs_prev": {
     "rest": 100.0,
@@ -86,7 +86,7 @@
     "inspiration": 100.0,
     "spirit": 65.4
   },
-  "needs_at": "2027-01-01T13:00:30+00:00",
+  "needs_at": "2027-01-01T13:00:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3366,5 +3366,5 @@
       }
     }
   },
-  "exported": "2027-01-01T13:00:30+00:00"
+  "exported": "2027-01-01T13:00:32+00:00"
 }
