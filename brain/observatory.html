@@ -37,7 +37,8 @@
   #marginNote { position:fixed; bottom:60px; left:5%; right:5%; background:var(--panel); text-align:center; pointer-events:none; }
   #notice { position:fixed; bottom:calc(var(--dock) + 6px); left:50%; transform:translateX(-50%);
     width:max-content; max-width:86%; max-height:22vh; overflow:auto; padding:4px 9px; font-size:16px; background:var(--panel); }
-  #notice:empty, body:has(.open,.on#gamePanel,#gameChip[style*="block"],#fireChip[style*="block"]) #notice { display:none; }
+  #notice:empty { display:none; }   /* (on its own: a browser without :has drops the whole next rule) */
+  body:has(.open,.on#gamePanel,#gameChip[style*="block"],#fireChip[style*="block"]) #notice { display:none; }
   @media(max-width:680px) {
     #dock { gap:0; }
     #dock button:not(#presence, #otherbtn) span { display:none; }

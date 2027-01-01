@@ -825,6 +825,16 @@ import known  # noqa: E402
 import json as _json  # noqa: E402
 _kh = (Path(__file__).resolve().parent.parent / "docs/keep.html").read_text(encoding="utf-8")
 assert fireside.OPEN == ("const FIRE_OPEN = true;" in _kh)   # (the two switches go together)
+# the 3D library is our own copy: every file the keep page imports is there, by plain addresses (older browsers have no
+# import maps, so a bare 'three' anywhere would shut them out), and the form streamlit_app.py and keepStart rewrite
+import re as _re  # noqa: E402
+_docs = Path(__file__).resolve().parent.parent / "docs"
+_from = _re.findall(r"^import .* from '([^']*)';$", _kh, _re.M)
+assert len(_from) == 3 and all(f.startswith("./vendor/") and (_docs / f).is_file() for f in _from), _from
+assert "importmap" not in _kh
+for _js in [*_docs.glob("*.js"), *_docs.glob("dev/*.js"), *_docs.glob("vendor/**/*.js")]:
+    for _f in _re.findall(r"""^(?:import|\}) .*?from ['"]([^'"]+)['"]""", _js.read_text(encoding="utf-8"), _re.M):
+        assert _f.startswith(".") and (_js.parent / _f.split("?")[0]).is_file(), (_js.name, _f)
 # how a visitor chose to look by the fire: only listed options pass, nothing chosen = the old random look, the choice
 # rides above the random part, and the page's lists match fireside's in the same order
 _cjs = (Path(__file__).resolve().parent.parent / "docs/creatures.js").read_text(encoding="utf-8")

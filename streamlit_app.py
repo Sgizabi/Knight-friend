@@ -298,6 +298,8 @@ svgs = {g["file"]: read_text(f"docs/{g['file']}") or "" for g in keep_state.get(
 keep_page = (APP / "docs" / "keep.html").read_text(encoding="utf-8")
 # In the browser the keep re-reads its state from the website (GitHub Pages) every minute.
 asset_base = os.environ.get("KEEP_ASSET_BASE") or PAGES or (f"{RAW}/docs/" if RAW else None)   # (KEEP_ASSET_BASE: local tests)
+# The 3D library sits beside keep.html on the website; inside this page its address has to be given in full.
+keep_page = keep_page.replace("from './vendor/", f"from '{asset_base or './'}vendor/")
 payload = json.dumps({"state": keep_state, "svgs": svgs, "asset_base": asset_base})
 GAMES_SHOWN = games.OPEN or "games" in st.query_params
 FIRE_SHOWN = fireside.OPEN or "fire" in st.query_params

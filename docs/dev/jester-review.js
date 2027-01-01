@@ -17,7 +17,7 @@
 //   (the check also flags SALUTE-LIKE ARM: nearly straight, raised forward above level, palm down)
 // Options (last argument): { mood: 'cheeky', hour: 13, max: 40, views: [...], yaw: 0 }
 
-import * as THREE from 'three';
+import * as THREE from '../vendor/three-0.160.0/three.module.js';
 const K = () => window.__keep, PV = () => window.__preview;
 const jest = () => PV().root.userData.jest;
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

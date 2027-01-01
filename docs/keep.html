@@ -124,15 +124,92 @@
   #dayPanel p { margin:2px 0 8px; white-space:pre-line; overflow-wrap:anywhere; } #dayPanel small { color:var(--dim); font-size:15px; }
   #dayClose { float:right; font:inherit; font-size:17px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:99px; padding:0 10px; min-height:30px; cursor:pointer; }
   @media (max-width:620px) { #dayPanel { left:8px; right:8px; width:auto; } }
+  /* said in the view's place when it can't start, or is very slow to (keepStart, below) */
+  #nostart { position:absolute; inset:0; box-sizing:border-box; padding:16px; display:grid; place-content:center; place-content:safe center; justify-items:center; gap:8px; overflow:auto; text-align:center; font-size:20px; line-height:1.25; }
+  #nostart[hidden] { display:none; }
+  #nostart b { font-weight:normal; font-size:26px; color:var(--ember); } #nostart p { margin:0; max-width:34em; } #nostart a { color:var(--ember); }
+  body.nostart :is(#who, #top, #caption, #details, .bubble), body.nostart #dock button:not(#presence) { display:none !important; }
+  body.nostart #presence { pointer-events:none; }
 </style>
-<script type="importmap">
-{ "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-</script>
 </head>
 <body>
-<div id="view"></div>
+<div id="view"><div id="nostart" role="alert" hidden></div></div>
+<script>
+// If the 3D view can't start, say so and why, rather than "Finding the knight…" for ever. A plain script, apart from
+// the module below, because that one may never run; and in old-fashioned code (var, no ?. or =>), so that a browser too
+// old for the rest can still read this. Whatever it says goes away if the first frame is drawn after all.
+window.keepStart = (function () {
+  // (the two newer built-ins used all over the keep, for browsers from before 2022)
+  function at(i) { i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; }
+  [Array, String].forEach(function (C) {
+    if (!C.prototype.at) Object.defineProperty(C.prototype, 'at', { value: at, writable: true, configurable: true });
+  });
+  if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+  var box = document.getElementById('nostart'), began = false, ran = false, drawn = false, again = false;
+  // The library's second home, for when our own website can't be reached: a public copy of this same repository.
+  var SECOND = 'https://cdn.jsdelivr.net/gh/Sgizabi/Knight-friend@main/docs/';
+  var WHY = {
+    load: 'Part of it didn\'t load. An ad or script blocker can cause this: try turning it off for this site, then reload the page. It could also be a connection problem.',
+    graphics: 'This browser isn\'t allowing 3D graphics. In its settings, turn on graphics acceleration (also called hardware acceleration), then restart the browser. If it is already on, try another browser.',
+    old: 'This browser is too old to show it. Try updating it, or use another browser.',
+    other: 'Something went wrong while it was starting. Reload the page. If that doesn\'t help, update this browser or try another one.',
+    slow: 'A slow connection or an ad or script blocker can cause this. If it finishes loading, it will appear here by itself.'
+  };
+  function line(tag, text) { var e = document.createElement(tag); e.textContent = text; box.appendChild(e); return e; }
+  function say(why) {
+    if (drawn) return;
+    var failed = why !== 'slow', title = failed ? 'The 3D view couldn\'t start' : 'The 3D view is taking a long time to load';
+    box.textContent = '';
+    line('b', title); line('p', WHY[why]);
+    if (window.frameElement) line('p', 'The rest of this page still works.');
+    else {
+      var p = line('p', 'You can still read his diary on '), a = document.createElement('a');
+      a.href = 'https://knight-friend.streamlit.app'; a.textContent = 'his home page';
+      p.appendChild(a); p.appendChild(document.createTextNode('.'));
+    }
+    box.hidden = false;
+    document.body.classList[failed ? 'add' : 'remove']('nostart');
+    if (failed && window.keepStatus) window.keepStatus(title, false, '');
+  }
+  function graphics() {
+    try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  }
+  function failed(why) {
+    if (drawn) return;
+    clearTimeout(slow);
+    say(why || (graphics() ? 'other' : 'graphics'));
+  }
+  var slow = setTimeout(function () { if (!ran) say('slow'); }, 20000);
+  // An error before the module has begun is someone else's (an extension's, say) while the library is still on its way,
+  // unless this browser can't read the code at all. Any other gets a moment for the first frame to arrive anyway.
+  function onError(e) {
+    var unread = !began && e.error instanceof SyntaxError;
+    if (began || unread) setTimeout(function () { failed(unread && 'old'); }, 1500);
+  }
+  addEventListener('error', onError);
+  if (!('noModule' in document.createElement('script'))) failed('old');
+  return {
+    began: function () { began = true; },
+    // the module, or something it imports, couldn't be fetched: once more from the second home, then say so
+    blocked: function (script) {
+      if (again) return failed('load');
+      again = true;
+      var next = document.createElement('script');
+      next.type = 'module';
+      next.onerror = function () { failed('load'); };
+      next.textContent = script.textContent.replace(/^(import .* from ')[^']*\/(vendor\/[^']*';)$/gm, '$1' + SECOND + '$2');
+      script.parentNode.replaceChild(next, script);
+    },
+    ran: function () { ran = true; clearTimeout(slow); },   // (the first frame waits while the page is out of sight: that isn't slowness)
+    drawn: function () {
+      drawn = true; clearTimeout(slow); removeEventListener('error', onError);
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.body.classList.remove('nostart');
+    }
+  };
+})();
+</script>
 <div id="who" class="panel"><div id="folk" role="group" aria-label="Whom to follow"><button data-who="him"></button><button data-who="other"></button></div><h1 id="name"></h1><small id="epithet"></small><div id="needs"></div></div>
 <div id="top">
   <span id="wx"></span>
@@ -172,10 +249,13 @@
 <div id="fireChip" class="panel" role="button" tabindex="0"></div>
 <div id="caption" class="panel"></div>
 <script id="knight-data" type="application/json">__DATA__</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+<script type="module" onerror="keepStart.blocked(this)">
+// (our own copy of three.js. Given as plain addresses, not an import map: browsers before 2023 have none. streamlit_app.py
+// puts the website's address in front of these three, and blocked() above the second home's)
+import * as THREE from './vendor/three-0.160.0/three.module.js';
+import { OrbitControls } from './vendor/three-0.160.0/addons/controls/OrbitControls.js';
+import { mergeGeometries } from './vendor/three-0.160.0/addons/utils/BufferGeometryUtils.js';
+window.keepStart?.began();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -212,8 +292,14 @@ let state = injected ? injected.state : null;
 // =====================================================================================
 // (?demo&webgl1: as a browser without WebGL 2 sees it, for the WebGL 1 check in docs/dev/webgl1-check.js)
 const oldGL = DEMO && params.has('webgl1') ? document.createElement('canvas') : null;
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance',
-  ...(oldGL ? { canvas: oldGL, context: oldGL.getContext('webgl', { antialias: true }) } : {}) });
+// Some graphics chips and drivers refuse the smoothed, full-power kind of drawing but allow the plain kind: ask for that next.
+function makeRenderer() {
+  const best = { antialias: true, powerPreference: 'high-performance',
+    ...(oldGL ? { canvas: oldGL, context: oldGL.getContext('webgl', { antialias: true }) } : {}) };
+  try { return new THREE.WebGLRenderer(best); }
+  catch (e) { if (oldGL) throw e; return new THREE.WebGLRenderer({ antialias: false }); }
+}
+const renderer = makeRenderer();
 // WebGL 1 has the derivative functions (fwidth, dFdx: crisp stars, the ridges' faces) only by extension, nearly
 // everywhere; where it lacks even that, the sky and ridges take a plainer path (DERIV undefined) rather than fail.
 const DERIV = renderer.capabilities.isWebGL2 || renderer.extensions.has('OES_standard_derivatives');
@@ -5749,7 +5835,8 @@ applyState(state || {});
 refresh(); setInterval(refresh, 60000);
 refreshVisits(); setInterval(refreshVisits, 150000);   // ~24 times an hour at most, well within GitHub's limit
 resize();
-requestAnimationFrame(tick);
+requestAnimationFrame(ms => { tick(ms); window.keepStart?.drawn(); });
+window.keepStart?.ran();
 if (params.has('mock')) setTimeout(() => import(`./dev/games-mock.js?v=${Date.now()}`).catch(e => console.warn('mock', e)), 0);
 if (DEMO && params.has('nbtest')) setTimeout(() => import(`./dev/nb-test.js?v=${Date.now()}`).then(m => m.panel()).catch(e => console.warn('nbtest', e)), 0);   // (the Neighbours' live visits, one by one: docs/dev/nb-test.js)   // (a practice stone for trying the games: docs/dev/games-mock.js)
 window.__keep = { fire: { update: v => fireUpdate(v), get guest() { return FS.guest; }, get fs() { return FS; } },   // (sit by the fire, for testing: hand it a sitting as the home page would)

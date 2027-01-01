@@ -9,7 +9,10 @@ dev = Path(__file__).parent
 
 
 def serve(route):
-    name = Path(urlsplit(route.request.url).path).name
+    path = urlsplit(route.request.url).path
+    name = Path(path).name
+    if '/vendor/' in path and (docs/path[path.index('vendor/'):]).is_file():   # (the keep's own copy of three.js)
+        return route.fulfill(path=docs/path[path.index('vendor/'):], content_type='text/javascript')
     if name in ('OrbitControls.js', 'BufferGeometryUtils.js', 'three.module.js'):
         return route.fulfill(path=assets/name, headers={'Access-Control-Allow-Origin':'*'})
     if name == 'keep.html':

@@ -19,6 +19,7 @@ for part in ("world", "docs", "brain"):
     shutil.copytree(REPO / part, T / part, ignore=shutil.ignore_patterns("__pycache__"))
 shutil.copy(REPO / "streamlit_app.py", T / "streamlit_app.py")
 os.environ["KNIGHT_ROOT"] = str(T)
+os.environ["KEEP_ASSET_BASE"] = "https://keep.test/"
 # a question of its own with no options, so the written-answer form shows
 (T / "world" / "asks.json").write_text(json.dumps({"current": {
     "id": "a202601010900", "time": "2026-01-01T09:00:00+00:00", "text": "What should I build first?",
@@ -106,6 +107,9 @@ at.run()
 assert not at.exception, at.exception
 assert sys.modules["llm"].Brain is not brain_before_update, "the page kept brain code from before the update"
 assert next(m.value for m in at.metric if m.label == "Gifts he has kept") == "1"
+# the keep inside the page loads its 3D library from the website, in full (a relative address means nothing in there)
+_keep = next(s for s in (str(e.proto) for e in at.get("iframe")) if "three.module.js" in s)
+assert _keep.count("https://keep.test/vendor/three") == 3 and "./vendor/three" not in _keep
 
 # 2. a letter, all the way to the mailbox
 fields = {w.label: w for w in at.text_input}
