@@ -54,7 +54,7 @@ def signs(labels):
 
 
 # What some of the tabs say. The code, the signs and the groups below keep the short names.
-TITLES = {"New": "What's New", "Visit": "Visit {}", "Games": "Play with {}", "Letters": "Write to {}", "About": "About {}"}
+TITLES = {"New": "What's New", "Visit": "Visit {}", "Games": "Play with {}", "Letters": "Write to {}", "About": "About the keep"}
 INVITES = {
     "Visit": "Knock, leave a gift, light a candle, or ask to sit by his fire.",
     "Games": "Call him over to the game stone. He may say yes, or not today.",

@@ -533,9 +533,24 @@ _page = whatsnew.page(_t - _dt.timedelta(days=1), _news, _newest, _tabs, _say, l
 assert "PRIVATE" not in _page and f'value="{_tabs.index("Letters")}"' in _page and "Write to &lt;Ro&gt;" in _page
 assert "Next time" not in whatsnew.page(None, None, 0, _tabs, _say, str)
 assert "Nothing new" in whatsnew.page(_t, [], 0, _tabs, _say, str) and "Next time you come by" in whatsnew.page(None, [], 0, _tabs, _say, str)
-assert _labels[1] == "What's New" and _labels[-1] == "About Rooken"
+assert _labels[1] == "What's New" and _labels[-1] == "About the keep"
 assert any("Next time you come by" in h.proto.body for h in at.tabs[1].get("html"))
 assert not any("happening" in h.proto.body for h in at.tabs[0].get("html"))
+# About: both residents, each while he is shown; what a visitor can do, only while it is open; nobody's words as code
+import about  # noqa: E402
+_about = "".join(h.proto.body for h in at.tabs[-1].get("html"))
+assert "<h2>Meet Rooken</h2>" in _about and "Orren" not in _about and "Gemini" not in _about   # (nobody else is shown here)
+_who, _him = {"name": "<Ro> of", "epithet": "the <b>"}, {"name": "<Or>", "epithet": " the  <i>Walker "}
+_say2 = home.titles(list(home.SIGNS), _who)
+_full = about.page(_who, _him, _say2 | {"Games": "Play"}, "https://x.test/", True, True, False, "https://x.test/", "a/b")
+assert "Meet the residents" in _full and "calls himself the &lt;i&gt;Walker." in _full and "&lt;Or&gt; can’t receive visitors yet" in _full
+assert "named himself &lt;Ro&gt; of the &lt;b&gt;." in _full and not any(x in _full for x in ("<Ro>", "<Or>", "<b>", "<i>"))
+assert "drawings on the walls" not in _full and "drawings on the walls" in about.page(_who, {}, _say2, drawings=True)
+assert "sit by his fire" in _full and "challenge him to a game in <em>Play</em>" in _full and "Google’s Gemini" in _full
+_shut = about.page(_who, {}, _say2, "https://x.test/", fire=False, games=False)
+assert not any(x in _shut.lower() for x in ("by his fire", "by the fire", "game", "gemini", "orren", "&lt;or", "residents", "github.com"))
+assert about.page({}, None, _say2).count("<img") == 0 and "born without a name" in about.page({}, None, _say2)
+assert all((about.PICTURES / (x.split("about/")[1])).is_file() for x in __import__("re").findall(r'src="([^"]+)"', _full)) and _full.count("<img") == 5
 # (brain/observatory.html opens these two by their place)
 assert (_labels.index("Diary"), _labels.index("Bestiary")) == (2, 4)
 # 9. Only the public Bestiary can reveal an illustration. The record can

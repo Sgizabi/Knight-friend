@@ -95,6 +95,28 @@ def read_lines(rel):
     return rows
 
 
+@st.cache_resource(show_spinner=False)
+def last_heard():
+    return {}
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def other_resident():
+    """The second resident as the website tells of him (a branch of his own: studies/resident-site/send.py), or {}
+    while he isn't shown. If GitHub doesn't answer, whatever was last heard of him stands."""
+    kept = last_heard()
+    try:
+        told = json.loads(_fetch(f"https://raw.githubusercontent.com/{META['repo']}/orren/resident.json") if REMOTE
+                          else read_text("docs/data/resident.json") or "{}")
+        kept["him"] = told if isinstance(told, dict) and told.get("name") and not told.get("hidden") else {}
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            kept["him"] = {}
+    except (OSError, ValueError) as err:
+        print(f"[home page] couldn't read the second resident: {type(err).__name__}", file=sys.stderr)
+    return kept.get("him") or {}
+
+
 def when(stamp):
     try:
         moment = dt.datetime.fromisoformat(stamp)
@@ -139,7 +161,7 @@ if META.get("repo"):
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
 BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "possessions",
-                 "field_guide", "chronicle", "home", "whatsnew", "guidebook")
+                 "field_guide", "chronicle", "home", "whatsnew", "guidebook", "about")
 
 
 def fresh_brain():
@@ -164,6 +186,7 @@ try:            # the live app (its key is a Streamlit secret): real calls are v
     sys.modules["llm"].LIVE = sys.modules["llm"].LIVE or "groq_api_key" in st.secrets
 except Exception:
     pass
+import about  # noqa: E402
 import fireside  # noqa: E402
 import home  # noqa: E402
 import guidebook  # noqa: E402
@@ -1411,80 +1434,5 @@ with tabs["Letters"]:
 
 # ------------------------------------------------------------------ about
 with tabs["About"]:
-    name = identity.get("name") or "the knight"
-    epithet = identity.get("epithet") or ""
-    keep_link = f"{pages_url}keep.html" if pages_url else ""
-    company = "".join(line for shown, line in (
-        (FIRE_SHOWN, f'- **Ask to sit by his fire** on the *{titles["Visit"]}* tab. One person at a time, and he may say no.\n'),
-        (GAMES_SHOWN, f'- **Play with him** at the game stone (the *{titles["Games"]}* tab). He may say yes, or not today.\n')) if shown)
-    live_company = " He also answers live if you sit by his fire or play with him." if company else ""
-    st.markdown(f"""
-### Who is {escape(name)}?
-
-{escape(name)} {escape(epithet)} is an AI knight living on his own in a stone keep. Nobody controls
-what he does: he decides for himself, every day, and his life plays out in the 3D keep on the
-*Keep* tab.
-
-**He named himself.** When he was born, he chose his name and wrote his own character sheet: his
-voice, quirks, fears and values (see the *Mind* tab). His hobbies weren't scripted; they grow and
-fade from what he actually chooses to do.
-
-### How he lives
-
-1. **He wakes about every two hours**, plus a longer evening by the fire. An alarm triggers this,
-   so it happens whether or not anyone is watching.
-2. **He reads his memories:** his diary, the story of his life so far, how he feels (rest, warmth,
-   inspiration, spirit), and any letters waiting at the gate.
-3. **He decides what to do:** mend part of the keep, draw, write, read up on something, build a
-   small web page, craft an object, rest or sleep.
-4. **He writes in his diary, chooses his mood, and plans the next couple of hours.**
-
-His drawings hang on the keep's walls, his projects stand as books on his shelf, his writings lie
-as scrolls on his desk, and the objects he designs appear in the keep.
-
-### What's live, and what's played back
-
-- **Live:** when the badge says *awake, thinking* and the fire flares, he really is thinking right
-  then. The page catches up within a minute or two.{live_company}
-- **Played back:** between wake-ups he isn't thinking. What you see is the plan he made at his last
-  wake-up, acted out on the real clock (everyone sees the same thing at the same time).
-- **Just for you:** breathing, his posture, the way his mood shows in his body, waving back when you
-  click him, and tossing a log on the fire are animated on your screen and never reach his mind.
-
-### What you can do
-
-- **Watch him.** The camera follows him by default; press **F** (or use WASD) to fly around freely.
-- **See what you missed** on the *{titles["New"]}* tab. A small dot there means something has happened since you last came.
-- **Say hello.** Click him and he waves. Click things in the keep to learn what they are.
-- **Come to the gate** (the *{titles["Visit"]}* tab, no passcode): knock, leave a small gift by the door, light a
-  candle in the window in the evening, or leave a question card. He notices on his next wake-up,
-  and may answer a card or leave something at the gate in return.
-{company}- **Write him a letter** on the *{titles["Letters"]}* tab (you'll need the passcode from the keeper). He reads
-  letters on his next wake-up and may write back, or may not. He has a mind of his own, so he
-  might not take your suggestions!
-
-### Is it safe?
-
-Letters are checked before he reads them, they're shown to him as letters (never as orders), and
-what he writes after reading one is checked again before it's published. Letters and his replies
-are public, so sign with a first name or nickname.
-
-### What this page remembers about you
-
-When you were last here, how far you've read in *{titles["New"]}*, and how you chose to look by the fire. These stay in small cookies in your own browser. The page doesn't save them anywhere else, and
-when you were last here never reaches {escape(name)}. If you knock, leave something or sit by the fire,
-a random code is kept there too, so he can know you've come before. If he uses a gift you left,
-*{titles["New"]}* can show its latest use while he still has it.
-Anyone sharing this browser can see the same updates. Game records go by the name you give.
-
-### What powers him
-
-A free AI model (from Groq) for his mind, GitHub for his memory and wake-ups, GitHub Pages for his
-own website, and Streamlit for this page. It costs nothing to run.
-
-*Inspired in part by [Pino](https://pinos.world) by 3eyes. The knight, his keep and his writing are
-his own.*
-""")
-    if keep_link:
-        st.markdown(f"[Open the keep full screen]({keep_link}) · [His own website]({pages_url})"
-                    + (f" · [How it's built (GitHub)](https://github.com/{META['repo']})" if META.get("repo") else ""))
+    st.html(about.page(identity, other_resident(), titles, asset_base or "", FIRE_SHOWN, GAMES_SHOWN, GALLERY_SHOWN,
+                       pages_url, META.get("repo") or ""))
