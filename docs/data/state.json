@@ -95,11 +95,16 @@
           "Better stack them tighter."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T19:30:32+00:00",
+    "live_thought": {
+      "text": "Stone wedges cut, steady hands, quiet.",
+      "time": "2027-01-01T19:30:32+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T19:02:02+00:00",
+    "since": "2027-01-01T19:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -107,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 78.2,
+    "warmth": 61.1,
+    "inspiration": 62.0,
+    "spirit": 72.2
+  },
+  "needs_prev": {
     "rest": 78.3,
     "warmth": 53.7,
     "inspiration": 62.0,
     "spirit": 72.7
   },
-  "needs_prev": {
-    "rest": 81.7,
-    "warmth": 52.4,
-    "inspiration": 72.0,
-    "spirit": 70.2
-  },
-  "needs_at": "2027-01-01T19:02:02+00:00",
+  "needs_at": "2027-01-01T19:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -191,14 +196,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3026,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T19:02:02+00:00",
+    "updated": "2027-01-01T19:30:32+00:00",
     "seen_until": "2027-01-01T18:55:58+00:00"
   },
   "gift_count": 1,
@@ -3344,5 +3349,5 @@
       }
     }
   },
-  "exported": "2027-01-01T19:02:02+00:00"
+  "exported": "2027-01-01T19:30:33+00:00"
 }
