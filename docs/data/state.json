@@ -85,15 +85,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T04:00:35+00:00",
+    "applied_until": "2027-01-01T04:30:32+00:00",
     "live_thought": {
-      "text": "Owl hoots, stone jokes linger, I’ll stand by the woodshed.",
-      "time": "2027-01-01T04:00:35+00:00"
+      "text": "Stone jokes about my back, but I’ll check woodshed.",
+      "time": "2027-01-01T04:30:32+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T04:00:36+00:00",
+    "since": "2027-01-01T04:30:32+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -101,18 +101,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 70.3,
+    "warmth": 74.1,
+    "inspiration": 92.9,
+    "spirit": 72.0
+  },
+  "needs_prev": {
     "rest": 59.8,
     "warmth": 75.6,
     "inspiration": 92.4,
     "spirit": 72.5
   },
-  "needs_prev": {
-    "rest": 49.3,
-    "warmth": 77.1,
-    "inspiration": 91.9,
-    "spirit": 73.0
-  },
-  "needs_at": "2027-01-01T04:00:36+00:00",
+  "needs_at": "2027-01-01T04:30:32+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -185,14 +185,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3020,7 +3020,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T04:00:35+00:00",
+    "updated": "2027-01-01T04:30:32+00:00",
     "seen_until": "2027-01-01T02:25:31+00:00"
   },
   "gift_count": 1,
@@ -3255,7 +3255,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.14,
+        "grown": 0.15,
         "leaving": false
       },
       {
@@ -3319,5 +3319,5 @@
       }
     }
   },
-  "exported": "2027-01-01T04:00:36+00:00"
+  "exported": "2027-01-01T04:30:32+00:00"
 }
