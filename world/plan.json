@@ -35,5 +35,10 @@
         "Maybe I should split a log for the forge."
       ]
     }
-  ]
+  ],
+  "applied_until": "2027-01-01T03:30:37+00:00",
+  "live_thought": {
+    "text": "The fire flickers, stone jokes whisper in the dark.",
+    "time": "2027-01-01T03:30:37+00:00"
+  }
 }
