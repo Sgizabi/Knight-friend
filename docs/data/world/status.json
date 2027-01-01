@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-01T22:55:39+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2027-01-01T22:56:42+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "keep the puzzle progressing and test the new wedge before the roof wind picks up",
-  "thought": "I’ve been at the stone‑fit puzzle too long. The pieces are neat but the night is coming and the fire could use a log."
+  "note": "",
+  "thought": ""
 }
