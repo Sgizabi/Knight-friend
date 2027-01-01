@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-24T17:01:47+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "spark",
-    "text": "I walked the courtyard again, thumb on each stone, and the wind knocked a loose tile loose. I nudged it back and muttered that the stone still thinks it's a puzzle. A sparrow perched on the new fence and stared before flitting off.",
-    "creations": []
-  },
-  {
     "time": "2026-12-24T19:01:46+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -548,6 +539,14 @@
     "mood": "restless",
     "emote": "question",
     "text": "I went over the courtyard wall again and pulled out three more cracked shards. I set them aside as tiny wedges. A hare nosed around the woodpile and almost knocked a log over. The snow is piling faster than I expected, so the roof worries me a bit more.",
+    "creations": []
+  },
+  {
+    "time": "2027-01-01T01:31:38+00:00",
+    "activity": "wander",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I walked the north path past the stone-nook cabin. The wind nudged a loose shingle off the roof. I tucked the piece into my pocket for later. A fox trotted by, ears up, then vanished into the plain. The overcast kept the fire low.",
     "creations": []
   }
 ]

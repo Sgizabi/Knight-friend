@@ -1,55 +1,61 @@
 {
-  "start": "2026-12-31T23:31:38+00:00",
+  "start": "2027-01-01T01:31:38+00:00",
   "mood": "restless",
   "steps": [
     {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Log pile looks steady, but snow might add weight.",
-        "Need to check that last log is secure."
-      ]
-    },
-    {
       "place": "fire",
       "action": "sit",
-      "minutes": 15,
-      "emote": "dots",
-      "note": "",
+      "minutes": 20,
+      "emote": "spark",
+      "note": "warm up",
       "thoughts": [
-        "Fire is steady, good for the hands.",
-        "Maybe I should add a few more kindling."
+        "Cold stone still bites.",
+        "Fire seems sleepy."
       ]
     },
     {
-      "place": "desk",
-      "action": "write",
-      "minutes": 25,
-      "emote": "spark",
-      "note": "",
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "repair a loose shingle on roof",
       "thoughts": [
-        "Log the new wedges.",
-        "Record the hare's path for later."
+        "Shingle fits better than my jokes.",
+        "Hope this holds the next snow."
+      ]
+    },
+    {
+      "place": "bookshelf",
+      "action": "read",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "check notes on stone‑fit puzzles",
+      "thoughts": [
+        "Need a new pattern.",
+        "Maybe use a bigger wedge."
       ]
     },
     {
       "place": "stone-nook",
       "action": "gaze",
       "minutes": 20,
-      "emote": "cloud",
-      "note": "",
+      "emote": "sigh",
+      "note": "watch the fox trail",
       "thoughts": [
-        "Snow blankets everything, looks like sugar.",
-        "Wonder if the roof will hold the next drift."
+        "Fox left fresh prints.",
+        "Could follow them tomorrow."
+      ]
+    },
+    {
+      "place": "bedroll",
+      "action": "sleep",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "rest before night",
+      "thoughts": [
+        "Body feels like old armor.",
+        "Dream of less snow."
       ]
     }
-  ],
-  "applied_until": "2027-01-01T01:00:37+00:00",
-  "live_thought": {
-    "text": "Stone jokes whisper as the fire cracks, keeping the night at bay",
-    "time": "2027-01-01T01:00:37+00:00"
-  }
+  ]
 }

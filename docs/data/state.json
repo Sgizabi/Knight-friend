@@ -43,79 +43,85 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 347,
-    "last_wake": "2026-12-31T23:31:38+00:00",
+    "wakeups": 348,
+    "last_wake": "2027-01-01T01:31:38+00:00",
     "nights_slept_through": 167
   },
   "plan": {
-    "start": "2026-12-31T23:31:38+00:00",
+    "start": "2027-01-01T01:31:38+00:00",
     "mood": "restless",
     "steps": [
       {
-        "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Log pile looks steady, but snow might add weight.",
-          "Need to check that last log is secure."
-        ]
-      },
-      {
         "place": "fire",
         "action": "sit",
-        "minutes": 15,
-        "emote": "dots",
-        "note": "",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "warm up",
         "thoughts": [
-          "Fire is steady, good for the hands.",
-          "Maybe I should add a few more kindling."
+          "Cold stone still bites.",
+          "Fire seems sleepy."
         ]
       },
       {
-        "place": "desk",
-        "action": "write",
-        "minutes": 25,
-        "emote": "spark",
-        "note": "",
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "question",
+        "note": "repair a loose shingle on roof",
         "thoughts": [
-          "Log the new wedges.",
-          "Record the hare's path for later."
+          "Shingle fits better than my jokes.",
+          "Hope this holds the next snow."
+        ]
+      },
+      {
+        "place": "bookshelf",
+        "action": "read",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "check notes on stone‑fit puzzles",
+        "thoughts": [
+          "Need a new pattern.",
+          "Maybe use a bigger wedge."
         ]
       },
       {
         "place": "stone-nook",
         "action": "gaze",
         "minutes": 20,
-        "emote": "cloud",
-        "note": "",
+        "emote": "sigh",
+        "note": "watch the fox trail",
         "thoughts": [
-          "Snow blankets everything, looks like sugar.",
-          "Wonder if the roof will hold the next drift."
+          "Fox left fresh prints.",
+          "Could follow them tomorrow."
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 20,
+        "emote": "zzz",
+        "note": "rest before night",
+        "thoughts": [
+          "Body feels like old armor.",
+          "Dream of less snow."
         ]
       }
-    ],
-    "applied_until": "2027-01-01T01:30:33+00:00",
-    "live_thought": {
-      "text": "Stone jokes whisper as the fire cracks, keeping the night at bay",
-      "time": "2027-01-01T01:00:37+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-01T01:30:35+00:00",
-    "place": "window",
-    "action": "pace",
+    "awake": false,
+    "since": "2027-01-01T01:31:38+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "walk around the courtyard to clear my mind and check the roof edges",
-    "thought": "The stone puzzles have taken all my focus today. I need a break and some fresh eyes on the keep."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 57.0,
+    "rest": 54.0,
     "warmth": 64.7,
-    "inspiration": 51.3,
-    "spirit": 72.4
+    "inspiration": 63.3,
+    "spirit": 75.2
   },
   "needs_prev": {
     "rest": 55.8,
@@ -123,7 +129,7 @@
     "inspiration": 51.3,
     "spirit": 72.9
   },
-  "needs_at": "2027-01-01T01:30:35+00:00",
+  "needs_at": "2027-01-01T01:31:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3031,8 +3037,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T01:00:37+00:00",
-    "seen_until": "2026-12-31T23:25:34+00:00"
+    "updated": "2027-01-01T01:31:38+00:00",
+    "seen_until": "2027-01-01T01:25:33+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3325,5 +3331,5 @@
       }
     }
   },
-  "exported": "2027-01-01T01:30:35+00:00"
+  "exported": "2027-01-01T01:31:39+00:00"
 }
