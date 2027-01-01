@@ -43,89 +43,62 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 348,
-    "last_wake": "2027-01-01T01:31:38+00:00",
+    "wakeups": 349,
+    "last_wake": "2027-01-01T02:40:42+00:00",
     "nights_slept_through": 167
   },
   "plan": {
-    "start": "2027-01-01T01:31:38+00:00",
-    "mood": "restless",
+    "start": "2027-01-01T02:40:42+00:00",
+    "mood": "absorbed",
     "steps": [
       {
         "place": "fire",
         "action": "sit",
-        "minutes": 20,
-        "emote": "spark",
-        "note": "warm up",
-        "thoughts": [
-          "Cold stone still bites.",
-          "Fire seems sleepy."
-        ]
-      },
-      {
-        "place": "workbench",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "repair a loose shingle on roof",
-        "thoughts": [
-          "Shingle fits better than my jokes.",
-          "Hope this holds the next snow."
-        ]
-      },
-      {
-        "place": "bookshelf",
-        "action": "read",
-        "minutes": 20,
-        "emote": "dots",
-        "note": "check notes on stone‑fit puzzles",
-        "thoughts": [
-          "Need a new pattern.",
-          "Maybe use a bigger wedge."
-        ]
-      },
-      {
-        "place": "stone-nook",
-        "action": "gaze",
-        "minutes": 20,
+        "minutes": 30,
         "emote": "sigh",
-        "note": "watch the fox trail",
+        "note": "Warm up before bed",
         "thoughts": [
-          "Fox left fresh prints.",
-          "Could follow them tomorrow."
+          "The fire is stubborn but steady.",
+          "Hope the logs last the night."
         ]
       },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 90,
         "emote": "zzz",
-        "note": "rest before night",
+        "note": "Rest to restore rest",
         "thoughts": [
-          "Body feels like old armor.",
-          "Dream of less snow."
+          "Dreams of stone fitting together.",
+          "Sleep will ease the ache."
+        ]
+      },
+      {
+        "place": "woodshed",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "question",
+        "note": "Check log count",
+        "thoughts": [
+          "Do we have enough for tomorrow?",
+          "Maybe I should split a log for the forge."
         ]
       }
-    ],
-    "applied_until": "2027-01-01T02:30:31+00:00",
-    "live_thought": {
-      "text": "Stone under my hammer feels like old gossip.",
-      "time": "2027-01-01T02:00:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-01T02:39:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2027-01-01T02:40:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue counting stones in the courtyard wall and note any new cracks",
-    "thought": "The snow keeps building up and the roof worries me, but the stone puzzle pieces are still unsorted and I can keep checking the wall for cracks."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 43.8,
+    "rest": 40.8,
     "warmth": 68.7,
-    "inspiration": 87.8,
+    "inspiration": 91.5,
     "spirit": 74.0
   },
   "needs_prev": {
@@ -134,7 +107,7 @@
     "inspiration": 63.3,
     "spirit": 74.6
   },
-  "needs_at": "2027-01-01T02:39:39+00:00",
+  "needs_at": "2027-01-01T02:40:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3042,8 +3015,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T02:00:36+00:00",
-    "seen_until": "2027-01-01T01:25:33+00:00"
+    "updated": "2027-01-01T02:40:42+00:00",
+    "seen_until": "2027-01-01T02:25:31+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3335,5 +3308,5 @@
       }
     }
   },
-  "exported": "2027-01-01T02:39:39+00:00"
+  "exported": "2027-01-01T02:40:42+00:00"
 }
