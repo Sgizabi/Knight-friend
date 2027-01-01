@@ -103,12 +103,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2027-01-01T01:00:37+00:00",
+    "awake": true,
+    "since": "2027-01-01T01:30:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -119,11 +119,11 @@
   },
   "needs_prev": {
     "rest": 55.8,
-    "warmth": 64.6,
-    "inspiration": 48.7,
-    "spirit": 73.5
+    "warmth": 63.6,
+    "inspiration": 51.3,
+    "spirit": 72.9
   },
-  "needs_at": "2027-01-01T01:00:37+00:00",
+  "needs_at": "2027-01-01T01:30:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3261,7 +3261,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-0",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.13,
+        "grown": 0.14,
         "leaving": false
       },
       {
@@ -3325,5 +3325,5 @@
       }
     }
   },
-  "exported": "2027-01-01T01:00:37+00:00"
+  "exported": "2027-01-01T01:30:31+00:00"
 }
