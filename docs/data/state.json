@@ -92,7 +92,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T18:30:49+00:00",
+    "applied_until": "2027-01-01T19:00:58+00:00",
     "live_thought": {
       "text": "The fire crackles, stone stays cold, I feel steady.",
       "time": "2027-01-01T18:30:49+00:00"
@@ -100,18 +100,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T19:00:57+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-01T19:00:59+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "fit the new stone piece and test the next gap",
+    "thought": "The puzzle pieces are still loose, and I have a spare wedge in my pocket."
   },
   "needs": {
-    "rest": 81.7,
-    "warmth": 52.4,
+    "rest": 82.3,
+    "warmth": 53.7,
     "inspiration": 72.0,
-    "spirit": 70.2
+    "spirit": 69.7
   },
   "needs_prev": {
     "rest": 81.7,
@@ -119,7 +119,7 @@
     "inspiration": 72.0,
     "spirit": 70.2
   },
-  "needs_at": "2027-01-01T19:00:57+00:00",
+  "needs_at": "2027-01-01T19:00:59+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3345,5 +3345,5 @@
       }
     }
   },
-  "exported": "2027-01-01T19:00:57+00:00"
+  "exported": "2027-01-01T19:00:59+00:00"
 }
