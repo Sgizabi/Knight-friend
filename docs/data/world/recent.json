@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-25T13:01:40+00:00",
-    "activity": "stone-fit-puzzle",
-    "label": "Stone‑Fit Puzzle",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I spent the morning packing the latest stone puzzle into a small box. The pieces fit tighter than I expected, so I added a thin wooden divider. Snow drifts against the window, and a crow perched on the eaves watching me work. I noticed a faint crack near the hearth that I’ll seal later.",
-    "creations": []
-  },
-  {
     "time": "2026-12-25T15:01:40+00:00",
     "activity": "stone-counting",
     "label": "Stone Counting",
@@ -548,6 +539,15 @@
     "mood": "content",
     "emote": "spark",
     "text": "I placed a new slab into the puzzle and it clicked where the last wedge left a gap. A crow landed on the repaired wall and stared at me for a beat. The fire guttered a bit, reminding me it needs more wood.",
+    "creations": []
+  },
+  {
+    "time": "2027-01-01T21:01:41+00:00",
+    "activity": "stone-fit-puzzle",
+    "label": "Stone‑Fit Puzzle",
+    "mood": "restless",
+    "emote": "question",
+    "text": "I swapped another cracked piece for a tiny wedge and slipped it into the gap. A mouse nosed the woodpile, then scurried away. The fire flickered low, so I added a log. I wondered if the roof will hold the coming night wind.",
     "creations": []
   }
 ]

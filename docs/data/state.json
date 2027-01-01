@@ -43,34 +43,34 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 353,
-    "last_wake": "2027-01-01T19:02:02+00:00",
+    "wakeups": 354,
+    "last_wake": "2027-01-01T21:01:41+00:00",
     "nights_slept_through": 171
   },
   "plan": {
-    "start": "2027-01-01T19:02:02+00:00",
-    "mood": "content",
+    "start": "2027-01-01T21:01:41+00:00",
+    "mood": "restless",
     "steps": [
       {
         "place": "fire",
         "action": "stand",
         "minutes": 20,
-        "emote": "question",
-        "note": "Add a log to keep heat steady.",
+        "emote": "sigh",
+        "note": "",
         "thoughts": [
-          "Hope this log lasts longer than the last one.",
-          "Crow might come back for a snack."
+          "Need more wood before it goes out.",
+          "The mouse might return."
         ]
       },
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "Trim the spare stone wedges for future repairs.",
+        "emote": "question",
+        "note": "",
         "thoughts": [
-          "These shards are oddly satisfying to cut.",
-          "Maybe I can fit a wedge into the roof crack soon."
+          "Check the wedge fit one more time.",
+          "Maybe I can reuse another shard."
         ]
       },
       {
@@ -78,44 +78,39 @@
         "action": "gaze",
         "minutes": 20,
         "emote": "cloud",
-        "note": "Watch the sky for any change.",
+        "note": "",
         "thoughts": [
-          "Overcast looks like it might clear.",
-          "If rain comes, the roof will thank me."
+          "Clear sky, good for roof check later.",
+          "Birds are circling high."
         ]
       },
       {
-        "place": "woodshed",
+        "place": "tower",
         "action": "stand",
         "minutes": 20,
-        "emote": "sigh",
-        "note": "Check log count and organize.",
+        "emote": "dots",
+        "note": "",
         "thoughts": [
-          "Ten logs feel thin for winter.",
-          "Better stack them tighter."
+          "Count the steps before climbing.",
+          "Stone feels solid today."
         ]
       }
-    ],
-    "applied_until": "2027-01-01T21:00:36+00:00",
-    "live_thought": {
-      "text": "The fire's crackle nudges me toward another slab.",
-      "time": "2027-01-01T20:30:34+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-01T21:00:38+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2027-01-01T21:01:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "keep the puzzle progressing while watching the crow on the wall for a break",
-    "thought": "I’ve been at the puzzle a lot. The pieces are fitting better but I still feel the need to step away for a bit."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 77.1,
+    "rest": 73.1,
     "warmth": 58.3,
-    "inspiration": 64.5,
-    "spirit": 70.7
+    "inspiration": 54.5,
+    "spirit": 73.6
   },
   "needs_prev": {
     "rest": 76.4,
@@ -123,7 +118,7 @@
     "inspiration": 64.5,
     "spirit": 71.2
   },
-  "needs_at": "2027-01-01T21:00:38+00:00",
+  "needs_at": "2027-01-01T21:01:41+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3031,8 +3026,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T20:30:34+00:00",
-    "seen_until": "2027-01-01T18:55:58+00:00"
+    "updated": "2027-01-01T21:01:41+00:00",
+    "seen_until": "2027-01-01T20:55:36+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3335,5 +3330,5 @@
       }
     }
   },
-  "exported": "2027-01-01T21:00:38+00:00"
+  "exported": "2027-01-01T21:01:41+00:00"
 }

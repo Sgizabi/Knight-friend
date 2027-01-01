@@ -1,27 +1,27 @@
 {
-  "start": "2027-01-01T19:02:02+00:00",
-  "mood": "content",
+  "start": "2027-01-01T21:01:41+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "fire",
       "action": "stand",
       "minutes": 20,
-      "emote": "question",
-      "note": "Add a log to keep heat steady.",
+      "emote": "sigh",
+      "note": "",
       "thoughts": [
-        "Hope this log lasts longer than the last one.",
-        "Crow might come back for a snack."
+        "Need more wood before it goes out.",
+        "The mouse might return."
       ]
     },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "Trim the spare stone wedges for future repairs.",
+      "emote": "question",
+      "note": "",
       "thoughts": [
-        "These shards are oddly satisfying to cut.",
-        "Maybe I can fit a wedge into the roof crack soon."
+        "Check the wedge fit one more time.",
+        "Maybe I can reuse another shard."
       ]
     },
     {
@@ -29,27 +29,22 @@
       "action": "gaze",
       "minutes": 20,
       "emote": "cloud",
-      "note": "Watch the sky for any change.",
+      "note": "",
       "thoughts": [
-        "Overcast looks like it might clear.",
-        "If rain comes, the roof will thank me."
+        "Clear sky, good for roof check later.",
+        "Birds are circling high."
       ]
     },
     {
-      "place": "woodshed",
+      "place": "tower",
       "action": "stand",
       "minutes": 20,
-      "emote": "sigh",
-      "note": "Check log count and organize.",
+      "emote": "dots",
+      "note": "",
       "thoughts": [
-        "Ten logs feel thin for winter.",
-        "Better stack them tighter."
+        "Count the steps before climbing.",
+        "Stone feels solid today."
       ]
     }
-  ],
-  "applied_until": "2027-01-01T20:30:34+00:00",
-  "live_thought": {
-    "text": "The fire's crackle nudges me toward another slab.",
-    "time": "2027-01-01T20:30:34+00:00"
-  }
+  ]
 }
