@@ -96,15 +96,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T19:30:32+00:00",
+    "applied_until": "2027-01-01T20:00:39+00:00",
     "live_thought": {
-      "text": "Stone wedges cut, steady hands, quiet.",
-      "time": "2027-01-01T19:30:32+00:00"
+      "text": "Stone underfoot, sky steady, I’ll check the woodshed tools.",
+      "time": "2027-01-01T20:00:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T19:30:33+00:00",
+    "since": "2027-01-01T20:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -112,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 77.0,
+    "warmth": 59.1,
+    "inspiration": 64.3,
+    "spirit": 71.7
+  },
+  "needs_prev": {
     "rest": 78.2,
     "warmth": 61.1,
     "inspiration": 62.0,
     "spirit": 72.2
   },
-  "needs_prev": {
-    "rest": 78.3,
-    "warmth": 53.7,
-    "inspiration": 62.0,
-    "spirit": 72.7
-  },
-  "needs_at": "2027-01-01T19:30:33+00:00",
+  "needs_at": "2027-01-01T20:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3031,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T19:30:32+00:00",
+    "updated": "2027-01-01T20:00:39+00:00",
     "seen_until": "2027-01-01T18:55:58+00:00"
   },
   "gift_count": 1,
@@ -3173,18 +3173,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-01T19:00:00+00:00",
-      "end": "2027-01-01T20:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "herd",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2027-01-01T20:00:00+00:00",
       "end": "2027-01-01T21:00:00+00:00",
       "kinds": [
@@ -3260,6 +3248,14 @@
         "hares",
         "deer",
         "fox"
+      ]
+    },
+    {
+      "start": "2027-01-02T03:00:00+00:00",
+      "end": "2027-01-02T04:00:00+00:00",
+      "kinds": [
+        "owl",
+        "cat"
       ]
     }
   ],
@@ -3349,5 +3345,5 @@
       }
     }
   },
-  "exported": "2027-01-01T19:30:33+00:00"
+  "exported": "2027-01-01T20:00:39+00:00"
 }
