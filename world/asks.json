@@ -1,5 +1,16 @@
 {
-  "current": null,
+  "current": {
+    "id": "a202701011701",
+    "time": "2027-01-01T17:01:38+00:00",
+    "text": "Should I give the Burrowfolk some stone for their hollow?",
+    "options": [
+      "Yes",
+      "No",
+      "Ask later"
+    ],
+    "tally": {},
+    "said": []
+  },
   "past": [
     {
       "id": "a202611192101",

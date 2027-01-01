@@ -1,20 +1,20 @@
 {
-  "summary": "I am a knight who wakes each day to a cold stone floor and a stubborn fire. I spend mornings sharpening tools, counting steps on the broken stair, and measuring stones with my thumb. I mend what I can: doorway, hearth, window, tower stair, east wall, roof. I built a forge, woodshed, glasshouse, bathhouse, and the Stone Nook structures. My spare time is spent on the Stone‑Fit Puzzle and counting stones on the east wall. I collect broken glass shards and turn them into tiny wedges. I talk to the fire as a coworker and note when it seems to listen. I trade small things like lute strings with travelers. I watch hares, crows, and hawks pass the keep, noting their paths. I worry the roof will collapse under snow and I keep extra logs ready. I log everything on my desk and try to keep the keep functional, one stone at a time.",
+  "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I wake by a low fire and talk to it like a coworker. I measure stone with my thumb and collect glass shards, turning them into tiny wedges for repairs. I keep the courtyard doorway, hearth, window, tower stair, east wall and roof patched, and I’ve raised the forge, woodshed, glasshouse, bathhouse and the Stone Nook buildings. I work on a stone‑fit puzzle every day, swapping cracked pieces for wedges. I count steps on the broken stair before climbing. I watch animals: a crow perches on the doorway, a hare nosed the woodpile, a fox slips by, and a sparrow pecks seeds on the bench. I watch the sky and feel the roof’s weight of snow, worrying it might collapse. I note each repair in short lists. I keep a dry joke about the stone’s stubbornness and note when the fire mutters about my slow pace. I am practical, quiet, and afraid the roof will give way.",
   "interests": {
-    "stone puzzles": 10.022,
-    "roof stability": 5.717,
-    "fire maintenance": 2.892,
-    "animal habits": 2.599,
-    "glass shards": 2.501,
-    "repair": 2.305,
-    "craft": 2.305,
-    "bird habits": 1.869,
-    "roof integrity": 1.675,
-    "crows": 1.603,
-    "birds": 1.202,
-    "the glowing horn": 1.0,
-    "the silent child": 1.0,
-    "stone wedges": 1.0
+    "stone puzzles": 10.621,
+    "roof stability": 6.488,
+    "fire maintenance": 2.776,
+    "animal habits": 2.495,
+    "glass shards": 2.401,
+    "repair": 2.213,
+    "craft": 2.213,
+    "bird habits": 1.794,
+    "roof integrity": 1.608,
+    "crows": 1.539,
+    "birds": 1.154,
+    "animal behavior": 1.0,
+    "fire warmth": 1.0,
+    "trading small items": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 7,
+  "entries_since_condense": 0,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 163,
-      "strength": 8.656,
+      "strength": 8.31,
       "last": "2027-01-01T02:39:40+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 63,
-      "strength": 17.621,
-      "last": "2027-01-01T15:00:56+00:00"
+      "times": 64,
+      "strength": 17.876,
+      "last": "2027-01-01T17:00:36+00:00"
     }
   ],
   "last_long": "2027-01-01T02:30:30+00:00",
@@ -82,7 +82,7 @@
     "Cold stone under me, fire crackles, ideas stir"
   ],
   "last_glance": "2027-01-01T16:30:34+00:00",
-  "visits_seen_until": "2027-01-01T14:55:54+00:00",
+  "visits_seen_until": "2027-01-01T16:55:32+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,9 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "stone wedges",
-    "the glowing horn",
-    "the silent child",
-    "weather changes"
+    "animal behavior",
+    "fire warmth",
+    "roof stability",
+    "stone puzzles",
+    "trading small items"
   ]
 }

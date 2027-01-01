@@ -1,44 +1,46 @@
 {
-  "start": "2027-01-01T15:01:58+00:00",
-  "mood": "curious",
+  "start": "2027-01-01T17:01:38+00:00",
+  "mood": "content",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Cold still bites despite the fire.",
-        "That horn looked odd."
-      ]
-    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
+      "emote": "question",
       "note": "",
       "thoughts": [
-        "Check the loose stone.",
-        "Maybe I can reuse a shard."
+        "The roof still feels uneasy."
       ]
     },
     {
-      "place": "stone-nook",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "cloud",
+      "place": "woodshed",
+      "action": "stand",
+      "minutes": 15,
+      "emote": "sigh",
       "note": "",
       "thoughts": [
-        "Overcast sky, good for the glasshouse.",
-        "Watch for any new birds."
+        "Logs look dry enough for tonight."
+      ]
+    },
+    {
+      "place": "bathhouse",
+      "action": "sit",
+      "minutes": 30,
+      "emote": "heart",
+      "note": "",
+      "thoughts": [
+        "Warm water takes the chill out of my fingers."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Maybe I can sketch a new puzzle shape."
       ]
     }
-  ],
-  "applied_until": "2027-01-01T16:30:34+00:00",
-  "live_thought": {
-    "text": "Cold stone under me, fire crackles, ideas stir",
-    "time": "2027-01-01T16:30:34+00:00"
-  }
+  ]
 }
