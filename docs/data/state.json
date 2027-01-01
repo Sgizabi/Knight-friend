@@ -96,7 +96,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T22:30:50+00:00",
+    "applied_until": "2027-01-01T22:55:38+00:00",
     "live_thought": {
       "text": "The fire's glow keeps the night at bay.",
       "time": "2027-01-01T22:30:50+00:00"
@@ -104,18 +104,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T22:55:37+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-01T22:55:39+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "keep the puzzle progressing and test the new wedge before the roof wind picks up",
+    "thought": "I’ve been at the stone‑fit puzzle too long. The pieces are neat but the night is coming and the fire could use a log."
   },
   "needs": {
-    "rest": 71.5,
-    "warmth": 62.3,
+    "rest": 72.2,
+    "warmth": 63.3,
     "inspiration": 57.1,
-    "spirit": 72.1
+    "spirit": 71.7
   },
   "needs_prev": {
     "rest": 71.5,
@@ -123,7 +123,7 @@
     "inspiration": 57.1,
     "spirit": 72.1
   },
-  "needs_at": "2027-01-01T22:55:37+00:00",
+  "needs_at": "2027-01-01T22:55:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3336,5 +3336,5 @@
       }
     }
   },
-  "exported": "2027-01-01T22:55:37+00:00"
+  "exported": "2027-01-01T22:55:39+00:00"
 }
