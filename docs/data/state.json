@@ -96,15 +96,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T00:00:38+00:00",
+    "applied_until": "2027-01-01T00:30:40+00:00",
     "live_thought": {
-      "text": "Stone jokes crackle in the fire, cold outside.",
-      "time": "2027-01-01T00:00:38+00:00"
+      "text": "Stone jokes whisper as I stare at the desk",
+      "time": "2027-01-01T00:30:40+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T00:00:39+00:00",
+    "since": "2027-01-01T00:30:40+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -112,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 55.8,
+    "warmth": 64.6,
+    "inspiration": 48.7,
+    "spirit": 73.5
+  },
+  "needs_prev": {
     "rest": 56.5,
     "warmth": 64.4,
     "inspiration": 48.7,
     "spirit": 74.1
   },
-  "needs_prev": {
-    "rest": 57.4,
-    "warmth": 63.3,
-    "inspiration": 48.7,
-    "spirit": 74.7
-  },
-  "needs_at": "2027-01-01T00:00:39+00:00",
+  "needs_at": "2027-01-01T00:30:40+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -196,14 +196,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3031,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T00:00:38+00:00",
+    "updated": "2027-01-01T00:30:40+00:00",
     "seen_until": "2026-12-31T23:25:34+00:00"
   },
   "gift_count": 1,
@@ -3050,12 +3050,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-30T17:36:57+00:00",
-        "end": "2026-12-30T22:19:07+00:00",
-        "kind": "clear",
-        "intensity": 0.5
-      },
       {
         "start": "2026-12-30T22:19:07+00:00",
         "end": "2026-12-31T03:08:14+00:00",
@@ -3332,5 +3326,5 @@
       }
     }
   },
-  "exported": "2027-01-01T00:00:39+00:00"
+  "exported": "2027-01-01T00:30:40+00:00"
 }
