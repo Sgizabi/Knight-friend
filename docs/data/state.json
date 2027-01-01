@@ -95,11 +95,16 @@
           "Wonder if the roof will hold the next drift."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T00:00:38+00:00",
+    "live_thought": {
+      "text": "Stone jokes crackle in the fire, cold outside.",
+      "time": "2027-01-01T00:00:38+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2026-12-31T23:31:38+00:00",
+    "since": "2027-01-01T00:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -107,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 56.5,
+    "warmth": 64.4,
+    "inspiration": 48.7,
+    "spirit": 74.1
+  },
+  "needs_prev": {
     "rest": 57.4,
     "warmth": 63.3,
     "inspiration": 48.7,
     "spirit": 74.7
   },
-  "needs_prev": {
-    "rest": 59.2,
-    "warmth": 62.1,
-    "inspiration": 36.7,
-    "spirit": 75.3
-  },
-  "needs_at": "2026-12-31T23:31:38+00:00",
+  "needs_at": "2027-01-01T00:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3026,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2026-12-31T23:31:38+00:00",
+    "updated": "2027-01-01T00:00:38+00:00",
     "seen_until": "2026-12-31T23:25:34+00:00"
   },
   "gift_count": 1,
@@ -3180,15 +3185,6 @@
   },
   "animals": [
     {
-      "start": "2026-12-31T23:00:00+00:00",
-      "end": "2027-01-01T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "deer"
-      ]
-    },
-    {
       "start": "2027-01-01T00:00:00+00:00",
       "end": "2027-01-01T01:00:00+00:00",
       "kinds": [
@@ -3244,6 +3240,13 @@
       "end": "2027-01-01T07:00:00+00:00",
       "kinds": [
         "owl"
+      ]
+    },
+    {
+      "start": "2027-01-01T07:00:00+00:00",
+      "end": "2027-01-01T08:00:00+00:00",
+      "kinds": [
+        "fox"
       ]
     }
   ],
@@ -3329,5 +3332,5 @@
       }
     }
   },
-  "exported": "2026-12-31T23:31:38+00:00"
+  "exported": "2027-01-01T00:00:39+00:00"
 }
