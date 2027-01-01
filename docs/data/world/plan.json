@@ -1,51 +1,50 @@
 {
-  "start": "2027-01-01T17:01:38+00:00",
+  "start": "2027-01-01T19:02:02+00:00",
   "mood": "content",
   "steps": [
+    {
+      "place": "fire",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "question",
+      "note": "Add a log to keep heat steady.",
+      "thoughts": [
+        "Hope this log lasts longer than the last one.",
+        "Crow might come back for a snack."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "question",
-      "note": "",
+      "emote": "dots",
+      "note": "Trim the spare stone wedges for future repairs.",
       "thoughts": [
-        "The roof still feels uneasy."
+        "These shards are oddly satisfying to cut.",
+        "Maybe I can fit a wedge into the roof crack soon."
+      ]
+    },
+    {
+      "place": "stone-nook",
+      "action": "gaze",
+      "minutes": 20,
+      "emote": "cloud",
+      "note": "Watch the sky for any change.",
+      "thoughts": [
+        "Overcast looks like it might clear.",
+        "If rain comes, the roof will thank me."
       ]
     },
     {
       "place": "woodshed",
       "action": "stand",
-      "minutes": 15,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Logs look dry enough for tonight."
-      ]
-    },
-    {
-      "place": "bathhouse",
-      "action": "sit",
-      "minutes": 30,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "Warm water takes the chill out of my fingers."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
+      "emote": "sigh",
+      "note": "Check log count and organize.",
       "thoughts": [
-        "Maybe I can sketch a new puzzle shape."
+        "Ten logs feel thin for winter.",
+        "Better stack them tighter."
       ]
     }
-  ],
-  "applied_until": "2027-01-01T18:30:49+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone stays cold, I feel steady.",
-    "time": "2027-01-01T18:30:49+00:00"
-  }
+  ]
 }
