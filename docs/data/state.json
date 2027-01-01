@@ -115,17 +115,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T02:36:37+00:00",
+    "since": "2027-01-01T02:39:39+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
-    "note": "continue counting stones and note any cracks",
-    "thought": "The roof snow keeps growing and the wall still has hidden cracks. I could keep checking the stones while the fire burns low."
+    "note": "continue counting stones in the courtyard wall and note any new cracks",
+    "thought": "The snow keeps building up and the roof worries me, but the stone puzzle pieces are still unsorted and I can keep checking the wall for cracks."
   },
   "needs": {
-    "rest": 46.8,
+    "rest": 43.8,
     "warmth": 68.7,
-    "inspiration": 82.6,
+    "inspiration": 87.8,
     "spirit": 74.0
   },
   "needs_prev": {
@@ -134,7 +134,7 @@
     "inspiration": 63.3,
     "spirit": 74.6
   },
-  "needs_at": "2027-01-01T02:36:37+00:00",
+  "needs_at": "2027-01-01T02:39:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3335,5 +3335,5 @@
       }
     }
   },
-  "exported": "2027-01-01T02:36:37+00:00"
+  "exported": "2027-01-01T02:39:39+00:00"
 }
