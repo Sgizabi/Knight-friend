@@ -114,12 +114,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2027-01-01T14:30:34+00:00",
+    "awake": true,
+    "since": "2027-01-01T15:00:53+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -129,12 +129,12 @@
     "spirit": 67.4
   },
   "needs_prev": {
-    "rest": 93.4,
-    "warmth": 42.6,
+    "rest": 92.2,
+    "warmth": 40.3,
     "inspiration": 90.7,
-    "spirit": 67.8
+    "spirit": 67.4
   },
-  "needs_at": "2027-01-01T14:30:34+00:00",
+  "needs_at": "2027-01-01T15:00:53+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -207,14 +207,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3190,19 +3190,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-01T14:00:00+00:00",
-      "end": "2027-01-01T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "hares",
-        "deer",
-        "herd",
-        "flock",
-        "hawk"
-      ]
-    },
-    {
       "start": "2027-01-01T15:00:00+00:00",
       "end": "2027-01-01T16:00:00+00:00",
       "kinds": [
@@ -3282,60 +3269,22 @@
         "herd",
         "flock"
       ]
+    },
+    {
+      "start": "2027-01-01T22:00:00+00:00",
+      "end": "2027-01-01T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "herd",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
-    "current": [
-      {
-        "id": "parent-202701011435",
-        "kind": "parent",
-        "start": "2027-01-01T14:31:00+00:00",
-        "end": "2027-01-01T14:48:00+00:00",
-        "variant": {
-          "size": 0.93,
-          "hue": 0.032,
-          "mark": "",
-          "age": "",
-          "kind": "walk"
-        },
-        "nb": {
-          "visit": "walk",
-          "spot": "road",
-          "members": [
-            {
-              "costume": "robot",
-              "name": "Jasper",
-              "wear": 0.01
-            }
-          ],
-          "parent": true,
-          "stage": 1,
-          "village": "Gloaming",
-          "tells": [],
-          "ambient": null,
-          "beats": [
-            {
-              "beat": "point",
-              "at": [
-                "the tower",
-                "the keep"
-              ]
-            },
-            {
-              "beat": "count",
-              "really": 1,
-              "says": 3
-            }
-          ],
-          "sack": false,
-          "asks_in": false
-        },
-        "glance": true,
-        "render": "neighbours",
-        "nature": "neutral",
-        "times": 1
-      }
-    ],
+    "current": [],
     "seeing": 2,
     "traces": [
       {
@@ -3372,7 +3321,7 @@
           "wear": 0.02
         },
         "robot": {
-          "wear": 0.01
+          "wear": 0.03
         },
         "witch": {
           "wear": 0.01
@@ -3420,5 +3369,5 @@
       }
     }
   },
-  "exported": "2027-01-01T14:30:34+00:00"
+  "exported": "2027-01-01T15:00:53+00:00"
 }
