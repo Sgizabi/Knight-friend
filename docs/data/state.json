@@ -96,15 +96,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T20:00:39+00:00",
+    "applied_until": "2027-01-01T20:30:34+00:00",
     "live_thought": {
-      "text": "Stone underfoot, sky steady, I’ll check the woodshed tools.",
-      "time": "2027-01-01T20:00:39+00:00"
+      "text": "The fire's crackle nudges me toward another slab.",
+      "time": "2027-01-01T20:30:34+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T20:00:39+00:00",
+    "since": "2027-01-01T20:30:34+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -112,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 76.4,
+    "warmth": 57.0,
+    "inspiration": 64.5,
+    "spirit": 71.2
+  },
+  "needs_prev": {
     "rest": 77.0,
     "warmth": 59.1,
     "inspiration": 64.3,
     "spirit": 71.7
   },
-  "needs_prev": {
-    "rest": 78.2,
-    "warmth": 61.1,
-    "inspiration": 62.0,
-    "spirit": 72.2
-  },
-  "needs_at": "2027-01-01T20:00:39+00:00",
+  "needs_at": "2027-01-01T20:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3031,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T20:00:39+00:00",
+    "updated": "2027-01-01T20:30:34+00:00",
     "seen_until": "2027-01-01T18:55:58+00:00"
   },
   "gift_count": 1,
@@ -3050,12 +3050,6 @@
   },
   "weather": {
     "periods": [
-      {
-        "start": "2026-12-31T13:18:23+00:00",
-        "end": "2026-12-31T18:27:03+00:00",
-        "kind": "snow",
-        "intensity": 0.35
-      },
       {
         "start": "2026-12-31T18:27:03+00:00",
         "end": "2027-01-01T00:21:54+00:00",
@@ -3345,5 +3339,5 @@
       }
     }
   },
-  "exported": "2027-01-01T20:00:39+00:00"
+  "exported": "2027-01-01T20:30:34+00:00"
 }
