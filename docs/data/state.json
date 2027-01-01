@@ -96,15 +96,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T22:00:39+00:00",
+    "applied_until": "2027-01-01T22:30:50+00:00",
     "live_thought": {
-      "text": "The stone-nook feels too still, I need to move.",
-      "time": "2027-01-01T22:00:39+00:00"
+      "text": "The fire's glow keeps the night at bay.",
+      "time": "2027-01-01T22:30:50+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T22:00:39+00:00",
+    "since": "2027-01-01T22:30:51+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -112,18 +112,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 71.5,
+    "warmth": 62.3,
+    "inspiration": 57.1,
+    "spirit": 72.1
+  },
+  "needs_prev": {
     "rest": 72.0,
     "warmth": 63.6,
     "inspiration": 57.0,
     "spirit": 72.6
   },
-  "needs_prev": {
-    "rest": 73.2,
-    "warmth": 65.6,
-    "inspiration": 54.5,
-    "spirit": 73.1
-  },
-  "needs_at": "2027-01-01T22:00:39+00:00",
+  "needs_at": "2027-01-01T22:30:51+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -196,14 +196,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3031,7 +3031,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T22:00:39+00:00",
+    "updated": "2027-01-01T22:30:50+00:00",
     "seen_until": "2027-01-01T20:55:36+00:00"
   },
   "gift_count": 1,
@@ -3336,5 +3336,5 @@
       }
     }
   },
-  "exported": "2027-01-01T22:00:39+00:00"
+  "exported": "2027-01-01T22:30:51+00:00"
 }
