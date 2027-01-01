@@ -91,11 +91,16 @@
           "Maybe I can sketch a new puzzle shape."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T17:30:33+00:00",
+    "live_thought": {
+      "text": "Cold stone under my boots, I’ll check the woodshed tools.",
+      "time": "2027-01-01T17:30:33+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T17:02:40+00:00",
+    "since": "2027-01-01T17:30:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 81.5,
+    "warmth": 45.2,
+    "inspiration": 72.0,
+    "spirit": 71.2
+  },
+  "needs_prev": {
     "rest": 83.3,
     "warmth": 47.9,
     "inspiration": 72.0,
     "spirit": 71.7
   },
-  "needs_prev": {
-    "rest": 86.9,
-    "warmth": 46.6,
-    "inspiration": 82.0,
-    "spirit": 69.0
-  },
-  "needs_at": "2027-01-01T17:02:41+00:00",
+  "needs_at": "2027-01-01T17:30:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3022,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T17:02:40+00:00",
+    "updated": "2027-01-01T17:30:33+00:00",
     "seen_until": "2027-01-01T16:55:32+00:00"
   },
   "gift_count": 1,
@@ -3340,5 +3345,5 @@
       }
     }
   },
-  "exported": "2027-01-01T17:02:41+00:00"
+  "exported": "2027-01-01T17:30:33+00:00"
 }

@@ -42,5 +42,10 @@
         "Maybe I can sketch a new puzzle shape."
       ]
     }
-  ]
+  ],
+  "applied_until": "2027-01-01T17:30:33+00:00",
+  "live_thought": {
+    "text": "Cold stone under my boots, I’ll check the woodshed tools.",
+    "time": "2027-01-01T17:30:33+00:00"
+  }
 }
