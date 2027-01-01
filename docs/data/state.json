@@ -96,7 +96,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T01:00:37+00:00",
+    "applied_until": "2027-01-01T01:30:33+00:00",
     "live_thought": {
       "text": "Stone jokes whisper as the fire cracks, keeping the night at bay",
       "time": "2027-01-01T01:00:37+00:00"
@@ -104,18 +104,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T01:30:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-01T01:30:35+00:00",
+    "place": "window",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "walk around the courtyard to clear my mind and check the roof edges",
+    "thought": "The stone puzzles have taken all my focus today. I need a break and some fresh eyes on the keep."
   },
   "needs": {
-    "rest": 55.8,
-    "warmth": 63.6,
+    "rest": 57.0,
+    "warmth": 64.7,
     "inspiration": 51.3,
-    "spirit": 72.9
+    "spirit": 72.4
   },
   "needs_prev": {
     "rest": 55.8,
@@ -123,7 +123,7 @@
     "inspiration": 51.3,
     "spirit": 72.9
   },
-  "needs_at": "2027-01-01T01:30:31+00:00",
+  "needs_at": "2027-01-01T01:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3325,5 +3325,5 @@
       }
     }
   },
-  "exported": "2027-01-01T01:30:31+00:00"
+  "exported": "2027-01-01T01:30:35+00:00"
 }

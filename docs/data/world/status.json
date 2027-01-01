@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2027-01-01T01:30:31+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2027-01-01T01:30:35+00:00",
+  "place": "window",
+  "action": "pace",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "walk around the courtyard to clear my mind and check the roof edges",
+  "thought": "The stone puzzles have taken all my focus today. I need a break and some fresh eyes on the keep."
 }
