@@ -106,11 +106,16 @@
           "Record the mouse sighting."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-01T13:30:55+00:00",
+    "live_thought": {
+      "text": "Cold stone under my boots, I’ll check the woodshed tools.",
+      "time": "2027-01-01T13:30:55+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T13:01:36+00:00",
+    "since": "2027-01-01T13:30:55+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -118,18 +123,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.2,
+    "warmth": 44.5,
+    "inspiration": 90.0,
+    "spirit": 68.2
+  },
+  "needs_prev": {
     "rest": 96.0,
     "warmth": 47.2,
     "inspiration": 90.0,
     "spirit": 68.6
   },
-  "needs_prev": {
-    "rest": 100.0,
-    "warmth": 48.7,
-    "inspiration": 100.0,
-    "spirit": 65.4
-  },
-  "needs_at": "2027-01-01T13:01:36+00:00",
+  "needs_at": "2027-01-01T13:30:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3037,7 +3042,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T13:01:36+00:00",
+    "updated": "2027-01-01T13:30:55+00:00",
     "seen_until": "2027-01-01T12:55:31+00:00"
   },
   "gift_count": 1,
@@ -3109,6 +3114,12 @@
         "end": "2027-01-02T19:29:58+00:00",
         "kind": "cloudy",
         "intensity": 0.68
+      },
+      {
+        "start": "2027-01-02T19:29:58+00:00",
+        "end": "2027-01-03T03:25:45+00:00",
+        "kind": "cloudy",
+        "intensity": 0.43
       }
     ],
     "effects": {
@@ -3409,5 +3420,5 @@
       }
     }
   },
-  "exported": "2027-01-01T13:01:36+00:00"
+  "exported": "2027-01-01T13:30:55+00:00"
 }
