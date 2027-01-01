@@ -107,7 +107,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T14:30:34+00:00",
+    "applied_until": "2027-01-01T15:00:54+00:00",
     "live_thought": {
       "text": "Cold stone under me, I’ll write.",
       "time": "2027-01-01T14:30:34+00:00"
@@ -115,18 +115,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-01T15:00:53+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-01T15:00:55+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue adjusting pieces and testing new wedge placements",
+    "thought": "The tall figure with the skull still lingers in my mind, but the puzzle pieces are waiting."
   },
   "needs": {
-    "rest": 92.2,
-    "warmth": 40.3,
+    "rest": 92.0,
+    "warmth": 40.2,
     "inspiration": 90.7,
-    "spirit": 67.4
+    "spirit": 67.0
   },
   "needs_prev": {
     "rest": 92.2,
@@ -134,7 +134,7 @@
     "inspiration": 90.7,
     "spirit": 67.4
   },
-  "needs_at": "2027-01-01T15:00:53+00:00",
+  "needs_at": "2027-01-01T15:00:55+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3369,5 +3369,5 @@
       }
     }
   },
-  "exported": "2027-01-01T15:00:53+00:00"
+  "exported": "2027-01-01T15:00:55+00:00"
 }
