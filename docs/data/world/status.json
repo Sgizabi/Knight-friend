@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-01T15:00:55+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2027-01-01T15:01:58+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue adjusting pieces and testing new wedge placements",
-  "thought": "The tall figure with the skull still lingers in my mind, but the puzzle pieces are waiting."
+  "note": "",
+  "thought": ""
 }

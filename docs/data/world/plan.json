@@ -1,66 +1,39 @@
 {
-  "start": "2027-01-01T13:01:35+00:00",
-  "mood": "content",
+  "start": "2027-01-01T15:01:58+00:00",
+  "mood": "curious",
   "steps": [
+    {
+      "place": "fire",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "sigh",
+      "note": "",
+      "thoughts": [
+        "Cold still bites despite the fire.",
+        "That horn looked odd."
+      ]
+    },
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "dots",
       "note": "",
       "thoughts": [
-        "Need sharper edges before the next repair.",
-        "The stone wedge might come in handy soon."
+        "Check the loose stone.",
+        "Maybe I can reuse a shard."
       ]
     },
     {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Logs look dry enough for today.",
-        "Hope the fire stays steady."
-      ]
-    },
-    {
-      "place": "glasshouse",
+      "place": "stone-nook",
       "action": "gaze",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Seedlings are sprouting fast.",
-        "Maybe I can trade extra greens later."
-      ]
-    },
-    {
-      "place": "courtyard",
-      "action": "pace",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Roof shingles still snug.",
-        "Keep an eye on that crow for morale."
-      ]
-    },
-    {
-      "place": "desk",
-      "action": "write",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Log the wedge for future use.",
-        "Record the mouse sighting."
+        "Overcast sky, good for the glasshouse.",
+        "Watch for any new birds."
       ]
     }
-  ],
-  "applied_until": "2027-01-01T14:30:34+00:00",
-  "live_thought": {
-    "text": "Cold stone under me, I’ll write.",
-    "time": "2027-01-01T14:30:34+00:00"
-  }
+  ]
 }

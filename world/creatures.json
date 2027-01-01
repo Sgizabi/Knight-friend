@@ -2006,7 +2006,11 @@
         "asks_in": false
       },
       "nature": "neutral",
-      "glance": true
+      "glance": true,
+      "met": {
+        "outcome": "glimpsed"
+      },
+      "witnessed": true
     },
     {
       "id": "neighbours-202701021739",
@@ -2231,7 +2235,7 @@
     }
   },
   "neighbours": {
-    "seen": 4,
+    "seen": 5,
     "costumes": {
       "cat": {
         "visits": 1,
@@ -2249,10 +2253,11 @@
         ]
       },
       "robot": {
-        "visits": 1,
-        "wear": 0.012,
+        "visits": 2,
+        "wear": 0.025,
         "names": [
-          "Lettice"
+          "Lettice",
+          "Jasper"
         ]
       },
       "witch": {
@@ -2272,7 +2277,8 @@
     "tells": {},
     "last_tell": null,
     "beats": {
-      "point": "2026-12-14T21:32:00+00:00"
+      "point": "2027-01-01T14:31:00+00:00",
+      "count": "2027-01-01T14:31:00+00:00"
     },
     "once": {},
     "given": [],
