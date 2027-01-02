@@ -24,3 +24,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python brain/visitor_safety_test.py     # visitors' words, tried with hostile input
       - run: python brain/apptest.py
+      - run: pip install playwright==1.66.1       # (it uses the Chrome that is already on GitHub's machine)
+      - run: python brain/phone_check.py             # the menu, pressed at phone sizes in a real browser

@@ -89,6 +89,7 @@ All of these are set in the repository: **Settings → Secrets and variables →
 | "Too many wrong passcodes" for a friend who typed it right | Wrong tries are counted for everyone together (`PasscodeLock` in `brain/letterbox.py`): 10 in ten minutes and the mailbox waits. If it keeps happening, someone is guessing: change `mailbox_passcode` to a long one |
 | He plays but never speaks at the stone, after a change to `describe()` in `docs/games.js` | The words for the board must match `BOARD_WORDS` in `brain/games.py` exactly, or he isn't told them. Change the two together, and the samples in `brain/visitor_safety_test.py` |
 | Felling and fishing (outside the walls) | Switched by `OPEN` in `brain/outdoors.py` together with `OUTDOORS_OPEN` in `docs/keep.html` (the selftest checks they match). Both ON since 2026-12-06. Off: no trips, and the woodshed keeps its old flat bonus to the fire. On: the woodshed's log pile decides how warm the fire is, and he can fell trees by day and fish in the evening. `py -X utf8 brain/simulate.py --outdoors --years 5` plays five years of trips (fire, catches, injuries, beings met out there) without the AI. The page: a gate in the west wall; the tree falls toward open ground, is lopped and cut into logs over the 80 minutes, and the logs come home to the woodshed pile, which burns down live; stumps and saplings come from `wood.felled` (slot n is the nth nearest clear tree to the gate, 72 of them); the evening's catch is played out from the catch book; beings that meet him out there are moved near him (the barrow knight and the lantern folk stay put). About once a month something finds him out there (`outdoors.come_out`: one due later that day drawn to his trip, `DRAW_CHANCE`, or one turning up, `FIND_CHANCE`), and it goes worse out there (`encounters.OUT_*`: more bad turns, harder to drive off, lesser beings can hurt him, he may leave the logs or the keep-net behind). Preview: `keep.html?demo&outdoors=fell` or `=fish`, `&at=0.3` (how far into the trip), `&hour=19`, `&appear=bellcrab&where=lake`. |
+| A red **Live site check** run | The real home page no longer works as it should on a phone or a computer, or could not be reached. The run's log says what went wrong, at which size. If it was only unreachable, run it again from the Actions page. |
 | The home page says the app is asleep | Streamlit apps sleep after a few days without visitors. Opening the page and pressing the button wakes it. Rooken itself keeps living either way. |
 
 **Streamlit secrets** are under share.streamlit.io → the app → **Settings → Secrets**. There
@@ -96,6 +97,18 @@ are three: `mailbox_passcode` (for friends' letters), `github_token`, and `groq_
 
 To pause Rooken completely, pause the job at cron-job.org. Nothing is lost, and it picks up
 again when you switch the job back on.
+
+## Updating Streamlit
+
+The home page runs on one exact version, named in `requirements.txt`, and the PC should have the same one.
+Left free, the site once moved to a newer version by itself and the phone menu stopped closing, while
+every test on the PC still passed on the old one. The cost: fixes, security ones included, don't arrive by themselves.
+Look every couple of months, and at once if Streamlit announces a security fix:
+
+1. On the PC: `py -m pip install streamlit==<new version> playwright`
+2. `py brain/phone_check.py` (the menu and every tab, in a real browser at phone and desktop size) and
+   `py brain/apptest.py`. Look at the site on a real phone if anything about it moved.
+3. All well: put the new number in `requirements.txt` and release it. If not, go back with the old number.
 
 ## Testing with the real key
 

@@ -1,0 +1,29 @@
+name: Live site check
+
+# Once a day, opens the real home page at phone and desktop size and uses the menu (brain/phone_check.py),
+# to catch what the other checks can't: something changing on the hosting's side. It only looks; it signs in to
+# nothing, sends nothing and uses no model. A failed run is emailed by GitHub to the keeper, if their
+# notification settings allow it. A check that fails is tried once more, so a passing hiccup raises no alarm.
+on:
+  schedule:
+    - cron: "37 15 * * *"      # 10:37 in the morning, keeper time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.66.1      # (it uses the Chrome that is already on GitHub's machine)
+      - run: |
+          python brain/phone_check.py --url https://knight-friend.streamlit.app/ && exit 0
+          echo "Trying once more in two minutes"
+          sleep 120
+          python brain/phone_check.py --url https://knight-friend.streamlit.app/

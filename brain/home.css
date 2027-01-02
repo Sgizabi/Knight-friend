@@ -15,7 +15,6 @@
 [data-testid=stAppViewContainer], .stApp { background: var(--ground); color: var(--paper); }
 [data-testid=stHeader] { background: transparent; height: 0; max-width: max-content; left: auto; right: 0; }
 [data-testid=stToolbar] { background: transparent; position: fixed; width: fit-content; left: auto; right: 0; top: 0; height: 2rem; }
-@media(max-width:57rem) { .rail .menu { margin-right: 2.3rem; } }
 [data-testid=stMainBlockContainer] {
   margin-left: var(--rail);
   width: calc(100% - var(--rail));
@@ -125,8 +124,8 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   box-shadow: inset 2px 0 var(--brass);
 }
 .stTabs [role=tab][aria-selected=true]::before { background: currentColor; }
-:is(.stTabs,.rail) button:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
-.stTabs [data-baseweb=tab-highlight], .stTabs [data-baseweb=tab-border] { display: none; }
+:is(.stTabs,.rail) :is(button,[role=tab]):focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
+.stTabs .react-aria-SelectionIndicator { display: none; }   /* Streamlit's own underline: the chosen tab is marked above */
 .stTabs [role=tabpanel] { max-width: 52rem; margin-inline: auto; padding-top: 0; }
 .stTabs [role=tabpanel]:has(.keep-source) { max-width: none; }
 .stTabs .destination { margin: 0; padding: 0; font-size: 2.2rem; color: var(--brass); }
@@ -231,7 +230,7 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 .workshop { background: repeating-linear-gradient(0deg,#1a2927 0 23px,#253530 23px 24px); border-left: 3px solid var(--brass); }
 @media (prefers-reduced-motion: no-preference) {
   .stTabs [role=tabpanel] { animation: openLeaf .18s ease-out; }
-  .stApp, .stTabs button { transition: background-color .3s, color .18s; }
+  .stApp, .stTabs :is(button,[role=tab]) { transition: background-color .3s, color .18s; }
   @keyframes openLeaf { from { opacity: .65; transform: translateY(3px); } }
 }
 @media (max-height: 55rem), (max-width: 57rem) {
@@ -251,15 +250,16 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
   .intro { font-size: 1rem; }
 }
 @media (max-width: 57rem) {
-  :root { --rail: 0px; --edge: max(16px, 5vw); }
-  .rail { width: 100%; height: 4.1rem; display: flex; align-items: center; justify-content: space-between; padding-inline: var(--edge); }
+  /* The hosting's own buttons lie over the first 2rem, as wide as they like: the Menu button (44px) sits below them. */
+  :root { --rail: 0px; --edge: max(16px, 5vw); --bar: calc(2rem + 46px); }
+  .rail { width: 100%; height: var(--bar); display: flex; align-items: flex-end; justify-content: space-between; padding-inline: var(--edge); }
   .brand { margin: 0; font-size: 1.25rem; }
   .brand::before { width: 2.25rem; }
   .rail .menu { display: flex; gap: .55rem; font-size: 1.1rem; }
   .rail .menu::before { content: "☰"; color: var(--brass); }
   .hill { display: none; }
-  [data-testid=stMainBlockContainer] { padding-top: 5.25rem; }
-  .stTabs [role=tablist] { display: none; inset: 4.1rem 0 auto; background: var(--wood); width: 100%; max-height: calc(100dvh - 4.1rem); padding-top: 0; }
+  [data-testid=stMainBlockContainer] { padding-top: calc(var(--bar) + 1.15rem); }
+  .stTabs [role=tablist] { display: none; inset: var(--bar) 0 auto; background: var(--wood); width: 100%; max-height: calc(100dvh - var(--bar)); padding-top: 0; }
   body:has(.menu[aria-expanded=true]) .stTabs [role=tablist] { display: flex; }
   .st-key-keep [data-testid=stElementContainer], .st-key-keep iframe { height: calc(clamp(300px,79vw,440px) + 56px); }
 }
@@ -289,7 +289,7 @@ body:has(.quiet) [data-testid=stMain] { overflow: hidden; }
 }
 @media (max-width: 22rem) {
   .rail .brand { font-size: 1.07rem; gap: .35rem; }
-  .rail .menu { margin-right: 1.7rem; gap: .25rem; }
+  .rail .menu { gap: .25rem; }
 }
 
 /* Dated journal leaves, shared with the field guide. */

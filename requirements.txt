@@ -1,1 +1,3 @@
-streamlit>=1.58
+# One exact version: a newer one once broke the phone menu by itself. To move on, put the new number here,
+# install it on the PC too, and run brain/phone_check.py and brain/apptest.py first (see MAINTAINING.md).
+streamlit==1.69.0
