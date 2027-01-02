@@ -1,9 +1,9 @@
 {
   "awake": true,
-  "since": "2027-01-02T02:30:31+00:00",
-  "place": "fire",
-  "action": "sit",
+  "since": "2027-01-02T02:30:34+00:00",
+  "place": "workbench",
+  "action": "work",
   "emote": "dots",
-  "note": "stirring by the fire",
-  "thought": ""
+  "note": "continue",
+  "thought": "The fire is steady but the puzzle still feels loose, and the roof worries me. I could keep at it or try something else, but the stone pieces are calling."
 }

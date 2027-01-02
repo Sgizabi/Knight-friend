@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-02T02:00:35+00:00",
+    "applied_until": "2027-01-02T02:30:33+00:00",
     "live_thought": {
       "text": "The stone-nook sighs, the sky watches back.",
       "time": "2027-01-02T02:00:35+00:00"
@@ -90,18 +90,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T02:30:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-02T02:30:34+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue",
+    "thought": "The fire is steady but the puzzle still feels loose, and the roof worries me. I could keep at it or try something else, but the stone pieces are calling."
   },
   "needs": {
-    "rest": 63.0,
-    "warmth": 71.4,
-    "inspiration": 42.2,
-    "spirit": 73.7
+    "rest": 64.1,
+    "warmth": 72.2,
+    "inspiration": 42.3,
+    "spirit": 73.1
   },
   "needs_prev": {
     "rest": 63.0,
@@ -109,7 +109,7 @@
     "inspiration": 42.2,
     "spirit": 73.7
   },
-  "needs_at": "2027-01-02T02:30:31+00:00",
+  "needs_at": "2027-01-02T02:30:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3303,5 +3303,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:30:31+00:00"
+  "exported": "2027-01-02T02:30:34+00:00"
 }
