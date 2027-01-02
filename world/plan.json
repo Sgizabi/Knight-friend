@@ -1,41 +1,56 @@
 {
-  "start": "2027-01-02T13:01:41+00:00",
-  "mood": "curious",
+  "start": "2027-01-02T15:01:37+00:00",
+  "mood": "restless",
   "steps": [
     {
       "place": "workbench",
       "action": "work",
       "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Logs are dwindling faster than I like"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "sit",
-      "minutes": 20,
       "emote": "spark",
       "note": "",
       "thoughts": [
-        "Seedlings look eager, maybe too eager"
+        "These tools feel heavier after the forge work."
+      ]
+    },
+    {
+      "place": "forge",
+      "action": "stand",
+      "minutes": 20,
+      "emote": "dots",
+      "note": "",
+      "thoughts": [
+        "Heat makes the stone a bit more pliable."
       ]
     },
     {
       "place": "stone-nook",
-      "action": "pace",
+      "action": "sit",
       "minutes": 20,
-      "emote": "sigh",
+      "emote": "cloud",
       "note": "",
       "thoughts": [
-        "Need to check the roof before the wind picks up"
+        "The wind sounds louder out here."
+      ]
+    },
+    {
+      "place": "bathhouse",
+      "action": "sit",
+      "minutes": 20,
+      "emote": "zzz",
+      "note": "",
+      "thoughts": [
+        "Warm water eases the ache in my shoulders."
+      ]
+    },
+    {
+      "place": "desk",
+      "action": "write",
+      "minutes": 20,
+      "emote": "music",
+      "note": "",
+      "thoughts": [
+        "Need to note today’s mouse sighting."
       ]
     }
-  ],
-  "applied_until": "2027-01-02T14:30:36+00:00",
-  "live_thought": {
-    "text": "Cold stone under me, fire hiss keeps the mind warm",
-    "time": "2027-01-02T14:30:36+00:00"
-  }
+  ]
 }

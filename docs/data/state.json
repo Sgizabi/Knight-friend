@@ -43,65 +43,80 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 358,
-    "last_wake": "2027-01-02T13:01:41+00:00",
+    "wakeups": 359,
+    "last_wake": "2027-01-02T15:01:37+00:00",
     "nights_slept_through": 175
   },
   "plan": {
-    "start": "2027-01-02T13:01:41+00:00",
-    "mood": "curious",
+    "start": "2027-01-02T15:01:37+00:00",
+    "mood": "restless",
     "steps": [
       {
         "place": "workbench",
         "action": "work",
         "minutes": 20,
-        "emote": "dots",
-        "note": "",
-        "thoughts": [
-          "Logs are dwindling faster than I like"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "sit",
-        "minutes": 20,
         "emote": "spark",
         "note": "",
         "thoughts": [
-          "Seedlings look eager, maybe too eager"
+          "These tools feel heavier after the forge work."
+        ]
+      },
+      {
+        "place": "forge",
+        "action": "stand",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Heat makes the stone a bit more pliable."
         ]
       },
       {
         "place": "stone-nook",
-        "action": "pace",
+        "action": "sit",
         "minutes": 20,
-        "emote": "sigh",
+        "emote": "cloud",
         "note": "",
         "thoughts": [
-          "Need to check the roof before the wind picks up"
+          "The wind sounds louder out here."
+        ]
+      },
+      {
+        "place": "bathhouse",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "zzz",
+        "note": "",
+        "thoughts": [
+          "Warm water eases the ache in my shoulders."
+        ]
+      },
+      {
+        "place": "desk",
+        "action": "write",
+        "minutes": 20,
+        "emote": "music",
+        "note": "",
+        "thoughts": [
+          "Need to note today’s mouse sighting."
         ]
       }
-    ],
-    "applied_until": "2027-01-02T15:00:33+00:00",
-    "live_thought": {
-      "text": "Cold stone under me, fire hiss keeps the mind warm",
-      "time": "2027-01-02T14:30:36+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-02T15:00:34+00:00",
-    "place": "workbench",
-    "action": "work",
+    "awake": false,
+    "since": "2027-01-02T15:01:37+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue swapping pieces and try a different layout",
-    "thought": "The puzzle feels stale after hours. Need a break or a new angle."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 95.4,
+    "rest": 91.4,
     "warmth": 50.3,
-    "inspiration": 86.9,
-    "spirit": 65.8
+    "inspiration": 76.9,
+    "spirit": 69.2
   },
   "needs_prev": {
     "rest": 95.1,
@@ -109,7 +124,7 @@
     "inspiration": 86.9,
     "spirit": 66.1
   },
-  "needs_at": "2027-01-02T15:00:34+00:00",
+  "needs_at": "2027-01-02T15:01:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +133,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2405,
+        "warmth": 0.2404,
         "rest": 0.05
       },
       "away": {
@@ -3010,15 +3025,15 @@
   "interests": [
     "stone puzzles",
     "roof stability",
-    "fire maintenance",
     "animal habits",
+    "fire maintenance",
     "glass shards"
   ],
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T14:30:36+00:00",
-    "seen_until": "2027-01-02T12:55:37+00:00"
+    "updated": "2027-01-02T15:01:37+00:00",
+    "seen_until": "2027-01-02T14:55:33+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3331,5 +3346,5 @@
       }
     }
   },
-  "exported": "2027-01-02T15:00:34+00:00"
+  "exported": "2027-01-02T15:01:38+00:00"
 }
