@@ -43,12 +43,12 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 356,
-    "last_wake": "2027-01-02T01:01:40+00:00",
+    "wakeups": 357,
+    "last_wake": "2027-01-02T02:40:42+00:00",
     "nights_slept_through": 171
   },
   "plan": {
-    "start": "2027-01-02T01:01:40+00:00",
+    "start": "2027-01-02T02:40:42+00:00",
     "mood": "restless",
     "steps": [
       {
@@ -56,51 +56,56 @@
         "action": "sit",
         "minutes": 20,
         "emote": "sigh",
-        "note": "warm up",
+        "note": "",
         "thoughts": [
-          "The heat is finally steady"
+          "Logs are low, need more twigs soon."
         ]
       },
       {
-        "place": "workbench",
+        "place": "woodshed",
         "action": "work",
         "minutes": 20,
         "emote": "question",
-        "note": "tweak puzzle",
+        "note": "",
         "thoughts": [
-          "Can I get a tighter fit?"
+          "Can I split a log with the axe I sharpened?"
         ]
       },
       {
-        "place": "stone-nook",
+        "place": "glasshouse",
         "action": "gaze",
         "minutes": 20,
-        "emote": "cloud",
-        "note": "watch sky",
+        "emote": "heart",
+        "note": "",
         "thoughts": [
-          "Clear now, but clouds may roll in"
+          "That leaf might be the first sign of spring."
+        ]
+      },
+      {
+        "place": "bedroll",
+        "action": "sleep",
+        "minutes": 20,
+        "emote": "zzz",
+        "note": "",
+        "thoughts": [
+          "Hope the roof holds through the night."
         ]
       }
-    ],
-    "applied_until": "2027-01-02T02:30:33+00:00",
-    "live_thought": {
-      "text": "The stone-nook sighs, the sky watches back.",
-      "time": "2027-01-02T02:00:35+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-02T02:39:39+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2027-01-02T02:40:42+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "continue",
-    "thought": "The fire is steady but the stone puzzle feels like a loop. I could use the time to count the stones in the walls and see if any look weak."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 53.1,
+    "rest": 50.1,
     "warmth": 72.2,
-    "inspiration": 34.3,
+    "inspiration": 46.3,
     "spirit": 78.2
   },
   "needs_prev": {
@@ -109,7 +114,7 @@
     "inspiration": 42.2,
     "spirit": 73.7
   },
-  "needs_at": "2027-01-02T02:39:39+00:00",
+  "needs_at": "2027-01-02T02:40:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3017,8 +3022,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T02:00:35+00:00",
-    "seen_until": "2027-01-02T00:55:36+00:00"
+    "updated": "2027-01-02T02:40:42+00:00",
+    "seen_until": "2027-01-02T02:25:33+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3303,5 +3308,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:39:39+00:00"
+  "exported": "2027-01-02T02:40:42+00:00"
 }

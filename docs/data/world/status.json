@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-02T02:39:39+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2027-01-02T02:40:42+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "The fire is steady but the stone puzzle feels like a loop. I could use the time to count the stones in the walls and see if any look weak."
+  "note": "",
+  "thought": ""
 }
