@@ -50,7 +50,7 @@
   "plan": {
     "start": "2027-01-02T11:00:37+00:00",
     "mood": "restless",
-    "applied_until": "2027-01-02T12:30:33+00:00",
+    "applied_until": "2027-01-02T13:00:37+00:00",
     "steps": [
       {
         "place": "bedroll",
@@ -67,18 +67,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T13:00:35+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-02T13:00:38+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "count each stone and note size differences",
+    "thought": "The stone‑fit puzzle has been my whole morning. I need a break and a clear task."
   },
   "needs": {
     "rest": 100.0,
-    "warmth": 52.7,
-    "inspiration": 78.8,
-    "spirit": 67.7
+    "warmth": 51.2,
+    "inspiration": 79.9,
+    "spirit": 67.3
   },
   "needs_prev": {
     "rest": 100.0,
@@ -86,7 +86,7 @@
     "inspiration": 78.8,
     "spirit": 67.7
   },
-  "needs_at": "2027-01-02T13:00:35+00:00",
+  "needs_at": "2027-01-02T13:00:38+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3305,5 +3305,5 @@
       }
     }
   },
-  "exported": "2027-01-02T13:00:35+00:00"
+  "exported": "2027-01-02T13:00:38+00:00"
 }
