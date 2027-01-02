@@ -89,12 +89,12 @@
     }
   },
   "status": {
-    "awake": false,
-    "since": "2027-01-02T14:30:36+00:00",
+    "awake": true,
+    "since": "2027-01-02T15:00:31+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
-    "note": "",
+    "note": "stirring by the fire",
     "thought": ""
   },
   "needs": {
@@ -104,12 +104,12 @@
     "spirit": 66.1
   },
   "needs_prev": {
-    "rest": 94.8,
-    "warmth": 47.9,
+    "rest": 95.1,
+    "warmth": 49.0,
     "inspiration": 86.9,
-    "spirit": 66.5
+    "spirit": 66.1
   },
-  "needs_at": "2027-01-02T14:30:36+00:00",
+  "needs_at": "2027-01-02T15:00:31+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.242,
+        "warmth": 0.2405,
         "rest": 0.05
       },
       "away": {
@@ -182,14 +182,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3159,17 +3159,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T14:00:00+00:00",
-      "end": "2027-01-02T15:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "flock",
-        "ducks",
-        "hawk"
-      ]
-    },
-    {
       "start": "2027-01-02T15:00:00+00:00",
       "end": "2027-01-02T16:00:00+00:00",
       "kinds": [
@@ -3242,6 +3231,19 @@
         "crows",
         "songbirds",
         "hares",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
+    },
+    {
+      "start": "2027-01-02T22:00:00+00:00",
+      "end": "2027-01-02T23:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "deer",
+        "herd",
         "flock",
         "ducks",
         "hawk"
@@ -3329,5 +3331,5 @@
       }
     }
   },
-  "exported": "2027-01-02T14:30:36+00:00"
+  "exported": "2027-01-02T15:00:31+00:00"
 }
