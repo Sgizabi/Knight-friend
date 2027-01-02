@@ -1,7 +1,7 @@
 {
   "start": "2027-01-02T11:00:37+00:00",
   "mood": "restless",
-  "applied_until": "2027-01-02T12:00:34+00:00",
+  "applied_until": "2027-01-02T12:30:33+00:00",
   "steps": [
     {
       "place": "bedroll",
@@ -12,7 +12,7 @@
     }
   ],
   "live_thought": {
-    "text": "Crows on the wall keep me awake.",
-    "time": "2027-01-02T12:00:34+00:00"
+    "text": "Crows on the wall keep me restless, stone cold beneath my back.",
+    "time": "2027-01-02T12:30:33+00:00"
   }
 }
