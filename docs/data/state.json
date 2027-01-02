@@ -90,18 +90,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T02:30:34+00:00",
+    "since": "2027-01-02T02:33:35+00:00",
     "place": "workbench",
     "action": "work",
     "emote": "dots",
     "note": "continue",
-    "thought": "The fire is steady but the puzzle still feels loose, and the roof worries me. I could keep at it or try something else, but the stone pieces are calling."
+    "thought": "The fire's chatter feels like a coworker asking if I should switch from the puzzle."
   },
   "needs": {
-    "rest": 64.1,
+    "rest": 60.1,
     "warmth": 72.2,
-    "inspiration": 42.3,
-    "spirit": 73.1
+    "inspiration": 32.3,
+    "spirit": 75.8
   },
   "needs_prev": {
     "rest": 63.0,
@@ -109,7 +109,7 @@
     "inspiration": 42.2,
     "spirit": 73.7
   },
-  "needs_at": "2027-01-02T02:30:34+00:00",
+  "needs_at": "2027-01-02T02:33:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2792,
+        "warmth": 0.279,
         "rest": 0.05
       },
       "away": {
@@ -3303,5 +3303,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:30:34+00:00"
+  "exported": "2027-01-02T02:33:35+00:00"
 }
