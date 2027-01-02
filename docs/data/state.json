@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-01T23:30:30+00:00",
+    "applied_until": "2027-01-02T00:00:39+00:00",
     "live_thought": {
-      "text": "The crows stare, the stone feels cold, I need to move.",
-      "time": "2027-01-01T23:30:30+00:00"
+      "text": "Stone-nook feels too still, I need to move.",
+      "time": "2027-01-02T00:00:39+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-01T23:30:30+00:00",
+    "since": "2027-01-02T00:00:39+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 66.7,
+    "warmth": 67.1,
+    "inspiration": 47.6,
+    "spirit": 73.2
+  },
+  "needs_prev": {
     "rest": 66.2,
     "warmth": 60.0,
     "inspiration": 47.1,
     "spirit": 73.8
   },
-  "needs_prev": {
-    "rest": 68.2,
-    "warmth": 63.3,
-    "inspiration": 47.1,
-    "spirit": 74.5
-  },
-  "needs_at": "2027-01-01T23:30:30+00:00",
+  "needs_at": "2027-01-02T00:00:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -128,7 +128,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2875,
+        "warmth": 0.2869,
         "rest": 0.05
       },
       "away": {
@@ -3027,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-01T23:30:30+00:00",
+    "updated": "2027-01-02T00:00:39+00:00",
     "seen_until": "2027-01-01T22:50:38+00:00"
   },
   "gift_count": 1,
@@ -3169,18 +3169,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-01T23:00:00+00:00",
-      "end": "2027-01-02T00:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "deer",
-        "cat",
-        "herd",
-        "flock"
-      ]
-    },
-    {
       "start": "2027-01-02T00:00:00+00:00",
       "end": "2027-01-02T01:00:00+00:00",
       "kinds": [
@@ -3236,6 +3224,14 @@
     {
       "start": "2027-01-02T06:00:00+00:00",
       "end": "2027-01-02T07:00:00+00:00",
+      "kinds": [
+        "owl",
+        "fox"
+      ]
+    },
+    {
+      "start": "2027-01-02T07:00:00+00:00",
+      "end": "2027-01-02T08:00:00+00:00",
       "kinds": [
         "owl",
         "fox"
@@ -3328,5 +3324,5 @@
       }
     }
   },
-  "exported": "2027-01-01T23:30:30+00:00"
+  "exported": "2027-01-02T00:00:39+00:00"
 }
