@@ -161,7 +161,7 @@ if META.get("repo"):
 # this list (they hold names taken from the ones before).
 sys.path.insert(0, str(APP / "brain"))
 BRAIN_MODULES = ("llm", "games", "known", "fireside", "letterbox", "visitors", "possessions",
-                 "field_guide", "chronicle", "home", "whatsnew", "guidebook", "about")
+                 "field_guide", "chronicle", "home", "whatsnew", "sightings", "guidebook", "about")
 
 
 def fresh_brain():
@@ -1333,9 +1333,15 @@ with tabs["Mind"]:
         st.markdown(f"He also keeps [his own website]({pages_url}).")
 
 # ------------------------------------------------------------------ bestiary
+@st.cache_data(ttl=3600, show_spinner=False)
+def older_diary():
+    """His whole diary, for the day he glimpsed a being. The page's own copy only goes back a week or so."""
+    return read_lines("world/diary.jsonl")
+
+
 with tabs["Bestiary"]:
-    st.html(guidebook.render(bestiary, meetings,
-                             (identity.get("name") or "The knight").split()[0]))
+    st.html(guidebook.render(bestiary, meetings, (identity.get("name") or "The knight").split()[0],
+                             lambda: older_diary() + diary))
 
 # ------------------------------------------------------------------ letters
 def mailbox_settings():

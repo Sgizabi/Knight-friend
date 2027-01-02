@@ -104,8 +104,11 @@ def with_parent(book):
 
 def catalogue(book, log=()):
     """Keep exact identities for the journal, even when two entries look alike.
-    log: his encounters. A kind he has only met young or old is shown that way, once there is a picture."""
+    log: his encounters. A kind he has only met young or old is shown that way, once there is a picture.
+    The latest seen come first, but those he has met before those he has only caught sight of."""
     rows, met = [], ages_met(log)
+    faced = {(r["kind"], r.get("person")) for r in log if in_sight(r) and isinstance(r.get("kind"), str)
+             and isinstance(r.get("person"), (str, type(None)))}
     try:
         step = int(book.get("step") or 0)
     except (ValueError, TypeError):
@@ -134,7 +137,7 @@ def catalogue(book, log=()):
         if key != "knight" and form in forms:
             plate += "-" + form
         rows.append((plate, entry, (key, person)))
-    return sorted(rows, key=lambda row: row[1].get("last") or row[1].get("first") or "~", reverse=True)
+    return sorted(rows, key=lambda row: (row[2] in faced, row[1].get("last") or row[1].get("first") or "~"), reverse=True)
 
 
 def records(book, log=()):

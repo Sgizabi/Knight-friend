@@ -7,6 +7,7 @@ from html import escape
 
 import creatures
 import field_guide as art
+import sightings
 from home import date_label, keep_time
 
 
@@ -245,13 +246,26 @@ def beside(key, plate, rows, book):
     or the children who came with the Parent."""
     cuts = [(p, AGE_NAMES[a], AGE_NAMES[a], "First met", when) for a, p, when in art.other_ages(key, plate, rows)]
     if key == ("parent", None):
-        cuts = [(p, costume, "With him that day", costume.capitalize(), when) for costume, p, when in art.with_parent(book)]
+        cuts = [(p, costume, "Seen together", costume.capitalize(), when) for costume, p, when in art.with_parent(book)]
     cuts = "".join(f'<figure>{art.image(p, title)}<figcaption>{words(name)}<small>{words(line)} · {words(date(when))}'
                    f'</small></figcaption></figure>' for p, title, name, line, when in cuts)
     return f'<div class="ages">{cuts}</div>' if cuts else ""
 
 
-def leaf(i, total, record, book, visits, name, rows=()):
+def only_glimpsed(entry, visits):
+    """Seen, and never met: nothing but sightings on record. (A name, a note or what he learned of it means more.)"""
+    return not visits and isinstance(entry.get("count"), int) and entry["count"] > 0 and not any(
+        entry.get(k) for k in ("name", "note", "tells", "worked", "failed"))
+
+
+def from_diary(kind, entry, diary):
+    """What he wrote that day about a being he only caught sight of (sightings.py), when that is certain."""
+    lines = sightings.written(kind, (entry.get("first"), entry.get("last")), diary)
+    return "".join(f'<section class="meeting"><div class="stamp">{date_label(when)}</div><div><div class="writing-observation">'
+                   f'<b>He wrote</b><div dir="auto">{words(text)}</div></div></div></section>' for when, text in lines)
+
+
+def leaf(i, total, record, book, visits, name, rows=(), diary=list):
     plate, entry, key = record
     title = entry.get("name") or "Not yet named"
     count = entry.get("count") or 0
@@ -267,10 +281,17 @@ def leaf(i, total, record, book, visits, name, rows=()):
     known = any(quote in (words(v.journal.get("observation")), v.old) for v in visits)
     caption = f"{name}’s note" if known else "Bestiary note"
     note = f'<b>{caption}</b><div class="extract" dir="auto">{quote}</div>' if quote else ""
-    if not note and not visits:
-        note = '<i>No field note recorded.</i>'
+    glimpsed = only_glimpsed(entry, visits)
+    account = "<h4>Encounter journal</h4>"
     gap = ""
-    if not visits:
+    if glimpsed:
+        # (The Parent is a Neighbour too, as the children and siblings are. It walks the road, or sits at the
+        # forest edge or by the lake: the book doesn't say which.)
+        seen = "One of the Neighbours, only seen from a distance so far." if key[0] == "parent" else "Only glimpsed so far."
+        note = f"<i>{seen} They have not met.</i>"
+        lines = from_diary(key[0], entry, diary())
+        account = "<h4>From his diary</h4>" + lines if lines else ""
+    elif not visits:
         gap = "<small>There is no dated account yet.</small>"
     elif isinstance(count, int) and count > len(visits):
         gap = "<small>Some sightings have no dated account.</small>"
@@ -283,11 +304,12 @@ def leaf(i, total, record, book, visits, name, rows=()):
             f'<div class="turns">{nav}</div><div class="journal field-page">'
             f'<div class="portrait">{figure}<div><div class="rubric">Folio {i+1:02d}</div>'
             f'<h3>{words(title)}</h3><div class="dates">{"<br>".join(dates)}</div>{note}</div>{beside(key, plate, rows, book)}</div>'
-            f'{marginalia(entry, plate, book)}<h4>Encounter journal</h4>{gap}{timeline(visits)}'
+            f'{marginalia(entry, plate, book)}{account}{gap}{timeline(visits)}'
             f'<footer>Dates in keep time · UTC−5</footer>{back}</div></section>')
 
 
-def render(book, rows, name):
+def render(book, rows, name, diary=list):
+    """diary: gives his public entries. Only asked when there is a being he has merely caught sight of."""
     catalogue = art.catalogue(book, rows)
     if not catalogue:
         return '<div class="muted">No beings recorded in the Bestiary yet.</div>'
@@ -297,6 +319,6 @@ def render(book, rows, name):
         plate, entry, key = record
         label = words(entry.get("name")) or "Not yet named"
         contents.append(link(f"field-{i}", f'{art.image(plate)}<span>{label}<small>Folio {i+1:02d}</small></span>'))
-        leaves.append(leaf(i, len(catalogue), record, book, pages[key], words(name), rows))
+        leaves.append(leaf(i, len(catalogue), record, book, pages[key], words(name), rows, diary))
     return (f'<div class="bestiary"><details class="contents"><summary>Illustrated index</summary>'
             f'<div>{"".join(contents)}</div></details>{"".join(leaves)}</div>')

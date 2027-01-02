@@ -49,7 +49,8 @@ class Guide(unittest.TestCase):
         self.book["kinds"].update(fog=dict(count=1), bloom=dict(first=stamp(3)), warden=dict(name="Lamp"))
         page = self.show(*pair())
         self.assertEqual(page.count('class="folio"'), 3)
-        self.assertIn("no dated account", page)
+        self.assertEqual(page.count("Only glimpsed so far. They have not met."), 1)   # the fog: a count and nothing more
+        self.assertIn("no dated account", page)                                      # the others say more than that
         self.assertIn("fog.webp", page)
         for hidden in ("glassbeak", "bellcrab", "secret", "warden.webp", "bloom.webp", "Two taps."):
             self.assertNotIn(hidden, page)
@@ -218,7 +219,7 @@ class Guide(unittest.TestCase):
         with patch.object(art, "drawn", return_value=True):
             page = self.show()
             self.assertEqual(page.count("neighbours-cat.webp"), 2)
-            self.assertIn("With him that day<small>Cat mask · January 1, 2026", page)
+            self.assertIn("Seen together<small>Cat mask · January 1, 2026", page)
             for hidden in ("neighbours-ghost", "neighbours-pumpkin"):    # came another day; never met
                 self.assertNotIn(hidden, page)
             self.book["kinds"]["parent"]["last"] = stamp(3)              # he comes again, with someone else
@@ -227,10 +228,45 @@ class Guide(unittest.TestCase):
             kids["cat"]["last"] = stamp(4)                               # the cat has since come without him
             self.assertNotIn("neighbours-cat", self.show())
             self.book["kinds"]["parent"] = {}
-            self.assertNotIn("With him", self.show())
+            self.assertNotIn("Seen together", self.show())
         with patch.object(art, "drawn", side_effect=lambda p: p == "neighbours-parent2"):
             self.book["kinds"]["parent"] = dict(count=1, first=stamp(3))
-            self.assertNotIn("With him", self.show())                    # no picture of that child yet
+            self.assertNotIn("Seen together", self.show())               # no picture of that child yet
+
+    def test_a_being_he_only_glimpsed(self):
+        seen = stamp(1)
+        self.book = dict(kinds=dict(parent=dict(count=1, first=seen, last=seen), fog=dict(count=1, first=seen),
+                                    glassbeak=dict(count=1, name="Heron", first=stamp(0), last=stamp(0))))
+        def wrote(hours, text):
+            when = dt.datetime.fromisoformat(seen) + dt.timedelta(hours=hours)
+            return dict(time=when.isoformat(), text=text, mood="SECRET")
+        about = "I swept. A horned <skull> passed on the road. The child stood still. I swept again."
+        def show(*diary, rows=(event(0, "Two taps."),)):
+            return g.render(self.book, rows, "Rooken", lambda: list(diary))
+        page = show(wrote(1, about))
+        self.assertIn("One of the Neighbours, only seen from a distance so far. They have not met.", page)
+        self.assertIn("\u2026 A horned &lt;skull&gt; passed on the road. The child stood still. \u2026", page)
+        self.assertEqual(page.count("He wrote"), 1)              # the fog was there too, and isn't what he described
+        for hidden in ("I swept", "SECRET", "<skull>", "No field note", "no dated account"):
+            self.assertNotIn(hidden, page)
+        # Before he saw it, a day later, one shared word, or another being just as likely: nothing.
+        for entry in (wrote(-1, about), wrote(13, about), wrote(1, "The skull."), wrote(1, "I ate a fish and slept."),
+                      dict(time="bad", text=about), dict(time=seen), None, wrote(1, None)):
+            self.assertNotIn("From his diary", show(entry))
+        # Once he has met it, his own account is the page.
+        self.assertNotIn("From his diary", show(wrote(1, about), rows=[dict(event(1, "It bowed."), kind="parent", individual=None)]))
+        # Nobody merely glimpsed: the whole diary is never asked for.
+        del self.book["kinds"]["parent"], self.book["kinds"]["fog"]
+        g.render(self.book, [event(0, "Two taps.")], "Rooken", lambda: self.fail("read for nothing"))
+
+    def test_beings_he_has_met_come_first(self):
+        self.book["kinds"].update(parent=dict(count=2, first=stamp(1), last=stamp(9)), fog=dict(count=1, last=stamp(8)))
+        rows = [event(4, "Day 4."), dict(event(3, "Day 3."), kind="bellcrab", individual=None),
+                dict(event(8, ""), kind="fog", steps=[dict(signs=True, choice="watch")])]
+        order = [key[0] for _, _, key in art.catalogue(self.book, rows)]
+        self.assertEqual(order, ["glassbeak", "bellcrab", "parent", "fog"])
+        self.assertEqual([e for _, e in art.records(self.book, rows)], [self.book["kinds"][k] for k in order])
+        self.assertEqual(len(art.catalogue(self.book, [dict(rows[0], kind=["x"]), dict(rows[0], person=["x"]), None])), 4)
 
     def test_malformed_rows(self):
         bird, _ = pair()
