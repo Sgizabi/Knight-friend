@@ -90,18 +90,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T02:33:35+00:00",
-    "place": "workbench",
-    "action": "work",
+    "since": "2027-01-02T02:36:37+00:00",
+    "place": "courtyard",
+    "action": "pace",
     "emote": "dots",
     "note": "continue",
-    "thought": "The fire's chatter feels like a coworker asking if I should switch from the puzzle."
+    "thought": "The puzzle has taken most of my time. My mind drifts to the walls and the stones I could count."
   },
   "needs": {
-    "rest": 60.1,
+    "rest": 56.1,
     "warmth": 72.2,
-    "inspiration": 32.3,
-    "spirit": 75.8
+    "inspiration": 22.3,
+    "spirit": 78.2
   },
   "needs_prev": {
     "rest": 63.0,
@@ -109,7 +109,7 @@
     "inspiration": 42.2,
     "spirit": 73.7
   },
-  "needs_at": "2027-01-02T02:33:35+00:00",
+  "needs_at": "2027-01-02T02:36:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.279,
+        "warmth": 0.2788,
         "rest": 0.05
       },
       "away": {
@@ -3303,5 +3303,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:33:35+00:00"
+  "exported": "2027-01-02T02:36:37+00:00"
 }
