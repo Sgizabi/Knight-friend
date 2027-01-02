@@ -90,17 +90,17 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T02:36:37+00:00",
+    "since": "2027-01-02T02:39:39+00:00",
     "place": "courtyard",
     "action": "pace",
     "emote": "dots",
     "note": "continue",
-    "thought": "The puzzle has taken most of my time. My mind drifts to the walls and the stones I could count."
+    "thought": "The fire is steady but the stone puzzle feels like a loop. I could use the time to count the stones in the walls and see if any look weak."
   },
   "needs": {
-    "rest": 56.1,
+    "rest": 53.1,
     "warmth": 72.2,
-    "inspiration": 22.3,
+    "inspiration": 34.3,
     "spirit": 78.2
   },
   "needs_prev": {
@@ -109,7 +109,7 @@
     "inspiration": 42.2,
     "spirit": 73.7
   },
-  "needs_at": "2027-01-02T02:36:37+00:00",
+  "needs_at": "2027-01-02T02:39:39+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2788,
+        "warmth": 0.2787,
         "rest": 0.05
       },
       "away": {
@@ -3303,5 +3303,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:36:37+00:00"
+  "exported": "2027-01-02T02:39:39+00:00"
 }
