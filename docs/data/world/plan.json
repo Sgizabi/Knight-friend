@@ -42,5 +42,10 @@
         "Hope the roof holds through the night."
       ]
     }
-  ]
+  ],
+  "applied_until": "2027-01-02T03:19:41+00:00",
+  "live_thought": {
+    "text": "The fire's low hiss reminds me the night is coming fast.",
+    "time": "2027-01-02T03:19:41+00:00"
+  }
 }

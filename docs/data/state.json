@@ -91,11 +91,16 @@
           "Hope the roof holds through the night."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-02T03:19:41+00:00",
+    "live_thought": {
+      "text": "The fire's low hiss reminds me the night is coming fast.",
+      "time": "2027-01-02T03:19:41+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T02:40:42+00:00",
+    "since": "2027-01-02T03:19:42+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -103,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 49.8,
+    "warmth": 75.3,
+    "inspiration": 46.3,
+    "spirit": 77.3
+  },
+  "needs_prev": {
     "rest": 50.1,
     "warmth": 72.2,
     "inspiration": 46.3,
     "spirit": 78.2
   },
-  "needs_prev": {
-    "rest": 63.0,
-    "warmth": 71.4,
-    "inspiration": 42.2,
-    "spirit": 73.7
-  },
-  "needs_at": "2027-01-02T02:40:42+00:00",
+  "needs_at": "2027-01-02T03:19:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -123,7 +128,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2787,
+        "warmth": 0.2766,
         "rest": 0.05
       },
       "away": {
@@ -3022,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T02:40:42+00:00",
+    "updated": "2027-01-02T03:19:41+00:00",
     "seen_until": "2027-01-02T02:25:33+00:00"
   },
   "gift_count": 1,
@@ -3158,15 +3163,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T02:00:00+00:00",
-      "end": "2027-01-02T03:00:00+00:00",
-      "kinds": [
-        "hares",
-        "deer",
-        "fox"
-      ]
-    },
-    {
       "start": "2027-01-02T03:00:00+00:00",
       "end": "2027-01-02T04:00:00+00:00",
       "kinds": [
@@ -3219,6 +3215,16 @@
       "end": "2027-01-02T10:00:00+00:00",
       "kinds": [
         "owl"
+      ]
+    },
+    {
+      "start": "2027-01-02T10:00:00+00:00",
+      "end": "2027-01-02T11:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "ducks"
       ]
     }
   ],
@@ -3308,5 +3314,5 @@
       }
     }
   },
-  "exported": "2027-01-02T02:40:42+00:00"
+  "exported": "2027-01-02T03:19:42+00:00"
 }
