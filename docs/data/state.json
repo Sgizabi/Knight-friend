@@ -81,11 +81,16 @@
           "Clear now, but clouds may roll in"
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-02T01:30:35+00:00",
+    "live_thought": {
+      "text": "The slab sticks, I’ll coax it out.",
+      "time": "2027-01-02T01:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T01:01:40+00:00",
+    "since": "2027-01-02T01:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -93,18 +98,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 64.2,
+    "warmth": 73.4,
+    "inspiration": 39.7,
+    "spirit": 74.3
+  },
+  "needs_prev": {
     "rest": 63.9,
     "warmth": 67.7,
     "inspiration": 39.7,
     "spirit": 74.9
   },
-  "needs_prev": {
-    "rest": 66.9,
-    "warmth": 66.6,
-    "inspiration": 49.7,
-    "spirit": 72.6
-  },
-  "needs_at": "2027-01-02T01:01:41+00:00",
+  "needs_at": "2027-01-02T01:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -113,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2838,
+        "warmth": 0.2823,
         "rest": 0.05
       },
       "away": {
@@ -177,14 +182,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3012,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T01:01:40+00:00",
+    "updated": "2027-01-02T01:30:35+00:00",
     "seen_until": "2027-01-02T00:55:36+00:00"
   },
   "gift_count": 1,
@@ -3308,5 +3313,5 @@
       }
     }
   },
-  "exported": "2027-01-02T01:01:41+00:00"
+  "exported": "2027-01-02T01:30:35+00:00"
 }

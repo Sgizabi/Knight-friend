@@ -32,5 +32,10 @@
         "Clear now, but clouds may roll in"
       ]
     }
-  ]
+  ],
+  "applied_until": "2027-01-02T01:30:35+00:00",
+  "live_thought": {
+    "text": "The slab sticks, I’ll coax it out.",
+    "time": "2027-01-02T01:30:35+00:00"
+  }
 }
