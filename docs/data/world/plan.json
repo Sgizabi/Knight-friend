@@ -1,35 +1,25 @@
 {
-  "start": "2027-01-01T22:56:42+00:00",
+  "start": "2027-01-02T01:01:40+00:00",
   "mood": "restless",
   "steps": [
-    {
-      "place": "workbench",
-      "action": "work",
-      "minutes": 20,
-      "emote": "dots",
-      "note": "",
-      "thoughts": [
-        "Need tighter fit on this piece"
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "stand",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Fox watched me, probably hungry"
-      ]
-    },
     {
       "place": "fire",
       "action": "sit",
       "minutes": 20,
-      "emote": "heart",
-      "note": "",
+      "emote": "sigh",
+      "note": "warm up",
       "thoughts": [
-        "Add another log before it gets too low"
+        "The heat is finally steady"
+      ]
+    },
+    {
+      "place": "workbench",
+      "action": "work",
+      "minutes": 20,
+      "emote": "question",
+      "note": "tweak puzzle",
+      "thoughts": [
+        "Can I get a tighter fit?"
       ]
     },
     {
@@ -37,15 +27,10 @@
       "action": "gaze",
       "minutes": 20,
       "emote": "cloud",
-      "note": "",
+      "note": "watch sky",
       "thoughts": [
-        "Check roof tiles for any cracks"
+        "Clear now, but clouds may roll in"
       ]
     }
-  ],
-  "applied_until": "2027-01-02T00:30:27+00:00",
-  "live_thought": {
-    "text": "The fire crackles, stone feels warm, I could stare a while.",
-    "time": "2027-01-02T00:30:27+00:00"
-  }
+  ]
 }

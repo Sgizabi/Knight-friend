@@ -1,20 +1,20 @@
 {
   "summary": "I am a knight who spends mornings sharpening tools and evenings cataloguing broken things. I wake by a low fire and talk to it like a coworker. I measure stone with my thumb and collect glass shards, turning them into tiny wedges for repairs. I keep the courtyard doorway, hearth, window, tower stair, east wall and roof patched, and I’ve raised the forge, woodshed, glasshouse, bathhouse and the Stone Nook buildings. I work on a stone‑fit puzzle every day, swapping cracked pieces for wedges. I count steps on the broken stair before climbing. I watch animals: a crow perches on the doorway, a hare nosed the woodpile, a fox slips by, and a sparrow pecks seeds on the bench. I watch the sky and feel the roof’s weight of snow, worrying it might collapse. I note each repair in short lists. I keep a dry joke about the stone’s stubbornness and note when the fire mutters about my slow pace. I am practical, quiet, and afraid the roof will give way.",
   "interests": {
-    "stone puzzles": 12.278,
-    "roof stability": 7.7,
-    "fire maintenance": 4.377,
-    "animal habits": 3.167,
-    "glass shards": 2.124,
-    "repair": 1.957,
-    "craft": 1.957,
-    "animal behavior": 1.885,
-    "bird habits": 1.587,
-    "roof integrity": 1.423,
-    "crows": 1.361,
-    "birds": 1.021,
-    "weather patterns": 1.0,
-    "fire management": 0.96
+    "stone puzzles": 12.787,
+    "roof stability": 8.392,
+    "fire maintenance": 4.202,
+    "animal habits": 3.04,
+    "glass shards": 2.039,
+    "repair": 1.879,
+    "craft": 1.879,
+    "animal behavior": 1.81,
+    "bird habits": 1.524,
+    "roof integrity": 1.366,
+    "crows": 1.307,
+    "glasshouse growth": 1.0,
+    "animal tracks": 1.0,
+    "evening sky": 1.0
   },
   "projects": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "letters_seen": "7ae0ffcf5b7f3ba544e5fefd0745fc995343d4fea836697ade1ac3bb3e62b592",
-  "entries_since_condense": 3,
+  "entries_since_condense": 4,
   "pastimes": [
     {
       "slug": "stone-counting",
@@ -50,7 +50,7 @@
       "kind": "thoughtful",
       "invented": "2026-11-22T02:42:41+00:00",
       "times": 163,
-      "strength": 7.353,
+      "strength": 7.059,
       "last": "2027-01-01T02:39:40+00:00"
     },
     {
@@ -61,9 +61,9 @@
       "action": "work",
       "kind": "creative",
       "invented": "2026-12-16T01:30:36+00:00",
-      "times": 67,
-      "strength": 18.582,
-      "last": "2027-01-01T22:55:40+00:00"
+      "times": 68,
+      "strength": 18.799,
+      "last": "2027-01-02T01:00:38+00:00"
     }
   ],
   "last_long": "2027-01-01T02:30:30+00:00",
@@ -82,7 +82,7 @@
     "The fire crackles, stone feels warm, I could stare a while."
   ],
   "last_glance": "2027-01-02T00:30:27+00:00",
-  "visits_seen_until": "2027-01-01T22:50:38+00:00",
+  "visits_seen_until": "2027-01-02T00:55:36+00:00",
   "visits_today": {
     "date": "20261225",
     "gift_each": {},
@@ -113,10 +113,10 @@
     "story": 0
   },
   "last_interests": [
-    "animal behavior",
-    "fire maintenance",
+    "animal tracks",
+    "evening sky",
+    "glasshouse growth",
     "roof stability",
-    "stone puzzles",
-    "weather patterns"
+    "stone puzzles"
   ]
 }

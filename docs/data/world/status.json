@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-02T01:00:37+00:00",
-  "place": "workbench",
-  "action": "work",
+  "awake": false,
+  "since": "2027-01-02T01:01:40+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "continue",
-  "thought": "I’ve been at the stone‑fit puzzle all day and it’s starting to feel like a loop. The fire is steady, the logs are low, and the roof looks fine for now. I could "
+  "note": "",
+  "thought": ""
 }
