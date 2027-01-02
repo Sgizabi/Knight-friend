@@ -92,15 +92,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-02T03:19:41+00:00",
+    "applied_until": "2027-01-02T04:00:33+00:00",
     "live_thought": {
-      "text": "The fire's low hiss reminds me the night is coming fast.",
-      "time": "2027-01-02T03:19:41+00:00"
+      "text": "The owl watches, cold stone under me.",
+      "time": "2027-01-02T04:00:33+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T03:19:42+00:00",
+    "since": "2027-01-02T04:00:33+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -108,18 +108,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 56.2,
+    "warmth": 73.6,
+    "inspiration": 50.8,
+    "spirit": 76.4
+  },
+  "needs_prev": {
     "rest": 49.8,
     "warmth": 75.3,
     "inspiration": 46.3,
     "spirit": 77.3
   },
-  "needs_prev": {
-    "rest": 50.1,
-    "warmth": 72.2,
-    "inspiration": 46.3,
-    "spirit": 78.2
-  },
-  "needs_at": "2027-01-02T03:19:42+00:00",
+  "needs_at": "2027-01-02T04:00:33+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -128,7 +128,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2766,
+        "warmth": 0.2745,
         "rest": 0.05
       },
       "away": {
@@ -3027,7 +3027,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T03:19:41+00:00",
+    "updated": "2027-01-02T04:00:33+00:00",
     "seen_until": "2027-01-02T02:25:33+00:00"
   },
   "gift_count": 1,
@@ -3163,14 +3163,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T03:00:00+00:00",
-      "end": "2027-01-02T04:00:00+00:00",
-      "kinds": [
-        "owl",
-        "cat"
-      ]
-    },
-    {
       "start": "2027-01-02T04:00:00+00:00",
       "end": "2027-01-02T05:00:00+00:00",
       "kinds": [
@@ -3226,6 +3218,20 @@
         "hares",
         "ducks"
       ]
+    },
+    {
+      "start": "2027-01-02T11:00:00+00:00",
+      "end": "2027-01-02T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "cat",
+        "herd",
+        "flock",
+        "ducks"
+      ]
     }
   ],
   "creatures": {
@@ -3246,7 +3252,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-1",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.21,
+        "grown": 0.22,
         "leaving": false
       },
       {
@@ -3314,5 +3320,5 @@
       }
     }
   },
-  "exported": "2027-01-02T03:19:42+00:00"
+  "exported": "2027-01-02T04:00:33+00:00"
 }
