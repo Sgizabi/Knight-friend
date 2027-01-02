@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-29",
-  "tokens": 33406,
+  "date": "2027-01-02",
+  "tokens": 36180,
   "by_model": {
-    "openai/gpt-oss-120b": 33406
+    "openai/gpt-oss-120b": 36180
   },
   "runs": [
     {
-      "note": "Building designs, 14",
-      "tokens": 33406
+      "note": "Sessions 8A and 8B, 15 answers",
+      "tokens": 36180
     }
   ]
 }
