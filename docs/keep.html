@@ -3303,6 +3303,15 @@ function watchSpeed(now) {
 const clock = new THREE.Clock();
 const pos = new THREE.Vector3(-2.2, 0, 2.7);
 let yaw = PI / 2, lie = 1, phase = 0, path = [], goalKey = '', shadowsDirty = true, lastShadow = 0, swordOut = null, boutShift = 0;
+// Pacing: to and fro across the way he faces, with a pause at each end, where he turns round. It runs on
+// a clock of his own that waits while he waves to you, hears a knock or is still turning. Whether he is
+// walking is read off that clock, never off how far he moved since the last frame: on a fast screen that
+// is always next to nothing, and his legs stood still while he glided.
+const pacer = { u: 0, rate: 0 };
+function paceAt(u) {   // across: metres from the middle of his stretch; dir: the way he is going, or goes next
+  const s = Math.sin(u * .4) / .9;
+  return { across: THREE.MathUtils.clamp(s, -1, 1) * .8, going: Math.abs(s) < 1, dir: Math.cos(u * .4) < 0 ? -1 : 1 };
+}
 const bubble = $('bubble'), headWorld = new THREE.Vector3();
 let nextBubble = 1500, bubbleUntil = 0, lastCaption = '', bubbleIsThought = false, thoughtTurn = 0;
 // Its passing thoughts: written by Rooken itself, at its last wake-up (one or two for each
@@ -4012,7 +4021,8 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   const target = new THREE.Vector3(spot.p[0], 0, spot.p[1]);
   if (goal.action === 'pace') {
     const side = new THREE.Vector3(Math.cos(spot.yaw), 0, -Math.sin(spot.yaw));
-    target.addScaledVector(side, Math.sin(t * .4) * .8);
+    if (goal.place + '|' + goal.action !== goalKey) pacer.u = pacer.rate = 0;   // (he walks to the middle, and starts from there)
+    target.addScaledVector(side, paceAt(pacer.u).across);
   }
   const key = goal.place + '|' + goal.action;
   if (key !== goalKey) {
@@ -4025,15 +4035,19 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
   // (unless it's off to work, which it does with purpose).
   let pose, moving = false;
   const strolling = REFLECTIVE.includes(state?.plan?.mood) && !['work', 'vigil'].includes(goal.action);
-  if (goal.action === 'pace' && !path.length && lie < .05) {     // pacing back and forth on the spot
-    const before = pos.clone(); pos.copy(target);
-    const v = pos.distanceTo(before);
-    if (v > 1e-4) {
-      moving = v > .002; phase += v * 6.2;
-      const want = Math.atan2(pos.x - before.x, pos.z - before.z);
-      yaw += Math.atan2(Math.sin(want - yaw), Math.cos(want - yaw)) * Math.min(1, dt * 5);
-    }
-    pose = poseFor(moving ? 'stroll' : 'muse', spot, t, phase);   // pacing in thought: hands behind its back
+  const pacing = goal.action === 'pace' && !path.length && lie < .05;
+  if (pacing) {     // pacing back and forth on the spot
+    const leg = paceAt(pacer.u), called = t < reactUntil || t < hearUntil, watching = t < trackUntil;
+    const want = watching && !leg.going ? Math.atan2(trackAt.x - pos.x, trackAt.z - pos.z) : spot.yaw + leg.dir * PI / 2;   // (something to watch: he faces it at each end)
+    const off = Math.atan2(Math.sin(want - yaw), Math.cos(want - yaw)), turn = called ? 0 : THREE.MathUtils.clamp(off * (1 - Math.exp(-dt * 6)), -3.5 * dt, 3.5 * dt);
+    yaw += turn;
+    pacer.rate += ((called || (leg.going && Math.abs(off) > .5) ? 0 : 1) - pacer.rate) * (1 - Math.exp(-dt * 6));
+    pacer.u += dt * pacer.rate;
+    const step = paceAt(pacer.u).across - leg.across;
+    pos.copy(target).addScaledVector(new THREE.Vector3(Math.cos(spot.yaw), 0, -Math.sin(spot.yaw)), step);
+    moving = leg.going && pacer.rate > .2;
+    phase += Math.abs(step) * 6.2 + Math.abs(turn) * .8;   // (he steps round, he doesn't swivel)
+    pose = poseFor(moving || Math.abs(turn) > .5 * dt ? 'stroll' : 'muse', spot, t, phase);   // pacing in thought: hands behind its back
   } else if (path.length) {
     if (lie > .05) pose = poseFor('stand', spot, t, phase);    // get up first
     else {
@@ -4115,7 +4129,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     pose = { ...pose, joints: { ...pose.joints, head: [up, THREE.MathUtils.clamp(Math.atan2(local.x, local.z), -1.2, 1.2), 0] } };
     if (!seated && !pose.stack && !(pose.stand?.b > .12)) {
       const toIt = Math.atan2(trackAt.x - pos.x, trackAt.z - pos.z);
-      yaw += Math.atan2(Math.sin(toIt - yaw), Math.cos(toIt - yaw)) * Math.min(1, dt * 1.2);
+      if (!pacing) yaw += Math.atan2(Math.sin(toIt - yaw), Math.cos(toIt - yaw)) * Math.min(1, dt * 1.2);
       if (trackGuard && !pose.tool && !pose.book) pose = { ...pose, ik: { ...(pose.ik || {}), R: [.17, 1.0, .13] } };   // a hand to the hilt
     }
   } else if (t < hideUntil && !(t < reactUntil) && !moving && lie < .3) {
@@ -4230,7 +4244,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     const th = goal.thought && Math.floor(t / 6) % 2 === 0 ? goal.thought : '';
     bubble.textContent = th || '.'.repeat(1 + Math.floor(t * 2) % 3);
     bubbleIsThought = !!th;
-  } else if (!moving && nowMs > nextBubble && !G.goal) {   // now and then: a passing thought, or how it feels
+  } else if ((!moving || pacing) && nowMs > nextBubble && !G.goal) {   // now and then: a passing thought, or how it feels
     const th = Math.random() < .65 ? pickThought(goal, now) : '';
     bubble.textContent = th || GLYPH[goal.emote] || '…';
     bubbleIsThought = !!th;
@@ -4244,7 +4258,7 @@ function tick(nowMs, stepDt) {   // (stepDt: the test hook play() stepping the w
     bubbleUntil = nowMs + (th ? 6500 : 3500); nextBubble = nowMs + 11000 + Math.random() * 5000;
   }
   wasClose = closeNow ? true : (camDist > 2.4 ? false : wasClose);   // a little slack, so it doesn't flicker
-  if (!goal.awake) show = !moving && nowMs < bubbleUntil;
+  if (!goal.awake) show = (!moving || pacing) && nowMs < bubbleUntil;   // (pacing is where he thinks: his thought stays up as he goes)
   const greeting = t < reactUntil, hearing = !greeting && t < hearUntil;
   if (greeting) { show = true; bubble.textContent = reactGlyph; bubbleIsThought = false; }
   if (hearing && hearGlyph) { show = true; bubble.textContent = hearGlyph; bubbleIsThought = false; }
