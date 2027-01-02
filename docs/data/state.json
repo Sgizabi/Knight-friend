@@ -43,41 +43,59 @@
       "quirks": []
     },
     "born": "2026-11-18T02:54:43+00:00",
-    "wakeups": 357,
-    "last_wake": "2027-01-02T11:00:37+00:00",
+    "wakeups": 358,
+    "last_wake": "2027-01-02T13:01:41+00:00",
     "nights_slept_through": 175
   },
   "plan": {
-    "start": "2027-01-02T11:00:37+00:00",
-    "mood": "restless",
-    "applied_until": "2027-01-02T13:00:37+00:00",
+    "start": "2027-01-02T13:01:41+00:00",
+    "mood": "curious",
     "steps": [
       {
-        "place": "bedroll",
-        "action": "sleep",
-        "minutes": 120,
-        "emote": "zzz",
-        "note": "asleep for the night"
+        "place": "workbench",
+        "action": "work",
+        "minutes": 20,
+        "emote": "dots",
+        "note": "",
+        "thoughts": [
+          "Logs are dwindling faster than I like"
+        ]
+      },
+      {
+        "place": "glasshouse",
+        "action": "sit",
+        "minutes": 20,
+        "emote": "spark",
+        "note": "",
+        "thoughts": [
+          "Seedlings look eager, maybe too eager"
+        ]
+      },
+      {
+        "place": "stone-nook",
+        "action": "pace",
+        "minutes": 20,
+        "emote": "sigh",
+        "note": "",
+        "thoughts": [
+          "Need to check the roof before the wind picks up"
+        ]
       }
-    ],
-    "live_thought": {
-      "text": "Crows on the wall keep me restless, stone cold beneath my back.",
-      "time": "2027-01-02T12:30:33+00:00"
-    }
+    ]
   },
   "status": {
-    "awake": true,
-    "since": "2027-01-02T13:00:38+00:00",
-    "place": "courtyard",
-    "action": "pace",
+    "awake": false,
+    "since": "2027-01-02T13:01:41+00:00",
+    "place": "fire",
+    "action": "sit",
     "emote": "dots",
-    "note": "count each stone and note size differences",
-    "thought": "The stone‑fit puzzle has been my whole morning. I need a break and a clear task."
+    "note": "",
+    "thought": ""
   },
   "needs": {
-    "rest": 100.0,
+    "rest": 97.0,
     "warmth": 51.2,
-    "inspiration": 79.9,
+    "inspiration": 85.9,
     "spirit": 67.3
   },
   "needs_prev": {
@@ -86,7 +104,7 @@
     "inspiration": 78.8,
     "spirit": 67.7
   },
-  "needs_at": "2027-01-02T13:00:38+00:00",
+  "needs_at": "2027-01-02T13:01:42+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -95,7 +113,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2467,
+        "warmth": 0.2466,
         "rest": 0.05
       },
       "away": {
@@ -2994,8 +3012,8 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T12:30:33+00:00",
-    "seen_until": "2027-01-02T02:25:33+00:00"
+    "updated": "2027-01-02T13:01:42+00:00",
+    "seen_until": "2027-01-02T12:55:37+00:00"
   },
   "gift_count": 1,
   "gifts": [
@@ -3305,5 +3323,5 @@
       }
     }
   },
-  "exported": "2027-01-02T13:00:38+00:00"
+  "exported": "2027-01-02T13:01:42+00:00"
 }

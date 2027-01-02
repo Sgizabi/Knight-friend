@@ -1,14 +1,5 @@
 [
   {
-    "time": "2026-12-25T21:01:47+00:00",
-    "activity": "stone-counting",
-    "label": "Stone Counting",
-    "mood": "content",
-    "emote": "sigh",
-    "text": "I traced the fresh crack on the north slab, measured it with my thumb, and slipped the shard into my pocket. Snow presses the roof flat; the wind rattles the repaired wall louder than before. A hare hopped by the doorway, paused, then vanished.",
-    "creations": []
-  },
-  {
     "time": "2026-12-25T23:02:00+00:00",
     "activity": "craft",
     "mood": "content",
@@ -548,6 +539,15 @@
     "mood": "restless",
     "emote": "question",
     "text": "I counted the stones in the east wall again, just to be sure I didn't miss any cracks. The numbers matched my last tally, which was a small relief. A fox lingered by the woodshed longer than usual, sniffing the dwindling logs. I tossed a spare twig into the fire; it sputtered and died quickly. The overcast sky pressed low, and the wind whispered through the broken tiles. I thought about the seed I planted in the glasshouse; it sprouted a tiny leaf despite the gloom.",
+    "creations": []
+  },
+  {
+    "time": "2027-01-02T13:01:41+00:00",
+    "activity": "stone-counting",
+    "label": "Stone Counting",
+    "mood": "curious",
+    "emote": "question",
+    "text": "I ran my thumb over the courtyard stones again. One edge was a hair thinner than before, so I set it aside as a wedge. A sparrow hopped on the wall and pecked at a loose stone. The fire kept its low hiss.",
     "creations": []
   }
 ]

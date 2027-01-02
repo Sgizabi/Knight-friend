@@ -1,9 +1,9 @@
 {
-  "awake": true,
-  "since": "2027-01-02T13:00:38+00:00",
-  "place": "courtyard",
-  "action": "pace",
+  "awake": false,
+  "since": "2027-01-02T13:01:41+00:00",
+  "place": "fire",
+  "action": "sit",
   "emote": "dots",
-  "note": "count each stone and note size differences",
-  "thought": "The stone‑fit puzzle has been my whole morning. I need a break and a clear task."
+  "note": "",
+  "thought": ""
 }
