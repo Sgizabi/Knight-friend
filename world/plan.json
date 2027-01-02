@@ -1,51 +1,14 @@
 {
-  "start": "2027-01-02T02:40:42+00:00",
+  "start": "2027-01-02T05:00:49+00:00",
   "mood": "restless",
+  "applied_until": "2027-01-02T05:00:49+00:00",
   "steps": [
-    {
-      "place": "fire",
-      "action": "sit",
-      "minutes": 20,
-      "emote": "sigh",
-      "note": "",
-      "thoughts": [
-        "Logs are low, need more twigs soon."
-      ]
-    },
-    {
-      "place": "woodshed",
-      "action": "work",
-      "minutes": 20,
-      "emote": "question",
-      "note": "",
-      "thoughts": [
-        "Can I split a log with the axe I sharpened?"
-      ]
-    },
-    {
-      "place": "glasshouse",
-      "action": "gaze",
-      "minutes": 20,
-      "emote": "heart",
-      "note": "",
-      "thoughts": [
-        "That leaf might be the first sign of spring."
-      ]
-    },
     {
       "place": "bedroll",
       "action": "sleep",
-      "minutes": 20,
+      "minutes": 120,
       "emote": "zzz",
-      "note": "",
-      "thoughts": [
-        "Hope the roof holds through the night."
-      ]
+      "note": "asleep for the night"
     }
-  ],
-  "applied_until": "2027-01-02T04:30:33+00:00",
-  "live_thought": {
-    "text": "The fire's low hiss reminds me the night is coming fast.",
-    "time": "2027-01-02T04:30:33+00:00"
-  }
+  ]
 }

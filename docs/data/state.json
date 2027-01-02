@@ -48,78 +48,41 @@
     "nights_slept_through": 171
   },
   "plan": {
-    "start": "2027-01-02T02:40:42+00:00",
+    "start": "2027-01-02T05:00:49+00:00",
     "mood": "restless",
+    "applied_until": "2027-01-02T05:00:49+00:00",
     "steps": [
-      {
-        "place": "fire",
-        "action": "sit",
-        "minutes": 20,
-        "emote": "sigh",
-        "note": "",
-        "thoughts": [
-          "Logs are low, need more twigs soon."
-        ]
-      },
-      {
-        "place": "woodshed",
-        "action": "work",
-        "minutes": 20,
-        "emote": "question",
-        "note": "",
-        "thoughts": [
-          "Can I split a log with the axe I sharpened?"
-        ]
-      },
-      {
-        "place": "glasshouse",
-        "action": "gaze",
-        "minutes": 20,
-        "emote": "heart",
-        "note": "",
-        "thoughts": [
-          "That leaf might be the first sign of spring."
-        ]
-      },
       {
         "place": "bedroll",
         "action": "sleep",
-        "minutes": 20,
+        "minutes": 120,
         "emote": "zzz",
-        "note": "",
-        "thoughts": [
-          "Hope the roof holds through the night."
-        ]
+        "note": "asleep for the night"
       }
-    ],
-    "applied_until": "2027-01-02T04:30:33+00:00",
-    "live_thought": {
-      "text": "The fire's low hiss reminds me the night is coming fast.",
-      "time": "2027-01-02T04:30:33+00:00"
-    }
+    ]
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T04:30:33+00:00",
-    "place": "fire",
-    "action": "sit",
-    "emote": "dots",
-    "note": "",
+    "since": "2027-01-02T05:00:49+00:00",
+    "place": "bedroll",
+    "action": "sleep",
+    "emote": "zzz",
+    "note": "asleep for the night",
     "thought": ""
   },
   "needs": {
+    "rest": 58.7,
+    "warmth": 75.2,
+    "inspiration": 50.8,
+    "spirit": 75.1
+  },
+  "needs_prev": {
     "rest": 57.5,
     "warmth": 74.4,
     "inspiration": 50.8,
     "spirit": 75.7
   },
-  "needs_prev": {
-    "rest": 56.2,
-    "warmth": 73.6,
-    "inspiration": 50.8,
-    "spirit": 76.4
-  },
-  "needs_at": "2027-01-02T04:30:33+00:00",
+  "needs_at": "2027-01-02T05:00:49+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -128,7 +91,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.273,
+        "warmth": 0.2714,
         "rest": 0.05
       },
       "away": {
@@ -3027,7 +2990,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T04:30:33+00:00",
+    "updated": "2027-01-02T05:00:49+00:00",
     "seen_until": "2027-01-02T02:25:33+00:00"
   },
   "gift_count": 1,
@@ -3169,15 +3132,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T04:00:00+00:00",
-      "end": "2027-01-02T05:00:00+00:00",
-      "kinds": [
-        "owl",
-        "fox",
-        "cat"
-      ]
-    },
-    {
       "start": "2027-01-02T05:00:00+00:00",
       "end": "2027-01-02T06:00:00+00:00",
       "kinds": [
@@ -3228,6 +3182,20 @@
     {
       "start": "2027-01-02T11:00:00+00:00",
       "end": "2027-01-02T12:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "deer",
+        "cat",
+        "herd",
+        "flock",
+        "ducks"
+      ]
+    },
+    {
+      "start": "2027-01-02T12:00:00+00:00",
+      "end": "2027-01-02T13:00:00+00:00",
       "kinds": [
         "crows",
         "songbirds",
@@ -3326,5 +3294,5 @@
       }
     }
   },
-  "exported": "2027-01-02T04:30:33+00:00"
+  "exported": "2027-01-02T05:00:49+00:00"
 }
