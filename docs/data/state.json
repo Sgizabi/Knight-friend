@@ -101,11 +101,16 @@
           "Need to note today’s mouse sighting."
         ]
       }
-    ]
+    ],
+    "applied_until": "2027-01-02T15:30:35+00:00",
+    "live_thought": {
+      "text": "Forge heat bites, sparks dance, I could hammer a bit.",
+      "time": "2027-01-02T15:30:35+00:00"
+    }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T15:01:37+00:00",
+    "since": "2027-01-02T15:30:35+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -113,18 +118,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 89.6,
+    "warmth": 50.2,
+    "inspiration": 76.9,
+    "spirit": 68.8
+  },
+  "needs_prev": {
     "rest": 91.4,
     "warmth": 50.3,
     "inspiration": 76.9,
     "spirit": 69.2
   },
-  "needs_prev": {
-    "rest": 95.1,
-    "warmth": 49.0,
-    "inspiration": 86.9,
-    "spirit": 66.1
-  },
-  "needs_at": "2027-01-02T15:01:38+00:00",
+  "needs_at": "2027-01-02T15:30:35+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -133,7 +138,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2404,
+        "warmth": 0.2389,
         "rest": 0.05
       },
       "away": {
@@ -197,14 +202,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
-      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
+      },
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
       }
     }
   },
@@ -3032,7 +3037,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T15:01:37+00:00",
+    "updated": "2027-01-02T15:30:35+00:00",
     "seen_until": "2027-01-02T14:55:33+00:00"
   },
   "gift_count": 1,
@@ -3346,5 +3351,5 @@
       }
     }
   },
-  "exported": "2027-01-02T15:01:38+00:00"
+  "exported": "2027-01-02T15:30:35+00:00"
 }
