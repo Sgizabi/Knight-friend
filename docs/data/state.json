@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "applied_until": "2027-01-02T14:30:36+00:00",
+    "applied_until": "2027-01-02T15:00:33+00:00",
     "live_thought": {
       "text": "Cold stone under me, fire hiss keeps the mind warm",
       "time": "2027-01-02T14:30:36+00:00"
@@ -90,18 +90,18 @@
   },
   "status": {
     "awake": true,
-    "since": "2027-01-02T15:00:31+00:00",
-    "place": "fire",
-    "action": "sit",
+    "since": "2027-01-02T15:00:34+00:00",
+    "place": "workbench",
+    "action": "work",
     "emote": "dots",
-    "note": "stirring by the fire",
-    "thought": ""
+    "note": "continue swapping pieces and try a different layout",
+    "thought": "The puzzle feels stale after hours. Need a break or a new angle."
   },
   "needs": {
-    "rest": 95.1,
-    "warmth": 49.0,
+    "rest": 95.4,
+    "warmth": 50.3,
     "inspiration": 86.9,
-    "spirit": 66.1
+    "spirit": 65.8
   },
   "needs_prev": {
     "rest": 95.1,
@@ -109,7 +109,7 @@
     "inspiration": 86.9,
     "spirit": 66.1
   },
-  "needs_at": "2027-01-02T15:00:31+00:00",
+  "needs_at": "2027-01-02T15:00:34+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -3331,5 +3331,5 @@
       }
     }
   },
-  "exported": "2027-01-02T15:00:31+00:00"
+  "exported": "2027-01-02T15:00:34+00:00"
 }
