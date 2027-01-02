@@ -1902,6 +1902,8 @@ class Resident:
         encounters.record(self.world, {"time": iso(start), "id": a["id"], "kind": kind, "woke": woke, "steps": history,
                                   **({"individual": a["individual"]} if ph == "here" and a.get("individual") else {}),
                                   **({"age": encounters.age_of(a)} if ph == "here" and not person and encounters.age_of(a) else {}),
+                                  **({"mood": a["variant"]["kind"]} if ph == "here" and creatures.KINDS.get(kind, {}).get("form_natures")
+                                     and (a.get("variant") or {}).get("kind") else {}),
                                   **({"journal": journal} if journal else {}),
                                   **({"where": where} if where != "keep" or out_place else {}),
                                   **({"person": person} if person else {}),

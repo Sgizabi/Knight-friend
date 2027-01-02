@@ -226,6 +226,18 @@ class Meetings(OfflineWorld):
                 self.assertEqual(row.get("age"), age or None)
                 Clock.at += dt.timedelta(hours=3)
 
+    def test_the_log_keeps_the_mood_it_came_in(self):
+        for kind, form, kept in (("jester", "hostile", "hostile"), ("jester", "cheeky", "cheeky"), ("glassbeak", "", None)):
+            with self.subTest(kind=kind, form=form):
+                a = visit(kind, Clock.at)
+                if form:
+                    a["variant"]["kind"], a["nature"] = form, c.KINDS[kind]["form_natures"][form]
+                k.save("creatures.json", {"appearances": [a]})
+                with patch.object(minds, "arrive", return_value=None):
+                    k.Knight(Script(), "short").encounter(a)
+                self.assertEqual(k.read_lines("encounters.jsonl")[-1].get("mood"), kept)
+                Clock.at += dt.timedelta(hours=3)
+
     def test_sleep_glimpse_and_weather_change(self):
         a = visit("axolotl", Clock.at - dt.timedelta(hours=2))
         b = visit("glassbeak", Clock.at - dt.timedelta(hours=3))

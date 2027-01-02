@@ -445,7 +445,7 @@ def whats_new():
 titles = home.titles(tab_labels, identity)   # (what the tabs say; the code keeps the short names)
 tabs = dict(zip(tab_labels, st.tabs([titles[label] for label in tab_labels])))
 with tabs["Keep"]:
-    leaves = home.highlights(diary, records)
+    leaves = home.highlights(diary, records, meetings)
     if leaves:
         st.html(leaves)
     st.html(home.hill_image(keep_state, page_time, "small-hill"))

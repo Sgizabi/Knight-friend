@@ -213,6 +213,41 @@ class Guide(unittest.TestCase):
         with patch.object(art, "BASE", ""):   # the website unknown: his older drawing, never a gap
             self.assertEqual(art.image("glassbeak-old"), art.image("glassbeak"))
 
+    def test_the_jester_opens_with_the_face_he_saw_first(self):
+        def came(day, mood=None, **more):
+            row = dict(event(day, f"Day {day}."), kind="jester", individual=None, **more)
+            return dict(row, mood=mood) if mood else row
+        self.book = dict(kinds=dict(jester=dict(count=3, name="Wanderer", note="Day 3.", first=stamp(1), last=stamp(3))))
+        red, usual = "jester-hostile.webp", "jester-friendly.webp"
+        with patch.object(art, "drawn", return_value=True):
+            page = self.show(came(1, "hostile"))                       # only the red one: the other stays unseen
+            self.assertIn("As he first saw it, January 1, 2026, in a rare dark mood", page)
+            self.assertNotIn(usual, page)
+            page = self.show(came(1, "hostile"), came(2, "cheeky"), came(3, "friendly"))
+            self.assertEqual((page.count(red), page.count(usual)), (3, 2))
+            self.assertIn("The face it usually wears<small>First seen · January 2, 2026", page)
+            self.assertLess(page.index("Day 3."), page.index('class="ages"'))     # his latest note sits above that face
+            page = self.show(came(1, "friendly"), came(2, "hostile"))  # the other way round
+            self.assertEqual((page.count(usual), page.count(red)), (3, 2))
+            self.assertIn("Study for the Bestiary</figcaption>", page)
+            self.assertIn("In a rare dark mood<small>First seen · January 2, 2026", page)
+            # Not known, not seen, or not a mood: the usual study, and no hint of another.
+            unseen = dict(came(1, "hostile"), steps=[dict(choice="watch", signs=True)])
+            for rows in ([came(1)], [unseen], [dict(came(1, "hostile"), slept=True)], [came(1, "<b>")],
+                         [dict(came(1), mood=["hostile"])], [dict(came(1, "hostile"), kind="glassbeak")], []):
+                page = self.show(*rows)
+                self.assertNotIn(red, page)
+                self.assertNotIn('class="ages"', page)
+            # The front page puts the face of the latest visit beside his latest note.
+            rows = [came(1, "hostile"), came(2, "cheeky")]
+            self.assertEqual(art.last_face("jester-hostile", rows), "jester-friendly")
+            self.assertEqual(art.last_face("jester-friendly", rows[:1]), "jester-hostile")
+            self.assertEqual(art.last_face("glassbeak", rows), "glassbeak")
+            self.assertEqual(art.last_face("jester-friendly", []), "jester-friendly")
+        # The two visits from before the log kept a mood.
+        old = [dict(came(1), id="jester-202612151812"), dict(came(2), id="jester-202612240327")]
+        self.assertEqual(list(art.faces_met("jester", old)), ["jester-hostile", "jester-friendly"])
+
     def test_the_children_who_came_with_the_parent(self):
         kids = dict(cat=dict(count=1, last=stamp(1)), ghost=dict(count=2, last=stamp(3)), pumpkin={})
         self.book = dict(kinds=dict(parent=dict(count=1, first=stamp(1), last=stamp(1))), neighbours=dict(costumes=kids))

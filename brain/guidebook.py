@@ -18,6 +18,7 @@ SAME_VISIT = timedelta(hours=12)
 
 
 AGE_NAMES = {"young": "A young one", "old": "An old one"}
+FACE_NAMES = {"jester-friendly": "The face it usually wears", "jester-hostile": "In a rare dark mood"}
 
 
 def words(value):
@@ -243,10 +244,13 @@ def marginalia(entry, plate, book):
 
 def beside(key, plate, rows, book):
     """Smaller studies next to the main one: the young and old ones he has met, each with the day he first saw one,
-    or the children who came with the Parent."""
+    the other faces of a being whose mood changes them, or the children who came with the Parent."""
     cuts = [(p, AGE_NAMES[a], AGE_NAMES[a], "First met", when) for a, p, when in art.other_ages(key, plate, rows)]
     if key == ("parent", None):
         cuts = [(p, costume, "Seen together", costume.capitalize(), when) for costume, p, when in art.with_parent(book)]
+    if key[0] in art.FACES:
+        cuts = [(p, FACE_NAMES[p], FACE_NAMES[p], "First seen", when)
+                for p, when in art.faces_met(key[0], rows).items() if p != plate]
     cuts = "".join(f'<figure>{art.image(p, title)}<figcaption>{words(name)}<small>{words(line)} · {words(date(when))}'
                    f'</small></figcaption></figure>' for p, title, name, line, when in cuts)
     return f'<div class="ages">{cuts}</div>' if cuts else ""
@@ -296,7 +300,10 @@ def leaf(i, total, record, book, visits, name, rows=(), diary=list):
     elif isinstance(count, int) and count > len(visits):
         gap = "<small>Some sightings have no dated account.</small>"
     shown = next((" · " + AGE_NAMES[a].lower() for a in art.AGES if plate == f"{art.PORTRAITS[key[0]]}-{a}"), "")
-    figure = f'<figure>{picture}<figcaption>Study for the Bestiary{shown}</figcaption></figure>' if picture else ""
+    study = "Study for the Bestiary" + shown
+    if plate in art.FACES.get(key[0], {}).values():   # (he met its rarer face first: say so, or it reads as the usual one)
+        study = f"As he first saw it, {date(art.faces_met(key[0], rows)[plate])}, in a rare dark mood"
+    figure = f'<figure>{picture}<figcaption>{study}</figcaption></figure>' if picture else ""
     nav = (link(f"field-{(i - 1) % total}", "← Previous") + f"<span>{i+1} of {total}</span>"
            + link(f"field-{(i + 1) % total}", "Next →")) if total > 1 else ""
     back = link(f"field-{i}", "Back to the top ↑") if visits else ""

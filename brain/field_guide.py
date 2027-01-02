@@ -25,6 +25,11 @@ AGES = ("young", "old")
 MET_AGES = {"larva-202612070323": "old", "glassbeak-202612131714": "old",
             "bellcrab-202612281632": "young", "bentone-202612310327": "old"}
 
+# A being whose face changes with its mood: {kind: {mood: picture}}. Any other mood wears the face in REPRESENTATIVE.
+FACES = {"jester": {"hostile": "jester-hostile"}}
+# Its two visits before the log kept a mood (it does since living.py writes one).
+MET_MOODS = {"jester-202612151812": "hostile", "jester-202612240327": "cheeky"}
+
 
 def witnessed(entry):
     # The knight can write a name or a note before the first visit is counted.
@@ -55,6 +60,26 @@ def ages_met(rows):
         if in_sight(row) and isinstance(row.get("kind"), str) and not row.get("person"):
             met.setdefault(row["kind"], {}).setdefault(age(row), row.get("time"))
     return met
+
+
+def faces_met(kind, rows):
+    """{picture: the first time he saw that face}, in the order he met them. A visit whose mood isn't known is left out."""
+    met = {}
+    for row in rows if kind in FACES else ():
+        if not in_sight(row) or row.get("kind") != kind:
+            continue
+        mood = row.get("mood") or MET_MOODS.get(str(row.get("id")))
+        if isinstance(mood, str) and mood in (creatures.KINDS[kind].get("forms") or {}):
+            face = FACES[kind].get(mood, PORTRAITS[kind])
+            if drawn(face):
+                met.setdefault(face, row.get("time"))
+    return met
+
+
+def last_face(plate, rows):
+    """The face a being wore when he last met it, for showing beside his latest note; else the picture as it is."""
+    kind = next((k for k in FACES if plate in (PORTRAITS[k], *FACES[k].values())), None)
+    return next((face for row in reversed(rows) for face in faces_met(kind, [row])), plate) if kind else plate
 
 
 def drawn(plate):
@@ -105,6 +130,7 @@ def with_parent(book):
 def catalogue(book, log=()):
     """Keep exact identities for the journal, even when two entries look alike.
     log: his encounters. A kind he has only met young or old is shown that way, once there is a picture.
+    One whose face changes with its mood is shown with the face he saw first (keeper, 2027-01-02).
     The latest seen come first, but those he has met before those he has only caught sight of."""
     rows, met = [], ages_met(log)
     faced = {(r["kind"], r.get("person")) for r in log if in_sight(r) and isinstance(r.get("kind"), str)
@@ -123,6 +149,8 @@ def catalogue(book, log=()):
             seen = recognised_costumes(book)
             if seen:
                 plate = seen[0]
+        elif key in FACES:
+            plate = next(iter(faces_met(key, log)), plate)
         elif key in met and "" not in met[key]:
             plate = next((p for p in (f"{plate}-{a}" for a in met[key]) if drawn(p)), plate)
         rows.append((plate, entry, (key, None)))

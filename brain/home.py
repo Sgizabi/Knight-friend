@@ -203,7 +203,7 @@ def excerpt(text, limit):
     return escape(text)
 
 
-def highlights(diary, records):
+def highlights(diary, records, log=()):
     leaves = []
     if diary:
         item = diary[-1]
@@ -220,7 +220,7 @@ def highlights(diary, records):
         if not note or not note.strip() or not plate:
             continue
         title = escape(entry.get("name") or "Not yet named")
-        leaves.append(f'<article class="field">{field_guide.image(plate)}'
+        leaves.append(f'<article class="field">{field_guide.image(field_guide.last_face(plate, log))}'
                       f'<div class="section-mark">From the Bestiary</div><h3>{title}</h3>'
                       f'<div class="prose" dir="auto">{excerpt(note, 150)}</div>'
                       f'<button class="read-field" value="{i}">Read the field note</button></article>')

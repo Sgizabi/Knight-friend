@@ -611,6 +611,7 @@ _book = json.loads((REPO / "world" / "bestiary.json").read_text(encoding="utf-8"
 _log = [json.loads(line) for line in (REPO / "world" / "encounters.jsonl").read_text(encoding="utf-8").splitlines()]
 _met = {p for p, _ in _guide.records(_book)} | set(_guide.recognised_costumes(_book))
 _met |= {f"{_guide.PORTRAITS[k]}-{a}" for k, ages in _guide.ages_met(_log).items() if k in _guide.PORTRAITS for a in ages if a}
+_met |= {p for k in _guide.FACES for p in _guide.faces_met(k, _log)}
 for _file in _guide.PAGES.glob("*"):
     assert _file.suffix == ".webp" and _file.stem in _met, f"{_file.name}: he hasn't met this one yet"
     assert _file.stat().st_size < 160000, _file
