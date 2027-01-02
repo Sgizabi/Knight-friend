@@ -82,15 +82,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-02T01:30:35+00:00",
+    "applied_until": "2027-01-02T02:00:35+00:00",
     "live_thought": {
-      "text": "The slab sticks, I’ll coax it out.",
-      "time": "2027-01-02T01:30:35+00:00"
+      "text": "The stone-nook sighs, the sky watches back.",
+      "time": "2027-01-02T02:00:35+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T01:30:35+00:00",
+    "since": "2027-01-02T02:00:36+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -98,18 +98,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 63.0,
+    "warmth": 71.4,
+    "inspiration": 42.2,
+    "spirit": 73.7
+  },
+  "needs_prev": {
     "rest": 64.2,
     "warmth": 73.4,
     "inspiration": 39.7,
     "spirit": 74.3
   },
-  "needs_prev": {
-    "rest": 63.9,
-    "warmth": 67.7,
-    "inspiration": 39.7,
-    "spirit": 74.9
-  },
-  "needs_at": "2027-01-02T01:30:35+00:00",
+  "needs_at": "2027-01-02T02:00:36+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2823,
+        "warmth": 0.2807,
         "rest": 0.05
       },
       "away": {
@@ -3017,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T01:30:35+00:00",
+    "updated": "2027-01-02T02:00:35+00:00",
     "seen_until": "2027-01-02T00:55:36+00:00"
   },
   "gift_count": 1,
@@ -3159,17 +3159,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T01:00:00+00:00",
-      "end": "2027-01-02T02:00:00+00:00",
-      "kinds": [
-        "crows",
-        "hares",
-        "deer",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2027-01-02T02:00:00+00:00",
       "end": "2027-01-02T03:00:00+00:00",
       "kinds": [
@@ -3224,6 +3213,13 @@
       "kinds": [
         "owl",
         "fox"
+      ]
+    },
+    {
+      "start": "2027-01-02T09:00:00+00:00",
+      "end": "2027-01-02T10:00:00+00:00",
+      "kinds": [
+        "owl"
       ]
     }
   ],
@@ -3313,5 +3309,5 @@
       }
     }
   },
-  "exported": "2027-01-02T01:30:35+00:00"
+  "exported": "2027-01-02T02:00:36+00:00"
 }
