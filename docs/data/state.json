@@ -82,15 +82,15 @@
         ]
       }
     ],
-    "applied_until": "2027-01-02T13:30:34+00:00",
+    "applied_until": "2027-01-02T14:00:37+00:00",
     "live_thought": {
-      "text": "Cold stone under me, but the glass catches the overcast light.",
-      "time": "2027-01-02T13:30:34+00:00"
+      "text": "Cold stone under me, fire hiss keeps the mind warm.",
+      "time": "2027-01-02T14:00:37+00:00"
     }
   },
   "status": {
     "awake": false,
-    "since": "2027-01-02T13:30:34+00:00",
+    "since": "2027-01-02T14:00:37+00:00",
     "place": "fire",
     "action": "sit",
     "emote": "dots",
@@ -98,18 +98,18 @@
     "thought": ""
   },
   "needs": {
+    "rest": 94.8,
+    "warmth": 47.9,
+    "inspiration": 86.9,
+    "spirit": 66.5
+  },
+  "needs_prev": {
     "rest": 95.4,
     "warmth": 49.3,
     "inspiration": 86.2,
     "spirit": 66.9
   },
-  "needs_prev": {
-    "rest": 97.0,
-    "warmth": 51.2,
-    "inspiration": 85.9,
-    "spirit": 67.3
-  },
-  "needs_at": "2027-01-02T13:30:34+00:00",
+  "needs_at": "2027-01-02T14:00:37+00:00",
   "needs_model": {
     "rates": {
       "sleep": {
@@ -118,7 +118,7 @@
         "inspiration": 0.06
       },
       "fire": {
-        "warmth": 0.2452,
+        "warmth": 0.2436,
         "rest": 0.05
       },
       "away": {
@@ -182,14 +182,14 @@
     "saturate_min": 0.25,
     "window_inspiration": 1.2,
     "outside_rates": {
+      "forest": {
+        "rest": -0.06,
+        "warmth": -0.03
+      },
       "lake": {
         "rest": 0.05,
         "warmth": -0.11,
         "spirit": 0.03
-      },
-      "forest": {
-        "rest": -0.06,
-        "warmth": -0.03
       }
     }
   },
@@ -3017,7 +3017,7 @@
   "visits": {
     "candles_tonight": 0,
     "knocks_today": 0,
-    "updated": "2027-01-02T13:30:34+00:00",
+    "updated": "2027-01-02T14:00:37+00:00",
     "seen_until": "2027-01-02T12:55:37+00:00"
   },
   "gift_count": 1,
@@ -3159,17 +3159,6 @@
   },
   "animals": [
     {
-      "start": "2027-01-02T13:00:00+00:00",
-      "end": "2027-01-02T14:00:00+00:00",
-      "kinds": [
-        "crows",
-        "songbirds",
-        "cat",
-        "herd",
-        "ducks"
-      ]
-    },
-    {
       "start": "2027-01-02T14:00:00+00:00",
       "end": "2027-01-02T15:00:00+00:00",
       "kinds": [
@@ -3245,6 +3234,18 @@
         "ducks",
         "hawk"
       ]
+    },
+    {
+      "start": "2027-01-02T21:00:00+00:00",
+      "end": "2027-01-02T22:00:00+00:00",
+      "kinds": [
+        "crows",
+        "songbirds",
+        "hares",
+        "flock",
+        "ducks",
+        "hawk"
+      ]
     }
   ],
   "creatures": {
@@ -3260,7 +3261,7 @@
         "kind": "hollow",
         "id": "burrow-hollow-1",
         "since": "2026-12-30T03:39:37+00:00",
-        "grown": 0.24,
+        "grown": 0.25,
         "leaving": false
       },
       {
@@ -3328,5 +3329,5 @@
       }
     }
   },
-  "exported": "2027-01-02T13:30:34+00:00"
+  "exported": "2027-01-02T14:00:37+00:00"
 }
